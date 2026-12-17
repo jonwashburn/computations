@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this computational supplement."
+title: "Computational supplement: Gauge invariance and Maxwell equations on a spacetime lattice"
+type: software
+authors:
+  - name: "Recognition Physics Institute"
+    city: Austin
+    region: Texas
+    country: US
+    email: jon@recognitionphysics.org
+    website: "https://recognitionphysics.org"
+version: "2026.12"
+license: MIT
+repository-code: "https://github.com/jonwashburn/computations"

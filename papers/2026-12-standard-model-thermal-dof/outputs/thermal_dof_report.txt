@@ -1,0 +1,28 @@
+Thermal energy in the relativistic limit
+zeta(4) = pi^4/90 = 1.0823232337111381915160
+even = 1/16 zeta(4), odd = 15/16 zeta(4)
+eta(4) = (15/16 - 1/16) zeta(4) = 7/8 zeta(4) = 0.9470328294972459175765
+
+Direct sums with Euler-Maclaurin tails (errors relative to the analytic values)
+  N = 128: zeta = 1.08232323371113819151600370, eta = 0.94703282949724591757650392
+  eta/zeta = 0.87500000000000000000000064, signed error = +6.36094E-25
+  N = 512: zeta = 1.08232323371113819151600370, eta = 0.94703282949724591757650323
+  eta/zeta = 0.87500000000000000000000000, signed error = +9.48852E-33
+
+Energy integrals with t^3/(exp(t) - 1) and t^3/(exp(t) + 1)
+I_B = pi^4/15 = 6.4939394022668291490960, I_F = (7/8) pi^4/15 = 5.6821969769834755054590
+Gauss-Legendre quadrature with u = exp(-t) = x^12
+  24 nodes: I_B = 6.4939394022668291450473, I_F = 5.6821969769831409934601
+  I_F/I_B = 0.87499999999995, signed error = -5.15109E-14
+  48 nodes: I_B = 6.4939394022668291490960, I_F = 5.6821969769834755054590
+  I_F/I_B = 0.87500000000000, signed error = +7.82401E-28
+
+Standard Model above the electroweak scale (T >> m_t, three generations)
+Particle signs count particle and antiparticle. Neutrinos have one helicity per sign.
+  gauge bosons: (8 + 3 + 1) generators x 2 transverse states = 24
+  Higgs doublet: 2 complex components x 2 real fields = 4
+  quarks: 6 flavours x 3 colours x 2 spins x 2 particle signs = 72
+  charged leptons: 3 flavours x 2 spins x 2 particle signs = 12
+  neutrinos: 3 flavours x 1 helicity x 2 particle signs = 6
+g_B = 28, g_F = 90
+g_* = 28 + (7/8) * 90 = 427/4 = 106.75

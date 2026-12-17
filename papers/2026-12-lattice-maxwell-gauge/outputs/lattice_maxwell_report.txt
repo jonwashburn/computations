@@ -1,0 +1,42 @@
+Periodic spacetime (Z/4Z)^4, coordinates (t,x,y,z)
+256 sites, 1024 directed links, 1536 oriented plaquettes, 1024 elementary 3-cells
+E_k = F_tk, B = (F_yz, F_zx, F_xy), j^mu = sum_nu Delta_nu F_mu,nu
+All differences are forward. All maxima are exact absolute values.
+
+arithmetic   seed       max |A'-A|      max |F'-F|      max |j'-j|
+integer        17              246               0               0
+integer      2026              249               0               0
+rational       17              117               0               0
+rational     2026            255/2               0               0
+
+Per configuration, before and after the gauge transformation:
+identity           evaluations per pass    max before    max after
+diagonal                           1024             0            0
+antisymmetry                       4096             0            0
+dF                                 1024             0            0
+div_B                               256             0            0
+gauss_electric                      256             0            0
+faraday_x                           256             0            0
+ampere_x                            256             0            0
+faraday_y                           256             0            0
+ampere_y                            256             0            0
+faraday_z                           256             0            0
+ampere_z                            256             0            0
+continuity                          256             0            0
+
+Worked rational example, seed 17, s = (0, 0, 0, 0)
+The four signed links around the (t,x) plaquette:
+  +1 A_t(0, 0, 0, 0): (5/3) + (-151/10) = -403/30
+  +1 A_x(1, 0, 0, 0): (-102/5) + (-88/5) = -38
+  -1 A_x(0, 0, 0, 0): (-26) + (321/10) = 61/10
+  -1 A_t(0, 1, 0, 0): (-4) + (3/5) = -17/5
+  F_tx: (5/3) + (-102/5) + (-26) + (-4) = -731/15
+  gauge sum: (-151/10) + (-88/5) + (321/10) + (3/5) = 0
+  F'_tx: (-403/30) + (-38) + (61/10) + (-17/5) = -731/15
+At the same site, each term is a forward difference:
+  dF_txy: (1123/20) + (-667/15) + (-701/60) = 0
+  j^t: (0) + (386/5) + (355/12) + (488/15) = 8359/60
+  j^x: (-1232/15) + (0) + (3753/20) + (16/5) = 6523/60
+  j^y: (293/15) + (-9677/60) + (0) + (-158/3) = -2333/12
+  j^z: (4457/60) + (4561/60) + (255/2) + (0) = 1389/5
+  div j: (-6763/60) + (-116/3) + (3709/10) + (-13171/60) = 0

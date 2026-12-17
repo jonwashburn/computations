@@ -1,0 +1,613 @@
+{
+  "alternatives": [
+    {
+      "A": {
+        "decimal": "8.32407724",
+        "exact": "208101931/25000000"
+      },
+      "addition": {
+        "decimal": "0.0002639",
+        "exact": "2639/10000000"
+      },
+      "alpha_inv": {
+        "decimal": "137.02455576164570645381742942258099837266991629256",
+        "exact": "36291090618027627/264851000000000"
+      },
+      "alternative": 1,
+      "ppm": {
+        "decimal": "83.506636380363611923945751717862320805367914021649",
+        "exact": "3030800000000000000/36294121418027627"
+      },
+      "relative_error": {
+        "decimal": "0.000083506636380363611923945751717862320805367914021649",
+        "exact": "3030800000000/36294121418027627"
+      },
+      "sensitivity": [
+        {
+          "K": {
+            "decimal": "1.040394",
+            "exact": "520197/500000"
+          },
+          "alpha_inv": {
+            "decimal": "137.02435439056032888932519290720694528873467219934",
+            "exact": "108873111854082881/794553000000000"
+          },
+          "delta_alpha_inv": {
+            "decimal": "-0.00020137108537756449223651537405308393524409321970970",
+            "exact": "-160/794553"
+          },
+          "delta_light": {
+            "decimal": "-0.000016",
+            "exact": "-1/62500"
+          },
+          "light_at_cell": {
+            "decimal": "8.323152",
+            "exact": "520197/62500"
+          }
+        },
+        {
+          "K": {
+            "decimal": "1.040396",
+            "exact": "260099/250000"
+          },
+          "alpha_inv": {
+            "decimal": "137.02455576164570645381742942258099837266991629256",
+            "exact": "36291090618027627/264851000000000"
+          },
+          "delta_alpha_inv": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "delta_light": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "light_at_cell": {
+            "decimal": "8.323168",
+            "exact": "260099/31250"
+          }
+        },
+        {
+          "K": {
+            "decimal": "1.040398",
+            "exact": "520199/500000"
+          },
+          "alpha_inv": {
+            "decimal": "137.02475713273108401830966593795505145660516038578",
+            "exact": "108873431854082881/794553000000000"
+          },
+          "delta_alpha_inv": {
+            "decimal": "0.00020137108537756449223651537405308393524409321970970",
+            "exact": "160/794553"
+          },
+          "delta_light": {
+            "decimal": "0.000016",
+            "exact": "1/62500"
+          },
+          "light_at_cell": {
+            "decimal": "8.323184",
+            "exact": "520199/62500"
+          }
+        }
+      ],
+      "sigma_alpha": {
+        "decimal": "0.0072292219650545652712909019285057132752629465875782",
+        "exact": "5744/794553"
+      },
+      "sigma_cell": {
+        "decimal": "0.0005744",
+        "exact": "359/625000"
+      },
+      "signed_residual": {
+        "decimal": "0.011443415354293546182570577419001627330083707443053",
+        "exact": "15154/1324255"
+      },
+      "z": {
+        "decimal": "1.5829387186629526462395543175487465181058495821727",
+        "exact": "22731/14360"
+      },
+      "z_open_interval": [
+        "1.575",
+        "1.585"
+      ]
+    },
+    {
+      "A": {
+        "decimal": "8.32449312",
+        "exact": "26014041/3125000"
+      },
+      "addition": {
+        "decimal": "0.00067978",
+        "exact": "33989/50000000"
+      },
+      "alpha_inv": {
+        "decimal": "137.01932162370903010875297179672092358848308419954",
+        "exact": "108869113054082881/794553000000000"
+      },
+      "alternative": 2,
+      "ppm": {
+        "decimal": "121.70198627463313254218797514008811594915438193257",
+        "exact": "13251200000000000000/108882364254082881"
+      },
+      "relative_error": {
+        "decimal": "0.00012170198627463313254218797514008811594915438193257",
+        "exact": "13251200000000/108882364254082881"
+      },
+      "sensitivity": [
+        {
+          "K": {
+            "decimal": "1.040394",
+            "exact": "520197/500000"
+          },
+          "alpha_inv": {
+            "decimal": "137.01912025262365254426073528134687050454784010632",
+            "exact": "36289651018027627/264851000000000"
+          },
+          "delta_alpha_inv": {
+            "decimal": "-0.00020137108537756449223651537405308393524409321970970",
+            "exact": "-160/794553"
+          },
+          "delta_light": {
+            "decimal": "-0.000016",
+            "exact": "-1/62500"
+          },
+          "light_at_cell": {
+            "decimal": "8.323152",
+            "exact": "520197/62500"
+          }
+        },
+        {
+          "K": {
+            "decimal": "1.040396",
+            "exact": "260099/250000"
+          },
+          "alpha_inv": {
+            "decimal": "137.01932162370903010875297179672092358848308419954",
+            "exact": "108869113054082881/794553000000000"
+          },
+          "delta_alpha_inv": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "delta_light": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "light_at_cell": {
+            "decimal": "8.323168",
+            "exact": "260099/31250"
+          }
+        },
+        {
+          "K": {
+            "decimal": "1.040398",
+            "exact": "520199/500000"
+          },
+          "alpha_inv": {
+            "decimal": "137.01952299479440767324520831209497667241832829276",
+            "exact": "108869273054082881/794553000000000"
+          },
+          "delta_alpha_inv": {
+            "decimal": "0.00020137108537756449223651537405308393524409321970970",
+            "exact": "160/794553"
+          },
+          "delta_light": {
+            "decimal": "0.000016",
+            "exact": "1/62500"
+          },
+          "light_at_cell": {
+            "decimal": "8.323184",
+            "exact": "520199/62500"
+          }
+        }
+      ],
+      "sigma_alpha": {
+        "decimal": "0.0072569104892939803889734227924380123163590094052883",
+        "exact": "1922/264851"
+      },
+      "sigma_cell": {
+        "decimal": "0.0005766",
+        "exact": "2883/5000000"
+      },
+      "signed_residual": {
+        "decimal": "0.016677553290969891247028203279076411516915800456357",
+        "exact": "66256/3972765"
+      },
+      "z": {
+        "decimal": "2.2981616371834894207422823447797433229275060700659",
+        "exact": "33128/14415"
+      },
+      "z_open_interval": [
+        "2.295",
+        "2.305"
+      ]
+    }
+  ],
+  "figures": {
+    "1": {
+      "points": [
+        {
+          "center": {
+            "decimal": "1.040509655",
+            "exact": "208101931/200000000"
+          },
+          "half_width": {
+            "decimal": "0.0000718",
+            "exact": "359/5000000"
+          },
+          "label": "Lattice input 1",
+          "source": "linear model"
+        },
+        {
+          "center": {
+            "decimal": "1.04056164",
+            "exact": "26014041/25000000"
+          },
+          "half_width": {
+            "decimal": "0.000072075",
+            "exact": "2883/40000000"
+          },
+          "label": "Lattice input 2",
+          "source": "linear model"
+        },
+        {
+          "center": {
+            "decimal": "1.0408104",
+            "exact": "1301013/1250000"
+          },
+          "half_width": {
+            "decimal": "0.0001387",
+            "exact": "1387/10000000"
+          },
+          "label": "e+e- input 1",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "1.0408624",
+            "exact": "650539/625000"
+          },
+          "half_width": {
+            "decimal": "0.0001388",
+            "exact": "347/2500000"
+          },
+          "label": "e+e- input 2",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "1.040244",
+            "exact": "260061/250000"
+          },
+          "half_width": {
+            "decimal": "0.000241",
+            "exact": "241/1000000"
+          },
+          "label": "Quark factor three",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "1.040396",
+            "exact": "260099/250000"
+          },
+          "half_width": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "label": "Long wave",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "1.040384",
+            "exact": "16256/15625"
+          },
+          "half_width": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "label": "Second order",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "1.040759",
+            "exact": "1040759/1000000"
+          },
+          "half_width": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "label": "Carrier stiffness",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "1.0408495",
+            "exact": "2081699/2000000"
+          },
+          "half_width": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "label": "Mean",
+          "source": "paper"
+        }
+      ],
+      "range": [
+        "1.0400",
+        "1.0412"
+      ],
+      "title": "Stiffness K"
+    },
+    "2": {
+      "points": [
+        {
+          "center": {
+            "decimal": "0.027904508449669360764144011756061719324026451138868",
+            "exact": "9494509/340250000"
+          },
+          "half_width": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "label": "Required input 1",
+          "source": "linear model"
+        },
+        {
+          "center": {
+            "decimal": "0.027942704628949301983835415135929463629684055841293",
+            "exact": "38030021/1361000000"
+          },
+          "half_width": {
+            "decimal": "0",
+            "exact": "0"
+          },
+          "label": "Required input 2",
+          "source": "linear model"
+        },
+        {
+          "center": {
+            "decimal": "0.0278785",
+            "exact": "55757/2000000"
+          },
+          "half_width": {
+            "decimal": "0.0000561",
+            "exact": "561/10000000"
+          },
+          "label": "Band v1.0",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.0278815",
+            "exact": "55763/2000000"
+          },
+          "half_width": {
+            "decimal": "0.0000191",
+            "exact": "191/10000000"
+          },
+          "label": "Band v1.1",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.0279388",
+            "exact": "69847/2500000"
+          },
+          "half_width": {
+            "decimal": "0.0000485",
+            "exact": "97/2000000"
+          },
+          "label": "Band v1.8",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.027821",
+            "exact": "27821/1000000"
+          },
+          "half_width": {
+            "decimal": "0.000049",
+            "exact": "49/1000000"
+          },
+          "label": "Mainz 2026",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02794",
+            "exact": "1397/50000"
+          },
+          "half_width": {
+            "decimal": "0.00009",
+            "exact": "9/100000"
+          },
+          "label": "Mainz, Erler et al.",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.027842",
+            "exact": "13921/500000"
+          },
+          "half_width": {
+            "decimal": "0.000063",
+            "exact": "63/1000000"
+          },
+          "label": "BMW, Erler et al.",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02773",
+            "exact": "2773/100000"
+          },
+          "half_width": {
+            "decimal": "0.00015",
+            "exact": "3/20000"
+          },
+          "label": "Mainz 2022",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02766",
+            "exact": "1383/50000"
+          },
+          "half_width": {
+            "decimal": "0.0001",
+            "exact": "1/10000"
+          },
+          "label": "BMW, de Blas et al.",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02783",
+            "exact": "2783/100000"
+          },
+          "half_width": {
+            "decimal": "0.00006",
+            "exact": "3/50000"
+          },
+          "label": "2024 review",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02775",
+            "exact": "111/4000"
+          },
+          "half_width": {
+            "decimal": "0.00012",
+            "exact": "3/25000"
+          },
+          "label": "Di Luzio et al.",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.027707",
+            "exact": "27707/1000000"
+          },
+          "half_width": {
+            "decimal": "0.000045",
+            "exact": "9/200000"
+          },
+          "label": "Narison 2025",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.027663",
+            "exact": "27663/1000000"
+          },
+          "half_width": {
+            "decimal": "0.000045",
+            "exact": "9/200000"
+          },
+          "label": "Narison 2023",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02762",
+            "exact": "1381/50000"
+          },
+          "half_width": {
+            "decimal": "0.00005",
+            "exact": "1/20000"
+          },
+          "label": "Erler below 2 GeV",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.0276",
+            "exact": "69/2500"
+          },
+          "half_width": {
+            "decimal": "0.0001",
+            "exact": "1/10000"
+          },
+          "label": "e+e- to 2019",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.027486",
+            "exact": "13743/500000"
+          },
+          "half_width": {
+            "decimal": "0.000073",
+            "exact": "73/1000000"
+          },
+          "label": "Heavy pion",
+          "source": "paper"
+        },
+        {
+          "center": {
+            "decimal": "0.02734",
+            "exact": "1367/50000"
+          },
+          "half_width": {
+            "decimal": "0.00033",
+            "exact": "33/100000"
+          },
+          "label": "Electroweak fit",
+          "source": "paper"
+        }
+      ],
+      "range": [
+        "0.0270",
+        "0.0281"
+      ],
+      "title": "Hadronic input"
+    }
+  },
+  "inputs": {
+    "CODATA_2022": {
+      "decimal": "137.035999177",
+      "exact": "137035999177/1000000000"
+    },
+    "K": {
+      "decimal": "1.040396",
+      "exact": "260099/250000"
+    },
+    "K_uncertainty": {
+      "decimal": "0.000002",
+      "exact": "1/500000"
+    },
+    "base": {
+      "decimal": "8.32381334",
+      "exact": "416190667/50000000"
+    },
+    "hadronic_input": {
+      "decimal": "0.027821",
+      "exact": "27821/1000000"
+    },
+    "hadronic_slope": {
+      "decimal": "-10.888",
+      "exact": "-1361/125"
+    },
+    "light_at_cell": {
+      "decimal": "8.323168",
+      "exact": "260099/31250"
+    },
+    "light_count": {
+      "decimal": "8",
+      "exact": "8"
+    },
+    "printed_slope": {
+      "decimal": "0.0794553",
+      "exact": "794553/10000000"
+    },
+    "rounded_quotient": {
+      "decimal": "0.079453574243264543623573367582241162906097667766134",
+      "exact": "2722/34259"
+    }
+  },
+  "residual_convention": "CODATA 2022 - calculation"
+}

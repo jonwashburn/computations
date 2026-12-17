@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Computational supplement to The Fine-Structure Constant from the Recognition Ledger"
+type: software
+authors:
+  - name: "Recognition Physics Institute"
+    city: Austin
+    region: Texas
+    country: US
+    email: jon@recognitionphysics.org
+    website: "https://recognitionphysics.org"
+version: "2026.12"
+license: MIT
+repository-code: "https://github.com/jonwashburn/computations"
+preferred-citation:
+  type: article
+  title: "The Fine-Structure Constant from the Recognition Ledger"
+  authors:
+    - family-names: Washburn
+      given-names: Jonathan
+  year: 2026
+  month: 11
+  notes: "Preprint, version 1.9.2, 16 November 2026."
+  url: "https://recognitionphysics.org/publications/fine-structure-constant/FineStructureFromTheLedger-v1.9.2.pdf"

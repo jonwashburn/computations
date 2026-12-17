@@ -1,0 +1,138 @@
+{
+  "analytic": {
+    "I_B": "6.4939394022668291490960221792470074166485057115124",
+    "I_F": "5.6821969769834755054590194068411314895674424975733",
+    "eta4": "0.94703282949724591757650323447352191492790708292889",
+    "zeta4": "1.0823232337111381915160036965411679027747509519187"
+  },
+  "error_convention": "numerical - analytic",
+  "even_fraction": "1/16",
+  "g_B": 28,
+  "g_F": 90,
+  "g_star": "427/4",
+  "g_star_decimal": "106.75",
+  "odd_fraction": "15/16",
+  "quadrature": [
+    {
+      "I_B": {
+        "relative_error": "-6.23464351E-19",
+        "signed_error": "-4.04873972E-18",
+        "value": "6.4939394022668291450472824636354274901815412779688"
+      },
+      "I_F": {
+        "relative_error": "-5.88701871E-14",
+        "signed_error": "-3.34511999E-13",
+        "value": "5.6821969769831409934601292806054546311004475216539"
+      },
+      "order": 24,
+      "ratio": {
+        "relative_error": "-5.88695636E-14",
+        "signed_error": "-5.15108681E-14",
+        "value": "0.87499999999994848913186253189576057289933230266628"
+      }
+    },
+    {
+      "I_B": {
+        "relative_error": "+5.87659146E-27",
+        "signed_error": "+3.81622288E-26",
+        "value": "6.4939394022668291490960222174092362461526615586661"
+      },
+      "I_F": {
+        "relative_error": "+6.77076404E-27",
+        "signed_error": "+3.84728150E-26",
+        "value": "5.6821969769834755054590194453139464769856920122666"
+      },
+      "order": 48,
+      "ratio": {
+        "relative_error": "+8.94172585E-28",
+        "signed_error": "+7.82401012E-28",
+        "value": "0.87500000000000000000000000078240101221587373107618"
+      }
+    }
+  ],
+  "ratio": "7/8",
+  "series": [
+    {
+      "eta": {
+        "relative_error": "+7.26342397E-25",
+        "signed_error": "+6.87870096E-25",
+        "value": "0.94703282949724591757650392234361775149989326478687"
+      },
+      "ratio": {
+        "relative_error": "+7.26964182E-25",
+        "signed_error": "+6.36093659E-25",
+        "value": "0.87500000000000000000000063609365943948169629828208"
+      },
+      "raw_eta": "0.94703282766370015942722141133563942635528598585762",
+      "raw_zeta": "1.0823230766183629589217659864005073862951579261957",
+      "terms": 128,
+      "zeta": {
+        "relative_error": "-6.21784771E-28",
+        "signed_error": "-6.72972104E-28",
+        "value": "1.0823232337111381915160036958681957986384014563615"
+      }
+    },
+    {
+      "eta": {
+        "relative_error": "+1.08347603E-32",
+        "signed_error": "+1.02608737E-32",
+        "value": "0.94703282949724591757650323447353217580162049330834"
+      },
+      "ratio": {
+        "relative_error": "+1.08440281E-32",
+        "signed_error": "+9.48852456E-33",
+        "value": "0.87500000000000000000000000000000948852455883061677"
+      },
+      "raw_eta": "0.94703282948999838140070545951939894013282650757171",
+      "raw_zeta": "1.0823232312348778096038375570752669080560779583889",
+      "terms": 512,
+      "zeta": {
+        "relative_error": "-9.26775712E-36",
+        "signed_error": "-1.00307089E-35",
+        "value": "1.0823232337111381915160036965411678927440420939478"
+      }
+    }
+  ],
+  "species": [
+    {
+      "contribution": "24",
+      "factors": "(8 + 3 + 1) generators x 2 transverse states",
+      "species": "gauge bosons",
+      "states": 24,
+      "statistics": "B",
+      "weight": "1"
+    },
+    {
+      "contribution": "4",
+      "factors": "2 complex components x 2 real fields",
+      "species": "Higgs doublet",
+      "states": 4,
+      "statistics": "B",
+      "weight": "1"
+    },
+    {
+      "contribution": "63",
+      "factors": "6 flavours x 3 colours x 2 spins x 2 particle signs",
+      "species": "quarks",
+      "states": 72,
+      "statistics": "F",
+      "weight": "7/8"
+    },
+    {
+      "contribution": "21/2",
+      "factors": "3 flavours x 2 spins x 2 particle signs",
+      "species": "charged leptons",
+      "states": 12,
+      "statistics": "F",
+      "weight": "7/8"
+    },
+    {
+      "contribution": "21/4",
+      "factors": "3 flavours x 1 helicity x 2 particle signs",
+      "species": "neutrinos",
+      "states": 6,
+      "statistics": "F",
+      "weight": "7/8"
+    }
+  ]
+}
