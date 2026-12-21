@@ -1,0 +1,43 @@
+V1.lean:215:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+V1.lean:219:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+V1.lean:215:9: warning: Unused tactic linter: `rw [sub_zero]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+V1.lean:215:24: warning: Unused tactic linter: `exact map_one _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+V1.lean:219:8: warning: Unused tactic linter: `(
+  have e : (1 : Module.End ℚ_[ℓ] ↥(v.invSpace A T)) - 0 = 1 := sub_zero _
+  erw [e]; exact map_one _)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Audit386.B_q_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.proj_jointly_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.pullZ_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.smul_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.volume_H_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.volume_chi_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.volume_chi_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.prod_c_genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.prod_c_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.formula_ne_zero_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.dual_tor_finite_of_formula_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.formula_cast_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.limit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.continuation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.continuation_num_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.localPolynomial_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.localPolynomial_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.localPolynomials_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.residueAction_iff_mem_maximalIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.inertia_iff_mem_maximalIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.onBar_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.volume_H_card_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.volume_dim_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.sha_finite_of_formula_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.atShift_sub_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

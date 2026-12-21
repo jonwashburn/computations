@@ -1,0 +1,209 @@
+{
+ "main": {
+  "states": {
+   "built": 19771,
+   "reused": 10
+  },
+  "finished_line": "FINISHED modules=19781 ok=19781 failed_or_skipped=0 wall=2545s",
+  "sum_module_wall_s": 62176,
+  "sum_module_cpu_s": 67825,
+  "max_module_rss_kb": [
+   15734704,
+   "OAI.AlgebraicGeometry.FunctionFieldBSD.CellularTrace.Packet"
+  ],
+  "slowest": [
+   [
+    548.0,
+    "ComparatorChallenges.FunctionFieldBSD",
+    12827556
+   ],
+   [
+    547.3,
+    "ComparatorChallenges.TateDivisorsSurface",
+    12792388
+   ],
+   [
+    484.3,
+    "OAI.NumberTheory.Transcendence.Et.CohomologyComparison",
+    5003684
+   ],
+   [
+    383.5,
+    "OAI.ArithmeticGeometry.FunctionField.EtaleCohomology",
+    11200500
+   ],
+   [
+    226.5,
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.StatementComparison.Adic",
+    6716032
+   ],
+   [
+    188.6,
+    "OAI.NumberTheory.Transcendence.Geo.Log.DR",
+    7483788
+   ],
+   [
+    161.5,
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.CellularTrace.Packet",
+    15734704
+   ],
+   [
+    141.2,
+    "OAI.NumberTheory.Transcendence.PeriodRelations.Crystalline.ProperComparison",
+    13027352
+   ],
+   [
+    136.1,
+    "OAI.ArithmeticGeometry.FunctionField.TateForDivisors",
+    4229876
+   ],
+   [
+    133.0,
+    "OAI.ArithmeticGeometry.FunctionField.BirchSwinnertonDyer",
+    4111484
+   ]
+  ],
+  "modules_with_compiler_output": 177,
+  "peak_system_used_mb": 38346,
+  "start_utc": "2026-12-20T14:49:40Z",
+  "done_utc": "2026-12-20T15:32:08Z"
+ },
+ "ref": {
+  "states": {
+   "reused": 349,
+   "built": 999
+  },
+  "finished_line": "FINISHED modules=1348 ok=1348 failed_or_skipped=0 wall=253s",
+  "sum_module_wall_s": 2287,
+  "sum_module_cpu_s": 2678,
+  "max_module_rss_kb": [
+   7728200,
+   "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures"
+  ],
+  "slowest": [
+   [
+    11.9,
+    "OAI.Probability.Perceptron.Variational.Trial",
+    6973316
+   ],
+   [
+    10.7,
+    "OAI.Probability.Perceptron.Variational.HeatLogBCF",
+    7008672
+   ],
+   [
+    10.0,
+    "OAI.Probability.Perceptron.Sphere.SphereIsometryMap",
+    6987064
+   ],
+   [
+    8.8,
+    "OAI.Probability.Perceptron.Sphere.SphereBridge",
+    7022908
+   ],
+   [
+    8.8,
+    "OAI.NumberTheory.Transcendence.Arith.Artin.BrauerGalois",
+    2146660
+   ],
+   [
+    8.4,
+    "OAI.Probability.Perceptron.Variational.NormSquareBand",
+    6988308
+   ],
+   [
+    8.2,
+    "OAI.NumberTheory.Transcendence.Arith.Artin.EulerMultiplicity",
+    2213312
+   ],
+   [
+    8.2,
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Crossing",
+    2190828
+   ],
+   [
+    8.0,
+    "OAI.Probability.Perceptron.Variational.CovarianceMatrix",
+    6970256
+   ],
+   [
+    8.0,
+    "OAI.NumberTheory.Transcendence.Arith.Artin.BrauerRelative",
+    2160260
+   ]
+  ],
+  "modules_with_compiler_output": 2
+ },
+ "extra": {
+  "states": {
+   "reused": 16341,
+   "built": 19
+  },
+  "finished_line": "FINISHED modules=16360 ok=16360 failed_or_skipped=0 wall=29s",
+  "sum_module_wall_s": 52,
+  "sum_module_cpu_s": 64,
+  "max_module_rss_kb": [
+   2443608,
+   "OAI.NumberTheory.ShaAV"
+  ],
+  "slowest": [
+   [
+    7.4,
+    "OAI.NumberTheory.ShaAV.Statement.Selmer",
+    2293068
+   ],
+   [
+    5.2,
+    "OAI.NumberTheory.ShaAV.Selmer.Finite",
+    2311232
+   ],
+   [
+    3.5,
+    "OAI.NumberTheory.ShaAV.Selmer.Algebra",
+    1603720
+   ],
+   [
+    3.3,
+    "OAI.NumberTheory.ShaAV.Pow.InfKernel",
+    1994524
+   ],
+   [
+    3.3,
+    "OAI.NumberTheory.ShaAV.Pow.Etale",
+    1964328
+   ],
+   [
+    3.2,
+    "OAI.NumberTheory.ShaAV.Selmer.Infinite",
+    2291268
+   ],
+   [
+    3.0,
+    "OAI.NumberTheory.ShaAV.Analytic.Complex",
+    2070188
+   ],
+   [
+    2.9,
+    "OAI.NumberTheory.ShaAV.Selmer.Galois",
+    2297340
+   ],
+   [
+    2.1,
+    "OAI.NumberTheory.ShaAV.Descent.Place",
+    2277116
+   ],
+   [
+    2.0,
+    "OAI.NumberTheory.ShaAV.Statement.SelmerAlgebra",
+    1456500
+   ]
+  ],
+  "modules_with_compiler_output": 4
+ },
+ "host": {
+  "cpus": 30,
+  "mem_total_kb": 232955544,
+  "workers": 26,
+  "threads_per_worker": 2
+ }
+}

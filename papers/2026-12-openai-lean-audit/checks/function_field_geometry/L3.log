@@ -1,0 +1,3 @@
+'OAI.ArithmeticGeometry.FunctionField.audit_pull_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_pull_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

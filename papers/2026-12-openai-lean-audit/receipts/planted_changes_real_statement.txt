@@ -1,0 +1,28 @@
+=== Control   planted: nothing (control)   ->   
+compile exit=0
+mismatches 0
+=== ExponentSign   planted: (B.q : ℝ) ^ V.χ *   ->   (B.q : ℝ) ^ (-V.χ) *
+compile exit=0
+mismatches 1
+   MISMATCH OAI.ArithmeticGeometry.FunctionField.formula: #[type differs only in binder names or annotations, VALUE DIFFERS]
+=== FieldDropped   planted:   high (i : ℕ) : 1 < i → dim i = 0
+   ->   -
+compile exit=0
+mismatches 1
+   MISMATCH OAI.ArithmeticGeometry.FunctionField.VolumeData.mk: #[TYPE DIFFERS, numFields differs]
+=== FieldWeakened   planted: dim : Order.krullDim X = 1   ->   dim : Order.krullDim X ≤ 1
+compile exit=0
+mismatches 1
+   MISMATCH OAI.ArithmeticGeometry.FunctionField.Curve.mk: #[TYPE DIFFERS]
+=== InstanceChanged   planted:   [finite : Finite k]   ->     [finite : Nonempty k]
+compile exit=0
+mismatches 1
+   MISMATCH OAI.ArithmeticGeometry.FunctionField.Curve.mk: #[TYPE DIFFERS]
+=== LimitChanged   planted: Tendsto (fun n => m.height d (s n) / (n : ℝ)^2)   ->   Tendsto (fun n => m.height d (s n) / (n : ℝ))
+compile exit=0
+mismatches 1
+   MISMATCH OAI.ArithmeticGeometry.FunctionField.NT.mk: #[TYPE DIFFERS]
+=== ClauseDropped   planted:             c ≠ 0 ∧ Tendsto   ->               Tendsto
+compile exit=0
+mismatches 1
+   ROOT STATEMENT DIFFERS: OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer

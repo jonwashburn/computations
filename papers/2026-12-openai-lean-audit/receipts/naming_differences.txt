@@ -1,0 +1,73 @@
+== BSD
+difference kinds: [(binder name, 11)]
+differences that are not between two hidden names: 0; declarations where the listing was cut off: 0
+  WeierstrassCurve.Affine.Rat.weakBSD: binder name: inst._@.ComparatorChallenges.BSD.4152536481._hygCtx._hyg.6 vs inst._@.OAI.NumberTheory.BSD.WeakBSD.4152536481._hygCtx._hyg.6
+  WeierstrassCurve.Affine.NumberField.WeakBSD: binder name: inst._@.ComparatorChallenges.BSD.2841033494._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.BSD.WeakBSD.2841033494._hygCtx._hyg.3
+  WeierstrassCurve.Affine.NumberField.WeakBSD: binder name: inst._@.ComparatorChallenges.BSD.2841033494._hygCtx._hyg.6 vs inst._@.OAI.NumberTheory.BSD.WeakBSD.2841033494._hygCtx._hyg.6
+  WeierstrassCurve.Affine.NumberField.WeakBSD: binder name: inst._@.ComparatorChallenges.BSD.2841033494._hygCtx._hyg.9 vs inst._@.OAI.NumberTheory.BSD.WeakBSD.2841033494._hygCtx._hyg.9
+  HasseWeil.HasMeromorphicContinuation: binder name: inst._@.ComparatorChallenges.BSD.1801749513._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.BSD.WeakBSD.1801749513._hygCtx._hyg.3
+  HasseWeil.HasMeromorphicContinuation: binder name: inst._@.ComparatorChallenges.BSD.1801749513._hygCtx._hyg.6 vs inst._@.OAI.NumberTheory.BSD.WeakBSD.1801749513._hygCtx._hyg.6
+== ShaFiniteness
+difference kinds: [(let name, 5), (binder name, 29)]
+differences that are not between two hidden names: 0; declarations where the listing was cut off: 0
+  WeierstrassCurve.Affine.Rat.finite_tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaFiniteness.77022131._hygCtx._hyg.12 vs inst._@.OAI.NumberTheory.ShaFiniteness.Comparator.77022131._hygCtx._hyg.16
+  WeierstrassCurve.Affine.galoisRepresentation: binder name: inst._@.ComparatorChallenges.ShaFiniteness.2152745692._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaFiniteness.Comparator.2152745692._hygCtx._hyg.3
+  WeierstrassCurve.Affine.galoisRepresentation: let name: __spread.0._@.ComparatorChallenges.ShaFiniteness.2152745692._hygCtx._hyg.32 vs __spread.0._@.OAI.NumberTheory.ShaFiniteness.Comparator.2152745692._hygCtx._hyg.32
+  WeierstrassCurve.Affine.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaFiniteness.885204484._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaFiniteness.Comparator.885204483._hygCtx._hyg.3
+  WeierstrassCurve.Affine.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaFiniteness.885204484._hygCtx._hyg.8 vs inst._@.OAI.NumberTheory.ShaFiniteness.Comparator.885204483._hygCtx._hyg.8
+  WeierstrassCurve.Affine.instTopologicalSpacePointAlgebraicClosureBaseChange_comparatorChallenges: binder name: inst._@.ComparatorChallenges.ShaFiniteness.1133600708._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaFiniteness.Comparator.1133600708._hygCtx._hyg.3
+  ContinuousCohomology.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaFiniteness.885204483._hygCtx._hyg.4 vs inst._@.OAI.NumberTheory.ShaCohomology.885204483._hygCtx._hyg.4
+  ContinuousCohomology.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaFiniteness.885204483._hygCtx._hyg.10 vs inst._@.OAI.NumberTheory.ShaCohomology.885204483._hygCtx._hyg.10
+  ContinuousCohomology.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaFiniteness.885204483._hygCtx._hyg.19 vs inst._@.OAI.NumberTheory.ShaCohomology.885204483._hygCtx._hyg.19
+  WeierstrassCurve.Affine.instDiscreteTopologyPointAlgebraicClosureBaseChange_comparatorChallenges: binder name: inst._@.ComparatorChallenges.ShaFiniteness.1213642581._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaFiniteness.Comparator.1213642581._hygCtx._hyg.3
+== ShaAV
+difference kinds: [(let name, 5), (binder name, 82)]
+differences that are not between two hidden names: 0; declarations where the listing was cut off: 0
+  SAV.AbVar.finite_tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaAV.77022131._hygCtx._hyg.25 vs inst._@.OAI.NumberTheory.ShaAV.Comparator.77022131._hygCtx._hyg.12
+  SAV.AbVar.finite_tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaAV.77022131._hygCtx._hyg.28 vs inst._@.OAI.NumberTheory.ShaAV.Comparator.77022131._hygCtx._hyg.15
+  SAV.AbVar: binder name: inst._@.ComparatorChallenges.ShaAV.880973534._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.880973534._hygCtx._hyg.3
+  SAV.AbVar.galoisRepresentation: binder name: inst._@.ComparatorChallenges.ShaAV.2152745692._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaAV.Comparator.2152745692._hygCtx._hyg.3
+  SAV.AbVar.galoisRepresentation: let name: __spread.0._@.ComparatorChallenges.ShaAV.2152745692._hygCtx._hyg.48 vs __spread.0._@.OAI.NumberTheory.ShaAV.Comparator.2152745692._hygCtx._hyg.32
+  SAV.AbVar.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaAV.885204484._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaAV.Comparator.885204483._hygCtx._hyg.3
+  SAV.AbVar.tateShafarevich: binder name: inst._@.ComparatorChallenges.ShaAV.885204484._hygCtx._hyg.24 vs inst._@.OAI.NumberTheory.ShaAV.Comparator.885204483._hygCtx._hyg.8
+  SAV.AbVar.Point: binder name: inst._@.ComparatorChallenges.ShaAV.3975287336._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.3975287336._hygCtx._hyg.3
+  SAV.AbVar.Point: binder name: inst._@.ComparatorChallenges.ShaAV.3975287336._hygCtx._hyg.25 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.3975287336._hygCtx._hyg.33
+  SAV.AbVar.Point: binder name: inst._@.ComparatorChallenges.ShaAV.3975287336._hygCtx._hyg.28 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.3975287336._hygCtx._hyg.36
+  SAV.AbVar.instAddCommGroupPoint: binder name: inst._@.ComparatorChallenges.ShaAV.202846370._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.202846370._hygCtx._hyg.3
+  SAV.AbVar.instAddCommGroupPoint: binder name: inst._@.ComparatorChallenges.ShaAV.202846370._hygCtx._hyg.8 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.202846370._hygCtx._hyg.9
+  SAV.AbVar.instAddCommGroupPoint: binder name: inst._@.ComparatorChallenges.ShaAV.202846370._hygCtx._hyg.11 vs inst._@.OAI.NumberTheory.ShaAV.Statement.AbVar.202846370._hygCtx._hyg.12
+  SAV.AbVar.instTopologicalSpacePointAlgebraicClosure: binder name: inst._@.ComparatorChallenges.ShaAV.3953463491._hygCtx._hyg.3 vs inst._@.OAI.NumberTheory.ShaAV.Comparator.3953463491._hygCtx._hyg.3
+== TateDivisorsSurface
+difference kinds: [(binder name, 114)]
+differences that are not between two hidden names: 0; declarations where the listing was cut off: 0
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.45 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.15
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.61 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.31
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.64 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.34
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.77 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.47
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.93 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.63
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.96 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.66
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.4108307148._hygCtx._hyg.100 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.4108307148._hygCtx._hyg.70
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.45 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.15
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.61 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.31
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.64 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.34
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.77 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.47
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.93 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.63
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.96 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.66
+  OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: binder name: inst._@.ComparatorChallenges.TateDivisorsSurface.366760551._hygCtx._hyg.100 vs inst._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.366760551._hygCtx._hyg.70
+== FunctionFieldBSD
+difference kinds: [(binder name, 303)]
+differences that are not between two hidden names: 0; declarations where the listing was cut off: 0
+  OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer: binder name: x._@.ComparatorChallenges.FunctionFieldBSD.1683468432._hygCtx._hyg.35 vs x._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.1683468432._hygCtx._hyg.28
+  OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer: binder name: x._@.ComparatorChallenges.FunctionFieldBSD.1683468432._hygCtx._hyg.47 vs x._@.OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator.1683468432._hygCtx._hyg.40
+  OAI.ArithmeticGeometry.FunctionField.AllPrimes: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.2046850015._hygCtx._hyg.19 vs inst._@.OAI.ArithmeticGeometry.FunctionField.LFunction.2046850015._hygCtx._hyg.19
+  OAI.ArithmeticGeometry.FunctionField.Curve.Completions: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.2583695876._hygCtx._hyg.7 vs inst._@.OAI.ArithmeticGeometry.FunctionField.Curve.2583695876._hygCtx._hyg.7
+  OAI.ArithmeticGeometry.FunctionField.Curve.canonical: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.2626660948._hygCtx._hyg.3 vs inst._@.OAI.ArithmeticGeometry.FunctionField.Curve.2626660948._hygCtx._hyg.3
+  OAI.ArithmeticGeometry.FunctionField.Curve.canonical: binder name: x._@.ComparatorChallenges.FunctionFieldBSD.2626660948._hygCtx._hyg.23 vs x._@.OAI.ArithmeticGeometry.FunctionField.Curve.2626660948._hygCtx._hyg.23
+  OAI.ArithmeticGeometry.FunctionField.Curve.Degrees: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.947489597._hygCtx._hyg.6 vs inst._@.OAI.ArithmeticGeometry.FunctionField.Curve.947489597._hygCtx._hyg.6
+  OAI.ArithmeticGeometry.FunctionField.Curve.Place.Setup: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.3281359634._hygCtx._hyg.23 vs inst._@.OAI.ArithmeticGeometry.FunctionField.LFunction.3281359634._hygCtx._hyg.23
+  OAI.ArithmeticGeometry.FunctionField.Curve.Place.Setup: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.3281359634._hygCtx._hyg.25 vs inst._@.OAI.ArithmeticGeometry.FunctionField.LFunction.3281359634._hygCtx._hyg.25
+  OAI.ArithmeticGeometry.FunctionField.AV: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.1581516546._hygCtx._hyg.3 vs inst._@.OAI.ArithmeticGeometry.FunctionField.NeronTateHeight.1581516546._hygCtx._hyg.3
+  OAI.ArithmeticGeometry.FunctionField.Restrictions: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.1386202672._hygCtx._hyg.10 vs inst._@.OAI.ArithmeticGeometry.FunctionField.BirchSwinnertonDyer.1386202672._hygCtx._hyg.10
+  OAI.ArithmeticGeometry.FunctionField.Restrictions: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.1386202672._hygCtx._hyg.12 vs inst._@.OAI.ArithmeticGeometry.FunctionField.BirchSwinnertonDyer.1386202672._hygCtx._hyg.12
+  OAI.ArithmeticGeometry.FunctionField.Neron: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.1305265921._hygCtx._hyg.6 vs inst._@.OAI.ArithmeticGeometry.FunctionField.NeronModel.1305265921._hygCtx._hyg.6
+  OAI.ArithmeticGeometry.FunctionField.VolumeData: binder name: inst._@.ComparatorChallenges.FunctionFieldBSD.3078712966._hygCtx._hyg.8 vs inst._@.OAI.ArithmeticGeometry.FunctionField.NeronModel.3078712966._hygCtx._hyg.8

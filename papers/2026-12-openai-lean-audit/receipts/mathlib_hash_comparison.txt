@@ -1,0 +1,5 @@
+compiled files used 26757 fresh 26742 in both 26742 identical 26742 different 0
+only in used 15 (files left by unrelated work, names omitted)
+only in fresh 0 []
+different: []
+source files of the audited libraries that import one of these modules: 0

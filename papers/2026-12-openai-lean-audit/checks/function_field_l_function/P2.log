@@ -1,0 +1,84 @@
+'Audit386.lie_sections_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.lie_sections_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.lie_restriction_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.lie_no_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.represented_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.restriction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit386.mem_sha_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / meromorphicOrderAt / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / meromorphicOrderAt / closed arg 1: @DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / meromorphicOrderAt / closed arg 2: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / meromorphicOrderAt / closed arg 3: Complex.instNormedAddCommGroup
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / meromorphicOrderAt / closed arg 4: @NonUnitalCStarAlgebra.toNormedSpace Complex
+  (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+    (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / meromorphicOrderAt / closed arg 6: @OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Meromorphic / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Meromorphic / closed arg 1: @DenselyNormedField.toNontriviallyNormedField Complex Complex.instDenselyNormedField
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Meromorphic / closed arg 2: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Meromorphic / closed arg 3: Complex.instNormedAddCommGroup
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Meromorphic / closed arg 4: @NonUnitalCStarAlgebra.toNormedSpace Complex
+  (@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra Complex
+    (@CommCStarAlgebra.toNonUnitalCommCStarAlgebra Complex instCommCStarAlgebraComplex))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Filter.Tendsto / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Filter.Tendsto / closed arg 1: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Filter.Tendsto / closed arg 3: @nhdsWithin Complex
+  (@UniformSpace.toTopologicalSpace Complex
+    (@PseudoMetricSpace.toUniformSpace Complex
+      (@SeminormedRing.toPseudoMetricSpace Complex
+        (@SeminormedCommRing.toSeminormedRing Complex
+          (@NormedCommRing.toSeminormedCommRing Complex
+            (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex))))))
+  (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))
+  (@compl (Set Complex) (@Set.instCompl Complex)
+    (@singleton Complex (Set Complex) (@Set.instSingletonSet Complex)
+      (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne))))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / nhdsWithin / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / nhdsWithin / closed arg 1: @UniformSpace.toTopologicalSpace Complex
+  (@PseudoMetricSpace.toUniformSpace Complex
+    (@SeminormedRing.toPseudoMetricSpace Complex
+      (@SeminormedCommRing.toSeminormedRing Complex
+        (@NormedCommRing.toSeminormedCommRing Complex
+          (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / nhdsWithin / closed arg 2: @OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / nhdsWithin / closed arg 3: @compl (Set Complex) (@Set.instCompl Complex)
+  (@singleton Complex (Set Complex) (@Set.instSingletonSet Complex)
+    (@OfNat.ofNat Complex (nat_lit 1) (@One.toOfNat1 Complex Complex.instOne)))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / nhds / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / nhds / closed arg 1: @UniformSpace.toTopologicalSpace Complex
+  (@PseudoMetricSpace.toUniformSpace Complex
+    (@SeminormedRing.toPseudoMetricSpace Complex
+      (@SeminormedCommRing.toSeminormedRing Complex
+        (@NormedCommRing.toSeminormedCommRing Complex
+          (@CommCStarAlgebra.toNormedCommRing Complex instCommCStarAlgebraComplex)))))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Module.Finite / closed arg 0: Int
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Module.Finite / closed arg 2: Int.instSemiring
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer: Module.finrank not found
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HDiv.hDiv / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HDiv.hDiv / closed arg 1: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HDiv.hDiv / closed arg 2: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HDiv.hDiv / closed arg 3: @instHDiv Complex (@DivInvMonoid.toDiv Complex Complex.instDivInvMonoid)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HPow.hPow / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HPow.hPow / closed arg 1: Nat
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HPow.hPow / closed arg 2: Complex
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / HPow.hPow / closed arg 3: @instHPow Complex Nat (@NPow.toPow Complex (@Monoid.toNPow Complex (@Semiring.toMonoid Complex Complex.instSemiring)))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Nat.cast / closed arg 0: WithTop Int
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer / Nat.cast / closed arg 1: @WithTop.natCast Int instNatCastInt
+OAI.ArithmeticGeometry.FunctionField.Curve.Place.LocalPolynomial.determinant / Polynomial.map / closed arg 0: Rat
+OAI.ArithmeticGeometry.FunctionField.Curve.Place.LocalPolynomial.determinant / Polynomial.map / closed arg 2: Rat.semiring
+OAI.ArithmeticGeometry.FunctionField.Curve.Place.LocalPolynomial.determinant: algebraMap not found
+OAI.ArithmeticGeometry.FunctionField.Continuation / HasProd / closed arg 0: Complex
+OAI.ArithmeticGeometry.FunctionField.Continuation / HasProd / closed arg 2: @CommRing.toCommMonoid Complex Complex.commRing
+OAI.ArithmeticGeometry.FunctionField.Continuation / HasProd / closed arg 3: @UniformSpace.toTopologicalSpace Complex
+  (@PseudoMetricSpace.toUniformSpace Complex
+    (@SeminormedRing.toPseudoMetricSpace Complex
+      (@SeminormedCommRing.toSeminormedRing Complex
+        (@NormedCommRing.toSeminormedCommRing Complex
+          (@NormedField.toNormedCommRing Complex Complex.instNormedField)))))
+OAI.ArithmeticGeometry.FunctionField.formula / finprod / closed arg 0: Real
+OAI.ArithmeticGeometry.FunctionField.formula / finprod / closed arg 2: Real.instCommMonoid
+OAI.ArithmeticGeometry.FunctionField.formula / HPow.hPow / closed arg 0: Real
+OAI.ArithmeticGeometry.FunctionField.formula / HPow.hPow / closed arg 1: Int
+OAI.ArithmeticGeometry.FunctionField.formula / HPow.hPow / closed arg 2: Real
+OAI.ArithmeticGeometry.FunctionField.formula / HPow.hPow / closed arg 3: @instHPow Real Int (@ZPow.toPow Real (@DivInvMonoid.toZPow Real Real.instDivInvMonoid))
+exit 0

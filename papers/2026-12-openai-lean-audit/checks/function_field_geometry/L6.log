@@ -1,0 +1,7 @@
+'OAI.ArithmeticGeometry.FunctionField.audit_finrank_modTor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_regulator_forces_rank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_ord_at_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_stalk_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

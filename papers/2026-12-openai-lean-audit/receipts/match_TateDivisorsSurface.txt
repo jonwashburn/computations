@@ -1,0 +1,34 @@
+{"summary":
+ {"statement_closure_constants": 531,
+  "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+  "roots":
+  [{"universe_params_equal": true,
+    "type_equal": false,
+    "type_alpha_equivalent": true,
+    "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+    "solution_kind": "thm",
+    "solution_has_value": true,
+    "name":
+    "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+    "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+    "challenge_kind": "thm"},
+   {"universe_params_equal": true,
+    "type_equal": false,
+    "type_alpha_equivalent": true,
+    "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+    "solution_kind": "thm",
+    "solution_has_value": true,
+    "name":
+    "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+    "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+    "challenge_kind": "thm"}],
+  "problems":
+  ["root OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: statement differs in binder names or annotations only",
+   "root OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: statement differs in binder names or annotations only"],
+  "mismatches": 0,
+  "library_constants_reached": 424,
+  "identical": 66,
+  "differ_in_binder_names_or_annotations_only": 41,
+  "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+  "challenge_defined_constants_entered": 107}}
+exit=1

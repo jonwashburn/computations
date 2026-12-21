@@ -1,0 +1,6 @@
+OK ComparatorChallenges.BSD 5
+OK ComparatorChallenges.FunctionFieldBSD 528
+OK ComparatorChallenges.ShaAV 42
+OK ComparatorChallenges.ShaFiniteness 18
+OK ComparatorChallenges.TateDivisorsSurface 240
+OK ValuedFieldTheory.Valuation.DiscreteValuationField.AdicPower 14

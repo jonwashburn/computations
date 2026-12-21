@@ -1,0 +1,50 @@
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer : ∃ P T,
+  ∀ (B : OAI.ArithmeticGeometry.FunctionField.Curve),
+    ∃ (x : B.Good),
+      ∃ x_1 d,
+        (∀ (v : B.Place), v.Setup) ∧
+          ∀ (A : OAI.ArithmeticGeometry.FunctionField.AV (OAI.ArithmeticGeometry.FunctionField.Curve.K B)),
+            ∃ R V,
+              Finite ↥(OAI.ArithmeticGeometry.FunctionField.Sha A R) ∧
+                Module.Finite ℤ A.points ∧
+                  Finite ↥A.tor ∧
+                    (∃ D F, OAI.ArithmeticGeometry.FunctionField.Dual P A D F) ∧
+                      (∀ (D : OAI.ArithmeticGeometry.FunctionField.AV (OAI.ArithmeticGeometry.FunctionField.Curve.K B))
+                          (F : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left),
+                          OAI.ArithmeticGeometry.FunctionField.Dual P A D F →
+                            A.rank = D.rank ∧
+                              (∃! h, OAI.ArithmeticGeometry.FunctionField.NT d A D F h) ∧
+                                ∀ (h : A.points →+ D.points →+ ℝ),
+                                  OAI.ArithmeticGeometry.FunctionField.NT d A D F h →
+                                    ∃! reg, OAI.ArithmeticGeometry.FunctionField.Regulator A D h reg) ∧
+                        Nonempty (OAI.ArithmeticGeometry.FunctionField.Neron A) ∧
+                          (∃! pol, OAI.ArithmeticGeometry.FunctionField.LocalPolynomials T A pol) ∧
+                            (∀ (pol : B.Place → Polynomial ℚ),
+                                OAI.ArithmeticGeometry.FunctionField.LocalPolynomials T A pol →
+                                  ∃ num den, OAI.ArithmeticGeometry.FunctionField.Continuation pol num den) ∧
+                              ∀
+                                (D :
+                                  OAI.ArithmeticGeometry.FunctionField.AV
+                                    (OAI.ArithmeticGeometry.FunctionField.Curve.K B))
+                                (F : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left),
+                                OAI.ArithmeticGeometry.FunctionField.Dual P A D F →
+                                  ∀ (h : A.points →+ D.points →+ ℝ),
+                                    OAI.ArithmeticGeometry.FunctionField.NT d A D F h →
+                                      ∀ (reg : ℝ),
+                                        OAI.ArithmeticGeometry.FunctionField.Regulator A D h reg →
+                                          ∀ (pol : B.Place → Polynomial ℚ),
+                                            OAI.ArithmeticGeometry.FunctionField.LocalPolynomials T A pol →
+                                              ∀ (num den : Polynomial ℚ),
+                                                OAI.ArithmeticGeometry.FunctionField.Continuation pol num den →
+                                                  ∀ (M : OAI.ArithmeticGeometry.FunctionField.Neron A),
+                                                    have f := OAI.ArithmeticGeometry.FunctionField.L B num den;
+                                                    have c :=
+                                                      ↑(OAI.ArithmeticGeometry.FunctionField.formula A R D reg M (V M));
+                                                    Meromorphic f ∧
+                                                      meromorphicOrderAt f 1 = ↑A.rank ∧
+                                                        c ≠ 0 ∧
+                                                          Filter.Tendsto (fun s => f s / (s - 1) ^ A.rank)
+                                                            (nhdsWithin 1 {1}ᶜ) (nhds c)
+'OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

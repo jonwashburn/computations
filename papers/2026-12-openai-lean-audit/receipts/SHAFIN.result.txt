@@ -1,0 +1,1 @@
+OK roots=OAI.NumberTheory.ShaFiniteness.Comparator,OAI.NumberTheory.ShaFiniteness audited_modules=4946 constants_replayed=152362 kernel_ms=2321338

@@ -1,0 +1,51 @@
+Pin2.lean:23:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Pin2.lean:55:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Pin2.lean:75:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Pin2.lean:76:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Pin2.lean:84:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Pin2.lean:86:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Pin2.lean:84:18: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Pin2.lean:86:16: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Audit.invImage_star_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sheaf_mono_app_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.invImage_constant_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_coeff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_coeff_zero_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.gmSectionsIso_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

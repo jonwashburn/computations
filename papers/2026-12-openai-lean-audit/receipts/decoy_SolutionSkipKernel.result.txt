@@ -1,0 +1,1 @@
+FAIL roots=Decoy.SolutionSkipKernel audited_modules=1 constants=3 error=while replaying declaration 'Decoy.bogus': (kernel) declaration type mismatch, 'Decoy.bogus' has type   True but it is expected to have type   False

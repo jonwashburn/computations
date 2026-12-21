@@ -1,0 +1,10 @@
+'OAI.ArithmeticGeometry.FunctionField.audit_regulator_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.auditTrivialAV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_family0_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_trivial_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0

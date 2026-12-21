@@ -1,0 +1,15 @@
+{
+  "_comment": "Transcribed from lean/lakefile.lean at openai/math 25d68c071b4859f800ddbe07a3d51f37830104d2 (package leanOptions; lean_lib OAI.NumberTheory.BSD.RADCOM and OAI.NumberTheory.BSD.RADCOM.Chase leanOptions) and from lakefile.toml of n-yamaguchi-0729/ClassFieldTheory at 2eb22d6485af45f29c5219de6c49f196a61c4f49 (package leanOptions). Lake resolves a module to the last declared library that claims it (Lake/Config/Module.lean, Package.findModule?), so every module under OAI.NumberTheory.BSD.RADCOM gets the two extra options. Not replicated: precompileModules := true on the nine OAI.NumberTheory.BSD.RADCOM.Chase modules (their tactic code runs in the interpreter here).",
+  "trees": [
+    {"prefixes": ["OAI", "ComparatorChallenges"], "src_root": "/src",
+     "options": ["-DautoImplicit=false"]},
+    {"prefixes": ["ValuedFieldTheory", "ClassFieldTheory", "GaloisCohomology", "ProCGroups"],
+     "src_root": "/cft/Lean4",
+     "options": ["-Dpp.unicode.fun=true", "-DrelaxedAutoImplicit=false"]}
+  ],
+  "extra_options": [
+    {"prefix": "OAI.NumberTheory.BSD.RADCOM",
+     "options": ["-Dbackward.isDefEq.respectTransparency=false",
+                 "-Dbackward.inferInstanceAs.wrap.reuseSubInstances=false"]}
+  ]
+}

@@ -1,0 +1,26 @@
+Facts.lean:20:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Facts.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Audit.order_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.geometric_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.quiver_instances_defeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.krullDim_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.krullDim_orderDual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fixed_points_inverse' depends on axioms: [propext, Quot.sound]
+'Audit.restatedQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.restatedZ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.krullDim_eq_topological' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

@@ -1,0 +1,38 @@
+declarations 657908 malformed 0 modules 20751 of 20799
+by safety {'safe': 657229, 'partial': 679}
+not safe, by kind {('partial', 'def'): 679}
+not safe, by top folders [('OAI.NumberTheory.RankCircuits', 190), ('OAI.NumberTheory.Transcendence', 156), ('OAI.NumberTheory.BSD', 135), ('OAI.NumberTheory.HeckeWeil', 86), ('OAI.NumberTheory.EllipticRank', 46), ('OAI.Probability.Perceptron', 29), ('OAI.NumberTheory.ShaFiniteness', 17), ('OAI.NumberTheory.ExtendedRiemannHypothesis', 9)]
+safe declarations 657229 distinct names 653222 names in more than one module 2721 copies of those 6728
+duplicated, by kinds [(('thm',), 2272), (('def',), 371), (('ctor',), 26), (('induct',), 26), (('rec',), 26)]
+duplicated names whose copies differ in type hash 0  in value hash 27
+where {'statement file and library': 703, 'library only': 2018}
+library-only by last name part [('eq_', 1528), ('congr_simp', 471), ('eq_def', 14), ('else_eq', 4), ('instCountableSubtypeQuaternionRealMemQFieldQRat', 1)]
+names whose copies differ in value hash (a copy per module):
+   OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer | thm | ComparatorChallenges.FunctionFieldBSD, OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator
+   OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface | thm | ComparatorChallenges.TateDivisorsSurface, OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator
+   OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral | thm | ComparatorChallenges.TateDivisorsSurface, OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator
+   OAI.NumberTheory.ABC.abc | thm | ComparatorChallenges.ClassicalABC, OAI.NumberTheory.ABC.Main
+   OAI.NumberTheory.ABC.abc.variants.lt_constant_mul | thm | ComparatorChallenges.ClassicalABC, OAI.NumberTheory.ABC.Main
+   OAI.NumberTheory.ABC.abc.variants.quality | thm | ComparatorChallenges.ClassicalABC, OAI.NumberTheory.ABC.Main
+   OAI.NumberTheory.BSD.RADCOM.C02.Broadcast.cost.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Drop.Shadow, OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Raise.Loss
+   OAI.NumberTheory.BSD.RADCOM.C02.Broadcast.run.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Drop.Shadow, OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Raise.Loss, OAI.NumberTheory.BSD.RADCOM.C02.Sync.Vocal
+   OAI.NumberTheory.BSD.RADCOM.C02.Cue.run.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Drop.Shadow, OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Garden, OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Raise.Loss, OAI.NumberTheory.BSD.RADCOM.C02.Sync.Song
+   OAI.NumberTheory.BSD.RADCOM.C06.PP.Rep.obj.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C06.PP.Basic, OAI.NumberTheory.BSD.RADCOM.C06.Transfer.Generate
+   OAI.NumberTheory.BSD.RADCOM.Moment.cube.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C02.Moment.Cube, OAI.NumberTheory.BSD.RADCOM.C02.Print.PaintDistance
+   OAI.NumberTheory.BSD.RADCOM.Stamp.Book.cube.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C02.Print.PaintDistance, OAI.NumberTheory.BSD.RADCOM.C02.Sep.Leaf
+   OAI.NumberTheory.BSD.RADCOM.instCountableSubtypeQuaternionRealMemQFieldQRat | thm | OAI.NumberTheory.BSD.RADCOM.EC.Tower.Countable, OAI.NumberTheory.BSD.RADCOM.HMat.Countable
+   OAI.NumberTheory.ERH.extended_riemann_hypothesis | thm | ComparatorChallenges.ExtendedRiemannHypothesis, OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+   OAI.NumberTheory.EllipticRank.ANG.trim.eq_def | thm | OAI.NumberTheory.EllipticRank.ANG.Algebra, OAI.NumberTheory.EllipticRank.ANG.Perm
+   OAI.NumberTheory.EllipticRank.LEX.Env.fast.eq_def | thm | OAI.NumberTheory.EllipticRank.ANG.May, OAI.NumberTheory.EllipticRank.LEX.Fast
+   OAI.NumberTheory.EllipticRank.LEX.Env.tapsAt.eq_def | thm | OAI.NumberTheory.EllipticRank.ANG.Spill.Recede, OAI.NumberTheory.EllipticRank.LEX.Relabel, OAI.NumberTheory.EllipticRank.LEX.Thaw
+   OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Expr.deg.eq_def | thm | OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Formula.Rep, OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Integer.Estimates, OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Tag.Compare
+   OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Expr.leaves.eq_def | thm | OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Formula.Rep, OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Integer.Realization
+   OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Expr.mass.eq_def | thm | OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Formula.Rep, OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Integer.Estimates
+   OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis | thm | ComparatorChallenges.ExtendedRiemannHypothesis, OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+   OAI.NumberTheory.GRH.generalized_riemann_hypothesis | thm | ComparatorChallenges.ExtendedRiemannHypothesis, OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+   OAI.NumberTheory.HeckeWeil.Flats.Press.Frame.walk.eq_def | thm | OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Probe, OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.ShrinkRoutes
+   OAI.NumberTheory.HeckeWeil.G.powReg.eq_def | thm | OAI.NumberTheory.BSD.RADCOM.C02.Graph.PowerZip, OAI.NumberTheory.BSD.RADCOM.C03.Casting.Grading
+   SAV.AbVar.finite_tateShafarevich | thm | ComparatorChallenges.ShaAV, OAI.NumberTheory.ShaAV.Comparator
+   WeierstrassCurve.Affine.Rat.finite_tateShafarevich | thm | ComparatorChallenges.ShaFiniteness, OAI.NumberTheory.ShaFiniteness.Comparator
+   WeierstrassCurve.Affine.Rat.weakBSD | thm | ComparatorChallenges.BSD, OAI.NumberTheory.BSD.WeakBSD
+modules holding a duplicated name 3125

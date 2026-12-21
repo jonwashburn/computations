@@ -1,0 +1,10 @@
+outside Mathlib and Lean: {'BSD': 320992, 'ShaFiniteness': 100623, 'ShaAV': 104493, 'TateDivisorsSurface': 54689, 'FunctionFieldBSD': 75995, 'ERH': 22664, 'ClassicalABC': 12883}
+three number-field endpoints: 81035
+two Tate-Shafarevich endpoints: 94566
+two function-field files: 54502 ; Tate only: 187
+one of each kind: [5951, 5951, 5983, 5983, 7081, 7143]
+all five: 5951 ; also in the extended Riemann hypothesis: 5950
+share of each closure, percent: {'BSD': 1.9, 'ShaFiniteness': 5.9, 'ShaAV': 5.7, 'TateDivisorsSurface': 10.9, 'FunctionFieldBSD': 7.8}
+core by folder: [('OAI.NumberTheory.Transcendence.Tensor', 4789), ('OAI.NumberTheory.Transcendence.Shared', 669), ('OAI.NumberTheory.Transcendence.Schanuel', 492), ('OAI.NumberTheory.Transcendence.Basic', 1)]
+NoCrossing {'BSD': True, 'ShaFiniteness': True, 'ShaAV': True, 'TateDivisorsSurface': False, 'FunctionFieldBSD': False, 'ERH': True, 'ClassicalABC': True}
+CrossingRule {'BSD': True, 'ShaFiniteness': True, 'ShaAV': True, 'TateDivisorsSurface': False, 'FunctionFieldBSD': False, 'ERH': True, 'ClassicalABC': True}

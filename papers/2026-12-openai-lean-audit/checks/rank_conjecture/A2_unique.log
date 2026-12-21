@@ -1,0 +1,8 @@
+'Audit.order_unique_of_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.continuation_order_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weakBSD_iff_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.natCast_withTop_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.natCast_withTop_int_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.witness_order_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.not_weakBSD_of_LSeries_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.summable_of_weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]

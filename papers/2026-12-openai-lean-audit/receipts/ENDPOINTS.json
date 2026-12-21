@@ -1,0 +1,3022 @@
+{
+ "BSD": {
+  "axioms_printout": [
+   "'WeierstrassCurve.Affine.Rat.weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 4,
+   "challenge_module": "ComparatorChallenges.BSD",
+   "differ_in_binder_names_or_annotations_only": 2,
+   "identical": 2,
+   "library_constants_reached": 56,
+   "mismatches": 0,
+   "problems": [
+    "root WeierstrassCurve.Affine.Rat.weakBSD: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.BSD",
+     "name": "WeierstrassCurve.Affine.Rat.weakBSD",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.BSD.WeakBSD",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.NumberTheory.BSD.WeakBSD",
+   "statement_closure_constants": 60
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Quot.sound",
+     "Classical.choice"
+    ],
+    "closure_constants": 470764,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 233,
+     "Init": 9066,
+     "Lean": 1,
+     "Mathlib": 140462,
+     "Std": 7
+    },
+    "internal_constants": 320992,
+    "internal_modules_with_a_closure_constant": 14388,
+    "internal_theorems": 243372,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 214784,
+    "missing_roots": [],
+    "roots": [
+     "WeierstrassCurve.Affine.Rat.weakBSD"
+    ]
+   },
+   "import_cone_modules": 14694,
+   "internal_modules_with_a_closure_constant": 14388,
+   "closure_modules_outside_import_cone_list": [],
+   "import_cone_modules_with_no_closure_constant": 306,
+   "lines_in_unused_modules": 48477,
+   "lines_in_cone": 2088968,
+   "internal_constants_by_kind": {
+    "thm": 243372,
+    "def": 58306,
+    "ctor": 9536,
+    "inductive": 8991,
+    "rec": 752,
+    "opaque": 35
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.impossible"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule._proof_1"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule"
+    ]
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 45,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasSeparator.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.TransferLaws.assemblyStep"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 215,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.good",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Between",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "OAI.NumberTheory.RankCircuits.Modular.MPrice.d",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 200,
+    "first": [
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Crossing",
+     "OAI.NumberTheory.RankCircuits.Butterfly.Rig.Crossing.agree",
+     "OAI.NumberTheory.RankCircuits.Butterfly.Rig.Crossing",
+     "OAI.NumberTheory.RankCircuits.Butterfly.Rig.Crossing.mk",
+     "OAI.NumberTheory.RankCircuits.Butterfly.Rig.Crossing.swap"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "_private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq",
+     "OAI.NumberTheory.RankCircuits.LT.modularity",
+     "OAI.NumberTheory.RankCircuits.XL.Assembly.modularity_of_might",
+     "OAI.NumberTheory.RankCircuits.XL.Assembly.combine",
+     "OAI.NumberTheory.RankCircuits.XL.Assembly.instJumpOfTW",
+     "OAI.NumberTheory.RankCircuits.XL.Assembly.instStandardOfTW",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.standard",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Cube.iff_light",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Cube.edge",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Calendar.Lit.edge",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Crossing"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 1,
+    "first": [
+     "OAI.NumberTheory.RankCircuits.PF.Chart.ColdPrice"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Apex.hospitality",
+     "OAI.NumberTheory.EllipticRank.Apex.from_scene",
+     "OAI.NumberTheory.RankCircuits.PF.exists_formula",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.moment",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.germ_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.F_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.limit_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.diff_ev",
+     "OAI.NumberTheory.RankCircuits.PF.book_difference",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.interior",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.surface",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.relay_stock",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.ColdPrice"
+    ]
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 609,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d_pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d_pull"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 492,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment_fraction",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion.PlusStates"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 11,
+    "first": [
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.TensorPrice.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.quoteVal_isRates",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.TensorPrice.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.quoteVal",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.TensorPrice.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.toRates._proof_1",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.TensorPrice.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.quoteVal_label",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.TensorPrice.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.quoteVal_point"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.Lower",
+     "OAI.NumberTheory.BSD.RADCOM.Join.LowerShort",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C04.Construction",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C04.PairSupply",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C04.Company",
+     "OAI.NumberTheory.BSD.RADCOM.Join.Tape.Approximation",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C02.FestivalTheorem",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C02.Opening",
+     "OAI.NumberTheory.BSD.RADCOM.Join.CT.ArithmeticAPI",
+     "OAI.NumberTheory.BSD.RADCOM.Join.TPM.Theorem",
+     "OAI.NumberTheory.BSD.RADCOM.Join.TPM.BoardTheorem",
+     "OAI.NumberTheory.BSD.RADCOM.Join.TPM.Parity",
+     "OAI.NumberTheory.BSD.RADCOM.TPM.parity",
+     "_private.OAI.NumberTheory.BSD.RADCOM.C02.TPM.Parity.0.OAI.NumberTheory.BSD.RADCOM.TPM.Sky.morning_eq",
+     "OAI.NumberTheory.BSD.RADCOM.TPM.Ice.gaussian_full",
+     "OAI.NumberTheory.BSD.RADCOM.TPM.Ice.gaussian",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.toRates",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.TensorPrice.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.quoteVal_isRates"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 1023,
+    "first": [
+     "OAI.NumberTheory.RankCircuits.LT.Outer.Cube",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Cube.mix",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Cube.safe",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Cube.iff_light",
+     "OAI.NumberTheory.RankCircuits.XL.Patch.Cube"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "_private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.BSD.lSeries_eq",
+     "OAI.NumberTheory.RankCircuits.LT.modularity",
+     "OAI.NumberTheory.RankCircuits.LT.might",
+     "OAI.NumberTheory.RankCircuits.LT.Outer.doneMight",
+     "OAI.NumberTheory.RankCircuits.LT.Outer.Satellite.tepee",
+     "OAI.NumberTheory.RankCircuits.LT.Outer.Cube"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 54,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.family",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.ρ",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.le_of_slow",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.mk"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.ρ"
+    ]
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 16,
+    "first": [
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.holds",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.of_prerequisites",
+     "_private.OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.0.OAI.NumberTheory.Transcendence.TensorRate.Rates.wid",
+     "_private.OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.0.OAI.NumberTheory.Transcendence.TensorRate.Rates.wid_eq"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.EllipticRank.Upper",
+     "OAI.NumberTheory.EllipticRank.upper",
+     "OAI.NumberTheory.EllipticRank.arithmetic",
+     "OAI.NumberTheory.EllipticRank.production",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.HeckeWeil.Flats.Barrier.instBarrierAPI",
+     "OAI.NumberTheory.HeckeWeil.Flats.Barrier.no_trip",
+     "OAI.NumberTheory.HeckeWeil.T.anchor_exists",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.exactPrice",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.price",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.price._proof_3",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.flat",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.holds"
+    ]
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 1112,
+    "first": [
+     "_private.OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.Price.0.OAI.NumberTheory.BSD.RADCOM.C08.deficitLaw",
+     "_private.OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.Price.0.OAI.NumberTheory.BSD.RADCOM.C08.DeficitLaw.priceSpec",
+     "OAI.NumberTheory.BSD.RADCOM.First.Price",
+     "OAI.NumberTheory.BSD.RADCOM.C09.Energy.Price",
+     "OAI.NumberTheory.BSD.RADCOM.Diag.Pack.Price.Laws"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.weakBSD",
+     "OAI.NumberTheory.BSD.RADCOM.main",
+     "OAI.NumberTheory.BSD.RADCOM.Join.MainStatement",
+     "OAI.NumberTheory.BSD.RADCOM.Join.Lower",
+     "OAI.NumberTheory.BSD.RADCOM.Join.LowerShort",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C08.PhasePriceTheory",
+     "OAI.NumberTheory.BSD.RADCOM.Join.C08.PriceTheory",
+     "OAI.NumberTheory.BSD.RADCOM.C08.priceTheory",
+     "_private.OAI.NumberTheory.BSD.RADCOM.C08.Diagonal.Price.0.OAI.NumberTheory.BSD.RADCOM.C08.deficitLaw"
+    ]
+   }
+  ]
+ },
+ "ShaFiniteness": {
+  "axioms_printout": [
+   "'WeierstrassCurve.Affine.Rat.finite_tateShafarevich' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 17,
+   "challenge_module": "ComparatorChallenges.ShaFiniteness",
+   "differ_in_binder_names_or_annotations_only": 17,
+   "identical": 0,
+   "library_constants_reached": 169,
+   "mismatches": 0,
+   "problems": [
+    "root WeierstrassCurve.Affine.Rat.finite_tateShafarevich: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ShaFiniteness",
+     "name": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ShaFiniteness.Comparator",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.NumberTheory.ShaFiniteness.Comparator",
+   "statement_closure_constants": 186
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_constants": 210076,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 217,
+     "Init": 8586,
+     "Lean": 1,
+     "Mathlib": 100644,
+     "Std": 2
+    },
+    "internal_constants": 100623,
+    "internal_modules_with_a_closure_constant": 4698,
+    "internal_theorems": 73262,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 65997,
+    "missing_roots": [],
+    "roots": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich"
+    ]
+   },
+   "import_cone_modules": 4946,
+   "internal_modules_with_a_closure_constant": 4698,
+   "closure_modules_outside_import_cone_list": [],
+   "import_cone_modules_with_no_closure_constant": 248,
+   "lines_in_unused_modules": 32350,
+   "lines_in_cone": 632242,
+   "internal_constants_by_kind": {
+    "thm": 73262,
+    "def": 22389,
+    "ctor": 2440,
+    "inductive": 2273,
+    "rec": 248,
+    "opaque": 11
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.impossible"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule._proof_1"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule"
+    ]
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 36,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasSeparator.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.TransferLaws.assemblyStep"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 215,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.good",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Between",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "OAI.NumberTheory.RankCircuits.Modular.MPrice.d",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 187,
+    "first": [
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.crossing.match_1_3",
+     "_private.OAI.NumberTheory.EllipticRank.ANG.Crossing.0.OAI.NumberTheory.EllipticRank.ANG.expansion",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross._simp_1_2",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross._simp_1_1"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Assembly.0.OAI.NumberTheory.RankCircuits.Geo.laws",
+     "OAI.NumberTheory.RankCircuits.Geo.crossing",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 1,
+    "first": [
+     "OAI.NumberTheory.RankCircuits.PF.Chart.ColdPrice"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Apex.hospitality",
+     "OAI.NumberTheory.EllipticRank.Apex.from_scene",
+     "OAI.NumberTheory.RankCircuits.PF.exists_formula",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.moment",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.germ_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.F_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.limit_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.diff_ev",
+     "OAI.NumberTheory.RankCircuits.PF.book_difference",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.interior",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.surface",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.relay_stock",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.ColdPrice"
+    ]
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 597,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d_pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d_pull"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 492,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment_fraction",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion.PlusStates"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 504,
+    "first": [
+     "_private.OAI.NumberTheory.ShaFiniteness.Spec.Cube.0.OAI.NumberTheory.ShaFiniteness.Spec.edge_scale",
+     "OAI.NumberTheory.EllipticRank.FW.Cube.absurd",
+     "OAI.NumberTheory.RankCircuits.Sharp.Batch.Cube",
+     "_private.OAI.NumberTheory.ShaFiniteness.Spec.Cube.0.OAI.NumberTheory.ShaFiniteness.Spec.edge_scale._proof_1_1",
+     "_private.OAI.NumberTheory.ShaFiniteness.Spec.Cube.0.OAI.NumberTheory.ShaFiniteness.Spec.edge_scale._proof_1_4"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.reduceToSeed",
+     "OAI.NumberTheory.ShaFiniteness.Spec.supplied",
+     "OAI.NumberTheory.ShaFiniteness.Spec.Timing.input",
+     "OAI.NumberTheory.ShaFiniteness.Spec.scale_bounds",
+     "_private.OAI.NumberTheory.ShaFiniteness.Spec.Cube.0.OAI.NumberTheory.ShaFiniteness.Spec.edge_scale"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 54,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.family",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.ρ",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.le_of_slow",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.mk"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.ρ"
+    ]
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 16,
+    "first": [
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.holds",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.of_prerequisites",
+     "_private.OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.0.OAI.NumberTheory.Transcendence.TensorRate.Rates.wid",
+     "_private.OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.0.OAI.NumberTheory.Transcendence.TensorRate.Rates.wid_eq"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.HeckeWeil.Flats.Barrier.instBarrierAPI",
+     "OAI.NumberTheory.HeckeWeil.Flats.Barrier.no_trip",
+     "OAI.NumberTheory.HeckeWeil.T.anchor_exists",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.exactPrice",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.price",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.price._proof_3",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.flat",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.holds"
+    ]
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 538,
+    "first": [
+     "_private.OAI.NumberTheory.ShaFiniteness.Edge.Price.0.OAI.NumberTheory.ShaFiniteness.Edge.radius._proof_1_1",
+     "_private.OAI.NumberTheory.ShaFiniteness.Edge.Price.0.OAI.NumberTheory.ShaFiniteness.Edge.digit_small._proof_1_1",
+     "_private.OAI.NumberTheory.ShaFiniteness.Edge.Price.0.OAI.NumberTheory.ShaFiniteness.Edge.translate._proof_1_1",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.d_nonneg",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.pull"
+    ],
+    "path": [
+     "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+     "OAI.NumberTheory.ShaFiniteness.main",
+     "OAI.NumberTheory.ShaFiniteness.edgeCollision",
+     "_private.OAI.NumberTheory.ShaFiniteness.Edge.Collision.0.OAI.NumberTheory.ShaFiniteness.Edge.collide",
+     "OAI.NumberTheory.ShaFiniteness.Edge.radius",
+     "_private.OAI.NumberTheory.ShaFiniteness.Edge.Price.0.OAI.NumberTheory.ShaFiniteness.Edge.radius._proof_1_1"
+    ]
+   }
+  ]
+ },
+ "ShaAV": {
+  "axioms_printout": [
+   "'SAV.AbVar.finite_tateShafarevich' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 26,
+   "challenge_module": "ComparatorChallenges.ShaAV",
+   "differ_in_binder_names_or_annotations_only": 26,
+   "identical": 0,
+   "library_constants_reached": 198,
+   "mismatches": 0,
+   "problems": [
+    "root SAV.AbVar.finite_tateShafarevich: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ShaAV",
+     "name": "SAV.AbVar.finite_tateShafarevich",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ShaAV.Comparator",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.NumberTheory.ShaAV.Comparator",
+   "statement_closure_constants": 224
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Quot.sound",
+     "Classical.choice"
+    ],
+    "closure_constants": 224267,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 217,
+     "Init": 8585,
+     "Lean": 1,
+     "Mathlib": 110962,
+     "Std": 6
+    },
+    "internal_constants": 104493,
+    "internal_modules_with_a_closure_constant": 5128,
+    "internal_theorems": 76170,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 68497,
+    "missing_roots": [],
+    "roots": [
+     "SAV.AbVar.finite_tateShafarevich"
+    ]
+   },
+   "import_cone_modules": 5493,
+   "internal_modules_with_a_closure_constant": 5128,
+   "closure_modules_outside_import_cone_list": [],
+   "import_cone_modules_with_no_closure_constant": 365,
+   "lines_in_unused_modules": 50857,
+   "lines_in_cone": 694620,
+   "internal_constants_by_kind": {
+    "thm": 76170,
+    "def": 23088,
+    "ctor": 2573,
+    "inductive": 2405,
+    "rec": 246,
+    "opaque": 11
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.impossible"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule._proof_1"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule"
+    ]
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 36,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasSeparator.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.TransferLaws.assemblyStep"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.hwAssembled",
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 215,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.good",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Between",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "OAI.NumberTheory.RankCircuits.Modular.MPrice.d",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 187,
+    "first": [
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.crossing.match_1_3",
+     "_private.OAI.NumberTheory.EllipticRank.ANG.Crossing.0.OAI.NumberTheory.EllipticRank.ANG.expansion",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross._simp_1_2",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross._simp_1_1"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Assembly.0.OAI.NumberTheory.RankCircuits.Geo.laws",
+     "OAI.NumberTheory.RankCircuits.Geo.crossing",
+     "_private.OAI.NumberTheory.RankCircuits.PriceGeometry.Crossing.0.OAI.NumberTheory.RankCircuits.Geo.finite_cross"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 1,
+    "first": [
+     "OAI.NumberTheory.RankCircuits.PF.Chart.ColdPrice"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Apex.hospitality",
+     "OAI.NumberTheory.EllipticRank.Apex.from_scene",
+     "OAI.NumberTheory.RankCircuits.PF.exists_formula",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.moment",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.germ_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.F_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.limit_diff",
+     "OAI.NumberTheory.RankCircuits.PF.Atlas.diff_ev",
+     "OAI.NumberTheory.RankCircuits.PF.book_difference",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.interior",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.surface",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.relay_stock",
+     "OAI.NumberTheory.RankCircuits.PF.Chart.ColdPrice"
+    ]
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 597,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d_pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d_pull"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 492,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment_fraction",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion.PlusStates"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 503,
+    "first": [
+     "_private.OAI.NumberTheory.ShaAV.Line.Cube.0.SAV.PV.Line.trivial_of_frame",
+     "_private.OAI.NumberTheory.ShaAV.Line.Cube.0.SAV.PV.Line.reg_swap",
+     "_private.OAI.NumberTheory.ShaAV.Line.Cube.0.SAV.PV.Line.frame_family",
+     "OAI.NumberTheory.EllipticRank.FW.Cube.absurd",
+     "OAI.NumberTheory.RankCircuits.Sharp.Batch.Cube"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "SAV.PV.cubeLaw",
+     "_private.OAI.NumberTheory.ShaAV.Line.Cube.0.SAV.PV.Line.trivial_of_frame"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 54,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.family",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.RankCircuits.Geo.geometry",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.cat",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.ρ",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.le_of_slow",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.mk"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.ρ"
+    ]
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 16,
+    "first": [
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.holds",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.of_prerequisites",
+     "_private.OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.0.OAI.NumberTheory.Transcendence.TensorRate.Rates.wid",
+     "_private.OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.0.OAI.NumberTheory.Transcendence.TensorRate.Rates.wid_eq"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "OAI.NumberTheory.ShaFiniteness.arenaTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.instInitialTheoryOfRCPortalTheoryOfWearTheoryOfShowTheoryOfPodTheory",
+     "OAI.NumberTheory.ShaFiniteness.Init.produce",
+     "OAI.NumberTheory.EllipticRank.Star.star_done",
+     "OAI.NumberTheory.EllipticRank.Star.prices",
+     "_private.OAI.NumberTheory.EllipticRank.Star.Main.0.OAI.NumberTheory.EllipticRank.Star.growAxes",
+     "OAI.NumberTheory.EllipticRank.Star.euclidean",
+     "OAI.NumberTheory.HeckeWeil.Flats.api",
+     "OAI.NumberTheory.HeckeWeil.Flats.Barrier.instBarrierAPI",
+     "OAI.NumberTheory.HeckeWeil.Flats.Barrier.no_trip",
+     "OAI.NumberTheory.HeckeWeil.T.anchor_exists",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.exactPrice",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.price",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.price._proof_3",
+     "OAI.NumberTheory.HeckeWeil.T.Convert.flat",
+     "OAI.NumberTheory.Transcendence.TensorRate.FlatLaw.holds"
+    ]
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 539,
+    "first": [
+     "SAV.MX.RI.Price",
+     "_private.OAI.NumberTheory.ShaAV.MX.Assembly.Price.0.SAV.MX.DynData.price_RI._proof_1_1",
+     "_private.OAI.NumberTheory.ShaAV.MX.Assembly.Price.0.SAV.MX.DynData.packet_degree._proof_1_3",
+     "_private.OAI.NumberTheory.ShaAV.MX.Assembly.Price.0.SAV.MX.DynData.packet_degree._proof_1_1",
+     "_private.OAI.NumberTheory.ShaAV.MX.Assembly.Price.0.SAV.MX.DynData.packet_degree._proof_1_2"
+    ],
+    "path": [
+     "SAV.AbVar.finite_tateShafarevich",
+     "SAV.main",
+     "SAV.afterBaseChange",
+     "SAV.MX.theory",
+     "SAV.MX.riKit",
+     "SAV.MX.RI.Price"
+    ]
+   }
+  ]
+ },
+ "TateDivisorsSurface": {
+  "axioms_printout": [
+   "'OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 107,
+   "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+   "differ_in_binder_names_or_annotations_only": 41,
+   "identical": 66,
+   "library_constants_reached": 424,
+   "mismatches": 0,
+   "problems": [
+    "root OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface: statement differs in binder names or annotations only",
+    "root OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+     "name": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    },
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.TateDivisorsSurface",
+     "name": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+   "statement_closure_constants": 531
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Quot.sound",
+     "Classical.choice"
+    ],
+    "closure_constants": 186723,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 231,
+     "Init": 8441,
+     "Lean": 1,
+     "Mathlib": 123351,
+     "Std": 7
+    },
+    "internal_constants": 54689,
+    "internal_modules_with_a_closure_constant": 2079,
+    "internal_theorems": 42076,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 39097,
+    "missing_roots": [],
+    "roots": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral"
+    ]
+   },
+   "import_cone_modules": 3585,
+   "internal_modules_with_a_closure_constant": 2079,
+   "closure_modules_outside_import_cone_list": [],
+   "import_cone_modules_with_no_closure_constant": 1506,
+   "lines_in_unused_modules": 270513,
+   "lines_in_cone": 736815,
+   "internal_constants_by_kind": {
+    "thm": 42076,
+    "def": 10131,
+    "ctor": 1205,
+    "inductive": 1133,
+    "rec": 143,
+    "opaque": 1
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 107,
+    "first": [
+     "OAI.NumberTheory.Transcendence.PeriodRelations.FinitePlaces.EtaleRealization.Finiteness.assemblyStep",
+     "OAI.NumberTheory.Transcendence.EtLocalBC.assemblyStep",
+     "OAI.NumberTheory.Transcendence.PeriodRelations.CycleClass.LocalEtaleClass.assemblyStep",
+     "OAI.NumberTheory.Transcendence.PeriodRelations.CycleClass.CycleThm.assemblyStep",
+     "OAI.NumberTheory.Transcendence.EtIntegralBC.assemblyStep"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.NumberTheory.Transcendence.PeriodRelations.FinitePlaces.EtaleRealization.Finiteness.functionBSD",
+     "OAI.NumberTheory.Transcendence.PeriodRelations.FinitePlaces.EtaleRealization.Finiteness.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 172,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.NonTree",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.IsPseudo.triangle",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.IsPseudo.mk"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.NonTree"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 81,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Label",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term.Small",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term.contract",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term.t₁"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.non_tree",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Label"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 472,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.extended_d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj.base",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.extend_field",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.extended_d"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 492,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment_fraction",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion.PlusStates"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.plane",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 43,
+    "first": [
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.Existence.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.laws",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.sides",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.boundary",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.span",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.pair"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.Existence.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.laws"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 165,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.dist_pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.proper"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 20,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.dist_pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.proper"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 84,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.compact",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d._proof_1",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d.eq_1"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price"
+    ]
+   }
+  ]
+ },
+ "FunctionFieldBSD": {
+  "axioms_printout": [
+   "'OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 221,
+   "challenge_module": "ComparatorChallenges.FunctionFieldBSD",
+   "differ_in_binder_names_or_annotations_only": 135,
+   "identical": 86,
+   "library_constants_reached": 651,
+   "mismatches": 0,
+   "problems": [
+    "root OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.FunctionFieldBSD",
+     "name": "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+   "statement_closure_constants": 872
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_constants": 213239,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 232,
+     "Init": 8496,
+     "Lean": 1,
+     "Mathlib": 128505,
+     "Std": 7
+    },
+    "internal_constants": 75995,
+    "internal_modules_with_a_closure_constant": 3149,
+    "internal_theorems": 58216,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 53959,
+    "missing_roots": [],
+    "roots": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer"
+    ]
+   },
+   "import_cone_modules": 3585,
+   "internal_modules_with_a_closure_constant": 3149,
+   "closure_modules_outside_import_cone_list": [
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.AdicPower"
+   ],
+   "import_cone_modules_with_no_closure_constant": 437,
+   "lines_in_unused_modules": 120559,
+   "lines_in_cone": 736815,
+   "internal_constants_by_kind": {
+    "thm": 58216,
+    "def": 14242,
+    "ctor": 1709,
+    "inductive": 1626,
+    "rec": 201,
+    "opaque": 1
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 108,
+    "first": [
+     "OAI.NumberTheory.Transcendence.EtLocalBC.assemblyStep",
+     "OAI.NumberTheory.Transcendence.EtCoherence.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Spread.BasicFacts.assemblyStep",
+     "OAI.NumberTheory.Transcendence.SiteTower.Continuity.assemblyStep",
+     "OAI.NumberTheory.Transcendence.EtIntegralBC.assemblyStep"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.NumberTheory.Transcendence.EtLocalBC.functionBSD",
+     "OAI.NumberTheory.Transcendence.EtLocalBC.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 172,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.NonTree",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Distance",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.WireLaws",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.IsPseudo.triangle",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.IsPseudo.mk"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.NonTree"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 81,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Label",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term.Small",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term.contract",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Term.t₁"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.non_tree",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing.Label"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 472,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.extended_d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj.base",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.extend_field",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.extended_d"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 492,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment_fraction",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion.PlusStates"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.plane",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 43,
+    "first": [
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.Existence.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.laws",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.sides",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.boundary",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.span",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.NonTree.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.pair"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.SpectralPrices.Existence.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.laws"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 170,
+    "first": [
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.AbelianVarieties.Cube.0.OAI.NumberTheory.Transcendence.AGp.Bi.Rep.cube",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModels.Construction.Cube.0.OAI.AlgebraicGeometry.FunctionFieldBSD.Neron.mono_translate",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.AbelianVarieties.Cube.0.OAI.NumberTheory.Transcendence.AGp.Bi.Rep.classify",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.AbelianVarieties.Cube.0.OAI.NumberTheory.Transcendence.AGp.Bi.Rep.pull_plug",
+     "OAI.NumberTheory.Transcendence.Cube"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.ProperHeights.functionBSD",
+     "OAI.NumberTheory.Transcendence.AGp.DualTheory.functionBSD",
+     "OAI.NumberTheory.Transcendence.AGp.instDualTheoryOfRigidTheoryOfPicardOfTangentOfAVUpper",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.AbelianVarieties.DualProof.0.OAI.NumberTheory.Transcendence.AGp.core",
+     "OAI.NumberTheory.Transcendence.AGp.Bi.Rep.polar",
+     "OAI.NumberTheory.Transcendence.AGp.Bi.Rep.linear_left",
+     "_private.OAI.AlgebraicGeometry.FunctionFieldBSD.AbelianVarieties.Cube.0.OAI.NumberTheory.Transcendence.AGp.Bi.Rep.cube"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 20,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.dist_pull",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.proper"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 84,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.compact",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d._proof_1",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d.eq_1"
+    ],
+    "path": [
+     "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+     "OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.MinSha.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceBr.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceStrong.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceTate.Exclusion.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Coding.Theorem.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.Existence.functionBSD",
+     "OAI.AlgebraicGeometry.FunctionFieldBSD.Prices.instExistence",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price"
+    ]
+   }
+  ]
+ },
+ "ERH": {
+  "axioms_printout": [
+   "'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 4,
+   "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+   "differ_in_binder_names_or_annotations_only": 3,
+   "identical": 1,
+   "library_constants_reached": 89,
+   "mismatches": 0,
+   "problems": [
+    "root OAI.NumberTheory.GRH.generalized_riemann_hypothesis: statement differs in binder names or annotations only",
+    "root OAI.NumberTheory.ERH.extended_riemann_hypothesis: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+     "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+     "type_alpha_equivalent": true,
+     "type_equal": true,
+     "universe_params_equal": true
+    },
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+     "name": "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    },
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+     "name": "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+   "statement_closure_constants": 93
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_constants": 135931,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 227,
+     "Init": 8247,
+     "Lean": 1,
+     "Mathlib": 104787,
+     "Std": 2
+    },
+    "internal_constants": 22664,
+    "internal_modules_with_a_closure_constant": 1013,
+    "internal_theorems": 16995,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 15594,
+    "missing_roots": [],
+    "roots": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+     "OAI.NumberTheory.ERH.extended_riemann_hypothesis"
+    ]
+   },
+   "import_cone_modules": 1082,
+   "internal_modules_with_a_closure_constant": 1013,
+   "closure_modules_outside_import_cone_list": [],
+   "import_cone_modules_with_no_closure_constant": 69,
+   "lines_in_unused_modules": 19933,
+   "lines_in_cone": 199972,
+   "internal_constants_by_kind": {
+    "thm": 16995,
+    "def": 4568,
+    "ctor": 555,
+    "inductive": 473,
+    "rec": 72,
+    "opaque": 1
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.impossible"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.TensorHeight.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.noCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule._proof_1"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.TensorHeight.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.noCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule"
+    ]
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 45,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.assemblyStepLTheory",
+     "OAI.NumberTheory.Transcendence.Arith.CFT.Full.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.CFT.Reciprocity.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.CFT.CycloAux.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.CFT.WeakExistence.assemblyStep"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.violating_field",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.existsContinuation",
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.assemblyStepLTheory"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 215,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.PriceGeometry.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Constraint",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 182,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Crossing.hull",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Crossing.between",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Crossing.joint",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.nonTree",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.S"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.mirrorBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.spectralPrice",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.priceHull",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Crossing.hull"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_of_heightObstruction",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_of_heightObstruction"
+    ]
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.HeightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.HeightObstruction.of_estimates"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_of_heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.HeightObstruction"
+    ]
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula"
+    ]
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 3,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.LocalProductFormula.global",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.LocalProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.LocalProductFormula._proof_1"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.LocalProductFormula.global"
+    ]
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 6,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.exists_reduction",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.sample_nonempty",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.from_subfield",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.query"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.law",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 98,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.restrict",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.global"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice"
+    ]
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 616,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Raw",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.instMulObj",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Raw.edge_pow",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.pull_apply"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.mirrorBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.unfold_pages",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 675,
+    "first": [
+     "OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodular",
+     "OAI.LinearAlgebra.SpectralBooks.flatDiagonalLaw",
+     "OAI.LinearAlgebra.SpectralBooks.DiagonalPriceLawsOn",
+     "OAI.LinearAlgebra.SpectralBooks.meanWidth",
+     "OAI.LinearAlgebra.SpectralBooks.centeredFlatDiagonalLaw"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.mirrorBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.widLaw_of_rates",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Rates.wid_submodular",
+     "OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodular"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 24,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.cloning",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.placements",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.canon",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.triangle",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.mirrorBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.cloning"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 392,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.of_estimates",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.reduction",
+     "_private.OAI.NumberTheory.Transcendence.Schanuel.Cube.Amplification.0.OAI.NumberTheory.Transcendence.Schanuel.Cube.Challenge.wins",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Square",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.base"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.of_estimates"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 54,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.finite_source",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.of_estimates",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 241,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.width",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.width._proof_1",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.FTP._proof_1",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.width_pair",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.width_triangle"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.critical_line_of_comparison",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gain",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.width"
+    ]
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw",
+     "OAI.LinearAlgebra.SpectralBooks.homogeneousFlatLaw_of_triangle_le"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.mirrorBound",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.widLaw_of_rates",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw"
+    ]
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 695,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.center",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.restrict",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.LocalProductFormula.global"
+    ],
+    "path": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.critical_line_of_comparison",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.gain",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.center"
+    ]
+   }
+  ]
+ },
+ "ClassicalABC": {
+  "axioms_printout": [
+   "'OAI.NumberTheory.ABC.abc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OAI.NumberTheory.ABC.abc.variants.lt_constant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'OAI.NumberTheory.ABC.abc.variants.quality' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "axioms_log_has_error": false,
+  "statement_match": {
+   "challenge_defined_constants_entered": 3,
+   "challenge_module": "ComparatorChallenges.ClassicalABC",
+   "differ_in_binder_names_or_annotations_only": 1,
+   "identical": 2,
+   "library_constants_reached": 49,
+   "mismatches": 0,
+   "problems": [
+    "root OAI.NumberTheory.ABC.abc: statement differs in binder names or annotations only",
+    "root OAI.NumberTheory.ABC.abc.variants.quality: statement differs in binder names or annotations only"
+   ],
+   "roots": [
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ClassicalABC",
+     "name": "OAI.NumberTheory.ABC.abc",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ABC.Main",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    },
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ClassicalABC",
+     "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ABC.Main",
+     "type_alpha_equivalent": true,
+     "type_equal": true,
+     "universe_params_equal": true
+    },
+    {
+     "challenge_kind": "thm",
+     "challenge_module": "ComparatorChallenges.ClassicalABC",
+     "name": "OAI.NumberTheory.ABC.abc.variants.quality",
+     "solution_has_value": true,
+     "solution_kind": "thm",
+     "solution_module": "OAI.NumberTheory.ABC.Main",
+     "type_alpha_equivalent": true,
+     "type_equal": false,
+     "universe_params_equal": true
+    }
+   ],
+   "solution_module": "OAI.NumberTheory.ABC.Main",
+   "statement_closure_constants": 52
+  },
+  "closure": {
+   "level": "constant (kernel terms) from our sandboxed build",
+   "lean_summary": {
+    "axioms_in_closure": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "closure_constants": 100460,
+    "constants_without_module": 0,
+    "external_constants_by_root": {
+     "Aesop": 3,
+     "Batteries": 215,
+     "Init": 7971,
+     "Lean": 1,
+     "Mathlib": 79386,
+     "Std": 1
+    },
+    "internal_constants": 12883,
+    "internal_modules_with_a_closure_constant": 478,
+    "internal_theorems": 9349,
+    "internal_theorems_whose_value_uses_a_constant_not_in_the_type": 8555,
+    "missing_roots": [],
+    "roots": [
+     "OAI.NumberTheory.ABC.abc",
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.abc.variants.quality"
+    ]
+   },
+   "import_cone_modules": 508,
+   "internal_modules_with_a_closure_constant": 478,
+   "closure_modules_outside_import_cone_list": [],
+   "import_cone_modules_with_no_closure_constant": 30,
+   "lines_in_unused_modules": 6887,
+   "lines_in_cone": 104687,
+   "internal_constants_by_kind": {
+    "thm": 9349,
+    "def": 2922,
+    "ctor": 299,
+    "inductive": 270,
+    "rec": 41,
+    "opaque": 2
+   }
+  },
+  "engine_targets": [
+   {
+    "pattern": "(^|\\.)NoCrossing($|\\.)",
+    "n": 4,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.impossible"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.TensorHeight.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.noCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)CrossingRule($|\\.)",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule._proof_1"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.TensorHeight.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.noCrossing",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingImpliesPatch.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Diagonal.CrossingRule"
+    ]
+   },
+   {
+    "pattern": "PatchCrossing",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "assemblyStep",
+    "n": 36,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Arith.TransferLaws.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.Tropical.assemblyStepBlock",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.PriceGeometry.assemblyStep"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Tensor.RobustPrice.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "WireGeometry",
+    "n": 214,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.PriceGeometry.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.mk",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Constraint",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)Crossing($|\\.)",
+    "n": 130,
+    "first": [
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.nonTree",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.S",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.crossingRule",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.tx",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.FieldLogPrice.comm"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Tensor.Tropical.assemblyStepBlock",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Square.nonTree"
+    ]
+   },
+   {
+    "pattern": "heightObstruction",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_of_heightObstruction",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_of_heightObstruction"
+    ]
+   },
+   {
+    "pattern": "HeightObstruction",
+    "n": 2,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.HeightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.HeightObstruction.of_estimates"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.exists_of_heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.HeightObstruction"
+    ]
+   },
+   {
+    "pattern": "localProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "LocalProductFormula",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "ProductFormulaAt",
+    "n": 5,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.from_subfield",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.query",
+     "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Descent.0.OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.from_subfield._simp_1_1",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt.sample_nonempty"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt"
+    ]
+   },
+   {
+    "pattern": "(^|\\.)ColdPrice($|\\.)",
+    "n": 24,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.toPrice",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.mk",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.Sample.price"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.noTransport_of",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.toPrice"
+    ]
+   },
+   {
+    "pattern": "TensorPrice",
+    "n": 593,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.of_estimates",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.d",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Price.ρ"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Laws"
+    ]
+   },
+   {
+    "pattern": "SpectralBooks",
+    "n": 492,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsGeodesic",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorSegment_fraction",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.sectorMap_axes"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.MetricResults.assemblyStep",
+     "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Family.plane",
+     "_private.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison.0.OAI.NumberTheory.Transcendence.Tensor.WireGeometry.comparisons",
+     "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.IsSegment"
+    ]
+   },
+   {
+    "pattern": "SpectralPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Cube($|\\.)",
+    "n": 480,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.of_estimates",
+     "OAI.NumberTheory.ABC.Polar.Cube.square",
+     "OAI.NumberTheory.ABC.Polar.Cube.Solves",
+     "OAI.NumberTheory.ABC.Polar.Cube.recurrence_mod",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.reduction"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.of_estimates"
+    ]
+   },
+   {
+    "pattern": "Geodesic",
+    "n": 54,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.geometry",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry.mk",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.plane",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.realize"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.prices",
+     "OAI.NumberTheory.ABC.HeightPrice.exists_price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.heightObstruction",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.of_estimates",
+     "OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic.Geometry"
+    ]
+   },
+   {
+    "pattern": "\\.Tensor\\.Flat\\.",
+    "n": 238,
+    "first": [
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.width",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.width._proof_1",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.FTP._proof_1",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile.Tight",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.Profile"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.noTransport_of",
+     "OAI.NumberTheory.Transcendence.Tensor.Flat.width"
+    ]
+   },
+   {
+    "pattern": "FlatLaw",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "EuclideanPrice",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "Perceptron",
+    "n": 0,
+    "first": [],
+    "path": []
+   },
+   {
+    "pattern": "(^|\\.)Price($|\\.)",
+    "n": 454,
+    "first": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.toFlexPrice",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.width_nonneg",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.arch",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.ArchOnly"
+    ],
+    "path": [
+     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+     "OAI.NumberTheory.ABC.finite_obstruction",
+     "OAI.NumberTheory.ABC.Cost.no_transport",
+     "OAI.NumberTheory.ABC.Cost.noTransport_of",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.toFlexPrice"
+    ]
+   }
+  ]
+ }
+}

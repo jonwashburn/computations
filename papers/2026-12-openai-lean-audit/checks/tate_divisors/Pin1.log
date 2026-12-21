@@ -1,0 +1,25 @@
+Pin1.lean:160:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Audit.picardEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.picardEquiv_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.picardEquiv_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.picard_subsingleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.picard_pull_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adic_proj_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adic_HZ_subsingleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adic_smul_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adic_pullZ_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adic_pullZ_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_lower_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_F_isKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_F_zero_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_c1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.kummer_picIso_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

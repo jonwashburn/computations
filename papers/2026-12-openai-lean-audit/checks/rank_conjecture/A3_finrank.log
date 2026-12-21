@@ -1,0 +1,3 @@
+'Audit.finrank_int_eq_finrank_rat_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.rank_int_eq_rank_rat_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.finrank_point_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

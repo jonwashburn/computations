@@ -1,0 +1,23 @@
+# regexes on constant names in the kernel closure (crossing engine and its neighbours)
+(^|\.)NoCrossing($|\.)
+(^|\.)CrossingRule($|\.)
+PatchCrossing
+assemblyStep
+WireGeometry
+(^|\.)Crossing($|\.)
+heightObstruction
+HeightObstruction
+localProductFormula
+LocalProductFormula
+ProductFormulaAt
+(^|\.)ColdPrice($|\.)
+TensorPrice
+SpectralBooks
+SpectralPrice
+(^|\.)Cube($|\.)
+Geodesic
+\.Tensor\.Flat\.
+FlatLaw
+EuclideanPrice
+Perceptron
+(^|\.)Price($|\.)

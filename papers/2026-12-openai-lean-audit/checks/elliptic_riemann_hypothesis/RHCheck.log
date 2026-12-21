@@ -1,0 +1,23 @@
+def OAI.NumberTheory.RankCircuits.HW.EllipticRH : WeierstrassCurve ℚ → Prop :=
+fun E => ∀ (L Λ : ℂ → ℂ), HW.IsCompletion E L Λ → ∀ (s : ℂ), Λ s = 0 → s.re = 1
+def OAI.NumberTheory.RankCircuits.HW.IsCompletion : WeierstrassCurve ℚ → (ℂ → ℂ) → (ℂ → ℂ) → Prop :=
+fun E L Λ =>
+  HW.IsLFunction E L ∧
+    Differentiable ℂ Λ ∧
+      (∃ N, 0 < N ∧ ∀ (s : ℂ), 0 < s.re → Λ s = ↑N ^ (s / 2) * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s * L s) ∧
+        ∃ w, (w = 1 ∨ w = -1) ∧ ∀ (s : ℂ), Λ (2 - s) = w * Λ s
+def OAI.NumberTheory.RankCircuits.HW.IsLFunction : WeierstrassCurve ℚ → (ℂ → ℂ) → Prop :=
+fun E L => Differentiable ℂ L ∧ HW.Euler E L
+def OAI.NumberTheory.RankCircuits.HW.Euler : WeierstrassCurve ℚ → (ℂ → ℂ) → Prop :=
+fun E L => ∀ (s : ℂ), 3 / 2 < s.re → HasProd (HW.localFactor E s) (L s)
+def OAI.NumberTheory.RankCircuits.Arithmetic : Prop :=
+∀ (E : WeierstrassCurve ℚ), E.IsElliptic → HW.RankBound E ∧ HW.EllipticRH E ∧ HW.Radial E
+def OAI.NumberTheory.RankCircuits.CompletionExistence : Prop :=
+∀ (E : WeierstrassCurve ℚ), E.IsElliptic → ∃ L Λ, HW.IsCompletion E L Λ
+OAI.NumberTheory.EllipticRank.arithmetic : Arithmetic
+LT.modularity : XL.Modularity
+'OAI.NumberTheory.EllipticRank.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.EllipticRank.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_ellipticRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_ellipticRH_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

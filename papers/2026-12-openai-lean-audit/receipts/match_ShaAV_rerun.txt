@@ -1,0 +1,21 @@
+{"summary":
+ {"statement_closure_constants": 224,
+  "solution_module": "OAI.NumberTheory.ShaAV.Comparator",
+  "roots":
+  [{"universe_params_equal": true,
+    "type_equal": false,
+    "type_alpha_equivalent": true,
+    "solution_module": "OAI.NumberTheory.ShaAV.Comparator",
+    "solution_kind": "thm",
+    "solution_has_value": true,
+    "name": "SAV.AbVar.finite_tateShafarevich",
+    "challenge_module": "ComparatorChallenges.ShaAV",
+    "challenge_kind": "thm"}],
+  "problems":
+  ["root SAV.AbVar.finite_tateShafarevich: statement differs in binder names or annotations only"],
+  "mismatches": 0,
+  "library_constants_reached": 198,
+  "identical": 0,
+  "differ_in_binder_names_or_annotations_only": 26,
+  "challenge_module": "ComparatorChallenges.ShaAV",
+  "challenge_defined_constants_entered": 26}}

@@ -1,0 +1,31 @@
+compile Decoy.Challenge exit=0
+compile Decoy.SolutionGood exit=0
+compile Decoy.SolutionChangedDef exit=0
+compile Decoy.SolutionAxiom exit=0
+compile Decoy.SolutionSorry exit=0
+compile Decoy.SolutionNative exit=0
+compile Decoy.SolutionSkipKernel exit=0
+=== SolutionGood
+'Decoy.goal' depends on axioms: [propext, Classical.choice, Quot.sound] 
+statement match exit=0 problems:   "problems": [],  "mismatches": 0,  "library_constants_reached": 10,  "identical": 1,  "differ_in_binder_names_or_annotations_only": 0,  "challenge_module": "Decoy.Challenge",  "challenge_defined_constants_entered": 1}}
+kernel replay exit=0 
+=== SolutionChangedDef
+'Decoy.goal' depends on axioms: [propext] 
+statement match exit=1 problems:   "problems": ["MISMATCH Decoy.Good: #[VALUE DIFFERS]"],  "mismatches": 1,  "library_constants_reached": 10,  "identical": 0,  "differ_in_binder_names_or_annotations_only": 0,  "challenge_module": "Decoy.Challenge",  "challenge_defined_constants_entered": 1}}
+kernel replay exit=0 
+=== SolutionAxiom
+'Decoy.goal' depends on axioms: [propext, Decoy.convenient] 
+statement match exit=0 problems:   "problems": [],  "mismatches": 0,  "library_constants_reached": 10,  "identical": 1,  "differ_in_binder_names_or_annotations_only": 0,  "challenge_module": "Decoy.Challenge",  "challenge_defined_constants_entered": 1}}
+kernel replay exit=0 
+=== SolutionSorry
+'Decoy.goal' depends on axioms: [propext, sorryAx] 
+statement match exit=0 problems:   "problems": [],  "mismatches": 0,  "library_constants_reached": 10,  "identical": 1,  "differ_in_binder_names_or_annotations_only": 0,  "challenge_module": "Decoy.Challenge",  "challenge_defined_constants_entered": 1}}
+kernel replay exit=0 
+=== SolutionNative
+'Decoy.goal' depends on axioms: [propext, Classical.choice, Quot.sound, Decoy.small._native.native_decide.ax_1_1] 
+statement match exit=0 problems:   "problems": [],  "mismatches": 0,  "library_constants_reached": 10,  "identical": 1,  "differ_in_binder_names_or_annotations_only": 0,  "challenge_module": "Decoy.Challenge",  "challenge_defined_constants_entered": 1}}
+kernel replay exit=0 
+=== SolutionSkipKernel
+'Decoy.goal' depends on axioms: [propext] 
+statement match exit=0 problems:   "problems": [],  "mismatches": 0,  "library_constants_reached": 10,  "identical": 1,  "differ_in_binder_names_or_annotations_only": 0,  "challenge_module": "Decoy.Challenge",  "challenge_defined_constants_entered": 1}}
+kernel replay exit=1 leanchecker found a problem in Decoy.SolutionSkipKernel uncaught exception: while replaying declaration 'Decoy.bogus': (kernel) declaration type mismatch, 'Decoy.bogus' has type   True but it is expected to have type   False 

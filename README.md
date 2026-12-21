@@ -12,6 +12,7 @@ SHA-256 checksums. Run a folder's programs and compare your output with its `out
 | J. Washburn, *[The Fine-Structure Constant from the Recognition Ledger](https://recognitionphysics.org/publications/fine-structure-constant/FineStructureFromTheLedger-v1.9.2.pdf)* (preprint v1.9.2, November 2026) | [`papers/2026-12-fine-structure-constant`](papers/2026-12-fine-structure-constant) |
 | Recognition Physics Institute, *Thermal energy and Standard Model degrees of freedom* (December 2026) | [`papers/2026-12-standard-model-thermal-dof`](papers/2026-12-standard-model-thermal-dof) |
 | Recognition Physics Institute, *Gauge invariance and Maxwell equations on a spacetime lattice* (December 2026) | [`papers/2026-12-lattice-maxwell-gauge`](papers/2026-12-lattice-maxwell-gauge) |
+| Distinction Labs, *The December 19 Lean proofs: what they state, what the kernel accepted, and what they share* (technical note, December 2026) | [`papers/2026-12-openai-lean-audit`](papers/2026-12-openai-lean-audit) |
 
 Folders are named by date and a short title. A released folder is not edited in place: a correction is a new commit,
 and each paper version is tagged, so a tag always reproduces what that version of the paper printed.

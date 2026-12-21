@@ -1,0 +1,307 @@
+{
+ "level": "text scan of the cone's source files with comments and string literals removed",
+ "modules_scanned": 19781,
+ "lines_scanned": 2959250,
+ "modules_missing_source": [],
+ "patterns": {
+  "sorry": {
+   "regex": "\\bsorry\\b",
+   "hits": 6,
+   "files": 5,
+   "by_namespace_prefix": {
+    "ComparatorChallenges.TateDivisorsSurface": 2,
+    "ComparatorChallenges.BSD": 1,
+    "ComparatorChallenges.FunctionFieldBSD": 1,
+    "ComparatorChallenges.ShaAV": 1,
+    "ComparatorChallenges.ShaFiniteness": 1
+   },
+   "samples": [
+    "ComparatorChallenges.BSD:57: sorry",
+    "ComparatorChallenges.FunctionFieldBSD:749: sorry",
+    "ComparatorChallenges.ShaAV:128: sorry",
+    "ComparatorChallenges.ShaFiniteness:75: sorry",
+    "ComparatorChallenges.TateDivisorsSurface:335: sorry",
+    "ComparatorChallenges.TateDivisorsSurface:347: sorry"
+   ]
+  },
+  "admit": {
+   "regex": "\\badmit\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "axiom_declaration": {
+   "regex": "(?m)^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:private\\s+|protected\\s+|public\\s+|noncomputable\\s+|unsafe\\s+)*axiom\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "native_decide": {
+   "regex": "\\bnative_decide\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "ofReduceBool_or_trustCompiler": {
+   "regex": "\\b(?:ofReduceBool|reduceBool|trustCompiler|ofReduceNat|reduceNat)\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "implemented_by": {
+   "regex": "implemented_by",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "extern_attribute": {
+   "regex": "@\\[\\s*extern\\b|\\bextern\\s+\\\"",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "unsafe": {
+   "regex": "\\bunsafe\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "opaque_declaration": {
+   "regex": "(?m)^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:private\\s+|protected\\s+|public\\s+|noncomputable\\s+|unsafe\\s+)*opaque\\b",
+   "hits": 38,
+   "files": 26,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.BSD": 21,
+    "OAI.NumberTheory.RankCircuits": 7,
+    "OAI.NumberTheory.Transcendence": 4,
+    "OAI.NumberTheory.StrongArtin": 3,
+    "OAI.NumberTheory.ShaFiniteness": 2,
+    "OAI.NumberTheory.EllipticRank": 1
+   },
+   "samples": [
+    "OAI.NumberTheory.BSD.RADCOM.C02.Book.Enc:131: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Book.Enc:145: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Fog:54: ",
+    "OAI.NumberTheory.BSD.RADCOM.C05.Frames.LineCore:51: ",
+    "OAI.NumberTheory.BSD.RADCOM.C09.Chart.Shapes:81: ",
+    "OAI.NumberTheory.BSD.RADCOM.C11.Graded.Ultra:60: ",
+    "OAI.NumberTheory.BSD.RADCOM.Cat.Back.Defs:73: ",
+    "OAI.NumberTheory.BSD.RADCOM.Cat.Slice.Defs:56: "
+   ]
+  },
+  "partial_def": {
+   "regex": "\\bpartial\\s+def\\b",
+   "hits": 234,
+   "files": 100,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.RankCircuits": 120,
+    "OAI.NumberTheory.HeckeWeil": 45,
+    "OAI.NumberTheory.Transcendence": 30,
+    "OAI.NumberTheory.BSD": 22,
+    "OAI.NumberTheory.EllipticRank": 17
+   },
+   "samples": [
+    "OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Buy:133: partial def parse (z : Expr) : MetaM Bag := do",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Buy:223: partial def goalSides (t : Expr) : MetaM (Expr × Expr × Expr) := do",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Diagram:221: private partial def rootIdx (u : UF) (i : Idx) : Idx :=",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Diagram:226: private partial def find (d : Diagram) (u : UF) (i : Idx) : ToRep :=",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Facts:76: partial def axpy (c : Ctx) (x : Vec) (k : Int) (y : Vec) : Vec :=",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Facts:100: partial def mixCert (c : Ctx) (x : Vec) (k : Int) (y z : Vec) : Expr :=",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Matrix:82: partial def lookup (c : Ctx) (m : Matrix) (t : Tab) (p : Pred) (key : Vec) : Option Fact :=",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Matrix:97: partial def contains (c : Ctx) (m : Matrix) (t : Tab) (key : Vec) : Bool :="
+   ]
+  },
+  "run_cmd_or_run_elab_or_run_meta": {
+   "regex": "\\brun_cmd\\b|\\brun_elab\\b|\\brun_meta\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "eval_command": {
+   "regex": "(?m)^\\s*#eval\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "initialize": {
+   "regex": "(?m)^\\s*(?:builtin_)?initialize\\b",
+   "hits": 87,
+   "files": 30,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.RankCircuits": 47,
+    "OAI.NumberTheory.HeckeWeil": 14,
+    "OAI.NumberTheory.EllipticRank": 12,
+    "OAI.NumberTheory.BSD": 8,
+    "OAI.NumberTheory.Transcendence": 6
+   },
+   "samples": [
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Attrs:28: ",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Attrs:84: ",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Parse:13: ",
+    "OAI.NumberTheory.BSD.RADCOM.Tactic.WtCore:78: ",
+    "OAI.NumberTheory.BSD.RADCOM.Tactic.WtCore:109: ",
+    "OAI.NumberTheory.BSD.RADCOM.Tactic.WtCore:123: ",
+    "OAI.NumberTheory.BSD.RADCOM.Tactic.WtCore:200: ",
+    "OAI.NumberTheory.BSD.RADCOM.Tactic.WtCore:220: "
+   ]
+  },
+  "skipKernelTC": {
+   "regex": "skipKernelTC",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "debug_option": {
+   "regex": "set_option\\s+debug\\.",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "addDecl_or_env_edit": {
+   "regex": "\\baddDecl\\b|\\baddAndCompile\\b|\\bmodifyEnv\\b|\\bsetEnv\\b|addDeclWithoutChecking|\\bEnvironment\\.add\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "csimp_attribute": {
+   "regex": "@\\[[^\\]]*\\bcsimp\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "elab_or_macro_or_syntax": {
+   "regex": "(?m)^\\s*(?:scoped\\s+|local\\s+)?(?:elab|macro|syntax|macro_rules|elab_rules|declare_syntax_cat)\\b",
+   "hits": 265,
+   "files": 121,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.RankCircuits": 86,
+    "OAI.NumberTheory.Transcendence": 83,
+    "OAI.NumberTheory.EllipticRank": 43,
+    "OAI.NumberTheory.BSD": 28,
+    "OAI.NumberTheory.HeckeWeil": 24,
+    "OAI.Internal.ProofLocalInstance": 1
+   },
+   "samples": [
+    "OAI.Internal.ProofLocalInstance:10: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Dusk.Buy:251: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Algebra:80: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Algebra:83: macro_rules",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Algebra:92: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Algebra:95: macro_rules",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Algebra:100: ",
+    "OAI.NumberTheory.BSD.RADCOM.C02.Enlarge.Algebra:104: macro_rules"
+   ]
+  },
+  "bv_decide": {
+   "regex": "\\bbv_decide\\b",
+   "hits": 0,
+   "files": 0,
+   "by_namespace_prefix": {},
+   "samples": []
+  },
+  "decide_kernel": {
+   "regex": "decide\\s*\\+kernel|\\bdecide!\\b",
+   "hits": 7,
+   "files": 5,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.Transcendence": 4,
+    "OAI.NumberTheory.RankCircuits": 3
+   },
+   "samples": [
+    "OAI.NumberTheory.RankCircuits.XL.Quasi.WrOrbit:93: show S^4=1 by decide +kernel, one_pow])",
+    "OAI.NumberTheory.RankCircuits.XL.Quasi.WrOrbit:95: show (S*T)^6=1 by decide +kernel, one_pow])",
+    "OAI.NumberTheory.RankCircuits.XL.Seed.Facet:51: private lemma nodup : (table.map tag).Nodup := by decide +kernel",
+    "OAI.NumberTheory.Transcendence.Exponential.ME.Ramanujan:105: norm_num [eisCoeff, show bernoulli 4 = -1 / 30 by decide +kernel]",
+    "OAI.NumberTheory.Transcendence.Exponential.ME.Ramanujan:110: norm_num [eisCoeff, show bernoulli 6 = 1 / 42 by decide +kernel]",
+    "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Upper:204: norm_num [show bernoulli 6 = 1/42 by decide +kernel] at h",
+    "OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.GaussianWidth:480: decide +kernel"
+   ]
+  },
+  "meta_import": {
+   "regex": "(?m)^\\s*(?:public\\s+)?meta\\s+import\\b",
+   "hits": 142,
+   "files": 86,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.RankCircuits": 94,
+    "OAI.NumberTheory.BSD": 24,
+    "OAI.NumberTheory.Transcendence": 11,
+    "OAI.NumberTheory.EllipticRank": 10,
+    "OAI.NumberTheory.HeckeWeil": 2,
+    "OAI.Internal.ProofLocalInstance": 1
+   },
+   "samples": [
+    "OAI.Internal.ProofLocalInstance:2: ",
+    "OAI.NumberTheory.BSD.RADCOM.Chase:2: public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Solver",
+    "OAI.NumberTheory.BSD.RADCOM.Chase:3: public meta import Lean.Elab.Tactic.ElabTerm",
+    "OAI.NumberTheory.BSD.RADCOM.Chase:4: public meta import Lean.Elab.ConfigEval",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Attrs:2: public meta import Lean.Meta.HasAssignableMVar",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Attrs:3: public meta import Lean.Meta.ExprDefEq",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Diagram:2: public meta import OAI.NumberTheory.BSD.RADCOM.Chase.Facts",
+    "OAI.NumberTheory.BSD.RADCOM.Chase.Diagram:3: public meta import Std.Data.HashMap.Basic"
+   ]
+  },
+  "set_option_maxHeartbeats": {
+   "regex": "set_option\\s+maxHeartbeats",
+   "hits": 131,
+   "files": 127,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.BSD": 86,
+    "OAI.NumberTheory.Transcendence": 22,
+    "OAI.NumberTheory.EllipticRank": 11,
+    "OAI.NumberTheory.RankCircuits": 7,
+    "OAI.AlgebraicGeometry.FunctionFieldBSD": 2,
+    "ComparatorChallenges.FunctionFieldBSD": 1,
+    "ComparatorChallenges.TateDivisorsSurface": 1,
+    "OAI.ArithmeticGeometry.FunctionField": 1
+   },
+   "samples": [
+    "ComparatorChallenges.FunctionFieldBSD:396: set_option maxHeartbeats 1000000 in",
+    "ComparatorChallenges.TateDivisorsSurface:164: set_option maxHeartbeats 1000000 in",
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.CellularTrace.Packet:36: set_option maxHeartbeats 1000000 in",
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModels.ConnectedComponents.Core:53: set_option maxHeartbeats 600000 in",
+    "OAI.ArithmeticGeometry.FunctionField.EtaleCohomology:90: set_option maxHeartbeats 1000000 in",
+    "OAI.NumberTheory.BSD.RADCOM.C03.Clear.Basic:13: set_option maxHeartbeats 60000",
+    "OAI.NumberTheory.BSD.RADCOM.C03.Coh.Band:18: set_option maxHeartbeats 60000",
+    "OAI.NumberTheory.BSD.RADCOM.C03.Coh.Basic:14: set_option maxHeartbeats 60000"
+   ]
+  },
+  "set_option_backward": {
+   "regex": "set_option\\s+backward\\.",
+   "hits": 1796,
+   "files": 932,
+   "by_namespace_prefix": {
+    "OAI.NumberTheory.RankCircuits": 928,
+    "OAI.NumberTheory.EllipticRank": 617,
+    "OAI.NumberTheory.Transcendence": 155,
+    "OAI.NumberTheory.HeckeWeil": 68,
+    "OAI.NumberTheory.ShaFiniteness": 15,
+    "OAI.NumberTheory.ShaAV": 9,
+    "OAI.AlgebraicGeometry.FunctionFieldBSD": 3,
+    "OAI.NumberTheory.StrongArtin": 1
+   },
+   "samples": [
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.PicardSchemes.Bertini:97: set_option backward.isDefEq.respectTransparency.types false in",
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceDeformation.BookCover:20: set_option backward.isDefEq.respectTransparency.types false in",
+    "OAI.AlgebraicGeometry.FunctionFieldBSD.SurfaceDeformation.LocalIso:40: set_option backward.isDefEq.respectTransparency.types false in",
+    "OAI.NumberTheory.EllipticRank.ANG.Paint.Pmix:9: set_option backward.isDefEq.respectTransparency false",
+    "OAI.NumberTheory.EllipticRank.ANG.Paint.Pmix:10: set_option backward.inferInstanceAs.wrap.reuseSubInstances false",
+    "OAI.NumberTheory.EllipticRank.ANG.Paint.Wash:13: set_option backward.isDefEq.respectTransparency false",
+    "OAI.NumberTheory.EllipticRank.ANG.Paint.Wash:14: set_option backward.inferInstanceAs.wrap.reuseSubInstances false",
+    "OAI.NumberTheory.EllipticRank.Ambient.Gauge:9: set_option backward.isDefEq.respectTransparency false"
+   ]
+  }
+ }
+}

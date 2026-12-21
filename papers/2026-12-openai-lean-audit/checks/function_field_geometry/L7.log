@@ -1,0 +1,4 @@
+'OAI.ArithmeticGeometry.FunctionField.audit_completions_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0

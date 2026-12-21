@@ -1,0 +1,26 @@
+OAI.NumberTheory.ABC.abc : ∀ (ε : ℝ),
+  0 < ε →
+    {(a, b, c) |
+        0 < a ∧
+          0 < b ∧
+            0 < c ∧
+              {a, b, c}.Pairwise Nat.Coprime ∧
+                a + b = c ∧ ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + ε) < ↑c}.Finite
+'OAI.NumberTheory.ABC.abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.ABC.abc.variants.lt_constant_mul : ∀ (ε : ℝ),
+  0 < ε →
+    ∃ K,
+      ∀ (a b c : ℕ),
+        0 < a →
+          0 < b →
+            0 < c →
+              {a, b, c}.Pairwise Nat.Coprime →
+                a + b = c → ↑c < K * ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + ε)
+'OAI.NumberTheory.ABC.abc.variants.lt_constant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.ABC.abc.variants.quality : ∀ (ε : ℝ),
+  0 < ε →
+    {(a, b, c) |
+        0 < a ∧
+          0 < b ∧
+            0 < c ∧ {a, b, c}.Pairwise Nat.Coprime ∧ a + b = c ∧ OAI.NumberTheory.ABC.quality a b c > 1 + ε}.Finite
+'OAI.NumberTheory.ABC.abc.variants.quality' depends on axioms: [propext, Classical.choice, Quot.sound]

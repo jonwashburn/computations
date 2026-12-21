@@ -1,0 +1,11 @@
+OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis : RiemannHypothesis
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.NumberTheory.GRH.generalized_riemann_hypothesis : ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+  χ.IsPrimitive →
+    ∀ (s : ℂ), DirichletCharacter.LFunction χ s = 0 → s ∉ Int.cast '' OAI.NumberTheory.GRH.trivialZeros χ → s.re = 1 / 2
+'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.ERH.extended_riemann_hypothesis : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],
+  OAI.NumberTheory.ERH.ExtendedRiemannHypothesis K
+'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]

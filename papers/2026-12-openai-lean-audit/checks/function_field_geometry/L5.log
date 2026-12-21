@@ -1,0 +1,23 @@
+'OAI.ArithmeticGeometry.FunctionField.audit_pull_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_pull_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_family0_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_trivial_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_pullFunctorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_unique_uncond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_inv_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_neg_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_trivial_at_zero_uncond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_dual_negClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_orderAt_triv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.audit_degree_triv' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

@@ -1,0 +1,3 @@
+SAV.AbVar.finite_tateShafarevich : ∀ (k : Type) [inst : Field k] [inst_1 : NumberField k] (A : SAV.AbVar k),
+  Finite ↥A.tateShafarevich
+'SAV.AbVar.finite_tateShafarevich' depends on axioms: [propext, Classical.choice, Quot.sound]

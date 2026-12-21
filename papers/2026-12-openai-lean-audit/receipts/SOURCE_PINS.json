@@ -1,0 +1,128 @@
+{
+ "openai_math": {
+  "url": "https://github.com/openai/math",
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "commit_date": "2026-12-19T17:19:35-08:00",
+  "parents": [
+   "d8a83e95f2784780115951f4e26343f0de305676",
+   "da599f2cecbc41da346df8a6f7af76ef37f27771"
+  ]
+ },
+ "lean_toolchain": "leanprover/lean4:v4.34.1",
+ "mathlib": {
+  "url": "https://github.com/leanprover-community/mathlib4.git",
+  "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "tracked_files_modified": "",
+  "compiled_from": "community build cache (cache.mathlib.org), 8,529 compiled modules"
+ },
+ "class_field_theory": {
+  "url": "https://github.com/n-yamaguchi-0729/ClassFieldTheory.git",
+  "commit": "2eb22d6485af45f29c5219de6c49f196a61c4f49",
+  "patch": "lean/patches/ClassFieldTheory-lean4341.patch",
+  "patch_sha256": "efcac5f2741d62d309ab7a311192475088b4416a49e9d0dd25d54a700793cc2b"
+ },
+ "files": {
+  "lean/ComparatorChallenges/BSD.lean": {
+   "sha256": "425a08acce69b71b7892d93baa139fe2692015faf332540e750c0bddeb7059fa",
+   "bytes": 1782,
+   "git_blob": "c3ea383b41d990a4c104ffecf493d81a6cd90494"
+  },
+  "lean/ComparatorChallenges/BSD.json": {
+   "sha256": "33ee4265f5cc16df1f120261e716c74be20fb401dcd6b4a581efe71f9085c674",
+   "bytes": 287,
+   "git_blob": "4cd80d86e09143bf9c226a3ecd0c3e698abeb920"
+  },
+  "lean/ComparatorChallenges/ShaFiniteness.lean": {
+   "sha256": "e511005b54da30a731ab3f9dbc87cd0835af782647cca68248d6ed8ad4cb2c4a",
+   "bytes": 2842,
+   "git_blob": "12361027ec693664001a893b952fc208df2d2119"
+  },
+  "lean/ComparatorChallenges/ShaFiniteness.json": {
+   "sha256": "00e4b0b7166d8676d1cab1da23fb716b2c949791add4202d6fd3b7147942b8dc",
+   "bytes": 349,
+   "git_blob": "37b9f88fdfe9a33083eefe9a97c01eab90464c4e"
+  },
+  "lean/ComparatorChallenges/ShaAV.lean": {
+   "sha256": "7100674c66288b7d557be6e7ed76075b287cc9e868f5e56efe324654c67a4cf0",
+   "bytes": 4670,
+   "git_blob": "9369aab5b5bbc0374426fed8aff1fe38d0282397"
+  },
+  "lean/ComparatorChallenges/ShaAV.json": {
+   "sha256": "743ee73b21512d916a469bda918024397e61d96405389e330ac115956351c66f",
+   "bytes": 315,
+   "git_blob": "932fb09780ca65294c05bb4940b570b427092557"
+  },
+  "lean/ComparatorChallenges/TateDivisorsSurface.lean": {
+   "sha256": "4cd2477296744ea41bbb47ab8dc1bcfb57cbe87817d2e6358a77124db47b67de",
+   "bytes": 13388,
+   "git_blob": "78ffe4debb8397f52036f4671278553fb877c1bc"
+  },
+  "lean/ComparatorChallenges/TateDivisorsSurface.json": {
+   "sha256": "2dc8b5e54f774894e6642d4dd83b53e5c875b6dd4e288584a2a731eaa79137fc",
+   "bytes": 468,
+   "git_blob": "35771f6ad6e5fa3fe089a8eec0bedca08db66fc5"
+  },
+  "lean/ComparatorChallenges/FunctionFieldBSD.lean": {
+   "sha256": "5447afed506fa0db28d6e1db2553937f9bdb28d97bc532c74d1a411672833817",
+   "bytes": 26739,
+   "git_blob": "b3cf1396014dd51c946300400ae702e8f3e908cb"
+  },
+  "lean/ComparatorChallenges/FunctionFieldBSD.json": {
+   "sha256": "ed86668fa7306f290742b4740125bc2a55e11a3480c56c0c0d53cda066643e0a",
+   "bytes": 379,
+   "git_blob": "7ab037b8341ffe91951ed95541dc127ccf0847ce"
+  },
+  "lean/docs/386.md": {
+   "sha256": "2d6e6fe95f241c2d83931a2876414ea16c4591387ae9d7dce5d4e761b4cf97cd",
+   "bytes": 3415
+  },
+  "lean/lake-manifest.json": {
+   "sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+   "bytes": 20227
+  },
+  "lean/lakefile.lean": {
+   "sha256": "bc7c2a4962a5e733060b9fa73544ca2d266715d3ec68a5297088dfca0c7db80f",
+   "bytes": 18322
+  },
+  "lean/formalization.yaml": {
+   "sha256": "d0f68f3aecf285bce867038fcbd819b1b90434958c16ad3227885676ec50f35d",
+   "bytes": 107417
+  },
+  "CONTENTS.md": {
+   "sha256": "3f1bd0532238a6732ef78dde671d10ceca8688c3948df4cbb7c1c7c1e7311581",
+   "bytes": 675875
+  },
+  "lean/OAI/NumberTheory/BSD/WeakBSD.lean": {
+   "sha256": "5811142e01e75762654579e9268875bf8c4f06e97064222ae2f2393696d1c52b",
+   "bytes": 4174
+  },
+  "lean/OAI/NumberTheory/ShaFiniteness/Comparator.lean": {
+   "sha256": "d371af39e95979b925e85264811b14fb99735cc0ffb20f67a80ea7e070df1d18",
+   "bytes": 5451
+  },
+  "lean/OAI/NumberTheory/ShaAV/Comparator.lean": {
+   "sha256": "794af5b05671cadd8a48309f7f113b8a630108b940ba3def44d99ba26e244ab0",
+   "bytes": 4673
+  },
+  "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean": {
+   "sha256": "d886b524ec4b21c71fa601305122975234adb989ec8122f4bd379daf36ae9897",
+   "bytes": 4518
+  },
+  "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf": {
+   "sha256": "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee",
+   "bytes": 3337658
+  },
+  "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf": {
+   "sha256": "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465",
+   "bytes": 4767165
+  },
+  "preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf": {
+   "sha256": "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d",
+   "bytes": 5247005
+  },
+  "preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf": {
+   "sha256": "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831",
+   "bytes": 951373
+  }
+ }
+}

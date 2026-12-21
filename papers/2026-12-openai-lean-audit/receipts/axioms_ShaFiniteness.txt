@@ -1,0 +1,3 @@
+WeierstrassCurve.Affine.Rat.finite_tateShafarevich : ∀ (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E],
+  Finite ↥E.tateShafarevich
+'WeierstrassCurve.Affine.Rat.finite_tateShafarevich' depends on axioms: [propext, Classical.choice, Quot.sound]
