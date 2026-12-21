@@ -1,6 +1,6 @@
 # The December 19 Lean proofs: scripts, receipts and Lean checks
 
-Files behind the technical note *The December 19 Lean proofs: what they state, what the kernel accepted, and what they share* (Distinction Labs, December 21, 2026).
+Files behind the technical note *The December 19 Lean proofs: what they state, what the kernel accepted, and what they share* (Distinction Labs, December 21, 2026), [doi:10.67347/pith.preprint.2026.000127](https://doi.org/10.67347/pith.preprint.2026.000127).
 
 The note audits the Lean proofs OpenAI released on December 19, 2026: [github.com/openai/math](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2) at commit `25d68c071b4859f800ddbe07a3d51f37830104d2`. None of OpenAI's files are copied here. The scripts fetch nothing and read the public commit from your own clone.
 
@@ -58,6 +58,12 @@ The build roots are `OAI.NumberTheory.BSD.WeakBSD`, `OAI.NumberTheory.ShaFiniten
 - `checks/` compiles against the statement files, so build those first and use `tools/f386_lean_check.sh`.
 - The comparison tool used on December 20 listed a changed theorem statement under `problems` without adding it to `mismatches`. The planted changes showed this, the tool here counts it, and the five comparisons were rerun with the same result (`match_*_rerun.txt`).
 - Two long receipts, the group plan and the per-module build log, are compressed.
+
+## Notes after the review on Pith
+
+- **Fixed version.** The tag `2026-12-openai-lean-audit-v1` is the folder as it stood when the paper was submitted. This section, the DOI above and `receipts/partial_declarations.txt` were added afterwards.
+- **The two counts of `partial`.** The text scan counts 234 places where a person wrote `partial def`. The replay skips 679 declarations that carry the kernel's `partial` safety flag, and every one of them is a helper named `_unsafe_rec` that Lean generates when it compiles a recursive function. The two numbers count different things. 580 of the 679 lie in the 19,781 modules and 99 in the other modules we replayed. `receipts/partial_declarations.txt` lists them all.
+- **Known results.** The review calls the function-field formula known, citing Kato and Trihan (2003). Their theorem assumes that the ℓ-primary part of the Tate-Shafarevich group is finite for some prime ℓ. The Lean statement asserts finiteness without that assumption.
 
 ## Licence
 
