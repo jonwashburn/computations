@@ -1,0 +1,73 @@
+\section{Numerical verification}\label{sec:verify}
+
+The theorems are proved in the text. The companion package of this paper computes both sides of their statements, to catch slips of sign and of convention. One side is the sum over histories by the rules of \cref{sec:middles}: areas, front factors and determinants. The other is the sum over all Feynman diagrams with explicit $4\times4$ Dirac matrices, photon propagators in Feynman gauge and polarization vectors. The two share the random events, the list of who meets whom and the conventions for the entries outside. They share no rule for an amplitude. What connects them was fixed beforehand: the strength $g=\sqrt2\,eQ$, the signs $+1$, $-1$ and $-1$ for turns, boosts and trades, and a factor $-1$ for each quantum on an account in debt. No phase is left free.
+
+The package is at
+\begin{center}
+\small\url{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-the-law-on-the-web}
+\end{center}
+It needs nothing but a standard Python and rebuilds everything from nothing in less than a minute. Every computed number in this paper is read from its output. The label \Calc\ marks a number that the package computes, \Input\ one that is taken from a source named beside it or is a fixed setting, and \Assumed\ something that is put in and not derived.
+
+\subsection{Against Dirac matrices}
+
+\begin{table}[t]
+\centering\small
+\caption{Sums over histories against sums over Feynman diagrams with $4\times4$ Dirac matrices. A miss is the size of the difference over the size of the sum of diagrams. Where that sum is zero, only the size of the difference is given. Both are rounding and change from one computer to the next, so the last column gives the bound under which every one stays. The number of cases and the comparisons are \Calc. The bounds, $\val{exchange.against_dirac.turn.bound}{10^{-11}}$ for exchanges, $\val{webs.real.bound}{10^{-9}}$ for the rest and $\val{webs.real.zero_bound}{10^{-12}}$ for sums that are zero, and the seeds were set beforehand and are \Input. For webs with closed loops the integrands are compared at random values of the free totals.}\label{tab:dirac}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Compared & Cases & Every miss\\
+\midrule
+one exchange: turns & $\val{exchange.against_dirac.turn.events}{200}$ & $\val{exchange.against_dirac.turn.worst_miss}{<10^{-11}}$\\
+one exchange: boosts & $\val{exchange.against_dirac.boost.events}{200}$ & $\val{exchange.against_dirac.boost.worst_miss}{<10^{-11}}$\\
+one exchange: trades & $\val{exchange.against_dirac.trade.events}{200}$ & $\val{exchange.against_dirac.trade.worst_miss}{<10^{-11}}$\\
+two polarized electrons, \cref{eq:asym} & $\val{asymmetry.against_dirac.events}{100}$ & $\val{asymmetry.against_dirac.worst_miss}{<10^{-11}}$\\
+light of one hand, \cref{eq:onehand}, up to three quanta & $\val{light.events_in_all}{240}$ & $\val{light.worst_miss}{<10^{-9}}$\\
+random webs, real momenta on record, sum not zero & $\val{webs.real.with_size}{933}$ & $\val{webs.real.worst_miss}{<10^{-9}}$\\
+the same, sum zero: size of the difference & $\val{webs.real.without_size}{67}$ & $\val{webs.real.without_size_worst_gap}{<10^{-12}}$\\
+random webs, exact fractions & $\val{webs.exact.webs}{500}$ & $\val{webs.exact.miss}{0}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:dirac} lists the comparisons. In the random webs everything is drawn at random from a fixed seed: who exchanges with whom and how often, who takes in or gives out light and of which hand, and all momenta. In $\val{webs.real.webs}{1000}$ webs the entries on record are real momenta. Of these webs $\val{webs.real.with_loop}{404}$ have a closed loop, $\val{webs.real.with_debt}{786}$ contain a debt and $\val{webs.real.with_pairs}{274}$ a pair that is made or used up. The totals that go round in a loop are drawn real in one half of the cases and complex in the other, and in $\val{webs.real.with_complex_total}{212}$ webs some exchange passes a complex total. Together the webs have $\val{webs.real.histories}{188{,}253}$ histories.
+
+In $\val{webs.real.with_size}{933}$ webs the sum of the diagrams is not zero, and for these the relative miss is taken (\cref{fig:webs}). In the other $\val{webs.real.without_size}{67}$ it is zero up to rounding, that is, at most $\val{webs.real.size_limit}{10^{-9}}$ \Input. These are exactly the webs of one account without an exchange in which all quanta, two or three, are read on the same side of the books. In the textbook's words all light has one helicity when every quantum is counted as going out, and such amplitudes are known to vanish \cite{ManganoParke1991}. The diagrams cancel: the largest single one has at least the size $\val{webs.real.without_size_largest_diagram}{0.012}$ in every one of these webs. In the sum over histories nothing has to cancel. Every history has a factor zero by \cref{prop:zeros}, and the sum is exactly zero in all $\val{webs.real.without_size_law_zero}{67}$.
+
+In $\val{webs.exact.webs}{500}$ further webs all entries are exact fractions and need not be real momenta. The two sides agree in $\val{webs.exact.equal}{500}$ of them, as fractions, with no rounding; in $\val{webs.exact.zero_on_both_sides}{3}$ both are zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_webs.pdf}
+\caption{The $\val{webs.real.with_size}{933}$ random webs whose sum is not zero. \emph{Left:} size of the sum over histories against size of the sum over Feynman diagrams. Filled marks have a closed loop. \emph{Right:} relative miss of the complex numbers, phase included, against the number of histories in the web. The line is the bound set beforehand \Input; the points are \Calc.}\label{fig:webs}
+\end{figure}
+
+\subsection{Wrong rules miss}
+
+A comparison is worth something only if a wrong rule fails it. \Cref{tab:wrong} changes one rule at a time. Each of the four is a rule one could have written down by mistake.
+
+\begin{table}[t]
+\centering\small
+\caption{One wrong rule at a time, on the $\val{webs.real.with_size}{933}$ random webs whose amplitude is not zero. A rule counts as agreeing on a web if its relative miss is below $\val{webs.wrong_rules.agree_limit}{10^{-6}}$ \Input. The counts are the same with the bound $\val{webs.real.bound}{10^{-9}}$ of \cref{tab:dirac}: where a wrong rule fails, it misses by at least $\val{webs.wrong_rules.smallest_miss_where_wrong}{0.0027}$. All other numbers are \Calc. In $\val{webs.wrong_rules.webs_without_an_exchange}{142}$ of these webs there is no exchange, so the front factor of an exchange plays no part; the first two rules agree on those and on no other.}\label{tab:wrong}
+\begin{tabularx}{\textwidth}{@{}Lr@{}}
+\toprule
+Changed rule & Webs on which it still agrees\\
+\midrule
+the front factor of an exchange is left out & $\val{webs.wrong_rules.front_left_out.agrees_on}{142}$ of $\val{webs.wrong_rules.front_left_out.of}{933}$\\
+the front factor is taken as a size, $|\ar uv|^2$ & $\val{webs.wrong_rules.front_as_a_size.agrees_on}{142}$ of $\val{webs.wrong_rules.front_as_a_size.of}{933}$\\
+an act beside a passing posting weighs with the finished entry & $\val{webs.wrong_rules.finished_entry.agrees_on}{162}$ of $\val{webs.wrong_rules.finished_entry.of}{933}$\\
+a debt gets the strength of the wrong sign & $\val{webs.wrong_rules.no_debt_sign.agrees_on}{520}$ of $\val{webs.wrong_rules.no_debt_sign.of}{933}$\\
+\midrule
+no rule changed & $\val{webs.real.with_size}{933}$ of $\val{webs.real.with_size}{933}$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What premises do, in numbers}
+
+Three clauses can be taken out one at a time in the package, and each time one definite thing breaks.
+\begin{itemize}
+\item \emph{The reading is not seen} (P3). Without it, three exchanges on one record have $\val{break_it.read_unseen.different_without}{64}$ different amplitudes for the $\val{break_it.read_unseen.ways}{64}$ ways to read. The largest chance is $\val{break_it.read_unseen.largest_over_smallest}{>10^5}$ times the smallest. With it there is $\val{break_it.read_unseen.different_with_law}{1}$.
+\item \emph{The front factor} (P4). Without it the chance of equal hands to opposite hands at a right angle falls from $\val{break_it.front_factor.law_90_ratio}{8}:1$ to $\val{break_it.front_factor.without_90_ratio}{2}:1$, and the asymmetry goes from $\val{break_it.front_factor.law_90}{-7/9}$ to $\val{break_it.front_factor.without_90}{-1/3}$.
+\item \emph{One middle at a time} (P8). For three meetings, adding all four histories of \cref{prop:curve} gives an amplitude that is $\val{break_it.add_all_histories.times_too_large}{2}$ times too large: $\val{break_it.add_all_histories.total_with_all_four}{-251/6720}$ in place of $\val{break_it.add_all_histories.total}{-251/13440}$ for the record of \cref{app:worked}, summed over the six orders. The Feynman diagrams give $\val{break_it.add_all_histories.dirac}{-251/1680}$ for $e=Q=1$, which is $(\sqrt2)^6=\val{break_it.add_all_histories.dirac_over_total}{8}$ times the second number, as it should be.
+\end{itemize}
+Not every premise breaks the total chance. A law with a scale, with $h(q)$ as in \cref{tab:ablation}, can still have a total chance of one at second order, because a heavy quantum is a consistent quantum. So a total chance of one does not replace the premise that the total is not seen.

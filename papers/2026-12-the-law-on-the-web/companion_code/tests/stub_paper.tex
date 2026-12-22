@@ -1,0 +1,66 @@
+\documentclass{article}
+\newcommand{\val}[2]{#2}
+\newcommand{\Calc}{[Calculated]}
+\newcommand{\Input}{[Model input]}
+\newcommand{\Est}{[Estimated]}
+\newcommand{\Assumed}{[Assumed]}
+\newcommand{\ent}[2]{\langle #1\,|\,#2\rangle}
+\begin{document}
+% a comment with a number 0.123 that nobody sees
+\section{A small manuscript for the tests} \label{sec:one}
+An exchange that costs twice as much is \val{exchange.twice_the_cost.ratio}{4} times as rare. In 1928, and in
+arXiv:1610.06083, nothing here is a result. A line of 0.5pt is drawn: \rule{0.8\textwidth}{0.4pt}
+
+At a right angle the asymmetry is $\val{asymmetry.law_90}{-\frac{7}{9}} = \val{asymmetry.law_90}{-0.7778} = \val{asymmetry.law_90}{-0.777\ldots}$. Two instruments give
+$\val{asymmetry.laboratory.size}{0.765} \pm \val{asymmetry.laboratory.size_error}{0.010}$ for its size.
+Light on an electron and all the other webs agree, with a miss $\val{webs.real.worst_miss}{<10^{-9}}$, for
+\val{webs.real.histories}{188{,}253} histories. The strength grows by $\val{running.coefficient_electron}{7.7427\times10^{-4}}$
+per unit of $\ln Q^2$. The strength of charge one is \val{strength.g_unit_charge}{0.0108}.
+The four histories add to \val{small_loop.sum}{3/32}, the lit loop to $\val{lit_loop.sum}{-981/30184}$.
+
+\begin{table}[t]
+\caption{Three kinds. \Calc} \label{tab:kinds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Kind & Cost & Price & Cost at $90^\circ$ \\
+\midrule
+turn & $\val{exchange.kinds.turn.cost}{-2 < J < 0}$ & \val{exchange.kinds.turn.price}{0} & $\val{exchange.at_angle.turn_90.J}{-1}$ \\
+boost & $\val{exchange.kinds.boost.cost}{J \ge 0}$ & $\val{exchange.kinds.boost.price}{J}$ & \val{exchange.at_angle.boost_90.J}{2} \\[2pt]
+trade & $\val{exchange.kinds.trade.cost}{J \le -2}$ & $\val{exchange.kinds.trade.price}{-J-2}$ & $\val{exchange.at_angle.trade_90.J}{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{One beam, two instruments.} \label{tab:beam}
+\begin{tabular}{lcl}
+electrons on electrons & \val{asymmetry.laboratory.by_electrons}{86.00} $\pm$ \val{asymmetry.laboratory.by_electrons_error}{0.67} & \Input \\
+light on electrons & \val{asymmetry.laboratory.by_light}{87.44} $\pm$ \val{asymmetry.laboratory.by_light_error}{0.88} & \Input \\
+ratio of the chances & \val{asymmetry.laboratory.cost_ratio.two_instruments}{3.75} $\pm$ \val{asymmetry.laboratory.cost_ratio.two_instruments_error}{0.18} & \Calc \\
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{A record in whole numbers. \Input} \label{tab:record}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Account & First entry & Last entry \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Three partners.} Account 1 receives $\bigl(\begin{smallmatrix}2&2\\6&-2\end{smallmatrix}\bigr)$ from partner 1.} \\[3pt]
+1 & $\ent{(0,-2)}{(1,0)}$ & $\ent{(-1,-2)}{(0,1)}$ \\
+partner 2 & $\ent{(0,1)}{(-\tfrac{11}2,\tfrac12)}$ & $\ent{(-2,1)}{(-\tfrac32,-\tfrac12)}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Two words.} \label{tab:words}
+\begin{tabular}{ll} cost & a number \\ turn & an exchange \\ \end{tabular}
+\end{table}
+
+The page number 144 of a book is listed as allowed.
+
+\begin{thebibliography}{9}
+\bibitem{a} A. Author, Phys. Rev. 123.456, 789 (1999).
+\end{thebibliography}
+\end{document}

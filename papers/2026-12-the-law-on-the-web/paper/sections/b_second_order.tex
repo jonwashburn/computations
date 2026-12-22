@@ -1,0 +1,172 @@
+\section{Second order: proofs}\label[appendix]{app:second}
+
+The strengths and the numbers of \cref{thm:constants} are left out until they are named.
+
+\subsection{Taking back}\label[appendix]{app:takingback}
+
+\begin{proof}[Proof of \cref{thm:takingback}]
+The book has three meetings in this order: the account gives out $K$, meets the partner, and takes $K$ back. By \cref{def:history} two histories have this order. Let $\ent m{\os m}$ and $\ent p{\os p}$ be the middles before and after the meeting with the partner. By \cref{thm:photon} the exchange with the partner weighs $\ar ma\ar{\os p}{\os b}/\det Q$. The exchange of the account with itself starts from $l$ and from $p$ and ends with $\os m$ and $\os k$, so it weighs $\ar lp\ar{\os m}{\os k}/\det K$.
+
+\emph{First history.} The book is divided after the giving out, $m\ot\os m=P_1-x_1\,l\ot\os k$, and the rest after the partner, $p\ot\os p=P_2'-y\,m\ot\os k$ with $P_2'=m\ot\os m+Q=P_2-x_1\,l\ot\os k$. The two middles bring $1/(\det P_1\det P_2')$. From $\ar{\os k}{\os k}=0$ and $\ar ll=0$ follow
+\begin{equation*}
+  \ar ma\ar{\os m}{\os k}=(m\ot\os m)(a,\os k)=P_1(a,\os k),\quad
+  \ar lp\ar{\os p}{\os b}=-(p\ot\os p)(l,\os b)=-P_2(l,\os b)-y\,\ar lm\ar{\os k}{\os b}.
+\end{equation*}
+The amount is $y=\det P_2'/P_2'(m,\os k)$, and $P_2'(m,\os k)=Q(m,\os k)=-\ar lm\ar{\os l}{\os k}$. So this history weighs
+\begin{equation}\label{eq:bookA}
+  \frac{P_1(a,\os k)}{\det K\det Q}\left[-\frac{P_2(l,\os b)}{\det P_1\det P_2'}+\frac{\ar{\os k}{\os b}}{\ar{\os l}{\os k}\det P_1}\right].
+\end{equation}
+
+\emph{Second history.} The book is divided after the partner, $p\ot\os p=P_2-x_2\,l\ot\os k$, and the first part after the giving out, $m\ot\os m=P_1'-y'\,l\ot\os p$ with $P_1'=P_1-x_2\,l\ot\os k$. Now $\ar lp\ar{\os p}{\os b}=-P_2(l,\os b)$. The amount is $y'=\det P_1'/P_1'(l,\os p)$, and since $P_1'=p\ot\os p-Q$, $P_1'(l,\os p)=-Q(l,\os p)=-\ar lk\ar{\os p}{\os k}$. So
+\begin{equation*}
+  \ar ma\ar{\os m}{\os k}=P_1(a,\os k)-y'\,\ar la\ar{\os p}{\os k}=P_1(a,\os k)+\frac{\ar la}{\ar lk}\det P_1',
+\end{equation*}
+and this history weighs
+\begin{equation}\label{eq:bookB}
+  \frac{-P_2(l,\os b)}{\det K\det Q}\left[\frac{P_1(a,\os k)}{\det P_2\det P_1'}+\frac{\ar la}{\ar lk\det P_2}\right].
+\end{equation}
+
+\emph{Sum.} With $r_i=P_i(l,\os k)$ we have $\det P_i=r_ix_i$, $\det P_2'=r_2(x_2-x_1)$ and $\det P_1'=r_1(x_1-x_2)$. By assumption these are not zero, and since $\det Q=\ar lk\ar{\os k}{\os l}\ne0$, neither are the other denominators. Hence
+\begin{equation*}
+  \frac1{\det P_1\det P_2'}+\frac1{\det P_2\det P_1'}=\frac1{r_1r_2(x_2-x_1)}\Bigl(\frac1{x_1}-\frac1{x_2}\Bigr)=\frac1{\det P_1\det P_2},
+\end{equation*}
+and \cref{eq:bookA,eq:bookB} add to \cref{eq:takingback}.
+
+\emph{The first term.} In the textbook's line \eqref{eq:line} for this order the fields are $E_{ij}$, then $a\ot\os b/\det Q$, then $E'_{ij}/\det K$. The term is $\bigl(E_{ij}\bigr)(l,P_1(a,\slot))\,\bigl(E'_{ij}\bigr)(P_2(\slot,\os b),\os k)$ over the four determinants. By \cref{eq:fourways} and \cref{lem:contract}(a) the sum over the four ways of the photon is $\ar l{P_2(\slot,\os b)}\ar{P_1(a,\slot)}{\os k}=-P_1(a,\os k)\,P_2(l,\os b)$ over the four determinants. This is the first term of \cref{eq:takingback}.
+
+\emph{One number.} The second term holds the matrix $P_1/(\det P_1\det K)$, and $P_1=l\ot\os l-K$. Added over $K$ it gives a matrix $C(T)$ that depends on the entry $T=l\ot\os l$ alone. It depends on nothing else, because the way of adding brings in no other entry. If it singles out no frame, $C(\Lambda T\Lambda^\dagger)=\Lambda\,C(T)\,\Lambda^\dagger$ whenever $\det\Lambda=1$. Take the credit with $l=(1,0)$. The matrices $\Lambda=\bigl(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\bigr)$ leave it alone, so $\Lambda C\Lambda^\dagger=C$ for every complex $t$. With $C=\bigl(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\bigr)$ the corner entry changes by $t\gamma+\cc t\beta+|t|^2\delta$, which has to vanish for all $t$. So $\beta=\gamma=\delta=0$ and $C=c\,l\ot\cc l$. Frames take $(1,0)$ to every pair, so $C(T)=c\,T$ for all credits, with one number $c$. If $K$ and $-K$ are treated alike, $C(-T)=-C(T)$, so the same holds for debts. In the second term $P_1(a,\os k)/(\det P_1\det K)$ becomes $c\,\ar al\ar{\os k}{\os l}=c\,\ar la\ar{\os l}{\os k}$, and the term becomes $c\,\ar la\ar{\os k}{\os b}/\det Q$. This is $c$ times the exchange with the partner alone. The third term holds $P_2/(\det P_2\det K)$ with $P_2=k\ot\os k-K$, the same function of the entry $k\ot\os k$. It becomes $-c\,\ar la\ar lk\ar{\os b}{\os k}/(\ar lk\det Q)$, which is the same again.
+\end{proof}
+
+\subsection{A pair that comes and goes}\label[appendix]{app:closed}
+
+\begin{proof}[Proof of \cref{thm:closed}]
+\emph{The two books.} From an entry $m\ot\os m$ back to the same entry the closed book is a stretch with two meetings. If it meets account 1 first, its middle is $p\ot\os p=m\ot\os m-P-x\,m\ot\os m$. The two exchanges weigh $\ar m{l_1}\ar{\os p}{\os n_1}/\det P$ and $\ar p{l_2}\ar{\os m}{\os n_2}/\det P$, and
+\begin{equation*}
+  \ar p{l_2}\ar{\os p}{\os n_1}=(p\ot\os p)(l_2,\os n_1)=(m\ot\os m-P)(l_2,\os n_1)-x\,\ar m{l_2}\ar{\os m}{\os n_1}.
+\end{equation*}
+The middle brings $1/\det(m\ot\os m-P)=-1/(x\,P(m,\os m))$, by \cref{lem:oneamount}. So the last term contributes $+\ar m{l_1}\ar{\os m}{\os n_2}\ar m{l_2}\ar{\os m}{\os n_1}/P(m,\os m)$, without $x$. In the other order $P$ has the other sign, the same product comes with the opposite sign, and the two cancel. So the two histories add to
+\begin{equation}\label{eq:closedbook}
+  \frac1{(\det P)^2}\left\{\frac{\ar m{l_1}\ar{\os m}{\os n_2}\,(m\ot\os m-P)(l_2,\os n_1)}{\det(m\ot\os m-P)}+\frac{\ar m{l_2}\ar{\os m}{\os n_1}\,(m\ot\os m+P)(l_1,\os n_2)}{\det(m\ot\os m+P)}\right\}.
+\end{equation}
+
+\emph{Turning about the axis.} Write $l,n$ for $l_1,n_1$, with other sides $\tau\cc l$, $\tau\cc n$, $\tau=\pm1$. Then $P=\tau(n\ot\cc n-l\ot\cc l)$ and $\det P=-Q^2$. Let $m=xn+yl$, $\os m=\sigma\cc m$, $\sigma=\pm1$, $X=|x|^2$ and $Y=|y|^2$. Then
+\begin{equation*}
+  \det(m\ot\os m-P)=Q^2\bigl(\sigma\tau(X-Y)-1\bigr),\qquad \det(m\ot\os m+P)=-Q^2\bigl(\sigma\tau(X-Y)+1\bigr).
+\end{equation*}
+Neither depends on the phase of $y$. In the numerators the mean over this phase keeps the terms without it. With $u=\ar{\cc n}{\os n_2}$ and $w=\ar{l_2}l$ they are
+\begin{equation*}
+  Q^2X(\tau Y+\sigma)\,uw\qquad\text{and}\qquad Q^2Y(\tau X+\sigma)\,uw .
+\end{equation*}
+The exchange alone weighs $\ar l{l_2}\ar{\tau\cc n}{\os n_2}/\det P=\tau uw/Q^2$. So the mean of \cref{eq:closedbook} is the exchange alone times
+\begin{equation}\label{eq:turned}
+  \frac{X^2+Y^2+\sigma\tau(X+Y)}{Q^2\bigl((X-Y)^2-1\bigr)} .
+\end{equation}
+Nothing of account 2 is left in it. Credits and debts count one half each, and the mean over $\sigma$ takes away the term with $\sigma\tau$.
+
+\emph{The sum over entries.} In the frame in which account 1 goes straight back $l$ and $n$ are orthogonal, both of squared length $Q$. The energy of $m$ is there $E_m=\frac12(|m_0|^2+|m_1|^2)=\frac Q2(X+Y)$, which is \cref{eq:energy}. If $c$ is the cosine of the angle between $m$ and the axis, $QX=E_m(1+c)$ and $QY=E_m(1-c)$. The four real numbers of $m$ count $\rd^4m=2\pi^2E_m\,\rd E_m\,\rd c$. With $v=2E_m/Q$ and $U=2E/Q$ the sum over all $m$ is
+\begin{align*}
+  S(U)&=\frac{\pi^2}4\int_0^Uv\,\rd v\int_{-1}^1\rd c\;\frac{v^2(1+c^2)}{v^2c^2-1}
+  =\frac{\pi^2}4\int_0^U\rd v\left[2v-(v^2+1)\ln\left|\frac{v+1}{v-1}\right|\right],
+\end{align*}
+where the integral over $c$ is a principal value, by S4: $v^2(1+c^2)/(v^2c^2-1)=1+(v^2+1)/(v^2c^2-1)$, and the principal value of $\int_{-1}^1\rd c/(v^2c^2-1)$ is $-\frac1v\ln\bigl|\frac{v+1}{v-1}\bigr|$. An antiderivative of the bracket is $\frac23v^2-(\frac{v^3}3+v)\ln\bigl|\frac{v+1}{v-1}\bigr|-\frac43\ln|v^2-1|$, which gives \cref{eq:S}. For large $U$ the expansion of the logarithm gives
+\begin{equation}\label{eq:Slarge}
+  S(U)=-\frac{\pi^2}3\ln U^2-\frac{5\pi^2}9+O\Bigl(\frac{\ln U}{U^2}\Bigr),
+\end{equation}
+and \cref{eq:growth} follows.
+
+\emph{Factors.} The two exchanges, the posting past the middle and the closed book bring $(\ii g_1g_a)(\ii g_2g_a)\cdot\ii\cdot(-1)=\ii g_1g_2\,g_a^2$. The exchange alone brings $\ii g_1g_2$. So the share is $g_a^2S(U)$.
+\end{proof}
+
+\subsection{Any smooth reading}\label[appendix]{app:smooth}
+
+\begin{proof}[Proof of \cref{thm:smooth}]
+\emph{Beside a turn or a boost.} As in the last proof, with $U=2E/Q$, the share is $g_a^2$ times
+\begin{equation*}
+  \frac{\pi^2}4\int_{-1}^1\rd c\,(1+c^2)\int_0^{U\omega(c)}\frac{v^3\,\rd v}{v^2c^2-1},
+\end{equation*}
+as a principal value. For large $U$ its derivative in $U$ is
+\begin{equation*}
+  \frac{\pi^2}4\,U\int_{-1}^1\frac{(1+c^2)\,\omega(c)^4}{x^2-U^{-2}}\,\rd c,\qquad x=c\,\omega(c).
+\end{equation*}
+Near $c=0$ one may take $x$ for the variable in place of $c$, because $\omega(0)>0$. We use the following. Let $G$ be smooth near $x=0$. As $\epsilon\to0$ the principal value of $\int G(x)\,\rd x/(x^2-\epsilon^2)$ is $A+B\epsilon^2+O(\epsilon^4)$, where $A$ and $B$ are the finite parts of $\int G\,\rd x/x^2$ and $\int G\,\rd x/x^4$: leave out $|x|<\eta$ and drop what grows like $1/\eta$ or $1/\eta^3$ as $\eta\to0$. Away from $x=0$ this is the expansion of $1/(x^2-\epsilon^2)$. On $|x|<a$ write $G=G_0+G_1x+G_2x^2+G_3x^3+x^4G_4(x)$. The odd terms drop out. For $1$ the principal value is $-\frac1\epsilon\ln\frac{a+\epsilon}{a-\epsilon}=-\frac2a-\frac{2\epsilon^2}{3a^3}+O(\epsilon^4)$, and these are the finite parts of $\int\rd x/x^2$ and $\int\rd x/x^4$. For $x^2$ and $x^4G_4$ use $x^2/(x^2-\epsilon^2)=1+\epsilon^2/(x^2-\epsilon^2)$ once and twice.
+
+With $\epsilon=1/U$ the derivative is therefore $\frac{\pi^2}4(AU+B/U)+O(U^{-3})$. Here $B$ is the finite part of $\int(1+c^2)\omega^4\,\rd c/x^4=\int(1+c^2)\,\rd c/c^4$, where the gap is $|x|<\eta$. The antiderivative $H(c)=-\frac1{3c^3}-\frac1c$, taken at the two ends $c(\pm\eta)$ of the gap, is a series in $\eta$ that begins with $\eta^{-3}$. Its constant term is the same at both ends and drops out of the difference. So
+\begin{equation*}
+  B=H(1)-H(-1)=-\frac83,
+\end{equation*}
+whatever $\omega$ is. Integrate over $U$: the share is $g_a^2$ times $\frac{\pi^2}8AU^2-\frac{2\pi^2}3\ln U$ and a constant that depends on $\omega$ alone, and a rest that goes to zero. For $\omega=1$, $A$ is the finite part of $\int_{-1}^1(1+c^2)\,\rd c/c^2$, which is zero.
+
+\emph{Beside a trade.} Now $\os n_1=-\tau\cc n_1$, $P=-\tau(n\ot\cc n+l\ot\cc l)$ and $\det P=Q^2$. The determinants of the two middles are $Q^2\bigl(1\pm\sigma\tau(X+Y)\bigr)$. The same steps as before give, in place of \cref{eq:turned},
+\begin{equation}\label{eq:turnedtrade}
+  \frac{X^2+Y^2-\sigma\tau(X-Y)}{Q^2\bigl(1-(X+Y)^2\bigr)} .
+\end{equation}
+In the frame in which the total rests $l$ and $n$ are again orthogonal, of squared length $Q$, and $X+Y=v$ does not depend on the direction. The mean over $\sigma$, credits and debts one half each, takes away the term with $\sigma\tau$, whatever $\omega$ is. So the real part of the share is $g_a^2$ times
+\begin{equation*}
+  -\frac{\pi^2}4\int_{-1}^1\rd c\,(1+c^2)\int_0^{U\omega}\frac{v^3\,\rd v}{v^2-1}=-\frac{\pi^2}8\int_{-1}^1\rd c\,(1+c^2)\bigl[U^2\omega^2+\ln|U^2\omega^2-1|\bigr].
+\end{equation*}
+Since $\int_{-1}^1(1+c^2)\,\rd c=\frac83$, this has the form stated. The other entry can stand at $v=1$, in every direction. By S4 the determinant is read there from above, so $1/(1-v)$ becomes its principal value and $-\ii\pi\,\delta(1-v)$. This adds
+\begin{equation*}
+  -\ii\pi\cdot\frac12\cdot\frac{\pi^2}2\int_{-1}^1\rd c\,\frac{1+c^2}2=-\frac{\ii\pi^3}3 .\qedhere
+\end{equation*}
+\end{proof}
+
+For $\omega=1$ the last formula is $-\frac{\pi^2}3\bigl[U^2+\ln|U^2-1|\bigr]$. Without its term in $U^2$ it tends to $-\frac{\pi^2}3\ln U^2$ with nothing left over, where \cref{eq:Slarge} leaves $-\frac59\pi^2$ beside a turn or a boost. The two numbers cannot both be put into one strength. This is what the first way leaves open. The second way assumes one function for all three kinds, and then there is one number.
+
+\subsection{The growth from the total chance}\label[appendix]{app:growth}
+
+\begin{lemma}[The share knows only the total]\label[lemma]{lem:shareofs}
+Let the entries stand, and let account 1 act once, so that the amplitude is linear in $l_1$ and in $\os n_1$. Let the amplitude be the same in every frame, and let it change with the phases of the units of $l_2$ and $n_2$ as one exchange does. Then it is the one exchange times a function of $D=\det K$ alone, one for each choice of sides of account 2.
+\end{lemma}
+
+\begin{proof}
+Let $l_2$ and $n_2$ not be multiples of each other, $l_1=\alpha n_2+\beta l_2$ and $\os n_1=\gamma\cc n_2+\delta\cc l_2$. For $|q|=1$ there is a matrix $\Lambda$ with $\det\Lambda=1$, $\Lambda n_2=qn_2$ and $\Lambda l_2=\cc q\,l_2$. It multiplies $\alpha\gamma$ and $\beta\delta$ by $1$, $\alpha\delta$ by $q^2$ and $\beta\gamma$ by $\cc q^2$. The one exchange, $\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}/\det K$, gets the factor $\cc q$ from the unit of $l_2$ and the factor $\cc q$ from that of $\os n_2=\pm\cc n_2$. So by frames and phases the amplitude is unchanged if its four terms are multiplied by $\cc q^2$, $\cc q^2$, $1$ and $\cc q^4$. For all $q$ that leaves the term with $\alpha\delta$. The one exchange is a multiple of $\alpha\delta$ as well. The quotient depends on $l_2$ and $n_2$ alone and does not change with frames and phases. These take any two pairs to any other two with the same $|\ar{l_2}{n_2}|$, and $\det K=\pm|\ar{l_2}{n_2}|^2$.
+\end{proof}
+
+The lemma covers taking back by account 2 and pairs that come and go; for taking back by account 1 exchange the roles. It does not cover two quanta in the middle, where both accounts act twice.
+
+\begin{proof}[Proof of \cref{thm:growth}]
+\emph{(a) The trade.} Before a trade stand the credit $l$ and the debt $\ent n{-\cc n}$, after it the credit $k$ and the debt $\ent{k'}{-\cc k'}$, with $l\ot\cc l+n\ot\cc n=P=k\ot\cc k+k'\ot\cc k'$ and $D=\det P>0$. Account 1 goes from $l$ to $n$, account 2 from $k'$ to $k$. By \cref{thm:photon} the trade weighs
+\begin{equation}\label{eq:trade}
+  w(1\to2)=-\frac{\ar l{k'}\,\ar{\cc n}{\cc k}}D .
+\end{equation}
+
+\emph{(b) Counting pairs.} The pairs of entries $(m,m')$ whose total $m\ot\cc m+m'\ot\cc m'$ lies in a given set are counted alike in every frame. The count scales like the volume of the set if all entries are multiplied by one real number. So it is a constant $C$ per unit of the four momentum components of the total. From $\int\ee^{-|m|^2-|m'|^2}=\pi^4$ over the eight real numbers and $\int\ee^{-2P^0}\,\rd^4P=\frac\pi2$ over $P^0>|\vec P|$ follows $C=2\pi^3$. In the frame with $P=\varrho^2\,\mathbf 1$, so $D=\varrho^4$, no direction is special, and
+\begin{equation*}
+  m\ot\cc m=\tfrac12\varrho^2(1+\vec e\cdot\vec\sigma),\qquad m'\ot\cc m'=\tfrac12\varrho^2(1-\vec e\cdot\vec\sigma)
+\end{equation*}
+with a unit vector $\vec e$. The count is $\frac{\pi^2}2\,\rd\Omega$ over its directions.
+
+\emph{(c) A pair of a third account.} Let the pair $(m,m')$ of account 3 stand between. By \cref{eq:trade}
+\begin{equation*}
+  w(1\to3)\,w(3\to2)=\frac{(m'\ot\cc m')(l,\cc k)\;(m\ot\cc m)(k',\cc n)}{D^2}=\frac{(1-\vec e\cdot\vec\sigma)(l,\cc k)\;(1+\vec e\cdot\vec\sigma)(k',\cc n)}{4D} .
+\end{equation*}
+The mean of $e_ae_b$ over directions is $\frac13\delta_{ab}$. By $\sum_a(\sigma_a)_{ij}(\sigma_a)_{pq}=2\delta_{iq}\delta_{jp}-\delta_{ij}\delta_{pq}$, and because $l$ and $n$ are orthogonal in this frame, $\sum_a\sigma_a(l,\cc k)\,\sigma_a(k',\cc n)=-\mathbf 1(l,\cc k)\,\mathbf 1(k',\cc n)$. So the mean of the product is $\mathbf 1(l,\cc k)\,\mathbf 1(k',\cc n)/(3D)$. The pairs $k,k'$ and $l,n$ are orthogonal and all of length $\varrho$, so $l=\alpha k+\beta k'$ and $n=\zeta(-\cc\beta k+\cc\alpha k')$ with $|\zeta|=1$. Then $\mathbf 1(l,\cc k)\,\mathbf 1(k',\cc n)/D$ and $w(1\to2)$ are both equal to $\alpha^2\cc\zeta$. Hence
+\begin{equation}\label{eq:thirdpair}
+  \frac{\pi^2}2\int\rd\Omega\;w(1\to3)\,w(3\to2)=\frac{2\pi^3}3\,w(1\to2).
+\end{equation}
+
+\emph{(d) An exchange inside the new pair.} Let account 2 have made the pair $(m,m')$, and let an exchange inside it turn $m$ into $k$. In the book of the debt $k'$ becomes $m'$. With the units $m=\cos\frac\theta2\,k+\ee^{\ii\varphi}\sin\frac\theta2\,k'$ and $m'=-\ee^{-\ii\varphi}\sin\frac\theta2\,k+\cos\frac\theta2\,k'$ this exchange weighs
+\begin{equation*}
+  \frac{-\ar m{k'}\ar{\cc k}{\cc m'}}{-|\ar mk|^2}=\frac{1+\cos\theta}{1-\cos\theta} .
+\end{equation*}
+Its mean over directions is not finite. Cut off small crossings by taking a small $\lambda^2$ off the determinant of the total that passes. With $\nu=\lambda^2/D$ the weight becomes $(1+\cos\theta)/(1-\cos\theta+2\nu)$. The mean of $w(1\to2')$ over $\varphi$ is $\cos^2\frac\theta2\,w(1\to2)$. So
+\begin{equation}\label{eq:insidepair}
+\begin{aligned}
+  \frac{\pi^2}2\int\rd\Omega\;w(1\to2')\,w(2'\to2)&=2\pi^3\,b(\nu)\,w(1\to2),\\
+  b(x)=\int_0^1\frac{(1-y)^2}{y+x}\,\rd y&=(1+x)^2\ln\frac{1+x}x-\frac32-x .
+\end{aligned}
+\end{equation}
+For small $x$ this is $\ln\frac1x-\frac32$ up to terms that go to zero, and for large $x$ it is $\frac1{3x}$ up to terms in $1/x^2$.
+
+\emph{(e) The functions.} By \cref{thm:constants} a pair that is used up and a pair that is made bring $-1$ together. So $T_1(1\to2)=-g_1g_2\,w(1\to2)$ and $T_1(1\to a)=-g_1g_a\,w(1\to a)$. An exchange inside a pair has no minus sign. The second-order parts are $T_2(1\to2)=-g_1g_2\,g_a^2f(D)\,w(1\to2)$ and $-g_1g_2\,g^2h(D)\,w(1\to2)$. If $a$ is account 1 or 2, the two have the same strengths. Then let there be $N$ accounts with the strength of $a$, under other names. The first part is linear in $N$ and the second does not depend on it, and \cref{eq:cut} has to hold for every $N$. Read from its end, $w(1\to2)$ becomes its conjugate. So \cref{eq:cut} asks for
+\begin{equation}\label{eq:jumps}
+  f-\cc f=-\frac{2\pi^3}3\,\ii,\qquad h-\cc h=2\pi^3\,\ii\;b\Bigl(\frac{\lambda^2}D\Bigr)\qquad(D>0,\ \text{read from above}).
+\end{equation}
+A function that is differentiable off the ray $D\ge0$ and real for $D<0$ has conjugate values at conjugate points. So \cref{eq:jumps} says by how much $f$ and $h$ jump from below the ray to above it. The function $\frac{\pi^2}3\ln(-D/\mu^2)$ has the jump of $f$ for every $\mu^2>0$. The difference of the two has none. It is continuous for $D\ne0$, so by Morera's theorem it is differentiable there. It grows more slowly than $1/D$ at $D=0$, so it is differentiable at $0$ as well. It grows more slowly than $D$, so by Liouville's theorem it is constant, and as a real constant it goes into $\mu^2$. The difference of two functions $h$ is constant for the same reason, and one function with the jump of $h$ is
+\begin{equation}\label{eq:hfunction}
+  h(D)=\frac D\pi\int_0^\infty\frac{\pi^3\,b(\lambda^2/D')}{D'(D'-D)}\,\rd D' .
+\end{equation}
+It has the properties that \cref{thm:growth} asks for. For small $D'$ the numerator is $\pi^3D'/3\lambda^2$ in the lowest order and for large $D'$ it grows like a logarithm, so the integral converges, and it is differentiable off the ray and real for $D<0$. Since $b(\lambda^2/D')$ is smooth for $D'>0$, the limits from both sides of the ray are continuous and differ by $2\pi\ii$ times the residue, which is \cref{eq:jumps}. For $|D|\to\infty$ the function $h$ grows like the square of a logarithm, and at $D=0$ it goes to zero. For taking back by account 1, before the trade, the same computation holds with the roles exchanged. Conversely, functions with these jumps satisfy \cref{eq:cut} in these parts.
+\end{proof}
+
+Without the conditions on growth, or if the share before a trade and the share after it could be two different functions, there are more solutions: any polynomial could be added in the first case. The theorem uses the cut of the three selected parts, two of taking back and one of pairs. It says nothing about the part with two quanta in the middle. If a pair used up and a pair made brought $+1$ together, \cref{eq:cut} could be met as well, with the opposite sign of $f$. \Cref{thm:constants} excludes that.

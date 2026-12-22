@@ -1,0 +1,63 @@
+\section{The phase of a unit}\label[appendix]{app:phase}
+
+P4 says that an act counts once per complex unit of its two own entries. That puts in a size, $1/|p|$, which a chance can show, and a phase, which no chance can show. The phase need not be put in as such. It follows from three other conditions, which are assumptions in their turn: the mirror image of a unit counts as the mirror image; one rule reads every factor of a history; and the sum over the histories does not jump at a record where no middle can stand.
+
+In place of P4 let only this be known about the act. It is not zero for all $l,r,n$, and there are numbers $\chi(p)$ with
+\begin{equation}\label{eq:chi}
+  f(pl,r,n)=f(l,r,pn)=\chi(p)\,f(l,r,n),\qquad |\chi(p)|=\frac1{|p|},\qquad \chi(\cc p)=\cc{\chi(p)}
+\end{equation}
+for all complex $p\ne0$. The last equation is the first condition.
+
+\begin{lemma}[What is left open]\label[lemma]{lem:upsilon}
+Under P2, P3 and \cref{eq:chi} there are a number $g$ and a map $\upsilon$ of the unit circle to itself, with $\upsilon(pq)=\upsilon(p)\upsilon(q)$, such that
+\begin{equation}\label{eq:rho}
+  f(l,r,n)=\frac{g}{\rho(\ar ln)},\qquad \rho(h)=|h|\;\upsilon\Bigl(\frac h{|h|}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $f$ is not always zero, $\chi(pq)=\chi(p)\chi(q)$. As in the proof of \cref{thm:act}, $f$ is a function of $x=\ar lr$, $y=\ar ln$, $z=\ar rn$, and by \cref{eq:chi} the quotient $f/\chi(y)$ does not change under the two scalings of units. So it is a function of $w=xz/y$, and by P3 it is a constant $g$. For real $p$ the number $\chi(p)$ is real. For $q>0$ therefore $\chi(q)=\chi(\sqrt q)^2>0$, so $\chi(q)=1/q$. Put $\upsilon(q)=1/\chi(q)$ for $|q|=1$.
+\end{proof}
+
+Nothing more is known about $\upsilon$ at this point, not even that it is continuous. The other factors of a history have to count the units of its entries in the same way. The second condition is that one rule reads them all: a history that weighs $h$ by the law, with all strengths one, now weighs $\rho(h)$.
+
+\begin{theorem}[The phase]\label[theorem]{thm:phase}
+For small complex $z$ and for $p$ near $1$ put $s=2-\tfrac12|z+1|^2$ and $t=2-|z|^2$, and let three accounts go from these first entries to these last ones:
+\begin{align*}
+ S:&\quad \entp{(1,0)}{(s,0)} &&\longrightarrow\quad \entp{p\,(0,1)}{p^{-1}(0,t)},\\
+ T:&\quad \entp{\bigl(\tfrac12(\cc z+1),\,1\bigr)}{(z+1,\,2)} &&\longrightarrow\quad \entp{(1,1)}{(1,1)},\\
+ U:&\quad \entp{(0,1)}{(0,1)} &&\longrightarrow\quad \entp{(1,z)}{(1,\cc z)} .
+\end{align*}
+All six entries are credits, and the books balance. $S$ meets $T$ once and $U$ once, and nobody recorded the entry in between. Suppose, as the third condition, that the sum of the two histories, each read by $\rho$, has one limit as $(z,p)\to(0,1)$ with $z\ne0$. Then $\upsilon(q)=q$ for all $q$, or $\upsilon(q)=\cc q$ for all $q$. So $f(l,r,n)=g/\ar ln$, or every amplitude is the complex conjugate of such a one, and no chance can tell the two apart.
+\end{theorem}
+
+\begin{proof}
+If $S$ meets $T$ first, the total in the middle has the determinant $1-|z|^2$. If it meets $U$ first, the determinant is $\mu=(1-\tfrac12|z+1|^2)(1-|z|^2)-|z|^2$. At $z=0$ these are $1$ and $\frac12$, so no entry can stand in the middle there. By \cref{def:history} and \cref{eq:W}, with all strengths one, the two histories weigh
+\begin{equation}\label{eq:twohistories}
+  h_1=\frac t{\delta p}\Bigl(a-\frac1z\Bigr),\qquad h_2=\frac t{\delta p}\Bigl(b+\frac1z\Bigr),
+\end{equation}
+where $\delta=\tfrac12|z+1|^2-1-|z|^2$ is the determinant of the total that $T$ passes, and
+\begin{equation*}
+  a=\frac{1-\cc z}{1-|z|^2},\qquad b=\frac{s\,\cc z+\tfrac12(\cc z+1)}{\mu}.
+\end{equation*}
+At $z=0$, $a=b=1$ and $t/\delta=-4$. So each of the two grows without limit as $z\to0$, and $h_1+h_2$ goes to $-8$.
+
+\emph{A line of records.} Choose $p$ as the function of $z$ for which $h_1+h_2=-8$. Then $p\to1$ as $z\to0$. With $X=-h_2$ the two histories weigh $X-8$ and $-X$, and
+\begin{equation*}
+  \frac8X=\frac{z\,(a+b)}{1+zb} .
+\end{equation*}
+As a map of the plane the right side is continuously differentiable near $z=0$, and its derivative there is multiplication by $2$. So it takes every small value, and $X$ takes every large one. Hence $\rho(X-8)+\rho(-X)$ has one limit as $|X|\to\infty$, in whatever direction. Put $-X$ for $X$ and divide by $\upsilon(-1)=\pm1$: $\rho(X+8)+\upsilon(-1)\rho(X)$ has one limit.
+
+\emph{The two signs.} Along $X=R>0$ this is $R+8+\upsilon(-1)R$. So $\upsilon(-1)=-1$ and the limit is $8$. For every $e$ with $|e|=1$ therefore
+\begin{equation}\label{eq:onelimit}
+  \rho(Re+8)-R\,\upsilon(e)\longrightarrow8\qquad(R\to\infty).
+\end{equation}
+
+\emph{All directions.} Let $e=x+\ii y$ with $y>0$. Then $Re+8=y\,(-\ii e)(\ii R_1+8)$ with $R_1=(R+8x)/y$. Use \cref{eq:onelimit} in the direction $\ii$, and $\upsilon(-\ii)\upsilon(\ii)=1$:
+\begin{equation*}
+  \rho(Re+8)=y\,\upsilon(-\ii e)\bigl(R_1\upsilon(\ii)+8+o(1)\bigr)=\upsilon(e)(R+8x)+\frac{8y\,\upsilon(e)}{\upsilon(\ii)}+o(1).
+\end{equation*}
+Compare with \cref{eq:onelimit} in the direction $e$: $\upsilon(e)\,\bigl(x+y/\upsilon(\ii)\bigr)=1$. Since $\upsilon(\ii)^2=\upsilon(-1)=-1$, $\upsilon(\ii)$ is $\ii$ or $-\ii$. So $\upsilon(e)=1/(x\mp\ii y)$, which is $e$ in the first case and $\cc e$ in the second, for all $e$ with $y>0$. For $y<0$ use $\upsilon(e)\upsilon(\cc e)=1$.
+\end{proof}
+
+The third condition is the one that D2 states on the second road (\cref{sec:second}): an amplitude is infinite, or jumps, only where an entry can stand. At $z=0$ each of the two histories is infinite although no entry fits, and only their sum has a value. The sum has one only if the amplitudes add with the right phase.

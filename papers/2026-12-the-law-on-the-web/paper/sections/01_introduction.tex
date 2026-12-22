@@ -1,0 +1,62 @@
+\section{Introduction}\label{sec:intro}
+
+Two electrons meet and part at an angle. Quantum electrodynamics gives the chance of every angle. At energies where the mass of the electron no longer matters, the amplitude behind that chance is built from one simple fraction: two areas in the numerator, the square of the momentum that passed in the denominator. The usual way to this fraction starts from a field, a gauge symmetry and a Lagrangian, and much of what these bring in cancels before the end \cite{ManganoParke1991,Dixon2014}. This paper starts elsewhere. It asks what amplitude a \emph{permanent record} of the event allows.
+
+The record is a ledger. Each charge is an account. It writes entries, one after another, in a book of its own, and nothing that has been written is changed. An entry is a pair of complex numbers. Whatever one entry receives is charged, in the same act, to the other side of the entry it came from. This is double-entry bookkeeping \cite{Ellerman1985}, with pairs of complex numbers in place of money. A pair together with its other side is a light-like momentum, and the double entry is the conservation of momentum. The accounts and their exchanges form a web.
+
+Two questions are then open. The first is about motion. An event that loses nothing, written down in the order of time, is a unitary $2\times2$ matrix, and no product of unitary matrices is a Lorentz boost. Where in such a web are the boosts? The second is about chance. Two histories can lead to the same record. What does each weigh?
+
+Both have short answers.
+
+\begin{rules}
+\noindent\textbf{Boosts.} An account in debt writes its book against the order of time. Let a credit and a debt exchange, and let each stay what it is. Read from the last entries of the two books to their next ones, the exchange does to both entries what one Lorentz boost does, up to turns about the line of their momenta, in the frame in which these momenta are opposite and of equal energy. If the boost has the rapidity $r$, the exchange has the price $\cosh r-1$, and every $r$ occurs.
+
+\medskip
+\noindent\textbf{Weights.} An act that takes an account from its last entry $l$ to its next entry $n$ has the amplitude
+\begin{equation}\label{eq:law}
+  f(l,n)=\frac{g}{\ar{l}{n}},\qquad \ar{l}{n}=l_0n_1-l_1n_0 .
+\end{equation}
+An exchange is two such acts and the front factor $\ar{u}{v}\ar{v}{u}$ of the two entries from which it starts. If the matrix that takes the last entries to the next ones has the entries $a,b,c,d$, and its cost is $J=2bc/(ad-bc)$, its amplitude is
+\begin{equation}\label{eq:lawexchange}
+  \frac{g_1g_2}{bc}=\frac{2g_1g_2}{J\,(ad-bc)},\qquad\text{so its chance goes as}\qquad \frac{4\,|g_1g_2|^2}{J^2}.
+\end{equation}
+\end{rules}
+
+\noindent For the same two accounts, an exchange that costs twice as much is four times as rare. The amplitude is infinite only at the cost zero. There the total that passes has the form of a single entry, which is what a quantum of light is; between real entries it is the limit in which nothing is deflected. The rest of the paper proves these statements and follows them through webs of many accounts.
+
+\begin{table}[t]
+\centering\small
+\caption{Words of this paper and words of the textbook. That a total is a momentum and that a charge is an account is put in \Assumed. That an exchange is one photon is proved in \cref{thm:photon}.}\label{tab:words}
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+Word & Meaning here & In the textbook\\
+\midrule
+entry $\ent{l}{\os l}$ & a pair $l\in\C^2$, its \emph{holding}, and a second pair $\os l$, its \emph{other side} & two-component spinor of a massless particle, and its conjugate\\
+total $l\ot\os l$ & what an entry adds to the web & light-like momentum, $p^0-\vec p\cdot\vec\sigma$\\
+credit, debt & other side is $+$ or $-$ the mirror image $\cc l$ & left-handed particle; its antiparticle, read backward\\
+account, book & one charge of one hand; its entries in the order it writes them & one charged line\\
+posting & a multiple of one entry added to another, and charged to it & a term in the balance of momentum\\
+exchange & two accounts write their next entries from each other's & one photon between two charges\\
+quantum & an entry without an account & external photon of definite helicity\\
+middle & an entry that nobody recorded & internal line of a charge\\
+strength $g$ & a real number for each account & $\sqrt2\,eQ/(2\pi)^2$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Results}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Books and boosts} (\cref{sec:accounts}). In the order of time every lossless exchange has price zero. Along the books, exchanges between standing entries are of three kinds: turns, boosts and trades. Every real number except $0$ and $-2$ is the cost of exactly one kind. Amplitudes depend on the cost and not on the price; for boosts the two are equal.
+\item \emph{The first road} (\cref{sec:first}). Nine premises, P1 to P9, say what a record holds and what an act of writing can see. One act needs four of them. With P7 for what can stand in the record, an act satisfies P2, P3 and the count of units in P4 exactly when its amplitude is \cref{eq:law}. If a clause of the four is dropped, an explicit rival for one act or one exchange passes the rest.
+\item \emph{Light} (\cref{sec:light}). A quantum of light is an entry that is written and left standing, or one without an account that is read and used up. Its two hands are the two sides of the books. It has spin one because the factor in front of an act with light sees two entries and nothing else.
+\item \emph{Middles that nobody recorded} (\cref{sec:middles}). P8 gives each of them the weight one over the determinant of its total, and passes one at a time. No other weight that depends on this total is free of a scale (\cref{prop:middle}). The sum over the histories that leave one record then equals the integrand of massless quantum electrodynamics, for every web of distinct accounts in general position, with quanta of either hand and any number of closed loops between different accounts. The totals that go round in the loops are held fixed, and nothing is integrated.
+\item \emph{A total chance of one} (\cref{sec:chance}) gives each exchange, each act with light and each middle its factor $\ii$, gives exchange and light one strength, makes like charges repel, and subtracts the two readings of identical accounts. If an act counts both of its own entries the same whole number of times, that number has to be one. At second order the strength of a charge grows with the momentum that passes: $g^2$ gains the fraction $\alpha/3\pi$ per electron for each unit of $\ln Q^2$. This takes either further rules for a book that closes on itself or assumptions on analyticity. Only the logarithm is found, and not the constant beside it.
+\item \emph{The second road} (\cref{sec:second}). Counts of units, with two for light, infinities only where an entry can stand, a stated factorization there, and decay at infinite cost lead to the same amplitudes by Liouville's theorem. The absence of an energy scale, which the first road puts in, comes out on this one. The amplitude of a web is fixed, and the sum over histories is one way to write it.
+\end{enumerate}
+
+\subsection{What is new and what is not}\label{sec:notnew}
+
+The amplitudes are those of quantum electrodynamics with massless charges, and the paper makes no new prediction. The second road is established mathematics: that symmetry and units fix an amplitude of three particles, and that poles fix larger ones, is due to Benincasa and Cachazo \cite{BenincasaCachazo2007} and to Britto, Cachazo, Feng and Witten \cite{BCF2005,BCFW2005}. Recursion for a charged line with light is in Badger and Henn \cite{BadgerHenn2010}, and closed formulas for light of one hand are in \cite{KleissStirling1986,Bartsch2025}. Reading an antiparticle as a particle that runs backward is due to St\"uckelberg \cite{Stueckelberg1941} and Feynman \cite{Feynman1949a,Feynman1949b}, and matter and antimatter have been compared with credit and debt before \cite{Braun2001}.
+
+What is offered here is the set of premises. They speak of entries, of what a record holds, and of what an act of writing can and cannot see. They do not mention a field, a Lagrangian or a Dirac matrix. Some of them are strong. P2 contains the absence of a scale, P4 the spin of the charge and that of light, and P8 gives an unrecorded entry the weight of a propagator. \Cref{tab:words} sets the words of the premises beside the textbook's. The paper lists every premise and shows by explicit rivals what those about one act do. We are not aware of an earlier derivation of these amplitudes from premises about records. \Cref{sec:scope} says what is proved, what agrees with known physics, what is put in, and what is open, and \cref{sec:related} says what we have not found elsewhere.

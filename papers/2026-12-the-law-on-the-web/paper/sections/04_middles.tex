@@ -1,0 +1,308 @@
+\section{Middles that nobody recorded}\label{sec:middles}
+
+An account can meet several partners between two entries on record. What it held in between is not in the record. This section says what such a stretch weighs, and shows that the sum over the ways it can have gone is the textbook's sum over Feynman diagrams.
+
+\subsection{Where a middle can stand}
+
+\begin{definition}[Stretch]\label[definition]{def:stretch}
+A \emph{stretch} is an account with a first entry $\ent l{\os l}$, a last entry $\ent k{\os k}$ and a finite nonempty set $S$ of meetings between them. Meeting $j$ passes the total $K_j$ to the account, and
+\begin{equation}\label{eq:stretch}
+  l\ot\os l+\sum_{j\in S}K_j=k\ot\os k .
+\end{equation}
+For $F\subset S$ put $P_F=l\ot\os l+\sum_{j\in F}K_j$, and for a matrix $P$ put $r(P)=P(l,\os k)$.
+\end{definition}
+
+If the meetings in $F$ came first, the total after them is $P_F$. It is the total of one entry only if its determinant is zero, and in general it is not. The account can still have written an entry there. The postings of \cref{eq:posting} allow one more: a posting of an amount $x$ from the first entry of the stretch to the last, \emph{past} the middle. It leaves the total $P_F-x\,l\ot\os k$ in the middle.
+
+\begin{lemma}[One amount]\label[lemma]{lem:oneamount}
+$\det(P_F-x\,l\ot\os k)=\det P_F-x\,r(P_F)$. If $r(P_F)\ne0$, an entry can stand between the meetings in $F$ and the others at exactly one amount, $x_F=\det P_F/r(P_F)$.
+\end{lemma}
+
+\begin{proof}
+This is \cref{lem:contract}(c). A nonzero matrix is a total $m\ot\os m$ exactly when its determinant is zero.
+\end{proof}
+
+With that amount the stretch falls into two:
+\begin{equation}\label{eq:parts}
+  l\ot(\os l-x_F\os k)+\sum_{j\in F}K_j=m\ot\os m,\qquad
+  m\ot\os m+\sum_{j\in S\setminus F}K_j=(k-x_Fl)\ot\os k .
+\end{equation}
+To the meetings in $F$ the first entry owed $\os l-x_F\os k$. From the others the last entry received $k-x_Fl$. Each part is again a stretch.
+
+What does such a middle bring to the amplitude? P8 puts in one over the determinant of the total at its place,
+\begin{equation}\label{eq:cutweight}
+  \frac1{\det P_F}=\frac1{x_F\,r(P_F)} .
+\end{equation}
+In terms of the posting this is one over the amount that passes the middle, counted in the unit $r(P_F)$. It is a premise, and we do not derive it from a count of real totals. Real amounts $x$, counted evenly on their own scale $\rd x/|x|$ and with an ordinary delta function for the condition that an entry can stand, would give $1/|\det P_F|$, a size and not a number with a sign. With sizes the smallest loop of \cref{sec:worked} would add to $\val{small_loop.sum_with_sizes}{-17/96}$ and not to $\val{small_loop.sum}{3/32}$. What can be shown is that no other number would do without a scale.
+
+An exchange has no scale. If all holdings of a web are multiplied by one complex number $p$, every total gets the factor $p$, and no weight \eqref{eq:W} changes. One more exchange between two accounts that are already joined brings two more middles and one more free total $K$, which is summed over, and $\rd^4K$ gets the factor $p^4$. A total in a middle need not be real, so $p$ may be complex. If a middle brings the number $c(P)$, the web therefore has no scale only if
+\begin{equation}\label{eq:noscale}
+  c(pP)\,c(pP')\,p^4=c(P)\,c(P')\qquad\text{for all }p\ne0 .
+\end{equation}
+
+\begin{proposition}[What a middle can bring]\label[proposition]{prop:middle}
+Let a middle bring a number $c\ne0$ that depends on the total $P$ at its place, on the holding $l$ with which the stretch begins and on the other side $\os k$ with which it ends, with $\det P\ne0$ and $r=P(l,\os k)\ne0$. Let it be the same in every frame, where the two sides of the books may change frame independently, and let it not depend on the units of $l$ and $\os k$. If it brings in no scale, \cref{eq:noscale}, then $c=\kappa/\det P$ with one number $\kappa$.
+\end{proposition}
+
+\begin{proof}
+Put $e=P(\slot,\os k)$ and $\os e=P(l,\slot)$. By \cref{lem:contract}(a), $\ar le=\ar{\os k}{\os e}=r$. So $l,e$ and $\os k,\os e$ are bases, and
+\begin{equation*}
+  P=\frac{\det P}r\;l\ot\os k+\frac1r\;e\ot\os e ,
+\end{equation*}
+because both sides give the same with $l$ on the left, with $\os k$ on the right, and with the pair $e,\os e$ by \cref{lem:contract}(e). Take two triples $(P,l,\os k)$ with the same $\det P$ and the same $r$. The matrix that takes $l,e$ of the first to $l,e$ of the second has determinant 1, and so has the one for $\os k,\os e$. They take the first $P$ to the second. So $c$ is a function of $\det P$ and $r$. The unit of $l$ multiplies $r$ by any number and leaves $\det P$ alone, so $c=c(\det P)$. Now $\det(pP)=p^2\det P$. By \cref{eq:noscale} the product of $c(p^2D)/c(D)$ and $c(p^2D')/c(D')$ is $p^{-4}$ for all $D,D'$. So the quotient does not depend on $D$. Call it $\varrho(p)$. Then $\varrho(pq)=\varrho(p)\varrho(q)$ and $\varrho(p)^2=p^{-4}$, so $\varrho(p^2)=p^{-4}$ for every $p$, that is $\varrho(p)=p^{-2}$. With $D=1$ this is $c(p^2)=c(1)/p^2$.
+\end{proof}
+
+The number $\kappa$ is the same for every middle. \Cref{thm:constants} shows that it is $\ii$. Until then we set $\kappa=1$. On the second road (\cref{thm:webunique}) the factor $1/\det P_F$ belongs to the demand on poles.
+
+\subsection{Histories}
+
+\begin{definition}[Histories of a stretch]\label[definition]{def:history}
+If $S$ has one element, the stretch has one history: the meeting stands between $\ent l{\os l}$ and $\ent k{\os k}$. If $S$ has more, a history is a proper nonempty part $F\subset S$ with the middle $\ent m{\os m}$ of \cref{eq:parts}, a history of the first part and a history of the second. Its amplitude is the product of
+\begin{enumerate}[label=(\roman*),itemsep=0.1em]
+\item what the meetings weigh, each read at the entries between which it stands, and
+\item $1/\det P_F$ for each middle (P8), with $P_F$ taken in the part that is divided there.
+\end{enumerate}
+\end{definition}
+
+This is the rule of P8. One middle is passed at a time, and an act weighs with what it wrote itself, $k-x_Fl$, and not with the finished entry $k$. \Cref{sec:curve} shows why a rule is needed here at all.
+
+The formulas ask that no denominator vanishes. A stretch is \emph{in general position} if $r(P_F)\ne0$ and $\det P_F\ne0$ for every proper nonempty $F$, if $x_F\ne x_G$ whenever $F$ is a proper part of $G$, and if the same holds for all parts into which its histories divide it.
+
+\begin{proposition}[How many]\label[proposition]{prop:count}
+A stretch with $n$ meetings has $(2n-2)!/(n-1)!$ histories: $\val{stretch.histories.n_1}{1}$, $\val{stretch.histories.n_2}{2}$, $\val{stretch.histories.n_3}{12}$, $\val{stretch.histories.n_4}{120}$, $\val{stretch.histories.n_5}{1680}$ for one to five meetings.
+\end{proposition}
+
+\begin{proof}
+Let $b_n$ be the number. By \cref{def:history}, $b_1=1$ and $b_n=\sum_{0<f<n}\binom nf b_f\,b_{n-f}$. So $B(x)=\sum b_nx^n/n!$ satisfies $B=x+B^2$, and $B=\frac12(1-\sqrt{1-4x})$ has the coefficients $\frac1n\binom{2n-2}{n-1}$.
+\end{proof}
+
+\subsection{One account: the textbook's line}
+
+Let partner $j$ act on the account through a matrix $V_j$, its \emph{field}, so that a meeting that takes a holding $h$ to an entry with the other side $\os n$ weighs $V_j(h,\os n)$ in the notation of \cref{lem:contract}. By \cref{thm:light} a quantum is of this form, and \cref{eq:fourways} below brings an exchange to this form as well. The line is linear in each field.
+
+The \emph{textbook's line} is the sum over the orders $j_1,\dots,j_n$ of $S$
+\begin{equation}\label{eq:line}
+  L(S;l,\os l;\os k)=\sum_{\text{orders}}V_{j_n}(h_n,\os k),\qquad h_1=l,\quad h_{i+1}=-\frac{P_i\bigl(\slot,V_{j_i}(h_i,\slot)\bigr)}{\det P_i},\quad P_i=P_{\{j_1,\dots,j_i\}} .
+\end{equation}
+In conventional notation each term is
+\begin{equation}\label{eq:lineconv}
+  \frac{\os k^{\tran}\,v_{j_n}\,P_{n-1}\,v_{j_{n-1}}\cdots P_1\,v_{j_1}\,l}{\det P_1\cdots\det P_{n-1}},\qquad v_j=(\text{field of partner }j)_\mu\,\bar\sigma^\mu ,
+\end{equation}
+vertex, propagator $P/P^2$, vertex, and so on along the charge. The two agree: let $v$ be the matrix with $V(h,w)=w^{\tran}v\,h$ for all $w$, and $\epsilon=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$. Then $\ar wy=w^{\tran}\epsilon y$ gives $\epsilon V(h,\slot)=v\,h$, and $-P(\slot,y)=P\epsilon y$.
+
+\begin{theorem}[One account]\label[theorem]{thm:line}
+For a stretch in general position the amplitudes of all histories add to $L(S;l,\os l;\os k)$, whatever the fields $V_j$ are.
+\end{theorem}
+
+\begin{proof}
+By induction on the number $n$ of meetings. For $n=1$ both are $V_j(l,\os k)$. Let $n\ge2$. Replace $\os l$ by $\os l-z\os k$ and $k$ by $k-zl$, with a complex number $z$. The balance \eqref{eq:stretch} still holds, and $P_F$ becomes $P_F-z\,l\ot\os k$ with the determinant $r(P_F)\,(x_F-z)$. Call the line $L(z)$.
+
+\emph{At infinity.} As $z\to\infty$, $-(P_F-z\,l\ot\os k)(\slot,y)/\det(P_F-z\,l\ot\os k)\to\ar{\os k}{y}\,l/r(P_F)$. So the term of the order $j_1,\dots,j_n$ tends to $\prod_jV_j(l,\os k)\cdot\prod_{i<n}1/r(P_i)$. The function $r$ is linear, and $r(l\ot w)=0=r(w\ot\os k)$ for every $w$. With $r_j=r(K_j)$ therefore $r(P_F)=\sum_{j\in F}r_j$, and $\sum_{j\in S}r_j=0$ by \cref{eq:stretch}. For numbers $r_j$ the sum over orders of $\prod_{i\le n}(r_{j_1}+\dots+r_{j_i})^{-1}$ is $\prod_j r_j^{-1}$: split off the last element and use induction. Leaving out the factor with $i=n$ multiplies this by $\sum_Sr_j$, which is zero here. So $L(z)\to0$.
+
+\emph{Poles.} The term of one order has poles at the amounts $x_F$ for the initial parts $F$ of that order. These are nested, so by general position the poles are simple. At $z=x_F$ the total is $m\ot\os m$, and $-(m\ot\os m)(\slot,y)=\ar{\os m}{y}\,m$, while $\ar{\os m}{V(h,\slot)}=V(h,\os m)$. So near $x_F$ the terms whose orders begin with $F$ add up to
+\begin{equation*}
+  \frac{L(F;\,l,\os l-x_F\os k;\,\os m)\;L(S\setminus F;\,m,\os m;\,\os k)}{r(P_F)\,(x_F-z)}+\text{(finite)} .
+\end{equation*}
+
+\emph{Sum.} A rational function that has only these simple poles and goes to zero at infinity is the sum of its polar parts. At $z=0$, with $x_Fr(P_F)=\det P_F$,
+\begin{equation}\label{eq:recursion}
+  L(S;l,\os l;\os k)=\sum_F\frac{1}{\det P_F}\,L(F;\,l,\os l-x_F\os k;\,\os m)\,L(S\setminus F;\,m,\os m;\,\os k).
+\end{equation}
+By \cref{eq:parts} both parts balance. So by the induction hypothesis each line on the right is the sum over the histories of its part, and \cref{eq:recursion} is \cref{def:history}.
+\end{proof}
+
+\Cref{eq:recursion} is the recursion of Britto, Cachazo, Feng and Witten \cite{BCF2005,BCFW2005} for a charged line in outer fields. In a ledger the shift parameter $z$ has a meaning: it is an amount posted from the first entry of the stretch to the last, and the poles are the amounts at which an entry can stand in between.
+
+\subsection{Webs of accounts}\label{sec:webs}
+
+A \emph{web} consists of finitely many accounts, exchanges and quanta. Each exchange $j$ joins two different accounts and passes a total $K_j$ with $\det K_j\ne0$. Each quantum belongs to one account. The books of every account balance as in \cref{eq:stretch}. In a connected web with $N$ accounts and $E$ exchanges, $E-N+1$ of the totals are left free by the balances. They go round in closed loops. Such a loop runs through exchanges between different accounts. It is not a book that closes on itself.
+
+A \emph{history of the web} is one history for each account. Its amplitude is the product of all its factors: \cref{eq:W} for each exchange, \cref{eq:hands} for each quantum on the side of its hand, and $1/\det P$ for each middle. The entries in these formulas are the ones between which the event stands in each of the two books.
+
+The \emph{textbook's integrand} is the sum of all Feynman diagrams of massless quantum electrodynamics with these charged lines, these photons and these external quanta, before the integration over the free totals: \cref{eq:lineconv} for each line, $e^2Q_aQ_b\,\eta_{\mu\nu}/K_j^2$ for each photon between two lines, and the polarization of each external quantum. Factors of $\ii$, signs of closed loops and powers of $2\pi$ are the subject of \cref{sec:chance}. Photons between the same two lines have names here. By P8 exchanges have none, so an integral over free totals is divided by $n!$ for each set of $n$ such photons.
+
+\begin{theorem}[Webs]\label[theorem]{thm:webs}
+Let all accounts of a web be in general position, let $g_a=\sqrt2\,eQ_a$, and let every quantum be taken in or left standing with $h=g_a$. Then
+\begin{equation}\label{eq:webs}
+  \sum_{\text{histories}}(\text{amplitude})=\text{the textbook's integrand}
+\end{equation}
+at every fixed value of the totals that the balances leave free, for any number of closed loops between different accounts, and for quanta of either hand.
+\end{theorem}
+
+\begin{proof}
+With the unit pairs $e_0=(1,0)$, $e_1=(0,1)$ put $E_{ij}=e_i\ot e_j$ and $E'_{ij}=(-1)^{i+j}\,e_{1-i}\ot e_{1-j}$. From $\ar uv=\ar u{e_0}\ar v{e_1}-\ar u{e_1}\ar v{e_0}$ follows
+\begin{equation}\label{eq:fourways}
+  \sum_{i,j}E_{ij}(u,\os u)\,E'_{ij}(v,\os v)=\ar uv\,\ar{\os u}{\os v}.
+\end{equation}
+Twice the left side is the sum over the four directions of a photon with the metric $\eta_{\mu\nu}$. So the textbook's integrand is a sum, over the four ways $(i,j)$ of every photon, of a product over the accounts of their lines, in which the photon acts on its two accounts through the fields $E_{ij}$ and $E'_{ij}$, times $g_ag_b/\det K$ for each photon.
+
+By \cref{thm:line} each line is the sum over the histories of its account. Multiply out. For a fixed history of the web the sum over the ways of one photon involves only the two factors of that meeting. By \cref{eq:fourways} it is $\ar{h_1}{h_2}\ar{\os n_1}{\os n_2}$, where $h_i$ and $\os n_i$ belong to the entries before and after the meeting in the two books. In every part of every history these entries differ by the total $\pm K$ that passes, by \cref{eq:parts}. So \cref{thm:photon} applies, and with $g_ag_b/\det K$ the factor is the amplitude of the exchange. For quanta the same holds by \cref{thm:light}(c).
+\end{proof}
+
+No photon propagator and no Dirac matrix stands on the left of \cref{eq:webs}. Every factor is an act of \cref{thm:act}, a front factor, or one over the determinant of a middle. The sum is over all orders of the meetings. One order by itself need not equal one diagram.
+
+The theorem compares integrands, and nothing is integrated. It does not cover an account that exchanges with itself, which in the textbook is a self-energy or a vertex correction, a book that closes, or two accounts of one kind that may have changed places. The first two come in at second order (\cref{sec:secondorder}). For the third the readings are subtracted, and each reading is a web of the kind treated here (\cref{thm:constants}).
+
+\subsection{A closed formula for light of one hand}
+
+When all the light is read on one side of the books, except perhaps for one quantum, the histories can be added in closed form.
+
+\begin{theorem}[Light of one hand]\label[theorem]{thm:onehand}
+Let two charges $l_1,l_2$ exchange once, or let one charge $l_1$ meet one quantum with the holding $l_2$ that is read on the holdings. Let there be any number of further quanta $\ent{h_j}{o_j}$, all read on the other sides. Each quantum may be taken in or left standing. Then the sum over all histories is
+\begin{equation}\label{eq:onehand}
+  \ar{l_1}{l_2}\ar{l_2}{l_1}\sum\ \prod_{\text{steps}}\frac{g}{\ar{\text{entry}}{\text{next entry}}} .
+\end{equation}
+The sum runs over who met which of the further quanta and over the orders in which each charge met its own. The product runs over the steps $l_a\to h_{j_1}\to\dots\to h_{j_r}\to n_a$ along each book. For two charges it is equal to
+\begin{equation}\label{eq:eikonal}
+  \ar{l_1}{l_2}\ar{l_2}{l_1}\,\frac{g_1}{\ar{l_1}{n_1}}\,\frac{g_2}{\ar{l_2}{n_2}}\ \prod_j\ \sum_{a=1,2}g_a\,\frac{\ar{l_a}{n_a}}{\ar{l_a}{h_j}\ar{h_j}{n_a}} .
+\end{equation}
+\end{theorem}
+
+This covers electron scattering, Compton scattering, a pair that becomes light, and the radiation of any number of quanta of one hand. A quantum of one hand is read on one side when it is taken in and on the other when it is left standing. For light of the other hand read every book from its end on its other side. \Cref{eq:eikonal} goes back to Kleiss and Stirling \cite{KleissStirling1986,ManganoParke1991}, and for two different charges it is in \cite{Bartsch2025}. When both hands go out there is no such formula in general, and \cref{thm:webs} gives the amplitude.
+
+\begin{proof}
+\emph{Chains.} For pairs $l,h_1,\dots,h_r,n$ in general position
+\begin{equation}\label{eq:chains}
+  E(R):=\sum_{\text{orders}}\frac1{\ar l{h_{j_1}}\ar{h_{j_1}}{h_{j_2}}\cdots\ar{h_{j_r}}n}=\frac{\ar ln^{\,r-1}}{\prod_j\ar l{h_j}\ar{h_j}n} .
+\end{equation}
+Both sides count units alike and are the same in every frame, so take $n=(0,1)$, $l=(1,t)$, $h_j=(1,t_j)$. The claim is $\sum\prod(t_{j_{i+1}}-t_{j_i})^{-1}=\prod_j(t_j-t)^{-1}$, with $t_{j_0}=t$. As functions of $t$ both sides vanish at infinity and have simple poles at $t=t_j$. There only orders that begin with $j$ contribute, and the residues agree by induction.
+
+\emph{One account.} Let $\ent n{\os n}$ be the last entry, $R$ the set of further quanta that the account meets, and $K_0$, $V_0$ the total and the field of the other event, which is the exchange or the quantum read on the holdings. We write the proof for quanta that are left standing. If the quantum $j$ is taken in, its total and its field \eqref{eq:vertex} are those of one that is left standing with $-o_j$ in place of $o_j$, and $o_j$ does not occur in \cref{eq:onehand}. By \cref{thm:light}(c) every act with a quantum is the same for every reference pair, so by \cref{thm:line} the line may be computed with any. For all quanta in $R$ take $\rho=l$, the first entry of the account, so $V_j=(g/\ar l{h_j})\,l\ot o_j$ and $V_j(l,\slot)=0$: none of them comes first. For a part $R'\subset R$ that is still to come put $P_{R'}=n\ot\os n+\sum_{j\in R'}h_j\ot o_j$, and let $B(R';y)$ be the rest of the line after a vertex that left the pair $y$. By \cref{eq:line}, $B(\emptyset;y)=\ar{\os n}{y}$ and
+\begin{equation*}
+  B(R';y)=\frac{P_{R'}(l,y)}{\det P_{R'}}\sum_{j\in R'}\frac{g}{\ar l{h_j}}\,B(R'\setminus j;\,o_j).
+\end{equation*}
+We claim $B(R';y)=-g^{|R'|}E(R')\,P_{R'}(l,y)$. For $R'=\emptyset$ this is $\ar{\os n}y=-\ar ln\ar y{\os n}/\ar ln$. For the step use $E(R'\setminus j)=E(R')\ar l{h_j}\ar{h_j}n/\ar ln$ and $P_{R'\setminus j}(l,o_j)=P_{R'}(l,o_j)$. The sum over $j$ becomes $-g^{|R'|}\frac{E(R')}{\ar ln}\,P_{R'}\bigl(l,\sum_j\ar{h_j}n\,o_j\bigr)$. Here $\sum_j\ar{h_j}n\,o_j=-P_{R'}(n,\slot)$, and by \cref{lem:contract}(a),(e) $P_{R'}(l,P_{R'}(n,\slot))=-\det P_{R'}\ar ln$. So the sum is $-g^{|R'|}E(R')\det P_{R'}$, which proves the claim. Since $P_R=l\ot\os l+K_0$, the line of the account is
+\begin{equation}\label{eq:oneline}
+  -g^{|R|}\,E(R)\;K_0\bigl(l,V_0(l,\slot)\bigr).
+\end{equation}
+
+\emph{A charge and a quantum.} Here $K_0=\varepsilon\,q\ot\os q$ and $V_0=\varepsilon\,(g/\ar\rho{\os q})\,q\ot\rho$. Then $K_0(l,V_0(l,\slot))=g\,\ar lq^2$ for both signs, and \cref{eq:oneline} is $\ar lq\ar ql\,g^{|R|+1}E(R)$.
+
+\emph{Two charges.} Fix who meets which quanta, $R_1$ and $R_2$. Account 1 gets $K$ and account 2 gets $-K$. By \cref{eq:fourways,eq:oneline} the amplitude is
+\begin{equation*}
+  -\frac{g_1^{|R_1|+1}g_2^{|R_2|+1}E_1(R_1)E_2(R_2)}{\det K}\sum_{i,j}K\bigl(l_1,E_{ij}(l_1,\slot)\bigr)\,K\bigl(l_2,E'_{ij}(l_2,\slot)\bigr).
+\end{equation*}
+Put $z_a=K(l_a,\slot)$. By \cref{lem:contract}(a) the two factors in the sum are $-E_{ij}(l_1,z_1)$ and $-E'_{ij}(l_2,z_2)$. So the sum is $\ar{l_1}{l_2}\ar{z_1}{z_2}=\det K\,\ar{l_1}{l_2}^2$ by \cref{lem:contract}(d). The total $K$, which depends on who met what, cancels. What is left is \cref{eq:onehand}, by \cref{eq:chains}, and the right side of \cref{eq:chains} turns the sum over owners into the product \cref{eq:eikonal}.
+\end{proof}
+
+\subsection{Two worked webs}\label{sec:worked}
+
+\emph{The smallest loop.} Two accounts exchange twice, and nobody recorded what they held in between. Each account has two histories, so the web has $\val{small_loop.histories}{4}$. \Cref{tab:smallloop} gives them for one record in whole numbers, at one value of the total that goes round. The four amplitudes add to $\val{small_loop.sum}{\frac3{32}}\,(g_1g_2)^2$. The textbook's integrand for $e=Q_1=Q_2=1$ is $\val{small_loop.dirac}{\frac38}$, which is the same number, since $g_a=\sqrt2$.
+
+\begin{table}[t]
+\centering\small
+\caption{The smallest closed loop: every history of one record. $(1,2)$ is a book in which exchange 1 comes first. The strengths are taken out. All entries are \Calc, in exact fractions; the record is given in \cref{app:worked}.}\label{tab:smallloop}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Book of account 1 & Book of account 2 & Do the books agree? & Amplitude\\
+\midrule
+$(1,2)$ & $(1,2)$ & yes & $\val{small_loop.rows.0.weight}{-1/24}$\\
+$(1,2)$ & $(2,1)$ & no & $\val{small_loop.rows.1.weight}{0}$\\
+$(2,1)$ & $(1,2)$ & no & $\val{small_loop.rows.2.weight}{-1/32}$\\
+$(2,1)$ & $(2,1)$ & yes & $\val{small_loop.rows.3.weight}{1/6}$\\
+\midrule
+& & sum & $\val{small_loop.sum}{3/32}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The lit loop.} Let account 1 also take in one quantum and account 2 leave one standing. Each account now has three meetings and $12$ histories, and the web has $\val{lit_loop.histories}{144}$ (\cref{fig:lit}). Of these, $\val{lit_loop.zero}{108}$ weigh nothing. In $\val{lit_loop.in_order}{18}$ of the others the two books agree on the order of the two exchanges, and in $\val{lit_loop.crossed}{18}$ they do not. For the record in \cref{app:worked} the sums are
+\begin{equation}\label{eq:litsums}
+  \val{lit_loop.sum_in_order}{-\frac{3257}{30184}}\ \text{(in one order)},\qquad
+  \val{lit_loop.sum_crossed}{\frac{569}{7546}}\ \text{(crossed)},\qquad
+  \val{lit_loop.sum}{-\frac{981}{30184}}\ \text{(all)}
+\end{equation}
+in units of $g_1^3g_2^3$ \Calc. The last is the textbook's number, and neither of the first two is. Both examples are arithmetic for one record in whole numbers, at one value of the total that goes round. They are not scattering events, and the numbers are not universal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_lit_loop.pdf}
+\caption{All $\val{lit_loop.histories}{144}$ histories of the lit loop. Rows are the twelve histories of account 1, columns those of account 2. A bar is a middle, and what stands in brackets is divided later. Empty cells weigh nothing. Full squares are positive amplitudes and open ones negative; the area grows as the square root of the size. On the grey ground the two books disagree about which exchange came first. The sum over all cells is the textbook's integrand. All numbers are \Calc.}\label{fig:lit}
+\end{figure}
+
+\begin{proposition}[Which histories weigh nothing]\label[proposition]{prop:zeros}
+Let an account with two or more meetings meet a quantum. A history in which the quantum is split off as the \emph{last} meeting of its part weighs nothing if the quantum is read on the holdings. One in which it is split off as the \emph{first} weighs nothing if the quantum is read on the other sides. So each quantum makes one particular half of the histories vanish. If the account meets several quanta, more than half can vanish.
+\end{proposition}
+
+\begin{proof}
+In every history there is a part, with first entry $\ent h{\os h}$ and last entry $\ent k{\os k}$, that is divided into the quantum alone and the rest. If the quantum is last, $m\ot\os m+\varepsilon q\ot\os q=(k-xh)\ot\os k$. The determinant of $(k-xh)\ot\os k-\varepsilon q\ot\os q$ is zero, so $\ar{k-xh}q\ar{\os k}{\os q}=0$, and in general position the first factor vanishes. Then $k-xh$ and $m$ are multiples of $q$, and $R_+=0$ by \cref{eq:hands}. If the quantum is first, the same argument on the other sides gives $R_-=0$. Reversing the order of all meetings exchanges the two cases, so each has half of the histories.
+\end{proof}
+
+With one quantum on each account, $6\times6=\val{lit_loop.with_weight}{36}$ of the $\val{lit_loop.histories}{144}$ histories are left, as \cref{fig:lit} shows.
+
+\subsection{A curve of histories}\label{sec:curve}
+
+Why does P8 have to say which histories are added? With two meetings there is one middle, and one posting that passes it. With three meetings there are two middles, and the record leaves a choice.
+
+Let one account meet the partners $1,2,3$ in this order. Nobody recorded the two middles $\ent{m_1}{\os m_1}$ and $\ent{m_2}{\os m_2}$. Three postings can pass a middle: $x$ from the first entry to the second middle, $y$ from the first middle to the last entry, and $w$ from the first entry to the last. By \cref{eq:posting}
+\begin{equation}\label{eq:curvebalance}
+  P_1=m_1\ot\os m_1+x\,l\ot\os m_2+w\,l\ot\os k,\qquad
+  P_2=m_2\ot\os m_2+y\,m_1\ot\os k+w\,l\ot\os k ,
+\end{equation}
+with $P_1=l\ot\os l+K_1$ and $P_2=P_1+K_2$. These are eight equations for eleven unknowns, two of which are the units of the middles. One amount stays free (\cref{fig:curve}).
+
+\begin{proposition}[Four histories, one record]\label[proposition]{prop:curve}
+Let the account be in general position, let $\det K_2\ne0$, and let the equation
+\begin{equation}\label{eq:pencil}
+  \det(P_2-\lambda P_1)=0
+\end{equation}
+have two different roots. Then the solutions of \cref{eq:curvebalance} form a rational curve, up to the units of the middles. On it there are exactly four histories with two postings and no third: one with $\{w,y\}$, one with $\{x,w\}$, and two with $\{x,y\}$. The first two are the histories of \cref{def:history} for this order of the meetings.
+
+Weigh every posting by one over its amount and count along the curve, by the form $\Omega$ of \cref{eq:omega}. Then the first two histories weigh minus the residue of $\Omega$ at their points, and the residues at the points of the other two add up to the sum of these two weights.
+\end{proposition}
+
+\begin{proof}
+Choose the units of the middles so that $\ar l{m_1}=1$ and $\ar{\os k}{\os m_2}=1$. Contracting the first equation with $l$ and the second with $\os k$ gives $\os m_1=P_1(l,\slot)$ and $m_2=P_2(\slot,\os k)$. So
+\begin{equation*}
+  m_1=\mu+c\,l,\qquad \os m_2=\nu+C\,\os k,\qquad \ar l\mu=\ar{\os k}\nu=1,
+\end{equation*}
+with two unknown numbers $c,C$. The matrix $P_1-m_1\ot\os m_1$ has the form $l\ot\xi$, and contracting with $m_1$ gives $\xi=-P_1(m_1,\slot)$. In the basis $\os m_2,\os k$ this is $\xi=x\,\os m_2+w\,\os k$ with $x=\ar{\os k}{\xi}$ and $w=-\ar{\os m_2}\xi$. In the same way $P_2-m_2\ot\os m_2=\eta\ot\os k$ with $\eta=-P_2(\slot,\os m_2)=y\,m_1+w\,l$. Hence
+\begin{equation}\label{eq:xyw}
+  x=-P_1(m_1,\os k),\qquad y=-P_2(l,\os m_2),\qquad w=P_1(m_1,\os m_2)=P_2(m_1,\os m_2).
+\end{equation}
+So $x$ is linear in $c$ and $y$ is linear in $C$. The two expressions for $w$ agree when $\Gamma(c,C):=K_2(m_1,\os m_2)=0$. This is linear in $c$ and linear in $C$. Since $\det K_2\ne0$, the vector $K_2(m_1,\slot)$ is not zero and does not keep its direction when $c$ changes. So $\Gamma=0$ makes $C$ a fractional linear function of $c$ that takes every value once, and the curve is rational.
+
+On the curve the three meetings weigh $N=V_1(l,\os m_1)\,V_2(m_1,\os m_2)\,V_3(m_2,\os k)$, and only the middle factor varies. Take the form
+\begin{equation}\label{eq:omega}
+  \Omega=\frac{N}{x\,y\,w}\,\frac{\rd c}{\partial_C\Gamma}=-\frac{N}{x\,y\,w}\,\frac{\rd C}{\partial_c\Gamma},
+\end{equation}
+which weighs each posting by one over its amount and counts per unit of the constraint. Let $\Delta=\partial_C\Gamma$, a linear function of $c$. As functions of $c$, $N$ and $w$ are quadratic polynomials over $\Delta$, $y$ is a linear polynomial over $\Delta$, and $x$ is linear. So $\Omega$ is a quadratic polynomial over the product of two linear and one quadratic one, times $\rd c$. It is regular where $\Delta=0$.
+
+\emph{The zeros of $w$.} Let $\lambda_1,\lambda_2$ be the roots of \cref{eq:pencil}. Then $P_2-\lambda_iP_1=a_i\ot b_i$ with pairs $a_i,b_i$, and $P_1$ is $a_1\ot b_1-a_2\ot b_2$ over $\lambda_2-\lambda_1$. Since $\det P_1\ne0$, $a_1$ and $a_2$ are independent, and so are $b_1$ and $b_2$. At a zero of $w$ both $P_1$ and $P_2$ vanish at $(m_1,\os m_2)$, so $\ar{m_1}{a_i}\ar{\os m_2}{b_i}=0$ for $i=1,2$. That leaves two cases: $m_1$ is a multiple of $a_1$ and $\os m_2$ one of $b_2$, or $m_1$ is a multiple of $a_2$ and $\os m_2$ one of $b_1$. In each case both are found at finite $c$ and $C$ if no $a_i$ is a multiple of $l$ and no $b_i$ one of $\os k$. General position sees to that. If $a_i$ were a multiple of $l$, $P_2(l,\slot)$ would be a multiple of $P_1(l,\slot)$, and in the history of \cref{def:history} that is divided after the second meeting $\os m_1$ and $\os m_2$ would be multiples of each other. Its first part would have $r=0$. For $b_i$ and $\os k$ it is the same with the history that is divided after the first.
+
+At $x=0$ the first equation reads $P_1-w\,l\ot\os k=m_1\ot\os m_1$. So $w=x_{\{1\}}$, and $\det P_1=w\,r(P_1)$. The total after the second meeting is $P_2'=P_2-w\,l\ot\os k=m_2\ot\os m_2+y\,m_1\ot\os k$, so $\det P_2'=y\,P_2'(m_1,\os k)=y\,K_2(m_1,\os k)=y\,\partial_C\Gamma$. This is the history with $F=\{1\}$. In general position $\det P_1$ and $\det P_2'$ are not zero, so neither are $w$, $y$ and $\partial_C\Gamma$ at this point. Since $\partial_cx=-r(P_1)$,
+\begin{equation*}
+  \Res_{x=0}\Omega=-\frac{N}{w\,r(P_1)\;y\,\partial_C\Gamma}=-\frac{N}{\det P_1\,\det P_2'} .
+\end{equation*}
+At $y=0$ the second equation reads $P_2-w\,l\ot\os k=m_2\ot\os m_2$: this is the history with $F=\{1,2\}$. Here $\det P_2=w\,r(P_2)$, and $P_1'=P_1-w\,l\ot\os k=m_1\ot\os m_1+x\,l\ot\os m_2$ has $\det P_1'=x\,\ar{\os m_2}{\os m_1}$. From $K_2=(m_2-x\,l)\ot\os m_2-m_1\ot\os m_1$ follows $\partial_c\Gamma=K_2(l,\os m_2)=-\ar{\os m_2}{\os m_1}$. Again none of the other factors vanishes, and with $\partial_Cy=-r(P_2)$ the residue is $-N/(\det P_2\det P_1')$. So the residues at $x=0$ and $y=0$ are minus the amplitudes of the two histories of \cref{def:history}. The four points are different and lie at finite $c$, so the denominator of $\Omega$ has the degree four, and $\Omega$ is regular at infinity. Its residues add to zero. Hence those at the two zeros of $w$ add up to plus the sum of the two amplitudes.
+\end{proof}
+
+The two conditions on $K_1$, $K_2$ do not follow from general position. If the two roots of \cref{eq:pencil} are equal, there is one history $\{x,y\}$ in place of two. It lies at a double zero of $w$, and the residue there takes the place of the sum. An example in whole numbers is in \cref{app:worked}. If $\det K_2=0$, as for a quantum in the second place, $\Gamma$ is a product, and the curve falls into two lines.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_curve.pdf}
+\caption{One record, a curve of histories. \emph{Left:} the three postings that can pass a middle, for an account that meets three partners in one order. \emph{Right:} their amounts along the curve, for the record of \cref{app:worked} \Calc. Both axes are bent so that infinity has a place, and the left edge is the right edge. At each marked point one amount is zero, and the other two are named below it. The two full points, where $w$ is used with one other posting, are the histories that P8 adds. The two open points with $w=0$ have the same sum. All four together would count twice.}\label{fig:curve}
+\end{figure}
+
+For the record of \cref{app:worked} the four amplitudes in this order are \Calc
+\begin{equation*}
+ \{w,y\}:\ \val{break_it.add_all_histories.histories.w_y.weight}{-\frac1{240}},\qquad
+ \{x,w\}:\ \val{break_it.add_all_histories.histories.x_w.weight}{-\frac1{35}},\qquad
+ \{x,y\}:\ \val{break_it.add_all_histories.histories.x_y_1.weight}{-\frac1{672}}\ \text{and}\ \val{break_it.add_all_histories.histories.x_y_2.weight}{-\frac1{32}} .
+\end{equation*}
+Each couple adds to $\val{break_it.add_all_histories.six_orders.rows.0.law}{-\frac{11}{336}}$.
+
+So the record alone does not say which histories to add. P8 takes the two in which one middle is passed at a time. One can also let both middles stand at once, each passed by a posting between its neighbours. For three meetings either rule may be used, under the conditions of \cref{prop:curve}, and using both counts everything twice. For four and more meetings the two rules no longer agree order by order. We have not proved that their sums over all orders agree. On the first road the choice is a premise. The second road fixes the amplitude and not the list: the sum over the histories of \cref{def:history} is one way to write it (\cref{thm:webunique}).
+
+\subsection{Histories that no single order can write}
+
+\begin{proposition}[Orders]\label[proposition]{prop:orders}
+In a web without closed loops the events of every history can be put in one order that agrees with every book. With a closed loop this is not so in general.
+\end{proposition}
+
+\begin{proof}
+Without closed loops some account takes part in at most one exchange. Remove it with that exchange. By induction the rest has a common order. The removed exchange has a place in the book of the partner, and there alone it is compared with other events. Insert it next to its neighbour in that book. Quanta are inserted in the same way. With a closed loop, two accounts that exchange twice can have the books $(1,2)$ and $(2,1)$.
+\end{proof}
+
+In a crossed history each account made one of its middles from the other's, and neither was first. The law adds these histories all the same. \Cref{eq:litsums} shows that they do not cancel, and that without them the sum is wrong. We read this as follows: a record of a web with a closed loop is not the end of one story that somebody could have written down as it happened. This is an interpretation. The division of an amplitude into histories is not unique, as \cref{prop:curve} shows, and an experiment sees only the sum.

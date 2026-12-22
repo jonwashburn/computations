@@ -1,0 +1,180 @@
+\section{The second road: what can stand in the record}\label{sec:second}
+
+The first road says what an act can see. The same amplitudes follow from what can \emph{stand in the record}. This road is the established one for amplitudes on the mass shell. That units, frames and a condition at real momenta fix an amplitude of three particles, and that poles then fix larger ones, was shown by Benincasa and Cachazo \cite{BenincasaCachazo2007}. That a linear shift of complex momenta turns this into a recursion is due to Britto, Cachazo, Feng and Witten \cite{BCF2005,BCFW2005}. We give complete proofs for the case at hand, and we say what each demand means for a ledger.
+
+\subsection{Three demands}
+
+Here an entry \emph{can stand} when a total is a pair times a pair, so when its determinant is zero. The total need not be real, because the amounts that nobody recorded are complex numbers.
+
+\begin{rules}
+\begin{description}[leftmargin=2.5em,style=nextline,itemsep=0.35em,font=\normalfont]
+\item[\Dem1\quad\textbf{Units and frames.}] The amplitude is the same in every frame, and holdings and other sides may change frame independently. It counts once per unit of a charge's entry: it gets the factor $p$ if a first entry goes from $l$ to $pl$, and $1/p$ if a last entry goes from $n$ to $pn$. It counts twice per unit of a quantum's entry: it gets the factor $p^{2}$ for $q\to pq$ if the quantum is read on the holdings, and $p^{-2}$ if it is read on the other sides.
+\item[\Dem2\quad\textbf{Infinite only where something new can stand.}] The amplitude is a differentiable function of complex amounts, except where a new entry can stand in the record: a quantum between two accounts, or a middle between two meetings of one account. There the record falls into two parts, and near that place the amplitude is the product of the amplitudes of the two parts, times a number $\kappa$ that is the same everywhere, over the determinant that is still missing. In an act with light no new entry can stand. So its amplitude stays finite as long as its entries are finite and not zero, also where the three become multiples of one another. For a stretch of a book the exact form is \cref{eq:poles}.
+\item[\Dem3\quad\textbf{Nothing at infinite cost.}] The amplitude goes to zero as a cost grows without limit, and as an amount posted along a stretch of a book does.
+\end{description}
+\end{rules}
+
+Double entry (P5) and the product rule (P6) are used on this road as well. D2 is a strong assumption. It contains the factorization of amplitudes at their poles, with one and the same coefficient for every pole. It also excludes a quantum with a mass from the start, because an entry has a total of determinant zero. On this road D2 takes the place of P3, of what P2 says about the total, of what P4 says about the front factor, and of the rule for middles in P8. Its price is that amplitudes are differentiable functions of complex amounts.
+
+\subsection{The act with light}
+
+To see what the count of the quantum does, let it be a parameter. Let a quantum's entry count $2m+2$ times per unit, with a whole number $m\ge0$. D1 has $m=0$.
+
+The balance \eqref{eq:lightbalance} has determinant zero, so $\ar lq\ar{\os l}{\os q}=0$. For complex entries this has two branches. On the first $\ar lq\ne0$, and the three other sides are multiples of one pair. On the second the three holdings are.
+
+\begin{theorem}[The act with light]\label[theorem]{thm:actunits}
+Let the act of a charge with a quantum satisfy D1, with the count $2m+2$ for the quantum, and let it stay finite where its three entries become multiples of one another (D2). Read on the holdings it then weighs
+\begin{equation}\label{eq:actm}
+  h\,\frac{\ar lq\ar ql}{\ar ln}\,w^m,\qquad w=\frac{\ar lq\ar qn}{\ar ln} ,
+\end{equation}
+with a constant $h$, on the first branch, and nothing on the second. For $m=0$ this is the act of \cref{thm:light}, with $g/\ar ln$ behind its front factor.
+\end{theorem}
+
+\begin{proof}
+\emph{First branch.} The pairs $\os l,\os q,\os n$ are multiples of one pair. Frame changes of the other sides can stretch that pair, so the amplitude does not depend on its size, and the ratios of the three are fixed by the holdings through $\ar ln\os n=\varepsilon\ar lq\os q$ and its like. So the amplitude is a function of $x=\ar lq$, $y=\ar ln$ and $z=\ar qn$. Units multiply it by $p$ for $(px,py,z)$, by $1/p$ for $(x,py,pz)$, and by $p^{2m+2}$ for $(px,y,pz)$. These scalings take $(1,1,1)$ to every triple of nonzero numbers. So the amplitude is a constant times $x^{m+2}z^m/y^{m+1}$. As long as no entry goes to zero, the ratios of the three areas stay finite and nonzero, because those of the other sides do. So where the three entries become multiples of one another the areas go to zero alike, and so does the amplitude.
+
+\emph{Second branch.} Here the amplitude is a function of $\os x=\ar{\os l}{\os q}$, $\os y=\ar{\os l}{\os n}$ and $\os z=\ar{\os q}{\os n}$, by the same argument. A unit $p$ multiplies the other side of its entry by $1/p$. So the same three conditions leave a constant times $\os y^{m+1}/(\os x^{m+2}\os z^m)$. Where the three entries become multiples of one another this grows like the inverse of the $(m+1)$-th power of the areas. It stays finite only if the constant is zero.
+\end{proof}
+
+Units and frames alone allow both. The choice between the two is the one that Benincasa and Cachazo make with the same condition \cite{BenincasaCachazo2007}. If the quantum is read on the other sides, exchange the two sides of the books and the two branches.
+
+Here seeing the total would tell the act nothing: what it passes has determinant zero.
+
+\subsection{The exchange, and why there is no scale}
+
+\begin{theorem}[The exchange, from its pole]\label[theorem]{thm:uniqueexchange}
+Let a quantum count $2m+2$ times per unit. Let the amplitude $W$ of an exchange depend on the two entries before and the two after, so also on the total that passes, and on any further quantities that can be held fixed while the cost changes. If it satisfies D1, D2 and D3 at all values of these, then
+\begin{equation}\label{eq:Wm}
+  W=\frac{g_1g_2\,(-s)^m}{bc},\qquad s=\det(l_1\ot\os l_1+l_2\ot\os l_2),
+\end{equation}
+with one constant $g_1g_2$, the product of the strengths of the two acts with light times $-\kappa$. For $m=0$ it is $g_1g_2/(bc)=2g_1g_2/(J\det A)$, the amplitude of the first road, and it depends on nothing but the exchange itself.
+\end{theorem}
+
+\begin{proof}
+\emph{Units and frames.} The exchange is given by $l_1,l_2,\os n_1,\os n_2$ and $A$. Frames leave the numbers $\ar{l_1}{l_2}$, $\ar{\os n_1}{\os n_2}$ and the entries of $A$. Under changes of units $W$ and $1/(bc)$ get the same factor, so $W\,bc$ has no unit. If $a\ne0$, the units can be chosen so that $A=\bigl(\begin{smallmatrix}1&1\\1&1+2/J\end{smallmatrix}\bigr)$, and one common scaling is then left, which changes neither $W$ nor $\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}=s/\det A$. The case $a=0$, where $J=-2$, follows at the end, because $W$ is continuous there. So
+\begin{equation}
+  W=\frac{G(J,s)}{bc}
+\end{equation}
+with a function $G$ that may depend on the further quantities as well. Fix these and $s\ne0$, and let $J$ vary. The total that passes varies with it, $\det K=Js/2$.
+
+\emph{The pole.} By \cref{lem:costtotal} $\det K=Js/2$. A quantum can stand between the accounts exactly when this is zero, so at $J=0$. By D2 $W$ is differentiable in complex $J\ne0$. Near $J=0$ it is $\kappa/\det K$ times the product of two acts with light. \Cref{lem:pole}(b) gives this product for $m=0$ as $-\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$ times the strengths. For general $m$ there is the further factor $(w_1w_2)^m$, where $w_1=\ar{l_1}q\ar q{n_1}/\ar{l_1}{n_1}$ and $w_2=\ar{\os n_2}{\os q}\ar{\os q}{\os l_2}/\ar{\os n_2}{\os l_2}$ for the case $c=0$. We claim $w_1w_2=-s$. Contract $n_1\ot\os n_1=l_1\ot\os l_1+q\ot\os q$ with $n_1$: $\ar q{n_1}\os q=-\ar{l_1}{n_1}\os l_1$. So $\ar q{n_1}\ar{\os q}{\os l_2}=-\ar{l_1}{n_1}\ar{\os l_1}{\os l_2}$. Contract $l_2\ot\os l_2=n_2\ot\os n_2+q\ot\os q$ with $\os n_2$: $\ar{\os n_2}{\os l_2}l_2=\ar{\os n_2}{\os q}q$. So $\ar{l_1}q\ar{\os n_2}{\os q}=\ar{\os n_2}{\os l_2}\ar{l_1}{l_2}$. The product of the two is the claim, because $s=\ar{l_1}{l_2}\ar{\os l_1}{\os l_2}$. Since $\det K=bc\,\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$, near $J=0$ the function $G$ is bounded and tends to $G(0,s)=g_1g_2(-s)^m$.
+
+\emph{Infinity.} In units with $|\det A|=1$, $|W|=2|G|/|J|$, and D3 says $G(J,s)/J\to0$ as $|J|\to\infty$.
+
+\emph{Liouville.} So $G(J,s)$ extends to a function that is differentiable at every complex $J$, and $(G(J,s)-G(0,s))/J$ is differentiable everywhere and goes to zero at infinity. By Liouville's theorem it is zero, and $G(J,s)=G(0,s)$.
+\end{proof}
+
+\begin{corollary}[No scale]\label[corollary]{cor:noscale}
+On this road an exchange has no scale of energy exactly when light counts twice per unit. In particular it then does not see the total that passes.
+\end{corollary}
+
+\begin{proof}
+By \cref{eq:Wm} the amplitude at a given cost is the same at every energy exactly for $m=0$.
+\end{proof}
+
+A quantum with a mass is not excluded by this corollary but by D2. The amplitude of a heavy quantum, $W=g_1g_2J/((J-J_0)\,bc)$ with $J_0=2M^2/s$, is infinite at the cost $J_0$. There $\det K=M^2\ne0$, and no entry has that total. So D2 puts in that what passes at a pole has no mass, and the corollary says that no other scale can enter.
+
+This is the difference between the two roads. The first puts in that an act does not see the total and that a front factor sees two holdings, and light then counts twice. The second puts in that light counts twice, and that only entries stand at a pole; then no act can see the total. \Cref{tab:rivals2} shows what each demand does.
+
+\begin{table}[t]
+\centering\small
+\caption{One demand less. Each amplitude, for strengths one and up to a phase, satisfies all demands but one. The amplitudes are chosen as examples \Input.}\label{tab:rivals2}
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+Amplitude & Fails & Because\\
+\midrule
+$2/J$ & none & this is the law\\
+$4/J^2$ & D2 & at cost zero it is not the product of two acts with light\\
+$2/J+1$ & D3 & it does not go to zero as the cost grows\\
+$2/(J-1)$ & D2 & it is infinite at a cost at which no entry can stand\\
+$2(-s)/J$ & D1 with $m=0$ & its quantum counts four times, and it has a scale\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Count two or count four}\label{sec:count}
+
+\Cref{thm:uniqueexchange} was proved for every $m$, and the next case is worth a look. For $m=1$ a quantum counts four times per unit, so it has spin two. The amplitude is $g_1g_2(-s)/(bc)$. For two charges on one side of the books its size is $|g_1g_2|\,s^2/|t|$. Now the strength is not a plain number. It has a unit, one over an energy (\cref{tab:count}, \cref{fig:count}).
+
+In the textbook this is the pole by which gravity scatters two massless particles when little crosses \cite{Weinberg1964,BenincasaCachazo2007}. Away from the pole the two differ. Between two different massless particles of spin one half the exchange of one graviton has the further factor $1+\frac38J$. At a right angle this is $\val{count.textbook_gravity.factor_90}{\frac58}$ for two particles of one hand and $\val{count.textbook_gravity.factor_90_opposite}{\frac74}$ for two of opposite hands \Calc. What it adds is finite at the cost zero and does not go to zero as the cost grows at a fixed $s$. So the textbook's gravity does not satisfy D3 as it stands here.
+
+\begin{rules}[breakable=false]
+\noindent\textbf{An open doorway.} We state strictly what is shown. If a quantum counts four times, D1 to D3 allow one amplitude for a single exchange, and at zero cost it has the pole of the exchange of a graviton. It is not the whole of that exchange. Nothing here says that such quanta exist, or forces the count four. Nothing here derives that they act on each other, which in the textbook they do, or that their strength is the same for all accounts. The sum over histories has not been worked out for them. Gravity is not derived in this paper.
+\end{rules}
+
+\begin{table}[t]
+\centering\small
+\caption{What the count of a quantum decides. The chance $|W|^2$ for strengths one at a right angle, for two charges on one side of the books with $J=-1$. The numbers are \Calc.}\label{tab:count}
+\begin{tabular}{@{}lcc*{4}{>{\centering\arraybackslash}p{2.6em}}@{}}
+\toprule
+& & & \multicolumn{4}{c}{Chance at the energy $\sqrt s$}\\
+\cmidrule(l){4-7}
+Count per unit & Unit of the strength & Amplitude & $1$ & $2$ & $3$ & $4$\\
+\midrule
+two ($m=0$) & none & $g_1g_2/(bc)$ & $\val{count.rows.rows.0.count_2}{4}$ & $\val{count.rows.rows.1.count_2}{4}$ & $\val{count.rows.rows.2.count_2}{4}$ & $\val{count.rows.rows.3.count_2}{4}$\\
+four ($m=1$) & $1/$energy & $g_1g_2(-s)/(bc)$ & $\val{count.rows.rows.0.count_4}{4}$ & $\val{count.rows.rows.1.count_4}{64}$ & $\val{count.rows.rows.2.count_4}{324}$ & $\val{count.rows.rows.3.count_4}{1024}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_poles.pdf}
+\caption{The second road. \emph{Left:} an amplitude as a function of the cost $J$. The law is infinite only at cost zero, where a quantum of light can stand between the accounts. A heavy quantum would make it infinite at another cost $J_0$, where no entry can stand. \emph{Right:} the chance at a fixed cost against the energy, for a quantum that counts twice and for one that counts four times per unit, as in \cref{tab:count} \Calc.}\label{fig:count}
+\end{figure}
+
+\subsection{Whole webs}\label{sec:wholewebs}
+
+For a whole web the demands fix the amplitude as well, if D2 is given its exact form. Take a web and keep the totals of its exchanges and quanta fixed. A \emph{partial record} is a set of stretches in general position in which every meeting of every account occurs exactly once. If each stretch has one meeting, every entry is on record. For a stretch $\symsf{s}$ with two or more meetings let $\symsf{s}(z)$ be the same stretch after an amount $z$ has been posted from its first entry to its last, with $\os l-z\os k$ and $k-zl$ in place of $\os l$ and $k$. For a proper nonempty part $F$ of its meetings let $\symsf{s}_F$ and $\symsf{s}^F$ be the two stretches in \cref{eq:parts}, with one fixed choice of $m$ and $\os m$.
+
+\Needspace{9\baselineskip}
+\begin{theorem}[One amplitude for a web]\label[theorem]{thm:webunique}
+Let a complex function $\mathcal A$ of partial records satisfy:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0.1em]
+\item $\mathcal A$ is the product of what the exchanges and the quanta weigh, if every entry is on record;
+\item for a partial record that consists of $\symsf{s}$ and a rest $\symsf{R}$ there is a function $H$, differentiable at every complex $z$, with which away from the amounts $x_F$
+\begin{equation}\label{eq:poles}
+  \mathcal A(\symsf{s}(z),\symsf{R})=H(z)+\sum_F\frac{\kappa\,\mathcal A(\symsf{s}_F,\symsf{s}^F,\symsf{R})}{\det(P_F-z\,l\ot\os k)} ;
+\end{equation}
+\item $\mathcal A(\symsf{s}(z),\symsf{R})\to0$ as $|z|\to\infty$.
+\end{enumerate}
+Then $\mathcal A$ is the only such function. For the record that has only the first and the last entry of each account it is $\kappa^{\mathcal N}$ times the sum over the histories of \cref{def:history}, where $\mathcal N$ is the number of middles. Conversely that sum, with $\kappa$ for each middle, satisfies \textup{(i)}, \textup{(ii)} and \textup{(iii)}. None of this depends on what an exchange or a quantum weighs.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:oneamount} $\det(P_F-z\,l\ot\os k)=r(P_F)\,(x_F-z)$. The parts $\symsf{s}_F$ and $\symsf{s}^F$ do not depend on $z$, because $x_F$ becomes $x_F-z$. So the sum in \cref{eq:poles} goes to zero as $|z|\to\infty$. By (iii) so does $H$, and by Liouville's theorem $H=0$. At $z=0$
+\begin{equation}\label{eq:webrecursion}
+  \mathcal A(\symsf{s},\symsf{R})=\kappa\sum_F\frac{\mathcal A(\symsf{s}_F,\symsf{s}^F,\symsf{R})}{\det P_F}.
+\end{equation}
+Let $\mathcal N$ be the sum of (number of meetings $-1$) over the stretches of a partial record. It is smaller by one on the right of \cref{eq:webrecursion}. So \cref{eq:webrecursion} and (i) fix $\mathcal A$, by induction on $\mathcal N$. The sum over histories satisfies (i). It satisfies \cref{eq:webrecursion} for every stretch, because by \cref{def:history} a history is a part $F$, a history of $\symsf{s}_F$ and a history of $\symsf{s}^F$, and it weighs $\kappa/\det P_F$ times what these two weigh. The same with $\symsf{s}(z)$ in place of $\symsf{s}$ is (ii) with $H=0$, and (iii) follows.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:secondweb}
+With the amplitudes of \cref{thm:actunits,thm:uniqueexchange} for $m=0$ in \textup{(i)}, the demands leave one amplitude for every web of \cref{thm:webs}: the integrand of massless quantum electrodynamics.
+\end{corollary}
+
+(ii) and (iii) are D2 and D3 for a stretch of a book. (ii) is detailed, and we list what it puts in: every proper part $F$ of the meetings has its pole, and there are no other singularities; at the pole the stretch falls into the two stretches of \cref{eq:parts}, with the ends $\os l-x_F\os k$ and $k-x_Fl$ that the posting leaves; the determinant stands there in the first power; and one number $\kappa$ serves for all poles. (iii) is needed. Without it a constant could be added for each account that meets two partners.
+
+What comes out is the amplitude, and not a list of histories. The recursion \eqref{eq:webrecursion} writes the amplitude as the sum over the histories of \cref{def:history}, but it can be written in other ways. For three meetings \cref{prop:curve} gives another list with the same sum. So on this road the rule for middles in P8 is not put in and not derived. It is one way to add up an amplitude that its poles have already fixed.
+
+\subsection{What the ledger adds}\label{sec:ledgeradds}
+
+The mathematics of this section is known. What the ledger adds is a meaning for each step (\cref{tab:meaning}). It also changes what has to be believed. On the mass shell one usually starts from particles, their spins, and the analytic structure of the scattering matrix. Here the starting point is a record in which entries stand, amounts are not written down, and every posting is booked twice. The demands are then statements about such a record. Whether they are more basic than the usual ones is for the reader to judge. They are not weaker.
+
+\begin{table}[t]
+\centering\small
+\caption{The steps of the on-shell argument, and what they say about a ledger. The right column is a reading of the left one, not a consequence of it \Assumed.}\label{tab:meaning}
+\begin{tabularx}{\textwidth}{@{}LL@{}}
+\toprule
+On the mass shell & In the ledger\\
+\midrule
+little-group weight of a massless particle & every entry stands in a unit of its own, which nobody recorded\\
+a pole in a complex momentum & the amount at which a new entry can stand\\
+factorization at the pole & with that entry written, the record falls into two records\\
+the shift $\os l\to\os l-z\os k$, $k\to k-z\,l$ & an amount posted from the first entry of a stretch to the last\\
+no pole at infinity & an exchange without limit in its cost does not happen\\
+two helicities of the photon & the two sides of the books\\
+complex momenta & amounts are not in the record, so they need not be real\\
+\bottomrule
+\end{tabularx}
+\end{table}

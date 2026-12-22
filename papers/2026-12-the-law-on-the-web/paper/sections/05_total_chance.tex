@@ -1,0 +1,310 @@
+\section{A total chance of one}\label{sec:chance}
+
+Up to here the amplitude of a history is known up to a number in front of each kind of factor. These numbers show when histories with different numbers of acts are set against each other. This section finds them from P9.
+
+\subsection{What P9 asks}
+
+Let $1+M$ be the table of amplitudes from records to records. The chances of all records that can follow add to one, whatever sum of records came in, exactly when
+\begin{equation}\label{eq:unitarity}
+  M+M^\dagger+M^\dagger M=0,\qquad M^\dagger(\mathcal A\to\mathcal B)=\cc{M(\mathcal B\to\mathcal A)} .
+\end{equation}
+In $M^\dagger M$ one adds over all records that can stand in between, and counts their entries evenly by their four real numbers. It matters that P9 speaks of sums of records. For single records alone it would give only the case $\mathcal A=\mathcal B$. The premises leave the strengths of the accounts free, so we ask the equation for each product of strengths separately.
+
+A new entry can stand where a determinant vanishes: a middle between two meetings of an account at $\det P=0$, a quantum between two accounts at $\det K=0$. There the amplitude has a denominator that vanishes. P9 reads it from one side: at real totals $1/\det P$ is the limit of $1/(\det P+\ii\varepsilon)$ for $\varepsilon\to0^+$. The other side gives the complex conjugate of everything.
+
+If a web has no closed loop and no new entry can stand in it, then no record can stand in between, and \cref{eq:unitarity} says
+\begin{equation}\label{eq:undo}
+  M(\mathcal B\to\mathcal A)=-\cc{M(\mathcal A\to\mathcal B)} .
+\end{equation}
+
+\subsection{How much a middle counts}\label{sec:middlecount}
+
+\begin{theorem}[The count of a middle]\label[theorem]{thm:middlecount}
+Let $n\ge0$ be a whole number and $\kappa$ a complex number. The limit
+\begin{equation}\label{eq:middlecount}
+  \lim_{\varepsilon\to0^+}\int_{P^0>0}\Bigl[\frac{\kappa}{(\det P+\ii\varepsilon)^n}+\cc{\frac{\kappa}{(\det P+\ii\varepsilon)^n}}\,\Bigr]\Psi(P)\,\rd^4P=\int_{\C^2}\Psi(m\ot\cc m)\,\rd^4m
+\end{equation}
+holds for every continuous function $\Psi$ of Hermitian matrices that vanishes outside a bounded set exactly when $n=1$ and $\kappa=\ii$. The same is true for $P^0<0$ and $-m\ot\cc m$.
+\end{theorem}
+
+\begin{proof}
+Let $n=1$ and $\kappa=\ii$. With $x=\det P=(P^0)^2-|\vec P|^2$ the bracket is $2\varepsilon/(x^2+\varepsilon^2)$. Its integral over $P^0>0$ at fixed $|\vec P|$ is at most a constant over $|\vec P|$ for all $\varepsilon$, and in the limit it is that of $2\pi\,\delta(x)$. So the left side is $2\pi\int\Psi\,\rd^3P/(2|\vec P|)$ over light-like $P$ with $P^0>0$. The right side is also an integral over these $P$, and it is the same in every frame, because $\rd^4m$ is. Frames take every such $P$ to every other. So the two sides differ by a constant factor. For $\Psi=\ee^{-2P^0}$, a limit of admissible functions, both are $\pi^2$.
+
+Now let the limit hold for some $n$ and $\kappa$. Put $\Psi(P/\lambda)$ for $\Psi$, with $\lambda>0$. The left side gets the factor $\lambda^{4-2n}$ ($\varepsilon$ becomes $\lambda^2\varepsilon$, which does not matter), the right side the factor $\lambda^2$. So $n=1$. If $\Psi$ vanishes except where $\det P>0$, the left side is $2\operatorname{Re}\kappa\int\Psi/\det P$ and the right side is zero. So $\kappa$ is imaginary, and by the first part $\kappa=\ii$.
+\end{proof}
+
+This is what P9 asks where a new entry can stand. In a sum of records the recorded entries are spread a little, and so is the total $P$ of the new entry. Let the amplitude of the web be $\mathcal N/\det P$ near $\det P=0$, and let $\Pi$ be the product of what comes before the new entry and what comes after it, added over all that can stand there. By \cref{eq:undo} for the whole web, the second term of \cref{eq:unitarity} is $-\mathcal N/(\det P-\ii\varepsilon)$. By \cref{eq:undo} for the later part, the third term is minus the sum of $\Pi$ over the entries that can stand. So by \cref{thm:middlecount}, with $\ii/(\det P+\ii\varepsilon)$ and its conjugate, the three terms add to zero exactly when
+\begin{equation}\label{eq:polerule}
+  \mathcal N=\ii\,\Pi\qquad\text{at }\det P=0 .
+\end{equation}
+No other power of $\det P$ would do, by the same theorem. In this section we use P9 only in the two forms \eqref{eq:undo} and \eqref{eq:polerule}, for webs without closed loops and with one new entry at a time.
+
+\subsection{The factors in front}
+
+These numbers are open:
+\begin{itemize}[itemsep=0.1em]
+\item $\theta_a$ in front of an act of account $a$ with a quantum, and $\eta_{ab}$ in front of an exchange between $a$ and $b$;
+\item $\kappa$ in front of $1/\det P$ for a middle;
+\item $\chi(\sigma,\tau)$ for an account that begins on the side $\sigma$ of the books and ends on the side $\tau$, with $+$ for credit and $-$ for debt;
+\item $\xi$ for two like entries of accounts that change places in the list of a record. Changing them twice changes nothing, so $\xi^2=1$. Quanta need no such number, because the sum over histories is the same in whatever order they are listed.
+\end{itemize}
+By P9 each is the same wherever its event happens. None is zero. The strengths are in $\theta_a$ and $\eta_{ab}$; the acts themselves are taken with strength one. We may take $\chi(+,+)=1$: multiply every $\chi$ and $\kappa$ by one number, every $\theta_a$ by its inverse and every $\eta_{ab}$ by its inverse squared, and no web changes its amplitude.
+
+\begin{lemma}[Undoing]\label[lemma]{lem:undoing}
+Read a record of standing entries from its end: every account from its last entry to its first, a quantum that was taken in as one that is left standing, and the other way round.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0.1em]
+\item The line of an account that goes from the side $\sigma$ to the side $\tau$ becomes $\sigma\tau$ times its complex conjugate. What an exchange weighs becomes its complex conjugate.
+\item \Cref{eq:undo} holds for all lines that meet two or three quanta and for all exchanges, wherever no middle can stand, exactly when $\kappa$, every $\theta_a$ and every $\eta_{ab}$ are imaginary and $\chi(\tau,\sigma)=\sigma\tau\,\cc{\chi(\sigma,\tau)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Take the term \eqref{eq:lineconv} of one order. From the end the account goes from $k$ to $l$, $K_j$ becomes $-K_j$, and the totals between the meetings are the same Hermitian matrices in the other order. The field $v_j$ becomes $v_j^\dagger$: by \cref{eq:vertex} this takes the field $q\ot\rho/\ar\rho{\cc q}$ of a quantum that is taken in to $\cc\rho\ot\cc q/\ar{\cc\rho}q$, that of one that is left standing. So the term becomes $\os l^{\tran}v_{j_1}^\dagger P_1\cdots P_{n-1}v_{j_n}^\dagger k$ over the same determinants. With $\os l=\sigma\cc l$ and $k=\tau\,\cc{\os k}$ it is $\sigma\tau$ times the conjugate of the first. An exchange weighs $\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}/\det K$ by \cref{thm:photon}. From the end it is $\ar{n_1}{n_2}\ar{\os l_1}{\os l_2}/\det K$, the conjugate times $\sigma_1\tau_1\sigma_2\tau_2$. Since $\det K=-\sigma_1\tau_1|\ar{l_1}{n_1}|^2=-\sigma_2\tau_2|\ar{l_2}{n_2}|^2$, the four signs multiply to $1$.
+
+(b) A line $L$ with $n$ quanta weighs $\chi(\sigma,\tau)\,\theta^n\kappa^{n-1}L$. So where $L\ne0$, \cref{eq:undo} says $\chi(\tau,\sigma)\,\sigma\tau\,\theta^n\kappa^{n-1}=-\cc{\chi(\sigma,\tau)\,\theta^n\kappa^{n-1}}$. For two credits this makes $\theta^2\kappa$ and $\theta^3\kappa^2$ imaginary. Their ratio $\theta\kappa$ is then real, so $\theta$ and $\kappa$ are imaginary, and $\theta^n\kappa^{n-1}$ is imaginary for every $n$. What is left is $\chi(\tau,\sigma)\,\sigma\tau=\cc{\chi(\sigma,\tau)}$. With this, \cref{eq:undo} for an exchange says that $\eta_{ab}$ is imaginary. Lines with $L\ne0$ exist for $n=2$ and all sides and for $n=3$ and two credits. The converse is the same computation.
+\end{proof}
+
+\begin{lemma}[What stands between two partners]\label[lemma]{lem:between}
+An account goes from $l$, on the side $\sigma$, to $k$, on the side $\tau$. It meets first the partner $T$ and then the partner $U$, and at some total an entry $m$ on the side $\mu$ can stand between. Let \cref{eq:undo} hold for single exchanges. Then \cref{eq:polerule} holds at this middle exactly when
+\begin{equation}\label{eq:between}
+  \kappa\,\chi(\sigma,\tau)=\ii\,\chi(\sigma,\mu)\,\chi(\mu,\tau),\qquad\text{with one more factor }\xi\text{ on the right if }\sigma=\tau\ne\mu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Near $\det P=0$ the amplitude is $\kappa\,\eta_T\eta_U\,\chi(\sigma,\tau)\chi_T\chi_U\,w_1w_2/\det P$. Here $w_1,w_2$ are what the two exchanges weigh when $m$ is on record, by the factorization in the proof of \cref{thm:line}, and $\chi_T,\chi_U$ belong to the partners. If $m$ is a credit, the exchange with $T$ comes first in time. If $m$ is a debt, the one with $U$ does, because a debt writes its book against time. In both cases what comes before the record that holds $m$, times what comes after it, is $\eta_T\eta_U\,\chi(\sigma,\mu)\chi(\mu,\tau)\chi_T\chi_U\,w_1w_2$, up to the order of like entries. By \cref{eq:polerule} the first has to be $\ii/\det P$ times the second.
+
+A record is a list. If it holds two like entries it can be listed in two ways, which differ by $\xi$. Let $\sigma=\tau=+$ and $\mu=-$. The exchange with $U$ writes $k$ and $m$ while $l$ waits. So it leads from a record with $l$ to one with $l$, $k$ and $m$; list the entry that waits first and the new one second, $(l,k;m)$. The exchange with $T$ uses up $l$ and $m$ while $k$ waits. Read from its end, as in \cref{eq:undo}, it leads from a record with $k$ to one with $k$, $l$ and $m$, listed in the same way as $(k,l;m)$. To multiply the two steps one list has to be turned into the other, and that brings $\xi$. With $\sigma=\tau=-$ and $\mu=+$ it is the same with two debts. In all other cases the record in between holds no two like entries of this account.
+\end{proof}
+
+\begin{lemma}[A quantum between two accounts]\label[lemma]{lem:pole}
+Let one exchange of a web pass the total $K=q\ot\os q\ne0$, of determinant zero, from account 2 to account 1. Let $L_1(V)$ be the textbook's line \eqref{eq:line} of account 1 with the field $V$ in the place of this exchange, and $L_2(V')$ that of account 2. Let $V_\pm$ be the fields \eqref{eq:vertex}, with strength one, with which account 1 takes in the quantum $\ent q{\os q}$ on the holdings $(+)$ or on the other sides $(-)$, and $V'_\pm$ those with which account 2 leaves it standing. Let each account, with the quantum in place of the exchange, be in general position or have no other meeting.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0.1em]
+\item In the notation of \cref{eq:fourways},
+\begin{equation}\label{eq:twohands}
+  \sum_{i,j}L_1(E_{ij})\,L_2(E'_{ij})=-\bigl[\,L_1(V_+)\,L_2(V'_-)+L_1(V_-)\,L_2(V'_+)\,\bigr] .
+\end{equation}
+\item If neither account has another meeting, exactly one of the amounts $b,c$ is zero, and only one of the two products is left. For $c=0$ account 1 reads the quantum on the holdings and account 2 on the other sides, for $b=0$ the other way round. The two acts weigh together $-\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$.
+\end{enumerate}
+\end{lemma}
+
+A quantum that is left standing and read on one side is of the same hand as one that is taken in and read on the other (\cref{lem:undoing}). So the two products are the two hands of one quantum that account 2 gives out and account 1 takes in.
+
+\begin{proof}
+(a) Both lines are linear in the field, so there are pairs with $L_1(V)=\sum_sV(u_s,\os u_s)$ and $L_2(V')=\sum_tV'(v_t,\os v_t)$, and by \cref{eq:fourways} the left side is $\sum_{s,t}\ar{u_s}{v_t}\ar{\os u_s}{\os v_t}$. Take pairs $\rho,\rho'$ with $\ar\rho{\os q}\ne0$ and $\ar{\rho'}q\ne0$. By \cref{eq:plucker}
+\begin{equation*}
+  \ar uv\ar{\rho'}q=\ar u{\rho'}\ar vq-\ar uq\ar v{\rho'},\qquad
+  \ar{\os u}{\os v}\ar\rho{\os q}=\ar{\os u}\rho\ar{\os v}{\os q}-\ar{\os u}{\os q}\ar{\os v}\rho .
+\end{equation*}
+Multiply the two. Of the four products on the right, two put the field $q\ot\os q$ on one of the accounts. The amplitude of a line does not depend on the pair $\rho$ in the field $q\ot\rho/\ar\rho{\os q}$ of a quantum, by \cref{thm:light}(c) and, if there are other meetings, \cref{thm:line}. So it does not change if $\rho$ becomes $\rho+\os q$, and $L_1(q\ot\os q)=0=L_2(q\ot\os q)$. What is left is
+\begin{equation*}
+  \sum_{i,j}L_1(E_{ij})L_2(E'_{ij})=-\frac{L_1(q\ot\rho)\,L_2(\rho'\ot\os q)+L_1(\rho'\ot\os q)\,L_2(q\ot\rho)}{\ar\rho{\os q}\ar{\rho'}q},
+\end{equation*}
+and by \cref{eq:vertex} this is \cref{eq:twohands}: $V_+$ and $V'_-$ have the sign $+$ in front of $q\ot\rho/\ar\rho{\os q}$ and $\rho'\ot\os q/\ar{\rho'}q$, and $V_-$ and $V'_+$ have the sign $-$.
+
+(b) By the proof of \cref{lem:costtotal}, $\det K=bc\,\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$, so $b$ or $c$ is zero. If both were, \cref{eq:K} would give $K=0$. Now $L_1(V)=V(l_1,\os n_1)$ and $L_2(V')=V'(l_2,\os n_2)$, so the left side of \cref{eq:twohands} is $\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$. For $c=0$, $\ar{l_2}{n_2}=0$ and $\ar{\os n_1}{\os l_1}=0$, so by \cref{thm:light}(b) account 2 cannot read the quantum on the holdings, nor account 1 on the other sides. For $b=0$ exchange the two sides of the books.
+\end{proof}
+
+So the two hands of light are the two zeros of the denominator $bc$ in \cref{eq:W}.
+
+\begin{theorem}[The constants]\label[theorem]{thm:constants}
+Let the total chance be one in the forms \eqref{eq:undo}, where no new entry can stand, and \eqref{eq:polerule}, where one can. Then there are real numbers $g_a$ with
+\begin{equation}\label{eq:constants}
+\begin{aligned}
+  &\kappa=\ii,\qquad \theta_a=\ii g_a,\qquad \eta_{ab}=\ii g_ag_b,\qquad \xi=-1,\\
+  &\chi(-,-)=1,\qquad \chi(+,-)\,\chi(-,+)=-1,\qquad |\chi(+,-)|=1,
+\end{aligned}
+\end{equation}
+and with these numbers both forms hold in all the cases of \cref{lem:undoing,lem:between,lem:pole}.
+\end{theorem}
+
+\begin{proof}
+\emph{Middles.} \Cref{eq:between} with three credits is $\kappa=\ii$. With three debts it gives $\chi(-,-)=1$. With two credits and a debt between them it gives $\chi(+,-)\chi(-,+)\,\xi=1$. By \cref{lem:undoing} $\chi(-,+)=-\cc{\chi(+,-)}$. So $-\xi|\chi(+,-)|^2=1$, and $\xi^2=1$ leaves $\xi=-1$ and $|\chi(+,-)|=1$. The other cases of \cref{eq:between} then hold as well. By \cref{lem:undoing} $\theta_a=\ii g_a$ with $g_a$ real.
+
+\emph{Quanta.} Let two accounts in credit exchange once. Let account 2 also take in a quantum $b$ that is read on the holdings, and let account 1 also leave a quantum $a$ standing that is read on the other sides. Take a real record in which the total that passes to account 1 is $K=q\ot\cc q\ne0$, and in which no two of $l_1,n_1,q,a$ and no two of $l_2,n_2,q,b$ are multiples of each other. Any two successive scatterings of light on two charges give one: first account 2 takes in $b$ and gives out $q$, then account 1 takes in $q$ and gives out $a$. The determinants of all middles, $|\ar{l_1}q|^2$, $-|\ar{l_1}a|^2$, $|\ar{l_2}b|^2$ and $-|\ar{l_2}q|^2$, are not zero, so nothing but this quantum can stand in between. By the proof of \cref{thm:webs} the web weighs
+\begin{equation*}
+  \frac{\eta_{12}\,\theta_1\theta_2\,\kappa^2}{\det K}\sum_{i,j}L_1(E_{ij})\,L_2(E'_{ij}),\qquad\text{and}\qquad
+  \Pi=\theta_1^2\theta_2^2\,\kappa^2\bigl[L_1(V_+)L_2(V'_-)+L_1(V_-)L_2(V'_+)\bigr].
+\end{equation*}
+By \cref{eq:polerule,eq:twohands} $-\eta_{12}\,\theta_1\theta_2=\ii\,\theta_1^2\theta_2^2$, if the bracket is not zero. This is $\eta_{12}=-\ii\,\theta_1\theta_2=\ii g_1g_2$. The bracket is not zero: with $l_1$ as reference pair for $q$ and for $a$ the first act of either order vanishes, so $L_1(V_-)=0$, and by \cref{thm:onehand}, with one charge in each case,
+\begin{equation}\label{eq:twocomptons}
+  L_1(V_+)=\frac{\ar{l_1}q\ar q{l_1}}{\ar{l_1}a\ar a{n_1}},\qquad
+  L_2(V'_-)=\frac{\ar{l_2}b\ar b{l_2}}{\ar{l_2}q\ar q{n_2}} .
+\end{equation}
+In any other case of \cref{lem:pole} the factors of all other events are the same on both sides of \cref{eq:polerule}, so it holds there as well.
+\end{proof}
+
+The pole of an exchange is not assumed here. It is there because P8 adds the histories of a web to \cref{eq:webs}, and its size is fixed because the chances add to one when the quantum in between can really stand.
+
+\begin{corollary}[Light has the strength of the charge]\label[corollary]{cor:lightstrength}
+The strengths with which accounts exchange are the strengths with which they take in and give out light, up to one sign that is common to all accounts. In \cref{thm:light} $h=g$ or $h=-g$, the same for all.
+\end{corollary}
+
+\begin{proof}
+Exchanges show the products $g_ag_b$, and with three or more accounts these fix the $g_a$ up to a common sign. That sign can be put into the quanta.
+\end{proof}
+
+The same web shows why an act counts once per unit and not more often.
+
+\begin{proposition}[Once per unit]\label[proposition]{prop:once}
+In P4 let an act count $k$ times per unit of the entry it starts from and of the entry it writes, with a whole number $k\ge1$, and leave the rest of P2 to P8 as it is. Then the total chance can be one only for $k=1$.
+\end{proposition}
+
+\begin{proof}
+The proofs of \cref{thm:act,thm:exchange,thm:light} give an act $1/\ar ln^k$ and front factors $\ar uv^{2k}$. So an exchange and an act with light weigh constants times the $k$-th powers of what they weigh for $k=1$, and an exchange weighs a constant times $(\ar{h_1}{h_2}\ar{\os n_1}{\os n_2}/\det K)^k$, with the entries between which it stands. Take the web of the last proof. Each account has two histories. By \cref{prop:zeros} one of the four histories of the web is not zero, the one in which account 2 takes in $b$ before the exchange and account 1 gives out $a$ after it. For $k=1$ it is therefore the whole sum. By the last proof this sum has a pole at $\det K=0$, so $\ar{h_1}{h_2}\ar{\os n_1}{\os n_2}$ is not zero there. For any $k$ the web then weighs $\mathcal N/(\det K)^k$ with $\mathcal N\ne0$ at $\det K=0$.
+
+\Cref{eq:unitarity} holds for all records, so it may be multiplied by any continuous function of the entries and added up. Take a function that contains the factor $(\det K)^{k-1}$. By \cref{eq:undo} the first two terms of \cref{eq:unitarity} are $\mathcal N(\det K)^{k-1}$ times the difference of $1/(\det K+\ii\varepsilon)^k$ and its conjugate. For $\varepsilon\to0$ this is what it is for $k=1$, namely $-\ii\mathcal N$ times the even count of quanta $\ent q{\cc q}$, which is not zero. The third term adds over records in which a quantum stands. There $\det K=0$, so for $k\ge2$ it vanishes, and the three terms do not add to zero.
+\end{proof}
+
+In words: every exchange, every act with a quantum and every middle brings a factor $\ii$, as in the textbook. The sign of $\eta_{ab}=\ii g_ag_b$ is the one of the textbook's $\ii e^2Q_1Q_2\,j_1\!\cdot j_2/K^2$, with which \emph{like charges repel}. It is not put in. Two like entries that change places bring $\xi=-1$, so the two readings of two identical accounts are subtracted, as was used in \cref{sec:polarized}. A pair that is used up and a pair that is made bring $-1$ together. What stays open cannot be seen in any chance: the common sign of the strengths, and the phase of $\chi(+,-)$, which can be put into the entries in debt.
+
+That unitarity fixes the factor of a propagator is the cutting rule \cite{Cutkosky1960}, and the sign for entries that run backward is Feynman's argument for the statistics of the electron \cite{Feynman1949a}. What is added is that both are read off a ledger. That the total chance is one where several new entries can stand at once, or in webs with closed loops, is not shown by this. \Cref{sec:secondorder} takes the first step beyond.
+
+\subsection{What a chance is counted per}\label{sec:counting}
+
+One unit of the four real numbers in an entry is one unit of $\rd^3p/(2E)$ times one unit of its own phase (\cref{thm:middlecount}: $2\pi\,\rd^3p/2E$ in all). So P9 counts the particles that go out as the textbook does, up to powers of $2\pi$. These go into the strength.
+
+\begin{proposition}[Powers of $2\pi$]\label[proposition]{prop:twopi}
+With $g_a=\sqrt2\,eQ_a/(2\pi)^2$, and with free totals counted evenly by their four momentum components (P8), a connected web has the textbook's amplitude with no further power of $2\pi$.
+\end{proposition}
+
+\begin{proof}
+The textbook counts a state by $\rd^3p/((2\pi)^32E)$. A state counted evenly by the entry, phase included, is $2\pi\,\rd^3p/2E$, so for equal chances each end of a web brings $(2\pi)^{-2}$ to the amplitude. A connected web of $N$ accounts, $E$ exchanges and $R$ quanta has $2N+R$ ends, one conserved total, which brings $(2\pi)^4$, and $E-N+1$ closed loops, each with $(2\pi)^{-4}$. Together this is $(2\pi)$ to the power $-2(2N+R)+4-4(E-N+1)=-2(2E+R)$, which is $(2\pi)^{-2}$ for each of the $2E+R$ acts.
+\end{proof}
+
+For one unit of charge the strength is $g=\val{strength.g_unit_charge}{0.010848}$, and
+\begin{equation}\label{eq:gsquared}
+  g^2=\frac{\alpha}{2\pi^3}=\val{strength.g_squared}{1.1768\times10^{-4}}
+\end{equation}
+\Calc, from $1/\alpha=\val{strength.alpha_inverse}{137.035999177}$ \Input\ \cite{CODATA2022}. The law does not say why it has this value. To turn a chance into an area one multiplies by $(2\pi)^4/(2s)$, which belongs to the beam and not to the law.
+
+\subsection{Second order: two more kinds of history}\label{sec:secondorder}
+
+Let two accounts exchange, and add the histories with two more acts. Four kinds of list can stand in between (\cref{tab:secondorder}). The first is a web of \cref{sec:webs}. The others are not: an account takes back a total that it gave out, or a pair of some account $a$ comes and goes. P8 has to be extended to them, and all of the following is \emph{put in}.
+
+\begin{rules}
+\begin{description}[leftmargin=2.4em,style=sameline,itemsep=0.2em,font=\normalfont\bfseries\color{ink}]
+\item[S1] An account may be its own partner, at another place in its book. Giving out and taking back is one exchange, counted once.
+\item[S2] A book may close on itself. One of its entries is any standing entry, counted evenly per unit, one half in credit and one half in debt. The others are middles, passed one at a time. A closed book brings a minus sign: where two of its entries stand it turns once from credit to debt and once back, and $\chi(+,-)\chi(-,+)=-1$ by \cref{thm:constants}.
+\item[S3] Histories are added at equal totals first, and then over the totals that go round.
+\item[S4] Where the other entry of a closed book could stand as well, a turn or a boost takes the principal value. A trade reads the determinant from above, as P9 does.
+\item[S5] What an account gives out and takes back before it meets anybody, or after it has met everybody, belongs to its entry and is not added. A closed book that touches nothing on record is not added.
+\item[S6] Large totals are cut in a way that singles out no frame. The energy of an entry in a closed book is read in the frame of the exchange beside it, in the same way for exchanges of every size. Small crossings are cut off by a small $\lambda^2$.
+\item[S7] What is left over as a constant goes into the strengths, which are read at one total. For turns and boosts it is another constant than for trades. A term that would be a pole of second order at $\det P=0$ is left out, because of \cref{thm:middlecount}.
+\end{description}
+\end{rules}
+
+\begin{table}[t]
+\centering\small
+\caption{What can stand between the two ends of an exchange between accounts 1 and 2, with four strengths in the amplitude. The histories of the first row are those of P8. The others are put in with S1 and S2 \Assumed.}\label{tab:secondorder}
+\begin{tabular}{@{}lll@{}}
+\toprule
+In the middle & Strengths & Kind of history\\
+\midrule
+two quanta & $g_1^2g_2^2$ & a web of \cref{sec:webs}\\
+the pair of account 1 again, after an exchange inside it & $g_1^3g_2$ & taking back\\
+the pair of account 2 already, before an exchange inside it & $g_1g_2^3$ & taking back\\
+the pair of any account $a$ & $g_1g_2\,g_a^2$ & a pair that comes and goes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \emph{share} of a kind of history is its amplitude divided by that of the one exchange alone. The proofs of the next four theorems are in \cref{app:second}.
+
+\begin{theorem}[Taking back]\label[theorem]{thm:takingback}
+An account goes from $\ent l{\os l}$ to $\ent k{\os k}$. It gives out the total $K$, gets $Q=k\ot\os k-l\ot\os l$ from a partner that goes from $\ent a{\os a}$ to $\ent b{\os b}$, and takes $K$ back. Put $P_1=l\ot\os l-K$ and $P_2=P_1+Q$. Let $\det K$, $\det Q$, $\det P_i$ and $r_i=P_i(l,\os k)$ be different from zero for $i=1,2$, and let $\det P_1/r_1\ne\det P_2/r_2$. Then the two histories with this order add, without the strengths, to
+\begin{equation}\label{eq:takingback}
+  \frac{1}{\det K\det Q}\left[-\frac{P_1(a,\os k)\,P_2(l,\os b)}{\det P_1\det P_2}+\frac{P_1(a,\os k)\,\ar{\os k}{\os b}}{\ar{\os l}{\os k}\det P_1}-\frac{\ar la\,P_2(l,\os b)}{\ar lk\det P_2}\right].
+\end{equation}
+The first term is the integrand of the textbook's vertex diagram. Let the first and the last entry stand in the record. Add over $K$ in any linear way that converges, singles out no frame, treats $K$ and $-K$ alike and depends on no other entry of the record. Then the second and the third term each become one number, the same for every record, times the exchange with the partner alone.
+\end{theorem}
+
+Such a way is, for example, the integral over real $K$ with $1/(\det K-\lambda^2)-1/(\det K-\Lambda^2)$ in place of $1/\det K$, all denominators read from one side. The condition that no other entry comes in is needed: a cut that knows the frame of the partner could give another number for every record. So the share of taking back is the textbook's diagram and a constant, and by S7 the constant goes into the strength.
+
+\begin{theorem}[A pair that comes and goes]\label[theorem]{thm:closed}
+The book of account $a$ closes. It meets account 1, which goes from $l_1$ to $n_1$ and gets $P$, and account 2, which goes from $l_2$ to $n_2$ and gives $P$. Let account 1 stay on its side of the books, so $\det P=-Q^2$ with $Q=|\ar{l_1}{n_1}|$. Read the energy of an entry $m$ of the closed book in the frame in which account 1 goes straight back,
+\begin{equation}\label{eq:energy}
+  E_m=\frac{|\ar{l_1}m|^2+|\ar{n_1}m|^2}{2Q},
+\end{equation}
+and add over all $m$ with $E_m\le E$, over the angle about the axis of account 1 first. Then the share is $g_a^2\,S(2E/Q)$ with
+\begin{equation}\label{eq:S}
+  S(U)=-\frac{\pi^2}4\left[\Bigl(\frac{U^3}3+U\Bigr)\ln\left|\frac{U+1}{U-1}\right|-\frac23U^2+\frac43\ln|U^2-1|\right],\qquad U\ne1 .
+\end{equation}
+It is the same beside every turn and every boost with this $Q$, wherever account 2 goes. As $E\to\infty$ the shares at two sizes differ by
+\begin{equation}\label{eq:growth}
+  g_a^2\Bigl[S\Bigl(\frac{2E}Q\Bigr)-S\Bigl(\frac{2E}{Q_0}\Bigr)\Bigr]\longrightarrow\frac{\pi^2}3\,g_a^2\,\ln\frac{Q^2}{Q_0^2} .
+\end{equation}
+\end{theorem}
+
+The areas in \cref{eq:energy} are the same in every frame, so this reading singles out none. If instead the energy is read in a frame that is fixed beforehand, exchanges of different sizes move differently in it, and the sum is something else. The frame in which the energy is read is part of the rule. Within that rule the logarithm does not depend on the way the sum is cut:
+
+\begin{theorem}[Any smooth reading]\label[theorem]{thm:smooth}
+In the same frame let $c$ be the cosine of the angle between $m$ and the axis of account 1, and let $\omega$ be a positive smooth function on $[-1,1]$. Add up all entries with $E_m\le E\,\omega(c)$. As $E\to\infty$ the share is
+\begin{equation}
+  g_a^2\Bigl[\mathcal A\,\frac{E^2}{Q^2}-\frac{2\pi^2}3\ln\frac EQ+\mathcal C\Bigr]
+\end{equation}
+and a rest that goes to zero. $\mathcal A$ and $\mathcal C$ depend on $\omega$ alone, and $\mathcal A=0$ for $\omega=1$. Beside a trade, with $Q^2=\det P>0$ and the energy read in the frame in which the total rests, the same form holds with other $\mathcal A$ and $\mathcal C$, and the share has in addition the imaginary part $-\frac{\pi^3}3g_a^2$.
+\end{theorem}
+
+The term with $E^2$ would stand in the amplitude with $1/(\det P)^2$, and S7 leaves it out. In the textbook's words, light gets no mass.
+
+The constants show the limit of this way. For $\omega=1$ and without the term in $E^2$ the share is $g_a^2$ times $-\frac{\pi^2}3\ln\frac{4E^2}{Q^2}$ plus a constant (\cref{app:smooth}). Beside a turn or a boost the constant is $-\frac59\pi^2=\val{running.left_over.turn_or_boost}{-5.483}$, beside a trade it is $\val{running.left_over.trade}{0}$. In the textbook one function serves all three kinds, and there is one constant. Here the two differ by $\frac59\pi^2g_a^2=5\alpha Q_a^2/18\pi$, which is $\val{running.left_over.gap_per_account}{6.45\times10^{-4}}$ for an account with one unit of charge and $\val{running.left_over.gap_per_electron}{1.29\times10^{-3}}$ for an electron \Calc, or $\val{running.left_over.gap_over_growth}{5/3}$ of the growth over one unit of $\ln Q^2$. With another $\omega$ the difference is another number. No single strength can take up both constants. We read this as a defect of the rules and not as a prediction: S1 to S7 fix the logarithm, and not the constant beside it.
+
+\subsection{The same growth without a list of histories}
+
+The shares can also be found without opening a book. Write $1+M=1+\ii T$ with $T=T_1+T_2+\cdots$, where $T_1$ has two strengths and $T_2$ four. By \cref{lem:undoing} $T_1$ is Hermitian, and \cref{eq:unitarity} says
+\begin{equation}\label{eq:cut}
+  T_2-T_2^\dagger=\ii\,T_1T_1 .
+\end{equation}
+Each product on the right is two events of first order, and those are known.
+
+\begin{theorem}[The growth from the total chance]\label[theorem]{thm:growth}
+Let $D=\det P$ be the determinant of the total that passes in the one exchange. Let the shares be $g_a^2f(D)$ for pairs of account $a$ that come and go and $g^2h(D)$ for an account of strength $g$ that takes back. Assume that one function of complex $D$ serves turns, boosts and trades; that it is differentiable off the ray $D\ge0$, real for $D<0$, with continuous limits from both sides at $D>0$, the one from above belonging to the record; and that it grows more slowly than $D$ for large $|D|$ and more slowly than $1/D$ for small $|D|$. Then the parts of \cref{eq:cut} with these strengths hold beside every trade exactly when
+\begin{equation}\label{eq:fgrowth}
+  f(D)=\frac{\pi^2}3\ln\frac{-D}{\mu^2}
+\end{equation}
+with some number $\mu^2>0$, and $h$ is one given function, with small crossings cut off by $\lambda^2$, and a constant.
+\end{theorem}
+
+That a share depends on $D$ alone is itself a consequence of frames and units (\cref{lem:shareofs}). The two shares are told apart by counting. If there are $N$ accounts like $a$, under other names, there are $N$ times as many pairs that come and go, while what one account takes back stays the same. The theorem takes \cref{eq:cut} at $D>0$, where a pair can stand, and continues the result to turns and boosts. This is the textbook's use of the cut and of one subtraction \cite{Kallen1952,Kniehl1996}; see \cite{CaronHuotWilhelm2016} for the growth of a strength read from the phase of a scattering. It treats two selected kinds of history at second order, not the whole of it. The part with $g_1^2g_2^2$ is left out.
+
+The two ways are not independent in everything. The total chance also fixes three things that S2 and S4 put in: the minus sign of a closed book, the sum of the weights of its credits and debts, which is one, and that the share beside a turn has no imaginary part. How that sum is divided between credits and debts it does not say. The closed book finds the logarithm, and its size once the weights of S2 are given: with other weights the growth would be in proportion to their sum.
+
+\subsection{The strength of a charge grows}\label{sec:running}
+
+The amplitude at second order is the one exchange times $1+(g_1^2+g_2^2)\,h(D)+\sum_ag_a^2f(D)$, next to the part with two quanta. The function $h$ makes it smaller, the more so the smaller $\lambda^2$ is, so the amplitude alone does not show a strength that grows. In a chance, $h$ stands next to light that is given out and not noticed, and $\lambda^2$ drops out only if enough of that light is counted; how much is a question of its own \cite{Kinoshita1962,LeeNauenberg1964,Frye2019}. What is left still depends on the angle, on the total and on which light is counted. The growth of the strength is therefore not read from a whole chance. As in the textbook it is read from one part, the pairs that come and go, which is the same beside every exchange and for every account that takes part. In this sense the product of two strengths, read at the total $-Q^2$, is larger than at $-Q_0^2$ by the factor
+\begin{equation}\label{eq:running}
+  1+\frac{\pi^2}3\sum_ag_a^2\,\ln\frac{Q^2}{Q_0^2}=1+\sum_a\frac{\alpha Q_a^2}{6\pi}\,\ln\frac{Q^2}{Q_0^2}.
+\end{equation}
+An electron is two accounts and brings $\alpha/3\pi=\val{running.coefficient_electron}{7.743\times10^{-4}}$ \Calc\ for each unit of $\ln Q^2$ (\cref{fig:growth}). This is the textbook's number for the growth of $\alpha=2\pi^3g^2$; a single strength $g$ grows half as fast. The number rests on S1 to S7, or on the assumptions of \cref{thm:growth}, and does not follow from P1 to P9 alone.
+
+A growth of this size is seen. The OPAL experiment measured electrons and positrons scattered at small angles, with $Q^2$ between $\val{running.measured.Q2_low}{1.81}$ and $\val{running.measured.Q2_high}{6.07}\,\mathrm{GeV}^2$. In the textbook's words the strength there is $\alpha/(1-\Delta\alpha)$, and $\Delta\alpha$ was found to grow by $\val{running.measured.change}{0.0044}\pm\val{running.measured.change_error}{0.0008}$ between the two ends \cite{OPAL2006}. To the order kept here this is the change of $g^2$ as a part of its size (\cref{tab:running}). The law has no mass, so it does not say which accounts are light enough to take part. With the known masses the leptons give $\val{running.leptons_with_mass}{0.0020}$; strongly interacting matter, which is outside this paper, gives the rest. In nature the mass of the electron ends the growth from below.
+
+\begin{table}[t]
+\centering\small
+\caption{Growth of $g^2$, and so of the textbook's $\alpha$, between $Q^2=\val{running.measured.Q2_low}{1.81}$ and $\val{running.measured.Q2_high}{6.07}\,\mathrm{GeV}^2$, as a part of its size. The last two rows are differences of $\Delta\alpha$. The row with lepton masses uses the textbook's formula, because the law has no masses.}\label{tab:running}
+\begin{tabularx}{\textwidth}{@{}Lll@{}}
+\toprule
+Source & Change & Provenance\\
+\midrule
+one electron without mass, two accounts of $\frac{\alpha}{6\pi}\ln\frac{Q^2}{Q_0^2}$ each & $\val{running.electron_without_mass}{0.00094}$ & \Calc\\
+three charged leptons with their masses & $\val{running.leptons_with_mass}{0.0020}$ & \Calc, masses \Input\\
+standard value with strongly interacting matter \cite{OPAL2006} & $\val{running.measured.standard_model}{0.0046}$ & \Input\\
+measured \cite{OPAL2006} & $\val{running.measured.change}{0.0044}\pm\val{running.measured.change_error}{0.0008}$ & \Input, errors combined \Calc\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_growth.pdf}
+\caption{A pair that comes and goes. \emph{Left:} the share $S(2E/Q)$ of a closed book, per $g_a^2$, against the size $Q$ of the exchange, measured from its value at $Q_0$, for two fixed energies $E$. The grey line is $\frac{\pi^2}3\ln(Q^2/Q_0^2)$, to which it tends. \emph{Right:} the change of $g^2$, as a part of its size, from $Q_0^2=\val{running.measured.Q2_low}{1.81}\,\mathrm{GeV}^2$ upward: one electron without mass and three leptons with their masses \Calc, and the OPAL measurement \cite{OPAL2006} \Input. The diamond, drawn beside it, is the standard value with strongly interacting matter.}\label{fig:growth}
+\end{figure}
+
+\subsection{Third order: a condition on the charges}\label{sec:cubes}
+
+At third order a book can close on three quanta. No rule of this paper covers that case: \cref{thm:webs} leaves closed books out, and S2 is used for books with two meetings only. For the textbook's theory such a ring is a known obstruction \cite{Rosenberg1963,Adler1969,BellJackiw1969,DolgovZakharov1971}. The ring of one massless charge of one hand with three photons cannot be regulated so that it is independent of the gauge of all three photons at once. What is left over has the factor $g_a^3$, for accounts that are left-handed in credit \cite{Bilal2008}. It has to cancel between the accounts, which is the condition of Bouchiat, Iliopoulos and Meyer and of Gross and Jackiw \cite{Bouchiat1972,GrossJackiw1972}:
+\begin{equation}\label{eq:cubes}
+  \sum_ag_a^3=0 .
+\end{equation}
+We take this over as a requirement on any extension of the law to such books and do not derive it. That the reference pair drops out of a single act with light (\cref{thm:light}(c)) does not prove it. It would tie the strengths of different accounts together, which nothing else in this paper does. An electron meets it by itself, because its two accounts have opposite strengths.

@@ -1,0 +1,83 @@
+\section{The worked records}\label[appendix]{app:worked}
+
+The examples of \cref{sec:middles} are given here in full, so that every number can be found again by hand. The entries are chosen for easy arithmetic. They balance, but they do not stand in the record, because their totals are not real, and they are not scattering events. All strengths are one. \Cref{tab:records} lists the entries.
+
+\begin{table}[!ht]
+\centering\small
+\caption{First and last entries of the accounts in the three worked records, and the totals that account 1 receives. All of them are chosen: \Input.}\label{tab:records}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Account & First entry & Last entry\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The smallest loop.} Account 1 receives $\bigl(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}-1&-2\\1&-2\end{smallmatrix}\bigr)$ from account 2.}\\[3pt]
+1 & $\entp{(1,0)}{(2,1)}$ & $\entp{(2,1)}{(1,0)}$\\
+2 & $\entp{(0,1)}{(1,1)}$ & $\entp{(1,1)}{(0,1)}$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The lit loop.} Account 1 receives $\bigl(\begin{smallmatrix}-3&3\\1&-2\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}3&-8\\-4&7\end{smallmatrix}\bigr)$ from account 2.}\\[3pt]
+1 & $\entp{(-1,2)}{(3,-1)}$ & $\entp{(-1,0)}{(0,1)}$\\
+2 & $\entp{(-1,0)}{(0,1)}$ & $\entp{(-2,1)}{(1,-3)}$\\[3pt]
+\multicolumn{3}{@{}l}{Account 1 takes in the quantum $\entp{(3,-3)}{(1,1)}$, read on the holdings.}\\
+\multicolumn{3}{@{}l}{Account 2 leaves the quantum $\entp{(-1,-1)}{(-2,2)}$ standing, read on the other sides.}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Three partners.} Account 1 receives $\bigl(\begin{smallmatrix}2&2\\6&-2\end{smallmatrix}\bigr)$, $\bigl(\begin{smallmatrix}-3&-1\\-4&1\end{smallmatrix}\bigr)$, $\bigl(\begin{smallmatrix}1&-2\\0&-1\end{smallmatrix}\bigr)$ from partners $1,2,3$.}\\[3pt]
+1 & $\entp{(0,-2)}{(1,0)}$ & $\entp{(-1,-2)}{(0,1)}$\\
+partner 1 & $\entp{(-1,0)}{(4,-4)}$ & $\entp{(-2,-2)}{(3,-1)}$\\
+partner 2 & $\entp{(0,1)}{(-\tfrac{11}2,\tfrac12)}$ & $\entp{(-2,1)}{(-\tfrac32,-\tfrac12)}$\\
+partner 3 & $\entp{(1,2)}{(\tfrac12,-\tfrac54)}$ & $\entp{(-1,2)}{(\tfrac12,-\tfrac34)}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{The smallest loop, by hand} Take the history in which both books have exchange 1 first. In the book of account 1 the total in the middle is $P=\bigl(\begin{smallmatrix}3&2\\0&2\end{smallmatrix}\bigr)$, with $\det P=6$ and $r(P)=P(l,\os k)=2$. So the amount that passes it is $x=3$, the middle is $P-3\,l\ot\os k=(2,2)\ot(0,1)$, and the last act writes $k-3l=(-1,1)$. In the book of account 2 the total is $P=\bigl(\begin{smallmatrix}-1&-1\\1&-1\end{smallmatrix}\bigr)$, with $\det P=2$ and $r(P)=-1$. The amount is $x=-2$, the middle is $P+2\,l\ot\os k=(-1,1)\ot(1,1)$, and the last act writes $k+2l=(1,3)$.
+
+In the first exchange the accounts go from $(1,0)$ to $(2,2)$ and from $(0,1)$ to $(-1,1)$. The areas are $2$ and $1$, and the front factor is $-1$, so it weighs $-\frac12$. In the second they go from $(2,2)$ to $(-1,1)$ and from $(-1,1)$ to $(1,3)$. The areas are $4$ and $-4$, and the front factor is $-16$, so it weighs $1$. The two middles bring $\frac16$ and $\frac12$. The product is $\val{small_loop.rows.0.weight}{-\frac1{24}}$, the first row of \cref{tab:smallloop}. In the second row both accounts enter exchange 1 with the same holding $(1,0)$. Its front factor is zero, and so is the amplitude.
+
+\subsubsection{The lit loop} \Cref{tab:lit36} has the $\val{lit_loop.with_weight}{36}$ amplitudes that are not zero. Their sum is $\val{lit_loop.sum}{-\frac{981}{30184}}$.
+
+\begin{table}[!ht]
+\centering\small
+\caption{The lit loop: every amplitude that is not zero, in units of $g_1^3g_2^3$ \Calc. Rows are histories of account 1, columns those of account 2. A bar is a middle, and what stands in brackets is divided later. In the upper left and the lower right block the two books agree on the order of the two exchanges.}\label{tab:lit36}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\quad}ccc@{\qquad}ccc@{}}
+\toprule
+& $1\,|\,(2\,|\,\mathrm{out})$ & $(1\,|\,2)\,|\,\mathrm{out}$ & $(1\,|\,\mathrm{out})\,|\,2$ & $2\,|\,(1\,|\,\mathrm{out})$ & $(2\,|\,1)\,|\,\mathrm{out}$ & $(2\,|\,\mathrm{out})\,|\,1$\\
+\midrule
+$1\,|\,(\mathrm{in}\,|\,2)$ & $\val{lit_loop.list.12.weight}{\tfrac{289}{1188}}$ & $\val{lit_loop.list.18.weight}{-\tfrac{1}{3}}$ & $\val{lit_loop.list.20.weight}{\tfrac{1}{108}}$ & $\val{lit_loop.list.14.weight}{-\tfrac{1}{9702}}$ & $\val{lit_loop.list.19.weight}{\tfrac{169}{1782}}$ & $\val{lit_loop.list.22.weight}{-\tfrac{44}{1323}}$\\
+$\mathrm{in}\,|\,(1\,|\,2)$ & $\val{lit_loop.list.48.weight}{\tfrac{289}{7920}}$ & $\val{lit_loop.list.54.weight}{-\tfrac{1}{20}}$ & $\val{lit_loop.list.56.weight}{\tfrac{1}{720}}$ & $\val{lit_loop.list.50.weight}{-\tfrac{2}{8085}}$ & $\val{lit_loop.list.55.weight}{\tfrac{2}{165}}$ & $\val{lit_loop.list.58.weight}{-\tfrac{16}{2695}}$\\
+$(\mathrm{in}\,|\,1)\,|\,2$ & $\val{lit_loop.list.108.weight}{\tfrac{289}{41580}}$ & $\val{lit_loop.list.114.weight}{-\tfrac{1}{105}}$ & $\val{lit_loop.list.116.weight}{\tfrac{1}{3780}}$ & $\val{lit_loop.list.110.weight}{-\tfrac{1058}{169785}}$ & $\val{lit_loop.list.115.weight}{\tfrac{22}{2835}}$ & $\val{lit_loop.list.118.weight}{-\tfrac{16}{509355}}$\\
+\midrule
+$2\,|\,(\mathrm{in}\,|\,1)$ & $\val{lit_loop.list.36.weight}{-\tfrac{9}{616}}$ & $\val{lit_loop.list.42.weight}{\tfrac{289}{15246}}$ & $\val{lit_loop.list.44.weight}{-\tfrac{1}{6776}}$ & $\val{lit_loop.list.38.weight}{\tfrac{169}{45276}}$ & $\val{lit_loop.list.43.weight}{-\tfrac{3}{308}}$ & $\val{lit_loop.list.46.weight}{\tfrac{2}{3773}}$\\
+$\mathrm{in}\,|\,(2\,|\,1)$ & $\val{lit_loop.list.60.weight}{-\tfrac{25}{3168}}$ & $\val{lit_loop.list.66.weight}{\tfrac{9}{968}}$ & $\val{lit_loop.list.68.weight}{-\tfrac{1}{34848}}$ & $\val{lit_loop.list.62.weight}{\tfrac{169}{103488}}$ & $\val{lit_loop.list.67.weight}{-\tfrac{3}{704}}$ & $\val{lit_loop.list.70.weight}{\tfrac{1}{4312}}$\\
+$(\mathrm{in}\,|\,2)\,|\,1$ & $\val{lit_loop.list.132.weight}{-\tfrac{1}{176}}$ & $\val{lit_loop.list.138.weight}{\tfrac{49}{4356}}$ & $\val{lit_loop.list.140.weight}{-\tfrac{9}{1936}}$ & $\val{lit_loop.list.134.weight}{\tfrac{169}{51744}}$ & $\val{lit_loop.list.139.weight}{-\tfrac{3}{352}}$ & $\val{lit_loop.list.142.weight}{\tfrac{1}{2156}}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{The curve of histories} For the order $1,2,3$ of the three partners the curve of \cref{prop:curve} has a parameter $t$ with
+\begin{equation}\label{eq:curveexample}
+\begin{gathered}
+  x=-\frac{t+2}{t+10},\qquad y=-\frac{t+22}{t-6},\qquad w=-\frac{16\,(t+8)}{(t-6)(t+6)},\\
+  \Omega=\frac{(t+6)^2\,\rd t}{32\,(t+2)(t+8)(t+22)} .
+\end{gathered}
+\end{equation}
+Here the units of the middles are such that $m_1=\bigl(1,\frac{t+10}{t+6}\bigr)$ and $\ar{m_1}{m_2}=1$, as in \cref{fig:curve}. In the units of the proof, $\ar l{m_1}=\ar{\os k}{\os m_2}=1$, the amounts are $x=\frac{t+2}{t+6}$ and $y=-\frac{2\,(t+22)}{t-6}$, with the same $w$, the same zeros and the same $\Omega$.
+
+The amount $x$ vanishes at $t=-2$, $y$ at $t=-22$, and $w$ at $t=-8$ and $t=\infty$. The residues of $\Omega$ at these four points are $\val{break_it.add_all_histories.residues.w_y}{\frac1{240}}$, $\val{break_it.add_all_histories.residues.x_w}{\frac1{35}}$, $\val{break_it.add_all_histories.residues.x_y_1}{-\frac1{672}}$ and $\val{break_it.add_all_histories.residues.x_y_2}{-\frac1{32}}$, and they add to $\val{break_it.add_all_histories.residues.sum}{0}$. The first two are minus the weights of their histories, the last two are the weights themselves. The sum over all six orders is in \cref{tab:sixorders}.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Three partners, order by order: the two histories that P8 adds \Calc. For every order the two histories with $w=0$ add to the same number.}\label{tab:sixorders}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$1,2,3$ & $1,3,2$ & $2,1,3$ & $2,3,1$ & $3,1,2$ & $3,2,1$ & sum\\
+\midrule
+$\val{break_it.add_all_histories.six_orders.rows.0.law}{-\frac{11}{336}}$ & $\val{break_it.add_all_histories.six_orders.rows.1.law}{\frac{3}{224}}$ & $\val{break_it.add_all_histories.six_orders.rows.2.law}{0}$ & $\val{break_it.add_all_histories.six_orders.rows.3.law}{0}$ & $\val{break_it.add_all_histories.six_orders.rows.4.law}{\frac{23}{22400}}$ & $\val{break_it.add_all_histories.six_orders.rows.5.law}{-\frac{1}{2800}}$ & $\val{break_it.add_all_histories.total}{-\frac{251}{13440}}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Equal roots} Let the account go from $\entp{(1,0)}{(6,5)}$ to $\entp{(7,11)}{(1,0)}$, and let it receive
+\begin{equation*}
+  K_1=\begin{pmatrix}-6&-4\\1&1\end{pmatrix},\qquad K_2=\begin{pmatrix}0&1\\1&2\end{pmatrix},\qquad K_3=\begin{pmatrix}7&-2\\9&-3\end{pmatrix}
+\end{equation*}
+in this order. The account is in general position, and $\det K_2=-1$. With $P_1=\bigl(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\bigr)$ and $P_2=\bigl(\begin{smallmatrix}0&2\\2&3\end{smallmatrix}\bigr)$, $\det(P_2-\lambda P_1)=-(\lambda-2)^2$, so the two roots of \cref{eq:pencil} are equal. In the notation of the proof of \cref{prop:curve} $w=-c^2/(2c-1)$. It has a double zero at $c=0$, where $x=1$ and $y=2$. That point is the only history with the postings $\{x,y\}$. The residue of $\Omega$ there is the sum of the two amplitudes that P8 adds.

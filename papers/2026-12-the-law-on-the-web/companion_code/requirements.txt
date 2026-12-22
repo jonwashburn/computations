@@ -1,0 +1,2 @@
+# Python 3.9 or newer. No packages: every program here uses the standard library only.
+# There is therefore nothing to pin, and no linear algebra library whose threads or rounding could change a digit.

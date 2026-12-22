@@ -1,0 +1,53 @@
+% One event, read in two orders. Drawn with the fonts of the paper.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  leg/.style={line width=1.3pt},
+  read/.style={-{Stealth[length=6.5pt,width=6.5pt]},line width=1.3pt},
+  from/.style={circle,draw,line width=1.1pt,fill=white,inner sep=0pt,minimum size=6.6pt},
+  to/.style={circle,draw,fill,line width=1.1pt,inner sep=0pt,minimum size=6.6pt},
+  cross/.style={line width=.9pt,decorate,decoration={snake,amplitude=1.3pt,segment length=6.5pt}},
+  share/.style={font=\small,fill=white,inner sep=1.5pt}]
+% #1 shift, #2 direction of account 2 (0 upward, 1 downward)
+\newcommand{\eventpicture}[2]{%
+  \begin{scope}[xshift=#1cm]
+    \draw[cross,color=light] (1.7,1.55) -- (4.9,1.55);
+    \draw[leg,color=credit] (1.7,0) -- (1.7,3.1);
+    \draw[read,color=credit] (1.7,.55) -- (1.7,.98);
+    \draw[read,color=credit] (1.7,2.1) -- (1.7,2.55);
+    \draw[leg,color=debt] (4.9,0) -- (4.9,3.1);
+    \node[from,draw=credit] at (1.7,0) {};
+    \node[to,draw=credit,fill=credit] at (1.7,3.1) {};
+    \node[left=4pt] at (1.7,0) {$u$};
+    \node[left=4pt] at (1.7,3.1) {$u'$};
+    \node[right=4pt] at (4.9,0) {$v$};
+    \node[right=4pt] at (4.9,3.1) {$v'$};
+    \ifnum#2=0
+      \draw[read,color=debt] (4.9,.55) -- (4.9,.98);
+      \draw[read,color=debt] (4.9,2.1) -- (4.9,2.55);
+      \node[from,draw=debt] at (4.9,0) {};
+      \node[to,draw=debt,fill=debt] at (4.9,3.1) {};
+    \else
+      \draw[read,color=debt] (4.9,2.55) -- (4.9,2.12);
+      \draw[read,color=debt] (4.9,1.0) -- (4.9,.55);
+      \node[to,draw=debt,fill=debt] at (4.9,0) {};
+      \node[from,draw=debt] at (4.9,3.1) {};
+    \fi
+    \node[below=7pt,text=credit] at (1.7,0) {account 1, credit};
+    \node[below=7pt,text=debt] at (4.9,0) {account 2, debt};
+  \end{scope}}
+\draw[-{Stealth[length=5pt]},line width=.7pt,color=quiet] (.15,.1) -- (.15,3.0) node[midway,left,rotate=90,anchor=south,text=quiet] {time};
+\eventpicture{0}{0}
+\eventpicture{7.9}{1}
+% headings
+\node[font=\normalsize\bfseries,anchor=base] at (3.3,3.85) {In the order of time};
+\node[font=\normalsize\bfseries,anchor=base] at (11.2,3.85) {Along the books};
+% shares
+\node[share] at (3.3,1.98) {across $\frac19$};
+\node[share] at (3.3,1.12) {along $\frac89$};
+\node[share] at (11.2,1.98) {across $\frac18$};
+\node[share] at (11.2,1.12) {along $\frac98$};
+% what is read
+\node at (3.3,-1.15) {$(u',v')=U\,(u,v)$,\quad $U$ unitary};
+\node at (3.3,-1.8) {$\frac89+\frac19=1$,\quad price $0$};
+\node at (11.2,-1.15) {$(u',v)=A\,(u,v')$,\quad $A$ a boost};
+\node at (11.2,-1.8) {$\frac98-\frac18=1$,\quad price $\cosh r-1=\frac14$};
+\end{tikzpicture}

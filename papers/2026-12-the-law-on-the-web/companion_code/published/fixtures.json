@@ -1,0 +1,9814 @@
+{
+ "meta": {
+  "title": "Numbers of the Web Law",
+  "engine": "weblaw_engine.py 1.0.0",
+  "leaf": "A leaf is an object with 'value'. 'exact' is the same number as a fraction, when it is one. 'tol' is the tolerance, relative to the value: |yours - value| <= tol x |value|, and tol itself where the value is 0. A leaf without 'tol' is a bound, or a miss that depends on the rounding of the machine; a miss has a 'limit', which was set before the run and which it must not exceed. Numbers inside a table take the 'tag' and the 'tol' of the table; there |yours - value| <= tol x max(1, |value|).",
+  "text": "A leaf with 'text' instead of 'value' is a formula, for example a range.",
+  "complex": "[real part, imaginary part]. Exact complex numbers are two fractions as text.",
+  "matrix": "list of rows",
+  "tags": {
+   "[Calculated]": "computed by the programs beside this file",
+   "[Model input]": "taken from the source named, or a fixed setting",
+   "[Estimated]": "an estimate with an error that is not computed",
+   "[Assumed]": "put in, not derived"
+  },
+  "words": {
+   "entry": "a pair of complex numbers",
+   "other side": "a second pair that belongs to the entry",
+   "area": "<u, v> = u0 v1 - u1 v0",
+   "credit": "other side = + complex conjugate, written forward in time",
+   "debt": "other side = - complex conjugate, written backward in time",
+   "turn": "-2 < J < 0, price 0",
+   "boost": "J >= 0, price J = cosh r - 1, deflection 2 arctan(sinh(r/2))",
+   "trade": "J <= -2, price -J - 2"
+  },
+  "factors_i": "Weights are given without the factors i. Every exchange, every quantum and every passing posting brings one i, so all histories of one web have the same power of i.",
+  "tests": {
+   "passed": 265,
+   "failed": 0,
+   "call_programs_after_expected": 228,
+   "arithmetic": 37
+  }
+ },
+ "exchange": {
+  "what": "One exchange. Account 1 goes u to u_next, account 2 goes v to v_next. Weight g1 g2 / (b c) = <u,v><v,u> g1/<u,u_next> g2/<v,v_next>, without the factor i. J = 2 b c / det. Size of the weight 2 g1 g2 / |J|, chance 4 (g1 g2)^2 / J^2. chance_over_g is 4 / J^2.",
+  "kinds": {
+   "turn": {
+    "signs": "equal",
+    "cost": {
+     "text": "-2 < J < 0",
+     "tag": "[Calculated]"
+    },
+    "price": {
+     "text": "0",
+     "tag": "[Calculated]"
+    }
+   },
+   "boost": {
+    "signs": "opposite, kept",
+    "cost": {
+     "text": "J >= 0",
+     "tag": "[Calculated]"
+    },
+    "price": {
+     "text": "J",
+     "tag": "[Calculated]"
+    }
+   },
+   "trade": {
+    "signs": "opposite, traded",
+    "cost": {
+     "text": "J <= -2",
+     "tag": "[Calculated]"
+    },
+    "price": {
+     "text": "-J - 2",
+     "tag": "[Calculated]"
+    }
+   }
+  },
+  "matrices": {
+   "turn": {
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "matrix": [
+     [
+      0.6,
+      0.8
+     ],
+     [
+      -0.8,
+      0.6
+     ]
+    ],
+    "matrix_exact": [
+     [
+      "3/5",
+      "4/5"
+     ],
+     [
+      "-4/5",
+      "3/5"
+     ]
+    ],
+    "det": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -1.28,
+     "exact": "-32/25",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight": {
+     "value": -1.5625,
+     "exact": "-25/16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 2.44140625,
+     "exact": "625/256",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "boost": {
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "matrix": [
+     [
+      1.25,
+      0.75
+     ],
+     [
+      0.75,
+      1.25
+     ]
+    ],
+    "matrix_exact": [
+     [
+      "5/4",
+      "3/4"
+     ],
+     [
+      "3/4",
+      "5/4"
+     ]
+    ],
+    "det": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 1.125,
+     "exact": "9/8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 1.125,
+     "exact": "9/8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight": {
+     "value": 1.7777777777777777,
+     "exact": "16/9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 3.1604938271604937,
+     "exact": "256/81",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 1.3862943611198906,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "deflection_deg": {
+     "value": 73.73979529168804,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "trade": {
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "matrix": [
+     [
+      0.75,
+      1.25
+     ],
+     [
+      1.25,
+      0.75
+     ]
+    ],
+    "matrix_exact": [
+     [
+      "3/4",
+      "5/4"
+     ],
+     [
+      "5/4",
+      "3/4"
+     ]
+    ],
+    "det": {
+     "value": -1.0,
+     "exact": "-1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -3.125,
+     "exact": "-25/8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 1.125,
+     "exact": "9/8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight": {
+     "value": 0.64,
+     "exact": "16/25",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.4096,
+     "exact": "256/625",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "at_angle": {
+   "turn_60": {
+    "kind": "turn",
+    "theta_deg": {
+     "value": 60,
+     "exact": "60",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -0.5,
+     "exact": "-1/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 16.0,
+     "exact": "16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "boost_60": {
+    "kind": "boost",
+    "theta_deg": {
+     "value": 60,
+     "exact": "60",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.6666666666666666,
+     "exact": "2/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.6666666666666666,
+     "exact": "2/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 9.0,
+     "exact": "9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "trade_60": {
+    "kind": "trade",
+    "theta_deg": {
+     "value": 60,
+     "exact": "60",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -2.6666666666666665,
+     "exact": "-8/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.6666666666666666,
+     "exact": "2/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.5625,
+     "exact": "9/16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "turn_90": {
+    "kind": "turn",
+    "theta_deg": {
+     "value": 90,
+     "exact": "90",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -1.0,
+     "exact": "-1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 4.0,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "boost_90": {
+    "kind": "boost",
+    "theta_deg": {
+     "value": 90,
+     "exact": "90",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 2.0,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 2.0,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "trade_90": {
+    "kind": "trade",
+    "theta_deg": {
+     "value": 90,
+     "exact": "90",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -4.0,
+     "exact": "-4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 2.0,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "turn_120": {
+    "kind": "turn",
+    "theta_deg": {
+     "value": 120,
+     "exact": "120",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -1.5,
+     "exact": "-3/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 1.7777777777777777,
+     "exact": "16/9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "boost_120": {
+    "kind": "boost",
+    "theta_deg": {
+     "value": 120,
+     "exact": "120",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 6.0,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 6.0,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.1111111111111111,
+     "exact": "1/9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "trade_120": {
+    "kind": "trade",
+    "theta_deg": {
+     "value": 120,
+     "exact": "120",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": -8.0,
+     "exact": "-8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 6.0,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.0625,
+     "exact": "1/16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "boost_costs": {
+   "J_1_4": {
+    "J": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 38.94244126898139,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.25,
+     "exact": "5/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.6931471805599453,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.6,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 2.0,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 64.0,
+     "exact": "64",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "J_1_2": {
+    "J": {
+     "value": 0.5,
+     "exact": "1/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 53.13010235415599,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.5,
+     "exact": "1/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.5,
+     "exact": "3/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.9624236501192069,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.7453559924999299,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 2.618033988749895,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 16.0,
+     "exact": "16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "J_1": {
+    "J": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 70.52877936550931,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 2.0,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 1.3169578969248166,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.8660254037844386,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 3.7320508075688767,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 4.0,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "J_2": {
+    "J": {
+     "value": 2.0,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 90.0,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 2.0,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 3.0,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 1.762747174039086,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.9428090415820634,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 5.828427124746191,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "J_4": {
+    "J": {
+     "value": 4.0,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 109.47122063449069,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 4.0,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 5.0,
+     "exact": "5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 2.2924316695611777,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.9797958971132712,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 9.898979485566356,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "J_8": {
+    "J": {
+     "value": 8.0,
+     "exact": "8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 126.86989764584403,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 8.0,
+     "exact": "8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 9.0,
+     "exact": "9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 2.8872709503576206,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.9938079899999065,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 17.944271909999156,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 0.0625,
+     "exact": "1/16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "one_share_in": {
+   "n_4": {
+    "n": 4,
+    "clock_stays": {
+     "value": 0.75,
+     "exact": "3/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.3333333333333333,
+     "exact": "4/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.3333333333333333,
+     "exact": "1/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.6666666666666666,
+     "exact": "2/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.6666666666666666,
+     "exact": "2/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.6666666666666667,
+     "exact": "5/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 1.0986122886681096,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.7999999999999999,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 2.9999999999999996,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 3.0,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 9.0,
+     "exact": "9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 59.99999999999999,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "n_5": {
+    "n": 5,
+    "clock_stays": {
+     "value": 0.8,
+     "exact": "4/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.2,
+     "exact": "1/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.25,
+     "exact": "5/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.5,
+     "exact": "1/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.5,
+     "exact": "1/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.5,
+     "exact": "3/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.9624236501192069,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.7453559924999299,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 2.618033988749895,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 4.0,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 16.0,
+     "exact": "16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 53.13010235415598,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "n_9": {
+    "n": 9,
+    "clock_stays": {
+     "value": 0.8888888888888888,
+     "exact": "8/9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.1111111111111111,
+     "exact": "1/9",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.125,
+     "exact": "9/8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.125,
+     "exact": "1/8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.25,
+     "exact": "1/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.25,
+     "exact": "5/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.6931471805599453,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.6,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 2.0,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 8.0,
+     "exact": "8",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 64.0,
+     "exact": "64",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 38.94244126898138,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "n_16": {
+    "n": 16,
+    "clock_stays": {
+     "value": 0.9375,
+     "exact": "15/16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.0625,
+     "exact": "1/16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.0666666666666667,
+     "exact": "16/15",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.06666666666666667,
+     "exact": "1/15",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.13333333333333333,
+     "exact": "2/15",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.13333333333333333,
+     "exact": "2/15",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.1333333333333333,
+     "exact": "17/15",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.5108256237659906,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.4705882352941176,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 1.6666666666666665,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 15.0,
+     "exact": "15",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 225.0,
+     "exact": "225",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 28.95502437185985,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "n_25": {
+    "n": 25,
+    "clock_stays": {
+     "value": 0.96,
+     "exact": "24/25",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.04,
+     "exact": "1/25",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.0416666666666667,
+     "exact": "25/24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.041666666666666664,
+     "exact": "1/24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.08333333333333333,
+     "exact": "1/12",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.08333333333333333,
+     "exact": "1/12",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.0833333333333333,
+     "exact": "13/12",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.4054651081081642,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.38461538461538447,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 1.4999999999999998,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 24.0,
+     "exact": "24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 576.0,
+     "exact": "576",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 23.073918065630977,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "n_49": {
+    "n": 49,
+    "clock_stays": {
+     "value": 0.9795918367346939,
+     "exact": "48/49",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.02040816326530612,
+     "exact": "1/49",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.0208333333333333,
+     "exact": "49/48",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.020833333333333332,
+     "exact": "1/48",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.041666666666666664,
+     "exact": "1/24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.041666666666666664,
+     "exact": "1/24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.0416666666666667,
+     "exact": "25/24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.2876820724517812,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.28000000000000025,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 1.3333333333333337,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 48.0,
+     "exact": "48",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 2304.0,
+     "exact": "2304",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 16.426421403476375,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "n_81": {
+    "n": 81,
+    "clock_stays": {
+     "value": 0.9876543209876543,
+     "exact": "80/81",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_crosses": {
+     "value": 0.012345679012345678,
+     "exact": "1/81",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "clock_price": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_stays": {
+     "value": 1.0125,
+     "exact": "81/80",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "books_crosses": {
+     "value": 0.0125,
+     "exact": "1/80",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "J": {
+     "value": 0.025,
+     "exact": "1/40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "price": {
+     "value": 0.025,
+     "exact": "1/40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "cosh_r": {
+     "value": 1.025,
+     "exact": "41/40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "rapidity": {
+     "value": 0.22314355131420935,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "speed": {
+     "value": 0.21951219512195083,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light_ratio": {
+     "value": 1.2499999999999996,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "weight_over_g": {
+     "value": 80.0,
+     "exact": "80",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chance_over_g": {
+     "value": 6400.0,
+     "exact": "6400",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "theta_deg": {
+     "value": 12.758740416885606,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "twice_the_cost": {
+   "tag": "[Calculated]",
+   "tol": 0,
+   "rows": [
+    {
+     "J": 0.25,
+     "J_exact": "1/4",
+     "J_twice": 0.5,
+     "J_twice_exact": "1/2",
+     "kind": "boost",
+     "ratio": 4.0
+    },
+    {
+     "J": 0.5,
+     "J_exact": "1/2",
+     "J_twice": 1.0,
+     "J_twice_exact": "1",
+     "kind": "boost",
+     "ratio": 4.0
+    },
+    {
+     "J": 1.0,
+     "J_exact": "1",
+     "J_twice": 2.0,
+     "J_twice_exact": "2",
+     "kind": "boost",
+     "ratio": 4.0
+    },
+    {
+     "J": 2.0,
+     "J_exact": "2",
+     "J_twice": 4.0,
+     "J_twice_exact": "4",
+     "kind": "boost",
+     "ratio": 4.0
+    },
+    {
+     "J": 4.0,
+     "J_exact": "4",
+     "J_twice": 8.0,
+     "J_twice_exact": "8",
+     "kind": "boost",
+     "ratio": 4.0
+    },
+    {
+     "J": -0.25,
+     "J_exact": "-1/4",
+     "J_twice": -0.5,
+     "J_twice_exact": "-1/2",
+     "kind": "turn",
+     "ratio": 4.0
+    },
+    {
+     "J": -0.5,
+     "J_exact": "-1/2",
+     "J_twice": -1.0,
+     "J_twice_exact": "-1",
+     "kind": "turn",
+     "ratio": 4.0
+    },
+    {
+     "J": -2.5,
+     "J_exact": "-5/2",
+     "J_twice": -5.0,
+     "J_twice_exact": "-5",
+     "kind": "trade",
+     "ratio": 4.0
+    }
+   ],
+   "ratio": {
+    "value": 4.0,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "against_dirac": {
+   "turn": {
+    "events": {
+     "value": 200,
+     "exact": "200",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 6.245723747441688e-15,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-11
+    },
+    "bound": {
+     "value": 1e-11,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    },
+    "factor": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Model input]",
+     "tol": 1e-12,
+     "note": "sign set before the run: plain spinors for every particle in time, against entries that carry the sign of their side"
+    },
+    "factor_found": {
+     "value": 1.0000000000000002,
+     "tag": "[Calculated]",
+     "tol": 1e-09,
+     "note": "mean of diagram / (2 x exchange) over the events; every single one is within the bound of the sign set before"
+    }
+   },
+   "boost": {
+    "events": {
+     "value": 200,
+     "exact": "200",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 2.4423564241793747e-14,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-11
+    },
+    "bound": {
+     "value": 1e-11,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    },
+    "factor": {
+     "value": -1,
+     "exact": "-1",
+     "tag": "[Model input]",
+     "tol": 1e-12,
+     "note": "sign set before the run: plain spinors for every particle in time, against entries that carry the sign of their side"
+    },
+    "factor_found": {
+     "value": -1.0000000000000007,
+     "tag": "[Calculated]",
+     "tol": 1e-09,
+     "note": "mean of diagram / (2 x exchange) over the events; every single one is within the bound of the sign set before"
+    }
+   },
+   "trade": {
+    "events": {
+     "value": 200,
+     "exact": "200",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 6.213168100510306e-14,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-11
+    },
+    "bound": {
+     "value": 1e-11,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    },
+    "factor": {
+     "value": -1,
+     "exact": "-1",
+     "tag": "[Model input]",
+     "tol": 1e-12,
+     "note": "sign set before the run: plain spinors for every particle in time, against entries that carry the sign of their side"
+    },
+    "factor_found": {
+     "value": -1.0,
+     "tag": "[Calculated]",
+     "tol": 1e-09,
+     "note": "mean of diagram / (2 x exchange) over the events; every single one is within the bound of the sign set before"
+    }
+   }
+  },
+  "curve": {
+   "note": "head on; angle in degrees; costs of the three kinds",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "theta_deg": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175
+   ],
+   "turn": [
+    -0.003805301908254468,
+    -0.015192246987791938,
+    -0.0340741737109317,
+    -0.06030737921409161,
+    -0.09369221296335004,
+    -0.13397459621556132,
+    -0.1808479557110082,
+    -0.23395555688102193,
+    -0.2928932188134525,
+    -0.3572123903134607,
+    -0.42642356364895384,
+    -0.4999999999999999,
+    -0.5773817382593007,
+    -0.6579798566743311,
+    -0.7411809548974793,
+    -0.8263518223330695,
+    -0.9128442572523419,
+    -0.9999999999999998,
+    -1.0871557427476584,
+    -1.1736481776669303,
+    -1.2588190451025207,
+    -1.3420201433256687,
+    -1.422618261740699,
+    -1.4999999999999998,
+    -1.573576436351046,
+    -1.6427876096865393,
+    -1.7071067811865475,
+    -1.7660444431189777,
+    -1.819152044288992,
+    -1.8660254037844388,
+    -1.90630778703665,
+    -1.9396926207859082,
+    -1.9659258262890682,
+    -1.9848077530122081,
+    -1.9961946980917458
+   ],
+   "boost": [
+    0.0038125558713206996,
+    0.015308532491104688,
+    0.034664760241998535,
+    0.062182408251526745,
+    0.09829704688873386,
+    0.14359353944898162,
+    0.19882665253710763,
+    0.2649486628635884,
+    0.3431457505076198,
+    0.4348856641079981,
+    0.5419801082402886,
+    0.6666666666666665,
+    0.811717034410655,
+    0.980581193131404,
+    1.1775814129617272,
+    1.4081763820836941,
+    1.679325640952299,
+    1.9999999999999991,
+    2.3819084890121207,
+    2.840553250922412,
+    3.3967927448341992,
+    4.079213458322949,
+    4.927825622021333,
+    5.9999999999999964,
+    7.380344664285327,
+    9.197819864226778,
+    11.656854249492378,
+    15.097264340826035,
+    20.118027180754705,
+    27.856406460551057,
+    40.69298241001843,
+    64.32687495505252,
+    115.39096108196178,
+    261.292191287721,
+    1049.1649525950727
+   ],
+   "trade": [
+    -2.003812555871321,
+    -2.0153085324911046,
+    -2.0346647602419985,
+    -2.0621824082515268,
+    -2.098297046888734,
+    -2.1435935394489816,
+    -2.1988266525371074,
+    -2.2649486628635884,
+    -2.34314575050762,
+    -2.4348856641079983,
+    -2.541980108240289,
+    -2.6666666666666665,
+    -2.811717034410655,
+    -2.980581193131404,
+    -3.177581412961727,
+    -3.408176382083694,
+    -3.679325640952299,
+    -3.999999999999999,
+    -4.381908489012121,
+    -4.8405532509224125,
+    -5.396792744834199,
+    -6.079213458322949,
+    -6.927825622021333,
+    -7.9999999999999964,
+    -9.380344664285328,
+    -11.197819864226778,
+    -13.656854249492378,
+    -17.097264340826037,
+    -22.118027180754705,
+    -29.856406460551057,
+    -42.69298241001843,
+    -66.32687495505252,
+    -117.39096108196178,
+    -263.292191287721,
+    -1051.1649525950727
+   ]
+  },
+  "events": [
+   {
+    "kind": "turn",
+    "theta_deg": 118.47907332784573,
+    "energy": 1.4896048061672345,
+    "u": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -0.21317277466081405,
+      -1.7128242701683902
+     ]
+    ],
+    "v": [
+     [
+      -1.7202556366591142,
+      -0.14117420754874105
+     ],
+     [
+      1.0533527795748881e-16,
+      8.644427069836492e-18
+     ]
+    ],
+    "u_next": [
+     [
+      -0.979921595152665,
+      1.1133994240539302
+     ],
+     [
+      0.8492250328512102,
+      -0.24108472739508532
+     ]
+    ],
+    "v_next": [
+     [
+      0.8181353611039974,
+      -0.33160146730003026
+     ],
+     [
+      1.4572431786823177,
+      0.27630947923301824
+     ]
+    ],
+    "sides": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "J": -1.4768377498663825,
+    "price": -0.0,
+    "weight": [
+     0.7865896533677221,
+     -1.1023864944334942
+    ],
+    "chance_over_g": 1.8339792658945206,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "kind": "boost",
+    "theta_deg": 115.21110466789452,
+    "energy": 1.0338793446121852,
+    "u": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.7499344378635108,
+      -1.2269299198123385
+     ]
+    ],
+    "v": [
+     [
+      0.7694329287948891,
+      0.038296180823243875
+     ],
+     [
+      -1.2036408203996172,
+      -0.1597305083964235
+     ]
+    ],
+    "u_next": [
+     [
+      -1.189179097154808,
+      0.24518999721628054
+     ],
+     [
+      -0.7647405062519114,
+      0.09308913726691331
+     ]
+    ],
+    "v_next": [
+     [
+      1.3794333742114524,
+      -0.4061062118904092
+     ],
+     [
+      -8.44659333182544e-17,
+      2.486683362527232e-17
+     ]
+    ],
+    "sides": [
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "J": 4.968090597319896,
+    "price": 4.968090597319896,
+    "weight": [
+     -0.3400078752823552,
+     0.21553784780777752
+    ],
+    "chance_over_g": 0.16206191909163012,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "kind": "trade",
+    "theta_deg": 62.35875910381061,
+    "energy": 0.727372113984308,
+    "u": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.1276602453052222,
+      0.42793293765119556
+     ]
+    ],
+    "v": [
+     [
+      0.6918503759487955,
+      0.7656158805246098
+     ],
+     [
+      0.22240942290187926,
+      0.5834840677868641
+     ]
+    ],
+    "u_next": [
+     [
+      0.10988659162333662,
+      -1.2011116371720083
+     ],
+     [
+      -6.728613135036578e-18,
+      7.354687609406685e-17
+     ]
+    ],
+    "v_next": [
+     [
+      0.10816641714618083,
+      -0.6149956381621021
+     ],
+     [
+      -0.5347428843451525,
+      0.8825387622389116
+     ]
+    ],
+    "sides": [
+     [
+      1,
+      -1
+     ],
+     [
+      -1,
+      1
+     ]
+    ],
+    "J": -2.732364000083352,
+    "price": 0.732364000083352,
+    "weight": [
+     0.6191200649991856,
+     0.3904688004962541
+    ],
+    "chance_over_g": 0.5357755390455797,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "kind": "turn",
+    "theta_deg": 59.40052255878263,
+    "energy": 1.5175875418251175,
+    "u": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      -1.1914145321836112,
+      1.2711044395138982
+     ]
+    ],
+    "v": [
+     [
+      -1.364737740077108,
+      -1.0828970331751135
+     ],
+     [
+      8.356608525305113e-17,
+      6.63083192742034e-17
+     ]
+    ],
+    "u_next": [
+     [
+      -0.2390713004344321,
+      -0.8294151299847444
+     ],
+     [
+      -1.462932999125151,
+      -0.3871919151814829
+     ]
+    ],
+    "v_next": [
+     [
+      1.5105941645656387,
+      0.09053070800260699
+     ],
+     [
+      -0.48683997468801454,
+      0.7127912622814585
+     ]
+    ],
+    "sides": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "J": -0.4909664345576731,
+    "price": -0.0,
+    "weight": [
+     3.639995630171362,
+     -1.8288341564085835
+    ],
+    "chance_over_g": 16.594202559313302,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "kind": "boost",
+    "theta_deg": 79.14568483953052,
+    "energy": 1.3343620703590011,
+    "u": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.6049254372985325,
+      -1.5174944336066547
+     ]
+    ],
+    "v": [
+     [
+      1.1308830821798714,
+      0.5538433640134315
+     ],
+     [
+      -0.4844130317611627,
+      0.9211021322066304
+     ]
+    ],
+    "u_next": [
+     [
+      -0.4385569846599046,
+      0.943797062138707
+     ],
+     [
+      1.1262320668581518,
+      0.5632409333515951
+     ]
+    ],
+    "v_next": [
+     [
+      0.29656268069880426,
+      1.6064789812302995
+     ],
+     [
+      -1.815922688321746e-17,
+      -9.836846711305936e-17
+     ]
+    ],
+    "sides": [
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "J": 1.3661181534953921,
+    "price": 1.3661181534953921,
+    "weight": [
+     -1.2453730087495363,
+     -0.7696418315571427
+    ],
+    "chance_over_g": 2.143302479804509,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "kind": "trade",
+    "theta_deg": 159.92828561850368,
+    "energy": 0.9850289137746271,
+    "u": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.44717155169231065,
+      1.3304493342124477
+     ]
+    ],
+    "v": [
+     [
+      0.15771228541529028,
+      -0.18695922941402976
+     ],
+     [
+      -0.7935289863697956,
+      1.1316106472219927
+     ]
+    ],
+    "u_next": [
+     [
+      -1.3907971573480742,
+      0.18905315300668904
+     ],
+     [
+      8.516176435047783e-17,
+      -1.1576166934917827e-17
+     ]
+    ],
+    "v_next": [
+     [
+      -1.362157488047344,
+      -0.23400403174262183
+     ],
+     [
+      -0.24379466890583165,
+      -0.01977568828379323
+     ]
+    ],
+    "sides": [
+     [
+      1,
+      -1
+     ],
+     [
+      -1,
+      1
+     ]
+    ],
+    "J": -65.8585760094778,
+    "price": 63.8585760094778,
+    "weight": [
+     0.02759511097842604,
+     0.012677993206703141
+    ],
+    "chance_over_g": 0.0009222216616608475,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   }
+  ]
+ },
+ "asymmetry": {
+  "what": "Two electrons head on. asymmetry = (opposite hands - equal hands) / (opposite hands + equal hands) = (equal spins - opposite spins) / (sum). Rates are in units of (g^2)^2, both electrons with the energy 1/2 where two exact rates are listed.",
+  "law_90": {
+   "value": -0.7777777777777778,
+   "exact": "-7/9",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "law_90_rates": {
+   "equal_hands": {
+    "value": 16.0,
+    "exact": "16",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "opposite_hands": {
+    "value": 2.0,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "law_90_ratio": {
+   "value": 8.0,
+   "exact": "8",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "equal hands (opposite spins) over opposite hands (equal spins)"
+  },
+  "no_front_90": {
+   "value": -0.3333333333333333,
+   "exact": "-1/3",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "no_front_90_rates": {
+   "equal_hands": {
+    "value": 16.0,
+    "exact": "16",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "opposite_hands": {
+    "value": 8.0,
+    "exact": "8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "no_front_90_ratio": {
+   "value": 2.0,
+   "exact": "2",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "equal hands (opposite spins) over opposite hands (equal spins)"
+  },
+  "plus_90": {
+   "value": 1.0,
+   "exact": "1",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "plus_90_rates": {
+   "equal_hands": {
+    "value": 0.0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "opposite_hands": {
+    "value": 2.0,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "apart_90": {
+   "value": -0.6,
+   "exact": "-3/5",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "apart_90_rates": {
+   "equal_hands": {
+    "value": 8.0,
+    "exact": "8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "opposite_hands": {
+    "value": 2.0,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "curve": {
+   "tag": "[Calculated]",
+   "tol": 1e-10,
+   "theta_deg": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175
+   ],
+   "law": [
+    -0.003808908160938469,
+    -0.015249058103023232,
+    -0.03435420578663313,
+    -0.0611584356576706,
+    -0.09566147686886503,
+    -0.13777777777777783,
+    -0.187268185985242,
+    -0.24365473322833808,
+    -0.30612244897959223,
+    -0.3734176961351269,
+    -0.4437600494575545,
+    -0.514792899408284,
+    -0.5836037870120613,
+    -0.6468444116756641,
+    -0.7009675478174908,
+    -0.7425717521073686,
+    -0.7688090429137655,
+    -0.7777777777777779,
+    -0.7688090429137656,
+    -0.7425717521073686,
+    -0.7009675478174908,
+    -0.6468444116756641,
+    -0.5836037870120613,
+    -0.5147928994082842,
+    -0.44376004945755465,
+    -0.37341769613512704,
+    -0.3061224489795921,
+    -0.24365473322833817,
+    -0.1872681859852417,
+    -0.13777777777777786,
+    -0.09566147686886475,
+    -0.06115843565767074,
+    -0.03435420578663316,
+    -0.015249058103022952,
+    -0.003808908160938439
+   ],
+   "no_front": [
+    -0.001902644053272299,
+    -0.00759568186005201,
+    -0.017032057403616404,
+    -0.030125446563509774,
+    -0.0467384949780269,
+    -0.06666666666666671,
+    -0.08961836712917143,
+    -0.11519268883378982,
+    -0.14285714285714282,
+    -0.17192904910456375,
+    -0.20156566589494157,
+    -0.23076923076923064,
+    -0.2584132020175492,
+    -0.2832943589354953,
+    -0.3042114659124459,
+    -0.3200650560132892,
+    -0.32996580516709734,
+    -0.3333333333333333,
+    -0.3299658051670974,
+    -0.3200650560132892,
+    -0.30421146591244574,
+    -0.2832943589354953,
+    -0.2584132020175492,
+    -0.23076923076923073,
+    -0.2015656658949415,
+    -0.17192904910456383,
+    -0.14285714285714282,
+    -0.11519268883378986,
+    -0.08961836712917136,
+    -0.06666666666666667,
+    -0.04673849497802689,
+    -0.03012544656350975,
+    -0.01703205740361632,
+    -0.00759568186005187,
+    -0.001902644053272284
+   ],
+   "plus": [
+    3.6339087728652112e-06,
+    5.8591224287026704e-05,
+    0.00030050164766003704,
+    0.0009675974104209332,
+    0.0024214123365981486,
+    0.00518134715025892,
+    0.009980673680902054,
+    0.017857335112821338,
+    0.03030303030302999,
+    0.049511681267656864,
+    0.07879719268555681,
+    0.1232876712328763,
+    0.1910005332803905,
+    0.2940847373573855,
+    0.4481843468371884,
+    0.6609709156623208,
+    0.89015039848385,
+    1.0,
+    0.8901503984838497,
+    0.6609709156623208,
+    0.44818434683718783,
+    0.2940847373573855,
+    0.1910005332803905,
+    0.12328767123287639,
+    0.07879719268555638,
+    0.049511681267656656,
+    0.03030303030302998,
+    0.01785733511282114,
+    0.009980673680902021,
+    0.005181347150258839,
+    0.0024214123365983516,
+    0.0009675974104207121,
+    0.00030050164765996835,
+    5.859122428734616e-05,
+    3.6339087728651837e-06
+   ],
+   "apart": [
+    -0.0019062779224554261,
+    -0.0076542628132242945,
+    -0.017332289901101052,
+    -0.03109027059171723,
+    -0.04914270252365892,
+    -0.07177033492822987,
+    -0.09931661676574427,
+    -0.13217174087818848,
+    -0.17073170731707357,
+    -0.21531196577883138,
+    -0.2659859751931462,
+    -0.3223140495867769,
+    -0.382942496460942,
+    -0.44511647798100945,
+    -0.5042926365062179,
+    -0.5542316315159059,
+    -0.5880100309976051,
+    -0.6000000000000002,
+    -0.5880100309976053,
+    -0.5542316315159059,
+    -0.5042926365062179,
+    -0.44511647798100945,
+    -0.382942496460942,
+    -0.32231404958677706,
+    -0.2659859751931464,
+    -0.2153119657788314,
+    -0.1707317073170735,
+    -0.13217174087818861,
+    -0.09931661676574413,
+    -0.0717703349282299,
+    -0.04914270252365864,
+    -0.031090270591717407,
+    -0.017332289901101038,
+    -0.007654262813224047,
+    -0.001906277922455411
+   ]
+  },
+  "against_dirac": {
+   "events": {
+    "value": 100,
+    "exact": "100",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "worst_miss": {
+    "value": 5.773159728050814e-15,
+    "tag": "[Calculated]",
+    "note": "rounding, depends on the machine; print the bound",
+    "limit": 1e-11
+   },
+   "bound": {
+    "value": 1e-11,
+    "tag": "[Model input]",
+    "note": "limit set before the run"
+   }
+  },
+  "laboratory": {
+   "what": "One electron beam, two instruments. One reads the polarization by electrons on electrons. Its calibration already uses the asymmetry 7/9, a known polarization of the electrons it is shot at, and the angles it accepts. The other reads it by light on electrons. If the one that uses light is right, and if the asymmetry over the accepted angles scales with its value at a right angle, the size of the asymmetry there is 7/9 times the ratio of the two readings. The errors of the two are taken as independent. The sign is not measured. No laboratory printed this number: it says that the two readings agree under these conditions, and is no new measurement.",
+   "by_electrons": {
+    "value": 86.0,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:1610.06083, table 3, rows at 4.5 microampere, total uncertainties"
+   },
+   "by_electrons_error": {
+    "value": 0.67,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:1610.06083, table 3, rows at 4.5 microampere, total uncertainties"
+   },
+   "by_light": {
+    "value": 87.44,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:1610.06083, table 3, rows at 4.5 microampere, total uncertainties"
+   },
+   "by_light_error": {
+    "value": 0.88,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:1610.06083, table 3, rows at 4.5 microampere, total uncertainties"
+   },
+   "size": {
+    "value": 0.7649689946121785,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "worked out from the two readings"
+   },
+   "size_error": {
+    "value": 0.009735863211017687,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "law_size": {
+    "value": 0.7777777777777778,
+    "exact": "7/9",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "no_front_size": {
+    "value": 0.3333333333333333,
+    "exact": "1/3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "errors_from_law": {
+    "value": 1.3156289163044232,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "errors_from_no_front": {
+    "value": 44.334606179591795,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "cost_ratio": {
+    "what": "At a right angle two electrons of equal hands exchange at cost 1, two of opposite hands at cost 2. The asymmetry is (1 - 2R)/(1 + 2R), where R is the chance at cost 1 over the chance at cost 2. So the two instruments measure how much rarer the double cost is.",
+    "law": {
+     "value": 4.0,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "two_instruments": {
+     "value": 3.7547577854671275,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "two_instruments_error": {
+     "value": 0.17624797939730433,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "front_left_out": {
+     "value": 1.0,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "errors_from_law": {
+     "value": 1.3914611411234339,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  }
+ },
+ "break_it": {
+  "read_unseen": {
+   "what": "Drop 'the reading is not seen' and an act may weigh F(x) / <l, n> with any function F of x = <l, r><r, n> / <l, n>, r = the partner's entry that was read. Example F(x) = 1 + x/2 on three exchanges that all stand in the record. In each act the account read the partner's entry from before or from after.",
+   "F": "1 + x/2",
+   "entries": [
+    {
+     "kind": "turn",
+     "u": [
+      [
+       "3/5",
+       "4/5"
+      ],
+      "0"
+     ],
+     "v": [
+      "0",
+      [
+       "5/13",
+       "12/13"
+      ]
+     ],
+     "u_next": [
+      [
+       "-108/425",
+       "231/425"
+      ],
+      [
+       "-112/221",
+       "684/1105"
+      ]
+     ],
+     "v_next": [
+      [
+       "12/25",
+       "-16/25"
+      ],
+      [
+       "-759/1625",
+       "612/1625"
+      ]
+     ],
+     "sides": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "J": "-32/25",
+     "weight": [
+      "19/17",
+      "297/272"
+     ],
+     "readings": [
+      {
+       "account_1_read": "before",
+       "account_2_read": "before",
+       "weight": [
+        2.306932213713888,
+        0.5736212283545075
+       ],
+       "weight_exact": [
+        "5302253/2298400",
+        "42189153/73548800"
+       ]
+      },
+      {
+       "account_1_read": "before",
+       "account_2_read": "after",
+       "weight": [
+        1.638912069265576,
+        1.660074168443265
+       ],
+       "weight_exact": [
+        "7533751/4596800",
+        "122096463/73548800"
+       ]
+      },
+      {
+       "account_1_read": "after",
+       "account_2_read": "before",
+       "weight": [
+        1.3535426818656457,
+        1.5818687048599025
+       ],
+       "weight_exact": [
+        "1244393/919360",
+        "23268909/14709760"
+       ]
+      },
+      {
+       "account_1_read": "after",
+       "account_2_read": "after",
+       "weight": [
+        0.32482161503654716,
+        2.0170511959406543
+       ],
+       "weight_exact": [
+        "74657/229840",
+        "29670339/14709760"
+       ]
+      }
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    {
+     "kind": "boost",
+     "u": [
+      [
+       "12/25",
+       "-16/25"
+      ],
+      [
+       "-759/1625",
+       "612/1625"
+      ]
+     ],
+     "v": [
+      [
+       "48/29",
+       "252/145"
+      ],
+      [
+       "4/29",
+       "21/145"
+      ]
+     ],
+     "u_next": [
+      [
+       "649/5365",
+       "10221/5365"
+      ],
+      [
+       "-981837/1394900",
+       "-371769/1394900"
+      ]
+     ],
+     "v_next": [
+      [
+       "-33231/29725",
+       "81483/29725"
+      ],
+      [
+       "-3796557/7728500",
+       "-554999/7728500"
+      ]
+     ],
+     "sides": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ]
+     ],
+     "J": "9/8",
+     "weight": [
+      "-20672/13653",
+      "-4240/4551"
+     ],
+     "readings": [
+      {
+       "account_1_read": "before",
+       "account_2_read": "before",
+       "weight": [
+        0.7539903280933117,
+        1.2441472882187365
+       ],
+       "weight_exact": [
+        "205749648068416/272881017703125",
+        "113168059393904/90960339234375"
+       ]
+      },
+      {
+       "account_1_read": "before",
+       "account_2_read": "after",
+       "weight": [
+        -0.4062064503486151,
+        0.18186319826710204
+       ],
+       "weight_exact": [
+        "-2995838636992/7375162640625",
+        "612679192912/3368901453125"
+       ]
+      },
+      {
+       "account_1_read": "after",
+       "account_2_read": "before",
+       "weight": [
+        -8.674767660371106,
+        -3.877558957442464
+       ],
+       "weight_exact": [
+        "-2367179427500224/272881017703125",
+        "-117568026056752/30320113078125"
+       ]
+      },
+      {
+       "account_1_read": "after",
+       "account_2_read": "after",
+       "weight": [
+        1.5051116345303506,
+        -2.486917961040851
+       ],
+       "weight_exact": [
+        "410716394587456/272881017703125",
+        "-226210901384336/90960339234375"
+       ]
+      }
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    {
+     "kind": "trade",
+     "u": [
+      [
+       "-33231/29725",
+       "81483/29725"
+      ],
+      [
+       "-3796557/7728500",
+       "-554999/7728500"
+      ]
+     ],
+     "v": [
+      [
+       "-4/25",
+       "-3/25"
+      ],
+      [
+       "28/25",
+       "21/25"
+      ]
+     ],
+     "u_next": [
+      [
+       "-1307373/772850",
+       "2102003/1545700"
+      ],
+      [
+       "17592741/30914000",
+       "40691237/30914000"
+      ]
+     ],
+     "v_next": [
+      [
+       "-5880057/2021300",
+       "2253663/1010650"
+      ],
+      [
+       "-1153279/21021520",
+       "12255687/21021520"
+      ]
+     ],
+     "sides": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ]
+     ],
+     "J": "-25/8",
+     "weight": [
+      "448/1105",
+      "-2736/5525"
+     ],
+     "readings": [
+      {
+       "account_1_read": "before",
+       "account_2_read": "before",
+       "weight": [
+        0.746752750806281,
+        0.4461985209978802
+       ],
+       "weight_exact": [
+        "481315197802230523777/644544258166503906250",
+        "143797347355784959332/322272129083251953125"
+       ]
+      },
+      {
+       "account_1_read": "before",
+       "account_2_read": "after",
+       "weight": [
+        1.623478257567856,
+        -2.649558336282816
+       ],
+       "weight_exact": [
+        "80492583782578614661/49580327551269531250",
+        "-65682985089549385224/24790163775634765625"
+       ]
+      },
+      {
+       "account_1_read": "after",
+       "account_2_read": "before",
+       "weight": [
+        0.1319406327263282,
+        -0.18625068717627197
+       ],
+       "weight_exact": [
+        "85041577242610352167/644544258166503906250",
+        "-60023405499515900928/322272129083251953125"
+       ]
+      },
+      {
+       "account_1_read": "after",
+       "account_2_read": "after",
+       "weight": [
+        -0.660015595611417,
+        -0.4786863676617422
+       ],
+       "weight_exact": [
+        "-32723789419360307069/49580327551269531250",
+        "-11866713451498306404/24790163775634765625"
+       ]
+      }
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   ],
+   "chain_weight": {
+    "value": [
+     -1.6079815650547358,
+     -0.758214424555888
+    ],
+    "exact": [
+     "-7134976/4437225",
+     "-1121456/1479075"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "chain_weights": {
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "order": "exchange 1 slowest, exchange 3 fastest; in each: (before, before), (before, after), (after, before), (after, after)",
+    "values": [
+     [
+      -0.707675075255337,
+      2.9239582152584673
+     ],
+     [
+      10.41587129524162,
+      2.644064738373493
+     ],
+     [
+      0.7504604053466662,
+      0.2447122463491631
+     ],
+     [
+      0.9039410173416604,
+      -2.6708180915058217
+     ],
+     [
+      -0.8609095048450686,
+      -0.32537886112323267
+     ],
+     [
+      -1.196466866445952,
+      3.0621195470707363
+     ],
+     [
+      -0.10266174665371298,
+      0.21857544335165724
+     ],
+     [
+      0.7766406474373515,
+      0.3753917987544287
+     ],
+     [
+      -7.071464607020778,
+      -18.332679225979593
+     ],
+     [
+      -65.76347639870329,
+      24.529026184262648
+     ],
+     [
+      -4.939791342273892,
+      1.4762147652301867
+     ],
+     [
+      5.076324081299452,
+      17.70307453680743
+     ],
+     [
+      5.8328237882541165,
+      -1.453703680372538
+     ],
+     [
+      -4.960386444895957,
+      -20.891983455210948
+     ],
+     [
+      -0.26140342737503114,
+      -1.555444152288343
+     ],
+     [
+      -5.566259914606489,
+      0.871815749881735
+     ],
+     [
+      -2.0878635149468168,
+      2.087170183150567
+     ],
+     [
+      7.372051982915215,
+      7.540638980788237
+     ],
+     [
+      0.5034353957435451,
+      0.588704145365531
+     ],
+     [
+      2.122810442906483,
+      -1.7747881718331704
+     ],
+     [
+      -0.554696742246934,
+      -0.7127453232101465
+     ],
+     [
+      -2.5679101369363733,
+      1.952952360331158
+     ],
+     [
+      -0.19775292213724072,
+      0.13057821585018053
+     ],
+     [
+      0.45854177074123753,
+      0.7115449353532195
+     ],
+     [
+      3.451333260637349,
+      -18.970892485210932
+     ],
+     [
+      -67.62443083775023,
+      -13.082535356894798
+     ],
+     [
+      -4.892287451384608,
+      -1.2894673949388609
+     ],
+     [
+      -4.800470152580026,
+      17.42335918938303
+     ],
+     [
+      5.628757570807438,
+      1.7649641965996612
+     ],
+     [
+      6.5281892359535165,
+      -20.035023522585586
+     ],
+     [
+      0.5764141165123579,
+      -1.4364655473779948
+     ],
+     [
+      -5.107948706146583,
+      -2.116034057789725
+     ],
+     [
+      -1.9911511254781036,
+      1.725416863296752
+     ],
+     [
+      6.08376046511588,
+      7.180801006334161
+     ],
+     [
+      0.410774775370801,
+      0.5560324489868271
+     ],
+     [
+      2.0024244170816807,
+      -1.4451154697894377
+     ],
+     [
+      -0.44853090275256174,
+      -0.6697089421014559
+     ],
+     [
+      -2.409965375956792,
+      1.5754530146769283
+     ],
+     [
+      -0.1843313023875218,
+      0.1036832093479933
+     ],
+     [
+      0.3630100411277753,
+      0.6625344612889185
+     ],
+     [
+      4.277037067216425,
+      -16.668713277445782
+     ],
+     [
+      -59.36847145166413,
+      -15.94025416727292
+     ],
+     [
+      -4.27322886791959,
+      -1.458546041484581
+     ],
+     [
+      -5.379768503834474,
+      15.205429268644707
+     ],
+     [
+      4.898639719762853,
+      1.928599233938051
+     ],
+     [
+      7.083624995987178,
+      -17.42061982972345
+     ],
+     [
+      0.60433982927765,
+      -1.2421379738284193
+     ],
+     [
+      -4.41272290088044,
+      -2.208049708947873
+     ],
+     [
+      -2.5500092602659543,
+      0.4270118607003699
+     ],
+     [
+      1.4237787793482781,
+      9.125315938609859
+     ],
+     [
+      0.059733401640872714,
+      0.6757634787440147
+     ],
+     [
+      2.41612251274495,
+      -0.18647418286562265
+     ],
+     [
+      -0.03322976230694547,
+      -0.7902821442272745
+     ],
+     [
+      -2.824114930855692,
+      0.08725005758796553
+     ],
+     [
+      -0.20740838066490935,
+      -0.007413360548143998
+     ],
+     [
+      -0.03473171228443031,
+      0.740542853569884
+     ],
+     [
+      12.105694853192094,
+      -11.774268878415588
+     ],
+     [
+      -41.57462847743723,
+      -43.70854538497039
+     ],
+     [
+      -2.833335005346019,
+      -3.406708015789262
+     ],
+     [
+      -12.281080398482025,
+      9.984790670524687
+     ],
+     [
+      3.116806566467878,
+      4.120209234090667
+     ],
+     [
+      14.840899367262105,
+      -10.968929209428651
+     ],
+     [
+      1.1413327149301427,
+      -0.7313603066985953
+     ],
+     [
+      -2.5669213325478535,
+      -4.105801632839781
+     ]
+    ]
+   },
+   "ways": {
+    "value": 64,
+    "exact": "64",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "different_with_law": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "different_without": {
+    "value": 64,
+    "exact": "64",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "chance_smallest": {
+    "value": 0.013628627879129666,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "chance over the law's chance"
+   },
+   "chance_largest": {
+    "value": 1558.7779071909174,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "chance over the law's chance"
+   },
+   "largest_over_smallest": {
+    "value": 114375.26367404655,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "front_factor": {
+   "what": "The two areas <u, v><v, u> in front of an exchange. Without them (1) the private unit of an entry in the middle shows: the chance goes as 1/|unit|^4; (2) two polarized electrons at a right angle have the asymmetry -1/3 instead of -7/9.",
+   "law_90": {
+    "value": -0.7777777777777778,
+    "exact": "-7/9",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "without_90": {
+    "value": -0.3333333333333333,
+    "exact": "-1/3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "law_90_ratio": {
+    "value": 8.0,
+    "exact": "8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "without_90_ratio": {
+    "value": 2.0,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "private_unit": {
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "rows": [
+     {
+      "unit": [
+       1.0,
+       0.0
+      ],
+      "unit_exact": "1",
+      "size": 1.0,
+      "law": 1.0,
+      "front_left_out": 1.0,
+      "front_left_out_exact": "1"
+     },
+     {
+      "unit": [
+       2.0,
+       0.0
+      ],
+      "unit_exact": "2",
+      "size": 2.0,
+      "law": 1.0,
+      "front_left_out": 0.0625,
+      "front_left_out_exact": "1/16"
+     },
+     {
+      "unit": [
+       2.0,
+       1.0
+      ],
+      "unit_exact": [
+       "2",
+       "1"
+      ],
+      "size": 2.23606797749979,
+      "law": 1.0,
+      "front_left_out": 0.04,
+      "front_left_out_exact": "1/25"
+     },
+     {
+      "unit": [
+       0.0,
+       3.0
+      ],
+      "unit_exact": [
+       "0",
+       "3"
+      ],
+      "size": 3.0,
+      "law": 1.0,
+      "front_left_out": 0.012345679012345678,
+      "front_left_out_exact": "1/81"
+     },
+     {
+      "unit": [
+       0.5,
+       0.0
+      ],
+      "unit_exact": "1/2",
+      "size": 0.5,
+      "law": 1.0,
+      "front_left_out": 16.0,
+      "front_left_out_exact": "16"
+     },
+     {
+      "unit": [
+       0.6,
+       0.8
+      ],
+      "unit_exact": [
+       "3/5",
+       "4/5"
+      ],
+      "size": 1.0,
+      "law": 1.0,
+      "front_left_out": 1.0,
+      "front_left_out_exact": "1"
+     }
+    ]
+   }
+  },
+  "add_all_histories": {
+   "what": "One account meets partners 1, 2, 3 and nobody wrote down its two entries in the middle. Three postings can pass a middle: x from the first entry to the second middle, y from the first middle to the last entry, w from the first entry to the last. One amount stays free, so a whole curve of histories leaves the one record. Four of them use only two postings. The law adds {w, y} and {x, w}; the other two are both {x, y}. Either pair gives the whole answer, so adding all four doubles it. Which pair is added is put in on the first road; for this record the two rules agree order by order. 'weight' is the amplitude of a history with its sign, 'size' its size.",
+   "amounts": {
+    "x": "-(t+2)/(t+10)",
+    "y": "-(t+22)/(t-6)",
+    "w": "-16(t+8)/((t-6)(t+6))",
+    "weight_per_t": "(t+6)^2 / (32 (t+2)(t+8)(t+22))"
+   },
+   "histories": {
+    "w_y": {
+     "uses": [
+      "w",
+      "y"
+     ],
+     "t": -2,
+     "size": {
+      "value": 0.004166666666666667,
+      "exact": "1/240",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "weight": {
+      "value": -0.004166666666666667,
+      "exact": "-1/240",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "in_the_law": true,
+     "amounts": {
+      "y": "5/2",
+      "w": "3"
+     }
+    },
+    "x_w": {
+     "uses": [
+      "x",
+      "w"
+     ],
+     "t": -22,
+     "size": {
+      "value": 0.02857142857142857,
+      "exact": "1/35",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "weight": {
+      "value": -0.02857142857142857,
+      "exact": "-1/35",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "in_the_law": true,
+     "amounts": {
+      "x": "-5/3",
+      "w": "1/2"
+     }
+    },
+    "x_y_1": {
+     "uses": [
+      "x",
+      "y"
+     ],
+     "t": -8,
+     "size": {
+      "value": 0.001488095238095238,
+      "exact": "1/672",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "weight": {
+      "value": -0.001488095238095238,
+      "exact": "-1/672",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "in_the_law": false,
+     "amounts": {
+      "x": "3",
+      "y": "1"
+     }
+    },
+    "x_y_2": {
+     "uses": [
+      "x",
+      "y"
+     ],
+     "t": "infinity",
+     "size": {
+      "value": 0.03125,
+      "exact": "1/32",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "weight": {
+      "value": -0.03125,
+      "exact": "-1/32",
+      "tag": "[Calculated]",
+      "tol": 1e-12
+     },
+     "in_the_law": false,
+     "amounts": {
+      "x": "-1",
+      "y": "-1"
+     }
+    }
+   },
+   "residues": {
+    "what": "Residues of the weight per t at the four places, with their signs. They add to zero. The weights of {w, y} and {x, w} are minus their residues, those of the two {x, y} are plus theirs.",
+    "w_y": {
+     "value": 0.004166666666666667,
+     "exact": "1/240",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "x_w": {
+     "value": 0.02857142857142857,
+     "exact": "1/35",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "x_y_1": {
+     "value": -0.001488095238095238,
+     "exact": "-1/672",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "x_y_2": {
+     "value": -0.03125,
+     "exact": "-1/32",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "sum": {
+     "value": 0.0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "poles_exact": [
+    "1/240",
+    "1/35",
+    "1/672",
+    "1/32"
+   ],
+   "pair_sum": {
+    "value": 0.03273809523809524,
+    "exact": "11/336",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "sum of the sizes; all four weights are negative, so either pair adds to minus this"
+   },
+   "all_four": {
+    "value": 0.06547619047619048,
+    "exact": "11/168",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "sum of the sizes; the four weights add to minus this"
+   },
+   "times_too_large": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "six_orders": {
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "rows": [
+     {
+      "order": [
+       1,
+       2,
+       3
+      ],
+      "law": -0.03273809523809524,
+      "law_exact": "-11/336",
+      "other_rule": [
+       -0.03273809523809524,
+       0.0
+      ],
+      "other_rule_exact": "-11/336"
+     },
+     {
+      "order": [
+       1,
+       3,
+       2
+      ],
+      "law": 0.013392857142857142,
+      "law_exact": "3/224",
+      "other_rule": [
+       0.013392857142857142,
+       0.0
+      ],
+      "other_rule_exact": "3/224"
+     },
+     {
+      "order": [
+       2,
+       1,
+       3
+      ],
+      "law": 0.0,
+      "law_exact": "0",
+      "other_rule": [
+       0.0,
+       0.0
+      ],
+      "other_rule_exact": "0"
+     },
+     {
+      "order": [
+       2,
+       3,
+       1
+      ],
+      "law": 0.0,
+      "law_exact": "0",
+      "other_rule": [
+       0.0,
+       0.0
+      ],
+      "other_rule_exact": "0"
+     },
+     {
+      "order": [
+       3,
+       1,
+       2
+      ],
+      "law": 0.0010267857142857142,
+      "law_exact": "23/22400",
+      "other_rule": [
+       0.0010267857142857142,
+       0.0
+      ],
+      "other_rule_exact": "23/22400"
+     },
+     {
+      "order": [
+       3,
+       2,
+       1
+      ],
+      "law": -0.00035714285714285714,
+      "law_exact": "-1/2800",
+      "other_rule": [
+       -0.00035714285714285714,
+       0.0
+      ],
+      "other_rule_exact": "-1/2800"
+     }
+    ]
+   },
+   "total": {
+    "value": -0.018675595238095238,
+    "exact": "-251/13440",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "total_with_all_four": {
+    "value": -0.037351190476190475,
+    "exact": "-251/6720",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "dirac": {
+    "value": [
+     -0.1494047619047619,
+     0.0
+    ],
+    "exact": "-251/1680",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "dirac_over_total": {
+    "value": 8.0,
+    "exact": "8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "curve": {
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "rows": [
+     {
+      "t": -30,
+      "x": "-7/5",
+      "y": "-2/9",
+      "w": "11/27",
+      "weight_per_t": "-9/2464",
+      "x_value": -1.4,
+      "y_value": -0.2222222222222222,
+      "w_value": 0.4074074074074074,
+      "weight_per_t_value": -0.0036525974025974025
+     },
+     {
+      "t": -22,
+      "x": "-5/3",
+      "y": "0",
+      "w": "1/2",
+      "weight_per_t": null,
+      "x_value": -1.6666666666666667,
+      "y_value": 0.0,
+      "w_value": 0.5,
+      "weight_per_t_value": null
+     },
+     {
+      "t": -15,
+      "x": "-13/5",
+      "y": "1/3",
+      "w": "16/27",
+      "weight_per_t": "81/20384",
+      "x_value": -2.6,
+      "y_value": 0.3333333333333333,
+      "w_value": 0.5925925925925926,
+      "weight_per_t_value": 0.003973704866562009
+     },
+     {
+      "t": -12,
+      "x": "-5",
+      "y": "5/9",
+      "w": "16/27",
+      "weight_per_t": "9/3200",
+      "x_value": -5.0,
+      "y_value": 0.5555555555555556,
+      "w_value": 0.5925925925925926,
+      "weight_per_t_value": 0.0028125
+     },
+     {
+      "t": -9,
+      "x": "7",
+      "y": "13/15",
+      "w": "16/45",
+      "weight_per_t": "9/2912",
+      "x_value": 7.0,
+      "y_value": 0.8666666666666667,
+      "w_value": 0.35555555555555557,
+      "weight_per_t_value": 0.0030906593406593405
+     },
+     {
+      "t": -8,
+      "x": "3",
+      "y": "1",
+      "w": "0",
+      "weight_per_t": null,
+      "x_value": 3.0,
+      "y_value": 1.0,
+      "w_value": 0.0,
+      "weight_per_t_value": null
+     },
+     {
+      "t": -7,
+      "x": "5/3",
+      "y": "15/13",
+      "w": "-16/13",
+      "weight_per_t": "-1/2400",
+      "x_value": 1.6666666666666667,
+      "y_value": 1.1538461538461537,
+      "w_value": -1.2307692307692308,
+      "weight_per_t_value": -0.0004166666666666667
+     },
+     {
+      "t": -5,
+      "x": "3/5",
+      "y": "17/11",
+      "w": "48/11",
+      "weight_per_t": "-1/4896",
+      "x_value": 0.6,
+      "y_value": 1.5454545454545454,
+      "w_value": 4.363636363636363,
+      "weight_per_t_value": -0.0002042483660130719
+     },
+     {
+      "t": -4,
+      "x": "1/3",
+      "y": "9/5",
+      "w": "16/5",
+      "weight_per_t": "-1/1152",
+      "x_value": 0.3333333333333333,
+      "y_value": 1.8,
+      "w_value": 3.2,
+      "weight_per_t_value": -0.0008680555555555555
+     },
+     {
+      "t": -3,
+      "x": "1/7",
+      "y": "19/9",
+      "w": "80/27",
+      "weight_per_t": "-9/3040",
+      "x_value": 0.14285714285714285,
+      "y_value": 2.111111111111111,
+      "w_value": 2.962962962962963,
+      "weight_per_t_value": -0.0029605263157894738
+     },
+     {
+      "t": -2,
+      "x": "0",
+      "y": "5/2",
+      "w": "3",
+      "weight_per_t": null,
+      "x_value": 0.0,
+      "y_value": 2.5,
+      "w_value": 3.0,
+      "weight_per_t_value": null
+     },
+     {
+      "t": -1,
+      "x": "-1/9",
+      "y": "3",
+      "w": "16/5",
+      "weight_per_t": "25/4704",
+      "x_value": -0.1111111111111111,
+      "y_value": 3.0,
+      "w_value": 3.2,
+      "weight_per_t_value": 0.005314625850340136
+     },
+     {
+      "t": 0,
+      "x": "-1/5",
+      "y": "11/3",
+      "w": "32/9",
+      "weight_per_t": "9/2816",
+      "x_value": -0.2,
+      "y_value": 3.6666666666666665,
+      "w_value": 3.5555555555555554,
+      "weight_per_t_value": 0.0031960227272727275
+     },
+     {
+      "t": 1,
+      "x": "-3/11",
+      "y": "23/5",
+      "w": "144/35",
+      "weight_per_t": "49/19872",
+      "x_value": -0.2727272727272727,
+      "y_value": 4.6,
+      "w_value": 4.114285714285714,
+      "weight_per_t_value": 0.002465780998389694
+     },
+     {
+      "t": 2,
+      "x": "-1/3",
+      "y": "6",
+      "w": "5",
+      "weight_per_t": "1/480",
+      "x_value": -0.3333333333333333,
+      "y_value": 6.0,
+      "w_value": 5.0,
+      "weight_per_t_value": 0.0020833333333333333
+     },
+     {
+      "t": 3,
+      "x": "-5/13",
+      "y": "25/3",
+      "w": "176/27",
+      "weight_per_t": "81/44000",
+      "x_value": -0.38461538461538464,
+      "y_value": 8.333333333333334,
+      "w_value": 6.518518518518518,
+      "weight_per_t_value": 0.001840909090909091
+     },
+     {
+      "t": 4,
+      "x": "-3/7",
+      "y": "13",
+      "w": "48/5",
+      "weight_per_t": "25/14976",
+      "x_value": -0.42857142857142855,
+      "y_value": 13.0,
+      "w_value": 9.6,
+      "weight_per_t_value": 0.0016693376068376068
+     },
+     {
+      "t": 5,
+      "x": "-7/15",
+      "y": "27",
+      "w": "208/11",
+      "weight_per_t": "121/78624",
+      "x_value": -0.4666666666666667,
+      "y_value": 27.0,
+      "w_value": 18.90909090909091,
+      "weight_per_t_value": 0.001538970288970289
+     },
+     {
+      "t": 7,
+      "x": "-9/17",
+      "y": "-29",
+      "w": "-240/13",
+      "weight_per_t": "169/125280",
+      "x_value": -0.5294117647058824,
+      "y_value": -29.0,
+      "w_value": -18.46153846153846,
+      "weight_per_t_value": 0.0013489782886334611
+     },
+     {
+      "t": 8,
+      "x": "-5/9",
+      "y": "-15",
+      "w": "-64/7",
+      "weight_per_t": "49/38400",
+      "x_value": -0.5555555555555556,
+      "y_value": -15.0,
+      "w_value": -9.142857142857142,
+      "weight_per_t_value": 0.0012760416666666666
+     },
+     {
+      "t": 10,
+      "x": "-3/5",
+      "y": "-8",
+      "w": "-9/2",
+      "weight_per_t": "1/864",
+      "x_value": -0.6,
+      "y_value": -8.0,
+      "w_value": -4.5,
+      "weight_per_t_value": 0.0011574074074074073
+     },
+     {
+      "t": 20,
+      "x": "-11/15",
+      "y": "-3",
+      "w": "-16/13",
+      "weight_per_t": "169/206976",
+      "x_value": -0.7333333333333333,
+      "y_value": -3.0,
+      "w_value": -1.2307692307692308,
+      "weight_per_t_value": 0.0008165197897340755
+     }
+    ]
+   },
+   "web": {
+    "accounts": [
+     {
+      "first": [
+       "0",
+       "-2"
+      ],
+      "first_other": [
+       "1",
+       "0"
+      ],
+      "last": [
+       "-1",
+       "-2"
+      ],
+      "last_other": [
+       "0",
+       "1"
+      ],
+      "g": "1"
+     },
+     {
+      "first": [
+       "-1",
+       "0"
+      ],
+      "first_other": [
+       "4",
+       "-4"
+      ],
+      "last": [
+       "-2",
+       "-2"
+      ],
+      "last_other": [
+       "3",
+       "-1"
+      ],
+      "g": "1"
+     },
+     {
+      "first": [
+       "0",
+       "1"
+      ],
+      "first_other": [
+       "-11/2",
+       "1/2"
+      ],
+      "last": [
+       "-2",
+       "1"
+      ],
+      "last_other": [
+       "-3/2",
+       "-1/2"
+      ],
+      "g": "1"
+     },
+     {
+      "first": [
+       "1",
+       "2"
+      ],
+      "first_other": [
+       "1/2",
+       "-5/4"
+      ],
+      "last": [
+       "-1",
+       "2"
+      ],
+      "last_other": [
+       "1/2",
+       "-3/4"
+      ],
+      "g": "1"
+     }
+    ],
+    "exchanges": [
+     {
+      "to": 0,
+      "by": 1,
+      "total": [
+       [
+        "2",
+        "2"
+       ],
+       [
+        "6",
+        "-2"
+       ]
+      ]
+     },
+     {
+      "to": 0,
+      "by": 2,
+      "total": [
+       [
+        "-3",
+        "-1"
+       ],
+       [
+        "-4",
+        "1"
+       ]
+      ]
+     },
+     {
+      "to": 0,
+      "by": 3,
+      "total": [
+       [
+        "1",
+        "-2"
+       ],
+       [
+        "0",
+        "-1"
+       ]
+      ]
+     }
+    ],
+    "quanta": []
+   }
+  }
+ },
+ "small_loop": {
+  "what": "Two accounts exchange twice. One value of the total that goes round; the loop still has to be added up over it. Strength g1^2 g2^2 taken out.",
+  "histories": {
+   "value": 4,
+   "exact": "4",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "rows": [
+   {
+    "book_1": "(1 | 2)",
+    "book_2": "(1 | 2)",
+    "weight": {
+     "value": -0.041666666666666664,
+     "exact": "-1/24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "in_order": true
+   },
+   {
+    "book_1": "(1 | 2)",
+    "book_2": "(2 | 1)",
+    "weight": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "in_order": false
+   },
+   {
+    "book_1": "(2 | 1)",
+    "book_2": "(1 | 2)",
+    "weight": {
+     "value": -0.03125,
+     "exact": "-1/32",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "in_order": false
+   },
+   {
+    "book_1": "(2 | 1)",
+    "book_2": "(2 | 1)",
+    "weight": {
+     "value": 0.16666666666666666,
+     "exact": "1/6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "in_order": true
+   }
+  ],
+  "sum": {
+   "value": 0.09375,
+   "exact": "3/32",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "dirac": {
+   "value": [
+    0.375,
+    0.0
+   ],
+   "exact": "3/8",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "dirac_over_sum": {
+   "value": 4.0,
+   "exact": "4",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "sum_with_sizes": {
+   "value": -0.17708333333333334,
+   "exact": "-17/96",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "a wrong rule: every middle weighs one over the size of its determinant. The sign of the determinant matters"
+  },
+  "web": {
+   "accounts": [
+    {
+     "first": [
+      "1",
+      "0"
+     ],
+     "first_other": [
+      "2",
+      "1"
+     ],
+     "last": [
+      "2",
+      "1"
+     ],
+     "last_other": [
+      "1",
+      "0"
+     ],
+     "g": "1"
+    },
+    {
+     "first": [
+      "0",
+      "1"
+     ],
+     "first_other": [
+      "1",
+      "1"
+     ],
+     "last": [
+      "1",
+      "1"
+     ],
+     "last_other": [
+      "0",
+      "1"
+     ],
+     "g": "1"
+    }
+   ],
+   "exchanges": [
+    {
+     "to": 0,
+     "by": 1,
+     "total": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "0",
+       "2"
+      ]
+     ]
+    },
+    {
+     "to": 0,
+     "by": 1,
+     "total": [
+      [
+       "-1",
+       "-2"
+      ],
+      [
+       "1",
+       "-2"
+      ]
+     ]
+    }
+   ],
+   "quanta": []
+  }
+ },
+ "lit_loop": {
+  "what": "Two accounts exchange twice; account 1 reads one quantum and uses it up, account 2 writes one and leaves it standing. One value of the total that goes round. Rows are the books of account 1, columns those of account 2. In a book's name the meetings stand in the order in which they are written (1, 2 = the two exchanges, in, out = the quanta) and each bar is a middle entry that one posting passes. 'In order' means that all entries can be written one after another. 'Crossed' means that the two books disagree about which exchange came first.",
+  "histories": {
+   "value": 144,
+   "exact": "144",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "zero": {
+   "value": 108,
+   "exact": "108",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "in_order": {
+   "value": 18,
+   "exact": "18",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "crossed": {
+   "value": 18,
+   "exact": "18",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "with_weight": {
+   "value": 36,
+   "exact": "36",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "sum": {
+   "value": -0.03250066260270342,
+   "exact": "-981/30184",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "sum_in_order": {
+   "value": -0.10790485025178903,
+   "exact": "-3257/30184",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "sum_crossed": {
+   "value": 0.0754041876490856,
+   "exact": "569/7546",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "dirac": {
+   "value": [
+    -0.13000265041081369,
+    0.0
+   ],
+   "exact": "-981/7546",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "dirac_over_sum": {
+   "value": 4.0,
+   "exact": "4",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "diagrams": {
+   "value": 36,
+   "exact": "36",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "smallest_weight": {
+   "value": 2.869605142332415e-05,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "largest_weight": {
+   "value": 0.3333333333333333,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "books_1": [
+   "(1 | (2 | in))",
+   "(1 | (in | 2))",
+   "(2 | (1 | in))",
+   "(2 | (in | 1))",
+   "(in | (1 | 2))",
+   "(in | (2 | 1))",
+   "((1 | 2) | in)",
+   "((2 | 1) | in)",
+   "((1 | in) | 2)",
+   "((in | 1) | 2)",
+   "((2 | in) | 1)",
+   "((in | 2) | 1)"
+  ],
+  "books_2": [
+   "(1 | (2 | out))",
+   "(1 | (out | 2))",
+   "(2 | (1 | out))",
+   "(2 | (out | 1))",
+   "(out | (1 | 2))",
+   "(out | (2 | 1))",
+   "((1 | 2) | out)",
+   "((2 | 1) | out)",
+   "((1 | out) | 2)",
+   "((out | 1) | 2)",
+   "((2 | out) | 1)",
+   "((out | 2) | 1)"
+  ],
+  "picture_rows": [
+   1,
+   4,
+   9,
+   3,
+   5,
+   11,
+   0,
+   6,
+   8,
+   2,
+   7,
+   10
+  ],
+  "picture_columns": [
+   0,
+   6,
+   8,
+   2,
+   7,
+   10,
+   1,
+   4,
+   9,
+   3,
+   5,
+   11
+  ],
+  "class": [
+   [
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero"
+   ],
+   [
+    "in order",
+    "zero",
+    "crossed",
+    "zero",
+    "zero",
+    "zero",
+    "in order",
+    "crossed",
+    "in order",
+    "zero",
+    "crossed",
+    "zero"
+   ],
+   [
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero"
+   ],
+   [
+    "crossed",
+    "zero",
+    "in order",
+    "zero",
+    "zero",
+    "zero",
+    "crossed",
+    "in order",
+    "crossed",
+    "zero",
+    "in order",
+    "zero"
+   ],
+   [
+    "in order",
+    "zero",
+    "crossed",
+    "zero",
+    "zero",
+    "zero",
+    "in order",
+    "crossed",
+    "in order",
+    "zero",
+    "crossed",
+    "zero"
+   ],
+   [
+    "crossed",
+    "zero",
+    "in order",
+    "zero",
+    "zero",
+    "zero",
+    "crossed",
+    "in order",
+    "crossed",
+    "zero",
+    "in order",
+    "zero"
+   ],
+   [
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero"
+   ],
+   [
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero"
+   ],
+   [
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero"
+   ],
+   [
+    "in order",
+    "zero",
+    "crossed",
+    "zero",
+    "zero",
+    "zero",
+    "in order",
+    "crossed",
+    "in order",
+    "zero",
+    "crossed",
+    "zero"
+   ],
+   [
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero",
+    "zero"
+   ],
+   [
+    "crossed",
+    "zero",
+    "in order",
+    "zero",
+    "zero",
+    "zero",
+    "crossed",
+    "in order",
+    "crossed",
+    "zero",
+    "in order",
+    "zero"
+   ]
+  ],
+  "weight_exact": [
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "289/1188",
+    "0",
+    "-1/9702",
+    "0",
+    "0",
+    "0",
+    "-1/3",
+    "169/1782",
+    "1/108",
+    "0",
+    "-44/1323",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "-9/616",
+    "0",
+    "169/45276",
+    "0",
+    "0",
+    "0",
+    "289/15246",
+    "-3/308",
+    "-1/6776",
+    "0",
+    "2/3773",
+    "0"
+   ],
+   [
+    "289/7920",
+    "0",
+    "-2/8085",
+    "0",
+    "0",
+    "0",
+    "-1/20",
+    "2/165",
+    "1/720",
+    "0",
+    "-16/2695",
+    "0"
+   ],
+   [
+    "-25/3168",
+    "0",
+    "169/103488",
+    "0",
+    "0",
+    "0",
+    "9/968",
+    "-3/704",
+    "-1/34848",
+    "0",
+    "1/4312",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "289/41580",
+    "0",
+    "-1058/169785",
+    "0",
+    "0",
+    "0",
+    "-1/105",
+    "22/2835",
+    "1/3780",
+    "0",
+    "-16/509355",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "-1/176",
+    "0",
+    "169/51744",
+    "0",
+    "0",
+    "0",
+    "49/4356",
+    "-3/352",
+    "-9/1936",
+    "0",
+    "1/2156",
+    "0"
+   ]
+  ],
+  "tag": "[Calculated]",
+  "tol": 1e-12,
+  "list": [
+   {
+    "history": 0,
+    "row": 0,
+    "column": 0,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 1,
+    "row": 0,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 2,
+    "row": 0,
+    "column": 2,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 3,
+    "row": 0,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 4,
+    "row": 0,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 5,
+    "row": 0,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 6,
+    "row": 0,
+    "column": 6,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 7,
+    "row": 0,
+    "column": 7,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 8,
+    "row": 0,
+    "column": 8,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 9,
+    "row": 0,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 10,
+    "row": 0,
+    "column": 10,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 11,
+    "row": 0,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 12,
+    "row": 1,
+    "column": 0,
+    "class": "in order",
+    "weight": 0.24326599326599327,
+    "exact": "289/1188"
+   },
+   {
+    "history": 13,
+    "row": 1,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 14,
+    "row": 1,
+    "column": 2,
+    "class": "crossed",
+    "weight": -0.00010307153164296021,
+    "exact": "-1/9702"
+   },
+   {
+    "history": 15,
+    "row": 1,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 16,
+    "row": 1,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 17,
+    "row": 1,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 18,
+    "row": 1,
+    "column": 6,
+    "class": "in order",
+    "weight": -0.3333333333333333,
+    "exact": "-1/3"
+   },
+   {
+    "history": 19,
+    "row": 1,
+    "column": 7,
+    "class": "crossed",
+    "weight": 0.09483726150392817,
+    "exact": "169/1782"
+   },
+   {
+    "history": 20,
+    "row": 1,
+    "column": 8,
+    "class": "in order",
+    "weight": 0.009259259259259259,
+    "exact": "1/108"
+   },
+   {
+    "history": 21,
+    "row": 1,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 22,
+    "row": 1,
+    "column": 10,
+    "class": "crossed",
+    "weight": -0.03325774754346183,
+    "exact": "-44/1323"
+   },
+   {
+    "history": 23,
+    "row": 1,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 24,
+    "row": 2,
+    "column": 0,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 25,
+    "row": 2,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 26,
+    "row": 2,
+    "column": 2,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 27,
+    "row": 2,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 28,
+    "row": 2,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 29,
+    "row": 2,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 30,
+    "row": 2,
+    "column": 6,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 31,
+    "row": 2,
+    "column": 7,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 32,
+    "row": 2,
+    "column": 8,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 33,
+    "row": 2,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 34,
+    "row": 2,
+    "column": 10,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 35,
+    "row": 2,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 36,
+    "row": 3,
+    "column": 0,
+    "class": "crossed",
+    "weight": -0.01461038961038961,
+    "exact": "-9/616"
+   },
+   {
+    "history": 37,
+    "row": 3,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 38,
+    "row": 3,
+    "column": 2,
+    "class": "in order",
+    "weight": 0.003732661895927202,
+    "exact": "169/45276"
+   },
+   {
+    "history": 39,
+    "row": 3,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 40,
+    "row": 3,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 41,
+    "row": 3,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 42,
+    "row": 3,
+    "column": 6,
+    "class": "crossed",
+    "weight": 0.01895579168306441,
+    "exact": "289/15246"
+   },
+   {
+    "history": 43,
+    "row": 3,
+    "column": 7,
+    "class": "in order",
+    "weight": -0.00974025974025974,
+    "exact": "-3/308"
+   },
+   {
+    "history": 44,
+    "row": 3,
+    "column": 8,
+    "class": "crossed",
+    "weight": -0.00014757969303423848,
+    "exact": "-1/6776"
+   },
+   {
+    "history": 45,
+    "row": 3,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 46,
+    "row": 3,
+    "column": 10,
+    "class": "in order",
+    "weight": 0.0005300821627352239,
+    "exact": "2/3773"
+   },
+   {
+    "history": 47,
+    "row": 3,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 48,
+    "row": 4,
+    "column": 0,
+    "class": "in order",
+    "weight": 0.03648989898989899,
+    "exact": "289/7920"
+   },
+   {
+    "history": 49,
+    "row": 4,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 50,
+    "row": 4,
+    "column": 2,
+    "class": "crossed",
+    "weight": -0.0002473716759431045,
+    "exact": "-2/8085"
+   },
+   {
+    "history": 51,
+    "row": 4,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 52,
+    "row": 4,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 53,
+    "row": 4,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 54,
+    "row": 4,
+    "column": 6,
+    "class": "in order",
+    "weight": -0.05,
+    "exact": "-1/20"
+   },
+   {
+    "history": 55,
+    "row": 4,
+    "column": 7,
+    "class": "crossed",
+    "weight": 0.012121212121212121,
+    "exact": "2/165"
+   },
+   {
+    "history": 56,
+    "row": 4,
+    "column": 8,
+    "class": "in order",
+    "weight": 0.001388888888888889,
+    "exact": "1/720"
+   },
+   {
+    "history": 57,
+    "row": 4,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 58,
+    "row": 4,
+    "column": 10,
+    "class": "crossed",
+    "weight": -0.005936920222634508,
+    "exact": "-16/2695"
+   },
+   {
+    "history": 59,
+    "row": 4,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 60,
+    "row": 5,
+    "column": 0,
+    "class": "crossed",
+    "weight": -0.007891414141414142,
+    "exact": "-25/3168"
+   },
+   {
+    "history": 61,
+    "row": 5,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 62,
+    "row": 5,
+    "column": 2,
+    "class": "in order",
+    "weight": 0.001633039579468151,
+    "exact": "169/103488"
+   },
+   {
+    "history": 63,
+    "row": 5,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 64,
+    "row": 5,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 65,
+    "row": 5,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 66,
+    "row": 5,
+    "column": 6,
+    "class": "crossed",
+    "weight": 0.009297520661157025,
+    "exact": "9/968"
+   },
+   {
+    "history": 67,
+    "row": 5,
+    "column": 7,
+    "class": "in order",
+    "weight": -0.004261363636363636,
+    "exact": "-3/704"
+   },
+   {
+    "history": 68,
+    "row": 5,
+    "column": 8,
+    "class": "crossed",
+    "weight": -2.869605142332415e-05,
+    "exact": "-1/34848"
+   },
+   {
+    "history": 69,
+    "row": 5,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 70,
+    "row": 5,
+    "column": 10,
+    "class": "in order",
+    "weight": 0.00023191094619666049,
+    "exact": "1/4312"
+   },
+   {
+    "history": 71,
+    "row": 5,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 72,
+    "row": 6,
+    "column": 0,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 73,
+    "row": 6,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 74,
+    "row": 6,
+    "column": 2,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 75,
+    "row": 6,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 76,
+    "row": 6,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 77,
+    "row": 6,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 78,
+    "row": 6,
+    "column": 6,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 79,
+    "row": 6,
+    "column": 7,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 80,
+    "row": 6,
+    "column": 8,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 81,
+    "row": 6,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 82,
+    "row": 6,
+    "column": 10,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 83,
+    "row": 6,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 84,
+    "row": 7,
+    "column": 0,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 85,
+    "row": 7,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 86,
+    "row": 7,
+    "column": 2,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 87,
+    "row": 7,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 88,
+    "row": 7,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 89,
+    "row": 7,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 90,
+    "row": 7,
+    "column": 6,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 91,
+    "row": 7,
+    "column": 7,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 92,
+    "row": 7,
+    "column": 8,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 93,
+    "row": 7,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 94,
+    "row": 7,
+    "column": 10,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 95,
+    "row": 7,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 96,
+    "row": 8,
+    "column": 0,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 97,
+    "row": 8,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 98,
+    "row": 8,
+    "column": 2,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 99,
+    "row": 8,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 100,
+    "row": 8,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 101,
+    "row": 8,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 102,
+    "row": 8,
+    "column": 6,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 103,
+    "row": 8,
+    "column": 7,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 104,
+    "row": 8,
+    "column": 8,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 105,
+    "row": 8,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 106,
+    "row": 8,
+    "column": 10,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 107,
+    "row": 8,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 108,
+    "row": 9,
+    "column": 0,
+    "class": "in order",
+    "weight": 0.006950456950456951,
+    "exact": "289/41580"
+   },
+   {
+    "history": 109,
+    "row": 9,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 110,
+    "row": 9,
+    "column": 2,
+    "class": "crossed",
+    "weight": -0.006231410313042966,
+    "exact": "-1058/169785"
+   },
+   {
+    "history": 111,
+    "row": 9,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 112,
+    "row": 9,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 113,
+    "row": 9,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 114,
+    "row": 9,
+    "column": 6,
+    "class": "in order",
+    "weight": -0.009523809523809525,
+    "exact": "-1/105"
+   },
+   {
+    "history": 115,
+    "row": 9,
+    "column": 7,
+    "class": "crossed",
+    "weight": 0.007760141093474427,
+    "exact": "22/2835"
+   },
+   {
+    "history": 116,
+    "row": 9,
+    "column": 8,
+    "class": "in order",
+    "weight": 0.00026455026455026457,
+    "exact": "1/3780"
+   },
+   {
+    "history": 117,
+    "row": 9,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 118,
+    "row": 9,
+    "column": 10,
+    "class": "crossed",
+    "weight": -3.141227631023549e-05,
+    "exact": "-16/509355"
+   },
+   {
+    "history": 119,
+    "row": 9,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 120,
+    "row": 10,
+    "column": 0,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 121,
+    "row": 10,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 122,
+    "row": 10,
+    "column": 2,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 123,
+    "row": 10,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 124,
+    "row": 10,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 125,
+    "row": 10,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 126,
+    "row": 10,
+    "column": 6,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 127,
+    "row": 10,
+    "column": 7,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 128,
+    "row": 10,
+    "column": 8,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 129,
+    "row": 10,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 130,
+    "row": 10,
+    "column": 10,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 131,
+    "row": 10,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 132,
+    "row": 11,
+    "column": 0,
+    "class": "crossed",
+    "weight": -0.005681818181818182,
+    "exact": "-1/176"
+   },
+   {
+    "history": 133,
+    "row": 11,
+    "column": 1,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 134,
+    "row": 11,
+    "column": 2,
+    "class": "in order",
+    "weight": 0.003266079158936302,
+    "exact": "169/51744"
+   },
+   {
+    "history": 135,
+    "row": 11,
+    "column": 3,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 136,
+    "row": 11,
+    "column": 4,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 137,
+    "row": 11,
+    "column": 5,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 138,
+    "row": 11,
+    "column": 6,
+    "class": "crossed",
+    "weight": 0.011248852157943067,
+    "exact": "49/4356"
+   },
+   {
+    "history": 139,
+    "row": 11,
+    "column": 7,
+    "class": "in order",
+    "weight": -0.008522727272727272,
+    "exact": "-3/352"
+   },
+   {
+    "history": 140,
+    "row": 11,
+    "column": 8,
+    "class": "crossed",
+    "weight": -0.0046487603305785125,
+    "exact": "-9/1936"
+   },
+   {
+    "history": 141,
+    "row": 11,
+    "column": 9,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   },
+   {
+    "history": 142,
+    "row": 11,
+    "column": 10,
+    "class": "in order",
+    "weight": 0.00046382189239332097,
+    "exact": "1/2156"
+   },
+   {
+    "history": 143,
+    "row": 11,
+    "column": 11,
+    "class": "zero",
+    "weight": 0.0,
+    "exact": "0"
+   }
+  ],
+  "web": {
+   "accounts": [
+    {
+     "first": [
+      "-1",
+      "2"
+     ],
+     "first_other": [
+      "3",
+      "-1"
+     ],
+     "last": [
+      "-1",
+      "0"
+     ],
+     "last_other": [
+      "0",
+      "1"
+     ],
+     "g": "1"
+    },
+    {
+     "first": [
+      "-1",
+      "0"
+     ],
+     "first_other": [
+      "0",
+      "1"
+     ],
+     "last": [
+      "-2",
+      "1"
+     ],
+     "last_other": [
+      "1",
+      "-3"
+     ],
+     "g": "1"
+    }
+   ],
+   "exchanges": [
+    {
+     "to": 0,
+     "by": 1,
+     "total": [
+      [
+       "-3",
+       "3"
+      ],
+      [
+       "1",
+       "-2"
+      ]
+     ]
+    },
+    {
+     "to": 0,
+     "by": 1,
+     "total": [
+      [
+       "3",
+       "-8"
+      ],
+      [
+       "-4",
+       "7"
+      ]
+     ]
+    }
+   ],
+   "quanta": [
+    {
+     "way": "in",
+     "owner": 0,
+     "entry": [
+      "3",
+      "-3"
+     ],
+     "other": [
+      "1",
+      "1"
+     ]
+    },
+    {
+     "way": "out",
+     "owner": 1,
+     "entry": [
+      "-1",
+      "-1"
+     ],
+     "other": [
+      "-2",
+      "2"
+     ]
+    }
+   ]
+  }
+ },
+ "light": {
+  "what": "Two entries L1, L2 come in: two charges, or a charge and one quantum. Quanta q1, q2, ... are left standing, all of one hand. Sum over who wrote which quantum and in which order: <L1,L2><L2,L1> x product of g / <entry, next entry> along every book.",
+  "cases": {
+   "charges_1_quanta_1": {
+    "events": {
+     "value": 40,
+     "exact": "40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "histories_each": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "terms_each": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 1.0681920045164718e-13,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-09
+    },
+    "bound": {
+     "value": 1e-09,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    }
+   },
+   "charges_1_quanta_2": {
+    "events": {
+     "value": 40,
+     "exact": "40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "histories_each": {
+     "value": 12,
+     "exact": "12",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "terms_each": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 2.5746743962395425e-12,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-09
+    },
+    "bound": {
+     "value": 1e-09,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    }
+   },
+   "charges_1_quanta_3": {
+    "events": {
+     "value": 40,
+     "exact": "40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "histories_each": {
+     "value": 120,
+     "exact": "120",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "terms_each": {
+     "value": 6,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 7.679991041019967e-12,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-09
+    },
+    "bound": {
+     "value": 1e-09,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    }
+   },
+   "charges_2_quanta_1": {
+    "events": {
+     "value": 40,
+     "exact": "40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "histories_each": {
+     "value": 4,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "terms_each": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 2.472277808178226e-13,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-09
+    },
+    "bound": {
+     "value": 1e-09,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    }
+   },
+   "charges_2_quanta_2": {
+    "events": {
+     "value": 40,
+     "exact": "40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "histories_each": {
+     "value": 32,
+     "exact": "32",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "terms_each": {
+     "value": 6,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 2.7749761791833135e-13,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-09
+    },
+    "bound": {
+     "value": 1e-09,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    }
+   },
+   "charges_2_quanta_3": {
+    "events": {
+     "value": 40,
+     "exact": "40",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "histories_each": {
+     "value": 384,
+     "exact": "384",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "terms_each": {
+     "value": 24,
+     "exact": "24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "worst_miss": {
+     "value": 9.540160789178966e-12,
+     "tag": "[Calculated]",
+     "note": "rounding, depends on the machine; print the bound",
+     "limit": 1e-09
+    },
+    "bound": {
+     "value": 1e-09,
+     "tag": "[Model input]",
+     "note": "limit set before the run"
+    }
+   }
+  },
+  "events": [
+   {
+    "charges": 1,
+    "quanta": 1,
+    "L1": [
+     [
+      0.2924384384912535,
+      0.562515529025112
+     ],
+     [
+      -0.4167443432825416,
+      2.013252938546429
+     ]
+    ],
+    "L2": [
+     [
+      0.2681384452583146,
+      -0.36164624589121674
+     ],
+     [
+      -0.012295979300767354,
+      1.1700362690400135
+     ]
+    ],
+    "books": [
+     {
+      "g": 1.0,
+      "first": [
+       [
+        0.2924384384912535,
+        0.562515529025112
+       ],
+       [
+        -0.4167443432825416,
+        2.013252938546429
+       ]
+      ],
+      "last": [
+       [
+        0.3741255208613842,
+        0.0130764005450546
+       ],
+       [
+        0.8808438301721871,
+        -0.6795147487479513
+       ]
+      ]
+     }
+    ],
+    "q": [
+     [
+      [
+       -0.6743438567482866,
+       0.09874036129764908
+      ],
+      [
+       -0.6798012997027865,
+       -1.973890409876868
+      ]
+     ]
+    ],
+    "formula": [
+     0.24134376142255942,
+     1.3929000179185493
+    ],
+    "sum_over_histories": [
+     0.24134376142255937,
+     1.3929000179185473
+    ],
+    "diagrams": [
+     0.24134376142255926,
+     1.3929000179185471
+    ],
+    "histories": 2,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "charges": 1,
+    "quanta": 2,
+    "L1": [
+     [
+      -0.051946499250834936,
+      0.28708773846246294
+     ],
+     [
+      -0.6493974817427072,
+      -0.10260697948440177
+     ]
+    ],
+    "L2": [
+     [
+      0.7231726782554838,
+      0.9602517327488789
+     ],
+     [
+      0.19982019999823064,
+      1.07069377454098
+     ]
+    ],
+    "books": [
+     {
+      "g": 1.0,
+      "first": [
+       [
+        -0.051946499250834936,
+        0.28708773846246294
+       ],
+       [
+        -0.6493974817427072,
+        -0.10260697948440177
+       ]
+      ],
+      "last": [
+       [
+        -0.4234295080736904,
+        0.1879111499682304
+       ],
+       [
+        -0.4432060441139402,
+        0.20967106716060194
+       ]
+      ]
+     }
+    ],
+    "q": [
+     [
+      [
+       -0.37329307334004147,
+       -0.1054218103153384
+      ],
+      [
+       -0.1056034326033271,
+       0.14272256882800008
+      ]
+     ],
+     [
+      [
+       -0.30013767532377633,
+       1.0368378232635305
+      ],
+      [
+       -0.9895633046511341,
+       0.6061416073945848
+      ]
+     ]
+    ],
+    "formula": [
+     13.898573372204828,
+     -4.227715167727002
+    ],
+    "sum_over_histories": [
+     13.898573372204947,
+     -4.227715167727003
+    ],
+    "diagrams": [
+     13.898573372204908,
+     -4.227715167727014
+    ],
+    "histories": 12,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "charges": 2,
+    "quanta": 1,
+    "L1": [
+     [
+      1.060796667400866,
+      0.14641921828120308
+     ],
+     [
+      -0.3747452002141284,
+      -0.08316343573698423
+     ]
+    ],
+    "L2": [
+     [
+      0.04062270681409015,
+      0.23808613626863784
+     ],
+     [
+      0.8529377047335563,
+      -0.8618660534341737
+     ]
+    ],
+    "books": [
+     {
+      "g": -1.0,
+      "first": [
+       [
+        1.060796667400866,
+        0.14641921828120308
+       ],
+       [
+        -0.3747452002141284,
+        -0.08316343573698423
+       ]
+      ],
+      "last": [
+       [
+        -0.7569219767081848,
+        -0.04562287818998456
+       ],
+       [
+        0.292372653320149,
+        0.6761936904701726
+       ]
+      ]
+     },
+     {
+      "g": 0.7,
+      "first": [
+       [
+        0.04062270681409015,
+        0.23808613626863784
+       ],
+       [
+        0.8529377047335563,
+        -0.8618660534341737
+       ]
+      ],
+      "last": [
+       [
+        0.20273366657540887,
+        -0.28651502664937467
+       ],
+       [
+        -0.5176633317474256,
+        -0.4069511444374085
+       ]
+      ]
+     }
+    ],
+    "q": [
+     [
+      [
+       0.05659515305912255,
+       -0.7096874187951643
+      ],
+      [
+       0.603164364369692,
+       0.5268343757425663
+      ]
+     ]
+    ],
+    "formula": [
+     6.298890567863297,
+     0.0011696523332438424
+    ],
+    "sum_over_histories": [
+     6.298890567863297,
+     0.0011696523332441755
+    ],
+    "diagrams": [
+     6.2988905678632605,
+     0.001169652333246174
+    ],
+    "histories": 4,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   },
+   {
+    "charges": 2,
+    "quanta": 2,
+    "L1": [
+     [
+      -0.6149555878042846,
+      0.6178003477661611
+     ],
+     [
+      1.175665938655484,
+      0.36365274576896683
+     ]
+    ],
+    "L2": [
+     [
+      0.357751833019879,
+      -0.24052605821196754
+     ],
+     [
+      -0.5938211725181227,
+      -2.159749722645792
+     ]
+    ],
+    "books": [
+     {
+      "g": -1.0,
+      "first": [
+       [
+        -0.6149555878042846,
+        0.6178003477661611
+       ],
+       [
+        1.175665938655484,
+        0.36365274576896683
+       ]
+      ],
+      "last": [
+       [
+        -0.10483498888983023,
+        -0.2622715398667747
+       ],
+       [
+        0.20589332833306281,
+        1.2719399973511742
+       ]
+      ]
+     },
+     {
+      "g": 0.7,
+      "first": [
+       [
+        0.357751833019879,
+        -0.24052605821196754
+       ],
+       [
+        -0.5938211725181227,
+        -2.159749722645792
+       ]
+      ],
+      "last": [
+       [
+        -0.09111767013011776,
+        -0.585203377312752
+       ],
+       [
+        -1.0843179342222975,
+        -0.6174449606249116
+       ]
+      ]
+     }
+    ],
+    "q": [
+     [
+      [
+       -0.27073609933295906,
+       0.34191659354132825
+      ],
+      [
+       1.2051061947377768,
+       0.07000586229222114
+      ]
+     ],
+     [
+      [
+       -0.30532921572509386,
+       0.48136651611399855
+      ],
+      [
+       1.145044485896138,
+       0.7389590318797036
+      ]
+     ]
+    ],
+    "formula": [
+     36.76828466171088,
+     17.6355492736103
+    ],
+    "sum_over_histories": [
+     36.76828466171082,
+     17.63554927361018
+    ],
+    "diagrams": [
+     36.76828466171084,
+     17.635549273610067
+    ],
+    "histories": 32,
+    "tag": "[Calculated]",
+    "tol": 1e-09
+   }
+  ],
+  "events_in_all": {
+   "value": 240,
+   "exact": "240",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "bound": {
+   "value": 1e-09,
+   "tag": "[Model input]",
+   "note": "limit set before the run"
+  },
+  "worst_miss": {
+   "value": 9.540160789178966e-12,
+   "tag": "[Calculated]",
+   "note": "rounding, depends on the machine; print the bound",
+   "limit": 1e-09
+  }
+ },
+ "webs": {
+  "what": "Random webs: who exchanges with whom, how often, who reads or writes light, and every number at random from a fixed seed. For each web the sum over all histories by the law, and the sum over all Feynman diagrams with 4 by 4 Dirac matrices. Rule fixed beforehand, no free phase: diagrams = sum over histories with g = sqrt(2) x coupling (in exact numbers: diagrams = 2^exchanges x sum over histories). Integrands at one value of the totals that go round; loops are not added up.",
+  "fixed_beforehand": {
+   "what": "What was fixed before the two sides were compared. Nothing was adjusted afterwards.",
+   "strength": {
+    "text": "g = sqrt(2) x coupling",
+    "tag": "[Model input]"
+   },
+   "quantum_in_debt": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "note": "one factor for every quantum on the debt side: its state carries the sign of that side"
+   }
+  },
+  "exact": {
+   "webs": {
+    "value": 500,
+    "exact": "500",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "equal": {
+    "value": 500,
+    "exact": "500",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "histories": {
+    "value": 18306,
+    "exact": "18306",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_loop": {
+    "value": 132,
+    "exact": "132",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_two_loops": {
+    "value": 18,
+    "exact": "18",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_loop_and_light": {
+    "value": 73,
+    "exact": "73",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "zero_on_both_sides": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "miss": {
+    "value": 0.0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "largest real or imaginary part of a difference, computed in fractions"
+   },
+   "seed": {
+    "value": 20261222,
+    "exact": "20261222",
+    "tag": "[Model input]",
+    "tol": 1e-12
+   },
+   "most_accounts": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Model input]",
+    "tol": 1e-12
+   },
+   "most_exchanges": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Model input]",
+    "tol": 1e-12
+   },
+   "most_quanta": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Model input]",
+    "tol": 1e-12
+   }
+  },
+  "real": {
+   "webs": {
+    "value": 1000,
+    "exact": "1000",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_size": {
+    "value": 933,
+    "exact": "933",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "webs whose diagrams add to more than size_limit; the relative miss is taken for these"
+   },
+   "histories": {
+    "value": 188253,
+    "exact": "188253",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_loop": {
+    "value": 404,
+    "exact": "404",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_loop_and_light": {
+    "value": 244,
+    "exact": "244",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_complex_total": {
+    "value": 212,
+    "exact": "212",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "webs with a loop in which the total of at least one exchange is complex. The entries on record are real momenta in all webs; of the totals that go round, half are drawn real and half complex"
+   },
+   "with_debt": {
+    "value": 786,
+    "exact": "786",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "with_pairs": {
+    "value": 274,
+    "exact": "274",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "worst_miss": {
+    "value": 1.3670960690498574e-11,
+    "tag": "[Calculated]",
+    "note": "rounding, depends on the machine; print the bound",
+    "limit": 1e-09
+   },
+   "median_miss": {
+    "value": 6.1564302152013486e-15,
+    "tag": "[Calculated]",
+    "note": "rounding, depends on the machine",
+    "limit": 1e-12
+   },
+   "bound": {
+    "value": 1e-09,
+    "tag": "[Model input]",
+    "note": "limit set before the run"
+   },
+   "size_limit": {
+    "value": 1e-09,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "note": "a sum of diagrams of at most this size counts as zero"
+   },
+   "without_size": {
+    "value": 67,
+    "exact": "67",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "webs whose diagrams add to at most size_limit: one account, no exchange, all quanta read on the same side of the books, so all light has one hand when every quantum is counted as going out"
+   },
+   "without_size_law_zero": {
+    "value": 67,
+    "exact": "67",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "of these, webs in which the sum over histories is exactly zero, because every history has a factor zero"
+   },
+   "without_size_worst_gap": {
+    "value": 5.483737567300697e-14,
+    "tag": "[Calculated]",
+    "note": "rounding, depends on the machine; print the bound",
+    "limit": 1e-12
+   },
+   "without_size_largest_diagram": {
+    "value": 0.012246764094537716,
+    "tag": "[Calculated]",
+    "tol": 1e-09,
+    "note": "the size of the largest single diagram in each of these webs is at least this: they cancel"
+   },
+   "zero_bound": {
+    "value": 1e-12,
+    "tag": "[Model input]",
+    "note": "limit set before the run"
+   },
+   "seed": {
+    "value": 20261222,
+    "exact": "20261222",
+    "tag": "[Model input]",
+    "tol": 1e-12
+   }
+  },
+  "wrong_rules": {
+   "front_left_out": {
+    "rule": "the two areas in front of an exchange left out",
+    "agrees_on": {
+     "value": 142,
+     "exact": "142",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "of": {
+     "value": 933,
+     "exact": "933",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "front_as_a_size": {
+    "rule": "the front factor taken as a size, |<u, v>|^2",
+    "agrees_on": {
+     "value": 142,
+     "exact": "142",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "of": {
+     "value": 933,
+     "exact": "933",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "finished_entry": {
+    "rule": "an act beside a passing posting weighs with the finished entry",
+    "agrees_on": {
+     "value": 162,
+     "exact": "162",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "of": {
+     "value": 933,
+     "exact": "933",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "no_debt_sign": {
+    "rule": "strength of an account in debt with the wrong sign",
+    "agrees_on": {
+     "value": 520,
+     "exact": "520",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "of": {
+     "value": 933,
+     "exact": "933",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "agree_limit": {
+    "value": 1e-06,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "note": "a wrong rule agrees with the diagrams on a web when its relative miss is under this"
+   },
+   "largest_miss_where_equal": {
+    "value": 1.1694822516414975e-11,
+    "tag": "[Calculated]",
+    "note": "rounding, depends on the machine; print the bound",
+    "limit": 1e-09
+   },
+   "smallest_miss_where_wrong": {
+    "value": 0.002676517949443195,
+    "tag": "[Calculated]",
+    "tol": 1e-06
+   },
+   "webs_without_an_exchange": {
+    "value": 142,
+    "exact": "142",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "there the front factor of an exchange plays no part"
+   }
+  },
+  "exact_examples": [
+   {
+    "accounts": 3,
+    "exchanges": 2,
+    "quanta": 1,
+    "loops": 0,
+    "histories": 12,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        "0",
+        "3"
+       ],
+       "first_other": [
+        [
+         "5",
+         "-9"
+        ],
+        [
+         "8",
+         "-2"
+        ]
+       ],
+       "last": [
+        [
+         "-2",
+         "-6"
+        ],
+        [
+         "-17",
+         "14"
+        ]
+       ],
+       "last_other": [
+        [
+         "-3",
+         "-1"
+        ],
+        [
+         "-1",
+         "-1"
+        ]
+       ],
+       "g": "3/4"
+      },
+      {
+       "first": [
+        "1",
+        [
+         "-3",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "2",
+         "-6"
+        ],
+        [
+         "3",
+         "-11"
+        ]
+       ],
+       "last": [
+        "-5",
+        [
+         "-8",
+         "2"
+        ]
+       ],
+       "last_other": [
+        [
+         "0",
+         "3"
+        ],
+        [
+         "-1",
+         "2"
+        ]
+       ],
+       "g": "4/3"
+      },
+      {
+       "first": [
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "-4",
+         "-5"
+        ],
+        [
+         "1",
+         "2"
+        ]
+       ],
+       "last": [
+        [
+         "-5",
+         "-4"
+        ],
+        [
+         "9",
+         "12"
+        ]
+       ],
+       "last_other": [
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "3"
+        ]
+       ],
+       "g": "1"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          "0",
+          "-20"
+         ],
+         [
+          "4",
+          "-8"
+         ]
+        ],
+        [
+         [
+          "-50",
+          "-2"
+         ],
+         [
+          "-7",
+          "-9"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 2,
+       "by": 1,
+       "total": [
+        [
+         [
+          "13",
+          "-14"
+         ],
+         [
+          "-5",
+          "-26"
+         ]
+        ],
+        [
+         [
+          "-35",
+          "35"
+         ],
+         [
+          "-4",
+          "58"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "in",
+       "owner": 1,
+       "entry": [
+        [
+         "-3",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "other": [
+        [
+         "-3",
+         "-1"
+        ],
+        [
+         "-1",
+         "5"
+        ]
+       ]
+      }
+     ]
+    },
+    "sum_over_histories_exact": [
+     "5998852482346963/3193570298569825687500",
+     "393089876891027789/67064976269966339437500"
+    ],
+    "diagrams_exact": [
+     "5998852482346963/798392574642456421875",
+     "393089876891027789/16766244067491584859375"
+    ],
+    "sum_over_histories": [
+     1.8784156669522587e-06,
+     5.8613288001276e-06
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 3,
+    "exchanges": 2,
+    "quanta": 2,
+    "loops": 0,
+    "histories": 8,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         "-2",
+         "1"
+        ],
+        [
+         "-3",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "1",
+         "-12"
+        ],
+        [
+         "15",
+         "-3"
+        ]
+       ],
+       "last": [
+        [
+         "-6",
+         "-4"
+        ],
+        [
+         "19",
+         "2"
+        ]
+       ],
+       "last_other": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "-1",
+         "3"
+        ]
+       ],
+       "g": "1/2"
+      },
+      {
+       "first": [
+        "-2",
+        [
+         "-1",
+         "-1"
+        ]
+       ],
+       "first_other": [
+        [
+         "0",
+         "6"
+        ],
+        [
+         "1",
+         "-13"
+        ]
+       ],
+       "last": [
+        [
+         "-10",
+         "-8"
+        ],
+        [
+         "-3",
+         "-7"
+        ]
+       ],
+       "last_other": [
+        "-3",
+        [
+         "0",
+         "3"
+        ]
+       ],
+       "g": "2/3"
+      },
+      {
+       "first": [
+        [
+         "-2",
+         "-3"
+        ],
+        [
+         "2",
+         "-1"
+        ]
+       ],
+       "first_other": [
+        [
+         "7",
+         "-5"
+        ],
+        [
+         "9",
+         "7"
+        ]
+       ],
+       "last": [
+        [
+         "22",
+         "11"
+        ],
+        [
+         "-2",
+         "14"
+        ]
+       ],
+       "last_other": [
+        "-3",
+        [
+         "-1",
+         "3"
+        ]
+       ],
+       "g": "3/4"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 2,
+       "by": 1,
+       "total": [
+        [
+         [
+          "-44",
+          "-11"
+         ],
+         [
+          "-69",
+          "89"
+         ]
+        ],
+        [
+         [
+          "47",
+          "-45"
+         ],
+         [
+          "-45",
+          "25"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 1,
+       "total": [
+        [
+         [
+          "14",
+          "-25"
+         ],
+         [
+          "43",
+          "-33"
+         ]
+        ],
+        [
+         [
+          "-50",
+          "18"
+         ],
+         [
+          "10",
+          "-4"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "in",
+       "owner": 0,
+       "entry": [
+        [
+         "0",
+         "-2"
+        ],
+        [
+         "3",
+         "2"
+        ]
+       ],
+       "other": [
+        [
+         "7",
+         "-16"
+        ],
+        [
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "way": "out",
+       "owner": 2,
+       "entry": [
+        [
+         "-4",
+         "-1"
+        ],
+        [
+         "11",
+         "13"
+        ]
+       ],
+       "other": [
+        [
+         "1",
+         "-3"
+        ],
+        [
+         "3",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    "sum_over_histories_exact": [
+     "53554962521092618707/1848010166399888487037617621572800",
+     "-356037705217210182013/924005083199944243518808810786400"
+    ],
+    "diagrams_exact": [
+     "53554962521092618707/462002541599972121759404405393200",
+     "-356037705217210182013/231001270799986060879702202696600"
+    ],
+    "sum_over_histories": [
+     2.89797986476574e-14,
+     -3.853200720327289e-13
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 2,
+    "exchanges": 1,
+    "quanta": 1,
+    "loops": 0,
+    "histories": 2,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         "2",
+         "-2"
+        ],
+        [
+         "-3",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "1",
+         "-7"
+        ],
+        [
+         "15",
+         "2"
+        ]
+       ],
+       "last": [
+        [
+         "-4",
+         "8"
+        ],
+        [
+         "12",
+         "-2"
+        ]
+       ],
+       "last_other": [
+        "0",
+        [
+         "-3",
+         "-3"
+        ]
+       ],
+       "g": "1/5"
+      },
+      {
+       "first": [
+        "-2",
+        [
+         "-2",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "2",
+         "-4"
+        ],
+        [
+         "1",
+         "5"
+        ]
+       ],
+       "last": [
+        [
+         "0",
+         "2"
+        ],
+        [
+         "5",
+         "-6"
+        ]
+       ],
+       "last_other": [
+        "0",
+        "-2"
+       ],
+       "g": "1"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 0,
+       "by": 1,
+       "total": [
+        [
+         [
+          "12",
+          "16"
+         ],
+         [
+          "2",
+          "14"
+         ]
+        ],
+        [
+         [
+          "-18",
+          "-24"
+         ],
+         [
+          "9",
+          "-69"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "out",
+       "owner": 1,
+       "entry": [
+        [
+         "4",
+         "-4"
+        ],
+        [
+         "-14",
+         "4"
+        ]
+       ],
+       "other": [
+        [
+         "-1",
+         "-3"
+        ],
+        [
+         "2",
+         "-3"
+        ]
+       ]
+      }
+     ]
+    },
+    "sum_over_histories_exact": [
+     "-7/3400",
+     "3/1700"
+    ],
+    "diagrams_exact": [
+     "-7/1700",
+     "3/850"
+    ],
+    "sum_over_histories": [
+     -0.002058823529411765,
+     0.0017647058823529412
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 3,
+    "exchanges": 3,
+    "quanta": 0,
+    "loops": 1,
+    "histories": 8,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         "3",
+         "-1"
+        ],
+        [
+         "-1",
+         "-2"
+        ]
+       ],
+       "first_other": [
+        [
+         "-14",
+         "-9"
+        ],
+        [
+         "15",
+         "-3"
+        ]
+       ],
+       "last": [
+        [
+         "-3",
+         "-4"
+        ],
+        [
+         "0",
+         "4"
+        ]
+       ],
+       "last_other": [
+        [
+         "-1",
+         "-3"
+        ],
+        [
+         "3",
+         "2"
+        ]
+       ],
+       "g": "1"
+      },
+      {
+       "first": [
+        [
+         "-3",
+         "-1"
+        ],
+        "-3"
+       ],
+       "first_other": [
+        [
+         "-6",
+         "-2"
+        ],
+        [
+         "-6",
+         "6"
+        ]
+       ],
+       "last": [
+        [
+         "-1",
+         "-9"
+        ],
+        [
+         "-5",
+         "3"
+        ]
+       ],
+       "last_other": [
+        [
+         "-3",
+         "-3"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "g": "2"
+      },
+      {
+       "first": [
+        [
+         "-2",
+         "-3"
+        ],
+        [
+         "-2",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "-13",
+         "4"
+        ],
+        "18"
+       ],
+       "last": [
+        [
+         "17",
+         "2"
+        ],
+        [
+         "-2",
+         "-4"
+        ]
+       ],
+       "last_other": [
+        [
+         "2",
+         "-1"
+        ],
+        [
+         "0",
+         "-3"
+        ]
+       ],
+       "g": "1/2"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          "-37",
+          "20"
+         ],
+         [
+          "1",
+          "-12"
+         ]
+        ],
+        [
+         [
+          "4",
+          "2"
+         ],
+         [
+          "-37",
+          "8"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 2,
+       "by": 0,
+       "total": [
+        [
+         [
+          "-5",
+          "-46"
+         ],
+         [
+          "42",
+          "6"
+         ]
+        ],
+        [
+         [
+          "-20",
+          "39"
+         ],
+         [
+          "24",
+          "-47"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 2,
+       "by": 1,
+       "total": [
+        [
+         [
+          "3",
+          "2"
+         ],
+         [
+          "0",
+          "-3"
+         ]
+        ],
+        [
+         [
+          "-2",
+          "2"
+         ],
+         [
+          "0",
+          "-1"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": []
+    },
+    "sum_over_histories_exact": [
+     "1003997602757312828869623166204721564/6923317246995485701753359345327060058936075",
+     "-2391370230168375591260481382653183884/20769951740986457105260078035981180176808225"
+    ],
+    "diagrams_exact": [
+     "8031980822058502630956985329637772512/6923317246995485701753359345327060058936075",
+     "-19130961841347004730083851061225471072/20769951740986457105260078035981180176808225"
+    ],
+    "sum_over_histories": [
+     1.450168419182319e-07,
+     -1.1513605134909181e-07
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 3,
+    "exchanges": 2,
+    "quanta": 0,
+    "loops": 0,
+    "histories": 2,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         "-2",
+         "-1"
+        ],
+        [
+         "-2",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "-3",
+         "5"
+        ],
+        [
+         "-5",
+         "-3"
+        ]
+       ],
+       "last": [
+        [
+         "-6",
+         "-4"
+        ],
+        [
+         "-11",
+         "1"
+        ]
+       ],
+       "last_other": [
+        [
+         "1",
+         "3"
+        ],
+        "-2"
+       ],
+       "g": "4/5"
+      },
+      {
+       "first": [
+        [
+         "-3",
+         "3"
+        ],
+        "2"
+       ],
+       "first_other": [
+        [
+         "3",
+         "12"
+        ],
+        [
+         "-1",
+         "5"
+        ]
+       ],
+       "last": [
+        [
+         "9",
+         "3"
+        ],
+        [
+         "-3",
+         "-13"
+        ]
+       ],
+       "last_other": [
+        [
+         "-3",
+         "3"
+        ],
+        [
+         "0",
+         "3"
+        ]
+       ],
+       "g": "1/2"
+      },
+      {
+       "first": [
+        [
+         "-1",
+         "1"
+        ],
+        [
+         "-1",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "-7",
+         "-7"
+        ],
+        [
+         "-9",
+         "-7"
+        ]
+       ],
+       "last": [
+        [
+         "-2",
+         "-14"
+        ],
+        [
+         "-5",
+         "-1"
+        ]
+       ],
+       "last_other": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "1"
+        ]
+       ],
+       "g": "5/3"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 2,
+       "by": 1,
+       "total": [
+        [
+         [
+          "-4",
+          "-30"
+         ],
+         [
+          "-8",
+          "-42"
+         ]
+        ],
+        [
+         [
+          "-37",
+          "7"
+         ],
+         [
+          "-44",
+          "12"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 1,
+       "total": [
+        [
+         [
+          "-5",
+          "-15"
+         ],
+         [
+          "5",
+          "-3"
+         ]
+        ],
+        [
+         [
+          "-5",
+          "-13"
+         ],
+         [
+          "3",
+          "7"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": []
+    },
+    "sum_over_histories_exact": [
+     "-9466658848579/39533979500810170",
+     "713687414151/19766989750405085"
+    ],
+    "diagrams_exact": [
+     "-18933317697158/19766989750405085",
+     "2854749656604/19766989750405085"
+    ],
+    "sum_over_histories": [
+     -0.00023945625935241352,
+     3.610501260751523e-05
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 2,
+    "exchanges": 2,
+    "quanta": 1,
+    "loops": 1,
+    "histories": 24,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         "2",
+         "2"
+        ],
+        "3"
+       ],
+       "first_other": [
+        [
+         "-5",
+         "-13"
+        ],
+        [
+         "-5",
+         "4"
+        ]
+       ],
+       "last": [
+        [
+         "7",
+         "13"
+        ],
+        [
+         "11",
+         "-5"
+        ]
+       ],
+       "last_other": [
+        [
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "-2"
+        ]
+       ],
+       "g": "5/2"
+      },
+      {
+       "first": [
+        [
+         "-3",
+         "3"
+        ],
+        [
+         "3",
+         "1"
+        ]
+       ],
+       "first_other": [
+        [
+         "-10",
+         "-6"
+        ],
+        [
+         "-2",
+         "5"
+        ]
+       ],
+       "last": [
+        [
+         "-11",
+         "9"
+        ],
+        [
+         "8",
+         "11"
+        ]
+       ],
+       "last_other": [
+        [
+         "-3",
+         "1"
+        ],
+        "1"
+       ],
+       "g": "3/5"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          "-21",
+          "-24"
+         ],
+         [
+          "-1",
+          "32"
+         ]
+        ],
+        [
+         [
+          "-10",
+          "5"
+         ],
+         [
+          "22",
+          "-3"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 1,
+       "total": [
+        [
+         [
+          "3",
+          "2"
+         ],
+         [
+          "1",
+          "2"
+         ]
+        ],
+        [
+         [
+          "1",
+          "2"
+         ],
+         [
+          "3",
+          "-1"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "out",
+       "owner": 0,
+       "entry": [
+        [
+         "-6",
+         "14"
+        ],
+        [
+         "12",
+         "8"
+        ]
+       ],
+       "other": [
+        [
+         "-3",
+         "-2"
+        ],
+        [
+         "0",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    "sum_over_histories_exact": [
+     "416944750678872818501271/1467706115579284040148382720",
+     "-676093534483878247949613/1467706115579284040148382720"
+    ],
+    "diagrams_exact": [
+     "416944750678872818501271/366926528894821010037095680",
+     "-676093534483878247949613/366926528894821010037095680"
+    ],
+    "sum_over_histories": [
+     0.0002840791806023853,
+     -0.0004606463973320934
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 2,
+    "exchanges": 2,
+    "quanta": 0,
+    "loops": 1,
+    "histories": 4,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        "-2",
+        "1"
+       ],
+       "first_other": [
+        [
+         "3",
+         "1"
+        ],
+        "5"
+       ],
+       "last": [
+        [
+         "5",
+         "-5"
+        ],
+        [
+         "6",
+         "-3"
+        ]
+       ],
+       "last_other": [
+        [
+         "1",
+         "3"
+        ],
+        "0"
+       ],
+       "g": "2/3"
+      },
+      {
+       "first": [
+        [
+         "3",
+         "3"
+        ],
+        [
+         "-1",
+         "3"
+        ]
+       ],
+       "first_other": [
+        [
+         "1",
+         "-9"
+        ],
+        [
+         "-2",
+         "4"
+        ]
+       ],
+       "last": [
+        [
+         "-8",
+         "-10"
+        ],
+        [
+         "3",
+         "-4"
+        ]
+       ],
+       "last_other": [
+        [
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "-2"
+        ]
+       ],
+       "g": "1/2"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          "-25",
+          "-14"
+         ],
+         [
+          "-13",
+          "-2"
+         ]
+        ],
+        [
+         [
+          "-9",
+          "-15"
+         ],
+         [
+          "7",
+          "1"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 1,
+       "total": [
+        [
+         [
+          "1",
+          "-2"
+         ],
+         [
+          "-3",
+          "-2"
+         ]
+        ],
+        [
+         [
+          "3",
+          "-1"
+         ],
+         [
+          "2",
+          "1"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": []
+    },
+    "sum_over_histories_exact": [
+     "-7649210191318633/160679330434623150000",
+     "-1030504362254741/17853258937180350000"
+    ],
+    "diagrams_exact": [
+     "-7649210191318633/40169832608655787500",
+     "-1030504362254741/4463314734295087500"
+    ],
+    "sum_over_histories": [
+     -4.760543979507636e-05,
+     -5.772079853211906e-05
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   {
+    "accounts": 3,
+    "exchanges": 2,
+    "quanta": 3,
+    "loops": 0,
+    "histories": 48,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         "-3",
+         "2"
+        ],
+        [
+         "3",
+         "-2"
+        ]
+       ],
+       "first_other": [
+        [
+         "-9",
+         "-4"
+        ],
+        [
+         "13",
+         "-18"
+        ]
+       ],
+       "last": [
+        [
+         "-8",
+         "-20"
+        ],
+        [
+         "14",
+         "-2"
+        ]
+       ],
+       "last_other": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "-2"
+        ]
+       ],
+       "g": "3/2"
+      },
+      {
+       "first": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ]
+       ],
+       "first_other": [
+        [
+         "-8",
+         "-2"
+        ],
+        [
+         "-6",
+         "-18"
+        ]
+       ],
+       "last": [
+        "-2",
+        [
+         "-6",
+         "3"
+        ]
+       ],
+       "last_other": [
+        [
+         "1",
+         "-2"
+        ],
+        [
+         "-3",
+         "2"
+        ]
+       ],
+       "g": "3/4"
+      },
+      {
+       "first": [
+        [
+         "2",
+         "3"
+        ],
+        [
+         "0",
+         "1"
+        ]
+       ],
+       "first_other": [
+        [
+         "18",
+         "-16"
+        ],
+        [
+         "-1",
+         "-11"
+        ]
+       ],
+       "last": [
+        [
+         "-2",
+         "20"
+        ],
+        [
+         "-2",
+         "-8"
+        ]
+       ],
+       "last_other": [
+        [
+         "-2",
+         "-3"
+        ],
+        [
+         "0",
+         "-3"
+        ]
+       ],
+       "g": "1"
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 0,
+       "by": 2,
+       "total": [
+        [
+         [
+          "-11",
+          "-19"
+         ],
+         [
+          "-24",
+          "-96"
+         ]
+        ],
+        [
+         [
+          "79",
+          "30"
+         ],
+         [
+          "54",
+          "27"
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          "20",
+          "23"
+         ],
+         [
+          "37",
+          "28"
+         ]
+        ],
+        [
+         [
+          "14",
+          "26"
+         ],
+         [
+          "19",
+          "-19"
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "out",
+       "owner": 2,
+       "entry": [
+        [
+         "19",
+         "2"
+        ],
+        [
+         "-11",
+         "1"
+        ]
+       ],
+       "other": [
+        [
+         "3",
+         "2"
+        ],
+        [
+         "1",
+         "2"
+        ]
+       ]
+      },
+      {
+       "way": "out",
+       "owner": 1,
+       "entry": [
+        [
+         "7",
+         "-8"
+        ],
+        [
+         "1",
+         "-8"
+        ]
+       ],
+       "other": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ]
+       ]
+      },
+      {
+       "way": "in",
+       "owner": 2,
+       "entry": [
+        [
+         "-1",
+         "-2"
+        ],
+        "1"
+       ],
+       "other": [
+        [
+         "8",
+         "15"
+        ],
+        [
+         "6",
+         "13"
+        ]
+       ]
+      }
+     ]
+    },
+    "sum_over_histories_exact": [
+     "2451578221794208429100895943900859789772321/20822793670039660105946619239227446383317016276057600",
+     "-384349152688932397563836133464072600730297/20822793670039660105946619239227446383317016276057600"
+    ],
+    "diagrams_exact": [
+     "2451578221794208429100895943900859789772321/5205698417509915026486654809806861595829254069014400",
+     "-384349152688932397563836133464072600730297/5205698417509915026486654809806861595829254069014400"
+    ],
+    "sum_over_histories": [
+     1.1773531739507165e-10,
+     -1.8458097351362766e-11
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  ],
+  "real_examples": [
+   {
+    "histories": 96,
+    "loops": 1,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         -0.9174244481788739,
+         0.34097882155235737
+        ],
+        [
+         1.831948087091505,
+         0.1682913178469798
+        ]
+       ],
+       "first_other": [
+        [
+         0.9174244481788739,
+         0.34097882155235737
+        ],
+        [
+         -1.831948087091505,
+         0.1682913178469798
+        ]
+       ],
+       "last": [
+        [
+         1.5971621171606223,
+         0.7356477317459666
+        ],
+        [
+         0.7149489275075529,
+         -0.3620523888463846
+        ]
+       ],
+       "last_other": [
+        [
+         -1.5971621171606223,
+         0.7356477317459666
+        ],
+        [
+         -0.7149489275075529,
+         -0.3620523888463846
+        ]
+       ],
+       "g": 1.8384776310850237,
+       "sides": [
+        -1,
+        -1
+       ]
+      },
+      {
+       "first": [
+        [
+         0.14542624240923324,
+         0.2607470545537387
+        ],
+        [
+         1.6763538578751906,
+         -1.2314813160698048
+        ]
+       ],
+       "first_other": [
+        [
+         0.14542624240923324,
+         -0.2607470545537387
+        ],
+        [
+         1.6763538578751906,
+         1.2314813160698048
+        ]
+       ],
+       "last": [
+        [
+         -0.6363882904241248,
+         -1.8049026473909244
+        ],
+        [
+         0.18412670950523788,
+         0.4426246254718045
+        ]
+       ],
+       "last_other": [
+        [
+         -0.6363882904241248,
+         1.8049026473909244
+        ],
+        [
+         0.18412670950523788,
+         -0.4426246254718045
+        ]
+       ],
+       "g": -0.4714045207910317,
+       "sides": [
+        1,
+        1
+       ]
+      },
+      {
+       "first": [
+        [
+         0.7904652596070918,
+         0.7332374449435579
+        ],
+        [
+         -0.7292852910018726,
+         -1.850211235044666
+        ]
+       ],
+       "first_other": [
+        [
+         0.7904652596070918,
+         -0.7332374449435579
+        ],
+        [
+         -0.7292852910018726,
+         1.850211235044666
+        ]
+       ],
+       "last": [
+        [
+         -0.5086223114668549,
+         0.5423624320930612
+        ],
+        [
+         -1.173899169247647,
+         0.18713791103963454
+        ]
+       ],
+       "last_other": [
+        [
+         -0.5086223114668549,
+         -0.5423624320930612
+        ],
+        [
+         -1.173899169247647,
+         -0.18713791103963454
+        ]
+       ],
+       "g": -1.4142135623730951,
+       "sides": [
+        1,
+        1
+       ]
+      },
+      {
+       "first": [
+        [
+         1.3242796489747402,
+         0.3904781950384297
+        ],
+        [
+         -1.3645666658295035,
+         -0.11041526719730257
+        ]
+       ],
+       "first_other": [
+        [
+         1.3242796489747402,
+         -0.3904781950384297
+        ],
+        [
+         -1.3645666658295035,
+         0.11041526719730257
+        ]
+       ],
+       "last": [
+        [
+         0.05184364356441301,
+         1.0148305791936698
+        ],
+        [
+         2.017407278671024,
+         -1.273952202567235
+        ]
+       ],
+       "last_other": [
+        [
+         0.05184364356441301,
+         -1.0148305791936698
+        ],
+        [
+         2.017407278671024,
+         1.273952202567235
+        ]
+       ],
+       "g": -1.4142135623730951,
+       "sides": [
+        1,
+        1
+       ]
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 2,
+       "by": 3,
+       "total": [
+        [
+         [
+          3.711155288752912,
+          0.0
+         ],
+         [
+          3.2670295079826257,
+          -1.864466411117841
+         ]
+        ],
+        [
+         [
+          3.2670295079826257,
+          1.864466411117841
+         ],
+         [
+          -2.569678847641975,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 3,
+       "total": [
+        [
+         [
+          -2.8375343471083787,
+          0.0
+         ],
+         [
+          -3.9289562197331542,
+          -0.635519347270612
+         ]
+        ],
+        [
+         [
+          -3.9289562197331542,
+          0.635519347270612
+         ],
+         [
+          -1.2489737780954646,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          3.6174099943422524,
+          0.0
+         ],
+         [
+          -0.7947769269330639,
+          -0.7055441985334474
+         ]
+        ],
+        [
+         [
+          -0.7947769269330639,
+          0.7055441985334474
+         ],
+         [
+          -4.018695693336163,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 2,
+       "total": [
+        [
+         4.32077410259819,
+         [
+          0.6353427810531512,
+          -0.395181698700313
+         ]
+        ],
+        [
+         [
+          0.6353427810531512,
+          0.395181698700313
+         ],
+         -0.027600054993374368
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "out",
+       "owner": 1,
+       "entry": [
+        [
+         0.14535948727581832,
+         -0.15084697376207234
+        ],
+        [
+         0.27868638794849243,
+         -0.022967112374686956
+        ]
+       ],
+       "other": [
+        [
+         0.14535948727581832,
+         0.15084697376207234
+        ],
+        [
+         0.27868638794849243,
+         0.022967112374686956
+        ]
+       ],
+       "side": 1
+      }
+     ]
+    },
+    "sum_over_histories": [
+     -0.03327553809129739,
+     -0.1713497202488959
+    ],
+    "diagrams": [
+     -0.033275538091297324,
+     -0.17134972024889386
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-08
+   },
+   {
+    "histories": 96,
+    "loops": 1,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         -1.0561819311250584,
+         -1.3061832195385885
+        ],
+        [
+         -0.49117656839544255,
+         -0.7391050311298937
+        ]
+       ],
+       "first_other": [
+        [
+         -1.0561819311250584,
+         1.3061832195385885
+        ],
+        [
+         -0.49117656839544255,
+         0.7391050311298937
+        ]
+       ],
+       "last": [
+        [
+         -0.6856036039000404,
+         -0.26267603528773104
+        ],
+        [
+         -0.19355204884716942,
+         -1.2100771021822547
+        ]
+       ],
+       "last_other": [
+        [
+         -0.6856036039000404,
+         0.26267603528773104
+        ],
+        [
+         -0.19355204884716942,
+         1.2100771021822547
+        ]
+       ],
+       "g": -0.4714045207910317,
+       "sides": [
+        1,
+        1
+       ]
+      },
+      {
+       "first": [
+        [
+         -0.7920693866226483,
+         -0.11302686033817089
+        ],
+        [
+         -0.8936776650033116,
+         -0.7548831895219109
+        ]
+       ],
+       "first_other": [
+        [
+         -0.7920693866226483,
+         0.11302686033817089
+        ],
+        [
+         -0.8936776650033116,
+         0.7548831895219109
+        ]
+       ],
+       "last": [
+        [
+         0.5534087810846738,
+         0.33035934664125755
+        ],
+        [
+         0.9617637705140114,
+         0.12091955287523254
+        ]
+       ],
+       "last_other": [
+        [
+         0.5534087810846738,
+         -0.33035934664125755
+        ],
+        [
+         0.9617637705140114,
+         -0.12091955287523254
+        ]
+       ],
+       "g": 1.4142135623730951,
+       "sides": [
+        1,
+        1
+       ]
+      },
+      {
+       "first": [
+        [
+         -0.09404588168942493,
+         0.9884589924224345
+        ],
+        [
+         0.08380711875649836,
+         1.718062982728125
+        ]
+       ],
+       "first_other": [
+        [
+         0.09404588168942493,
+         0.9884589924224345
+        ],
+        [
+         -0.08380711875649836,
+         1.718062982728125
+        ]
+       ],
+       "last": [
+        [
+         0.5199288911993789,
+         -0.3791841288635742
+        ],
+        [
+         0.6396836853727326,
+         -1.5716604322299639
+        ]
+       ],
+       "last_other": [
+        [
+         -0.5199288911993789,
+         -0.3791841288635742
+        ],
+        [
+         -0.6396836853727326,
+         -1.5716604322299639
+        ]
+       ],
+       "g": 1.8384776310850237,
+       "sides": [
+        -1,
+        -1
+       ]
+      },
+      {
+       "first": [
+        [
+         0.4664074909570531,
+         1.1084280671380367
+        ],
+        [
+         -1.134521820258968,
+         0.40838859565613317
+        ]
+       ],
+       "first_other": [
+        [
+         0.4664074909570531,
+         -1.1084280671380367
+        ],
+        [
+         -1.134521820258968,
+         -0.40838859565613317
+        ]
+       ],
+       "last": [
+        [
+         -0.5211994917262687,
+         1.3783987336861943
+        ],
+        [
+         -0.9259211451329179,
+         -0.30431610916712293
+        ]
+       ],
+       "last_other": [
+        [
+         -0.5211994917262687,
+         -1.3783987336861943
+        ],
+        [
+         -0.9259211451329179,
+         0.30431610916712293
+        ]
+       ],
+       "g": 1.8384776310850237,
+       "sides": [
+        1,
+        1
+       ]
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          0.34703874458985295,
+          0.0
+         ],
+         [
+          0.5408329929560893,
+          0.4175428760384952
+         ]
+        ],
+        [
+         [
+          0.5408329929560893,
+          -0.4175428760384952
+         ],
+         [
+          -0.3494449960020609,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 3,
+       "by": 0,
+       "total": [
+        [
+         [
+          1.9355451288541918,
+          0.0
+         ],
+         [
+          0.4927871748880428,
+          0.22218607378724048
+         ]
+        ],
+        [
+         [
+          0.4927871748880428,
+          -0.22218607378724048
+         ],
+         [
+          -0.3647733244544351,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 2,
+       "by": 1,
+       "total": [
+        [
+         [
+          1.2702305421175923,
+          0.0
+         ],
+         [
+          0.11307197985890605,
+          1.7852287501875987
+         ]
+        ],
+        [
+         [
+          0.11307197985890605,
+          -1.7852287501875987
+         ],
+         [
+          3.433402834174789,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 1,
+       "by": 2,
+       "total": [
+        [
+         0.6984413900399198,
+         [
+          -0.6487423894728691,
+          2.115405866900055
+         ]
+        ],
+        [
+         [
+          -0.6487423894728691,
+          -2.115405866900055
+         ],
+         3.3539505199691795
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "in",
+       "owner": 3,
+       "entry": [
+        [
+         -0.45482792103171904,
+         1.001595447044838
+        ],
+        [
+         0.04030142114120206,
+         0.37092481098250174
+        ]
+       ],
+       "other": [
+        [
+         0.45482792103171904,
+         1.001595447044838
+        ],
+        [
+         -0.04030142114120206,
+         0.37092481098250174
+        ]
+       ],
+       "side": -1
+      }
+     ]
+    },
+    "sum_over_histories": [
+     -600.421852330987,
+     -842.3555038718202
+    ],
+    "diagrams": [
+     -600.4218523309908,
+     -842.3555038718226
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-08
+   },
+   {
+    "histories": 144,
+    "loops": 1,
+    "web": {
+     "accounts": [
+      {
+       "first": [
+        [
+         0.9531728660215266,
+         0.6747716342323411
+        ],
+        [
+         1.1680161141968977,
+         -0.8929563070173537
+        ]
+       ],
+       "first_other": [
+        [
+         -0.9531728660215266,
+         0.6747716342323411
+        ],
+        [
+         -1.1680161141968977,
+         -0.8929563070173537
+        ]
+       ],
+       "last": [
+        [
+         0.24556223415896083,
+         0.822209629443052
+        ],
+        [
+         1.1884488515082783,
+         -0.02580326146544916
+        ]
+       ],
+       "last_other": [
+        [
+         -0.24556223415896083,
+         0.822209629443052
+        ],
+        [
+         -1.1884488515082783,
+         -0.02580326146544916
+        ]
+       ],
+       "g": 0.9428090415820634,
+       "sides": [
+        -1,
+        -1
+       ]
+      },
+      {
+       "first": [
+        [
+         0.6447254171712719,
+         0.7637608206035615
+        ],
+        [
+         0.36107494982991845,
+         0.7707763663376161
+        ]
+       ],
+       "first_other": [
+        [
+         -0.6447254171712719,
+         0.7637608206035615
+        ],
+        [
+         -0.36107494982991845,
+         0.7707763663376161
+        ]
+       ],
+       "last": [
+        [
+         0.8267962004136268,
+         0.6082241088758835
+        ],
+        [
+         0.7867065700365478,
+         0.1732567669761238
+        ]
+       ],
+       "last_other": [
+        [
+         -0.8267962004136268,
+         0.6082241088758835
+        ],
+        [
+         -0.7867065700365478,
+         0.1732567669761238
+        ]
+       ],
+       "g": -1.4142135623730951,
+       "sides": [
+        -1,
+        -1
+       ]
+      },
+      {
+       "first": [
+        [
+         -0.7140196704044496,
+         0.3063516662090785
+        ],
+        [
+         0.5721122509421881,
+         -0.38032808764454407
+        ]
+       ],
+       "first_other": [
+        [
+         -0.7140196704044496,
+         -0.3063516662090785
+        ],
+        [
+         0.5721122509421881,
+         0.38032808764454407
+        ]
+       ],
+       "last": [
+        [
+         -0.5927593224885684,
+         0.5104164696357701
+        ],
+        [
+         0.8403828982728092,
+         0.10551508201359844
+        ]
+       ],
+       "last_other": [
+        [
+         -0.5927593224885684,
+         -0.5104164696357701
+        ],
+        [
+         0.8403828982728092,
+         -0.10551508201359844
+        ]
+       ],
+       "g": -0.4714045207910317,
+       "sides": [
+        1,
+        1
+       ]
+      }
+     ],
+     "exchanges": [
+      {
+       "to": 2,
+       "by": 0,
+       "total": [
+        [
+         [
+          -1.7455154532756851,
+          -0.40466919834370474
+         ],
+         [
+          0.4117237591363106,
+          -0.5373590699304134
+         ]
+        ],
+        [
+         [
+          -1.2186201895812039,
+          0.24077398007250828
+         ],
+         [
+          -0.12687065820736332,
+          1.3929314843807459
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 1,
+       "by": 0,
+       "total": [
+        [
+         [
+          -0.05452706900057658,
+          0.0
+         ],
+         [
+          0.06565804206761539,
+          -0.5564100802267622
+         ]
+        ],
+        [
+         [
+          0.06565804206761539,
+          0.5564100802267622
+         ],
+         [
+          0.07554619165760867,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "to": 0,
+       "by": 2,
+       "total": [
+        [
+         [
+          -1.1725167369860066,
+          -0.40466919834370474
+         ],
+         [
+          0.7175390166360385,
+          -0.43797368192378167
+         ]
+        ],
+        [
+         [
+          -0.912804932081476,
+          0.1413885920658766
+         ],
+         [
+          0.697231661762338,
+          1.3929314843807459
+         ]
+        ]
+       ]
+      }
+     ],
+     "quanta": [
+      {
+       "way": "out",
+       "owner": 2,
+       "entry": [
+        [
+         -0.4605214131829806,
+         0.6075622585781817
+        ],
+        [
+         0.41204983743475476,
+         0.9485421539140702
+        ]
+       ],
+       "other": [
+        [
+         0.4605214131829806,
+         0.6075622585781817
+        ],
+        [
+         -0.41204983743475476,
+         0.9485421539140702
+        ]
+       ],
+       "side": -1
+      }
+     ]
+    },
+    "sum_over_histories": [
+     -0.7576942838498915,
+     -1.3533911705332158
+    ],
+    "diagrams": [
+     -0.7576942838498885,
+     -1.3533911705332178
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-08
+   }
+  ]
+ },
+ "count": {
+  "what": "Let the quantum between two accounts count 2m + 2 times per unit of its own. Units and frames alone then give the exchange g1 g2 (-s)^m / (b c). s is the determinant of the total that the two accounts have together; for two charges on one side of the books it is the squared energy of the pair in its own frame. m = 0 (count 2) is the same at every energy: light. m = 1 (count 4) grows with the energy, so its strength has a unit, one over an energy, and at small angles it has the shape s^2 / t. In the textbook that is how gravity weighs two light charges when little crosses. Only the shape and the unit are worked out here.",
+  "m_0": {
+   "m": 0,
+   "count": 2,
+   "weight": "g1 g2 / (b c), size 2 g1 g2 / |J|",
+   "energy_power_of_chance": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "m_1": {
+   "m": 1,
+   "count": 4,
+   "weight": "g1 g2 (-s) / (b c), size 2 g1 g2 |s| / |J|",
+   "energy_power_of_chance": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "textbook_gravity": {
+   "what": "One graviton between two massless charges of the textbook, over the exchange with a count of 4: the factor 1 + 3t/(4s) = 1 + 3J/8, without a common sign. It goes to 1 where little crosses. s is the determinant of the total of both accounts, t the square of what passes, J = 2t/s the cost. The rest, 3/4 of s in the amplitude, does not go to zero as the cost grows.",
+   "factor_90": {
+    "value": 0.6249999999999999,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "equal hands at a right angle, t = -s/2: 5/8"
+   },
+   "factor_90_opposite": {
+    "value": 1.7500000000000007,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "opposite hands at a right angle, t = s: 7/4"
+   }
+  },
+  "strength_unit": {
+   "count_2": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "power of energy in the strength g"
+   },
+   "count_4": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "power of energy in the strength g"
+   }
+  },
+  "rows": {
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "right angle, J = -1, strengths one",
+   "rows": [
+    {
+     "energy": 1,
+     "s": 1,
+     "J": -1,
+     "count_2": 4.0,
+     "count_4": 4.0
+    },
+    {
+     "energy": 2,
+     "s": 4,
+     "J": -1,
+     "count_2": 4.000000000000002,
+     "count_4": 64.00000000000009
+    },
+    {
+     "energy": 3,
+     "s": 9,
+     "J": -1,
+     "count_2": 3.9999999999999982,
+     "count_4": 323.9999999999998
+    },
+    {
+     "energy": 4,
+     "s": 16,
+     "J": -1,
+     "count_2": 4.0,
+     "count_4": 1024.0
+    }
+   ]
+  }
+ },
+ "second_road": {
+  "what": "Three demands on the weight f(J) of one exchange: units and frames; infinite only where something new can stand in the record, and there the product of the two parts; zero as the cost grows without limit. The law passes. Each rival fails one demand.",
+  "rivals": {
+   "law": {
+    "weight": "2/J",
+    "fails": null
+   },
+   "faster_pole": {
+    "weight": "4/J^2",
+    "fails": "at cost zero it does not hold the product of two acts with light"
+   },
+   "added_constant": {
+    "weight": "2/J + 1",
+    "fails": "it does not go to zero as the cost grows"
+   },
+   "heavy_quantum": {
+    "weight": "2/(J - 1)",
+    "fails": "it is infinite at a cost at which nothing new can stand in the record"
+   }
+  }
+ },
+ "strength": {
+  "alpha_inverse": {
+   "value": 137.035999177,
+   "tag": "[Model input]",
+   "tol": 1e-12,
+   "source": "CODATA 2022"
+  },
+  "alpha": {
+   "value": 0.0072973525643314245,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "from alpha_inverse"
+  },
+  "g_unit_charge": {
+   "value": 0.010847829679243023,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "sqrt(2) e / (2 pi)^2 for charge one"
+  },
+  "g_squared": {
+   "value": 0.00011767540874986578,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "alpha / (2 pi^3)"
+  }
+ },
+ "running": {
+  "what": "A pair that comes and goes beside one exchange. The square g^2 of a strength, and so the textbook's alpha, grows with the momentum that passes. One account brings the fraction (pi^2/3) g^2 per unit of ln Q^2; an electron is two accounts, which makes alpha/(3 pi). Seven further inputs go into this result, S1 to S7 in the paper; they are listed under assumed.",
+  "coefficient_per_account": {
+   "value": 0.0003871365773658882,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "alpha / (6 pi)"
+  },
+  "coefficient_electron": {
+   "value": 0.0007742731547317763,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "alpha / (3 pi)"
+  },
+  "coefficient_over_alpha": {
+   "value": 0.1061032953945969,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "1 / (3 pi)"
+  },
+  "pi2_over_3": {
+   "value": 3.289868133696453,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "share": {
+   "what": "share of the closed book per squared strength, for entries up to the energy E, U = 2E/Q",
+   "formula": "-(pi^2/4) [ (U^3/3 + U) ln|(U+1)/(U-1)| - (2/3) U^2 + (4/3) ln|U^2 - 1| ]",
+   "values": {
+    "U_0_4": {
+     "U": 0.4,
+     "S": {
+      "value": -0.04406033781594541,
+      "tag": "[Calculated]",
+      "tol": 1e-10
+     }
+    },
+    "U_0_9": {
+     "U": 0.9,
+     "S": {
+      "value": -1.5080397194690194,
+      "tag": "[Calculated]",
+      "tol": 1e-10
+     }
+    },
+    "U_1_7": {
+     "U": 1.7,
+     "S": {
+      "value": -8.457530106599727,
+      "tag": "[Calculated]",
+      "tol": 1e-10
+     }
+    },
+    "U_6": {
+     "U": 6,
+     "S": {
+      "value": -17.235533299478828,
+      "tag": "[Calculated]",
+      "tol": 1e-10
+     }
+    },
+    "U_40": {
+     "U": 40,
+     "S": {
+      "value": -29.754144854124334,
+      "tag": "[Calculated]",
+      "tol": 1e-10
+     }
+    }
+   },
+   "difference_at_large_energy": {
+    "Q_1_5": {
+     "value": 2.6678534769816746,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "Q_2_0": {
+     "value": 4.560725642571411,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "Q_3_0": {
+     "value": 7.228579119553086,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "left_over": {
+   "what": "With the energy cut alike in all directions the share tends to -(pi^2/3) ln U^2 and a constant. The constant beside a turn or a boost is not the one beside a trade, so S1 to S7 fix the logarithm and not this constant: both cannot be put into one strength. In the textbook one function serves all three kinds and there is one constant. The gap is per account, or per electron, for charge one.",
+   "turn_or_boost": {
+    "value": -5.483113556160755,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "-5 pi^2 / 9, per squared strength; the sum itself is compared with it at U = 1000"
+   },
+   "trade": {
+    "value": 0.0,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "per squared strength, the closed form -(pi^2/3) (U^2 + ln|U^2 - 1|) without its term U^2, computed at U = 1000 and rounded to four digits; it goes to 0 as U grows"
+   },
+   "gap_per_account": {
+    "value": 0.000645227628943147,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "5 alpha / (18 pi)"
+   },
+   "gap_per_electron": {
+    "value": 0.001290455257886294,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "5 alpha / (9 pi)"
+   },
+   "gap_over_growth": {
+    "value": 1.6666666666666667,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "5/3: the gap over the growth per unit of ln Q^2"
+   }
+  },
+  "measured": {
+   "what": "The experiment reports by how much Delta alpha changes between the two momenta. To first order that is the fraction by which alpha, and so g^2, grows. The three errors are added in quadrature.",
+   "Q2_low": {
+    "value": 1.81,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+   },
+   "Q2_high": {
+    "value": 6.07,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+   },
+   "change": {
+    "value": 0.0044,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+   },
+   "change_errors": {
+    "statistics": {
+     "value": 0.00058,
+     "tag": "[Model input]",
+     "tol": 1e-12,
+     "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+    },
+    "instrument": {
+     "value": 0.00043,
+     "tag": "[Model input]",
+     "tol": 1e-12,
+     "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+    },
+    "theory": {
+     "value": 0.0003,
+     "tag": "[Model input]",
+     "tol": 1e-12,
+     "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+    }
+   },
+   "change_error": {
+    "value": 0.0007818567643756751,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the three added in quadrature"
+   },
+   "standard_model": {
+    "value": 0.0046,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+   },
+   "standard_model_error": {
+    "value": 8e-05,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0505072 (Eur. Phys. J. C 45, 1)"
+   },
+   "strongly_interacting": {
+    "value": 0.0025795823424971005,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the standard value less the leptons"
+   }
+  },
+  "leptons_with_mass": {
+   "value": 0.0020204176575028994,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "textbook formula with the known masses; the law has no mass and cannot say who takes part"
+  },
+  "leptons_each": {
+   "electron": {
+    "value": 0.0009368946376253021,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "muon": {
+    "value": 0.0009176605375661086,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "tau": {
+    "value": 0.00016586248231148884,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "lepton_masses_GeV": {
+   "electron": {
+    "value": 0.00051099895069,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "Particle Data Group 2024"
+   },
+   "muon": {
+    "value": 0.1056583755,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "Particle Data Group 2024"
+   },
+   "tau": {
+    "value": 1.77693,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "Particle Data Group 2024"
+   }
+  },
+  "electron_without_mass": {
+   "value": 0.0009368951079810899,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "assumed": {
+   "tag": "[Assumed]",
+   "list": [
+    "S1: an account may be its own partner, at another place in its book; giving out and taking back is one exchange, counted once",
+    "S2: a book may close on itself; one of its entries is any standing entry, counted evenly per unit, one half in credit and one half in debt; the others are middles; a closed book brings a minus sign",
+    "S3: histories are added at equal totals first, and then over the totals that go round",
+    "S4: where the other entry of a closed book could stand as well, a turn or a boost takes the principal value, and a trade reads the determinant from above",
+    "S5: what an account gives out and takes back before it meets anybody, or after it has met everybody, belongs to its entry and is not added; nor is a closed book that touches nothing on record",
+    "S6: large totals are cut in a way that singles out no frame; the energy of an entry in a closed book is read in the frame of the exchange beside it, in the same way for exchanges of every size; small crossings are cut off by a small squared energy",
+    "S7: what is left over as a constant goes into the strengths, which are read at one total; for turns and boosts it is another constant than for trades; a term that would be a pole of second order at det P = 0 is left out"
+   ]
+  }
+ },
+ "pair_rate": {
+  "what": "Rate for an electron and a positron to become a muon pair by one trade, no masses, no Z boson: 4 pi alpha^2 / (3 s).",
+  "energy_GeV": {
+   "value": 34.6,
+   "tag": "[Model input]",
+   "tol": 1e-12
+  },
+  "cross_section_pb": {
+   "value": 72.55043332370256,
+   "tag": "[Calculated]",
+   "tol": 1e-09
+  },
+  "hbar_c_squared_GeV2_pb": {
+   "value": 389379372.1,
+   "tag": "[Model input]",
+   "tol": 1e-12,
+   "source": "Particle Data Group 2024"
+  }
+ },
+ "margins": {
+  "what": "How far an input or a rule can move before a conclusion changes.",
+  "power_of_the_cost": {
+   "value": 1.9087198443637339,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "chance ~ 1/|J|^p, from the two instruments; the law has p = 2"
+  },
+  "power_of_the_cost_error": {
+   "value": 0.06771997033400047,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "factor_to_reach_one_third": {
+   "value": 2.2949069838365355,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "percent_to_reach_seven_ninths": {
+   "value": 1.6744186046511622,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "growth_as_computed_errors": {
+   "value": 0.25447269837304226,
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "growth_share_doubled_errors": {
+   "value": 2.8251783640995662,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "a book counted fully in credit and fully in debt"
+  },
+  "growth_share_reversed_errors": {
+   "value": 4.886938633080006,
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "no minus sign for a closed book"
+  }
+ },
+ "stretch": {
+  "what": "Number of histories of one account with n meetings and no entry on record in between: every order of the meetings, and every way in which one middle at a time is passed, (2n - 2)! / (n - 1)!.",
+  "histories": {
+   "n_1": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "n_2": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "n_3": {
+    "value": 12,
+    "exact": "12",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "n_4": {
+    "value": 120,
+    "exact": "120",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "n_5": {
+    "value": 1680,
+    "exact": "1680",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  }
+ },
+ "measured": {
+  "what": "Results of laboratories that the paper quotes. Nothing is computed from them but the distance of the first one from 1 in units of its error.",
+  "lep_two_quanta": {
+   "what": "electron and positron to two quanta, four experiments: measured rate over the textbook's",
+   "ratio": {
+    "value": 0.982,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0612034, table 2.1"
+   },
+   "error": {
+    "value": 0.01,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "note": "statistics and instruments; the source gives about one percent more for the theory, which is not in it",
+    "source": "arXiv:hep-ex/0612034, table 2.1"
+   },
+   "errors_from_one": {
+    "value": 1.8000000000000016,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "(1 - ratio) / error"
+   }
+  },
+  "jade_asymmetry": {
+   "what": "electron and positron to a muon pair, forward less backward, in percent, corrected for radiation",
+   "percent": {
+    "value": -11.8,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "JADE, Phys. Lett. B 108, 140 (1982)"
+   },
+   "error": {
+    "value": 3.8,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "JADE, Phys. Lett. B 108, 140 (1982)"
+   },
+   "energy_GeV": {
+    "value": 33.5,
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "JADE, Phys. Lett. B 108, 140 (1982)"
+   }
+  },
+  "left_right_electrons": {
+   "what": "electrons of one hand less electrons of the other, scattered on electrons, in parts in a billion",
+   "per_billion": {
+    "value": -131,
+    "exact": "-131",
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0504049 (Phys. Rev. Lett. 95, 081601)"
+   },
+   "statistics": {
+    "value": 14,
+    "exact": "14",
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0504049 (Phys. Rev. Lett. 95, 081601)"
+   },
+   "instrument": {
+    "value": 10,
+    "exact": "10",
+    "tag": "[Model input]",
+    "tol": 1e-12,
+    "source": "arXiv:hep-ex/0504049 (Phys. Rev. Lett. 95, 081601)"
+   }
+  }
+ },
+ "rivals": {
+  "cost_factor": {
+   "what": "A rival with phi(J) = 1 + J/3 behind the two areas in front of an exchange. It passes frames and units, because the cost has no unit and is the same in every frame. It is kept out by the premise that the front factor sees the two starting entries and nothing else. The premise can be tested: the two instruments on one beam do not allow this rival.",
+   "phi": {
+    "text": "1 + J/3",
+    "tag": "[Model input]"
+   },
+   "ratio": {
+    "value": 2.56,
+    "exact": "64/25",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "chance at cost 1 over chance at cost 2"
+   },
+   "laboratory_ratio": {
+    "value": 0.64,
+    "exact": "16/25",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "chance at cost -1 over chance at cost 2, as at a right angle"
+   },
+   "asymmetry_90": {
+    "value": -0.12280701754385964,
+    "exact": "-7/57",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "errors_from_laboratory": {
+    "value": 17.67258720422395,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  }
+ }
+}

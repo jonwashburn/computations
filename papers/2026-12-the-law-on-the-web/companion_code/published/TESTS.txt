@@ -1,0 +1,1109 @@
+Tests of the Web Law calculator
+For every test the line EXPECTED is written to this file first. After that the programs are called, and then the line GOT is written.
+Where the line GOT ends in '(arithmetic)' no program is called: it only puts together inputs and numbers that were computed for lines above.
+The words in brackets say where the expected value comes from:
+  by hand       worked out on paper from the formulas
+  textbook      standard massless quantum electrodynamics, by a route that does not use the law
+  published     printed in a paper, or worked out from numbers printed there
+  second route  worked out in this run by a second route
+  other program found before by a separate program that is not part of this package; the number stands in build_fixtures.py
+  must fail     a wrong rule, put in on purpose; it has to miss
+
+1. One act and one exchange
+---------------------------
+1.01  area of (1, 2) and (3, 5)
+      EXPECTED  -1   exactly   [by hand]
+      GOT       -1
+      PASS
+1.02  area of an entry with itself
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.03  act of strength 3 from (1, 0) to (5, 7)
+      EXPECTED  3/7   exactly   [by hand]
+      GOT       3/7
+      PASS
+1.04  turn [['3/5', '4/5'], ['-4/5', '3/5']]: matrix, cost J, price, weight 1/(b c), chance 4/J^2
+      EXPECTED  (-32/25, 0, -25/16, 625/256)   exactly   [by hand]
+      GOT       (-32/25, 0, -25/16, 625/256)
+      PASS
+1.05  turn: weight x det x J = 2 g1 g2, with g1 = 3, g2 = -2
+      EXPECTED  -12   exactly   [by hand]
+      GOT       -12
+      PASS
+1.06  boost [['5/4', '3/4'], ['3/4', '5/4']]: matrix, cost J, price, weight 1/(b c), chance 4/J^2
+      EXPECTED  (9/8, 9/8, 16/9, 256/81)   exactly   [by hand]
+      GOT       (9/8, 9/8, 16/9, 256/81)
+      PASS
+1.07  boost: weight x det x J = 2 g1 g2, with g1 = 3, g2 = -2
+      EXPECTED  -12   exactly   [by hand]
+      GOT       -12
+      PASS
+1.08  trade [['3/4', '5/4'], ['5/4', '3/4']]: matrix, cost J, price, weight 1/(b c), chance 4/J^2
+      EXPECTED  (-25/8, 9/8, 16/25, 256/625)   exactly   [by hand]
+      GOT       (-25/8, 9/8, 16/25, 256/625)
+      PASS
+1.09  trade: weight x det x J = 2 g1 g2, with g1 = 3, g2 = -2
+      EXPECTED  -12   exactly   [by hand]
+      GOT       -12
+      PASS
+1.10  boost of price 9/8: rapidity r = 2 ln 2
+      EXPECTED  1.38629436112   within 1e-14   [by hand]
+      GOT       1.38629436112
+      PASS
+1.11  its deflection 2 arctan(sinh(r/2)) = 2 arctan(3/4)
+      EXPECTED  1.28700221759   within 1e-14   [by hand]
+      GOT       1.28700221759
+      PASS
+1.12  another frame (a complex matrix with determinant 1): cost and weight stay
+      EXPECTED  (9/8, 16/9)   exactly   [by hand]
+      GOT       (9/8, 16/9)
+      PASS
+1.13  other own units of all four entries: the cost stays
+      EXPECTED  9/8   exactly   [by hand]
+      GOT       9/8
+      PASS
+1.14  turn at 60 degrees: cost from the four entries
+      EXPECTED  -1/2   within 1e-12   [textbook]
+      GOT       -0.5
+      PASS
+1.15        and by the short formula
+      EXPECTED  -1/2   within 1e-12   [by hand]
+      GOT       -0.5
+      PASS
+1.16        price from the four entries
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -2.22044604925e-16
+      PASS
+1.17  boost at 60 degrees: cost from the four entries
+      EXPECTED  2/3   within 1e-12   [textbook]
+      GOT       0.666666666667
+      PASS
+1.18        and by the short formula
+      EXPECTED  2/3   within 1e-12   [by hand]
+      GOT       0.666666666667
+      PASS
+1.19        price from the four entries
+      EXPECTED  2/3   within 1e-12   [by hand]
+      GOT       0.666666666667
+      PASS
+1.20  trade at 60 degrees: cost from the four entries
+      EXPECTED  -8/3   within 1e-12   [textbook]
+      GOT       -2.66666666667
+      PASS
+1.21        and by the short formula
+      EXPECTED  -8/3   within 1e-12   [by hand]
+      GOT       -2.66666666667
+      PASS
+1.22        price from the four entries
+      EXPECTED  2/3   within 1e-12   [by hand]
+      GOT       0.666666666667
+      PASS
+1.23  turn at 90 degrees: cost from the four entries
+      EXPECTED  -1   within 1e-12   [textbook]
+      GOT       -1
+      PASS
+1.24        and by the short formula
+      EXPECTED  -1   within 1e-12   [by hand]
+      GOT       -1
+      PASS
+1.25        price from the four entries
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       0
+      PASS
+1.26  boost at 90 degrees: cost from the four entries
+      EXPECTED  2   within 1e-12   [textbook]
+      GOT       2
+      PASS
+1.27        and by the short formula
+      EXPECTED  2   within 1e-12   [by hand]
+      GOT       2
+      PASS
+1.28        price from the four entries
+      EXPECTED  2   within 1e-12   [by hand]
+      GOT       2
+      PASS
+1.29  trade at 90 degrees: cost from the four entries
+      EXPECTED  -4   within 1e-12   [textbook]
+      GOT       -4
+      PASS
+1.30        and by the short formula
+      EXPECTED  -4   within 1e-12   [by hand]
+      GOT       -4
+      PASS
+1.31        price from the four entries
+      EXPECTED  2   within 1e-12   [by hand]
+      GOT       2
+      PASS
+1.32  turn at 120 degrees: cost from the four entries
+      EXPECTED  -3/2   within 1e-12   [textbook]
+      GOT       -1.5
+      PASS
+1.33        and by the short formula
+      EXPECTED  -3/2   within 1e-12   [by hand]
+      GOT       -1.5
+      PASS
+1.34        price from the four entries
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -1.11022302463e-16
+      PASS
+1.35  boost at 120 degrees: cost from the four entries
+      EXPECTED  6   within 1e-12   [textbook]
+      GOT       6
+      PASS
+1.36        and by the short formula
+      EXPECTED  6   within 1e-12   [by hand]
+      GOT       6
+      PASS
+1.37        price from the four entries
+      EXPECTED  6   within 1e-12   [by hand]
+      GOT       6
+      PASS
+1.38  trade at 120 degrees: cost from the four entries
+      EXPECTED  -8   within 1e-12   [textbook]
+      GOT       -8
+      PASS
+1.39        and by the short formula
+      EXPECTED  -8   within 1e-12   [by hand]
+      GOT       -8
+      PASS
+1.40        price from the four entries
+      EXPECTED  6   within 1e-12   [by hand]
+      GOT       6
+      PASS
+1.41  cost = 2t/s (turn), 2t/u (boost), 2s/u (trade), 900 random events with own phases
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       1.5e-12
+      PASS
+1.42  500 random turns: cost in the range -2 < J < 0, price 0
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+1.43  500 random boosts: cost in the range J >= 0, price J
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+1.44  500 random trades: cost in the range J <= -2, price -J - 2
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+1.45  boost of cost 1/4: angle in degrees and speed (light = 1)
+      EXPECTED  (38.942441269, 0.6)   within 1e-12   [by hand]
+      GOT       (38.942441269, 0.6)
+      PASS
+1.46  boost of cost 1/2: angle in degrees and speed (light = 1)
+      EXPECTED  (53.1301023542, 0.7453559925)   within 1e-12   [by hand]
+      GOT       (53.1301023542, 0.7453559925)
+      PASS
+1.47  boost of cost 1: angle in degrees and speed (light = 1)
+      EXPECTED  (70.5287793655, 0.866025403784)   within 1e-12   [by hand]
+      GOT       (70.5287793655, 0.866025403784)
+      PASS
+1.48  boost of cost 2: angle in degrees and speed (light = 1)
+      EXPECTED  (90, 0.942809041582)   within 1e-12   [by hand]
+      GOT       (90, 0.942809041582)
+      PASS
+1.49  boost of cost 4: angle in degrees and speed (light = 1)
+      EXPECTED  (109.471220634, 0.979795897113)   within 1e-12   [by hand]
+      GOT       (109.471220634, 0.979795897113)
+      PASS
+1.50  boost of cost 8: angle in degrees and speed (light = 1)
+      EXPECTED  (126.869897646, 0.99380799)   within 1e-12   [by hand]
+      GOT       (126.869897646, 0.99380799)
+      PASS
+1.51  one share in 4 crosses, read by the clock: stays, crosses
+      EXPECTED  (3/4, 1/4)   within 1e-12   [by hand]
+      GOT       (0.75, 0.25)
+      PASS
+1.52        the same event read along the books
+      EXPECTED  (4/3, 1/3)   within 1e-12   [by hand]
+      GOT       (1.33333333333, 0.333333333333)
+      PASS
+1.53        price there
+      EXPECTED  2/3   within 1e-12   [by hand]
+      GOT       0.666666666667
+      PASS
+1.54        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -2.22044604925e-16
+      PASS
+1.55  one share in 5 crosses, read by the clock: stays, crosses
+      EXPECTED  (4/5, 1/5)   within 1e-12   [by hand]
+      GOT       (0.8, 0.2)
+      PASS
+1.56        the same event read along the books
+      EXPECTED  (5/4, 1/4)   within 1e-12   [by hand]
+      GOT       (1.25, 0.25)
+      PASS
+1.57        price there
+      EXPECTED  1/2   within 1e-12   [by hand]
+      GOT       0.5
+      PASS
+1.58        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -2.22044604925e-16
+      PASS
+1.59  one share in 9 crosses, read by the clock: stays, crosses
+      EXPECTED  (8/9, 1/9)   within 1e-12   [by hand]
+      GOT       (0.888888888889, 0.111111111111)
+      PASS
+1.60        the same event read along the books
+      EXPECTED  (9/8, 1/8)   within 1e-12   [by hand]
+      GOT       (1.125, 0.125)
+      PASS
+1.61        price there
+      EXPECTED  1/4   within 1e-12   [by hand]
+      GOT       0.25
+      PASS
+1.62        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       0
+      PASS
+1.63  one share in 16 crosses, read by the clock: stays, crosses
+      EXPECTED  (15/16, 1/16)   within 1e-12   [by hand]
+      GOT       (0.9375, 0.0625)
+      PASS
+1.64        the same event read along the books
+      EXPECTED  (16/15, 1/15)   within 1e-12   [by hand]
+      GOT       (1.06666666667, 0.0666666666667)
+      PASS
+1.65        price there
+      EXPECTED  2/15   within 1e-12   [by hand]
+      GOT       0.133333333333
+      PASS
+1.66        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       2.22044604925e-16
+      PASS
+1.67  one share in 25 crosses, read by the clock: stays, crosses
+      EXPECTED  (24/25, 1/25)   within 1e-12   [by hand]
+      GOT       (0.96, 0.04)
+      PASS
+1.68        the same event read along the books
+      EXPECTED  (25/24, 1/24)   within 1e-12   [by hand]
+      GOT       (1.04166666667, 0.0416666666667)
+      PASS
+1.69        price there
+      EXPECTED  1/12   within 1e-12   [by hand]
+      GOT       0.0833333333333
+      PASS
+1.70        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -2.22044604925e-16
+      PASS
+1.71  one share in 49 crosses, read by the clock: stays, crosses
+      EXPECTED  (48/49, 1/49)   within 1e-12   [by hand]
+      GOT       (0.979591836735, 0.0204081632653)
+      PASS
+1.72        the same event read along the books
+      EXPECTED  (49/48, 1/48)   within 1e-12   [by hand]
+      GOT       (1.02083333333, 0.0208333333333)
+      PASS
+1.73        price there
+      EXPECTED  1/24   within 1e-12   [by hand]
+      GOT       0.0416666666667
+      PASS
+1.74        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -2.22044604925e-16
+      PASS
+1.75  one share in 81 crosses, read by the clock: stays, crosses
+      EXPECTED  (80/81, 1/81)   within 1e-12   [by hand]
+      GOT       (0.987654320988, 0.0123456790123)
+      PASS
+1.76        the same event read along the books
+      EXPECTED  (81/80, 1/80)   within 1e-12   [by hand]
+      GOT       (1.0125, 0.0125)
+      PASS
+1.77        price there
+      EXPECTED  1/40   within 1e-12   [by hand]
+      GOT       0.025
+      PASS
+1.78        price by the clock
+      EXPECTED  0   within 1e-12   [by hand]
+      GOT       -2.22044604925e-16
+      PASS
+1.79  one share in nine: speed 3/5, light rises by the factor 2
+      EXPECTED  (0.6, 2)   within 1e-12   [by hand]
+      GOT       (0.6, 2)
+      PASS
+1.80  cost 1/4 against cost 1/2: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.81  cost 1/2 against cost 1: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.82  cost 1 against cost 2: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.83  cost 2 against cost 4: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.84  cost 4 against cost 8: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.85  cost -1/4 against cost -1/2: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.86  cost -1/2 against cost -1: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.87  cost -5/2 against cost -5: as often as
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+1.88  200 random turns: one photon in Dirac matrices = 2 x (1) x the exchange by its acts
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       6.2e-15
+      PASS
+1.89  200 random boosts: one photon in Dirac matrices = 2 x (-1) x the exchange by its acts
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       2.4e-14
+      PASS
+1.90  200 random trades: one photon in Dirac matrices = 2 x (-1) x the exchange by its acts
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       6.2e-14
+      PASS
+
+2. Two polarized electrons
+--------------------------
+2.01  the exact right-angle event is a turn of cost -1 and price 0
+      EXPECTED  (-1, 0)   exactly   [by hand]
+      GOT       (-1, 0)
+      PASS
+2.02  90 degrees, the law: rate for equal hands, for opposite hands
+      EXPECTED  (16, 2)   exactly   [textbook]
+      GOT       (16, 2)
+      PASS
+2.03        asymmetry
+      EXPECTED  -7/9   exactly   [textbook]
+      GOT       -7/9   (arithmetic)
+      PASS
+2.04        equal hands happen this many times as often as opposite hands
+      EXPECTED  8   exactly   [by hand]
+      GOT       8   (arithmetic)
+      PASS
+2.05  90 degrees, the two areas in front left out: rate for equal hands, for opposite hands
+      EXPECTED  (16, 8)   exactly   [by hand]
+      GOT       (16, 8)
+      PASS
+2.06        asymmetry
+      EXPECTED  -1/3   exactly   [by hand]
+      GOT       -1/3   (arithmetic)
+      PASS
+2.07        equal hands happen this many times as often as opposite hands
+      EXPECTED  2   exactly   [by hand]
+      GOT       2   (arithmetic)
+      PASS
+2.08  90 degrees, a plus sign between the two readings: rate for equal hands, for opposite hands
+      EXPECTED  (0, 2)   exactly   [by hand]
+      GOT       (0, 2)
+      PASS
+2.09        asymmetry
+      EXPECTED  1   exactly   [by hand]
+      GOT       1   (arithmetic)
+      PASS
+2.10  90 degrees, the two chances added: rate for equal hands, for opposite hands
+      EXPECTED  (8, 2)   exactly   [by hand]
+      GOT       (8, 2)
+      PASS
+2.11        asymmetry
+      EXPECTED  -3/5   exactly   [by hand]
+      GOT       -3/5   (arithmetic)
+      PASS
+2.12  75 degrees: law, plus sign, chances added
+      EXPECTED  (-0.70096755, 0.448184, -0.504293)   within 1e-09   [other program]
+      GOT       (-0.70096755, 0.448184, -0.504293)
+      PASS
+2.13  60 degrees: law, plus sign, chances added
+      EXPECTED  (-0.5147929, 0.123288, -0.322314)   within 1e-09   [other program]
+      GOT       (-0.5147929, 0.123288, -0.322314)
+      PASS
+2.14  45 degrees: law, plus sign, chances added
+      EXPECTED  (-0.30612245, 0.030303, -0.170732)   within 1e-09   [other program]
+      GOT       (-0.30612245, 0.030303, -0.170732)
+      PASS
+2.15  60 degrees, front left out: -(1 - c^2)/(3 + c^2)
+      EXPECTED  -3/13   within 1e-12   [by hand]
+      GOT       -0.230769230769
+      PASS
+2.16  45 degrees, front left out: -(1 - c^2)/(3 + c^2)
+      EXPECTED  -1/7   within 1e-12   [by hand]
+      GOT       -0.142857142857
+      PASS
+2.17  the law, 5 to 175 degrees: rates from the acts against the closed formula
+      EXPECTED  at most 1e-12   [by hand]
+      GOT       6.1e-16
+      PASS
+2.18  the two areas in front left out, 5 to 175 degrees: rates from the acts against the closed formula
+      EXPECTED  at most 1e-12   [by hand]
+      GOT       1.7e-16
+      PASS
+2.19  a plus sign between the two readings, 5 to 175 degrees: rates from the acts against the closed formula
+      EXPECTED  at most 1e-12   [by hand]
+      GOT       5.6e-16
+      PASS
+2.20  both rates against Dirac matrices, 100 random angles, energies and own phases
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       5.8e-15
+      PASS
+2.21  size of the asymmetry that two instruments on one beam give: 7/9 x 86.00/87.44
+      EXPECTED  0.765   within 1e-12   [published]
+      GOT       0.765   (arithmetic)
+      PASS
+2.22        its uncertainty, the two relative ones added in quadrature
+      EXPECTED  0.0097   within 1e-12   [published]
+      GOT       0.0097   (arithmetic)
+      PASS
+2.23        distance to 7/9 and to 1/3, in units of that uncertainty
+      EXPECTED  (1.3, 44.3)   within 0.011   [by hand]
+      GOT       (1.3, 44.3)   (arithmetic)
+      PASS
+2.24  at a right angle, costs: equal hands (both readings), opposite hands (both ways)
+      EXPECTED  (-1, -1, 2, 2)   exactly   [by hand]
+      GOT       (-1, -1, 2, 2)
+      PASS
+2.25  chance at cost 1 over chance at cost 2
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+2.26        two readings that add up against two ways that are told apart: asymmetry (1 - 2R)/(1 + 2R)
+      EXPECTED  -7/9   exactly   [by hand]
+      GOT       -7/9   (arithmetic)
+      PASS
+2.27        so the two instruments give for that ratio, and its uncertainty
+      EXPECTED  (3.75, 0.18)   within 1e-12   [by hand]
+      GOT       (3.75, 0.18)   (arithmetic)
+      PASS
+2.28        distance to 4 in units of that uncertainty; front left out would give the ratio 1
+      EXPECTED  (1.4, 1)   within 1e-09   [by hand]
+      GOT       (1.4, 1)   (arithmetic)
+      PASS
+
+3. What breaks when a premise is dropped
+----------------------------------------
+3.01  four accounts, three exchanges on record: costs of the turn, the boost and the trade
+      EXPECTED  (-32/25, 9/8, -25/8)   exactly   [by hand]
+      GOT       (-32/25, 9/8, -25/8)
+      PASS
+3.02  each of the three totals is the same before and after, with the entries in credit and in debt
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+3.03  the law, 64 ways to say who read which entry: different weights
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.04  an act that weighs (1 + x/2) / <l, n>, x = <l, r><r, n> / <l, n>, the same 64 ways: different weights
+      EXPECTED  64   exactly   [must fail]
+      GOT       64
+      PASS
+3.05        largest chance over smallest chance
+      EXPECTED  a miss of at least 100000   [must fail]
+      GOT       114375
+      PASS
+3.06  x is the same in every frame and in every own unit of l and n, so these alone allow any function of x
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+3.07  an entry between two exchanges in the unit 1: chance with the law, over the chance in the unit 1
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.08        with the front factors left out: 1/|unit|^4
+      EXPECTED  1   exactly   [must fail]
+      GOT       1
+      PASS
+3.09  an entry between two exchanges in the unit 2: chance with the law, over the chance in the unit 1
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.10        with the front factors left out: 1/|unit|^4
+      EXPECTED  1/16   exactly   [must fail]
+      GOT       1/16
+      PASS
+3.11  an entry between two exchanges in the unit 2 + 1 i: chance with the law, over the chance in the unit 1
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.12        with the front factors left out: 1/|unit|^4
+      EXPECTED  1/25   exactly   [must fail]
+      GOT       1/25
+      PASS
+3.13  an entry between two exchanges in the unit 0 + 3 i: chance with the law, over the chance in the unit 1
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.14        with the front factors left out: 1/|unit|^4
+      EXPECTED  1/81   exactly   [must fail]
+      GOT       1/81
+      PASS
+3.15  an entry between two exchanges in the unit 1/2: chance with the law, over the chance in the unit 1
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.16        with the front factors left out: 1/|unit|^4
+      EXPECTED  16   exactly   [must fail]
+      GOT       16
+      PASS
+3.17  an entry between two exchanges in the unit 3/5 + 4/5 i: chance with the law, over the chance in the unit 1
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+3.18        with the front factors left out: 1/|unit|^4
+      EXPECTED  1   exactly   [must fail]
+      GOT       1
+      PASS
+3.19  one account meets three partners in turn: totals balance
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+3.20  the histories at t = -2, -22, -8, 0, 1, 5, 1/2 leave exactly this record
+      EXPECTED  (yes, yes, yes, yes, yes, yes, yes)   exactly   [by hand]
+      GOT       (yes, yes, yes, yes, yes, yes, yes)
+      PASS
+3.21  order 1, 2, 3: weights of {w, y} and {x, w}, straight from the amounts
+      EXPECTED  (-1/240, -1/35)   exactly   [other program]
+      GOT       (-1/240, -1/35)
+      PASS
+3.22  order 1, 2, 3: weights of the two histories {x, y}
+      EXPECTED  (-1/32, -1/672)   exactly   [other program]
+      GOT       (-1/32, -1/672)
+      PASS
+3.23  either pair adds to
+      EXPECTED  -11/336   exactly   [by hand]
+      GOT       -11/336
+      PASS
+3.24        the other pair
+      EXPECTED  -11/336   exactly   [second route]
+      GOT       -11/336
+      PASS
+3.25  on the curve the weight per t is (t+6)^2 / (32 (t+2)(t+8)(t+22)); its residues at t = -2, -22, -8 and at infinity, with their signs
+      EXPECTED  (1/240, 1/35, -1/672, -1/32)   exactly   [by hand]
+      GOT       (1/240, 1/35, -1/672, -1/32)
+      PASS
+3.26        the four add to
+      EXPECTED  0   exactly   [by hand]
+      GOT       0   (arithmetic)
+      PASS
+3.27        the same four from the calculator's curve close by (10^-9 away, and at t = 10^9), largest miss
+      EXPECTED  at most 1e-08   [second route]
+      GOT       6.2e-10
+      PASS
+3.28        the weights of {w, y}, {x, w} are minus the first two residues, those of the two {x, y} plus the last two
+      EXPECTED  (-1/240, -1/35, -1/672, -1/32)   exactly   [second route]
+      GOT       (-1/240, -1/35, -1/672, -1/32)
+      PASS
+3.29  orders, of all six, in which the two rules give different sums
+      EXPECTED  0   exactly   [second route]
+      GOT       0
+      PASS
+3.30  all six orders, the law's rule: 12 histories
+      EXPECTED  -251/13440   exactly   [other program]
+      GOT       -251/13440
+      PASS
+3.31        the same, order by order from the amounts
+      EXPECTED  -251/13440   exactly   [second route]
+      GOT       -251/13440
+      PASS
+3.32  the diagrams in Dirac matrices = 2^3 x that
+      EXPECTED  -251/1680   exactly   [textbook]
+      GOT       -251/1680
+      PASS
+3.33  all four histories in every order, added
+      EXPECTED  -251/6720   exactly   [must fail]
+      GOT       -251/6720
+      PASS
+3.34        this many times the diagrams
+      EXPECTED  2   exactly   [must fail]
+      GOT       2
+      PASS
+3.35  amounts x, y, w of the history at t = -2
+      EXPECTED  (0, 5/2, 3)   exactly   [by hand]
+      GOT       (0, 5/2, 3)
+      PASS
+3.36  amounts x, y, w of the history at t = -22
+      EXPECTED  (-5/3, 0, 1/2)   exactly   [by hand]
+      GOT       (-5/3, 0, 1/2)
+      PASS
+3.37  amounts x, y, w of the history at t = -8
+      EXPECTED  (3, 1, 0)   exactly   [by hand]
+      GOT       (3, 1, 0)
+      PASS
+3.38        and far out on the curve (t = 10^12)
+      EXPECTED  (-1, -1, 0)   within 1e-10   [by hand]
+      GOT       (-0.999999999992, -1.00000000003, -1.60000000001e-11)
+      PASS
+
+4. Two worked records with a loop
+---------------------------------
+4.01  two accounts exchange twice, nobody recorded the entry in between: the record balances
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+4.02  book of account 1 (1 | 2), book of account 2 (1 | 2): weight, and can it be written in one order
+      EXPECTED  (-1/24, yes)   exactly   [other program]
+      GOT       (-1/24, yes)
+      PASS
+4.03  book of account 1 (1 | 2), book of account 2 (2 | 1): weight, and can it be written in one order
+      EXPECTED  (0, no)   exactly   [other program]
+      GOT       (0, no)
+      PASS
+4.04  book of account 1 (2 | 1), book of account 2 (1 | 2): weight, and can it be written in one order
+      EXPECTED  (-1/32, no)   exactly   [other program]
+      GOT       (-1/32, no)
+      PASS
+4.05  book of account 1 (2 | 1), book of account 2 (2 | 1): weight, and can it be written in one order
+      EXPECTED  (1/6, yes)   exactly   [other program]
+      GOT       (1/6, yes)
+      PASS
+4.06        histories in all
+      EXPECTED  4   exactly   [by hand]
+      GOT       4
+      PASS
+4.07  the four add to
+      EXPECTED  3/32   exactly   [by hand]
+      GOT       3/32
+      PASS
+4.08  the two diagrams (box and crossed box) in Dirac matrices = 2^2 x that
+      EXPECTED  3/8   exactly   [textbook]
+      GOT       3/8
+      PASS
+4.09        the four, if every middle weighed 1/|det P| in place of 1/det P
+      EXPECTED  -17/96   exactly   [must fail]
+      GOT       -17/96
+      PASS
+4.10  the same shape, account 1 reads a quantum, account 2 leaves one standing: the record balances
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+4.11  histories
+      EXPECTED  144   exactly   [by hand]
+      GOT       144
+      PASS
+4.12        that weigh nothing, in one order, crossed
+      EXPECTED  (108, 18, 18)   exactly   [other program]
+      GOT       (108, 18, 18)
+      PASS
+4.13  sum of the 18 in one order
+      EXPECTED  -3257/30184   exactly   [other program]
+      GOT       -3257/30184
+      PASS
+4.14  sum of the 18 crossed ones (it is not zero)
+      EXPECTED  569/7546   exactly   [other program]
+      GOT       569/7546
+      PASS
+4.15  all of them
+      EXPECTED  -981/30184   exactly   [other program]
+      GOT       -981/30184
+      PASS
+4.16  the 36 diagrams in Dirac matrices = 2^2 x that
+      EXPECTED  -981/7546   exactly   [textbook]
+      GOT       -981/7546
+      PASS
+4.17  without the crossed ones the sum misses the diagrams, relative miss
+      EXPECTED  a miss of at least 1   [must fail]
+      GOT       2.32008
+      PASS
+4.18  sorted, the 36 with a weight fill 6 rows by 6 columns, in four blocks of 3 by 3: in order, crossed; crossed, in order
+      EXPECTED  yes   exactly   [other program]
+      GOT       yes
+      PASS
+
+5. Light of one hand: the short formula
+---------------------------------------
+5.01  one charge reads a quantum and leaves one standing: <l,k><k,l> g^2 / (<l,q><q,n>), with (1,0), (0,1), (1,1), (2,5)
+      EXPECTED  -1/3   exactly   [by hand]
+      GOT       -1/3
+      PASS
+5.02  1 charge, 1 quanta left standing, 40 random events: diagrams, sum over histories and short formula agree
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       1.1e-13
+      PASS
+5.03  1 charge, 2 quanta left standing, 40 random events: diagrams, sum over histories and short formula agree
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       2.6e-12
+      PASS
+5.04  1 charge, 3 quanta left standing, 40 random events: diagrams, sum over histories and short formula agree
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       7.7e-12
+      PASS
+5.05  2 charges, 1 quanta left standing, 40 random events: diagrams, sum over histories and short formula agree
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       2.5e-13
+      PASS
+5.06  2 charges, 2 quanta left standing, 40 random events: diagrams, sum over histories and short formula agree
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       2.8e-13
+      PASS
+5.07  2 charges, 3 quanta left standing, 40 random events: diagrams, sum over histories and short formula agree
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       9.5e-12
+      PASS
+5.08  the lit loop's diagrams with six other choices of the polarization vectors: different answers
+      EXPECTED  1   exactly   [textbook]
+      GOT       1
+      PASS
+5.09        and with (g - x q q / q^2) / q^2 for the photon, x = 3/7
+      EXPECTED  3/8   exactly   [textbook]
+      GOT       3/8
+      PASS
+
+6. Random webs: every history against every diagram
+---------------------------------------------------
+6.01  the matrices themselves: anticommutators of the Dirac matrices
+      EXPECTED  at most 0   [textbook]
+      GOT       0
+      PASS
+6.02  the matrices themselves: Dirac equation
+      EXPECTED  at most 1e-13   [textbook]
+      GOT       1.8e-15
+      PASS
+6.03  the matrices themselves: hands (gamma5)
+      EXPECTED  at most 1e-13   [textbook]
+      GOT       0
+      PASS
+6.04  the matrices themselves: sum over hands of u u-bar
+      EXPECTED  at most 1e-13   [textbook]
+      GOT       1.8e-15
+      PASS
+6.05  the matrices themselves: rate, all hands: electron on muon
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       1.1e-15
+      PASS
+6.06  the matrices themselves: rate, all hands: pair to another pair
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       8.9e-16
+      PASS
+6.07  the matrices themselves: rate, all hands: electron and positron
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       8.9e-16
+      PASS
+6.08  the matrices themselves: rate, all hands: light on an electron
+      EXPECTED  at most 1e-11   [textbook]
+      GOT       1.4e-15
+      PASS
+6.09  a line's diagrams from a table over subsets, against writing out every order
+      EXPECTED  at most 1e-09   [second route]
+      GOT       5e-16
+      PASS
+6.10  500 random webs in exact numbers: sum over histories x 2^(exchanges) equal to all diagrams in
+      EXPECTED  500   exactly   [textbook]
+      GOT       500
+      PASS
+6.11        largest real or imaginary part of a difference, in exact numbers
+      EXPECTED  0   exactly   [textbook]
+      GOT       0   (arithmetic)
+      PASS
+6.12        of these with a loop at least 100, with loop and light at least 50, zero on both sides fewer than 25
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes   (arithmetic)
+      PASS
+6.13  1000 random webs, the entries on record with light-like real momenta that add up, credits and debts, pairs used up and made, own phases, light of both hands: worst relative miss where |sum of the diagrams| > 1e-09
+      EXPECTED  at most 1e-09   [textbook]
+      GOT       1.4e-11
+      PASS
+6.14        median of the misses
+      EXPECTED  at most 1e-12   [textbook]
+      GOT       6.2e-15   (arithmetic)
+      PASS
+6.15        webs with |sum of the diagrams| of at most 1e-09: as many as there are webs of one account without an exchange whose quanta are all read on the same side of the books
+      EXPECTED  67   exactly   [textbook]
+      GOT       67   (arithmetic)
+      PASS
+6.16        they are the same webs, and the same as those in which every history has a factor zero
+      EXPECTED  (yes, yes)   exactly   [by hand]
+      GOT       (yes, yes)   (arithmetic)
+      PASS
+6.17        in these the sum over histories is exactly zero in
+      EXPECTED  67   exactly   [by hand]
+      GOT       67   (arithmetic)
+      PASS
+6.18        and the diagrams add to zero up to rounding: largest size of the difference (not a relative miss)
+      EXPECTED  at most 1e-12   [textbook]
+      GOT       5.5e-14   (arithmetic)
+      PASS
+6.19        they cancel and do not vanish one by one: in each of these webs the largest single diagram is above 0.01
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+6.20  wrong rule on the same 933 webs: the two areas in front of an exchange left out; agrees with the diagrams on
+      EXPECTED  at most 622, never all   [must fail]
+      GOT       142
+      PASS
+6.21  wrong rule on the same 933 webs: the front factor taken as a size, |<u, v>|^2; agrees with the diagrams on
+      EXPECTED  at most 622, never all   [must fail]
+      GOT       142
+      PASS
+6.22  wrong rule on the same 933 webs: an act beside a passing posting weighs with the finished entry; agrees with the diagrams on
+      EXPECTED  at most 622, never all   [must fail]
+      GOT       162
+      PASS
+6.23  wrong rule on the same 933 webs: strength of an account in debt with the wrong sign; agrees with the diagrams on
+      EXPECTED  at most 622, never all   [must fail]
+      GOT       520
+      PASS
+6.24        where a wrong rule agrees (a miss under 1e-06), its largest miss; so the counts are the same with the limit of the law's own misses
+      EXPECTED  at most 1e-09   [second route]
+      GOT       1.2e-11   (arithmetic)
+      PASS
+6.25        where it does not agree, its smallest miss
+      EXPECTED  a miss of at least 0.001   [must fail]
+      GOT       0.00267652   (arithmetic)
+      PASS
+
+7. The second road: what light has to count
+-------------------------------------------
+7.01  right angle, energy x 1, s = 1: chance with a count of 2, with a count of 4
+      EXPECTED  (4, 4)   within 1e-12   [by hand]
+      GOT       (4, 4)
+      PASS
+7.02  right angle, energy x 2, s = 4: chance with a count of 2, with a count of 4
+      EXPECTED  (4, 64)   within 1e-12   [by hand]
+      GOT       (4, 64)
+      PASS
+7.03  right angle, energy x 3, s = 9: chance with a count of 2, with a count of 4
+      EXPECTED  (4, 324)   within 1e-12   [by hand]
+      GOT       (4, 324)
+      PASS
+7.04  right angle, energy x 4, s = 16: chance with a count of 2, with a count of 4
+      EXPECTED  (4, 1024)   within 1e-12   [by hand]
+      GOT       (4, 1024)
+      PASS
+7.05  count 4 over count 2 is minus the determinant of the total of both accounts: energy 0.75 each, so -(1.5)^2
+      EXPECTED  -2.25   within 1e-12   [by hand]
+      GOT       -2.25
+      PASS
+7.06  an exchange times the determinant of the total that passes = <l, p><n1~, n2~>, 30 exact records
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.07  count 2: where the quantum can stand between the two, the exchange holds the two acts with it and the factor (-s)^0; 30 exact records
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.08  count 4: where the quantum can stand between the two, the exchange holds the two acts with it and the factor (-s)^1; 30 exact records
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.09  count 6: where the quantum can stand between the two, the exchange holds the two acts with it and the factor (-s)^2; 30 exact records
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.10  count 2: the act's weight in another own unit z = 2 + i of the quantum, over the old one = z^2
+      EXPECTED  3 + 4 i   exactly   [by hand]
+      GOT       3 + 4 i
+      PASS
+7.11  count 4: the act's weight in another own unit z = 2 + i of the quantum, over the old one = z^4
+      EXPECTED  -7 + 24 i   exactly   [by hand]
+      GOT       -7 + 24 i
+      PASS
+7.12  count 6: the act's weight in another own unit z = 2 + i of the quantum, over the old one = z^6
+      EXPECTED  -117 + 44 i   exactly   [by hand]
+      GOT       -117 + 44 i
+      PASS
+7.13  count 2: the chance goes with this power of the energy
+      EXPECTED  0   within 1e-09   [by hand]
+      GOT       0   (arithmetic)
+      PASS
+7.14  count 4: the chance goes with this power of the energy
+      EXPECTED  4   within 1e-09   [by hand]
+      GOT       4   (arithmetic)
+      PASS
+7.15  one graviton between two massless Dirac lines, equal and opposite hands, 60 random events: over the exchange with a count of 4 it is -(1 + 3t/(4s)) = -(1 + 3J/8), s = det of the total of both accounts, t = square of what passes; worst relative miss
+      EXPECTED  at most 1e-10   [textbook]
+      GOT       1.8e-15
+      PASS
+7.16        at a right angle, without the common sign: equal hands, opposite hands
+      EXPECTED  (0.625, 1.75)   within 1e-12   [textbook]
+      GOT       (0.625, 1.75)
+      PASS
+7.17        at a small angle (0.001) the factor is 1: distance from it
+      EXPECTED  at most 1e-05   [textbook]
+      GOT       1.9e-07
+      PASS
+7.18  J f(J)/2 at J = 1/1000 (must be near 1), f at J = 1000 (must be near 0): the law
+      EXPECTED  (1, 1/500)   exactly   [by hand]
+      GOT       (1, 1/500)   (arithmetic)
+      PASS
+7.19        one over the squared cost: J f(J)/2 at J = 1/1000 is far from 1
+      EXPECTED  a miss of at least 100   [must fail]
+      GOT       1999   (arithmetic)
+      PASS
+7.20        an added constant: f at J = 1000 is far from 0
+      EXPECTED  a miss of at least 0.9   [must fail]
+      GOT       1.002   (arithmetic)
+      PASS
+7.21        a heavy quantum: f near J = 1
+      EXPECTED  a miss of at least 100000   [must fail]
+      GOT       2e+06   (arithmetic)
+      PASS
+
+8. Strength of a charge, and a pair that comes and goes
+-------------------------------------------------------
+8.01  g^2 for one unit of charge = alpha / (2 pi^3)
+      EXPECTED  0.000117675409   within 1e-08   [by hand]
+      GOT       0.00011767540875
+      PASS
+8.02  g for one unit of charge
+      EXPECTED  0.01084783   within 1e-06   [by hand]
+      GOT       0.0108478296792
+      PASS
+8.03        against g = sqrt(2) e / (2 pi)^2, e^2 = 4 pi alpha
+      EXPECTED  0.0108478296792   within 1e-14   [by hand]
+      GOT       0.0108478296792
+      PASS
+8.04  fraction by which g^2 grows per unit of ln(Q^2), from one account: (pi^2/3) g^2 = alpha / (6 pi)
+      EXPECTED  0.000387136577366   within 1e-14   [textbook]
+      GOT       0.000387136577366
+      PASS
+8.05  an electron is two accounts: alpha / (3 pi)
+      EXPECTED  0.000774273154732   within 1e-14   [textbook]
+      GOT       0.000774273154732
+      PASS
+8.06        in numbers
+      EXPECTED  0.00077427   within 1e-05   [by hand]
+      GOT       0.00077427
+      PASS
+8.07  a closed book beside a turn, by the acts, one half in credit and one half in debt, turned about the axis, against -2 e^2 (1 + c^2) / (Q^2 (Q^2 - 4 e^2 c^2))
+      EXPECTED  at most 1e-09   [second route]
+      GOT       3.8e-14
+      PASS
+8.08        the same beside a trade, against 2 e^2 (1 + c^2) / (Q^2 (Q^2 - 4 e^2))
+      EXPECTED  at most 1e-09   [second route]
+      GOT       1.7e-13
+      PASS
+8.09  share of the closed book S(U) at U = 2E/Q = 0.4
+      EXPECTED  -0.04406034   within 1e-08   [other program]
+      GOT       -0.04406034
+      PASS
+8.10  share of the closed book S(U) at U = 2E/Q = 0.9
+      EXPECTED  -1.50803972   within 1e-08   [other program]
+      GOT       -1.50803972
+      PASS
+8.11  share of the closed book S(U) at U = 2E/Q = 1.7
+      EXPECTED  -8.45753011   within 1e-08   [other program]
+      GOT       -8.45753011
+      PASS
+8.12  share of the closed book S(U) at U = 2E/Q = 6
+      EXPECTED  -17.2355333   within 1e-08   [other program]
+      GOT       -17.2355333
+      PASS
+8.13  share of the closed book S(U) at U = 2E/Q = 40
+      EXPECTED  -29.75414485   within 1e-08   [other program]
+      GOT       -29.75414485
+      PASS
+8.14        S(U) by adding up energy after energy, over the closed form, at U = 0.4, 0.9, 1.7, 6
+      EXPECTED  (1, 1, 1, 1)   within 2e-06   [second route]
+      GOT       (1, 1, 0.999999999968, 1.00000000006)
+      PASS
+8.15        beside a trade: the energies added up, over -(pi^2/3) (U^2 + ln|U^2 - 1|), at U = 0.4, 0.9, 1.7, 6
+      EXPECTED  (1, 1, 1, 1)   within 2e-06   [second route]
+      GOT       (0.999999998504, 0.999999990253, 0.999999999974, 0.999999999946)
+      PASS
+8.16  what is left over beside a turn or a boost: S(U) + (pi^2/3) ln U^2 at U = 1000, against -5 pi^2/9
+      EXPECTED  -5.48311355616   within 2e-05   [by hand]
+      GOT       -5.48311220324
+      PASS
+8.17  what is left over beside a trade, without the term with U^2: at U = 1000, against 0
+      EXPECTED  0   within 2e-05   [by hand]
+      GOT       3.28989699483e-06
+      PASS
+8.18        the difference of the two, in units of the growth (pi^2/3) per unit of ln Q^2
+      EXPECTED  1.66666666667   within 2e-05   [by hand]
+      GOT       1.66666725544   (arithmetic)
+      PASS
+8.19  share at Q = 1.5 less share at Q = 1, E = 2000: (pi^2/3) ln Q^2
+      EXPECTED  2.66785347698   within 1e-05   [by hand]
+      GOT       2.66785045024
+      PASS
+8.20  share at Q = 2.0 less share at Q = 1, E = 2000: (pi^2/3) ln Q^2
+      EXPECTED  4.56072564257   within 1e-05   [by hand]
+      GOT       4.5607222564
+      PASS
+8.21  share at Q = 3.0 less share at Q = 1, E = 2000: (pi^2/3) ln Q^2
+      EXPECTED  7.22857911955   within 1e-05   [by hand]
+      GOT       7.22857558894
+      PASS
+8.22  electron, muon and tau, 1.81 to 6.07 GeV^2: closed form against the integral it comes from, worst relative miss
+      EXPECTED  at most 1e-12   [textbook]
+      GOT       3.6e-15
+      PASS
+8.23  electron, muon and tau with their masses, 1.81 to 6.07 GeV^2, textbook formula, in units of 0.00001
+      EXPECTED  202   within 0.001   [published]
+      GOT       202
+      PASS
+8.24  one electron without mass over the same range
+      EXPECTED  0.0009369   within 1e-09   [by hand]
+      GOT       0.0009369
+      PASS
+8.25  measured change, its error, distance from the standard value in errors
+      EXPECTED  (0.0044, 0.00078, 0.3)   within 1e-09   [published]
+      GOT       (0.0044, 0.00078, 0.3)   (arithmetic)
+      PASS
+8.26  electron and positron to a muon pair at 34.6 GeV, in picobarn: 4 pi alpha^2 / (3 s)
+      EXPECTED  72.5504   within 1e-05   [textbook]
+      GOT       72.5504287893
+      PASS
+
+9. How much it would take
+-------------------------
+9.01  if the chance went as 1/|J|^p, the two instruments would give p, and its uncertainty
+      EXPECTED  (1.91, 0.07)   within 1e-09   [by hand]
+      GOT       (1.91, 0.07)   (arithmetic)
+      PASS
+9.02  one of the two polarizations would have to be wrong by this factor to give 1/3
+      EXPECTED  2.295   within 1e-09   [by hand]
+      GOT       2.295   (arithmetic)
+      PASS
+9.03        and by this many percent to give 7/9
+      EXPECTED  1.67   within 1e-09   [by hand]
+      GOT       1.67   (arithmetic)
+      PASS
+9.04  growth of g^2, distance from the measured change in errors: as computed; lepton share twice as large; lepton share with the other sign
+      EXPECTED  (0.3, 2.8, 4.9)   within 1e-09   [by hand]
+      GOT       (0.3, 2.8, 4.9)   (arithmetic)
+      PASS
+
+10. How many histories a stretch of a book has
+---------------------------------------------
+10.01  1, 2, 3, 4, 5 meetings with nothing recorded in between: (2n - 2)! / (n - 1)!
+      EXPECTED  (1, 2, 12, 120, 1680)   exactly   [by hand]
+      GOT       (1, 2, 12, 120, 1680)
+      PASS
+
+11. What laboratories printed
+----------------------------
+11.01  electron and positron to two quanta, measured rate over the textbook's 0.982 +- 0.010: distance from 1 in units of the error
+      EXPECTED  1.8   within 1e-09   [published]
+      GOT       1.8   (arithmetic)
+      PASS
+
+12. A front factor that may see the cost
+---------------------------------------
+12.01  with phi(J) = 1 + J/3 in front: chance at cost 1 over chance at cost 2 (the law: 4)
+      EXPECTED  64/25   exactly   [must fail]
+      GOT       64/25
+      PASS
+12.02        two polarized electrons at a right angle, costs -1 and 2: the same ratio (the law: 4)
+      EXPECTED  16/25   exactly   [must fail]
+      GOT       16/25
+      PASS
+12.03        and so the asymmetry (1 - 2R)/(1 + 2R) (the law: -7/9)
+      EXPECTED  -7/57   exactly   [must fail]
+      GOT       -7/57   (arithmetic)
+      PASS
+12.04        distance of that ratio from what two instruments on one beam give, in units of their error
+      EXPECTED  a miss of at least 10   [must fail]
+      GOT       17.6726   (arithmetic)
+      PASS
+
+265 tests, 265 passed, 0 failed
+228 of them call the programs after the line EXPECTED, 37 are arithmetic with numbers from above

@@ -1,0 +1,236 @@
+\section{The first road: what an act can see}\label{sec:first}
+
+\subsection{Nine premises}\label{sec:premises}
+
+\begin{rules}
+\begin{description}[leftmargin=2.5em,style=nextline,itemsep=0.35em,font=\normalfont]
+\item[\Prem1\quad\textbf{Own entries that stay.}] Each account writes entries of its own, in a book of its own, and nothing that has been written is changed. The record holds the entries. It does not hold the amounts by which they were made.
+\item[\Prem2\quad\textbf{What an act sees.}] An account writes its next entry $n=\alpha l+\beta r$ from its own last entry $l$ and one entry $r$ of one partner. The amplitude of the act is a complex number $f(l,r,n)$ that depends on what these three entries hold, and on the account. It depends on nothing else: not on their other sides, so not on the total that passes; not on who the partner is, an account or a quantum of light, or on what else the partner has written. No frame is special: $f(\Lambda l,\Lambda r,\Lambda n)=f(l,r,n)$ if $\det\Lambda=1$.
+\item[\Prem3\quad\textbf{The reading is not seen.}] The partner has an entry $r$ from before its own act and an entry $r'$ from after it. The record does not say which of the two was read, so the act weighs the same either way, $f(l,r',n)=f(l,r,n)$. This is asked only of exchanges that can stand in the record.
+\item[\Prem4\quad\textbf{Own units.}] The unit of every entry is its own. An act counts once per unit of the entry it starts from and once per unit of the entry it writes: $f(pl,r,n)=f(l,r,pn)=f(l,r,n)/p$ for every complex $p\ne0$. When a history is over, the unit of an entry in its middle does not show. What makes up for it is a front factor. In front of an exchange it is $F(u,v)$, the same in every frame, and it depends on the holdings of the two entries from which the exchange starts, and on nothing else. In front of an act with light it depends in the same way on the holdings of the charge's last entry and of the quantum, and on nothing else.
+\item[\Prem5\quad\textbf{Double entry.}] What is added to one entry is charged to the other side of the entry it came from, as in \cref{eq:posting}. The two sides of the books have the same standing: what P2 to P4 say of the holdings, from the last entry to the next, holds as well of the other sides, from the next entry back to the last. Each act is read on one side.
+\item[\Prem6\quad\textbf{Product and square.}] The amplitudes of the acts of a history multiply. A chance is the squared size of an amplitude.
+\item[\Prem7\quad\textbf{Real totals.}] An entry that stands in the record has a real total, $\os e=\lambda\,\cc e$, with any real $\lambda\ne0$.
+\item[\Prem8\quad\textbf{Sum.}] What the record does not hold is summed over. A history is what is written: the order of the meetings in each book, the entries, and the postings that pass an entry nobody recorded. Which entry was read is not part of it, and a quantum of light is written once. A stretch of meetings that nobody recorded is weighed one middle at a time (\cref{def:history}), and each middle brings one over the determinant of the total at its place. Totals that the balances leave free are counted evenly. Exchanges between the same two accounts have no names.
+\item[\Prem9\quad\textbf{Time and chance.}] Time is the order in which all accounts have positive energy. A chance counts the entries that go out evenly, by the four real numbers of each. The total chance is one, whatever sum of records came in. Each kind of event may bring a number in front, the same wherever the event happens. Where a new entry can stand, the denominator is read from one side.
+\end{description}
+\end{rules}
+
+P1 and P5 describe the ledger. No theorem below has P1 as a hypothesis. It is the picture from which P3 and P8 are taken: what the record does not hold cannot be seen, and is summed over. P6 and the sum in P8 are the rules of quantum mechanics for amplitudes; for derivations of these rules from demands on repeated measurements see \cite{GoyalKnuthSkilling2010}. P2, P3, P4 and P7 are about one act, and this section draws their consequences. P8 is used in \cref{sec:middles} and P9 in \cref{sec:chance}. P4 asks for more than it has to. It is enough to put in the size of the count, $1/|p|$, which a chance can show. The phase follows if the mirror image of a unit counts as the mirror image, if one rule reads every factor of a history, and if a sum over histories does not jump where no middle can stand (\cref{app:phase}).
+
+Three clauses carry much of the physics. That an act does not see the total that passes (P2) says that the web has no energy scale. In the textbook's words, light has no mass and a charge has no size. That an act counts \emph{once} per unit of its two own entries (P4) says that a charge has spin one half. That a front factor sees two holdings \emph{and nothing else} (P4) says that light has spin one, and it is what makes twice the cost four times as rare. The second road (\cref{sec:second}) does not need the first and the third. It puts in the count of light and what can stand at a pole. The second clause is put in on both roads, although a total chance of one leaves no other whole number, if it is the same for both entries (\cref{prop:once}).
+
+\subsection{The amplitude of one act}
+
+\begin{theorem}[One act]\label[theorem]{thm:act}
+Let $f(l,r,n)$ be defined for all pairs $l,r,n$ no two of which are multiples of each other. With P7 for what can stand in the record, it satisfies P2, P3 and the count of units in P4 exactly when there is a number $g$ with
+\begin{equation}\label{eq:act}
+  f(l,r,n)=\frac{g}{\ar ln}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The formula satisfies all three. For the converse put $x=\ar lr$, $y=\ar ln$, $z=\ar rn$. None of them is zero.
+
+\emph{Frames.} Take two triples with the same $x,y,z$. The matrix that takes $l$ and $r$ of the first to those of the second has determinant 1, because $x$ is the same. It also takes $n$ to $n$, because a pair is fixed by its areas with two independent pairs, by \cref{eq:plucker}. So by P2 $f$ is a function of $x,y,z$.
+
+\emph{Units.} For $l\to pl$ the three numbers become $px,py,z$, and for $n\to pn$ they become $x,py,pz$. By P4 the product $yf$ does not change under either. The orbits of the two scalings on triples of nonzero numbers are labelled by $xz/y$: the choice $p=1/x$ in the first and $p=x/y$ in the second takes $(x,y,z)$ to $(1,1,xz/y)$. Hence
+\begin{equation}\label{eq:whatisleft}
+  f(l,r,n)=\frac{\Phi(w)}{\ar ln},\qquad w=\frac{\ar lr\ar rn}{\ar ln},
+\end{equation}
+with some function $\Phi$ of one nonzero complex number.
+
+\emph{The reading.} Let the exchange be $n=al+br$, $r'=cl+dr$, and $D=ad-bc$. Then $\ar ln=bx$, $\ar rn=-ax$, $\ar l{r'}=dx$ and $\ar{r'}n=-Dx$. With $r$ the combination is $w=-ax/b$. With $r'$ in its place it is $w'=-dDx/b$. So
+\begin{equation}\label{eq:ratio}
+  \frac{w'}{w}=\frac{dD}{a}.
+\end{equation}
+P3 says $\Phi(w')=\Phi(w)$ whenever the exchange can stand in the record. Let $q\ne0$ and $w\ne0$ be any two complex numbers. Take $a=1$, a number $D$ with $D^2=-q/|q|$, $d=-|q|D$, any $b\ne0$, $c=-(1+|q|)D/b$, and $x=-bw$. Then $ad-bc=D$ and $|D|=1$. The cost $J=2(ad-D)/D=-2(1+|q|)$ is real, and $a,b,c,d,D$ are not zero, so by \cref{lem:canstand} the exchange can stand in the record. Its ratio is $dD/a=-|q|D^2=q$. Hence $\Phi(qw)=\Phi(w)$ for all nonzero $q$ and $w$, and $\Phi$ is a constant.
+\end{proof}
+
+What the account read drops out of the amplitude. What remains is the area between two entries of its own book.
+
+\subsection{What each premise does}\label{sec:ablation}
+
+P2, P3, P4 and P7 are all needed for the law of one act and one exchange. If one of them is dropped, more amplitudes are allowed, and \cref{tab:ablation} names one for each case.
+
+\begin{table}[t]
+\centering\small
+\caption{One premise less. Each amplitude for one act or one exchange in the second column satisfies P2, P3, P4 and P7 except for the clause named at its left. Here $w$ is the number in \cref{eq:whatisleft}, $K$ the total that passes, and $J$ the cost. The numbers in the third column are \Calc.}\label{tab:ablation}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}L@{}}
+\toprule
+Dropped & Then this passes too & What goes wrong\\
+\midrule
+P2: the total is not seen & $h(q)/\ar ln$ for any $h$, with $q=\ar ln\ar{\os l}{\os n}=-\det K$ & A scale enters. With $h^2=q/(q+m^2)$ the exchange becomes that of a quantum of mass $m$: $1/K^2$ turns into $1/(K^2-m^2)$.\\[3pt]
+P2: one entry of the partner & $\varphi(J)/\ar ln$ for any $\varphi$, if both $r$ and $r'$ are seen & Any function of the cost can stand in the weight, and the chance of an exchange is left open.\\[3pt]
+P3: the reading is not seen & $w^2/\ar ln$ & An event on record has as many amplitudes as there are ways to read. With $1+\frac w2$ in place of $w^2$, three exchanges on record can be read in $\val{break_it.read_unseen.ways}{64}$ ways and have $\val{break_it.read_unseen.different_without}{64}$ different amplitudes. By \cref{eq:act} they have $\val{break_it.read_unseen.different_with_law}{1}$.\\[3pt]
+P4: counted once & $1/\ar ln^{\,k}$, $k=2,3,\dots$ & An exchange that costs twice as much is $4^k$ times as rare. A total chance of one excludes this (\cref{prop:once}).\\[3pt]
+P4: the front factor sees nothing else & $\ar uv\ar vu\,\varphi(J)$ in front of an exchange, for any $\varphi$ & The chance can depend on the cost in any way. With $\varphi=1+\frac J3$ an exchange at the cost $2$ is $\val{rivals.cost_factor.ratio}{64/25}$ times as rare as one at the cost $1$, and not $4$ times.\\[3pt]
+P4: there is a front factor & no factor in front & Two polarized electrons at a right angle have the asymmetry $\val{break_it.front_factor.without_90}{-1/3}$ and not $\val{break_it.front_factor.law_90}{-7/9}$ (\cref{sec:polarized}).\\[3pt]
+P7: any real multiple $\lambda$ & $|w|/\ar ln$, if only $\lambda=\pm1$ can stand & The size of the amplitude is free: it can depend on what was read.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proposition}[Explicit rivals]\label[proposition]{prop:rivals}
+For one act or one exchange, each amplitude in \cref{tab:ablation} satisfies P2, P3, P4 and P7 except for the clause named in its row.
+\end{proposition}
+
+\begin{proof}
+The number $w$ is the same in every frame and does not change with the units of $l$ and $n$. So $w^2/\ar ln$ and $|w|/\ar ln$ satisfy P2 and P4. The first fails P3 by \cref{eq:ratio}. For the second, let all four entries of the exchange stand with $\lambda=\pm1$. By \cref{thm:kinds} then $|a|=|d|$ and $|D|=1$, so $|w'|=|w|$ and P3 holds for all exchanges of this kind. The number $q=\ar ln\ar{\os l}{\os n}$ does not depend on the reading, is the same in every frame, and has no unit; $q=-\det K$ by \cref{lem:contract}(b). Both accounts see the same $q$, so an exchange gets the factor $h(q)^2=\det K/(\det K-m^2)$. For the rival with two entries of the partner, $\ar ln=bx$, $\ar r{r'}=-cx$, $\ar lr=x$ and $\ar{r'}n=-Dx$ give
+\begin{equation*}
+  J=\frac{2\,\ar ln\ar r{r'}}{\ar lr\ar{r'}n},
+\end{equation*}
+which has no unit and is the same in every frame. An act that sees both $r$ and $r'$ has no reading left to hide, so P3 asks nothing of it. For the same reason a factor $\varphi(J)$ in front of an exchange changes nothing in frames, units and readings. The powers $1/\ar ln^{\,k}$ satisfy P2 and P3. With them the front factor of \cref{thm:exchange} becomes $\ar uv^{2k}$, and an exchange weighs $\pm g_1g_2/(bc)^k$.
+\end{proof}
+
+The table is about one act and one exchange. It does not say that every rival can be completed to a law for whole webs. With $w^2/\ar ln$, for example, the unit of the entry that was read shows. If that entry is itself a middle of its book, no front factor of the kind in P4 makes up for it. And the powers with $k\ge2$ fail P9.
+
+There is a trade between P3 and P4. Next to P2 and the two counts of P4, P3 says exactly that the act counts \emph{zero} times per unit of the entry it reads, because $w$ counts that unit twice. So the law of one act can be put as three counts, one, zero and one, for the entry an act starts from, the entry it reads and the entry it writes. This is the form in which symmetry fixes the amplitude of three particles \cite{BenincasaCachazo2007}. That the reading leaves no trace in the record is the reason offered here for the zero.
+
+\subsection{The amplitude of an exchange}
+
+\begin{theorem}[One exchange]\label[theorem]{thm:exchange}
+Let two accounts exchange as in \cref{eq:exchange}, with last entries $u=l_1$ and $v=l_2$. Under P4 the front factor, if it is not identically zero, is a constant times $\ar uv\ar vu$. With the constant taken into the strengths, an exchange has the amplitude
+\begin{equation}\label{eq:W}
+  W=\ar uv\ar vu\,\frac{g_1}{\ar u{n_1}}\,\frac{g_2}{\ar v{n_2}}=\frac{g_1g_2}{bc}=\frac{2\,g_1g_2}{J\det A}.
+\end{equation}
+It is the same whichever entries were read, and it is the same if both acts are read on the other sides, from the next entries back to the last ones.
+\end{theorem}
+
+\begin{proof}
+Since $F$ is the same in every frame, $F(u,v)=\phi(\ar uv)$. Let an account write $m$ in one exchange and start from $m$ in the next, where its partner has the last entry $t$. The unit of $m$ enters in three places: in $1/\ar um$, in $F(m,t)$ and in $1/\ar m{n}$. By P4 it does not show, so $\phi(px)=p^2\phi(x)$ for every $p\ne0$, and $\phi(x)=\phi(1)\,x^2=-\phi(1)\,\ar uv\ar vu$. The rest follows from $\ar u{n_1}=b\,\ar uv$ and $\ar v{n_2}=c\,\ar vu$. By \cref{thm:act} the entries that were read do not appear. Read on the other sides, from $\os n_i$ to $\os l_i$, the amplitude is $\ar{\os n_1}{\os n_2}\ar{\os n_2}{\os n_1}\,g_1g_2/(\ar{\os n_1}{\os l_1}\ar{\os n_2}{\os l_2})$. By \cref{eq:exchange}, $\ar{\os n_1}{\os l_1}=c\,\ar{\os n_1}{\os n_2}$ and $\ar{\os n_2}{\os l_2}=b\,\ar{\os n_2}{\os n_1}$, so this is $g_1g_2/(bc)$ again.
+\end{proof}
+
+\begin{corollary}[Twice the cost, four times as rare]\label[corollary]{cor:rare}
+Between standing entries in units with other sides $\pm$ the mirror images, $|\det A|=1$, and the chance of an exchange is
+\begin{equation}\label{eq:chance}
+  |W|^2=\frac{4\,|g_1g_2|^2}{J^2}.
+\end{equation}
+If two histories on record differ in one exchange between the same two accounts, their chances are in the inverse ratio of the squares of the two costs, whatever the strengths are.
+\end{corollary}
+
+\begin{proof}
+By P6 all other factors of the two histories are the same.
+\end{proof}
+
+\Cref{fig:costline} draws the price and this chance along the line of costs. The chance is a density. It counts per unit of the entries that go out (P9) and compares histories; it is not a number between 0 and 1. As the cost goes to zero it grows without limit, which is the familiar growth of Coulomb scattering at small angles. For a boost, \cref{cor:deflection} gives the chance $|g_1g_2|^2/\tan^4\frac\theta2$. The costs $\val{exchange.boost_costs.J_1_2.J}{1/2}$, $\val{exchange.boost_costs.J_1.J}{1}$ and $\val{exchange.boost_costs.J_2.J}{2}$ belong to the angles $\val{exchange.boost_costs.J_1_2.theta_deg}{53.1}^\circ$, $\val{exchange.boost_costs.J_1.theta_deg}{70.5}^\circ$ and $\val{exchange.boost_costs.J_2.theta_deg}{90}^\circ$, and to the relative chances $\val{exchange.boost_costs.J_1_2.chance_over_g}{16}$, $\val{exchange.boost_costs.J_1.chance_over_g}{4}$ and $\val{exchange.boost_costs.J_2.chance_over_g}{1}$ \Calc.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_cost_line.pdf}
+\caption{The cost line. Every real cost but $0$ and $-2$ belongs to one kind of exchange. \emph{Top:} the price, which is zero for every turn and grows with the size of the cost for boosts and trades. \emph{Bottom:} the relative chance $4/J^2$ on a logarithmic scale. A step from any cost to twice that cost lowers it by the same factor of four. The marks lie at deflections of $60^\circ$, $90^\circ$ and $120^\circ$, circles for turns, squares for boosts and diamonds for trades \Calc.}\label{fig:costline}
+\end{figure}
+
+\subsection{One exchange is one photon}
+
+\begin{theorem}[One photon]\label[theorem]{thm:photon}
+Let two accounts pass a total $K$ with $\det K\ne0$, and let $\ar{l_1}{l_2}\ne0$. Then $\ar{l_1}{n_1}$ and $\ar{l_2}{n_2}$ are not zero, and
+\begin{equation}\label{eq:photon}
+  \frac{\ar{l_1}{l_2}\ar{l_2}{l_1}}{\ar{l_1}{n_1}\ar{l_2}{n_2}}=\frac{\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}}{\det K}.
+\end{equation}
+The entries need not stand in the record; only the balance \eqref{eq:K} is used.
+\end{theorem}
+
+\begin{proof}
+Contract \cref{eq:K} with $l_1$ and with $l_2$: $K(l_1,\slot)=\ar{l_1}{n_1}\os n_1$ and $K(l_2,\slot)=-\ar{l_2}{n_2}\os n_2$. By \cref{lem:contract}(d) the area of the two is $\det K\,\ar{l_1}{l_2}=-\ar{l_1}{n_1}\ar{l_2}{n_2}\ar{\os n_1}{\os n_2}$.
+\end{proof}
+
+If $\ar{l_1}{l_2}=0$ the right side of \cref{eq:photon} is zero, and we give the exchange the amplitude zero.
+
+The right side is the textbook's amplitude for one photon. In two-component notation a left-handed charge that goes from $l$ to $n$ has the current $j^\mu=\os n^{\tran}\bar\sigma^\mu l$, and the sum over the four directions of the photon is $j_1\!\cdot j_2=2\,\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$. The photon brings $1/K^2=1/\det K$. So for two charges $eQ_1$ and $eQ_2$
+\begin{equation}\label{eq:strength}
+  W=\frac{e^2Q_1Q_2\;j_1\!\cdot j_2}{K^2}\qquad\text{with}\qquad g_i=\sqrt2\,eQ_i .
+\end{equation}
+(\Cref{sec:counting} moves the powers of $2\pi$ into $g$ as well.) The three kinds of \cref{thm:kinds} are the pairings of hands. Two charges of one hand give $|W|=|g_1g_2\,s/t|$, two of opposite hands $|g_1g_2\,u/t|$, and a pair that becomes another pair $|g_1g_2\,u/s|$ or $|g_1g_2\,t/s|$. An account has the strength of its credit. The right-handed electron is a debt in the account of the left-handed positron, so the two accounts of an electron have opposite strengths.
+
+\subsection{Light}\label{sec:light}
+
+No new kind of amplitude is needed for light. An entry $\ent q{\os q}$ that an account writes and leaves standing is a quantum that goes out. An entry that belongs to no account and is read once and used up is a quantum that comes in. By P2 the charge's own act is weighed by the same function $f$ as before, with the quantum for a partner. In both cases it balances as
+\begin{equation}\label{eq:lightbalance}
+  n\ot\os n=l\ot\os l+\varepsilon\,q\ot\os q,\qquad \varepsilon=+1\text{ (taken in)}\quad\text{or}\quad\varepsilon=-1\text{ (left standing)}.
+\end{equation}
+
+\begin{theorem}[An act with light]\label[theorem]{thm:light}
+Let an account of strength $g$ go from $\ent l{\os l}$ to $\ent n{\os n}$ in an act with the quantum $\ent q{\os q}$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0.15em]
+\item By P2 to P4 the act weighs $\ar lq\ar ql\,h/\ar ln$. The number $h$ is $g$ times one number that is the same for all accounts. The quantum's entry counts twice per unit of its own.
+\item By P5 the act can be read on either side of the books, with the amplitudes
+\begin{equation}\label{eq:hands}
+  R_+=\frac{\ar lq\ar ql\;h}{\ar ln},\qquad
+  R_-=\frac{\ar{\os n}{\os q}\ar{\os q}{\os n}\;h}{\ar{\os n}{\os l}} .
+\end{equation}
+At most one of the two is not zero. \textup{(}$R_+$ is taken as zero if $\ar lq=0$, and $R_-$ if $\ar{\os n}{\os q}=0$.\textup{)}
+\item For any pair $\rho$ for which the denominators do not vanish,
+\begin{equation}\label{eq:vertex}
+  R_+=\varepsilon h\,\frac{\ar lq\ar{\os n}{\rho}}{\ar\rho{\os q}},\qquad
+  R_-=-\varepsilon h\,\frac{\ar l\rho\ar{\os n}{\os q}}{\ar\rho q}.
+\end{equation}
+These are the textbook's vertices of a massless charge with a photon of one and of the other helicity. The pair $\rho$ is the reference spinor of the polarization, and it drops out.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The charge's own act weighs $g/\ar ln$ by \cref{thm:act}, because P2 has one function for every partner. By P4 the front factor is $\phi(\ar lq)$. If $l$ is an entry in the middle of a history, its unit enters in the act that wrote it, in $\phi$ and in $1/\ar ln$, as in \cref{thm:exchange}. So $\phi(px)=p^2\phi(x)$, and $\phi$ is a constant times $\ar lq\ar ql$. This counts the unit of $q$ twice. The constant cannot be taken into the strengths a second time, so it stays in $h$. (b) Reading from $\os n$ back to $\os l$ is the same act on the other sides. By \cref{lem:contract}(b) and \cref{eq:lightbalance}, $0=\det(l\ot\os l+\varepsilon q\ot\os q)=\varepsilon\,\ar lq\ar{\os l}{\os q}$. If $\ar lq=0$ then $R_+=0$. If $\ar{\os l}{\os q}=0$ then $\os q$ and $\os n$ are multiples of $\os l$, so $\ar{\os n}{\os q}=0$ and $R_-=0$. (c) Contract \cref{eq:lightbalance} on the left with $l$: $\ar ln\,\os n=\varepsilon\,\ar lq\,\os q$. The area of $\rho$ with both sides gives $\ar{\os n}\rho/\ar\rho{\os q}=-\varepsilon\,\ar lq/\ar ln$, which is the first formula. Contract on the right with $\os n$: $\ar{\os n}{\os l}\,l=-\varepsilon\,\ar{\os n}{\os q}\,q$. The area of both sides with $\rho$ gives $\ar l\rho/\ar\rho q=\varepsilon\,\ar{\os n}{\os q}/\ar{\os n}{\os l}$, which is the second. Finally, a photon of momentum $q\ot\os q$ and definite helicity has in two-component notation the polarization matrix $\sqrt2\,q\ot\rho/\ar\rho{\os q}$ or $\sqrt2\,\rho\ot\os q/\ar\rho q$, up to a sign \cite{ManganoParke1991,Dixon2014}, and the textbook's vertices have $h=\sqrt2\,eQ$.
+\end{proof}
+
+Three things follow.
+
+\emph{The two hands of light are the two sides of the books.} An exchange does not show on which side its acts are read (\cref{thm:exchange}). An act with light does, because one of its two readings is zero. The hand of a quantum is the side on which it is read.
+
+\emph{Light has spin one.} The front factor has to count the charge's entry twice, to make up for the two acts that count it once each. It sees two holdings and nothing else, so it is a function of their area, and it counts the quantum's entry twice as well. This clause of P4 is what fixes the spin. The spin one half of the charge does not do it alone: if the front factor could see the entry $n$ that is written, $\ar lq\ar ql\,w^m$ with $w=\ar lq\ar qn/\ar ln$ would serve for every $m$, and the quantum would have the spin $m+1$ (\cref{sec:count}).
+
+\emph{A charge alone gives out no light.} If all three entries stand, $\ar{\os l}{\os q}$ is the conjugate of $\ar lq$ up to a real factor, and since their product is zero, both vanish. So an act with light is on record only as part of a larger event, except for light along the charge itself. P3 therefore does not reach it. That it is weighed by the same function as an act with another account is put in by P2. The common number $h/g$ is still open. \Cref{cor:lightstrength} shows that a total chance of one makes it $1$ or $-1$.
+
+\subsection{Two polarized electrons}\label{sec:polarized}
+
+The front factor shows in an experiment. Let two electrons meet head on with the energy $\sqrt s$ and come out at the angle $\theta$, with $t=-\frac s2(1-\cos\theta)$ and $u=-\frac s2(1+\cos\theta)$. We compare spins that are parallel along the common line with spins that are opposite. The momenta are opposite, so parallel spins are opposite hands.
+
+\emph{Equal hands.} The two electrons are accounts of one kind, and the record does not say which next entry is whose. There are two readings. They are subtracted; \cref{thm:constants} derives this sign from the total chance, and here it is used. By \cref{thm:photon} the amplitude is
+\begin{equation*}
+  g^2\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}\Bigl(\frac1t+\frac1u\Bigr),\qquad\text{of the size}\quad \frac{g^2s^2}{tu},
+\end{equation*}
+because $\ar{\os n_2}{\os n_1}=-\ar{\os n_1}{\os n_2}$, $t+u=-s$, and both areas have the size $\sqrt s$.
+
+\emph{Opposite hands.} One account is in credit and the other in debt, and the two outcomes at the angle $\theta$ are different records. Their chances add to $g^4(u^2/t^2+t^2/u^2)$ by \cref{lem:costtotal,cor:rare}.
+
+The asymmetry, the difference of the chances for parallel and opposite spins over their sum, is therefore
+\begin{equation}\label{eq:asym}
+  A(\theta)=\frac{t^4+u^4-s^4}{t^4+u^4+s^4}=-\frac{(7+\cos^2\theta)\sin^2\theta}{(3+\cos^2\theta)^2},\qquad A(90^\circ)=\val{asymmetry.law_90}{-\frac79}.
+\end{equation}
+
+Now take the front factor away. With equal hands both readings start from the same two entries, so the amplitude only loses the factor $\ar{l_1}{l_2}\ar{l_2}{l_1}$, of the size $s$. With opposite hands the amplitudes have the sizes $g^2/|t|$ and $g^2/|u|$. The asymmetry becomes
+\begin{equation}\label{eq:asymnofront}
+  A_{\text{no front}}(\theta)=\frac{t^2+u^2-s^2}{t^2+u^2+s^2}=-\frac{\sin^2\theta}{3+\cos^2\theta},\qquad A_{\text{no front}}(90^\circ)=\val{asymmetry.no_front_90}{-\frac13}.
+\end{equation}
+If instead the two readings are added, equal hands cannot come out at $90^\circ$ at all, and the asymmetry there is $\val{asymmetry.plus_90}{+1}$. \Cref{fig:asym} shows the three rules at all angles.
+
+\begin{table}[t]
+\centering\small
+\caption{Two polarized electrons at $90^\circ$. The first two columns of numbers are chances in units of $g^4$, with both electrons of energy $\frac12$. All computed entries are \Calc. The last row is worked out, under the conditions named in the text, from two published beam polarizations, $\val{asymmetry.laboratory.by_electrons}{86.00}\pm\val{asymmetry.laboratory.by_electrons_error}{0.67}\,\%$ by electrons on electrons and $\val{asymmetry.laboratory.by_light}{87.44}\pm\val{asymmetry.laboratory.by_light_error}{0.88}\,\%$ by light on electrons \cite{Magee2017}, which are \Input.}\label{tab:asym}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Rule & Equal hands & Opposite hands & Asymmetry\\
+\midrule
+the law & $\val{asymmetry.law_90_rates.equal_hands}{16}$ & $\val{asymmetry.law_90_rates.opposite_hands}{2}$ & $\val{asymmetry.law_90}{-7/9}$\\
+no factor in front & $\val{asymmetry.no_front_90_rates.equal_hands}{16}$ & $\val{asymmetry.no_front_90_rates.opposite_hands}{8}$ & $\val{asymmetry.no_front_90}{-1/3}$\\
+the two readings added & $\val{asymmetry.plus_90_rates.equal_hands}{0}$ & $\val{asymmetry.plus_90_rates.opposite_hands}{2}$ & $\val{asymmetry.plus_90}{+1}$\\
+chances of the two readings added & $\val{asymmetry.apart_90_rates.equal_hands}{8}$ & $\val{asymmetry.apart_90_rates.opposite_hands}{2}$ & $\val{asymmetry.apart_90}{-3/5}$\\
+\midrule
+two instruments on one beam & & & size $\val{asymmetry.laboratory.size}{0.765}\pm\val{asymmetry.laboratory.size_error}{0.010}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_asymmetry.pdf}
+\caption{Two polarized electrons. Asymmetry against the deflection for the law, for the law without the factor in front of an exchange, and for the law with the two readings added \Calc. The point at $90^\circ$ is worked out from two instruments on one beam \cite{Magee2017}, under the conditions named in the text. Its sign is not measured there; it is drawn with that of the law. The small frame enlarges its neighbourhood.}\label{fig:asym}
+\end{figure}
+
+\Cref{eq:asym} is the formula with which laboratories measure the polarization of electron beams \cite{Hauger2001}. They scatter the beam on electrons of known polarization in a foil, and divide the asymmetry they see by that polarization and by the asymmetry computed for the angles they accept. Another instrument scatters laser light on the same beam. At Jefferson Laboratory the two were compared at one beam current, and they agree within their errors \cite{Magee2017}. Their ratio can be turned into an estimate of the asymmetry itself. This takes for granted that the instrument that uses light is right, that the polarization of the foil is known, that the asymmetry averaged over the accepted angles scales with its value at $90^\circ$, and that the errors of the two instruments are independent. Then the size of the asymmetry at $90^\circ$ is
+\begin{equation*}
+ \frac79\cdot\frac{\val{asymmetry.laboratory.by_electrons}{86.00}}{\val{asymmetry.laboratory.by_light}{87.44}}=\val{asymmetry.laboratory.size}{0.765}\pm\val{asymmetry.laboratory.size_error}{0.010}.
+\end{equation*}
+The law has $\val{asymmetry.laboratory.law_size}{0.778}$, which is $\val{asymmetry.laboratory.errors_from_law}{1.3}$ standard errors away. Without the front factor the size would be $\val{asymmetry.laboratory.no_front_size}{0.333}$. That rival depends on the angle in another way. But at $15^\circ$ from the right angle the two dependences differ by little more than one percent, and the two sizes at the right angle differ by more than a factor of two. The number $\val{asymmetry.laboratory.size}{0.765}$ is not in their paper. It is our reading of two numbers that are: a check of consistency under the conditions named, not a measurement of its own. It bears on the front factor and not on the premises, because the textbook's asymmetry is the same.
+
+The same estimate can be written as a ratio of chances, to be set beside the factor of four in \cref{cor:rare}. At a right angle two electrons of equal hands exchange at a cost of size $1$, with two readings, and two of opposite hands at the cost $2$, with two outcomes. Let one reading at the cost $1$ be $R$ times as frequent as one outcome at the cost $2$. The amplitudes of the two readings are equal, so equal hands have the chance $4R$ where opposite hands have $2$, and the asymmetry is $(1-2R)/(1+2R)$. With the negative sign of the law, the estimate above gives $R=\val{asymmetry.laboratory.cost_ratio.two_instruments}{3.75}\pm\val{asymmetry.laboratory.cost_ratio.two_instruments_error}{0.18}$ \Calc. This is the same measurement in other words, not a second one. The law says $\val{asymmetry.laboratory.cost_ratio.law}{4}$. Without the front factor it would be $\val{asymmetry.laboratory.cost_ratio.front_left_out}{1}$, and with $\varphi=1+\frac J3$ from \cref{tab:ablation} it would be $\val{rivals.cost_factor.laboratory_ratio}{16/25}$.

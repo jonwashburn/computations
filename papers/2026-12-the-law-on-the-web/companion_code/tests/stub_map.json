@@ -1,0 +1,26 @@
+{
+ "about": "For the tests: what tests/stub_paper.tex holds.",
+ "tables": {
+  "tab:kinds": [
+   ["Kind", "Cost", "Price", "Cost at 90^\\circ"],
+   ["turn", "<exchange.kinds.turn.cost>", "<exchange.kinds.turn.price>", "<exchange.at_angle.turn_90.J>"],
+   ["boost", "<exchange.kinds.boost.cost>", "<exchange.kinds.boost.price>", "<exchange.at_angle.boost_90.J>"],
+   ["trade", "<exchange.kinds.trade.cost>", "<exchange.kinds.trade.price>", "<exchange.at_angle.trade_90.J>"]
+  ],
+  "tab:beam": [
+   ["electrons on electrons", "<asymmetry.laboratory.by_electrons> \\pm <asymmetry.laboratory.by_electrons_error>", "[Model input]"],
+   ["light on electrons", "<asymmetry.laboratory.by_light> \\pm <asymmetry.laboratory.by_light_error>", "[Model input]"],
+   ["ratio of the chances", "<asymmetry.laboratory.cost_ratio.two_instruments> \\pm <asymmetry.laboratory.cost_ratio.two_instruments_error>", "[Calculated]"]
+  ],
+  "tab:record": [
+   ["Account", "First entry", "Last entry"],
+   ["Three partners. Account 1 receives (<break_it.add_all_histories.web.exchanges.0.total>) from partner 1."],
+   ["1", "<break_it.add_all_histories.web.accounts.0.first>|<break_it.add_all_histories.web.accounts.0.first_other>", "<break_it.add_all_histories.web.accounts.0.last>|<break_it.add_all_histories.web.accounts.0.last_other>"],
+   ["partner 2", "<break_it.add_all_histories.web.accounts.2.first>|<break_it.add_all_histories.web.accounts.2.first_other>", "<break_it.add_all_histories.web.accounts.2.last>|<break_it.add_all_histories.web.accounts.2.last_other>"]
+  ]
+ },
+ "numbers_without_key": [
+  {"text": "144", "why": "a page number"}
+ ],
+ "must_print": ["asymmetry.law_90", "exchange.twice_the_cost.ratio", "small_loop.sum"]
+}

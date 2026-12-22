@@ -1,0 +1,207 @@
+\section{Accounts, books and exchanges}\label{sec:accounts}
+
+\subsection{Pairs and areas}
+
+A \emph{pair} is an element $u=(u_0,u_1)$ of $\C^2$. The \emph{area} of two pairs is
+\begin{equation}\label{eq:area}
+  \ar uv=u_0v_1-u_1v_0=-\ar vu .
+\end{equation}
+It is zero exactly when one pair is a multiple of the other, and $\ar{\Lambda u}{\Lambda v}=\det\Lambda\,\ar uv$ for every matrix $\Lambda$. The matrix $u\ot v$ has the entries $u_iv_j$ and determinant zero. The mirror image $\cc u$ is the complex conjugate. Three pairs always satisfy
+\begin{equation}\label{eq:plucker}
+  \ar ab\,u=\ar ub\,a-\ar ua\,b .
+\end{equation}
+
+\begin{lemma}[Contractions]\label[lemma]{lem:contract}
+For a $2\times2$ matrix $M=\sum_a f_a\ot g_a$ and pairs $u,w$ put
+\begin{equation}\label{eq:contract}
+  M(u,w)=\sum_a\ar u{f_a}\ar w{g_a},\qquad
+  M(u,\slot)=\sum_a\ar u{f_a}\,g_a,\qquad
+  M(\slot,w)=\sum_a\ar w{g_a}\,f_a .
+\end{equation}
+These depend on $M$ alone, not on the way it is written as a sum. For all pairs and all numbers $x$:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=0.1em]
+\item $M(u,w)=\bigar{w}{M(u,\slot)}=\bigar{u}{M(\slot,w)}$;
+\item $\det(a\ot\os a+b\ot\os b)=\ar ab\,\ar{\os a}{\os b}$;
+\item $\det(M-x\,a\ot b)=\det M-x\,M(a,b)$;
+\item $\bigar{M(u,\slot)}{M(v,\slot)}=\det M\,\ar uv$ and $\bigar{M(\slot,w)}{M(\slot,z)}=\det M\,\ar wz$;
+\item $M\bigl(\slot,M(u,\slot)\bigr)=-\det M\;u$ and $M\bigl(M(\slot,w),\slot\bigr)=-\det M\;w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All three expressions are linear in $M$; for example $M(u,\slot)_j=u_0M_{1j}-u_1M_{0j}$. (a) is read off. (b) $a\ot\os a+b\ot\os b$ is the product of the matrix with columns $a,b$ and the matrix with rows $\os a,\os b$. Every $M$ is of this form. (c) $\det(a\ot b)=0$, so the left side is linear in $x$, with a coefficient that is linear in $M$. For $M=f\ot g$ it is $-\ar fa\ar gb=-M(a,b)$ by (b). (d) For $M=a\ot\os a+b\ot\os b$ the first area is $(\ar ua\ar vb-\ar ub\ar va)\ar{\os a}{\os b}=\ar uv\ar ab\ar{\os a}{\os b}$. The second is the same with the sides exchanged. (e) For every $v$, by (a) and (d), $\bigar{v}{M(\slot,M(u,\slot))}=M(v,M(u,\slot))=\bigar{M(u,\slot)}{M(v,\slot)}=\det M\,\ar uv=\ar{v}{-\det M\,u}$.
+\end{proof}
+
+These five rules carry every calculation in the paper.
+
+\subsection{Entries, credits and debts}
+
+An \emph{entry} $\ent l{\os l}$ consists of two pairs, its \emph{holding} $l$ and its \emph{other side} $\os l$. Its \emph{total} is the matrix $l\ot\os l$, which has determinant zero. The entries $\ent l{\os l}$ and $\ent{pl}{\os l/p}$, $p\ne0$ complex, are the same entry in another \emph{unit}: they have the same total.
+
+An \emph{account} is a list of entries that it writes one after another, its \emph{book}. The total of a web is the sum of the totals of the last entries of its accounts.
+
+\begin{definition}[Standing entries]\label[definition]{def:stand}
+An entry whose holding and other side are not zero \emph{stands in the record} if its total is real, that is, Hermitian: $\os l=\lambda\,\cc l$ with a real number $\lambda\ne0$. It is a \emph{credit} if $\lambda>0$ and a \emph{debt} if $\lambda<0$.
+\end{definition}
+
+The unit of a standing entry can be chosen so that $\lambda=1$ or $\lambda=-1$. Then a phase of the unit is still free. Write a Hermitian total as
+\begin{equation}\label{eq:momentum}
+  T=p^0-\vec p\cdot\vec\sigma,\qquad \det T=(p^0)^2-|\vec p\,|^2 .
+\end{equation}
+For $T=l\ot\cc l$ this is a light-like momentum with $p^0=\tfrac12(|l_0|^2+|l_1|^2)>0$, and $l$ is the two-component spinor of a left-handed particle with that momentum. A debt has the total $-l\ot\cc l$. It is the antiparticle, of the opposite hand, with its line read backward. A change of frame multiplies holdings by a matrix $\Lambda$ with $\det\Lambda=1$ and other sides by $\cc\Lambda$. It takes $T$ to $\Lambda T\Lambda^\dagger$, a Lorentz transformation of $p$.
+
+One account therefore stands for a massless charge of one definite hand. A massless electron is \emph{two} accounts. The first has the left-handed electron as its credit and the right-handed positron as its debt. The second has the left-handed positron as its credit and the right-handed electron as its debt.
+
+Totals that nobody recorded need not be real. For them the two sides of the books can change frame independently, by $\Lambda$ and $\os\Lambda$.
+
+\subsection{Postings and exchanges}
+
+A \emph{posting} of the amount $z$ from an entry $\ent l{\os l}$ to an entry $\ent k{\os k}$ adds $z\,l$ to the holding of the receiver and charges $z\,\os k$ to the other side of the giver. Nothing is made and nothing is lost:
+\begin{equation}\label{eq:posting}
+  l\ot(\os l-z\,\os k)+(k+z\,l)\ot\os k=l\ot\os l+k\ot\os k .
+\end{equation}
+
+An \emph{exchange} is what happens when two accounts write their next entries from both of their last ones. The last entries are $\ent{l_1}{\os l_1}$ and $\ent{l_2}{\os l_2}$, the next ones $\ent{n_1}{\os n_1}$ and $\ent{n_2}{\os n_2}$, and
+\begin{equation}\label{eq:exchange}
+  \begin{pmatrix}n_1\\n_2\end{pmatrix}=A\begin{pmatrix}l_1\\l_2\end{pmatrix},\qquad
+  \begin{pmatrix}\os l_1\\\os l_2\end{pmatrix}=A^{\tran}\begin{pmatrix}\os n_1\\\os n_2\end{pmatrix},\qquad
+  A=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\end{equation}
+The four entries of $A$ are the amounts of four postings, from each old entry to each new one. The total is the same before and after, $l_1\ot\os l_1+l_2\ot\os l_2=n_1\ot\os n_1+n_2\ot\os n_2$. Conversely, if $\ar{l_1}{l_2}\ne0$, two entries with the same total as $\ent{l_1}{\os l_1}$ and $\ent{l_2}{\os l_2}$ are reached from them by exactly one $A$: expand $n_1,n_2$ in the basis $l_1,l_2$ and compare coefficients. What passes to account 1 is
+\begin{equation}\label{eq:K}
+  K=n_1\ot\os n_1-l_1\ot\os l_1=l_2\ot\os l_2-n_2\ot\os n_2 .
+\end{equation}
+
+\begin{definition}[Price and cost]\label[definition]{def:cost}
+Let the units of the four entries be such that each other side is $+$ or $-$ the mirror image. The \emph{price} of the exchange is
+$p(A)=\tfrac12\bigl(|a|^2+|b|^2+|c|^2+|d|^2\bigr)-1$. Its \emph{cost} is $J(A)=2bc/\det A$.
+\end{definition}
+
+The cost does not depend on the units: if they change, $A$ becomes $\diag(m,n)\,A\,\diag(p,q)$, and $bc$ and $\det A$ both get the factor $mnpq$. If $|\det A|=1$, the singular values of $A$ are $\ee^{\pm r/2}$ for some $r\ge0$, and the price is
+\begin{equation}\label{eq:price}
+  p(A)=\cosh r-1=\tfrac12\Bigl(x+\frac1x\Bigr)-1,\qquad x=\ee^{r}.
+\end{equation}
+It measures the ratio $x$: it is zero only at $x=1$, and it is the same for $x$ and $1/x$. So $p(A)\ge0$, with equality exactly when $A$ is unitary.
+
+\begin{lemma}[Cost from totals]\label[lemma]{lem:costtotal}
+Let $P=l_1\ot\os l_1+l_2\ot\os l_2$ with $\det P\ne0$. Then $J=2\det K/\det P$.
+\end{lemma}
+
+\begin{proof}
+By \cref{eq:exchange}, $\ar{l_1}{n_1}=b\,\ar{l_1}{l_2}$, $\ar{\os l_1}{\os n_1}=-c\,\ar{\os n_1}{\os n_2}$ and $\ar{\os l_1}{\os l_2}=\det A\,\ar{\os n_1}{\os n_2}$. By \cref{lem:contract}(b), $\det K=-\ar{l_1}{n_1}\ar{\os l_1}{\os n_1}=bc\,\ar{l_1}{l_2}\ar{\os n_1}{\os n_2}$ and $\det P=\ar{l_1}{l_2}\ar{\os l_1}{\os l_2}$. The ratio is $bc/\det A$.
+\end{proof}
+
+So the cost of an exchange is twice the square of the momentum that passes over the square of what the two books hold together, where a debt counts negatively.
+
+\subsection{One clock: every price is zero}\label{sec:clock}
+
+Let one clock order all events. An event takes the holdings $(u,v)$ that come in to the holdings $(u',v')=U(u,v)$ that go out. Call it \emph{lossless} if $|u'|^2+|v'|^2=|u|^2+|v|^2$ for all $u,v$, where $|u|^2=|u_0|^2+|u_1|^2$. By \cref{eq:momentum} this is the conservation of energy.
+
+\begin{proposition}[One clock]\label[proposition]{prop:clock}
+A lossless event is a unitary matrix, and its price is zero. Any sequence of lossless events along one clock is again unitary. In the frame in which $u$ and $v$ come in with opposite momenta and equal energies, the frame change that takes $u$ to $u'$ and $v$ to $v'$ is a rotation, up to a phase. It is never a boost.
+\end{proposition}
+
+\begin{proof}
+Losslessness for all $u,v$ says $U^\dagger U=1$. Then $p(U)=\tfrac12\operatorname{tr}U^\dagger U-1=0$, and products of unitary matrices are unitary. In the frame named, $u=\zeta\,(1,0)$ and $v=\zeta'\,(0,1)$ with $|\zeta|=|\zeta'|$, and the matrix that takes $u$ to $u'$ and $v$ to $v'$ is the transpose of $U$ with phases on two of its entries. It is unitary, while a boost of rapidity $r$ has the singular values $\ee^{\pm r/2}$.
+\end{proof}
+
+A web that is written along one clock has turns in it and nothing else. This is not a defect of the events. It comes from the order in which they are read.
+
+\subsection{Along the books: boosts of every rapidity}\label{sec:boosts}
+
+A credit writes its book in the order of time. A debt writes it against that order, so the entry that \emph{goes out} of an event in time is the \emph{earlier} one in its book. Let account 1 be in credit and account 2 in debt. Read from the last entries of the two books to the next ones, the event takes $(u,v')$ to $(u',v)$.
+
+\begin{theorem}[A lossless event is a boost along the books]\label[theorem]{thm:boost}
+Let $U$ be unitary with $U_{11}\ne0$. The share that crosses is $|U_{01}|^2$. There is exactly one matrix $A$ with $(u',v)^{\tran}=A\,(u,v')^{\tran}$ for all $u,v$:
+\begin{equation}\label{eq:books}
+  A=\frac1{U_{11}}\begin{pmatrix}\det U&U_{01}\\-U_{10}&1\end{pmatrix},\qquad |\det A|=1 .
+\end{equation}
+Its price equals its cost,
+\begin{equation}\label{eq:bookprice}
+  p(A)=J(A)=\frac{2\,|U_{01}|^2}{1-|U_{01}|^2}=\cosh r-1 ,
+\end{equation}
+and every $r\ge0$ occurs. In the frame in which the momenta of $u$ and $v'$ are opposite and of equal energy, one frame change does to both entries what the exchange does: it is the boost of rapidity $r$ across the line of the two momenta, up to turns about that line.
+\end{theorem}
+
+\begin{proof}
+From $v'=U_{10}u+U_{11}v$ we get $v=(v'-U_{10}u)/U_{11}$, and then $u'=U_{00}u+U_{01}v$ gives \cref{eq:books}. A unitary matrix has the form $U=\ee^{\ii\delta}\bigl(\begin{smallmatrix}\alpha&\beta\\-\cc\beta&\cc\alpha\end{smallmatrix}\bigr)$ with $|\alpha|^2+|\beta|^2=1$, so
+\begin{equation}\label{eq:su11}
+  A=\frac1{\cc\alpha}\begin{pmatrix}\ee^{\ii\delta}&\beta\\\cc\beta&\ee^{-\ii\delta}\end{pmatrix},\qquad \det A=\frac{\alpha}{\cc\alpha}.
+\end{equation}
+Hence $|a|=|d|=1/|\alpha|=\cosh\frac r2$ and $|b|=|c|=|\beta|/|\alpha|=\sinh\frac r2$ for one $r\ge0$. The price is $(1+|\beta|^2)/|\alpha|^2-1=2|\beta|^2/|\alpha|^2$, and $J=2bc/\det A$ is the same number. Since $|\beta|=|U_{01}|$ and $|\alpha|^2=1-|\beta|^2$, this is \cref{eq:bookprice}, and it equals $2\sinh^2\frac r2$. Every $r$ occurs, for $|\beta|=\tanh\frac r2$.
+
+For the last part choose the frame in which $u=\zeta\,(1,0)$ and $v'=\zeta'\,(0,1)$ with $|\zeta|=|\zeta'|$. The matrix $\Lambda$ with $\Lambda u=u'$ and $\Lambda v'=v$ has the columns $(a,\,b\zeta'/\zeta)$ and $(c\zeta/\zeta',\,d)$. If $\beta=0$, then $\Lambda$ is diagonal, $r=0$, and nothing is left to show. Otherwise $ad/bc=1/|\beta|^2$ is positive, the phases of its four entries satisfy $\arg\Lambda_{00}+\arg\Lambda_{11}=\arg\Lambda_{01}+\arg\Lambda_{10}$, and so
+\begin{equation}
+  \Lambda=D\begin{pmatrix}\cosh\tfrac r2&\sinh\tfrac r2\\[3pt]\sinh\tfrac r2&\cosh\tfrac r2\end{pmatrix}D'
+\end{equation}
+with diagonal unitary $D,D'$. The matrix in the middle is $\exp(\tfrac r2\sigma_1)$, a pure boost across the axis of $u$ and $v'$. Diagonal unitary matrices are turns about that axis, times a phase that moves no momentum.
+\end{proof}
+
+Along the books, what an event preserves is not a sum of squares but a difference: from $|u'|^2+|v'|^2=|u|^2+|v|^2$ follows $|u'|^2-|v|^2=|u|^2-|v'|^2$. The matrices that keep a sum of squares are the unitary ones, and they contain no boost. Those that keep a difference form $\mathrm U(1,1)$, and they do. The clock and the books read the same four entries in two orders, and the order decides which of the two groups appears (\cref{fig:orders}).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_orders}
+\caption{One event, read in two orders. Account 1 is in credit and account 2 in debt. Open circles are the entries from which the reading starts, filled circles those to which it leads, and time runs upward. The fractions are the squared sizes of the amounts that go along each book and across to the other, for the event in which one part in nine crosses.}\label{fig:orders}
+\end{figure}
+
+\begin{corollary}[Deflection]\label[corollary]{cor:deflection}
+Let a credit and a debt meet head on, with momenta that are opposite in time, and exchange a boost of rapidity $r$. The momentum of each is deflected by
+\begin{equation}\label{eq:deflection}
+  \theta=2\arctan\bigl(\sinh\tfrac r2\bigr),\qquad\text{so that}\qquad J=2\tan^2\tfrac\theta2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+In that frame $u$ and $v$ are orthogonal and of equal length, and $u'=U_{00}u+U_{01}v$. The angle $\theta$ between the momenta of $u$ and $u'$ satisfies $\cos^2\frac\theta2=|U_{00}|^2=1-|U_{01}|^2=1/\cosh^2\frac r2$ by \cref{eq:bookprice}.
+\end{proof}
+
+\noindent\textit{Example.} Let one part in nine cross. By the clock $\val{exchange.one_share_in.n_9.clock_stays}{8/9}$ stays, $\val{exchange.one_share_in.n_9.clock_crosses}{1/9}$ crosses, and the price is $\val{exchange.one_share_in.n_9.clock_price}{0}$. By the books the squared sizes are $\val{exchange.one_share_in.n_9.books_stays}{9/8}$ and $\val{exchange.one_share_in.n_9.books_crosses}{1/8}$, and the price is $\val{exchange.one_share_in.n_9.price}{1/4}$. That is $\cosh r=\val{exchange.one_share_in.n_9.cosh_r}{5/4}$ and $\ee^r=\val{exchange.one_share_in.n_9.light_ratio}{2}$: a boost to $\val{exchange.one_share_in.n_9.speed}{0.6}$ of the speed of light. The deflection is $\val{exchange.one_share_in.n_9.theta_deg}{38.94}^\circ$.
+
+\subsection{Turns, boosts and trades}\label{sec:kinds}
+
+\begin{theorem}[Three kinds]\label[theorem]{thm:kinds}
+Let an exchange with $a,b,c,d$ take two standing entries, with $\ar{l_1}{l_2}\ne0$, to two standing entries, all four in units in which the other sides are $\pm$ the mirror images. The number of credits less the number of debts does not change, and up to the phases of the units the exchange is one of these:
+\begin{align*}
+ \text{\emph{turn}: equal signs,}\ \ & A=\begin{pmatrix}\cos\varphi&\sin\varphi\\-\sin\varphi&\cos\varphi\end{pmatrix}, & J&=-2\sin^2\varphi\in[-2,0], & p&=0;\\[2pt]
+ \text{\emph{boost}: opposite signs, kept,}\ \ & A=\begin{pmatrix}\cosh\tfrac r2&\sinh\tfrac r2\\[3pt]\sinh\tfrac r2&\cosh\tfrac r2\end{pmatrix}, & J&=\cosh r-1\ge0, & p&=J;\\[2pt]
+ \text{\emph{trade}: opposite signs, traded,}\ \ & A=\begin{pmatrix}\sinh\tfrac r2&\cosh\tfrac r2\\[3pt]\cosh\tfrac r2&\sinh\tfrac r2\end{pmatrix}, & J&=-\cosh r-1\le-2, & p&=-J-2.
+\end{align*}
+Every real number except $0$ and $-2$ is the cost of exactly one kind.
+\end{theorem}
+
+\begin{proof}
+Let $\os l_j=\sigma_j\cc l_j$ and $\os n_i=\tau_i\cc n_i$ with signs $\sigma_j,\tau_i$. Put $n_i=\sum_kA_{ik}l_k$ into $\os l_j=\sum_iA_{ij}\os n_i$. Since $\cc l_1,\cc l_2$ are independent, $\sum_iA_{ij}\tau_i\cc{A_{ik}}=\sigma_j\delta_{jk}$, that is
+\begin{equation}\label{eq:sylvester}
+  A^\dagger\diag(\tau_1,\tau_2)\,A=\diag(\sigma_1,\sigma_2).
+\end{equation}
+By Sylvester's law of inertia the signs $\tau$ are the signs $\sigma$ in some order. If $\sigma_1=\sigma_2$, $A$ is unitary, $A=\ee^{\ii\delta}\bigl(\begin{smallmatrix}\alpha&\beta\\-\cc\beta&\cc\alpha\end{smallmatrix}\bigr)$, and $J=-2|\beta|^2$. If $\sigma_1=-\sigma_2$ and $\tau=\sigma$, then $A\in\mathrm U(1,1)$, $A=\ee^{\ii\delta}\bigl(\begin{smallmatrix}\alpha&\beta\\\cc\beta&\cc\alpha\end{smallmatrix}\bigr)$ with $|\alpha|^2-|\beta|^2=1$, and $J=2|\beta|^2$, $p=|\alpha|^2+|\beta|^2-1=2|\beta|^2$. If $\sigma_1=-\sigma_2$ and $\tau=-\sigma$, exchange the rows of $A$. This gives a matrix of the second kind, with some cost $J'$. It takes $bc$ to $ad=bc+\det A$ and $\det A$ to $-\det A$, so $J=-2-J'$, and the price does not change. In each case the phases of the four units bring $A$ to the form stated.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\caption{The three kinds of exchange. In the last column $s$, $t$, $u$ are the Mandelstam variables of the textbook event. The costs at $90^\circ$ are \Calc.}\label{tab:kinds}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.175\textwidth}llcL@{}}
+\toprule
+Kind & Signs of the two books & Cost $J$ & Price & $J$ at $90^\circ$ & Textbook event, and $J$ there\\
+\midrule
+turn & equal & $-2$ to $0$ & $0$ & $\val{exchange.at_angle.turn_90.J}{-1}$ & two charges of one hand, $2t/s$\\
+boost & opposite, kept & $0$ and up & $J$ & $\val{exchange.at_angle.boost_90.J}{2}$ & two charges of opposite hands, $2t/u$\\
+trade & opposite, traded & $-2$ and down & $-J-2$ & $\val{exchange.at_angle.trade_90.J}{-4}$ & a pair becomes another pair, $2s/u$ or $2s/t$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The last column of \cref{tab:kinds} is \cref{lem:costtotal}. The next lemma says which exchanges can stand in the record at all, whatever the units. It is used in the proof of the main theorem.
+
+\begin{lemma}[What can stand]\label[lemma]{lem:canstand}
+Let $a,b,c,d$ and $D=ad-bc$ be nonzero, and let $\ar{l_1}{l_2}\ne0$. The exchange with this matrix takes some standing entries with the holdings $l_1,l_2$ to standing entries exactly when $J=2bc/D$ is real.
+\end{lemma}
+
+\begin{proof}
+Let $\os n_i=t_i\cc n_i$ with real $t_i\ne0$. As in \cref{eq:sylvester}, the entries $\ent{l_j}{\os l_j}$ stand if $A^\dagger\diag(t_1,t_2)A$ is diagonal; its diagonal entries are real, and their product is $|D|^2t_1t_2\ne0$. The condition is $t_1\,\cc ab+t_2\,\cc cd=0$, or
+\begin{equation*}
+  \frac{t_1}{t_2}=-\frac{\cc cd}{\cc ab}=-\frac{ad\;\cc{bc}}{|ab|^2} .
+\end{equation*}
+With $bc=jD$ and $ad=(1+j)D$ the numerator is $(1+j)\,\cc j\,|D|^2$. It is real exactly when $j$ is real, and it is not zero because $ad$ and $bc$ are not.
+\end{proof}
