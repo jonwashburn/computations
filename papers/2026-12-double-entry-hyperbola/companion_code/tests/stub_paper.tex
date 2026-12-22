@@ -1,0 +1,72 @@
+\documentclass{article}
+\newcommand{\val}[2]{#2}
+\newcommand{\Calc}{[Calculated]}
+\newcommand{\Input}{[Model input]}
+\newcommand{\Est}{[Estimated]}
+\newcommand{\Assumed}{[Assumed]}
+\begin{document}
+% a comment with a number 0.123 that nobody sees
+\section{A small manuscript for the tests} \label{sec:one}
+The exchange $z=2$ has the cost \val{surface.points.two.J}{1/4}. Its skew is $\val{surface.points.two.W}{\frac{3}{4}}$, and seen from the other side
+$\val{swap.examples.two.other_side_W}{-\frac{3}{4}} = \val{swap.examples.two.other_side_W}{-0.75}$. In 1916, and in
+arXiv:1610.06083, nothing here is a result. A line of 0.5pt is drawn: \rule{0.8\textwidth}{0.4pt}
+
+A turn by $30^\circ$ costs $\val{contours.turns.deg_30.J}{-0.1340} = \val{contours.turns.deg_30.J}{-0.133\ldots} = \val{contours.turns.deg_30.J}{\frac{\sqrt{3}}{2}-1}$. The exchange $z=2i$ costs
+$\val{surface.points.two_i.J}{-1+\frac{3}{4}i}$, and its cost has the parts $\val{surface.points.two_i.J.re}{-1}$ and $\val{surface.points.two_i.J.im}{3/4}$. One lap adds
+$\val{winding.both_ends.total}{2\pi i}$ to the total. Three boosts turn the body by $e^{i\varphi}=\val{triangle.cases.r_ln4.exp_i_phi}{\frac{272+225i}{353}}=\val{triangle.cases.r_ln4.exp_i_phi}{0.7705+0.6374i}$.
+
+Light from the Sun loses $\val{solar_tests.laws.cost_and_skew.redshift}{2.1225\times10^{-6}}$ of its energy. Mercury has been measured to advance by
+$\val{solar_tests.measured.mercury_arcsec}{42.9799} \pm \val{solar_tests.measured.mercury_error}{0.0009}$ seconds of arc in a century. The two formulas for gravity agree, with a miss
+$\val{four_point.checks.bend.worst_miss}{<10^{-14}}$, and \val{dissipation.random_pairs.tested}{2{,}000} pairs of histories keep the limit. Light aimed closer than
+$\val{schwarzschild.places.light_ring.closest_aim}{3\sqrt{3}} = \val{schwarzschild.places.light_ring.closest_aim}{5.196}$ falls in.
+
+\begin{table}[t]
+\caption{Three kinds. \Calc} \label{tab:kinds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Kind & Cost & Price & Example \\
+\midrule
+turn & $\val{contours.kinds.turn.J}{-2 \le J \le 0}$ & \val{contours.kinds.turn.price}{0} & $\val{surface.points.i.J}{-1}$ \\
+boost & $\val{contours.kinds.boost.J}{J \ge 0}$ & $\val{contours.kinds.boost.price}{J}$ & \val{surface.points.six.J}{25/12} \\[2pt]
+trade & $\val{contours.kinds.trade.J}{J \le -2}$ & $\val{contours.kinds.trade.price}{-J-2}$ & $\val{surface.points.minus_two.J}{-9/4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Light at the edge of the Sun.} \label{tab:sun}
+\begin{tabular}{lcl}
+cost and skew & \val{solar_tests.laws.cost_and_skew.bending_arcsec}{1.7512} & \Calc \\
+clocks alone & \val{solar_tests.laws.clock_only.bending_arcsec}{0.8756} & \Calc \\
+measured, over the value for $\gamma=1$ & \val{solar_tests.measured.bending_gamma}{0.99992} $\pm$ \val{solar_tests.measured.bending_gamma_error}{0.00012} & \Input \\
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Two words.} \label{tab:words}
+\begin{tabular}{ll} cost & a number \\ turn & an exchange \\ \end{tabular}
+\end{table}
+
+Two rules without a caption:
+\begin{center}
+\begin{tabular}{@{}ll@{}} other side & $z \to 1/z$ \\ other sign & $z \to -z$ \\ \end{tabular}
+\end{center}
+
+The two halves give the ratio back,
+\begin{equation}\label{eq:back}
+z = 1 + J + W,\qquad \frac1z = 1 + J - W .
+\end{equation}
+\begin{theorem}[Two sides]\label{thm:sides}
+For every ratio $z \ne 0$ the cost stays, $J(1/z) = J(z)$, and the skew turns round, $W(1/z) = -W(z)$. In both cases
+\begin{equation}\label{eq:hyperbola} (1+J)^2 - W^2 = 1 . \end{equation}
+\end{theorem}
+\begin{proof} Multiply out:
+\[ W^2 = \frac{(z-1)^2 (z+1)^2}{4z^2} = J\,(J+2). \]
+\end{proof}
+
+The page number 144 of a book is listed as allowed.
+
+\begin{thebibliography}{9}
+\bibitem{a} A. Author, Phys. Rev. 123.456, 789 (1999).
+\end{thebibliography}
+\end{document}

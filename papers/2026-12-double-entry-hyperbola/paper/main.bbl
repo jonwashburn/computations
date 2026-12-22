@@ -1,0 +1,472 @@
+\begin{thebibliography}{79}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Joukowsky(1910)]{Joukowsky1910}
+N.~Joukowsky.
+\newblock {\"U}ber die {K}onturen der {T}ragfl{\"a}chen der {D}rachenflieger.
+\newblock \emph{Zeitschrift f{\"u}r Flugtechnik und Motorluftschiffahrt}, 1:\penalty0 281--284, 1910.
+
+\bibitem[Bernreuther et~al.(2005)Bernreuther, Bonciani, Gehrmann, Heinesch, Leineweber, Mastrolia, and Remiddi]{Bernreuther2005}
+W.~Bernreuther, R.~Bonciani, T.~Gehrmann, R.~Heinesch, T.~Leineweber, P.~Mastrolia, and E.~Remiddi.
+\newblock Two-loop {QCD} corrections to the heavy quark form factors: the vector contributions.
+\newblock \emph{Nucl. Phys. B}, 706:\penalty0 245--324, 2005.
+\newblock \doi{10.1016/j.nuclphysb.2004.10.059}.
+
+\bibitem[Acz{\'e}l(1966)]{Aczel1966}
+J.~Acz{\'e}l.
+\newblock \emph{Lectures on Functional Equations and Their Applications}.
+\newblock Academic Press, New York, 1966.
+
+\bibitem[Parke and Taylor(1986)]{ParkeTaylor1986}
+S.~J. Parke and T.~R. Taylor.
+\newblock Amplitude for $n$-gluon scattering.
+\newblock \emph{Phys. Rev. Lett.}, 56:\penalty0 2459--2460, 1986.
+\newblock \doi{10.1103/PhysRevLett.56.2459}.
+
+\bibitem[DeWitt(1967)]{DeWitt1967}
+B.~S. DeWitt.
+\newblock Quantum theory of gravity. {III}. {A}pplications of the covariant theory.
+\newblock \emph{Phys. Rev.}, 162:\penalty0 1239--1256, 1967.
+\newblock \doi{10.1103/PhysRev.162.1239}.
+
+\bibitem[Grisaru et~al.(1975)Grisaru, van Nieuwenhuizen, and Wu]{GvNW1975}
+M.~T. Grisaru, P.~van Nieuwenhuizen, and C.~C. Wu.
+\newblock Gravitational {B}orn amplitudes and kinematical constraints.
+\newblock \emph{Phys. Rev. D}, 12:\penalty0 397--403, 1975.
+\newblock \doi{10.1103/PhysRevD.12.397}.
+
+\bibitem[Berends et~al.(1988)Berends, Giele, and Kuijf]{BGK1988}
+F.~A. Berends, W.~T. Giele, and H.~Kuijf.
+\newblock On relations between multi-gluon and multi-graviton scattering.
+\newblock \emph{Phys. Lett. B}, 211:\penalty0 91--94, 1988.
+\newblock \doi{10.1016/0370-2693(88)90813-1}.
+
+\bibitem[Kawai et~al.(1986)Kawai, Lewellen, and Tye]{KLT1986}
+H.~Kawai, D.~C. Lewellen, and S.-H.~H. Tye.
+\newblock A relation between tree amplitudes of closed and open strings.
+\newblock \emph{Nucl. Phys. B}, 269:\penalty0 1--23, 1986.
+\newblock \doi{10.1016/0550-3213(86)90362-7}.
+
+\bibitem[Nehari(1949)]{Nehari1949}
+Z.~Nehari.
+\newblock The {S}chwarzian derivative and schlicht functions.
+\newblock \emph{Bull. Amer. Math. Soc.}, 55:\penalty0 545--551, 1949.
+\newblock \doi{10.1090/S0002-9904-1949-09241-8}.
+
+\bibitem[Ovsienko and Tabachnikov(2009)]{OvsienkoTabachnikov2009}
+V.~Ovsienko and S.~Tabachnikov.
+\newblock What is the {S}chwarzian derivative?
+\newblock \emph{Notices Amer. Math. Soc.}, 56:\penalty0 34--36, 2009.
+
+\bibitem[Schwarzschild(1916)]{Schwarzschild1916}
+K.~Schwarzschild.
+\newblock {\"U}ber das {G}ravitationsfeld eines {M}assenpunktes nach der {E}insteinschen {T}heorie.
+\newblock \emph{Sitzungsber. K{\"o}nigl. Preuss. Akad. Wiss.}, pages 189--196, 1916.
+
+\bibitem[Weyl(1917)]{Weyl1917}
+H.~Weyl.
+\newblock Zur {G}ravitationstheorie.
+\newblock \emph{Ann. Phys. (Leipzig)}, 54:\penalty0 117--145, 1917.
+\newblock \doi{10.1002/andp.19173591804}.
+
+\bibitem[Eddington(1923)]{Eddington1923}
+A.~S. Eddington.
+\newblock \emph{The Mathematical Theory of Relativity}.
+\newblock Cambridge University Press, Cambridge, 1923.
+
+\bibitem[Milne(1935)]{Milne1935}
+E.~A. Milne.
+\newblock \emph{Relativity, Gravitation and World-Structure}.
+\newblock Clarendon Press, Oxford, 1935.
+
+\bibitem[Bondi(1964)]{Bondi1964}
+H.~Bondi.
+\newblock \emph{Relativity and Common Sense: A New Approach to {E}instein}.
+\newblock Anchor Books, Garden City, New York, 1964.
+
+\bibitem[Borel(1913)]{Borel1913}
+{\'E}.~Borel.
+\newblock La th{\'e}orie de la relativit{\'e} et la cin{\'e}matique.
+\newblock \emph{C. R. Acad. Sci. Paris}, 156:\penalty0 215--218, 1913.
+
+\bibitem[Thomas(1926)]{Thomas1926}
+L.~H. Thomas.
+\newblock The motion of the spinning electron.
+\newblock \emph{Nature}, 117:\penalty0 514, 1926.
+\newblock \doi{10.1038/117514a0}.
+
+\bibitem[Wigner(1939)]{Wigner1939}
+E.~Wigner.
+\newblock On unitary representations of the inhomogeneous {L}orentz group.
+\newblock \emph{Ann. Math.}, 40:\penalty0 149--204, 1939.
+\newblock \doi{10.2307/1968551}.
+
+\bibitem[Pearson(1900)]{Pearson1900}
+K.~Pearson.
+\newblock On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling.
+\newblock \emph{Philos. Mag.}, 50:\penalty0 157--175, 1900.
+\newblock \doi{10.1080/14786440009463897}.
+
+\bibitem[Jarzynski(1997)]{Jarzynski1997}
+C.~Jarzynski.
+\newblock Nonequilibrium equality for free energy differences.
+\newblock \emph{Phys. Rev. Lett.}, 78:\penalty0 2690--2693, 1997.
+\newblock \doi{10.1103/PhysRevLett.78.2690}.
+
+\bibitem[Crooks(1999)]{Crooks1999}
+G.~E. Crooks.
+\newblock Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences.
+\newblock \emph{Phys. Rev. E}, 60:\penalty0 2721--2726, 1999.
+\newblock \doi{10.1103/PhysRevE.60.2721}.
+
+\bibitem[Seifert(2005)]{Seifert2005}
+U.~Seifert.
+\newblock Entropy production along a stochastic trajectory and an integral fluctuation theorem.
+\newblock \emph{Phys. Rev. Lett.}, 95:\penalty0 040602, 2005.
+\newblock \doi{10.1103/PhysRevLett.95.040602}.
+
+\bibitem[Dadhich et~al.(2002)Dadhich, Kar, Mukherjee, and Visser]{Dadhich2002}
+N.~Dadhich, S.~Kar, S.~Mukherjee, and M.~Visser.
+\newblock {$R=0$} spacetimes and self-dual {L}orentzian wormholes.
+\newblock \emph{Phys. Rev. D}, 65:\penalty0 064004, 2002.
+\newblock \doi{10.1103/PhysRevD.65.064004}.
+
+\bibitem[Casadio et~al.(2002)Casadio, Fabbri, and Mazzacurati]{Casadio2002}
+R.~Casadio, A.~Fabbri, and L.~Mazzacurati.
+\newblock New black holes in the brane world?
+\newblock \emph{Phys. Rev. D}, 65:\penalty0 084040, 2002.
+\newblock \doi{10.1103/PhysRevD.65.084040}.
+
+\bibitem[Lesniewski and Ruskai(1999)]{LesniewskiRuskai1999}
+A.~Lesniewski and M.~B. Ruskai.
+\newblock Monotone {R}iemannian metrics and relative entropy on noncommutative probability spaces.
+\newblock \emph{J. Math. Phys.}, 40:\penalty0 5702--5724, 1999.
+\newblock \doi{10.1063/1.533053}.
+
+\bibitem[Temme et~al.(2010)Temme, Kastoryano, Ruskai, Wolf, and Verstraete]{Temme2010}
+K.~Temme, M.~J. Kastoryano, M.~B. Ruskai, M.~M. Wolf, and F.~Verstraete.
+\newblock The {$\chi^2$}-divergence and mixing times of quantum {M}arkov processes.
+\newblock \emph{J. Math. Phys.}, 51:\penalty0 122201, 2010.
+\newblock \doi{10.1063/1.3511335}.
+
+\bibitem[Gao and Rouz{\'e}(2022)]{GaoRouze2022}
+L.~Gao and C.~Rouz{\'e}.
+\newblock Complete entropic inequalities for quantum {M}arkov chains.
+\newblock \emph{Arch. Ration. Mech. Anal.}, 245:\penalty0 183--238, 2022.
+\newblock \doi{10.1007/s00205-022-01785-1}.
+
+\bibitem[Hirche and Tomamichel(2024)]{HircheTomamichel2024}
+C.~Hirche and M.~Tomamichel.
+\newblock Quantum {R}{\'e}nyi and {$f$}-divergences from integral representations.
+\newblock \emph{Commun. Math. Phys.}, 405:\penalty0 208, 2024.
+\newblock \doi{10.1007/s00220-024-05087-3}.
+
+\bibitem[Beigi et~al.(2025)Beigi, Hirche, and Tomamichel]{Beigi2025}
+S.~Beigi, C.~Hirche, and M.~Tomamichel.
+\newblock Some properties and applications of the new quantum {$f$}-divergences, 2025.
+\newblock \arxiv{2501.03799}.
+
+\bibitem[Mandelstam(1958)]{Mandelstam1958}
+S.~Mandelstam.
+\newblock Determination of the pion-nucleon scattering amplitude from dispersion relations and unitarity. {G}eneral theory.
+\newblock \emph{Phys. Rev.}, 112:\penalty0 1344--1360, 1958.
+\newblock \doi{10.1103/PhysRev.112.1344}.
+
+\bibitem[Ford and Wheeler(1959)]{FordWheeler1959}
+K.~W. Ford and J.~A. Wheeler.
+\newblock Semiclassical description of scattering.
+\newblock \emph{Ann. Phys.}, 7:\penalty0 259--286, 1959.
+\newblock \doi{10.1016/0003-4916(59)90026-0}.
+
+\bibitem[Johnson et~al.(2020)Johnson, Lupsasca, Strominger, Wong, et~al.]{Johnson2020}
+M.~D. Johnson, A.~Lupsasca, A.~Strominger, G.~N. Wong, et~al.
+\newblock Universal interferometric signatures of a black hole's photon ring.
+\newblock \emph{Sci. Adv.}, 6:\penalty0 eaaz1310, 2020.
+\newblock \doi{10.1126/sciadv.aaz1310}.
+
+\bibitem[Bristol(1966)]{Bristol1966}
+E.~Bristol.
+\newblock On a new measure of interaction for multivariable process control.
+\newblock \emph{IEEE Trans. Autom. Control}, 11:\penalty0 133--134, 1966.
+\newblock \doi{10.1109/TAC.1966.1098266}.
+
+\bibitem[Yurke et~al.(1986)Yurke, McCall, and Klauder]{YurkeMcCallKlauder1986}
+B.~Yurke, S.~L. McCall, and J.~R. Klauder.
+\newblock {SU}(2) and {SU}(1,1) interferometers.
+\newblock \emph{Phys. Rev. A}, 33:\penalty0 4033--4054, 1986.
+\newblock \doi{10.1103/PhysRevA.33.4033}.
+
+\bibitem[Goudsmit and Saunderson(1940)]{GoudsmitSaunderson1940}
+S.~Goudsmit and J.~L. Saunderson.
+\newblock Multiple scattering of electrons.
+\newblock \emph{Phys. Rev.}, 57:\penalty0 24--29, 1940.
+\newblock \doi{10.1103/PhysRev.57.24}.
+
+\bibitem[Aravind(1997)]{Aravind1997}
+P.~K. Aravind.
+\newblock The {W}igner angle as an anholonomy in rapidity space.
+\newblock \emph{Am. J. Phys.}, 65:\penalty0 634--636, 1997.
+\newblock \doi{10.1119/1.18620}.
+
+\bibitem[Rhodes and Semon(2004)]{RhodesSemon2004}
+J.~A. Rhodes and M.~D. Semon.
+\newblock Relativistic velocity space, {W}igner rotation, and {T}homas precession.
+\newblock \emph{Am. J. Phys.}, 72:\penalty0 943--960, 2004.
+\newblock \doi{10.1119/1.1652040}.
+
+\bibitem[Elvang and Huang(2015)]{ElvangHuang2015}
+H.~Elvang and Y.-t. Huang.
+\newblock \emph{Scattering Amplitudes in Gauge Theory and Gravity}.
+\newblock Cambridge University Press, Cambridge, 2015.
+\newblock \doi{10.1017/CBO9781107706620}.
+
+\bibitem[Bern et~al.(2008)Bern, Carrasco, and Johansson]{BCJ2008}
+Z.~Bern, J.~J.~M. Carrasco, and H.~Johansson.
+\newblock New relations for gauge-theory amplitudes.
+\newblock \emph{Phys. Rev. D}, 78:\penalty0 085011, 2008.
+\newblock \doi{10.1103/PhysRevD.78.085011}.
+
+\bibitem[Bern et~al.(2024)Bern, Carrasco, Chiodaroli, Johansson, and Roiban]{BernReview2024}
+Z.~Bern, J.~J. Carrasco, M.~Chiodaroli, H.~Johansson, and R.~Roiban.
+\newblock The duality between color and kinematics and its applications.
+\newblock \emph{J. Phys. A}, 57:\penalty0 333002, 2024.
+\newblock \doi{10.1088/1751-8121/ad5fd0}.
+
+\bibitem[{'t Hooft}(1987)]{tHooft1987}
+G.~{'t Hooft}.
+\newblock Graviton dominance in ultra-high-energy scattering.
+\newblock \emph{Phys. Lett. B}, 198:\penalty0 61--63, 1987.
+\newblock \doi{10.1016/0370-2693(87)90159-6}.
+
+\bibitem[Benincasa et~al.(2007)Benincasa, Boucher-Veronneau, and Cachazo]{Benincasa2007}
+P.~Benincasa, C.~Boucher-Veronneau, and F.~Cachazo.
+\newblock Taming tree amplitudes in general relativity.
+\newblock \emph{J. High Energy Phys.}, 2007\penalty0 (11):\penalty0 057, 2007.
+\newblock \doi{10.1088/1126-6708/2007/11/057}.
+
+\bibitem[Arkani-Hamed and Kaplan(2008)]{ArkaniHamedKaplan2008}
+N.~Arkani-Hamed and J.~Kaplan.
+\newblock On tree amplitudes in gauge theory and gravity.
+\newblock \emph{J. High Energy Phys.}, 2008\penalty0 (04):\penalty0 076, 2008.
+\newblock \doi{10.1088/1126-6708/2008/04/076}.
+
+\bibitem[Jackiw(1985)]{Jackiw1985}
+R.~Jackiw.
+\newblock Lower dimensional gravity.
+\newblock \emph{Nucl. Phys. B}, 252:\penalty0 343--356, 1985.
+\newblock \doi{10.1016/0550-3213(85)90448-1}.
+
+\bibitem[Teitelboim(1983)]{Teitelboim1983}
+C.~Teitelboim.
+\newblock Gravitation and {H}amiltonian structure in two spacetime dimensions.
+\newblock \emph{Phys. Lett. B}, 126:\penalty0 41--45, 1983.
+\newblock \doi{10.1016/0370-2693(83)90012-6}.
+
+\bibitem[Almheiri and Polchinski(2015)]{AlmheiriPolchinski2015}
+A.~Almheiri and J.~Polchinski.
+\newblock Models of {AdS}$_2$ backreaction and holography.
+\newblock \emph{J. High Energy Phys.}, 2015\penalty0 (11):\penalty0 014, 2015.
+\newblock \doi{10.1007/JHEP11(2015)014}.
+
+\bibitem[Maldacena et~al.(2016)Maldacena, Stanford, and Yang]{MaldacenaStanfordYang2016}
+J.~Maldacena, D.~Stanford, and Z.~Yang.
+\newblock Conformal symmetry and its breaking in two-dimensional nearly anti-de {S}itter space.
+\newblock \emph{Prog. Theor. Exp. Phys.}, 2016:\penalty0 12C104, 2016.
+\newblock \doi{10.1093/ptep/ptw124}.
+
+\bibitem[Stanford and Witten(2017)]{StanfordWitten2017}
+D.~Stanford and E.~Witten.
+\newblock Fermionic localization of the {S}chwarzian theory.
+\newblock \emph{J. High Energy Phys.}, 2017\penalty0 (10):\penalty0 008, 2017.
+\newblock \doi{10.1007/JHEP10(2017)008}.
+
+\bibitem[Mertens and Turiaci(2023)]{MertensTuriaci2023}
+T.~G. Mertens and G.~J. Turiaci.
+\newblock Solvable models of quantum black holes: a review on {J}ackiw--{T}eitelboim gravity.
+\newblock \emph{Living Rev. Relativ.}, 26:\penalty0 4, 2023.
+\newblock \doi{10.1007/s41114-023-00046-1}.
+
+\bibitem[Calabrese and Cardy(2004)]{CalabreseCardy2004}
+P.~Calabrese and J.~Cardy.
+\newblock Entanglement entropy and quantum field theory.
+\newblock \emph{J. Stat. Mech.}, 2004:\penalty0 P06002, 2004.
+\newblock \doi{10.1088/1742-5468/2004/06/P06002}.
+
+\bibitem[Einstein and Rosen(1935)]{EinsteinRosen1935}
+A.~Einstein and N.~Rosen.
+\newblock The particle problem in the general theory of relativity.
+\newblock \emph{Phys. Rev.}, 48:\penalty0 73--77, 1935.
+\newblock \doi{10.1103/PhysRev.48.73}.
+
+\bibitem[Wald(1984)]{Wald1984}
+R.~M. Wald.
+\newblock \emph{General Relativity}.
+\newblock University of Chicago Press, Chicago, 1984.
+\newblock \doi{10.7208/chicago/9780226870373.001.0001}.
+
+\bibitem[Kantowski and Sachs(1966)]{KantowskiSachs1966}
+R.~Kantowski and R.~K. Sachs.
+\newblock Some spatially homogeneous anisotropic relativistic cosmological models.
+\newblock \emph{J. Math. Phys.}, 7:\penalty0 443--446, 1966.
+\newblock \doi{10.1063/1.1704952}.
+
+\bibitem[Israel(1967)]{Israel1967}
+W.~Israel.
+\newblock Event horizons in static vacuum space-times.
+\newblock \emph{Phys. Rev.}, 164:\penalty0 1776--1779, 1967.
+\newblock \doi{10.1103/PhysRev.164.1776}.
+
+\bibitem[Will(2014)]{Will2014}
+C.~M. Will.
+\newblock The confrontation between general relativity and experiment.
+\newblock \emph{Living Rev. Relativ.}, 17:\penalty0 4, 2014.
+\newblock \doi{10.12942/lrr-2014-4}.
+
+\bibitem[Bertotti et~al.(2003)Bertotti, Iess, and Tortora]{Bertotti2003}
+B.~Bertotti, L.~Iess, and P.~Tortora.
+\newblock A test of general relativity using radio links with the {C}assini spacecraft.
+\newblock \emph{Nature}, 425:\penalty0 374--376, 2003.
+\newblock \doi{10.1038/nature01997}.
+
+\bibitem[Shapiro(1964)]{Shapiro1964}
+I.~I. Shapiro.
+\newblock Fourth test of general relativity.
+\newblock \emph{Phys. Rev. Lett.}, 13:\penalty0 789--791, 1964.
+\newblock \doi{10.1103/PhysRevLett.13.789}.
+
+\bibitem[Shapiro et~al.(2004)Shapiro, Davis, Lebach, and Gregory]{ShapiroSS2004}
+S.~S. Shapiro, J.~L. Davis, D.~E. Lebach, and J.~S. Gregory.
+\newblock Measurement of the solar gravitational deflection of radio waves using geodetic very-long-baseline interferometry data, 1979--1999.
+\newblock \emph{Phys. Rev. Lett.}, 92:\penalty0 121101, 2004.
+\newblock \doi{10.1103/PhysRevLett.92.121101}.
+
+\bibitem[Lambert and {Le Poncin-Lafitte}(2011)]{Lambert2011}
+S.~B. Lambert and C.~{Le Poncin-Lafitte}.
+\newblock Improved determination of $\gamma$ by {VLBI}.
+\newblock \emph{Astron. Astrophys.}, 529:\penalty0 A70, 2011.
+\newblock \doi{10.1051/0004-6361/201016370}.
+
+\bibitem[Gonz{\'a}lez~Hern{\'a}ndez et~al.(2020)Gonz{\'a}lez~Hern{\'a}ndez, Rebolo, Pasquini, et~al.]{GonzalezHernandez2020}
+J.~I. Gonz{\'a}lez~Hern{\'a}ndez, R.~Rebolo, L.~Pasquini, et~al.
+\newblock The solar gravitational redshift from {HARPS-LFC} {M}oon spectra.
+\newblock \emph{Astron. Astrophys.}, 643:\penalty0 A146, 2020.
+\newblock \doi{10.1051/0004-6361/202038937}.
+
+\bibitem[Park et~al.(2017)Park, Folkner, Konopliv, Williams, Smith, and Zuber]{Park2017}
+R.~S. Park, W.~M. Folkner, A.~S. Konopliv, J.~G. Williams, D.~E. Smith, and M.~T. Zuber.
+\newblock Precession of {M}ercury's perihelion from ranging to the {MESSENGER} spacecraft.
+\newblock \emph{Astron. J.}, 153:\penalty0 121, 2017.
+\newblock \doi{10.3847/1538-3881/aa5be2}.
+
+\bibitem[Nordstr{\"o}m(1913)]{Nordstrom1913}
+G.~Nordstr{\"o}m.
+\newblock Zur {T}heorie der {G}ravitation vom {S}tandpunkt des {R}elativit{\"a}tsprinzips.
+\newblock \emph{Ann. Phys. (Leipzig)}, 42:\penalty0 533--554, 1913.
+\newblock \doi{10.1002/andp.19133471303}.
+
+\bibitem[Einstein and Fokker(1914)]{EinsteinFokker1914}
+A.~Einstein and A.~D. Fokker.
+\newblock Die {N}ordstr{\"o}msche {G}ravitationstheorie vom {S}tandpunkt des absoluten {D}ifferentialkalk{\"u}ls.
+\newblock \emph{Ann. Phys. (Leipzig)}, 44:\penalty0 321--328, 1914.
+\newblock \doi{10.1002/andp.19143491009}.
+
+\bibitem[Gordon(1928)]{Gordon1928}
+W.~Gordon.
+\newblock Die {E}nergieniveaus des {W}asserstoffatoms nach der {D}iracschen {Q}uantentheorie des {E}lektrons.
+\newblock \emph{Z. Phys.}, 48:\penalty0 11--14, 1928.
+\newblock \doi{10.1007/BF01351570}.
+
+\bibitem[Kullback and Leibler(1951)]{KullbackLeibler1951}
+S.~Kullback and R.~A. Leibler.
+\newblock On information and sufficiency.
+\newblock \emph{Ann. Math. Stat.}, 22:\penalty0 79--86, 1951.
+\newblock \doi{10.1214/aoms/1177729694}.
+
+\bibitem[Kawai et~al.(2007)Kawai, Parrondo, and {Van den Broeck}]{KawaiParrondo2007}
+R.~Kawai, J.~M.~R. Parrondo, and C.~{Van den Broeck}.
+\newblock Dissipation: the phase-space perspective.
+\newblock \emph{Phys. Rev. Lett.}, 98:\penalty0 080602, 2007.
+\newblock \doi{10.1103/PhysRevLett.98.080602}.
+
+\bibitem[Gibbs and Su(2002)]{GibbsSu2002}
+A.~L. Gibbs and F.~E. Su.
+\newblock On choosing and bounding probability metrics.
+\newblock \emph{Int. Stat. Rev.}, 70:\penalty0 419--435, 2002.
+\newblock \doi{10.1111/j.1751-5823.2002.tb00178.x}.
+
+\bibitem[Jacobson(1995)]{Jacobson1995}
+T.~Jacobson.
+\newblock Thermodynamics of spacetime: the {E}instein equation of state.
+\newblock \emph{Phys. Rev. Lett.}, 75:\penalty0 1260--1263, 1995.
+\newblock \doi{10.1103/PhysRevLett.75.1260}.
+
+\bibitem[Eling et~al.(2006)Eling, Guedens, and Jacobson]{Eling2006}
+C.~Eling, R.~Guedens, and T.~Jacobson.
+\newblock Nonequilibrium thermodynamics of spacetime.
+\newblock \emph{Phys. Rev. Lett.}, 96:\penalty0 121301, 2006.
+\newblock \doi{10.1103/PhysRevLett.96.121301}.
+
+\bibitem[Casini(2008)]{Casini2008}
+H.~Casini.
+\newblock Relative entropy and the {B}ekenstein bound.
+\newblock \emph{Class. Quantum Grav.}, 25:\penalty0 205021, 2008.
+\newblock \doi{10.1088/0264-9381/25/20/205021}.
+
+\bibitem[Wall(2012)]{Wall2012}
+A.~C. Wall.
+\newblock Proof of the generalized second law for rapidly changing fields and arbitrary horizon slices.
+\newblock \emph{Phys. Rev. D}, 85:\penalty0 104049, 2012.
+\newblock \doi{10.1103/PhysRevD.85.104049}.
+
+\bibitem[Bisognano and Wichmann(1976)]{BisognanoWichmann1976}
+J.~J. Bisognano and E.~H. Wichmann.
+\newblock On the duality condition for quantum fields.
+\newblock \emph{J. Math. Phys.}, 17:\penalty0 303--321, 1976.
+\newblock \doi{10.1063/1.522898}.
+
+\bibitem[Lindblad(1975)]{Lindblad1975}
+G.~Lindblad.
+\newblock Completely positive maps and entropy inequalities.
+\newblock \emph{Commun. Math. Phys.}, 40:\penalty0 147--151, 1975.
+\newblock \doi{10.1007/BF01609396}.
+
+\bibitem[Lieb(1973)]{Lieb1973}
+E.~H. Lieb.
+\newblock Convex trace functions and the {W}igner--{Y}anase--{D}yson conjecture.
+\newblock \emph{Adv. Math.}, 11:\penalty0 267--288, 1973.
+\newblock \doi{10.1016/0001-8708(73)90011-X}.
+
+\bibitem[Mohr et~al.(2025)Mohr, Newell, Taylor, and Tiesinga]{CODATA2022}
+P.~J. Mohr, D.~B. Newell, B.~N. Taylor, and E.~Tiesinga.
+\newblock {CODATA} recommended values of the fundamental physical constants: 2022.
+\newblock \emph{Rev. Mod. Phys.}, 97:\penalty0 025002, 2025.
+\newblock \doi{10.1103/RevModPhys.97.025002}.
+
+\bibitem[Morel et~al.(2020)Morel, Yao, Clad{\'e}, and Guellati-Kh{\'e}lifa]{Morel2020}
+L.~Morel, Z.~Yao, P.~Clad{\'e}, and S.~Guellati-Kh{\'e}lifa.
+\newblock Determination of the fine-structure constant with an accuracy of 81 parts per trillion.
+\newblock \emph{Nature}, 588:\penalty0 61--65, 2020.
+\newblock \doi{10.1038/s41586-020-2964-7}.
+
+\bibitem[{'t Hooft} and Veltman(1974)]{tHooftVeltman1974}
+G.~{'t Hooft} and M.~Veltman.
+\newblock One-loop divergencies in the theory of gravitation.
+\newblock \emph{Ann. Inst. H. Poincar{\'e} A}, 20:\penalty0 69--94, 1974.
+
+\bibitem[Goroff and Sagnotti(1986)]{GoroffSagnotti1986}
+M.~H. Goroff and A.~Sagnotti.
+\newblock The ultraviolet behavior of {E}instein gravity.
+\newblock \emph{Nucl. Phys. B}, 266:\penalty0 709--736, 1986.
+\newblock \doi{10.1016/0550-3213(86)90193-8}.
+
+\bibitem[Newman and Janis(1965)]{NewmanJanis1965}
+E.~T. Newman and A.~I. Janis.
+\newblock Note on the {K}err spinning-particle metric.
+\newblock \emph{J. Math. Phys.}, 6:\penalty0 915--917, 1965.
+\newblock \doi{10.1063/1.1704350}.
+
+\end{thebibliography}

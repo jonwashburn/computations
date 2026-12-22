@@ -1,0 +1,1133 @@
+% The Double-Entry Hyperbola
+% Compile with LuaLaTeX and BibTeX: latexmk -lualatex main.tex
+\documentclass[12pt]{article}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{recognitionphysics-paper}
+\usepackage{array,tabularx}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={The Double-Entry Hyperbola: Exchange Cost and Perspective Skew in Kinematics, Scattering, and Clocks},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Mathematical physics},
+  bookmarksdepth=2,
+  pdfkeywords={exchange cost, Joukowski map, crossing symmetry, Wigner rotation, double copy, Schwarzian derivative, isotropic Schwarzschild metric, fluctuation theorem}
+}
+\RecognitionRunningHeads{The Double-Entry Hyperbola}{Washburn}
+\setlength{\parskip}{.5em plus .15em minus .05em}
+\allowdisplaybreaks[2]
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .4ex}{.8em}
+\setlist{itemsep=0.2em,parsep=0.1em,topsep=0.3em}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+
+% ---- theorems
+\newtheoremstyle{main}{0.7em}{0.5em}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{upright}{0.7em}{0.5em}{}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{upright}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\numberwithin{equation}{section}
+\makeatletter
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\if@nobreak\nobreak\else\Needspace{5\baselineskip}\fi}
+\makeatother
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+
+% ---- mathematics
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\mans}{\symsf{s}}
+\newcommand{\mant}{\symsf{t}}
+\newcommand{\manu}{\symsf{u}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\price}{\operatorname{price}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sch}[2]{\{#1,#2\}}               % Schwarzian derivative
+\newcommand{\EP}[1]{\mathrm{E}_P[#1]}
+\newcommand{\EQ}[1]{\mathrm{E}_Q[#1]}
+
+% ---- provenance of numbers: \val{key in the number file}{printed form}
+\newcommand{\val}[2]{#2}
+\newcommand{\Calc}{{\small[Calculated]}}
+\newcommand{\Input}{{\small[Model input]}}
+\newcommand{\Est}{{\small[Estimated]}}
+\newcommand{\Assumed}{{\small[Assumed]}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---- links of the bibliography
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\bibsep}{0.28em plus 0.1em}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\includegraphics[height=12mm]{brand/recognition-physics-mark.pdf}\par
+\vspace{3mm}
+{\fontsize{24}{28}\selectfont\bfseries The Double-Entry Hyperbola\par}
+\vspace{1.5mm}
+{\fontsize{14}{18}\selectfont Exchange Cost and Perspective Skew\\ in Kinematics, Scattering, and Clocks\par}
+\vspace{4mm}
+{\large Jonathan Washburn}\par
+\vspace{1mm}
+{\small Recognition Physics Research Institute, Austin, Texas\par}
+\vspace{1mm}
+{\small 22 December 2026\par}
+\end{center}
+\vspace{-5mm}
+
+\begin{abstract}
+\noindent
+Two parties to an exchange describe it by a complex ratio $z$ and by its reciprocal $1/z$. What both can agree on is a function of $1+J=(z+z^{-1})/2$, and what changes sign when they change sides is $W=(z-z^{-1})/2$. We call $J$ the cost and $W$ the skew of the exchange. They satisfy $(1+J)^2-W^2=1$, the hyperbolic identity on Joukowski's map. We prove a few statements about this pair once, for complex $z$, and read them in four places. A real cost confines $z$ to three lines; for $J=2\mant/\mans$ these are the three channels of a massless collision. When $J$ goes once round one end of the segment $[-2,0]$, the parties are exchanged. When it goes once round the whole segment, $J$ and $W$ return, and $\oint\rd J/W=\pm2\pi\ii$ remains. For two exchanges in a row, as matrices with no entry zero, $1+J_{12}=(1+J_1)(1+J_2)+W_1W_2\cos\varphi$, and averaging over the loop angle $\varphi$ leaves the composition law of a cost alone. Two gluons of equal helicity have color-ordered amplitudes of the sizes $2/|J|$ and $2/|J+2|$, and two gravitons of equal helicity an amplitude of the size $4\kappa^2|\mans|/|W|^2$, $\kappa^2=8\pi G$. Its angular factor is a constant times $z^2\{J,z\}$, the Schwarzian derivative of the cost. Up to the constant, no other function has its poles and its fall-off. In Schwarzschild's geometry the area radius is $(2+J)\,GM/c^2$, and a clock at rest runs at the rate $J/W$. A moving body has the energy $mc^2(1+J)$. For a process and its reverse the mean cost equals the mean skew, and near equilibrium the mean entropy produced equals the mean cost to leading order. The ingredients are standard, and every number agrees with general relativity and with tree-level amplitudes. The identities fix neither Newton's constant nor the fine-structure constant, and they say nothing about gravity at very high energy.
+\end{abstract}
+
+% =====================================================================================================================
+\section{Introduction}\label{sec:intro}
+
+You give two and get one. Your ratio for this exchange is $2$. The person across the counter, who gave one and got two, has the ratio $1/2$. Add a ratio to its reciprocal and take half, and both of you get $\val{surface.points.two.one_plus_J}{5/4}$. Subtract the reciprocal instead and take half, and you get $\val{surface.points.two.W}{3/4}$ while the other side gets $\val{surface.points.half.W}{-3/4}$. One number is shared. The other changes sign with the side. And the two are tied together, because the square of the first exceeds the square of the second by exactly one.
+
+This is double-entry bookkeeping in its smallest form. One exchange is entered twice, as $z$ in one book and as $1/z$ in the other. Put
+\begin{equation}\label{eq:def}
+1+J(z)=\frac{z+z^{-1}}2,\qquad W(z)=\frac{z-z^{-1}}2 .
+\end{equation}
+Then $J$ is the same in both books, $W$ changes sign from one book to the other, and
+\begin{equation}\label{eq:hyp}
+(1+J)^2-W^2=1 .
+\end{equation}
+We call $J$ the \emph{cost} of the exchange. For a positive ratio it is zero when nothing is out of balance, at $z=1$, and positive otherwise. We call $W$ the \emph{skew}. Its sign says who gave and who got. The shared half and the directed half are the yin and the yang of the exchange, and we use those names as well.
+
+For $z=\ee^u$ with real $u$, \cref{eq:hyp} reads $\cosh^2u-\sinh^2u=1$, and nobody needs a paper for that. This paper is about complex $z$. When the two parties are waves, what each gives and gets is an amplitude, the ratio is a complex number $z=\ee^{u+\ii\theta}$, and the pair $(J,W)$ lives on a complex curve with more room in it. A real cost can then arise in three different ways, a loop can bring the cost home and leave the parties exchanged, and two exchanges in a row interfere.
+
+The same pair occurs in at least four parts of physics, listed in \cref{tab:places}. Hyperbolic functions occur everywhere, so such a list proves nothing by itself. In each place the pair is there from the start: $1+J$ is the cosine of the scattering angle, the area radius in units of $GM/c^2$ less one, or the Lorentz factor, and for a process $p\,J(p/q)$ is half a term of Pearson's $\chi^2$. So a statement proved once, for a complex number $z$, cannot fail in any of them, and that it holds in all four is no test of it. What one proof can do is show which known facts are the same fact, and where a statement has nothing to say. \Cref{tab:facts} lists five such statements and what each of them says.
+
+\begin{table}[tb]
+\caption{Four places where one ratio carries two entries. $\mans$ and $\mant$ are the invariants of \cref{sec:channels}, $R$ is the area radius and $N$ the rate of a clock at rest. Provenance: the formulas are \Calc, proved in the sections named; reading $p/q$ on a horizon is \Assumed{} (\cref{sec:horizons}).}\label{tab:places}
+\small
+\begin{tabularx}{\textwidth}{@{}L>{\raggedright\arraybackslash}p{37mm}ll>{\raggedright\arraybackslash}p{27mm}l@{}}
+\toprule
+Place & Ratio $z$ & $1+J$ & $W$ & Changing sides & Section\\
+\midrule
+collision of two massless particles & $\ee^{\ii\theta}$, with $\theta$ the scattering angle & $1+2\mant/\mans$ & $\ii\sin\theta$ & $\theta\to-\theta$ & \ref{sec:lines}, \ref{sec:amplitudes}\\\addlinespace[.5em]
+clock at rest near a mass $M$ & isotropic distance over that of the horizon & $\dfrac{Rc^2}{GM}-1$ & $N\,\dfrac{Rc^2}{GM}$ & the other side of the throat & \ref{sec:clocks}\\\addlinespace[.5em]
+body moving at the speed $v$ & Doppler factor\par $\sqrt{(1+v/c)/(1-v/c)}$ & $E/mc^2$ & $p/mc$ & velocity reversed & \ref{sec:energy}\\\addlinespace[.5em]
+process and its reverse & $p/q$, the ratio of their probabilities & $\dfrac{p^2+q^2}{2pq}$ & $\dfrac{p^2-q^2}{2pq}$ & time reversed & \ref{sec:dissipation}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tb]
+\caption{Five statements about a complex ratio, each proved once, and what they say in the four places. Provenance: every entry is \Calc{} in the section where it is proved.}\label{tab:facts}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{38mm}LLLL@{}}
+\toprule
+Statement & Collision & Clock & Moving body & Process\\
+\midrule
+What both sides share is a function of $J$ (\cref{prop:shared}) & at fixed energy, sizes depend on $\cos\theta$ alone & area radius shared, clock rate changes sign & energy shared, momentum reversed & cost shared, entropy changes sign\\\addlinespace[.5em]
+A real cost lies on three lines (\cref{thm:lines}) & the three channels & inside, outside, negative mass & bound, free, negative energy & one line only\\\addlinespace[.5em]
+Once round one end exchanges the sides (\cref{thm:loops}) & $\theta\to-\theta$ & $N\to-N$ round the horizon & $p\to-p$ round $E=mc^2$ & nothing\\\addlinespace[.5em]
+Two in a row (\cref{thm:two}) & two deflections & nothing & addition of velocities, with a turn & $1+\chi^2$ multiplies\\\addlinespace[.5em]
+Schwarzian derivative of $J$ (\cref{prop:schwarzian}) & angular factor for gravitons of equal helicity & the same for $N^2$ as for $J$ & nothing & nothing\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{What is standard.} Every ingredient is. The map $z\mapsto 1+J$ is Joukowski's \cite{Joukowsky1910}, and as a change of variable it is in daily use in calculations with heavy quarks \cite{Bernreuther2005}. The composition law is the law of cosines of hyperbolic and spherical geometry, and the rule that survives when its last term is removed is d'Alembert's functional equation \cite{Aczel1966}. The amplitudes for four particles are those of Parke and Taylor for gluons \cite{ParkeTaylor1986} and of DeWitt \cite{DeWitt1967}, of Grisaru, van Nieuwenhuizen and Wu \cite{GvNW1975} and of Berends, Giele and Kuijf \cite{BGK1988} for gravitons, connected by the relation of Kawai, Lewellen and Tye \cite{KLT1986}. The Schwarzian derivative is classical \cite{Nehari1949,OvsienkoTabachnikov2009}. The metric of \cref{sec:clocks} is Schwarzschild's \cite{Schwarzschild1916} in isotropic coordinates \cite{Weyl1917,Eddington1923}, and the ratio of \cref{sec:energy} is the one on which Milne and then Bondi built special relativity \cite{Milne1935,Bondi1964}. The turn left by a closed walk of boosts was found by Borel \cite{Borel1913} and bears the names of Thomas and Wigner \cite{Thomas1926,Wigner1939}. The mean cost of a mismatch is half of Pearson's $\chi^2$ \cite{Pearson1900}, and the statements on entropy belong to the fluctuation theorems \cite{Jarzynski1997,Crooks1999,Seifert2005}.
+
+\paragraph{What is shown, and what of it is new.} One pair of functions and one rule for changing sides carry the following results, each proved here in full from stated premises. One part, in item 4, is believed new. The rest is known in other variables, and each item says so.
+\begin{enumerate}
+\item A real cost confines $z$ to three lines, and for a massless collision these lines are the three channels (\cref{thm:lines,prop:channels}). \emph{Known, in new variables}: the geometry of Joukowski's map and the kinematics of two particles.
+\item Going round one end of $[-2,0]$ exchanges the sides. The number that is left when $J$ and $W$ are both home is not determined by how often each end was encircled; it depends on the order (\cref{thm:loops}). \emph{Known, in new variables}: the many values of the inverse hyperbolic cosine.
+\item Written as tables of four numbers, none of them zero, any two exchanges between two parties obey one composition law. The skew drops out of it in two different ways. For boosts, what the cost does not take goes into a turn (\cref{thm:two,cor:lose,thm:turn}). \emph{Known, in new variables}: the laws of cosines, d'Alembert's equation, and the rotation of Borel, Thomas and Wigner.
+\item For two gravitons of equal helicity the size of the amplitude is $4\kappa^2|\mans|/|W|^2$ (\cref{thm:sizes}). \emph{Known, in new variables.} Its angular factor is a constant times $z^2\sch Jz$, with the Schwarzian derivative of the cost, and up to the constant no other function has its poles and its fall-off (\cref{cor:schwarzian,thm:unique}). \emph{Believed new}: we have not found this pairing in the literature. The proof is a count of poles.
+\item In Schwarzschild's geometry the light ring, the last bound circle and the last stable circle lie at the costs $\val{schwarzschild.places.light_ring.J}{1}$, $\val{schwarzschild.places.last_bound_circle.J}{2}$ and $\val{schwarzschild.places.last_stable_circle.J}{4}$, and along a radius the clock rate grows by Newton's inverse square exactly (\cref{thm:metric,cor:newton,prop:orbits}). \emph{Known, in new variables.} Given the space around the mass, one of Einstein's equations leaves a family of clock laws, and the last picks the one that is pure skew (\cref{prop:odd}). \emph{Known, in new variables}: the family is in \cite{Dadhich2002,Casadio2002}, and what $z\to1/z$ does to its two parts is in \cite{Dadhich2002}.
+\item For a process and its reverse, the mean cost equals the mean skew exactly when the integral fluctuation theorem holds. The mean entropy produced lies between zero and twice the mean cost, and near equilibrium it equals the mean cost to leading order (\cref{thm:dissipation}). \emph{Known, in new variables}: comparisons of the relative entropy with Pearson's $\chi^2$. The bounds and the leading order hold for quantum states of finite dimension as well, commuting or not (\cref{prop:quantum}). This is \emph{known} \cite{LesniewskiRuskai1999,Temme2010,GaoRouze2022}, and so is a sharper bound with a logarithm \cite{HircheTomamichel2024,Beigi2025}.
+\end{enumerate}
+None of the six changes a known number.
+
+\paragraph{What is not claimed.} \Cref{sec:amplitudes,sec:clocks} start from tree-level amplitudes and from Schwarzschild's solution. They do not derive general relativity. The identities do not give the value or the sign of Newton's constant, they do not fix the fine-structure constant, and they do not bear on what happens to gravity at very high energy. \Cref{sec:open} says why they cannot, and what would have to be added.
+
+\paragraph{Numbers.} Printed results come from one file of computed values. \Calc{} marks a computed number, \Input{} a choice or a measured value that goes in, and \Assumed{} a reading that is not derived. \Cref{sec:checks} says how the numbers were tested and where the programs are.
+
+% =====================================================================================================================
+\section{One ratio seen from two sides}\label{sec:pair}
+
+\begin{definition}\label{def:pair}
+Let $z$ be a complex number, $z\neq0$. Its \emph{cost} $J(z)$ and its \emph{skew} $W(z)$ are the functions in \cref{eq:def}. We write $z=\ee^{\zeta}$ with $\zeta=u+\ii\theta$, so that
+\begin{equation}\label{eq:zeta}
+1+J=\cosh\zeta,\qquad W=\sinh\zeta .
+\end{equation}
+Here $u=\ln|z|$ compares the sizes of the two entries and $\theta$ their phases.
+\end{definition}
+
+Both are holomorphic in $z$; no complex conjugate is taken. We leave out the argument $z$ where it is clear.
+
+\Needspace{7\baselineskip}
+\begin{proposition}[The hyperbola]\label{prop:hyperbola}
+For every $z\neq0$:
+\begin{enumerate}
+\item[(a)] The cost and the skew factor,
+\begin{equation}\label{eq:factors}
+J=\frac{(z-1)^2}{2z},\qquad J+2=\frac{(z+1)^2}{2z},\qquad W=\frac{(z-1)(z+1)}{2z}.
+\end{equation}
+Hence $W^2=J(J+2)$, which is \cref{eq:hyp}.
+\item[(b)] $1+J+W=z$ and $1+J-W=1/z$. The map $z\mapsto(J,W)$ is one-to-one from the nonzero complex numbers onto the curve $(1+J)^2-W^2=1$ in $\C^2$.
+\item[(c)] Changing sides: $J(1/z)=J(z)$ and $W(1/z)=-W(z)$. Changing sign: $J(-z)=-2-J(z)$ and $W(-z)=-W(z)$.
+\item[(d)] $\rd J/W=\rd z/z=\rd\zeta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Expand the squares. The product of the first two expressions is $(z-1)^2(z+1)^2/4z^2=W^2$, and $J(J+2)=(1+J)^2-1$. (b) Add and subtract the two definitions. If $(J,W)$ lies on the curve, then $(1+J+W)(1+J-W)=1$, so $z=1+J+W$ is not zero and has the reciprocal $1+J-W$; its cost and skew are $J$ and $W$. (c) Substitute. (d) $\rd J=(1-z^{-2})\,\rd z/2=W\,\rd z/z$.
+\end{proof}
+
+By (b) the two entries can be read off the pair: $1+J+W$ is the entry in one book and $1+J-W$ the entry in the other. The cost alone does not tell which side one is on. The change of sign in (c) turns a credit of a given size into a debt of the same size. \Cref{tab:examples} gives examples that can be checked by hand.
+
+\begin{table}[tb]
+\centering
+\caption{Seven ratios. The first two are the same exchange seen from its two sides. Provenance: $z$ \Input, the rest \Calc.}\label{tab:examples}
+\small
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+$z$ & $1+J$ & $J$ & $W$ & kind (\cref{sec:lines})\\
+\midrule
+$\val{surface.points.two.z}{2}$ & $\val{surface.points.two.one_plus_J}{\frac54}$ & $\val{surface.points.two.J}{\frac14}$ & $\val{surface.points.two.W}{\frac34}$ & boost\\[.5em]
+$\val{surface.points.half.z}{\frac12}$ & $\val{surface.points.half.one_plus_J}{\frac54}$ & $\val{surface.points.half.J}{\frac14}$ & $\val{surface.points.half.W}{-\frac34}$ & boost, seen from the other side\\[.5em]
+$\val{surface.points.three.z}{3}$ & $\val{surface.points.three.one_plus_J}{\frac53}$ & $\val{surface.points.three.J}{\frac23}$ & $\val{surface.points.three.W}{\frac43}$ & boost\\[.5em]
+$\val{surface.points.four.z}{4}$ & $\val{surface.points.four.one_plus_J}{\frac{17}8}$ & $\val{surface.points.four.J}{\frac98}$ & $\val{surface.points.four.W}{\frac{15}8}$ & boost\\[.5em]
+$\val{surface.points.minus_two.z}{-2}$ & $\val{surface.points.minus_two.one_plus_J}{-\frac54}$ & $\val{surface.points.minus_two.J}{-\frac94}$ & $\val{surface.points.minus_two.W}{-\frac34}$ & trade\\[.5em]
+$\val{surface.points.unit_3_4.z.re}{\frac35}+\val{surface.points.unit_3_4.z.im}{\frac45}\,\ii$ & $\val{surface.points.unit_3_4.one_plus_J}{\frac35}$ & $\val{surface.points.unit_3_4.J}{-\frac25}$ & $\val{surface.points.unit_3_4.W.im}{\frac45}\,\ii$ & turn\\[.5em]
+$1+\ii$ & $\val{surface.points.one_plus_i.one_plus_J.re}{\frac34}+\val{surface.points.one_plus_i.one_plus_J.im}{\frac14}\,\ii$ & $\val{surface.points.one_plus_i.J.re}{-\frac14}+\val{surface.points.one_plus_i.J.im}{\frac14}\,\ii$ & $\val{surface.points.one_plus_i.W.re}{\frac14}+\val{surface.points.one_plus_i.W.im}{\frac34}\,\ii$ & none of the three\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[What both sides can agree on]\label{prop:shared}
+For every rational function $F(z)$ there are unique rational functions $A$ and $B$ with
+\begin{equation}\label{eq:split}
+F(z)=A(J(z))+W(z)\,B(J(z)).
+\end{equation}
+$F$ is the same from both sides, $F(1/z)=F(z)$, if and only if\/ $B=0$. It changes sign with the side if and only if\/ $A=0$.
+\end{proposition}
+\begin{proof}
+Let $F$ be the same from both sides, and write $F=P/Q$ with Laurent polynomials $P$ and $Q$. Multiply above and below by $Q(1/z)$. The denominator $Q(z)Q(1/z)$ is then symmetric under $z\to1/z$, and so is the numerator. A symmetric Laurent polynomial is a linear combination of $1$ and of the sums $s_n=z^n+z^{-n}$, and $s_{n+1}=(z+z^{-1})s_n-s_{n-1}$ with $s_0=2$, $s_1=2(1+J)$ shows that every $s_n$ is a polynomial in $J$. So $F$ is a rational function of $J$. For general $F$, the functions $(F(z)+F(1/z))/2$ and $(F(z)-F(1/z))/2W(z)$ are symmetric, and they give $A$ and $B$. If $A(J)+WB(J)=0$ for all $z$, then also $A(J)-WB(J)=0$, so $A$ and $B$ vanish for all but finitely many of the infinitely many values of $J$. This gives uniqueness, and the last two statements follow from it.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_surface.pdf}
+\caption{The cost and its two sides. \emph{Left}: the surface with height $u=\ln|z|$ over the plane of $J$. Every cost other than $0$ and $-2$ belongs to two points, $z$ on the one side and $1/z$ on the other, such as $2$ and $1/2$ for $J=1/4$. \emph{Right}: the same plane from above. Ellipses join costs of equal $|z|$, and so of equal price, hyperbolas costs of equal phase $\theta$; their foci are $0$ and $-2$. The real costs form three lines: trades (dashed), turns (thick) and boosts (solid).}\label{fig:surface}
+\end{figure}
+
+A statement that both parties accept without agreeing on who is who is therefore a statement about the cost. Whatever else they can say is the sum of such a statement and of $W$ times another one.
+
+\begin{proposition}[Sizes]\label{prop:size}
+With $z=\ee^{u+\ii\theta}$,
+\begin{equation}\label{eq:sizes}
+|J|=\cosh u-\cos\theta,\qquad |J+2|=\cosh u+\cos\theta,\qquad |W|^2=|J|\,|J+2| .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$|z-1|^2=|z|^2+1-2|z|\cos\theta$. Divide by $2|z|$ and use \cref{prop:hyperbola}(a); the same with $-z$ gives the second formula.
+\end{proof}
+
+If the phases are forgotten, the ratio is $|z|$ and its cost is
+\begin{equation}\label{eq:price}
+\price(z)=J(|z|)=\cosh u-1=\half\bigl(|J|+|J+2|\bigr)-1 .
+\end{equation}
+We call this number the \emph{price}. A phase can make the cost smaller, negative or complex. It cannot change the price. By \cref{eq:sizes} the lines of equal price in the plane of $J$ are ellipses with the foci $0$ and $-2$, and the lines of equal $\theta$ are branches of hyperbolas with the same foci (\cref{fig:surface}).
+
+% =====================================================================================================================
+\section{The three real lines}\label{sec:lines}
+
+\subsection{Turns, boosts and trades}
+
+\begin{theorem}[Real costs]\label{thm:lines}
+Let $z=\ee^{u+\ii\theta}$. Then
+\begin{equation}\label{eq:parts}
+J=\cosh u\cos\theta-1+\ii\sinh u\sin\theta,\qquad W=\sinh u\cos\theta+\ii\cosh u\sin\theta .
+\end{equation}
+$J$ is real if and only if\/ $|z|=1$ or $z$ is real, and then $z$ is of one of the three kinds in \cref{tab:kinds}. The three kinds together reach every real number, and they overlap only in the end points $J=0$ and $J=-2$. The change of sides $z\to1/z$ takes each kind to itself. The change of sign $z\to-z$ takes turns to turns and exchanges boosts and trades.
+\end{theorem}
+\begin{proof}
+\Cref{eq:parts} is the addition theorem for $\cosh$ and $\sinh$. The imaginary part of $J$ vanishes if and only if $u=0$ or $\sin\theta=0$, that is $|z|=1$ or $z$ real. Insert $u=0$, $\theta=0$ and $\theta=\pi$. The ranges are those of $\cos\theta-1$, $\cosh r-1$ and $-\cosh r-1$. The last two statements follow because $z\to1/z$ maps the circle, the positive half line and the negative half line to themselves, and $z\to-z$ maps the circle to itself and exchanges the half lines.
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\caption{The three kinds of exchange with a real cost. Here $r$ is a real number. Provenance: \Calc.}\label{tab:kinds}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Kind & $z$ & Cost $J$ & Skew $W$ & Price\\
+\midrule
+turn & $\ee^{\ii\theta}$ & $\cos\theta-1$, from $-2$ to $0$ & $\ii\sin\theta$ & $0$\\
+boost & $\ee^{r}$ & $\cosh r-1$, from $0$ up & $\sinh r$ & $J$\\
+trade & $-\ee^{r}$ & $-\cosh r-1$, from $-2$ down & $-\sinh r$ & $-J-2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In a turn the two parties only rotate into one another, and the price is zero. In a boost their sizes change, and the price is the cost. A trade is a boost in which one entry has also changed its sign: a credit is met by a debt. On these lines the skew is imaginary when the price is zero and real when it is not.
+
+\subsection{Three channels of one collision}\label{sec:channels}
+
+Two massless particles meet and two leave. Count all four momenta as incoming, so that $p_1+p_2+p_3+p_4=0$ and $p_i^2=0$, with units in which $c=1$ and $p^2=(p^0)^2-\mathbf p^2$. The invariants are
+\begin{equation}\label{eq:stu}
+\mans=(p_1+p_2)^2,\qquad \mant=(p_1+p_3)^2,\qquad \manu=(p_1+p_4)^2,\qquad \mans+\mant+\manu=0 .
+\end{equation}
+We write them in upright type to keep $\manu$ apart from $u=\ln|z|$. The cost of the collision is $J=J_{\mant}=2\mant/\mans$. It follows that
+\begin{equation}\label{eq:Jt}
+J_{\manu}=\frac{2\manu}{\mans}=-J-2,\qquad W^2=J(J+2)=-J_{\mant}J_{\manu}=-\frac{4\mant\manu}{\mans^2}.
+\end{equation}
+
+\begin{proposition}[Lines and channels]\label{prop:channels}
+For real momenta with $\mans$, $\mant$, $\manu$ all different from zero, exactly one of the three invariants is positive.
+\begin{enumerate}
+\item[(a)] If it is $\mans$, then $J$ is a turn: $z=\ee^{\ii\theta}$, where $\theta$ is the scattering angle between particle $1$ and outgoing particle $3$ in the center-of-mass frame.
+\item[(b)] If it is $\manu$, then $J$ is a boost, $J>0$. If it is $\mant$, then $J$ is a trade, $J<-2$.
+\item[(c)] Exchanging $\mant$ and $\manu$ is the change of sign $z\to-z$, up to a change of sides.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For two lightlike vectors $(p_i+p_j)^2=2p_i\cdot p_j=2p_i^0p_j^0(1-\cos\theta_{ij})$, where $\theta_{ij}$ is the angle between the unit vectors $\mathbf p_i/p_i^0$ and $\mathbf p_j/p_j^0$. So a nonzero invariant has the sign of the product of the two energies. No energy is zero, and the four energies add up to zero, so both signs occur. Suppose three of them had the same sign, say those of $1$, $2$ and $3$. Then $0=p_4^2=(p_1+p_2+p_3)^2=2p_1\cdot p_2+2p_1\cdot p_3+2p_2\cdot p_3$ is a sum of terms $\geq0$, so all three vanish, against the assumption. So two energies are positive and two negative. Particle $1$ shares its sign with exactly one other particle, and the invariant with that particle is the positive one.
+(a) If the energies of $1$ and $2$ are negative, reverse all four momenta; the invariants stay as they are. In the center-of-mass frame let each particle have the energy $E$. Then $\mans=4E^2$, and with the physical outgoing momentum $k_3=-p_3$ we have $\mant=-2p_1\cdot k_3=-2E^2(1-\cos\theta)$, so $J=\cos\theta-1$. (b) If $\manu>0$, then $\mans<0$ and $\mant<0$, so $J>0$. If $\mant>0$, then $\mans<0$, and $J_{\manu}=2\manu/\mans>0$ gives $J=-2-J_{\manu}<-2$. (c) By \cref{eq:Jt} the exchange takes $J$ to $-2-J$. By \cref{prop:hyperbola} the ratios with this cost are $-z$ and $-1/z$.
+\end{proof}
+
+That one analytic function describes three different collisions is Mandelstam's principle \cite{Mandelstam1958}. In the language of costs the three collisions are three lines on one sphere, the sphere of $z$. \Cref{tab:channels} takes one collision and reads it three times.
+
+\begin{table}[tb]
+\centering
+\caption{One collision with $\tan(\theta/2)=3/4$ and the energy $E=1$ for each particle, read three times with the names of the particles exchanged. Provenance: \Calc{} from $E$ and $\theta$, which are \Input.}\label{tab:channels}
+\small
+\begin{tabular}{@{}lccccccl@{}}
+\toprule
+Positive & $\mans$ & $\mant$ & $\manu$ & $z$ & $J$ & $W$ & Kind\\
+\midrule
+$\mans$ & $\val{four_point.channels.turn.s}{4}$ & $\val{four_point.channels.turn.t}{-\frac{36}{25}}$ & $\val{four_point.channels.turn.u}{-\frac{64}{25}}$ & $\val{four_point.channels.turn.z.re}{\frac{7}{25}}+\val{four_point.channels.turn.z.im}{\frac{24}{25}}\,\ii$ & $\val{four_point.channels.turn.J}{-\frac{18}{25}}$ & $\val{four_point.channels.turn.W.im}{\frac{24}{25}}\,\ii$ & turn\\[.45em]
+$\manu$ & $\val{four_point.channels.boost.s}{-\frac{64}{25}}$ & $\val{four_point.channels.boost.t}{-\frac{36}{25}}$ & $\val{four_point.channels.boost.u}{4}$ & $\val{four_point.channels.boost.z}{4}$ & $\val{four_point.channels.boost.J}{\frac98}$ & $\val{four_point.channels.boost.W}{\frac{15}8}$ & boost\\[.45em]
+$\mant$ & $\val{four_point.channels.trade.s}{-\frac{64}{25}}$ & $\val{four_point.channels.trade.t}{4}$ & $\val{four_point.channels.trade.u}{-\frac{36}{25}}$ & $\val{four_point.channels.trade.z}{-4}$ & $\val{four_point.channels.trade.J}{-\frac{25}8}$ & $\val{four_point.channels.trade.W}{-\frac{15}8}$ & trade\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table shows a relation between an angle and a boost. When $\manu$ is positive and $\theta_{\manu}$ is the scattering angle in that channel, $\mant=-\manu(1-\cos\theta_{\manu})/2$ and $\mans=-\manu(1+\cos\theta_{\manu})/2$, so $J=2\tan^2(\theta_{\manu}/2)$. With $J=\cosh r-1=2\sinh^2(r/2)$ this is
+\begin{equation}\label{eq:gudermann}
+\sinh\frac r2=\tan\frac{\theta_{\manu}}2 .
+\end{equation}
+For $\tan(\theta_{\manu}/2)=3/4$ it gives $\ee^{r/2}=3/4+5/4=2$ and $z=4$, as in the table.
+
+\subsection{The same lines elsewhere}
+
+For a body of rest energy $mc^2$ we shall find $1+J=E/mc^2$. Free motion is a boost. Energies between $-mc^2$ and $mc^2$ are turns, with an imaginary momentum; they belong to bound states (\cref{sec:energy}). Energies below $-mc^2$ are trades, the branch that is read as the antiparticle. Near a mass, the outside of a horizon is a boost, the inside a turn, and the field of a negative mass a trade (\cref{sec:clocks}). A ratio of two probabilities is positive, so it is always a boost.
+
+% =====================================================================================================================
+\section{Loops: what the cost does not show}\label{sec:loops}
+
+Given a cost $J$, the skew is $W=\pm\sqrt{J(J+2)}$. Away from $J=0$ and $J=-2$ there are two values, one for each side. Let $J$ change with time and come back to where it was. Does the skew come back as well?
+
+\begin{theorem}[Loops]\label{thm:loops}
+Let $\gamma$ be a closed, piecewise smooth path in the plane of\/ $J$ that avoids $0$ and $-2$. Let $n_0$ and $n_{-2}$ be the numbers of times it winds round these two points. Let it start at $J(z_*)$ with $z_*=\ee^{\zeta_*}$, and follow $W$ along it without a jump, starting from $W(z_*)$.
+\begin{enumerate}
+\item[(a)] $W$ returns to its first value if\/ $n_0+n_{-2}$ is even. If it is odd, $W$ arrives with the opposite sign: the two sides have been exchanged, $z_*\to1/z_*$.
+\item[(b)] There is an integer $k$ with
+\begin{equation}\label{eq:loop}
+\int_\gamma\frac{\rd J}W=2\pi\ii k\quad(n_0+n_{-2}\text{ even}),\qquad \int_\gamma\frac{\rd J}W=2\pi\ii k-2\zeta_*\quad(n_0+n_{-2}\text{ odd}).
+\end{equation}
+\item[(c)] If\/ $z$ runs once round the circle $|z|=\ee^{u_0}$, $u_0>0$, anticlockwise, then $J$ runs once round an ellipse with the foci $0$ and $-2$, $J$ and $W$ both return, and $\oint\rd J/W=2\pi\ii$. Hence every $k$ occurs.
+\item[(d)] The number $k$ is not a function of\/ $n_0$ and $n_{-2}$. Let $|z_*|>1$, start in the upper half plane, go once anticlockwise round $0$ and then once anticlockwise round $-2$, and let each lap cross the real axis only twice. Or make the two laps in the other order. Both paths have $n_0=n_{-2}=1$. The first gives $k=-1$, the second $k=+1$. For $|z_*|<1$ the two signs are exchanged.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $J\neq0,-2$ the equation $z^2-2(1+J)z+1=0$ has two different roots, because its discriminant is $4J(J+2)$, and the roots are reciprocal to each other. So $z\mapsto J(z)$ is a two-sheeted covering of the plane without $0$ and $-2$, and $\gamma$ lifts to a unique path $z(t)$ that starts at $z_*$ and ends at $z_*$ or at $1/z_*$. The value of $W$ followed without a jump is $W(z(t))$.
+
+(a) The argument of $W^2=J(J+2)$ changes by $2\pi(n_0+n_{-2})$ along $\gamma$, so $W$ is multiplied by $(-1)^{n_0+n_{-2}}$. Since $W(z_*)\neq0$, a change of sign means that the path ends at $1/z_*$. (b) By \cref{prop:hyperbola}(d) the integral is the change of $\zeta=\ln z$ followed along the path. It starts at $\zeta_*$ and ends at a logarithm of $z_*$, which is $\zeta_*+2\pi\ii k$, or of $1/z_*$, which is $-\zeta_*+2\pi\ii k$. (c) Here $\zeta=u_0+\ii t$ with $t$ from $0$ to $2\pi$, and by \cref{eq:parts} $J+1=\cosh u_0\cos t+\ii\sinh u_0\sin t$. Several laps give the other values of $k$.
+
+(d) Let $S$ be the half strip $\operatorname{Re}\zeta>0$, $0<\operatorname{Im}\zeta<\pi$. The map $\zeta\mapsto J=\cosh\zeta-1$ takes $S$ one-to-one onto the upper half plane, and it takes the three edges $\operatorname{Im}\zeta=0$, $\operatorname{Re}\zeta=0$, $\operatorname{Im}\zeta=\pi$ to $J>0$, $-2<J<0$, $J<-2$. Since $|z_*|>1$, we can take $\zeta_*$ in $S$. A loop once anticlockwise round $0$ crosses the segment $(-2,0)$ downward and comes back upward across $J>0$. Its lift crosses the edge $\operatorname{Re}\zeta=0$ and then the line $\operatorname{Im}\zeta=0$, and ends at the point above $J(z_*)$ in $-S$, which is $\alpha(\zeta_*)=-\zeta_*$. A loop once anticlockwise round $-2$ crosses $J<-2$ downward and comes back across the segment. Its lift crosses $\operatorname{Im}\zeta=\pi$ and then $\operatorname{Re}\zeta=0$, and ends at $\beta(\zeta_*)=2\pi\ii-\zeta_*$. The maps $\alpha$ and $\beta$ leave $J$ unchanged, so they carry lifts to lifts. After the first loop, the lift of the second starts at $\alpha(\zeta_*)$ and is the image under $\alpha$ of the lift that starts at $\zeta_*$. It ends at $\alpha(\beta(\zeta_*))=\zeta_*-2\pi\ii$. In the other order the end is $\beta(\alpha(\zeta_*))=\zeta_*+2\pi\ii$. For $|z_*|<1$ the point $\zeta_*$ lies in $-S$, and all lifts are the images under $\alpha$ of the ones just described, so $k$ changes its sign.
+\end{proof}
+
+The general rule is as short as these two examples. Up to a deformation that avoids the two ends, a closed path is a chain of laps, each once round $0$ or once round $-2$. For a start as in (d), in the upper half plane and with $|z_*|>1$, a lap round $0$ acts as $\alpha$ and a lap round $-2$ as $\beta$, in either direction, because each of the two maps is its own inverse. The path ends at the product of these maps applied to $\zeta_*$, with the first lap outermost. With $|z_*|<1$ the same chain gives $-k$ in place of $k$, and so does a start in the lower half plane. The winding numbers therefore fix $k$ only up to an even number: $k$ is odd exactly when $n_{-2}$ is. Every such $k$ occurs, since a lap round $0$, a lap round $-2$ and the same two laps backward, in this order, leave the winding numbers alone and change $k$ by two. The maps $\zeta\to\pm\zeta+2\pi\ii k$ form the infinite dihedral group, generated by the two reflections $\alpha$ and $\beta$, and part (d) says that this group is not commutative. \Cref{tab:loops,fig:loops} show both kinds of loop from the same starting point.
+
+Two walks along the turns show most simply what a record of costs leaves out. In the first, $z=\ee^{2\pi\ii s}$ goes once round the unit circle while $s$ runs from $0$ to $1$. In the second, $z$ goes half way round and comes back the way it went. The cost is the same at every moment, because $\cos2\pi s=\cos2\pi(1-s)$. The walks part at the end $J=-2$. There the skew is zero, and the cost does not say on which side it goes on; this is why \cref{thm:loops} keeps away from the ends. From half way on the skews are opposite, and the integral of $\rd J/W=\rd z/z$, divided by $2\pi\ii$, ends at $\val{winding.two_walks.first_laps}{1}$ in the first walk and at $\val{winding.two_walks.second_laps}{0}$ in the second.
+
+\begin{table}[tb]
+\centering
+\caption{Six closed walks of the cost, with $W$ followed step by step from the square root. The first five start at $z=2$. Provenance: starting points and numbers of laps \Input, the rest \Calc.}\label{tab:loops}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Walk & $J$ at start & $J$ at end & $W$ at start & $W$ at end & $\int\rd J/W$\\
+\midrule
+round both ends, once & $\val{winding.both_ends.start_J}{\frac14}$ & $\val{winding.both_ends.end_J}{\frac14}$ & $\val{winding.both_ends.start_W}{\frac34}$ & $\val{winding.both_ends.end_W}{\frac34}$ & $2\pi\ii=\val{winding.both_ends.total.im}{6.2832}\,\ii$\\[.5em]
+three laps & $\val{winding.both_ends_three_laps.start_J}{\frac14}$ & $\val{winding.both_ends_three_laps.end_J}{\frac14}$ & $\val{winding.both_ends_three_laps.start_W}{\frac34}$ & $\val{winding.both_ends_three_laps.end_W}{\frac34}$ & $6\pi\ii=\val{winding.both_ends_three_laps.total.im}{18.850}\,\ii$\\[.5em]
+one lap backward & $\val{winding.both_ends_backwards.start_J}{\frac14}$ & $\val{winding.both_ends_backwards.end_J}{\frac14}$ & $\val{winding.both_ends_backwards.start_W}{\frac34}$ & $\val{winding.both_ends_backwards.end_W}{\frac34}$ & $-2\pi\ii=\val{winding.both_ends_backwards.total.im}{-6.2832}\,\ii$\\[.5em]
+round $J=0$ alone, once & $\val{winding.one_end.start_J}{\frac14}$ & $\val{winding.one_end.end_J}{\frac14}$ & $\val{winding.one_end.start_W}{\frac34}$ & $\val{winding.one_end.end_W}{-\frac34}$ & $-2\ln2=\val{winding.one_end.total.re}{-1.3863}$\\[.5em]
+round $J=0$ alone, twice & $\val{winding.one_end_twice.start_J}{\frac14}$ & $\val{winding.one_end_twice.end_J}{\frac14}$ & $\val{winding.one_end_twice.start_W}{\frac34}$ & $\val{winding.one_end_twice.end_W}{\frac34}$ & $\val{winding.one_end_twice.total}{0}$\\[.5em]
+round neither end & $\val{winding.neither_end.start_J}{4}$ & $\val{winding.neither_end.end_J}{4}$ & $\val{winding.neither_end.start_W}{4.899}$ & $\val{winding.neither_end.end_W}{4.899}$ & $\val{winding.neither_end.total}{0}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_loops.pdf}
+\caption{Two loops from the same start, $z=2$. \emph{Left}: the plane of $J$ with the segment from $-2$ to $0$. The solid ellipse goes round both ends, the dashed circle round one. \emph{Right}: the running integral $\int\rd J/W$ along each loop, drawn in a complex plane of its own. Round both ends it climbs evenly to $2\pi\ii$, and $J$ and $W$ are home again. Round one end it goes to $-2\ln2$, and $W$ has become $-W$.}\label{fig:loops}
+\end{figure}
+
+\paragraph{Where the loop number is seen.} For a collision $J=\cos\theta-1$ records the direction in which a particle leaves. A particle that is attracted strongly enough can go round the center before it leaves. Its total deflection is then $\pm\theta+2\pi k$, with the same $J$ for every sign and every $k$. These are the images of $\theta$ under the group in \cref{thm:loops}. Ford and Wheeler sum over them in the semiclassical theory of scattering \cite{FordWheeler1959}. Light that passes close to a black hole does the same, and the successive images, one for every further half turn, are its photon rings \cite{Johnson2020}. For a moving body, a loop of the energy round the threshold $E=mc^2$ takes $p$ to $-p$. For a clock near a mass, a loop of the area radius round the horizon takes the rate $N$ to $-N$.
+
+% =====================================================================================================================
+\section{Two exchanges in a row}\label{sec:two}
+
+\subsection{Exchange tables}
+
+An exchange between two parties acts on two amplitudes, one for each. Write it as a table,
+\begin{equation}\label{eq:table}
+\begin{pmatrix}x_1'\\x_2'\end{pmatrix}=A\begin{pmatrix}x_1\\x_2\end{pmatrix},\qquad A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad \det A\neq0 .
+\end{equation}
+The entries $a$ and $d$ say what each party keeps, $b$ and $c$ what passes between them. Each party may choose the unit in which it states its amplitude, before the exchange and after it. A new unit multiplies the amplitude by a complex number different from zero, so $A$ becomes $D'AD$ with diagonal invertible $D$ and $D'$. What can be said without an agreement on units is what does not change under $A\to D'AD$. We use the Pauli matrices $\sigma_1,\sigma_2,\sigma_3$.
+
+\begin{lemma}[The cost of a table]\label{lem:table}
+Let $J(A)=2bc/\det A$.
+\begin{enumerate}
+\item[(a)] $J(D'AD)=J(A)$ for all diagonal invertible $D$, $D'$.
+\item[(b)] $1+J(A)=(ad+bc)/(ad-bc)=\tr(\sigma_3A\sigma_3A^{-1})/2$.
+\item[(c)] If no entry of\/ $A$ is zero, then $A=D'E(\zeta)D$ with diagonal $D$, $D'$ and
+\begin{equation}\label{eq:E}
+E(\zeta)=\begin{pmatrix}\cosh(\zeta/2)&\sinh(\zeta/2)\\\sinh(\zeta/2)&\cosh(\zeta/2)\end{pmatrix},\qquad \cosh\zeta=1+J(A).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $bc$ and $\det A$ are multiplied by the same number $\det D\det D'$. (b) The first form is $1+2bc/(ad-bc)$. For the second, $\sigma_3A\sigma_3$ has the entries $a$, $-b$, $-c$, $d$, and $A^{-1}$ has the entries $d$, $-b$, $-c$, $a$ divided by $\det A$. The trace of the product is $2(ad+bc)/\det A$. (c) Choose $\zeta$ with $\cosh\zeta=1+J(A)$ and write $C=\cosh(\zeta/2)$, $S=\sinh(\zeta/2)$. Then $S^2=J(A)/2=bc/\det A$ and $C^2=1+S^2=ad/\det A$, so $C$ and $S$ are not zero. Put $D=\diag(1,\,Sa/Cb)$ and $D'=\diag(C/a,\,S/c)$. The first three entries of $D'AD$ are $C$, $S$ and $S$, and the last is $(S/c)\,d\,(Sa/Cb)=(S^2/C)(ad/bc)=(S^2/C)(C^2/S^2)=C$. So $D'AD=E(\zeta)$, and this is the claim with the inverse matrices.
+\end{proof}
+
+The table $E(\zeta)$ multiplies $x_1+x_2$ by $\ee^{\zeta/2}$ and $x_1-x_2$ by $\ee^{-\zeta/2}$. The ratio of the two factors is $z=\ee^\zeta$, and $J(E(\zeta))=2\sinh^2(\zeta/2)=\cosh\zeta-1$ is its cost. So $J(A)$ is the cost of a ratio in the sense of \cref{sec:pair}. The number $1+J(A)/2=ad/\det A$ is known in control engineering as the relative gain \cite{Bristol1966}, and so is the fact that it does not depend on the units.
+
+Two kinds of table are common in the laboratory. A beam splitter without loss is a unitary table; there $J(A)=-2|b|^2$, a turn, and $-J/2$ is the chance that a quantum changes sides. A parametric amplifier acts on one amplitude and on the complex conjugate of the other, and it keeps the difference $|x_1|^2-|x_2|^2$; there $J(A)=2|b|^2$, a boost, and $J/2$ is the mean number of pairs that it makes out of the vacuum \cite{YurkeMcCallKlauder1986}. A Lorentz boost in a direction in the $x$--$y$ plane acts on the two components of a spinor as $D\,E(r)\,D^{-1}$ with a diagonal matrix $D$ of phases.
+
+\subsection{The composition law}
+
+\begin{theorem}[Two exchanges]\label{thm:two}
+Let $A_1$ be followed by $A_2$, both invertible, and write $J_{12}=J(A_2A_1)$.
+\begin{enumerate}
+\item[(a)] In every case
+\begin{equation}\label{eq:general}
+1+J_{12}=(1+J_1)(1+J_2)+\frac{2\,(a_1b_1a_2c_2+c_1d_1b_2d_2)}{\det A_1\,\det A_2}.
+\end{equation}
+\item[(b)] Let $A_j=D_j'E(\zeta_j)D_j$ and $W_j=\sinh\zeta_j$. Write the product of the two diagonal matrices that meet in the middle as $D_2D_1'=m\,\diag(\ee^{\ii\varphi/2},\ee^{-\ii\varphi/2})$ with numbers $m$ and $\varphi$; $\varphi$ is real when the two units in the middle differ by phases only. Then
+\begin{equation}\label{eq:compose}
+1+J_{12}=(1+J_1)(1+J_2)+W_1W_2\cos\varphi .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let $P=A_2A_1$. By \cref{lem:table}(b), $(1+J_{12})\det P=P_{11}P_{22}+P_{12}P_{21}$. Multiplying out,
+\begin{align*}
+P_{11}P_{22}&=(a_2a_1+b_2c_1)(c_2b_1+d_2d_1)=a_1b_1a_2c_2+a_1d_1a_2d_2+b_1c_1b_2c_2+c_1d_1b_2d_2,\\
+P_{12}P_{21}&=(a_2b_1+b_2d_1)(c_2a_1+d_2c_1)=a_1b_1a_2c_2+b_1c_1a_2d_2+a_1d_1b_2c_2+c_1d_1b_2d_2 .
+\end{align*}
+The four terms that occur once add up to $(a_1d_1+b_1c_1)(a_2d_2+b_2c_2)$. Divide by $\det P=\det A_1\det A_2$.
+(b) By \cref{lem:table}(a) the outer matrices $D_1$ and $D_2'$ and the number $m$ do not matter. Take $A_2=E(\zeta_2)$ and $A_1=\diag(\ee^{\ii\varphi/2},\ee^{-\ii\varphi/2})E(\zeta_1)$, both of determinant one, and write $C_j$, $S_j$ for the half-angle functions. Then $a_1b_1=C_1S_1\ee^{\ii\varphi}$, $c_1d_1=C_1S_1\ee^{-\ii\varphi}$ and $a_2c_2=b_2d_2=C_2S_2$. The last term in \cref{eq:general} is $4C_1S_1C_2S_2\cos\varphi=\sinh\zeta_1\sinh\zeta_2\cos\varphi$.
+\end{proof}
+
+We call $\varphi$ the \emph{loop angle}. It is the phase of a closed loop, out through one party and back through the other, and no choice of units can remove it. One convention goes with it. A table fixes its skew $W_j$ only up to the sign, because $E(-\zeta)=\sigma_3E(\zeta)\sigma_3$ and the two factors $\sigma_3$ can be counted with the units. A change of the sign of one skew moves $\varphi$ by $\pi$, and only the product $W_1W_2\cos\varphi$ belongs to the tables themselves. We take $W_j>0$ for boosts and $W_j/\ii>0$ for turns. For two boosts in the plane $\varphi$ is then the angle between their directions, and \cref{eq:compose} is the hyperbolic law of cosines, or the rule $\gamma_{12}=\gamma_1\gamma_2(1+\mathbf v_1\cdot\mathbf v_2/c^2)$ for the addition of velocities. For two turns it is the spherical law of cosines. For two beam splitters with a phase $\varphi$ between them, a Mach--Zehnder interferometer, it is the interference of the two paths: with the chances $P_j=-J_j/2$ to change sides,
+\begin{equation}\label{eq:machzehnder}
+1-2P_{12}=(1-2P_1)(1-2P_2)-4\sqrt{P_1(1-P_1)P_2(1-P_2)}\,\cos\varphi .
+\end{equation}
+
+The first term in \cref{eq:compose} contains the costs alone. The second is the product of the two skews. It can be lost in two ways.
+
+\begin{corollary}[Two ways to lose the skew]\label{cor:lose}
+With $J_{12}$ as a function of the loop angle:
+\begin{enumerate}
+\item[(a)] \emph{Cancellation.} $J_{12}(\varphi)+J_{12}(\varphi+\pi)=2J_1J_2+2J_1+2J_2$ for every $\varphi$. In particular, for all nonzero complex $x$ and $y$,
+\begin{equation}\label{eq:dalembert}
+J(xy)+J(x/y)=2J(x)J(y)+2J(x)+2J(y).
+\end{equation}
+\item[(b)] \emph{Averaging.} The mean of\/ $1+J_{12}$ over all loop angles from $0$ to $2\pi$ is $(1+J_1)(1+J_2)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$\cos(\varphi+\pi)=-\cos\varphi$, and the mean of $\cos\varphi$ is zero. For \cref{eq:dalembert} put $x=\ee^{\zeta_1}$, $y=\ee^{\zeta_2}$. At $\varphi=0$ the right side of \cref{eq:compose} is $\cosh(\zeta_1+\zeta_2)=1+J(xy)$, and at $\varphi=\pi$ it is $\cosh(\zeta_1-\zeta_2)=1+J(x/y)$.
+\end{proof}
+
+The two are different acts. In (a) nothing is forgotten: two definite outcomes are added, and their skew terms cancel. In (b) the loop angle is unknown, and the skew term averages to nothing. For the interferometer, (b) turns \cref{eq:machzehnder} into the rule for chances without interference. For a particle that is deflected twice about random axes, it says that the mean cosines multiply, which is the basis of the theory of multiple scattering \cite{GoudsmitSaunderson1940}.
+
+\Cref{eq:dalembert} is d'Alembert's functional equation for $1+J$. Its continuous real solutions on the positive numbers are known \cite{Aczel1966}: $1+J=0$, $1+J=\cosh(k\ln x)$ and $1+J=\cos(k\ln x)$ with a constant $k$. The first is not zero at $x=1$. So a cost that is zero there and composes in this way without any skew is already a boost or a turn, up to a power of the ratio.
+
+\Cref{tab:compose} and the left panel of \cref{fig:compose} give numbers. The simplest test of the skew is an exchange followed at once by its reverse, $z=2$ and then $z=1/2$, which is the loop angle $180^\circ$ in the middle column. The full law gives $J_{12}=\val{two_exchanges.examples.two_two.loops.deg_180.J12}{0}$: nothing has happened. The averaged law gives $\val{two_exchanges.examples.two_two.yin_alone}{9/16}=W^2$. That is what it costs to forget the direction.
+
+\begin{table}[tb]
+\centering
+\caption{The cost $J_{12}$ of two boosts in a row against the loop angle. The two rows at $0^\circ$ and $180^\circ$ are $J(xy)$ and $J(x/y)$. Provenance: $x$, $y$ and the angles \Input, the costs \Calc.}\label{tab:compose}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $x=\val{two_exchanges.examples.two_three.x}{2}$, $y=\val{two_exchanges.examples.two_three.y}{3}$ & $x=\val{two_exchanges.examples.two_two.x}{2}$, $y=\val{two_exchanges.examples.two_two.y}{2}$ & $x=\val{two_exchanges.examples.four_four.x}{4}$, $y=\val{two_exchanges.examples.four_four.y}{4}$\\
+\midrule
+$J_1$ and $J_2$ & $\val{two_exchanges.examples.two_three.J1}{\frac14}$ and $\val{two_exchanges.examples.two_three.J2}{\frac23}$ & $\val{two_exchanges.examples.two_two.J1}{\frac14}$ and $\val{two_exchanges.examples.two_two.J2}{\frac14}$ & $\val{two_exchanges.examples.four_four.J1}{\frac98}$ and $\val{two_exchanges.examples.four_four.J2}{\frac98}$\\[.5em]
+$W_1W_2$ & $\val{two_exchanges.examples.two_three.yang}{1}$ & $\val{two_exchanges.examples.two_two.yang}{\frac9{16}}$ & $\val{two_exchanges.examples.four_four.yang}{\frac{225}{64}}$\\
+\midrule
+$J_{12}$ at $0^\circ$ & $\val{two_exchanges.examples.two_three.loops.deg_0.J12}{\frac{25}{12}}$ & $\val{two_exchanges.examples.two_two.loops.deg_0.J12}{\frac98}$ & $\val{two_exchanges.examples.four_four.loops.deg_0.J12}{\frac{225}{32}}$\\[.5em]
+$J_{12}$ at $60^\circ$ & $\val{two_exchanges.examples.two_three.loops.deg_60.J12}{\frac{19}{12}}$ & $\val{two_exchanges.examples.two_two.loops.deg_60.J12}{\frac{27}{32}}$ & $\val{two_exchanges.examples.four_four.loops.deg_60.J12}{\frac{675}{128}}$\\[.5em]
+$J_{12}$ at $90^\circ$ & $\val{two_exchanges.examples.two_three.loops.deg_90.J12}{\frac{13}{12}}$ & $\val{two_exchanges.examples.two_two.loops.deg_90.J12}{\frac9{16}}$ & $\val{two_exchanges.examples.four_four.loops.deg_90.J12}{\frac{225}{64}}$\\[.5em]
+$J_{12}$ at $120^\circ$ & $\val{two_exchanges.examples.two_three.loops.deg_120.J12}{\frac7{12}}$ & $\val{two_exchanges.examples.two_two.loops.deg_120.J12}{\frac9{32}}$ & $\val{two_exchanges.examples.four_four.loops.deg_120.J12}{\frac{225}{128}}$\\[.5em]
+$J_{12}$ at $180^\circ$ & $\val{two_exchanges.examples.two_three.loops.deg_180.J12}{\frac1{12}}$ & $\val{two_exchanges.examples.two_two.loops.deg_180.J12}{0}$ & $\val{two_exchanges.examples.four_four.loops.deg_180.J12}{0}$\\
+\midrule
+mean over all angles & $\val{two_exchanges.examples.two_three.yin_alone}{\frac{13}{12}}$ & $\val{two_exchanges.examples.two_two.yin_alone}{\frac9{16}}$ & $\val{two_exchanges.examples.four_four.yin_alone}{\frac{225}{64}}$\\[.5em]
+$2J_1J_2+2J_1+2J_2$ & $\val{two_exchanges.examples.two_three.sum}{\frac{13}6}$ & $\val{two_exchanges.examples.two_two.sum}{\frac98}$ & $\val{two_exchanges.examples.four_four.sum}{\frac{225}{32}}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_compose.pdf}
+\caption{\emph{Left}: the cost of two boosts in a row, $z=2$ and $z=3$, against the loop angle. Two values half a turn apart, such as the marked pair, always have the mean $J_1J_2+J_1+J_2$ (dashed), which is also the mean over all angles. \emph{Right}: a closed walk of three boosts in the space of velocities, drawn in a quarter of Poincar\'e's disk with rest at its center: a leg with $z=4$, a second one at a right angle to it, and the way home. The angles of the triangle fall short of $180^\circ$ by $\omega$, and $\omega$ is the angle by which the body has been turned when it is at rest again.}\label{fig:compose}
+\end{figure}
+
+\subsection{The turn that is left over}\label{sec:turn}
+
+At a right angle the skews drop out of the cost altogether. They are not lost. For boosts they reappear as a rotation, and there is one formula for every loop angle. Write
+\begin{equation}\label{eq:boosts}
+B_{\mathbf n}(r)=\exp(\half r\,\mathbf n\cdot\symbf{\sigma})=\cosh\frac r2+\sinh\frac r2\;\mathbf n\cdot\symbf{\sigma},\qquad R(\omega)=\exp(-\half\ii\omega\sigma_3)
+\end{equation}
+for the boost of rapidity $r$ along the unit vector $\mathbf n$ and for the rotation by $\omega$ in the $x$--$y$ plane, both acting on spinors.
+
+\begin{theorem}[Two boosts leave a turn]\label{thm:turn}
+Let $\mathbf n_1$ and $\mathbf n_2$ be unit vectors in the $x$--$y$ plane, let $\varphi$ be the angle from $\mathbf n_1$ to $\mathbf n_2$, and let $a,b>0$. Let $J_1,W_1$ belong to $\ee^a$ and $J_2,W_2$ to $\ee^b$. Then there are a unit vector $\mathbf m$ in the plane and numbers $c\geq0$ and $\omega$ with
+\begin{equation}\label{eq:split2}
+B_{\mathbf n_2}(b)\,B_{\mathbf n_1}(a)=B_{\mathbf m}(c)\,R(\omega),
+\end{equation}
+where $\cosh c=1+J_{12}$ is given by \cref{eq:compose} and
+\begin{equation}\label{eq:turn}
+(2+J_{12})\sin\omega=\sin\varphi\,(W_1W_2+J_1J_2\cos\varphi),\qquad
+\tan\frac\omega2=\frac{\sin\varphi}{\coth\frac a2\coth\frac b2+\cos\varphi}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $M$ be the left side of \cref{eq:split2}. It has determinant one, so it can be written in exactly one way as $M=BR$ with a positive Hermitian $B$ and a unitary $R$, both of determinant one: $B$ is the positive root of $MM^\dagger$. For a matrix $X$ put $\Theta(X)=\sigma_3(X^\dagger)^{-1}\sigma_3$. This map respects products, and it leaves $B_{\mathbf n}(r)$ unchanged when $\mathbf n$ lies in the plane, because $\sigma_3$ anticommutes with $\sigma_1$ and $\sigma_2$. So $\Theta(M)=M$. Since $\Theta(B)$ is positive Hermitian and $\Theta(R)$ is unitary, $\Theta(B)=B$ and $\Theta(R)=R$. The second equation says that $R$ commutes with $\sigma_3$, so $R=R(\omega)$. The first says that $\ln B$ anticommutes with $\sigma_3$, so $B=B_{\mathbf m}(c)$ with $\mathbf m$ in the plane.
+
+Now compare coefficients. Write $C_a=\cosh(a/2)$, $S_a=\sinh(a/2)$ and so on. Since ${(\mathbf n_2\cdot\symbf{\sigma})}{(\mathbf n_1\cdot\symbf{\sigma})}=\cos\varphi-\ii\sin\varphi\,\sigma_3$, the parts of \cref{eq:split2} along the unit matrix and along $\sigma_3$ are
+\begin{equation}\label{eq:coeff}
+C_c\cos\frac\omega2=C_aC_b+S_aS_b\cos\varphi,\qquad C_c\sin\frac\omega2=S_aS_b\sin\varphi .
+\end{equation}
+Their quotient is the second formula in \cref{eq:turn}. Four times their product is
+\[
+2C_c^2\sin\omega=4S_aS_b\sin\varphi\,(C_aC_b+S_aS_b\cos\varphi)=\sin\varphi\,(\sinh a\sinh b+4S_a^2S_b^2\cos\varphi).
+\]
+Here $2C_c^2=1+\cosh c=2+J_{12}$ and $2S_a^2=J_1$, $2S_b^2=J_2$. This is the first formula. Finally $B_{\mathbf n}(r)=D\,E(r)\,D^{-1}$ with $D=\diag(\ee^{-\ii\chi/2},\ee^{\ii\chi/2})$ when $\mathbf n$ has the azimuth $\chi$, and $J(MR(\omega)^{-1})=J(M)$ by \cref{lem:table}(a), so \cref{thm:two}(b) gives $\cosh c=1+J_{12}$ with the loop angle $\varphi$.
+\end{proof}
+
+The loop angle thus divides the product $W_1W_2$ between the two halves of the result. With $\varphi=0$ all of it is in the cost and nothing is turned. At a right angle none of it is in the cost, and
+\begin{equation}\label{eq:rightangle}
+J_{12}=J_1J_2+J_1+J_2,\qquad \sin\omega=\frac{W_1W_2}{2+J_{12}},\qquad \tan\omega=\frac{W_1W_2}{2+J_1+J_2}.
+\end{equation}
+
+\begin{corollary}[A closed walk of boosts]\label{cor:walk}
+Boost a body at rest by $a$ along $x$, then by $b$ along $y$ as seen in its own rest frame, and then bring it to rest by a boost without a turn. Its momentum is zero again, $\Delta p=0$, but it has been turned, against the sense of the walk, by the angle
+\begin{equation}\label{eq:wigner}
+\omega=2\arctan\Bigl(\tanh\frac a2\,\tanh\frac b2\Bigr),\qquad\text{for equal legs}\quad \omega=2\arctan\bigl(\tanh^2\tfrac r2\bigr)<90^\circ .
+\end{equation}
+In the space of velocities, whose curvature is $-1$, the walk goes once round the right triangle with the legs $a$ and $b$, and $\omega$ is the area of this triangle.
+\end{corollary}
+\begin{proof}
+A boost made in the rest frame of the moving body multiplies its state from the right, so the first two boosts give $B_{\mathbf x}(a)B_{\mathbf y}(b)$. By \cref{thm:turn}, with $\mathbf n_1$ along $y$, $\mathbf n_2$ along $x$ and $\varphi=-90^\circ$, this is $B_{\mathbf m}(c)\,R(-\omega)$ with the $\omega$ of \cref{eq:wigner}. The last boost undoes $B_{\mathbf m}(c)$. What remains is $R(-\omega)$, which leaves the momentum of a body at rest unchanged. The first leg of the walk has the length $a$. The second starts from its end at a right angle and has the length $b$, because a boost of the whole space of velocities changes neither lengths nor angles. The statement on the area is proved in \cref{app:area}.
+\end{proof}
+
+This is the rotation of Borel, Thomas and Wigner \cite{Borel1913,Thomas1926,Wigner1939,Aravind1997,RhodesSemon2004}. For small legs $\omega\approx ab/2$, and that one half is Thomas's. By \cref{eq:rightangle} the sine and the tangent of $\omega$ are rational in the costs and the skews. Two legs with $z=4$ have the cost $\val{triangle.cases.r_ln4.cost_of_leg}{9/8}$ each, the way home costs $\val{triangle.cases.r_ln4.home_cost}{225/64}$, and $\cos\omega=\val{triangle.cases.r_ln4.exp_i_phi.re}{272/353}$, $\sin\omega=\val{triangle.cases.r_ln4.exp_i_phi.im}{225/353}$. The energy and the momentum of the body show none of this. \Cref{tab:triangle} gives more cases.
+
+\begin{table}[tb]
+\centering
+\caption{A closed walk of three boosts, two legs of equal rapidity $r$ at a right angle and the way home. The column $\tan(\omega/2)$ is filled where the value is a fraction. Provenance: $r$ \Input, the rest \Calc.}\label{tab:triangle}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Leg & Speed of a leg, $v/c$ & Cost of a leg & Cost of the way home & $\tan(\omega/2)$ & Turn $\omega$\\
+\midrule
+$r=\ln2$ & $\val{triangle.cases.r_ln2.speed_of_leg}{\frac35}$ & $\val{triangle.cases.r_ln2.cost_of_leg}{\frac14}$ & $\val{triangle.cases.r_ln2.home_cost}{\frac9{16}}$ & $\val{triangle.cases.r_ln2.tan_half_phi}{\frac19}$ & $\val{triangle.cases.r_ln2.phi_deg}{12.68}^\circ$\\[.5em]
+$r=\ln3$ & $\val{triangle.cases.r_ln3.speed_of_leg}{\frac45}$ & $\val{triangle.cases.r_ln3.cost_of_leg}{\frac23}$ & $\val{triangle.cases.r_ln3.home_cost}{\frac{16}9}$ & $\val{triangle.cases.r_ln3.tan_half_phi}{\frac14}$ & $\val{triangle.cases.r_ln3.phi_deg}{28.07}^\circ$\\[.5em]
+$r=\ln4$ & $\val{triangle.cases.r_ln4.speed_of_leg}{\frac{15}{17}}$ & $\val{triangle.cases.r_ln4.cost_of_leg}{\frac98}$ & $\val{triangle.cases.r_ln4.home_cost}{\frac{225}{64}}$ & $\val{triangle.cases.r_ln4.tan_half_phi}{\frac9{25}}$ & $\val{triangle.cases.r_ln4.phi_deg}{39.60}^\circ$\\[.5em]
+$r=\val{triangle.cases.r_3.r}{3}$ & $\val{triangle.cases.r_3.speed_of_leg}{0.9951}$ & $\val{triangle.cases.r_3.cost_of_leg}{9.068}$ & $\val{triangle.cases.r_3.home_cost}{100.36}$ & & $\val{triangle.cases.r_3.phi_deg}{78.66}^\circ$\\[.2em]
+$r=\val{triangle.cases.r_5.r}{5}$ & $\val{triangle.cases.r_5.speed_of_leg}{0.9999}$ & $\val{triangle.cases.r_5.cost_of_leg}{73.21}$ & $\val{triangle.cases.r_5.home_cost}{5506.1}$ & & $\val{triangle.cases.r_5.phi_deg}{88.46}^\circ$\\[.2em]
+limit & $1$ & & & $1$ & $\val{triangle.limit_deg}{90}^\circ$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================================
+\section{From yin to yang squared: gluons and gravitons}\label{sec:amplitudes}
+
+\subsection{Sizes}
+
+We now take the collision of \cref{sec:channels} and ask how strongly it happens. All particles are counted as incoming, and particles $1$ and $2$ have negative helicity, $3$ and $4$ positive helicity. This is the helicity pattern called maximally helicity violating. Units are $\hbar=c=1$. The \emph{premises} of this section are two known results for the lowest order of perturbation theory. First, the gluon amplitudes for two of the color orders, with the coupling and factors of $\ii$ left out, are \cite{ParkeTaylor1986}
+\begin{equation}\label{eq:PT}
+A(1^-2^-3^+4^+)=\frac{\langle12\rangle^4}{\langle12\rangle\langle23\rangle\langle34\rangle\langle41\rangle},\qquad
+A(1^-2^-4^+3^+)=\frac{\langle12\rangle^4}{\langle12\rangle\langle24\rangle\langle43\rangle\langle31\rangle},
+\end{equation}
+where the spinor products satisfy $|\langle ij\rangle|^2=|2p_i\cdot p_j|$ for real momenta. Second, the amplitude of four gravitons is \cite{KLT1986,BGK1988,ElvangHuang2015}
+\begin{equation}\label{eq:KLT}
+|M|=\kappa^2\,|\mans|\,|A(1^-2^-3^+4^+)|\,|A(1^-2^-4^+3^+)|,\qquad \kappa^2=8\pi G .
+\end{equation}
+Many authors write $\kappa^2=32\pi G$; then $\kappa^2$ in \cref{eq:KLT} becomes $(\kappa/2)^2$.
+
+\begin{theorem}[Sizes of the four-particle amplitudes]\label{thm:sizes}
+For real momenta with $\mans\mant\manu\neq0$ and $J=2\mant/\mans$,
+\begin{equation}\label{eq:gluon}
+|A(1^-2^-4^+3^+)|=\frac2{|J|},\qquad |A(1^-2^-3^+4^+)|=\frac2{|J+2|},
+\end{equation}
+\begin{equation}\label{eq:graviton}
+\frac{|M|}{\kappa^2}=\frac{4\,|\mans|}{|W|^2}=\frac{|\mans|^3}{|\mant\,\manu|}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+From $p_1+p_2+p_3+p_4=0$ and $p_i^2=0$ follow $|\langle12\rangle|^2=|\langle34\rangle|^2=|\mans|$, $|\langle13\rangle|^2=|\langle24\rangle|^2=|\mant|$ and $|\langle14\rangle|^2=|\langle23\rangle|^2=|\manu|$. So $|A(1^-2^-4^+3^+)|=|\mans|^2/(|\mans||\mant|)=|\mans/\mant|=2/|J|$ and $|A(1^-2^-3^+4^+)|=|\mans/\manu|=2/|J_{\manu}|=2/|J+2|$. Insert both in \cref{eq:KLT} and use $|J||J+2|=|W|^2=4|\mant\manu|/\mans^2$.
+\end{proof}
+
+One color order of the gluons depends on the distance of the cost from one end of the segment $[-2,0]$, and the other order on the distance from the other end. The four-graviton amplitude contains both, and the product of the two distances is the square of the skew. In this sense the step from gluons to gravitons, now called the double copy \cite{BCJ2008,BernReview2024}, is a step from yin to the square of yang. The statement is about sizes at the lowest order, for four particles, and for the helicities chosen above; remark (ii) gives the others.
+
+Four remarks fix the reading.
+\begin{enumerate}
+\item[(i)] In the forward direction, $\mant\to0$, \cref{eq:graviton} becomes $8\pi G\,\mans^2/|\mant|$, the exchange of one graviton between two fast particles \cite{tHooft1987}.
+\item[(ii)] If the particles of negative helicity are $1$ and $3$ instead, \cref{eq:PT} has $\langle13\rangle^4$ in place of $\langle12\rangle^4$, each gluon amplitude is multiplied by $(\mant/\mans)^2=(J/2)^2$ in size, and the graviton amplitude by $(J/2)^4$. For $1$ and $4$ the factors are $((J+2)/2)^2$ and $((J+2)/2)^4$.
+\item[(iii)] At the scattering angle with $\cos(\theta/2)=\val{four_point.exact_points.half_3_4.cos_half}{4/5}$ everything is a fraction: $J=\val{four_point.exact_points.half_3_4.J_t}{-18/25}$, $-W^2=\val{four_point.exact_points.half_3_4.minus_W2}{576/625}$, the two gluon sizes are $\val{four_point.exact_points.half_3_4.gauge_t}{25/9}$ and $\val{four_point.exact_points.half_3_4.gauge_u}{25/16}$, and $|M|/\kappa^2\mans$ is their product $\val{four_point.exact_points.half_3_4.gravity_over_kappa2_s}{625/144}$.
+\item[(iv)] The angular factor $4/|W|^2$ does not belong to gravity alone. The three color orders of the gluons add up to zero, and the third, with the order $1,3,2,4$, has the size $\mans^2/|\mant\manu|=4/|W|^2$ by itself. The amplitude of two electrons of equal handedness that exchange a photon has the size $2e^2|\mans/\mant+\mans/\manu|=2e^2\cdot4/|W|^2$ when their mass is neglected. What gravity adds is the factor $\kappa^2|\mans|$, a strength that grows with the energy. \Cref{thm:unique} says why the angular factor is the same.
+\end{enumerate}
+
+\begin{table}[tb]
+\centering
+\caption{Four massless particles with the energy $E=1$ each, so $\mans=\val{four_point.points.E_1_deg_45.s}{4}$. Provenance: $E$ and $\theta$ \Input, the rest \Calc. Spinor products evaluated from the momenta give the same sizes (\cref{sec:checks}).}\label{tab:four}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\theta$ & $J=2\mant/\mans$ & $J_{\manu}=2\manu/\mans$ & $|A(1,2,4,3)|$ & $|A(1,2,3,4)|$ & $|M|/\kappa^2$ & $z^2\sch Jz$\\
+\midrule
+$\val{four_point.points.E_1_deg_20.theta_deg}{20}^\circ$ & $\val{four_point.points.E_1_deg_20.J_t}{-0.06031}$ & $\val{four_point.points.E_1_deg_20.J_u}{-1.9397}$ & $\val{four_point.points.E_1_deg_20.gauge_t}{33.163}$ & $\val{four_point.points.E_1_deg_20.gauge_u}{1.0311}$ & $\val{four_point.points.E_1_deg_20.gravity_over_kappa2}{136.78}$ & $\val{four_point.points.E_1_deg_20.bend}{12.823}$\\
+$\val{four_point.points.E_1_deg_45.theta_deg}{45}^\circ$ & $\val{four_point.points.E_1_deg_45.J_t}{-0.29289}$ & $\val{four_point.points.E_1_deg_45.J_u}{-1.7071}$ & $\val{four_point.points.E_1_deg_45.gauge_t}{6.8284}$ & $\val{four_point.points.E_1_deg_45.gauge_u}{1.1716}$ & $\val{four_point.points.E_1_deg_45.gravity_over_kappa2}{32}$ & $\val{four_point.points.E_1_deg_45.bend}{3}$\\
+$\val{four_point.points.E_1_deg_60.theta_deg}{60}^\circ$ & $\val{four_point.points.E_1_deg_60.J_t}{-0.50000}$ & $\val{four_point.points.E_1_deg_60.J_u}{-1.5000}$ & $\val{four_point.points.E_1_deg_60.gauge_t}{4}$ & $\val{four_point.points.E_1_deg_60.gauge_u}{1.3333}$ & $\val{four_point.points.E_1_deg_60.gravity_over_kappa2}{21.333}$ & $\val{four_point.points.E_1_deg_60.bend}{2}$\\
+$\val{four_point.points.E_1_deg_90.theta_deg}{90}^\circ$ & $\val{four_point.points.E_1_deg_90.J_t}{-1}$ & $\val{four_point.points.E_1_deg_90.J_u}{-1}$ & $\val{four_point.points.E_1_deg_90.gauge_t}{2}$ & $\val{four_point.points.E_1_deg_90.gauge_u}{2}$ & $\val{four_point.points.E_1_deg_90.gravity_over_kappa2}{16}$ & $\val{four_point.points.E_1_deg_90.bend}{1.5000}$\\
+$\val{four_point.points.E_1_deg_120.theta_deg}{120}^\circ$ & $\val{four_point.points.E_1_deg_120.J_t}{-1.5000}$ & $\val{four_point.points.E_1_deg_120.J_u}{-0.50000}$ & $\val{four_point.points.E_1_deg_120.gauge_t}{1.3333}$ & $\val{four_point.points.E_1_deg_120.gauge_u}{4}$ & $\val{four_point.points.E_1_deg_120.gravity_over_kappa2}{21.333}$ & $\val{four_point.points.E_1_deg_120.bend}{2}$\\
+$\val{four_point.points.E_1_deg_155.theta_deg}{155}^\circ$ & $\val{four_point.points.E_1_deg_155.J_t}{-1.9063}$ & $\val{four_point.points.E_1_deg_155.J_u}{-0.09369}$ & $\val{four_point.points.E_1_deg_155.gauge_t}{1.0491}$ & $\val{four_point.points.E_1_deg_155.gauge_u}{21.346}$ & $\val{four_point.points.E_1_deg_155.gravity_over_kappa2}{89.583}$ & $\val{four_point.points.E_1_deg_155.bend}{8.3984}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_amplitudes.pdf}
+\caption{Sizes of the four-particle amplitudes against the scattering angle. \emph{Left}: two color orders of the gluons, $2/|J|$ and $2/|J+2|$. \emph{Right}: the four-graviton amplitude divided by $\kappa^2\mans$. The curve is $4/|W|^2$, the product of the two curves on the left. In both panels open circles are values from spinor products; crosses are $(8/3)\,|z^2\sch Jz|$. The vertical scales are logarithmic.}\label{fig:amplitudes}
+\end{figure}
+
+\subsection{The Schwarzian derivative of the cost}
+
+The Schwarzian derivative of a function $f(z)$ is
+\begin{equation}\label{eq:schdef}
+\sch fz=\frac{f'''}{f'}-\frac32\Bigl(\frac{f''}{f'}\Bigr)^2 .
+\end{equation}
+It measures how far $f$ is from a M\"obius map. We use two classical facts \cite{Nehari1949,OvsienkoTabachnikov2009}: it does not change when $f$ is replaced by $(af+b)/(cf+d)$ with $ad\neq bc$, and under a change of variable
+\begin{equation}\label{eq:chain}
+\sch fz=\sch fw\Bigl(\frac{\rd w}{\rd z}\Bigr)^2+\sch wz .
+\end{equation}
+
+\begin{proposition}\label{prop:schwarzian}
+For the cost as a function of\/ $\zeta$ and of\/ $z=\ee^\zeta$,
+\begin{equation}\label{eq:schJ}
+\sch J\zeta=-\frac12-\frac3{2W^2},\qquad z^2\sch Jz=-\frac3{2W^2},\qquad \sch Jz=-\frac6{(z^2-1)^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+In $\zeta$ the derivatives of $J=\cosh\zeta-1$ are $J'=W$, $J''=1+J$, $J'''=W$. So $\sch J\zeta=1-3(1+J)^2/2W^2=1-3(1+1/W^2)/2$. For $\zeta=\ln z$ a direct calculation gives $\sch\zeta z=1/(2z^2)$, and \cref{eq:chain} gives $z^2\sch Jz=\sch J\zeta+1/2$. The last form uses $4z^2W^2=(z^2-1)^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:schwarzian}
+For the amplitude of \cref{thm:sizes},
+\begin{equation}\label{eq:bend}
+\frac{|M|}{\kappa^2}=\frac{4\,|\mans|}{|W|^2}=\frac83\,|\mans|\,\bigl|z^2\sch Jz\bigr| .
+\end{equation}
+\end{corollary}
+
+The number $8/3$ depends on the normalization of the amplitude. That the two functions are proportional does not, and it needs a reason.
+
+\subsection{Why the two agree}
+
+\begin{theorem}[Uniqueness from poles and fall-off]\label{thm:unique}\leavevmode
+\begin{enumerate}
+\item[(a)] Let $q(z)\,\rd z^2$ be a meromorphic quadratic differential on the sphere whose only poles are $z=1$ and $z=-1$, each at most double. Then $q(z)=C/(z^2-1)^2$ with a constant $C$.
+\item[(b)] $\sch Jz\,\rd z^2$ is such a differential, with $C=-6$.
+\item[(c)] Let $F$ be a rational function of\/ $J=2\mant/\mans$ whose only poles are simple ones at $\mant=0$ and $\manu=0$, and which falls at least like $\mant^{-2}$ when $\mant\to\infty$ at fixed $\mans$. Then $F\,(\rd z/z)^2$ is such a differential. Hence $F$ is a constant times $z^2\sch Jz$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The function $f(z)=(z^2-1)^2q(z)$ has no poles in the plane. In the coordinate $w=1/z$ the differential is $q(1/w)\,w^{-4}\rd w^2$, and it has no pole at $w=0$, so $q(z)$ falls at least like $z^{-4}$. Then $f$ is bounded and holomorphic in the whole plane, and by Liouville's theorem it is constant.
+(b) \Cref{eq:schJ} shows it directly. The reason is structural. The map $z\mapsto J$ is two-to-one from the sphere to itself. Where such a map is locally one-to-one, also at its poles and at $z=\infty$, its Schwarzian differential is holomorphic. Where it is $n$-to-one near a point $z_0$, the Schwarzian has a double pole with the coefficient $(1-n^2)/2$. The cost has two such points, $z=\pm1$, both with $n=2$. Near $z=1$ this gives $C/4=-3/2$.
+(c) $J=(z-1)^2/2z$ and $J+2=(z+1)^2/2z$ have double zeros at $z=1$ and $z=-1$, so a simple pole of $F$ at $J=0$ or at $J=-2$ becomes a double pole in $z$. When $z\to0$ or $z\to\infty$, $J$ grows like $1/2z$ or $z/2$, so $F$ vanishes there at least to second order, and this removes the double poles of $(\rd z/z)^2$ at $z=0$ and $z=\infty$.
+\end{proof}
+
+By \cref{eq:graviton} the angular factor of the graviton amplitude has the size of $4/W^2$, and this function satisfies the premises of (c). The premises can also be had without that formula. At the lowest order $M$ is a rational function of the spinors. Divide it by $\langle12\rangle^4[34]^4$, where $[34]$ is the product of the spinors of the other handedness; this factor has the size $\mans^4$ and carries the helicities. What is left depends on the invariants alone, so by its dimension $|M|=\kappa^2|\mans|\,|F|$ with a rational function $F$ of $J$. Amplitudes of the lowest order have only simple poles, each at a place where an intermediate particle can be real \cite{ElvangHuang2015,Benincasa2007}; for fixed $\mans\neq0$ these are $\mant=0$ and $\manu=0$. And when two gravitons of equal helicity take up large opposite momenta, in complex directions that keep $\mans$ and the factor fixed and all particles massless, the amplitude falls off as the inverse square of these momenta, that is, as $\mant^{-2}$ \cite{ArkaniHamedKaplan2008}. So (c) gives the angular factor up to a constant, and \cref{eq:graviton} supplies the constant.
+
+In $z$ the factor becomes $4(\rd z/z)^2/W^2=16\,\rd z^2/(z^2-1)^2$, with $C=16$. The two constants are $16$ and $-6$, and the ratio of their sizes is the $8/3$ in \cref{cor:schwarzian}. So the agreement is not an accident, and it is not evidence of a hidden dynamics either. A function with these poles and this fall-off is unique up to a constant, and the cost, as a function of the ratio, folds the sphere at exactly the two points where the poles lie. The poles alone would not do: $1/J+1/(J+2)$ has the same two, but it falls off more slowly and is another function. The third color order and the two electrons of remark (iv) share the poles and the fall-off, and so they share the function.
+
+The statement depends on which particles have equal helicity. Here they are $1$ and $2$, the pair that belongs to $\mans$. Keep the names $\mans$, $\mant$, $\manu$ and give the negative helicity to $1$ and $3$, or to $1$ and $4$. By remark (ii) the size of $F$ is then $|J|^3/4|J+2|$ or $|J+2|^3/4|J|$. Each of these functions has one pole only and grows like $J^2$. The premises of (c) fail for them, and so does the conclusion. But each of the two patterns has an invariant that belongs to its own pair of equal helicity, and in the ratio made with that invariant the statement is true again.
+
+A M\"obius map of $J$ leaves $\sch Jz$ alone. The six ways to name the invariants $\mans$, $\mant$, $\manu$ are such maps: they take $J$ to $J$, $-J-2$, $4/J$, $-4/(J+2)$, $-2(J+2)/J$ and $-2J/(J+2)$. At a given $z$ the Schwarzian derivative is therefore the same for all six. The amplitude is not, as we have just seen: its helicities single out one of the three invariants.
+
+\subsection{What this has to do with two-dimensional gravity}\label{sec:jt}
+
+Readers will know the Schwarzian derivative from another theory of gravity. In the model of Jackiw and Teitelboim \cite{Jackiw1985,Teitelboim1983} all motion takes place at the boundary of a two-dimensional space, and the action of the boundary is the integral of a Schwarzian derivative, $-K\int\sch F\tau\,\rd\tau$ with a constant $K$ \cite{AlmheiriPolchinski2015,MaldacenaStanfordYang2016,StanfordWitten2017,MertensTuriaci2023}. It is worth saying exactly what is shared.
+
+\emph{The symmetry.} The boundary action does not change under real M\"obius maps of $F$, the group $\mathrm{SL}(2,\R)$, and $\sch Jz$ does not change under complex ones, the group $\mathrm{SL}(2,\C)$. On the boundary all these maps are changes of description and not of state. For the cost this is true of the six maps that rename the invariants. Any other M\"obius map of $J$ leaves the derivative alone but turns one collision into another.
+
+\emph{The two terms.} In \cref{eq:schJ} the constant $-1/2$ is the Schwarzian derivative of the plain exponential, $\sch{\ee^\zeta}\zeta=-1/2$. With $\zeta=2\pi\ii\tau/\beta$ it becomes $\sch{\ee^{2\pi\ii\tau/\beta}}\tau=2\pi^2/\beta^2$, the value on the thermal solution of the boundary theory at inverse temperature $\beta$ \cite{MaldacenaStanfordYang2016}. The other term, $-3/(2W^2)$, comes from the two folds. A fold of order $n$ gives $(1-n^2)/2(z-z_0)^2$ near the fold. With $1/n$ in place of $n$ this is the form in which branch points enter two-dimensional conformal field theory \cite{CalabreseCardy2004}.
+
+\emph{What is not shown.} We derive no boundary action, no dilaton, and no equivalence between a two-dimensional theory and the scattering of four gravitons. The shared object is an invariant of the ratio, and \cref{thm:unique} explains it without any dynamics.
+
+% =====================================================================================================================
+\section{Clocks near a mass}\label{sec:clocks}
+
+\subsection{Schwarzschild's geometry in cost and skew}
+
+Let a mass $M$ be at rest and write $\mu=GM/c^2$. The \emph{premise} of this section is Schwarzschild's solution \cite{Schwarzschild1916},
+\begin{equation}\label{eq:schwarzschild}
+c^2\rd\tau^2=\Bigl(1-\frac{2\mu}R\Bigr)c^2\rd t^2-\frac{\rd R^2}{1-2\mu/R}-R^2\rd\Omega^2 ,
+\end{equation}
+where $4\pi R^2$ is the area of the sphere at $R$. Its isotropic distance $\rho$ is defined by $R=\rho\,(1+\mu/2\rho)^2$ \cite{Weyl1917,Eddington1923}; the horizon $R=2\mu$ lies at $\rho_H=\mu/2$. Compare the two distances:
+\begin{equation}\label{eq:zrho}
+z=\ee^u=\frac\rho{\rho_H}.
+\end{equation}
+
+\begin{theorem}[The geometry in cost and skew]\label{thm:metric}
+With $J$ and $W$ of the ratio in \cref{eq:zrho}, the geometry outside the horizon is
+\begin{equation}\label{eq:metric}
+c^2\rd\tau^2=\frac J{J+2}\,c^2\rd t^2-\mu^2(2+J)^2\bigl(\rd u^2+\rd\Omega^2\bigr).
+\end{equation}
+The area radius is $R=\mu(2+J)$, and a clock at rest runs at the rate
+\begin{equation}\label{eq:clock}
+N=\sqrt{\frac J{J+2}}=\frac JW=\tanh\frac u2 .
+\end{equation}
+The horizon is $J=0$, and $J\to\infty$ far away. The change of sides $z\to1/z$ is the reflection $\rho\to\rho_H^2/\rho$. It leaves $J$, $R$ and the metric unchanged, and it takes $J/W$ to $-J/W$.
+\end{theorem}
+\begin{proof}
+With $\rho=\mu z/2$ we have $R=(\mu z/2)(1+1/z)^2=\mu(z+1)^2/2z=\mu(J+2)$. Then $1-2\mu/R=J/(J+2)$. Further $\rd R=\mu\,\rd J=\mu W\,\rd u$ by \cref{prop:hyperbola}(d), so
+\[
+\frac{\rd R^2}{1-2\mu/R}=\mu^2W^2\,\frac{J+2}J\,\rd u^2=\mu^2(J+2)^2\,\rd u^2 ,
+\]
+because $W^2=J(J+2)$. This is \cref{eq:metric}. The rate of a clock at rest is $\rd\tau/\rd t$, the root of the first coefficient. Outside, $u>0$ and $W>0$, so $\sqrt{J/(J+2)}=J/\sqrt{J(J+2)}=J/W$, and by \cref{prop:hyperbola}(a) $J/W=(z-1)/(z+1)=\tanh(u/2)$. The rest is \cref{prop:hyperbola}(c).
+\end{proof}
+
+Both sides agree on the area of a sphere. They disagree on the sign of the clock. The point $z=1$ is the throat that joins two outer regions, as Einstein and Rosen found \cite{EinsteinRosen1935}, and the time $t$ runs in opposite senses in the two. A black hole that has formed from a star has only one of them.
+
+\Cref{eq:clock} has a simple picture (\cref{fig:clock}). Plot the hyperbola with $W$ to the right and $J$ upward. The rate of a clock is the slope of the line from the horizon at $(0,0)$ to the point $(W,J)$ of the clock. The slope is zero at the horizon and tends to one far away. The height of the point above $J=-2$ is the area radius in units of $\mu$.
+
+\begin{corollary}[Newton's inverse square]\label{cor:newton}
+Let $l$ be the length measured along a radius with rulers at rest. Then, at every distance outside the horizon,
+\begin{equation}\label{eq:newton}
+\frac{\rd R}{\rd l}=N,\qquad c^2\frac{\rd N}{\rd l}=\frac{GM}{R^2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+By \cref{eq:metric} $\rd l=\mu(J+2)\,\rd u$, and $\rd R=\mu W\,\rd u$. So $\rd R/\rd l=W/(J+2)=J/W=N$. From $N=\tanh(u/2)$ follows $\rd N/\rd u=1/(1+\cosh u)=1/(J+2)$, so $\rd N/\rd l=1/\mu(J+2)^2=\mu/R^2$.
+\end{proof}
+
+The second formula has a mechanical meaning. A unit mass that hangs at rest on a long weightless string pulls at the far end with the force $c^2\,\rd N/\rd l$, because the energy that it takes to raise it by $\rd l$ is $c^2\,\rd N$ when it is counted far away. That pull is $GM/R^2$ at every distance, with no correction near the horizon. At the horizon it is called the surface gravity \cite{Wald1984}.
+
+\begin{proposition}[Landmarks]\label{prop:orbits}
+A body on a circular orbit at cost $J$ has the energy $\mathcal E$ per rest energy and the angular momentum $\ell$ per $\mu mc$ given by
+\begin{equation}\label{eq:orbits}
+\mathcal E^2=\frac{J^2}{(J+2)(J-1)},\qquad \ell^2=\frac{(J+2)^2}{J-1}.
+\end{equation}
+Such orbits exist for $J>1$. They are bound, $\mathcal E<1$, for $J>2$, and stable for $J>4$. Light can circle at $J=1$ only. Light that comes from far away escapes if the distance at which it is aimed past the center exceeds $3\sqrt3\,\mu$.
+\end{proposition}
+The proof is the usual one with $R/\mu=J+2$; it is given in \cref{app:orbits}. So the landmarks of a black hole without spin lie at whole-number costs: the horizon at $\val{schwarzschild.places.z_1.J}{0}$, the circle of light at $\val{schwarzschild.places.light_ring.J}{1}$, the last bound circle at $\val{schwarzschild.places.last_bound_circle.J}{2}$, the last stable circle at $\val{schwarzschild.places.last_stable_circle.J}{4}$ (\cref{tab:landmarks}). At the three circles the square of the clock rate, $J/(J+2)$, is $\val{schwarzschild.places.light_ring.clock_squared}{1/3}$, $\val{schwarzschild.places.last_bound_circle.clock_squared}{1/2}$ and $\val{schwarzschild.places.last_stable_circle.clock_squared}{2/3}$. A body on the last stable circle has given away about six percent of its rest energy, $\mathcal E=\val{schwarzschild.places.last_stable_circle.orbit_energy}{0.9428}$.
+
+\begin{table}[tb]
+\centering
+\caption{Clocks at rest at seven places outside a mass, and the limit at the horizon. $J$ and $W$ belong to the ratio $z=\rho/\rho_H$, $N=J/W$ is the rate of the clock, and $R=\mu(2+J)$ is the area radius. Provenance: $z$ is \Input{} in the rows with a whole number, the rest is \Calc.}\label{tab:landmarks}
+\small
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$z$ & $J$ & $W$ & $N$ & $R/\mu$ & Place\\
+\midrule
+$\val{schwarzschild.places.z_1.z}{1}$ & $\val{schwarzschild.places.z_1.J}{0}$ & $\val{schwarzschild.places.z_1.W}{0}$ & $\val{schwarzschild.places.z_1.clock}{0}$ & $\val{schwarzschild.places.z_1.distance}{2}$ & horizon\\[.45em]
+$\val{schwarzschild.places.z_2.z}{2}$ & $\val{schwarzschild.places.z_2.J}{\frac14}$ & $\val{schwarzschild.places.z_2.W}{\frac34}$ & $\val{schwarzschild.places.z_2.clock}{\frac13}$ & $\val{schwarzschild.places.z_2.distance}{\frac94}$ & \\[.45em]
+$\val{schwarzschild.places.z_3.z}{3}$ & $\val{schwarzschild.places.z_3.J}{\frac23}$ & $\val{schwarzschild.places.z_3.W}{\frac43}$ & $\val{schwarzschild.places.z_3.clock}{\frac12}$ & $\val{schwarzschild.places.z_3.distance}{\frac83}$ & \\[.45em]
+$\val{schwarzschild.places.light_ring.z}{3.7321}$ & $\val{schwarzschild.places.light_ring.J}{1}$ & $\val{schwarzschild.places.light_ring.W}{1.7321}$ & $\val{schwarzschild.places.light_ring.clock}{0.57735}$ & $\val{schwarzschild.places.light_ring.distance}{3}$ & light circles\\[.45em]
+$\val{schwarzschild.places.z_4.z}{4}$ & $\val{schwarzschild.places.z_4.J}{\frac98}$ & $\val{schwarzschild.places.z_4.W}{\frac{15}8}$ & $\val{schwarzschild.places.z_4.clock}{\frac35}$ & $\val{schwarzschild.places.z_4.distance}{\frac{25}8}$ & \\[.45em]
+$\val{schwarzschild.places.last_bound_circle.z}{5.8284}$ & $\val{schwarzschild.places.last_bound_circle.J}{2}$ & $\val{schwarzschild.places.last_bound_circle.W}{2.8284}$ & $\val{schwarzschild.places.last_bound_circle.clock}{0.70711}$ & $\val{schwarzschild.places.last_bound_circle.distance}{4}$ & last bound circle\\[.45em]
+$\val{schwarzschild.places.last_stable_circle.z}{9.8990}$ & $\val{schwarzschild.places.last_stable_circle.J}{4}$ & $\val{schwarzschild.places.last_stable_circle.W}{4.8990}$ & $\val{schwarzschild.places.last_stable_circle.clock}{0.81650}$ & $\val{schwarzschild.places.last_stable_circle.distance}{6}$ & last stable circle\\[.45em]
+$\val{schwarzschild.places.z_199.z}{199}$ & $\val{schwarzschild.places.z_199.J}{98.503}$ & $\val{schwarzschild.places.z_199.W}{99.497}$ & $\val{schwarzschild.places.z_199.clock}{0.99}$ & $\val{schwarzschild.places.z_199.distance}{100.50}$ & clocks one percent slow\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_clocks.pdf}
+\caption{\emph{Left}: the hyperbola as a map of the outside of a black hole, with the circle of light ($J=1$), the last bound circle ($2$) and the last stable circle ($4$). The rate $N$ of a clock is the slope of the line from the horizon to the clock, and the height above $J=-2$ is the area radius in units of $\mu=GM/c^2$. Changing sides reflects the picture in the vertical axis. \emph{Right}: the squared clock rate $N^2=J/(J+2)$ along the whole axis of real cost. Boosts (solid) are the outside, turns (thick) the inside, trades (dashed) the field of a negative mass.}\label{fig:clock}
+\end{figure}
+
+\subsection{Inside the horizon}
+
+Let $z$ go from the real axis over to the unit circle, that is, put $\ii\theta$ in place of $u$ in \cref{eq:metric}. Then $J=\cos\theta-1$, the cost is a turn, and
+\begin{equation}\label{eq:inside}
+c^2\rd\tau^2=\mu^2(1+\cos\theta)^2\rd\theta^2-\tan^2\tfrac\theta2\,c^2\rd t^2-\mu^2(1+\cos\theta)^2\rd\Omega^2 .
+\end{equation}
+This is the inside of the black hole, a space of the kind studied by Kantowski and Sachs \cite{KantowskiSachs1966}. The angle $\theta$ has become the time, and $t$ a direction in space. The turn starts at the horizon, $\theta=0$, and ends at $\theta=\pi$, where $J=-2$ and $R=0$. That is the singularity. The horizon and the singularity are the two ends of the segment $[-2,0]$, the two branch points of \cref{sec:loops}. By \cref{eq:inside} the proper time of any body between them is at most
+\begin{equation}\label{eq:life}
+\tau_{\max}=\frac\mu c\int_0^\pi(1+\cos\theta)\,\rd\theta=\frac{\pi GM}{c^3}.
+\end{equation}
+The trades, $J<-2$, have $R=\mu(2+J)<0$. Since \cref{eq:schwarzschild} contains $\mu$ and $R$ only as $\mu/R$ and in even powers, this is the field of the negative mass $-M$ at the positive area radius $|R|$.
+
+\subsection{The clock law is pure skew}
+
+The change of sides does more than decorate. Suppose we knew the geometry of space outside the mass, and not yet the rate of clocks. For a body at rest and empty space, Einstein's equations for a metric $N^2c^2\rd t^2-h_{ij}\rd x^i\rd x^j$ are \cite{Israel1967}
+\begin{equation}\label{eq:static}
+\mathcal R[h]=0,\qquad \nabla^2N=0,\qquad N\,\mathcal R_{ij}[h]=\nabla_i\nabla_jN ,
+\end{equation}
+where $\mathcal R_{ij}$ and $\mathcal R$ are the Ricci tensor and the scalar curvature of $h$. The third is a set of equations. Its trace is $N\mathcal R=\nabla^2N$, so together with the first it contains the second. We keep the three apart to see what each of them does.
+
+\begin{proposition}\label{prop:odd}
+Let $h=(1+\mu/2\rho)^4(\rd\rho^2+\rho^2\rd\Omega^2)$, the space of \cref{thm:metric}. It satisfies the first equation in \cref{eq:static}. The spherically symmetric solutions $N$ of the second with $N\to1$ far away are
+\begin{equation}\label{eq:NA}
+N_A=A+(1-A)\,\frac JW\qquad\text{with a constant }A .
+\end{equation}
+The third equation holds if and only if\/ $A=0$, that is, if and only if\/ $N$ changes sign with the side.
+\end{proposition}
+\begin{proof}
+Write $\psi=1+\mu/2\rho$, so $h=\psi^4\times$(flat). Then $\mathcal R[h]=-8\psi^{-5}\Delta\psi=0$, where $\Delta$ is the flat Laplacian, since $1/\rho$ is harmonic. Also $\psi^5\nabla^2N=\Delta(\psi N)-N\Delta\psi=\Delta(\psi N)$. So $\psi N$ is harmonic and depends on $\rho$ alone, and with $N\to1$ it is $1+C\mu/2\rho$ with a constant $C$. Since $\mu/2\rho=1/z$, this is
+\[
+N=\frac{z+C}{z+1}=\frac{1+C}2+\frac{1-C}2\,\frac{z-1}{z+1},
+\]
+and $(z-1)/(z+1)=J/W$. This is \cref{eq:NA} with $A=(1+C)/2$. The third equation is linear in $N$. It holds for $N=J/W$, by Schwarzschild's solution. For the constant $N=1$ it would say $\mathcal R_{ij}[h]=0$, which is false, since a space of dimension three with $\mathcal R_{ij}=0$ is flat and $h$ is not. So $N\mathcal R_{ij}-\nabla_i\nabla_jN=A\,\mathcal R_{ij}$, which vanishes only for $A=0$. The splitting in \cref{eq:NA} is that of \cref{prop:shared}: the constant is shared, and $J/W$ changes sign.
+\end{proof}
+
+The family \eqref{eq:NA} is known. Dadhich, Kar, Mukherjee and Visser found it as the general spherically symmetric solution of the first two equations, that is, of the conditions that the density of energy and the scalar curvature of space-time vanish; besides Schwarzschild's geometry it contains wormholes and naked singularities \cite{Dadhich2002}. They also note that the inversion $z\to1/z$ reverses the sign of the part with $J/W$ and leaves the constant alone, and that the constant is zero for Schwarzschild's geometry. Casadio, Fabbri and Mazzacurati found the family in their search for black holes on a brane \cite{Casadio2002}. Ours is only the wording: the last of Einstein's equations says that the clock law has no shared part.
+
+The number $A$ can be measured. For large $\rho$ one finds $N\approx1-(1-A)\mu/\rho$, while the ruler $\psi^2\approx1+\mu/\rho$ has no such factor. In the usual parameter $\gamma$, which compares the curving of space with the slowing of clocks \cite{Will2014}, this is $\gamma=1/(1-A)$. The radio link to the Cassini spacecraft found $\gamma$ equal to one within a few parts in a hundred thousand \cite{Bertotti2003}. To that accuracy the clocks near the Sun are pure skew.
+
+\subsection{Tests in the solar system}
+
+\Cref{tab:solar} evaluates four classical effects with \cref{eq:metric}: the redshift of light from the surface of the Sun, the bending of light at its edge, the delay of a radar echo from Mars behind the Sun, and the part of the turning of Mercury's orbit that the pull of the other planets does not explain. No number is fitted. The metric is Schwarzschild's, so the values are those of general relativity, and every measurement that confirms general relativity at these places \cite{Will2014,Shapiro1964,ShapiroSS2004,Lambert2011,Bertotti2003} confirms them. Two examples. Far from the Sun the redshift is $\val{solar_tests.measured.law_redshift_m_per_s}{636.3}$ m/s as a velocity, and at the Earth, which is in the Sun's field itself, about three meters per second less; the measured value is $\val{solar_tests.measured.redshift_m_per_s}{638}\pm\val{solar_tests.measured.redshift_error}{6}$ m/s \cite{GonzalezHernandez2020}. For Mercury the turning is $\val{solar_tests.laws.cost_and_skew.mercury_arcsec}{42.9805}''$ in a century, against $\val{solar_tests.measured.mercury_arcsec}{42.9799}''\pm\val{solar_tests.measured.mercury_error}{0.0009}''$ \cite{Park2017} (measured values \Input). No experiment of this kind can tell the two descriptions apart. The three other rows of the table show which effect depends on what. Slowing the clocks alone gives the right redshift and half the bending. In Nordstr\"om's theory \cite{Nordstrom1913,EinsteinFokker1914} a scalar field changes clocks and rulers alike, and such a field does not bend light; in other theories with a scalar field light does bend. Leaving out the action of the field on itself is seen only by Mercury. \Cref{app:solar} defines the laws and the integrals.
+
+\begin{table}[tb]
+\centering
+\caption{Four effects near the Sun. Provenance: \Calc{} from the constants in \cref{app:solar}, which are \Input.}\label{tab:solar}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Clock and ruler & Redshift & Bending & Echo delay & Mercury's orbit\\
+ & at the surface & at the edge & from Mars & per century\\
+\midrule
+$N=J/W$, $R=\mu(2+J)$ & $\val{solar_tests.laws.cost_and_skew.redshift}{2.1225\times10^{-6}}$ & $\val{solar_tests.laws.cost_and_skew.bending_arcsec}{1.7512}''$ & $\val{solar_tests.laws.cost_and_skew.echo_us}{247.24}\;\mu$s & $\val{solar_tests.laws.cost_and_skew.mercury_arcsec}{42.98}''$\\
+clocks alone & $\val{solar_tests.laws.clock_only.redshift}{2.1225\times10^{-6}}$ & $\val{solar_tests.laws.clock_only.bending_arcsec}{0.8756}''$ & $\val{solar_tests.laws.clock_only.echo_us}{123.62}\;\mu$s & $\val{solar_tests.laws.clock_only.mercury_arcsec}{21.49}''$\\
+Nordstr\"om's scalar field & $\val{solar_tests.laws.scalar.redshift}{2.1225\times10^{-6}}$ & $\val{solar_tests.laws.scalar.bending_arcsec}{0}''$ & $\val{solar_tests.laws.scalar.echo_us}{0}\;\mu$s & $\val{solar_tests.laws.scalar.mercury_arcsec}{-7.163}''$\\
+no action of the field on itself & $\val{solar_tests.laws.no_self_action.redshift}{2.1225\times10^{-6}}$ & $\val{solar_tests.laws.no_self_action.bending_arcsec}{1.7512}''$ & $\val{solar_tests.laws.no_self_action.echo_us}{247.24}\;\mu$s & $\val{solar_tests.laws.no_self_action.mercury_arcsec}{57.31}''$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================================
+\section{The energy of a moving body}\label{sec:energy}
+
+A body that comes toward us at the speed $v$ is seen in light whose frequency is raised by the factor $z=\sqrt{(1+v/c)/(1-v/c)}$. When it goes away at the same speed the factor is $1/z$. The two Doppler factors are the two entries. Milne, and after him Bondi, derived special relativity from this one ratio \cite{Milne1935,Bondi1964}, and the next statement is theirs in all but the names of $J$ and $W$.
+
+\begin{theorem}\label{thm:energy}
+Let a body of mass $m$ move with the velocity $v$ along a line, $|v|<c$, and let $z=\ee^r=\sqrt{(1+v/c)/(1-v/c)}$. Then
+\begin{equation}\label{eq:energy}
+E=mc^2(1+J),\qquad p=mc\,W,\qquad \frac{\rd t}{\rd\tau}=1+J,\qquad \frac vc=\frac W{1+J},
+\end{equation}
+so $|p|=mc\sqrt{J(J+2)}$, the kinetic energy is $mc^2J$, and \cref{eq:hyp} is the relation $E^2-p^2c^2=m^2c^4$. For a boost the cost $J$ is also the price \eqref{eq:price}. The change of sides reverses the velocity.
+\end{theorem}
+\begin{proof}
+Write $\gamma=(1-v^2/c^2)^{-1/2}$. Then $z=\gamma(1+v/c)$ and $1/z=\gamma(1-v/c)$. Half the sum is $\gamma$ and half the difference is $\gamma v/c$, so $1+J=\gamma$ and $W=\gamma v/c$. The formulas for $E$, $p$ and $\rd t/\rd\tau$ are those of special relativity. Exchanging $z$ and $1/z$ takes $v$ to $-v$.
+\end{proof}
+
+The cost of a boost is its kinetic energy in units of the rest energy. It is also what remains when the two Doppler factors, coming and going, are averaged and one is subtracted. The hyperbola has a second meaning here. A clock that leaves the origin at any constant speed and strikes once after one unit of its own time does so at the point $ct=1+J$, $x=W$. The branch $J\geq0$ of the curve \eqref{eq:hyp} is the set of all these strokes. Whole-number ratios give the whole-number right triangles of \cref{tab:moving}. Two boosts in different directions compose by \cref{thm:two}, and \cref{thm:turn} gives the turn that comes with them. The cost also measures a blow. When a body of mass $m$ is struck and goes from the four-momentum $p_1$ to $p_2$, the invariant momentum transfer is $-(p_1-p_2)^2=2m^2c^2J$, where $J$ belongs to the boost between the two states of motion. In calculations with heavy quarks the ratio $z$ of this boost, or its reciprocal, is the usual variable, because it removes the square root of $J(J+2)$ \cite{Bernreuther2005}.
+
+\begin{table}[tb]
+\centering
+\caption{Moving bodies. Provenance: $z$ \Input, the rest \Calc.}\label{tab:moving}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Doppler factor $z$ & Speed $v/c$ & Kinetic energy, $J$ & Energy, $1+J$ & Momentum, $W$\\
+ & & (units $mc^2$) & (units $mc^2$) & (units $mc$)\\
+\midrule
+$\val{mass_shell.cases.z_3_2.z}{\frac32}$ & $\val{mass_shell.cases.z_3_2.speed}{\frac5{13}}$ & $\val{mass_shell.cases.z_3_2.price}{\frac1{12}}$ & $\val{mass_shell.cases.z_3_2.energy}{\frac{13}{12}}$ & $\val{mass_shell.cases.z_3_2.momentum}{\frac5{12}}$\\[.5em]
+$\val{mass_shell.cases.z_2.z}{2}$ & $\val{mass_shell.cases.z_2.speed}{\frac35}$ & $\val{mass_shell.cases.z_2.price}{\frac14}$ & $\val{mass_shell.cases.z_2.energy}{\frac54}$ & $\val{mass_shell.cases.z_2.momentum}{\frac34}$\\[.5em]
+$\val{mass_shell.cases.z_3.z}{3}$ & $\val{mass_shell.cases.z_3.speed}{\frac45}$ & $\val{mass_shell.cases.z_3.price}{\frac23}$ & $\val{mass_shell.cases.z_3.energy}{\frac53}$ & $\val{mass_shell.cases.z_3.momentum}{\frac43}$\\[.5em]
+$\val{mass_shell.cases.z_4.z}{4}$ & $\val{mass_shell.cases.z_4.speed}{\frac{15}{17}}$ & $\val{mass_shell.cases.z_4.price}{\frac98}$ & $\val{mass_shell.cases.z_4.energy}{\frac{17}8}$ & $\val{mass_shell.cases.z_4.momentum}{\frac{15}8}$\\[.5em]
+$\val{mass_shell.cases.z_7.z}{7}$ & $\val{mass_shell.cases.z_7.speed}{\frac{24}{25}}$ & $\val{mass_shell.cases.z_7.price}{\frac{18}7}$ & $\val{mass_shell.cases.z_7.energy}{\frac{25}7}$ & $\val{mass_shell.cases.z_7.momentum}{\frac{24}7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Below the rest energy.} An energy between $-mc^2$ and $mc^2$ is a turn, $1+J=\cos\theta$, with the imaginary momentum $p=\ii mc\sin\theta$. A wave $\ee^{\ii pr/\hbar}$ then falls off as $\ee^{-mcr\sin\theta/\hbar}$, as it must in a bound state. The ground state of an electron in the field of a nucleus of charge $Ze$ is an exact example. Dirac's equation gives the energy $E=mc^2\sqrt{1-(Z\alpha)^2}$ and a wave function that falls off as $\ee^{-Z\alpha mcr/\hbar}$, times a power of $r$ \cite{Gordon1928}. So $\sin\theta=Z\alpha$: the skew of the state is $\ii Z\alpha$, and it is read off from the tail of the wave function while the cost is read off from the energy. Here $\alpha$ is the measured fine-structure constant. Nothing in this paper fixes it.
+
+% =====================================================================================================================
+\section{Irreversible processes and horizons}\label{sec:dissipation}
+
+\subsection{The cost of a mismatch}
+
+Watch a process and record which of finitely many histories $i=1,\dots,n$ occurs. Let $p_i$ be the probability of history $i$, and let $q_i$ be the probability of the same history run backward, in the reversed process. The entropy produced in history $i$ is $\ln(p_i/q_i)$ in units of Boltzmann's constant \cite{Crooks1999,Seifert2005}, and its mean is the relative entropy \cite{KullbackLeibler1951,KawaiParrondo2007}
+\begin{equation}\label{eq:D}
+D=D(P\Vert Q)=\sum_ip_i\ln\frac{p_i}{q_i}.
+\end{equation}
+Take $z_i=p_i/q_i$ as the ratio. Its cost and skew are $J_i=J(p_i/q_i)$ and $W_i=W(p_i/q_i)$, and $\EP J=\sum p_iJ_i$ is the mean cost.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{thm:dissipation}
+Let $P=(p_i)$ and $Q=(q_i)$ be probability distributions with all $p_i,q_i>0$.
+\begin{enumerate}
+\item[(a)] For each history
+\begin{equation}\label{eq:pJ}
+p\,J\Bigl(\frac pq\Bigr)=\frac{(p-q)^2}{2q},\qquad p\,W\Bigl(\frac pq\Bigr)=\frac{p^2-q^2}{2q}.
+\end{equation}
+\item[(b)] $\EP J=\EP W=\sum_i(p_i-q_i)^2/2q_i=\chi^2(P\Vert Q)/2$, and $\EQ W=-\EQ J$.
+\item[(c)] For any random variable $z>0$ with finite means of\/ $z$ and $1/z$, the mean cost equals the mean skew if and only if the mean of\/ $1/z$ is one.
+\item[(d)] For every number $z>0$
+\begin{equation}\label{eq:sandwich}
+W-J\;\leq\;\ln z\;\leq\;W+J ,
+\end{equation}
+and therefore $0\leq D\leq2\,\EP J$. The factor $2$ cannot be lowered. A sharper bound is $D\leq\ln(1+2\,\EP J)$.
+\item[(e)] If\/ $\varepsilon=\max_i|p_i/q_i-1|<1$, then
+\begin{equation}\label{eq:near}
+\bigl|D-\EP J\bigr|\leq\frac\varepsilon{3(1-\varepsilon)^2}\,\EP J .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Insert $z=p/q$ in \cref{prop:hyperbola}(a). (b) Sum \cref{eq:pJ}. Both sums are $(\sum p_i^2/q_i-1)/2$, since $\sum p_i=\sum q_i=1$. Seen from $Q$, the ratio $p/q$ becomes $q/p$, whose cost is the same and whose skew has the opposite sign, so (b) with $P$ and $Q$ exchanged gives the last formula. (c) $J-W=1/z-1$ by \cref{prop:hyperbola}(b). Take the mean. (d) By \cref{prop:hyperbola}(b), \cref{eq:sandwich} says $1-1/z\leq\ln z\leq z-1$. The right inequality holds because the logarithm lies below its tangent at $z=1$, and the left one is the right one for $1/z$. Take the mean over $P$ and use $\EP J=\EP W$. To see that $2$ is the best factor take two histories with $P=(1-q^2,\,q^2)$ and $Q=(1-q,\,q)$. Then $\EP J=q(1-q)/2$ and $D=(1-q^2)\ln(1+q)+q^2\ln q$, so $D/\EP J\to2$ as $q\to0$. For the last bound, $z=1+J+W$ gives $\EP z=1+2\,\EP J$, and $D=\EP{\ln z}\leq\ln\EP z$ because the logarithm is concave.
+(e) Put $x_i=p_i/q_i-1$, so that $\sum q_ix_i=0$ and $\sum q_ix_i^2=2\,\EP J$. Then $D-\EP J=\sum q_i\,g(x_i)$ with
+\[
+g(x)=(1+x)\ln(1+x)-x-\half x^2,\qquad g(0)=g'(0)=g''(0)=0,\qquad g'''(x)=-\frac1{(1+x)^2}.
+\]
+Taylor's formula gives $|g(x)|\leq|x|^3/6(1-\varepsilon)^2$ for $|x|\leq\varepsilon$. So $|D-\EP J|\leq\varepsilon\sum q_ix_i^2/6(1-\varepsilon)^2$, which is \cref{eq:near}.
+\end{proof}
+
+Part (b) says that, seen from the process that really happens, the shared half and the directed half have the same mean. Part (c) identifies this with the integral fluctuation theorem $\langle\ee^{-\sigma}\rangle=1$ for the entropy $\sigma=\ln z$ \cite{Jarzynski1997,Seifert2005}. Part (d) catches the entropy of a single history between two numbers built from the pair: it differs from the skew by at most the cost. Part (e) says that near equilibrium the mean entropy produced equals the mean cost to leading order, and how near is near enough. The mean cost is half of Pearson's $\chi^2$ \cite{Pearson1900}, of second order in the deviation, and the correction is of third order. In terms of $\chi^2$ the sharper bound in (d) is the known $D\leq\ln(1+\chi^2)$ \cite{GibbsSu2002}.
+
+For two independent processes the probabilities multiply, and so do the ratios. \Cref{thm:two} with $\varphi=0$ then gives for the means $1+\EP{J_{12}}=(1+\EP{J_1})(1+\EP{J_2})+\EP{W_1}\EP{W_2}$. With (b) this is $1+\chi^2_{12}=(1+\chi^2_1)(1+\chi^2_2)$, the known rule for Pearson's number. The skew term is needed: without it the rule would be wrong.
+
+\Cref{tab:dissipation,fig:dissipation} give numbers. The first two rows can be done by hand. Rows three to five approach equilibrium. In the last three rows one of the two histories never occurs in the process that happens, $P=(1,0)$ and $Q=(1-q,q)$. A term with $p=0$ is read as its limit, $q/2$ for the cost and $-q/2$ for the skew in \cref{eq:pJ} and zero in \cref{eq:D}. By continuity $\EP J=\EP W$ and (d) hold with this reading.
+
+\begin{table}[tb]
+\centering
+\caption{The mean cost and the entropy produced. In the rows with $\delta$, $P=\bigl(3(1-\delta)/4,\,(1+3\delta)/4\bigr)$ and $Q=(3/4,\,1/4)$, so $\varepsilon=3\delta$. The last column is the bound of \cref{eq:near} on $|D/\EP J-1|$. Values that the text does not use are left out. Provenance: $P$ and $Q$ \Input, the rest \Calc.}\label{tab:dissipation}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$P$ and $Q$ & $\EP J$ & $D$ & $2\,\EP J$ & $D/\EP J$ & bound (e)\\
+\midrule
+$(\frac12,\frac12)$ and $(\frac14,\frac34)$ & $\val{dissipation.examples.coin.mean_cost}{\frac16}$ & $\val{dissipation.examples.coin.excess}{0.14384}$ & $\val{dissipation.examples.coin.upper_limit}{\frac13}$ & $\val{dissipation.examples.coin.excess_over_mean_cost}{0.86305}$ & \\[.5em]
+$(\frac12,\frac13,\frac16)$ and $(\frac13,\frac13,\frac13)$ & $\val{dissipation.examples.three.mean_cost}{\frac1{12}}$ & $\val{dissipation.examples.three.excess}{0.08721}$ & $\val{dissipation.examples.three.upper_limit}{\frac16}$ & $\val{dissipation.examples.three.excess_over_mean_cost}{1.0465}$ & \\
+\midrule
+$\delta=\val{dissipation.approach.e_1_10.e}{0.1}$ & $\val{dissipation.approach.e_1_10.mean_cost}{0.015}$ & $\val{dissipation.approach.e_1_10.excess}{0.01415}$ & & $\val{dissipation.approach.e_1_10.excess_over_mean_cost}{0.94334}$ & $\val{dissipation.approach.e_1_10.miss_limit}{0.2041}$\\
+$\delta=\val{dissipation.approach.e_1_100.e}{0.01}$ & $\val{dissipation.approach.e_1_100.mean_cost}{1.5\times10^{-4}}$ & $\val{dissipation.approach.e_1_100.excess}{1.4902\times10^{-4}}$ & & $\val{dissipation.approach.e_1_100.excess_over_mean_cost}{0.99345}$ & $\val{dissipation.approach.e_1_100.miss_limit}{0.01063}$\\
+$\delta=\val{dissipation.approach.e_1_1000.e}{0.001}$ & $\val{dissipation.approach.e_1_1000.mean_cost}{1.5\times10^{-6}}$ & $\val{dissipation.approach.e_1_1000.excess}{1.4990\times10^{-6}}$ & & $\val{dissipation.approach.e_1_1000.excess_over_mean_cost}{0.99933}$ & $\val{dissipation.approach.e_1_1000.miss_limit}{0.001006}$\\
+\midrule
+$(1,0)$, $q=\val{dissipation.the_two_is_sharp.q_1_2.q}{\frac12}$ & & & & $\val{dissipation.the_two_is_sharp.q_1_2.excess_over_mean_cost}{1.3863}$ & \\[.5em]
+$(1,0)$, $q=\val{dissipation.the_two_is_sharp.q_1_10.q}{\frac1{10}}$ & & & & $\val{dissipation.the_two_is_sharp.q_1_10.excess_over_mean_cost}{1.8965}$ & \\[.35em]
+$(1,0)$, $q=\val{dissipation.the_two_is_sharp.q_1_1000.q}{0.001}$ & & & & $\val{dissipation.the_two_is_sharp.q_1_1000.excess_over_mean_cost}{1.9990}$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_dissipation.pdf}
+\caption{\emph{Left}: the entropy of one history, $\ln z$, lies between $W-J$ and $W+J$ for every ratio $z>0$. \emph{Right}: the mean entropy produced over the mean cost, for the family $P=\bigl(3(1-\delta)/4,\,(1+3\delta)/4\bigr)$, $Q=(3/4,\,1/4)$, against the largest deviation $\varepsilon=\max|p_i/q_i-1|=3|\delta|$. The gray area is what \cref{thm:dissipation} allows: the bound (e) close to equilibrium, and the limits $0$ and $2$ of part (d) everywhere. Points are the computed values for $\delta=\val{dissipation.approach.e_1_4.e}{1/4}$, $\val{dissipation.approach.e_1_10.e}{1/10}$ and $\val{dissipation.approach.e_1_100.e}{1/100}$.}\label{fig:dissipation}
+\end{figure}
+
+\subsection{What a horizon adds}\label{sec:horizons}
+
+A horizon hides what falls through it, and its area grows. Jacobson showed that Einstein's equations follow if the heat that crosses every local horizon equals temperature times the change of an entropy proportional to the area \cite{Jacobson1995}. Out of equilibrium a term must be added for the entropy that is produced inside \cite{Eling2006}. For quantum fields on a horizon, comparison with the vacuum state expresses the total growth of entropy as a relative entropy \cite{Casini2008,Wall2012}.
+
+\Cref{thm:dissipation} applies to this under one condition, which we state as an assumption. \Assumed{} \emph{The actual state on the horizon and the vacuum are described by a common finite set of records, with probabilities $P$ and $Q$, and the excess entropy is $D(P\Vert Q)$.} Then the excess entropy is never negative, it is at most twice the mean cost, and close to equilibrium it equals the mean cost up to a relative correction that vanishes with $\varepsilon$:
+\begin{equation}\label{eq:horizon}
+\underbrace{\frac{\Delta S_{\text{excess}}}{k_B}=D(P\Vert Q)}_{\text{[Assumed]}}=\EP{J(P/Q)}\,\bigl(1+O(\varepsilon)\bigr),\qquad p\,J(p/q)=\frac{(p-q)^2}{2q}.
+\end{equation}
+Only the second equality is proved here, in \cref{thm:dissipation}(e). The first is the assumption, and the formula should not be quoted without it. The coefficient of the mean cost is one and cannot be adjusted: it comes from the second derivative of the relative entropy at $P=Q$.
+
+The assumption is a strong one, because it makes the two states commute. Take the whole field on one side of a horizon in flat space, and a normal state of it, one that a density matrix on the space of the vacuum describes. If the state commutes with the vacuum, it is unchanged by the flow that the vacuum defines there, which is the flow of boosts \cite{BisognanoWichmann1976}, and so is one of the vectors that represent it. The translations along the two light rays then leave this vector unchanged as well, because boosts shrink them to nothing. A vector that no translation changes has no energy, so it is the vacuum. So among normal states only the vacuum itself meets the condition. A common set of records can therefore only stand for a part of the field, such as what one measurement reads off. The full relative entropy is at least the $D(P\Vert Q)$ of any measurement \cite{Lindblad1975}.
+
+In a finite number of dimensions the condition that the states commute is not needed. The mean cost is then half of the quantum $\chi^2$ divergence that belongs to the metric of Bogoliubov, Kubo and Mori \cite{LesniewskiRuskai1999,Temme2010,GaoRouze2022}.
+
+\begin{proposition}[States that do not commute]\label{prop:quantum}
+Let $\rho$ and $\sigma$ be density matrices of the same finite size, and let $\sigma$ have no eigenvalue zero. Let $S=\tr\rho(\ln\rho-\ln\sigma)$ be their relative entropy, and define the mean cost as
+\begin{equation}\label{eq:quantum}
+\bar J=\frac12\int_0^\infty\tr\bigl[(\rho-\sigma)(\sigma+x)^{-1}(\rho-\sigma)(\sigma+x)^{-1}\bigr]\,\rd x .
+\end{equation}
+If $\rho$ and $\sigma$ commute and have the eigenvalues $p_i$ and $q_i$, then $\bar J=\EP J$. In every case
+\begin{equation}\label{eq:quantumbound}
+0\;\leq\;S\;\leq\;\ln(1+2\bar J)\;\leq\;2\bar J ,
+\end{equation}
+and $S/\bar J\to1$ when $\rho\to\sigma$.
+\end{proposition}
+\begin{proof}
+For commuting matrices the trace is $\sum(p_i-q_i)^2/(q_i+x)^2$, and its integral is $\sum(p_i-q_i)^2/q_i=2\,\EP J$. In general put $\sigma_t=(1-t)\sigma+t\rho$, and let $g(t)$ be the integral in \cref{eq:quantum} with $\sigma_t$ in place of $\sigma$ in the two inverse matrices, so that $g(0)=2\bar J$. The derivative of $\ln\sigma$ in the direction $H$ is $\int_0^\infty(\sigma+x)^{-1}H(\sigma+x)^{-1}\rd x$. So the relative entropy of $\sigma_t$ and $\sigma$ has the second derivative $g(t)$ in $t$. At $t=0$ it vanishes together with its first derivative, and therefore
+\[
+S=\int_0^1(1-t)\,g(t)\,\rd t\geq0 .
+\]
+For Hermitian $H$ and positive $X\leq Y$ we have $\tr HXHX\leq\tr HXHY\leq\tr HYHY$. When $\rho\to\sigma$, there are numbers $\eta\to0$ with $(1-\eta)\sigma\leq\sigma_t\leq(1+\eta)\sigma$ for all $t$. Compare the inverse matrices and substitute $x\to(1\pm\eta)x$ in the integral. This gives $g(0)/(1+\eta)\leq g(t)\leq g(0)/(1-\eta)$, so $S/g(0)\to\int_0^1(1-t)\,\rd t=1/2$.
+
+For the upper bound let first $\rho$ have no eigenvalue zero. By the variational principle of Gibbs, $\tr\rho H-\tr\rho\ln\rho\leq\ln\tr\ee^H$ for every Hermitian $H$. With $H=2\ln\rho-\ln\sigma$ the left side is $S$. Lieb's inequality \cite{Lieb1973} says that for positive matrices $X$, $Y$ and $Z$
+\[
+\tr\ee^{\ln X-\ln Y+\ln Z}\leq\int_0^\infty\tr\bigl[X(Y+x)^{-1}Z(Y+x)^{-1}\bigr]\,\rd x .
+\]
+With $X=Z=\rho$ and $Y=\sigma$ the left side is $\tr\ee^H$. The right side is then $1+2\bar J$. To see this, multiply out \cref{eq:quantum} and use that $\int_0^\infty(\sigma+x)^{-1}\sigma(\sigma+x)^{-1}\rd x$ is the unit matrix. A $\rho$ with an eigenvalue zero is a limit of matrices without one, and both sides are continuous in $\rho$. The last inequality is $\ln(1+x)\leq x$.
+\end{proof}
+
+All of this is known. The bound $S\leq2\bar J$ is in \cite{GaoRouze2022}, and the leading order follows because $2\bar J$ is the second derivative of the relative entropy \cite{LesniewskiRuskai1999}. The bound with the logarithm, which extends the last bound of \cref{thm:dissipation}(d), is stated by Beigi, Hirche and Tomamichel \cite{Beigi2025}. There $2\bar J$ is a $\chi^2$ divergence and $\ln(1+2\bar J)$ a R\'enyi divergence of order two \cite{HircheTomamichel2024}. Lieb's inequality gives the short proof above. What we add is the reading of $\bar J$ as a mean cost.
+
+So if a horizon had finitely many states and its excess entropy were the relative entropy, \cref{eq:horizon} would hold with $\bar J$ in place of $\EP J$, and no common set of records would be needed. The step from there to a quantum field is missing, and we do not have it.
+
+% =====================================================================================================================
+\section{What is established and what is open}\label{sec:open}
+
+\paragraph{Established, from stated premises.} What \cref{sec:pair,sec:lines,sec:loops} say about the number $z$ alone is mathematics. \Cref{sec:two} adds that an exchange is a linear map between two amplitudes whose units are free. The collisions of \cref{sec:channels}, the boosts of \cref{sec:turn} and all of \cref{sec:energy} need special relativity, and \cref{sec:dissipation} needs the definition of entropy production. \Cref{sec:amplitudes} starts from the tree-level amplitudes of gluons and from the relation of Kawai, Lewellen and Tye, and \cref{sec:clocks} from Schwarzschild's solution. Within these premises the statements are theorems. They give no number that differs from the accepted ones.
+
+\paragraph{Newton's constant.} The strength of gravity enters through $\mu=GM/c^2$ in \cref{sec:clocks} and through $\kappa^2=8\pi G$ in \cref{sec:amplitudes}. Multiply $G$ by any positive number, and every identity remains true. Make $G$ negative, and the outside of a mass only moves from the boosts to the trades. The identities therefore cannot tell the value of $G$, nor that $G>0$. That gravity attracts is an input.
+
+\paragraph{The fine-structure constant.} The constant $\alpha\approx1/\val{open.inverse_fine_structure}{137.036}$ \cite{CODATA2022,Morel2020} does not occur in any identity for $z$. It enters twice, both times as a measured number: through $e^2=4\pi\alpha$ in remark (iv) of \cref{sec:amplitudes}, and in the example at the end of \cref{sec:energy}.
+
+\paragraph{High energy.} \Cref{eq:graviton} is the first term of an expansion in $\kappa^2\mans$, and it grows without limit with the energy. Quantized as it stands, Einstein's theory has divergences that no finite number of constants can absorb, for pure gravity from two loops on \cite{tHooftVeltman1974,GoroffSagnotti1986}. A new way of writing the first term does not bear on this. We do not claim that gravity is complete at short distances, or that it is not.
+
+\paragraph{Dynamics.} The pair $(J,W)$ describes exchanges. It does not say which exchanges happen. A principle that does, stated in terms of cost and skew, would have to give Einstein's equations, with \cref{prop:odd} as one consequence, and it would have to contain $G$ as a coupling. We do not have such a principle.
+
+\paragraph{Open questions.} Three seem within reach.
+\begin{enumerate}
+\item \emph{More than four particles.} For $n$ gravitons the relation of Kawai, Lewellen and Tye is a sum over color orders. Is there a skew with more than one component whose square is that sum?
+\item \emph{Rotation.} The field of a rotating mass can be obtained from Schwarzschild's by moving it into the complex plane \cite{NewmanJanis1965}. A complex $z$ is at hand here. Does the field of Kerr have a complex cost?
+\item \emph{Horizons.} \Cref{prop:quantum} is about finitely many dimensions. For which states of a quantum field on a horizon does it hold?
+\end{enumerate}
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+% =====================================================================================================================
+\section{Two proofs}
+
+\subsection{The area of a right triangle of boosts}\label{app:area}
+
+The velocities reachable from rest form a hyperbolic space of curvature $-1$, in which the distance between two velocities is their relative rapidity. Consider the right triangle with the legs $a$, $b$ and the angles $\eta_1$, $\eta_2$ at the far ends. Its area is $\pi/2-\eta_1-\eta_2$, by Gauss and Bonnet. In hyperbolic trigonometry
+\[
+\tan\eta_1=\frac{\tanh a}{\sinh b},\qquad \tan\eta_2=\frac{\tanh b}{\sinh a}.
+\]
+Write $\cosh a=\mathrm c_a$, $\sinh a=\mathrm s_a$ and so on. Then $\tan\eta_1\tan\eta_2=1/(\mathrm c_a\mathrm c_b)$, and
+\[
+\tan(\text{area})=\frac{1-\tan\eta_1\tan\eta_2}{\tan\eta_1+\tan\eta_2}=\frac{(\mathrm c_a\mathrm c_b-1)\,\mathrm s_a\mathrm s_b}{\mathrm s_a^2\mathrm c_b+\mathrm s_b^2\mathrm c_a}=\frac{\mathrm s_a\mathrm s_b}{\mathrm c_a+\mathrm c_b},
+\]
+because $\mathrm s_a^2\mathrm c_b+\mathrm s_b^2\mathrm c_a=(\mathrm c_a^2-1)\mathrm c_b+(\mathrm c_b^2-1)\mathrm c_a=(\mathrm c_a\mathrm c_b-1)(\mathrm c_a+\mathrm c_b)$. The right side is ${W_1W_2/(2+J_1+J_2)}=\tan\omega$ by \cref{eq:rightangle}. Area and $\omega$ both lie between $0$ and $\pi/2$, so they are equal.
+
+\subsection{Circular orbits}\label{app:orbits}
+
+Let $x=R/\mu=J+2$. A body that moves in the plane $\vartheta=\pi/2$ of \cref{eq:schwarzschild} has the constants $\mathcal E=(1-2/x)\,\rd t/\rd\tau$ and $\ell=x^2\mu\,\rd\phi/(c\,\rd\tau)$, and
+\[
+\Bigl(\frac{\rd R}{c\,\rd\tau}\Bigr)^2=\mathcal E^2-V(x),\qquad V(x)=\Bigl(1-\frac2x\Bigr)\Bigl(1+\frac{\ell^2}{x^2}\Bigr).
+\]
+On a circle $V'(x)=0$ and $\mathcal E^2=V(x)$. The first equation is $x^2-\ell^2x+3\ell^2=0$, so $\ell^2=x^2/(x-3)$, and then $\mathcal E^2=(x-2)^2/x(x-3)$. With $x=J+2$ this is \cref{eq:orbits}. It requires $x>3$, that is $J>1$. The orbit is bound if $\mathcal E^2<1$, that is $(x-2)^2<x(x-3)$ or $x>4$, that is $J>2$. Inserting $\ell^2$ in the second derivative gives $V''(x)=2(x-6)/x^3(x-3)$, which is positive for $x>6$, that is $J>4$. For light the term $1$ in the last bracket is absent, and $(1-2/x)/x^2$ has one maximum, at $x=3$, that is $J=1$, where it equals $1/(3\sqrt3)^2$. Light aimed at the distance $b$ past the center has $\mathcal E^2/\ell^2=\mu^2/b^2$. It passes over the maximum and falls in if $b<3\sqrt3\,\mu$, and it turns back if $b>3\sqrt3\,\mu$.
+
+\section{The tests in the solar system}\label{app:solar}
+
+Write $\mu_\odot=GM_\odot/c^2$, $U=\mu_\odot/\rho$ with the isotropic distance $\rho$, and
+\[
+c^2\rd\tau^2=N(U)^2c^2\rd t^2-B(U)^2(\rd\rho^2+\rho^2\rd\Omega^2).
+\]
+The four laws in \cref{tab:solar} are
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Law & Clock $N(U)$ & Ruler $B(U)$\\
+\midrule
+$N=J/W$, $R=\mu(2+J)$ & $(1-U/2)/(1+U/2)$ & $(1+U/2)^2$\\
+clocks alone & $1-U$ & $1$\\
+Nordstr\"om's scalar field & $1-U$ & $1-U$\\
+no action of the field on itself & $\sqrt{1-2U}$ & $\sqrt{1+2U}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first law is \Calc{} (\cref{thm:metric}); the other three are \Input, chosen for comparison. All four agree in the first order of $N$, which is Newton's law. With $n=B/N$ the four effects are
+\begin{align*}
+\text{redshift}&=\frac1{N(\mu_\odot/R_\odot)}-1,\\
+\text{bending}&=2\int_{R_\odot}^\infty\biggl[\Bigl(\frac{n(\rho)\,\rho}{n(R_\odot)R_\odot}\Bigr)^2-1\biggr]^{-1/2}\frac{\rd\rho}\rho-\pi,\\
+\text{echo delay}&=\frac2c\int(n-1)\,\rd s\quad\text{along the straight line at the distance }R_\odot\text{ from the center},\\
+\text{Mercury}&=\frac{T}{T_{\text{orbit}}}\biggl[2\int_{w_1}^{w_2}\Bigl(\frac{B^2}{\ell^2}\Bigl(\frac{\mathcal E^2}{N^2}-1\Bigr)-w^2\Bigr)^{-1/2}\rd w-2\pi\biggr].
+\end{align*}
+In the last line $w=1/\rho$ runs between $w_1=1/a(1+e)$ and $w_2=1/a(1-e)$, where the root vanishes; this fixes $\mathcal E$ and $\ell$, which is here the angular momentum over $mc$, a length. $T$ is a Julian century. The path in the third line is taken as straight, which neglects terms of second order in $U$. The radius $R_\odot$ enters as the isotropic distance of the edge of the Sun. The area radius of the edge is larger by $\mu_\odot$, about one and a half kilometers, and this changes no printed digit. \Cref{tab:inputs} lists the constants.
+
+\begin{table}[!htb]
+\centering
+\caption{Constants used in \cref{tab:solar}. Provenance: \Input.}\label{tab:inputs}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+$GM_\odot$ & $\val{solar_tests.inputs.GM}{1.32712440018\times10^{20}}\ \mathrm{m^3/s^2}$\\
+$R_\odot$ & $\val{solar_tests.inputs.R}{6.957\times10^8}\ \mathrm m$\\
+speed of light & $\val{solar_tests.inputs.c}{299792458}\ \mathrm{m/s}$\\
+astronomical unit & $\val{solar_tests.inputs.AU}{149597870700}\ \mathrm m$\\
+distance of Mars from the Sun & $\val{solar_tests.inputs.mars_AU}{1.5237}$ astronomical units\\
+Mercury: $a$, $e$, period & $\val{solar_tests.inputs.mercury_a}{5.7909227\times10^{10}}\ \mathrm m$, $\;\val{solar_tests.inputs.mercury_e}{0.20563}$, $\;\val{solar_tests.inputs.mercury_days}{87.9691}$ days\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================================
+\section{How the numbers were tested}\label{sec:checks}
+
+\Cref{tab:checks} compares the formulas of this paper with routes that do not use them: matrix products, spinor products built from the momenta, square roots followed step by step along a path, areas added up numerically, curvatures worked out from the metric. A test runs in exact fractions where it needs only sums, products and quotients, and with fifty digits where logarithms, roots or angles come in. The limits are fixed in the programs. Rules that are deliberately wrong were tested as well, and they fail as they should: the square of the color order $1,2,4,3$, taken for the graviton amplitude, misses it at $60^\circ$ by a relative error of $\val{four_point.wrong_rules.square_of_one_order.relative_miss_at_60_deg}{2}$, and this color order alone by $\val{four_point.wrong_rules.one_order_alone.relative_miss_at_60_deg}{0.25}$. A script compares the values printed in this paper with the file of computed values, except for some small whole numbers and simple fractions in the running text. It compares the tables and the displayed formulas with a stored list, and a separate test evaluates the same formulas, typed a second time, on random numbers. No program checks the wording of the theorems. The programs, the file and the script are at \url{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-double-entry-hyperbola}.
+
+\begin{table}[!htb]
+\centering
+\caption{Tests of the identities. ``None'' means that no case failed; these tests are exact, in fractions, with two exceptions. On the grid a cost counts as real when its imaginary part, computed with fifty digits, is below $\val{checks.three_lines.limit}{10^{-45}}$. In the last row $D$ is computed with fifty digits and compared to forty. Provenance: limits and numbers of cases \Input, except that the programs count the six walks and the ten closed walks; these two numbers and the misses are \Calc.}\label{tab:checks}
+\small
+\begin{tabularx}{\textwidth}{@{}Lcc@{}}
+\toprule
+Statement and how it was tested & Cases & Largest miss\\
+\midrule
+$(1+J)^2-W^2=1$ and $W^2=J(J+2)$ at random complex fractions & $\val{surface.random_ratios.tested}{500}$ & none\\
+$J$ is real on the three lines and nowhere else, on a grid of $u$ and $\theta$ & $\val{contours.sweep.points}{625}$ & none\\
+$\int\rd J/W$ along the walks of \cref{tab:loops} & $\val{checks.laps.cases}{6}$ & $\val{winding.both_ends.check.bound}{<10^{-14}}$\\
+composition of two tables, \cref{eq:general}, and the sum over half a turn, at random complex fractions & $\val{two_exchanges.random_pairs.tested}{300}$ & none\\
+the turn left by a closed walk, from the product of matrices, from the angles and from the area & $\val{checks.triangle.cases}{10}$ & $\val{triangle.check.bound}{<10^{-14}}$\\
+$2/|J|$ and $2/|J+2|$ against spinor products & $\val{four_point.points_tested}{18}$ & $\val{four_point.checks.gauge.bound}{<10^{-14}}$\\
+$4|\mans|/|W|^2$ against spinor products & $\val{four_point.points_tested}{18}$ & $\val{four_point.checks.skew.bound}{<10^{-14}}$\\
+$(8/3)\,|\mans|\,|z^2\sch Jz|$ against spinor products & $\val{four_point.points_tested}{18}$ & $\val{four_point.checks.bend.bound}{<10^{-14}}$\\
+relation \eqref{eq:KLT} against the closed formula of \cite{BGK1988} & $\val{four_point.points_tested}{18}$ & $\val{four_point.checks.direct.bound}{<10^{-14}}$\\
+Ricci tensor of \cref{eq:metric}, from the whole curvature & $\val{schwarzschild.empty_space.places_tested}{24}$ & none\\
+$0\leq D\leq2\,\EP J$ and $\EP J=\EP W$ for random distributions & $\val{dissipation.random_pairs.tested}{2000}$ & none\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,32 @@
+{
+ "about": "For the tests: what tests/stub_paper.tex holds.",
+ "tables": {
+  "tab:kinds": [
+   ["Kind", "Cost", "Price", "Example"],
+   ["turn", "<contours.kinds.turn.J>", "<contours.kinds.turn.price>", "<surface.points.i.J>"],
+   ["boost", "<contours.kinds.boost.J>", "<contours.kinds.boost.price>", "<surface.points.six.J>"],
+   ["trade", "<contours.kinds.trade.J>", "<contours.kinds.trade.price>", "<surface.points.minus_two.J>"]
+  ],
+  "tab:sun": [
+   ["cost and skew", "<solar_tests.laws.cost_and_skew.bending_arcsec>", "[Calculated]"],
+   ["clocks alone", "<solar_tests.laws.clock_only.bending_arcsec>", "[Calculated]"],
+   ["measured, over the value for \\gamma=1", "<solar_tests.measured.bending_gamma> \\pm <solar_tests.measured.bending_gamma_error>", "[Model input]"]
+  ],
+  "after tab:words": [
+   ["other side", "z \\to 1/z"],
+   ["other sign", "z \\to -z"]
+  ]
+ },
+ "formulas": {
+  "eq:back": "z=1+J+W,\\frac1z=1+J-W",
+  "eq:hyperbola": "(1+J)^2-W^2=1",
+  "after eq:hyperbola": "W^2=\\frac{(z-1)^2(z+1)^2}{4z^2}=J(J+2)"
+ },
+ "statements": {
+  "thm:sides": ["z\\ne0", "J(1/z)=J(z)", "W(1/z)=-W(z)"]
+ },
+ "numbers_without_key": [
+  {"text": "144", "why": "a page number"}
+ ],
+ "must_print": ["surface.points.two.J", "swap.examples.two.other_side_W", "winding.both_ends.total"]
+}

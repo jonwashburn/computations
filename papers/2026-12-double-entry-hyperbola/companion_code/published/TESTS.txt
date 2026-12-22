@@ -1,0 +1,2117 @@
+Tests of the yin-yang engine
+Every line EXPECTED was written to this file before its test was run, and the line GOT after it.
+The word in brackets says where the expected value comes from:
+  by hand     worked out on paper from the formulas
+  textbook    standard mathematics or physics, by a route that does not use the function tested
+  two routes  found on another route: a second formula in this file, or a number that another program gave and that is typed in here
+  letters     both sides are compared as quotients of polynomials, for every value at once
+  measured    a measured value from the paper named in fixtures.json
+  must fail   a wrong rule, put in on purpose; it has to miss
+
+1. The surface (1 + J)^2 - W^2 = 1
+----------------------------------
+1.01  J and W at z = 2
+      EXPECTED  (1/4, 3/4)   exactly   [by hand]
+      GOT       (1/4, 3/4)
+      PASS
+1.02        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.03        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.04  J and W at z = 1/2
+      EXPECTED  (1/4, -3/4)   exactly   [by hand]
+      GOT       (1/4, -3/4)
+      PASS
+1.05        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.06        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.07  J and W at z = 3
+      EXPECTED  (2/3, 4/3)   exactly   [by hand]
+      GOT       (2/3, 4/3)
+      PASS
+1.08        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.09        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.10  J and W at z = 4
+      EXPECTED  (9/8, 15/8)   exactly   [by hand]
+      GOT       (9/8, 15/8)
+      PASS
+1.11        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.12        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.13  J and W at z = 5
+      EXPECTED  (8/5, 12/5)   exactly   [by hand]
+      GOT       (8/5, 12/5)
+      PASS
+1.14        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.15        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.16  J and W at z = 6
+      EXPECTED  (25/12, 35/12)   exactly   [by hand]
+      GOT       (25/12, 35/12)
+      PASS
+1.17        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.18        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.19  J and W at z = -2
+      EXPECTED  (-9/4, -3/4)   exactly   [by hand]
+      GOT       (-9/4, -3/4)
+      PASS
+1.20        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.21        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.22  J and W at z = 1
+      EXPECTED  (0, 0)   exactly   [by hand]
+      GOT       (0, 0)
+      PASS
+1.23        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.24        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.25  J and W at z = -1
+      EXPECTED  (-2, 0)   exactly   [by hand]
+      GOT       (-2, 0)
+      PASS
+1.26        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.27        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.28  J and W at z = 0 + 1 i
+      EXPECTED  (-1, 0 + 1 i)   exactly   [by hand]
+      GOT       (-1, 0 + 1 i)
+      PASS
+1.29        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.30        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.31  J and W at z = 0 + 2 i
+      EXPECTED  (-1 + 3/4 i, 0 + 5/4 i)   exactly   [by hand]
+      GOT       (-1 + 3/4 i, 0 + 5/4 i)
+      PASS
+1.32        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.33        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.34  J and W at z = 3/5 + 4/5 i
+      EXPECTED  (-2/5, 0 + 4/5 i)   exactly   [by hand]
+      GOT       (-2/5, 0 + 4/5 i)
+      PASS
+1.35        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.36        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.37  J and W at z = 1 + 1 i
+      EXPECTED  (-1/4 + 1/4 i, 1/4 + 3/4 i)   exactly   [by hand]
+      GOT       (-1/4 + 1/4 i, 1/4 + 3/4 i)
+      PASS
+1.38        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.39        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.40  J and W at z = 2 + 1 i
+      EXPECTED  (1/5 + 2/5 i, 4/5 + 3/5 i)   exactly   [by hand]
+      GOT       (1/5 + 2/5 i, 4/5 + 3/5 i)
+      PASS
+1.41        (1 + J)^2 - W^2
+      EXPECTED  1   exactly   [by hand]
+      GOT       1
+      PASS
+1.42        W^2 - J (J + 2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.43  500 random ratios with fractions as parts: how many miss (1 + J)^2 - W^2 = 1, W^2 = J (J + 2) or the two definitions
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+1.44  a stop where all decimals end, z = 1 and 1/z = 1: J, W and W seen from the other side
+      EXPECTED  (0, 0, 0)   exactly   [by hand]
+      GOT       (0, 0, 0)
+      PASS
+1.45  a stop where all decimals end, z = 1.25 and 1/z = 0.8: J, W and W seen from the other side
+      EXPECTED  (1/40, 9/40, -9/40)   exactly   [by hand]
+      GOT       (1/40, 9/40, -9/40)
+      PASS
+1.46  a stop where all decimals end, z = 1.6 and 1/z = 0.625: J, W and W seen from the other side
+      EXPECTED  (9/80, 39/80, -39/80)   exactly   [by hand]
+      GOT       (9/80, 39/80, -39/80)
+      PASS
+1.47  a stop where all decimals end, z = 2 and 1/z = 0.5: J, W and W seen from the other side
+      EXPECTED  (1/4, 3/4, -3/4)   exactly   [by hand]
+      GOT       (1/4, 3/4, -3/4)
+      PASS
+1.48  a stop where all decimals end, z = 2.5 and 1/z = 0.4: J, W and W seen from the other side
+      EXPECTED  (9/20, 21/20, -21/20)   exactly   [by hand]
+      GOT       (9/20, 21/20, -21/20)
+      PASS
+1.49  a stop where all decimals end, z = 4 and 1/z = 0.25: J, W and W seen from the other side
+      EXPECTED  (9/8, 15/8, -15/8)   exactly   [by hand]
+      GOT       (9/8, 15/8, -15/8)
+      PASS
+1.50  a stop where all decimals end, z = 5 and 1/z = 0.2: J, W and W seen from the other side
+      EXPECTED  (8/5, 12/5, -12/5)   exactly   [by hand]
+      GOT       (8/5, 12/5, -12/5)
+      PASS
+1.51  next to one, z = 1 + 10^-1: J = h^2/(2 (1 + h)), W = h (2 + h)/(2 (1 + h))
+      EXPECTED  (1/220, 21/220)   exactly   [by hand]
+      GOT       (1/220, 21/220)
+      PASS
+1.52  next to one, z = 1 + 10^-3: J = h^2/(2 (1 + h)), W = h (2 + h)/(2 (1 + h))
+      EXPECTED  (1/2002000, 2001/2002000)   exactly   [by hand]
+      GOT       (1/2002000, 2001/2002000)
+      PASS
+1.53  next to one, z = 1 + 10^-6: J = h^2/(2 (1 + h)), W = h (2 + h)/(2 (1 + h))
+      EXPECTED  (1/2000002000000, 2000001/2000002000000)   exactly   [by hand]
+      GOT       (1/2000002000000, 2000001/2000002000000)
+      PASS
+1.54  next to one, z = 1 + 10^-9: J = h^2/(2 (1 + h)), W = h (2 + h)/(2 (1 + h))
+      EXPECTED  (1/2000000002000000000, 2000000001/2000000002000000000)   exactly   [by hand]
+      GOT       (1/2000000002000000000, 2000000001/2000000002000000000)
+      PASS
+1.55  next to one, z = 1 + 10^-12: J = h^2/(2 (1 + h)), W = h (2 + h)/(2 (1 + h))
+      EXPECTED  (1/2000000000002000000000000, 2000000000001/2000000000002000000000000)   exactly   [by hand]
+      GOT       (1/2000000000002000000000000, 2000000000001/2000000000002000000000000)
+      PASS
+1.56  the subtracting form (z + 1/z)/2 - 1 with 16 digits at z = 1 + 10^-9, relative to J
+      EXPECTED  a miss of at least 0.5   [must fail]
+      GOT       1.0
+      PASS
+1.57  72 points z = exp(u + i theta): real functions of u and theta against the formulas in z
+      EXPECTED  at most 1e-45   [two routes]
+      GOT       6.7e-51
+      PASS
+1.58        and (1 + J)^2 - W^2 - 1 on them
+      EXPECTED  at most 1e-45   [two routes]
+      GOT       9.4e-51
+      PASS
+
+2. A real cost leaves three contours
+------------------------------------
+2.01  turn by 30 degrees: J, and W/i = sin
+      EXPECTED  (-0.133974596215561, 0.5)   within 1e-45   [textbook]
+      GOT       (-0.133974596215561, 0.5)
+      PASS
+2.02        real part of W and imaginary part of J
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       0.0
+      PASS
+2.03        kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0.0)
+      PASS
+2.04  turn by 45 degrees: J, and W/i = sin
+      EXPECTED  (-0.292893218813452, 0.707106781186548)   within 1e-45   [textbook]
+      GOT       (-0.292893218813452, 0.707106781186548)
+      PASS
+2.05        real part of W and imaginary part of J
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       0.0
+      PASS
+2.06        kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0.0)
+      PASS
+2.07  turn by 60 degrees: J, and W/i = sin
+      EXPECTED  (-1/2, 0.866025403784439)   within 1e-45   [textbook]
+      GOT       (-0.5, 0.866025403784439)
+      PASS
+2.08        real part of W and imaginary part of J
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       0.0
+      PASS
+2.09        kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0)
+      PASS
+2.10  turn by 90 degrees: J, and W/i = sin
+      EXPECTED  (-1, 1)   within 1e-45   [textbook]
+      GOT       (-1.0, 1.0)
+      PASS
+2.11        real part of W and imaginary part of J
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       0.0
+      PASS
+2.12        kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0)
+      PASS
+2.13  turn by 120 degrees: J, and W/i = sin
+      EXPECTED  (-3/2, 0.866025403784439)   within 1e-45   [textbook]
+      GOT       (-1.5, 0.866025403784439)
+      PASS
+2.14        real part of W and imaginary part of J
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       0.0
+      PASS
+2.15        kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0)
+      PASS
+2.16  turn by 180 degrees: J, and W/i = sin
+      EXPECTED  (-2, 0)   within 1e-45   [textbook]
+      GOT       (-2.0, 4.33483368264871e-51)
+      PASS
+2.17        real part of W and imaginary part of J
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       0.0
+      PASS
+2.18        kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0)
+      PASS
+2.19  boost with z = 5/4: J = cosh(ln z) - 1, W = sinh(ln z)
+      EXPECTED  (1/40, 9/40)   within 1e-45   [by hand]
+      GOT       (0.025, 0.225)
+      PASS
+2.20        kind and price
+      EXPECTED  (boost, 1/40)   exactly   [by hand]
+      GOT       (boost, 1/40)
+      PASS
+2.21  trade with z = -5/4: J = -cosh(ln|z|) - 1, W = -sinh(ln|z|)
+      EXPECTED  (-81/40, -9/40)   exactly   [by hand]
+      GOT       (-81/40, -9/40)
+      PASS
+2.22        kind and price: the trade costs what the boost costs
+      EXPECTED  (trade, 1/40)   exactly   [by hand]
+      GOT       (trade, 1/40)
+      PASS
+2.23  boost with z = 3/2: J = cosh(ln z) - 1, W = sinh(ln z)
+      EXPECTED  (1/12, 5/12)   within 1e-45   [by hand]
+      GOT       (0.0833333333333333, 0.416666666666667)
+      PASS
+2.24        kind and price
+      EXPECTED  (boost, 1/12)   exactly   [by hand]
+      GOT       (boost, 1/12)
+      PASS
+2.25  trade with z = -3/2: J = -cosh(ln|z|) - 1, W = -sinh(ln|z|)
+      EXPECTED  (-25/12, -5/12)   exactly   [by hand]
+      GOT       (-25/12, -5/12)
+      PASS
+2.26        kind and price: the trade costs what the boost costs
+      EXPECTED  (trade, 1/12)   exactly   [by hand]
+      GOT       (trade, 1/12)
+      PASS
+2.27  boost with z = 2: J = cosh(ln z) - 1, W = sinh(ln z)
+      EXPECTED  (1/4, 3/4)   within 1e-45   [by hand]
+      GOT       (0.25, 0.75)
+      PASS
+2.28        kind and price
+      EXPECTED  (boost, 1/4)   exactly   [by hand]
+      GOT       (boost, 1/4)
+      PASS
+2.29  trade with z = -2: J = -cosh(ln|z|) - 1, W = -sinh(ln|z|)
+      EXPECTED  (-9/4, -3/4)   exactly   [by hand]
+      GOT       (-9/4, -3/4)
+      PASS
+2.30        kind and price: the trade costs what the boost costs
+      EXPECTED  (trade, 1/4)   exactly   [by hand]
+      GOT       (trade, 1/4)
+      PASS
+2.31  boost with z = 3: J = cosh(ln z) - 1, W = sinh(ln z)
+      EXPECTED  (2/3, 4/3)   within 1e-45   [by hand]
+      GOT       (0.666666666666667, 1.33333333333333)
+      PASS
+2.32        kind and price
+      EXPECTED  (boost, 2/3)   exactly   [by hand]
+      GOT       (boost, 2/3)
+      PASS
+2.33  trade with z = -3: J = -cosh(ln|z|) - 1, W = -sinh(ln|z|)
+      EXPECTED  (-8/3, -4/3)   exactly   [by hand]
+      GOT       (-8/3, -4/3)
+      PASS
+2.34        kind and price: the trade costs what the boost costs
+      EXPECTED  (trade, 2/3)   exactly   [by hand]
+      GOT       (trade, 2/3)
+      PASS
+2.35  boost with z = 4: J = cosh(ln z) - 1, W = sinh(ln z)
+      EXPECTED  (9/8, 15/8)   within 1e-45   [by hand]
+      GOT       (1.125, 1.875)
+      PASS
+2.36        kind and price
+      EXPECTED  (boost, 9/8)   exactly   [by hand]
+      GOT       (boost, 9/8)
+      PASS
+2.37  trade with z = -4: J = -cosh(ln|z|) - 1, W = -sinh(ln|z|)
+      EXPECTED  (-25/8, -15/8)   exactly   [by hand]
+      GOT       (-25/8, -15/8)
+      PASS
+2.38        kind and price: the trade costs what the boost costs
+      EXPECTED  (trade, 9/8)   exactly   [by hand]
+      GOT       (trade, 9/8)
+      PASS
+2.39  boost with z = 5: J = cosh(ln z) - 1, W = sinh(ln z)
+      EXPECTED  (8/5, 12/5)   within 1e-45   [by hand]
+      GOT       (1.6, 2.4)
+      PASS
+2.40        kind and price
+      EXPECTED  (boost, 8/5)   exactly   [by hand]
+      GOT       (boost, 8/5)
+      PASS
+2.41  trade with z = -5: J = -cosh(ln|z|) - 1, W = -sinh(ln|z|)
+      EXPECTED  (-18/5, -12/5)   exactly   [by hand]
+      GOT       (-18/5, -12/5)
+      PASS
+2.42        kind and price: the trade costs what the boost costs
+      EXPECTED  (trade, 8/5)   exactly   [by hand]
+      GOT       (trade, 8/5)
+      PASS
+2.43  off the contours, z = 1 + 1 i: Im J = sinh(u) sin(theta)
+      EXPECTED  1/4   within 1e-45   [by hand]
+      GOT       0.25
+      PASS
+2.44        kind
+      EXPECTED  middle   exactly   [by hand]
+      GOT       middle
+      PASS
+2.45  off the contours, z = 2 + 1 i: Im J = sinh(u) sin(theta)
+      EXPECTED  2/5   within 1e-45   [by hand]
+      GOT       0.4
+      PASS
+2.46        kind
+      EXPECTED  middle   exactly   [by hand]
+      GOT       middle
+      PASS
+2.47  off the contours, u = 0.7, theta = 0.9: Im J = sinh(0.7) sin(0.9)
+      EXPECTED  0.594219026855738   within 1e-45   [textbook]
+      GOT       0.594219026855738
+      PASS
+2.48  625 points: how many have a real J off the lines u = 0, sin(theta) = 0, or a complex J on them
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+2.49  at the end of a contour, J = 0: kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0)
+      PASS
+2.50  at the end of a contour, J = -2: kind and price
+      EXPECTED  (turn, 0)   exactly   [by hand]
+      GOT       (turn, 0)
+      PASS
+2.51  at the end of a contour, J = 1/1000000000: kind and price
+      EXPECTED  (boost, 1/1000000000)   exactly   [by hand]
+      GOT       (boost, 1/1000000000)
+      PASS
+2.52  at the end of a contour, J = -2000000001/1000000000: kind and price
+      EXPECTED  (trade, 1/1000000000)   exactly   [by hand]
+      GOT       (trade, 1/1000000000)
+      PASS
+
+3. Changing sides, z to 1/z, and changing sign, z to -z
+-------------------------------------------------------
+3.01  z = 2, seen from the other side: J and W at 1/z
+      EXPECTED  (1/4, -3/4)   exactly   [by hand]
+      GOT       (1/4, -3/4)
+      PASS
+3.02        with the other sign: J and W at -z
+      EXPECTED  (-9/4, -3/4)   exactly   [by hand]
+      GOT       (-9/4, -3/4)
+      PASS
+3.03        both: J and W at -1/z
+      EXPECTED  (-9/4, 3/4)   exactly   [by hand]
+      GOT       (-9/4, 3/4)
+      PASS
+3.04  z = 3, seen from the other side: J and W at 1/z
+      EXPECTED  (2/3, -4/3)   exactly   [by hand]
+      GOT       (2/3, -4/3)
+      PASS
+3.05        with the other sign: J and W at -z
+      EXPECTED  (-8/3, -4/3)   exactly   [by hand]
+      GOT       (-8/3, -4/3)
+      PASS
+3.06        both: J and W at -1/z
+      EXPECTED  (-8/3, 4/3)   exactly   [by hand]
+      GOT       (-8/3, 4/3)
+      PASS
+3.07  z = 4, seen from the other side: J and W at 1/z
+      EXPECTED  (9/8, -15/8)   exactly   [by hand]
+      GOT       (9/8, -15/8)
+      PASS
+3.08        with the other sign: J and W at -z
+      EXPECTED  (-25/8, -15/8)   exactly   [by hand]
+      GOT       (-25/8, -15/8)
+      PASS
+3.09        both: J and W at -1/z
+      EXPECTED  (-25/8, 15/8)   exactly   [by hand]
+      GOT       (-25/8, 15/8)
+      PASS
+3.10  z = 3/5 + 4/5 i, seen from the other side: J and W at 1/z
+      EXPECTED  (-2/5, 0 - 4/5 i)   exactly   [by hand]
+      GOT       (-2/5, 0 - 4/5 i)
+      PASS
+3.11        with the other sign: J and W at -z
+      EXPECTED  (-8/5, 0 - 4/5 i)   exactly   [by hand]
+      GOT       (-8/5, 0 - 4/5 i)
+      PASS
+3.12        both: J and W at -1/z
+      EXPECTED  (-8/5, 0 + 4/5 i)   exactly   [by hand]
+      GOT       (-8/5, 0 + 4/5 i)
+      PASS
+3.13  z = 1 + 1 i, seen from the other side: J and W at 1/z
+      EXPECTED  (-1/4 + 1/4 i, -1/4 - 3/4 i)   exactly   [by hand]
+      GOT       (-1/4 + 1/4 i, -1/4 - 3/4 i)
+      PASS
+3.14        with the other sign: J and W at -z
+      EXPECTED  (-7/4 - 1/4 i, -1/4 - 3/4 i)   exactly   [by hand]
+      GOT       (-7/4 - 1/4 i, -1/4 - 3/4 i)
+      PASS
+3.15        both: J and W at -1/z
+      EXPECTED  (-7/4 - 1/4 i, 1/4 + 3/4 i)   exactly   [by hand]
+      GOT       (-7/4 - 1/4 i, 1/4 + 3/4 i)
+      PASS
+3.16  z = 2 + 1 i, seen from the other side: J and W at 1/z
+      EXPECTED  (1/5 + 2/5 i, -4/5 - 3/5 i)   exactly   [by hand]
+      GOT       (1/5 + 2/5 i, -4/5 - 3/5 i)
+      PASS
+3.17        with the other sign: J and W at -z
+      EXPECTED  (-11/5 - 2/5 i, -4/5 - 3/5 i)   exactly   [by hand]
+      GOT       (-11/5 - 2/5 i, -4/5 - 3/5 i)
+      PASS
+3.18        both: J and W at -1/z
+      EXPECTED  (-11/5 - 2/5 i, 4/5 + 3/5 i)   exactly   [by hand]
+      GOT       (-11/5 - 2/5 i, 4/5 + 3/5 i)
+      PASS
+3.19  500 random ratios: how many miss one of the four rules
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+3.20  a cost that is not the same from both sides, (z - 1)^2/2, at z = 2 and 1/2: the two sides differ by
+      EXPECTED  a miss of at least 0.1   [must fail]
+      GOT       0.375
+      PASS
+
+4. Laps: the cost comes home, the running total of dJ/W does not
+----------------------------------------------------------------
+4.01  round both ends of the cut (z once round the circle of radius 2): W at the end, total
+      EXPECTED  (0.75, 0.0 + 6.28318530717959 i)   within 1e-40   [textbook]
+      GOT       (0.75 + 2.52673934383921e-51 i, -2.18041976076523e-52 + 6.28318530717959 i)
+      PASS
+4.02  three laps round both ends
+      EXPECTED  (0.75, 0.0 + 18.8495559215388 i)   within 1e-40   [textbook]
+      GOT       (0.75 + 2.09440415819786e-50 i, 2.08956857334576e-52 + 18.8495559215388 i)
+      PASS
+4.03  one lap the other way round
+      EXPECTED  (0.75, 0.0 - 6.28318530717959 i)   within 1e-40   [textbook]
+      GOT       (0.75 - 2.52673934383921e-51 i, -2.18041976076523e-52 - 6.28318530717959 i)
+      PASS
+4.04  round the end J = 0 alone, starting at J = 1/4: W at the end, total -2 ln 2
+      EXPECTED  (-0.75, -1.38629436111989)   within 1e-40   [by hand]
+      GOT       (-0.75 - 8.42246447946403e-52 i, -1.38629436111989 + 1.67047794380762e-52 i)
+      PASS
+4.05  the same twice: home again, total 0
+      EXPECTED  (0.75, 0.0)   within 1e-40   [by hand]
+      GOT       (0.75 + 1.68449289589281e-51 i, 9.66006073442502e-51 + 1.08581066347495e-51 i)
+      PASS
+4.06  round neither end (circle of radius 1 about J = 3, start J = 4): total 0
+      EXPECTED  (4.89897948556636, 0.0)   within 1e-40   [by hand]
+      GOT       (4.89897948556636 + 2.06307403514028e-51 i, -1.35987345113089e-51 + 7.5171507471343e-52 i)
+      PASS
+4.07  a loop that passes the end J = 0 at a distance of one millionth and does not go round it: total 0, and W comes home
+      EXPECTED  (1.11803264710875, 0.0)   within 1e-35   [by hand]
+      GOT       (1.11803264710875 + 6.77992961725178e-52 i, -2.58924081290181e-51 - 5.17430543094411e-50 i)
+      PASS
+4.08  the total of dJ alone round both ends: the cost by itself counts no laps
+      EXPECTED  0.0   within 1e-40   [by hand]
+      GOT       -2.1773615557241e-51 - 1.04926895845416e-51 i
+      PASS
+4.09  36 steps of the first walk: z = 2 exp(i t) gives the same J, W and total i t
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       1.1e-50
+      PASS
+4.10  36 steps of the walk round one end: 2 exp(total) = z = 1 + J + W all the way
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       6.8e-51
+      PASS
+4.11  two walks on the turns, once round and half way round and back: the largest difference between their costs at the same step
+      EXPECTED  at most 1e-45   [by hand]
+      GOT       1.3e-50
+      PASS
+4.12        the skews after half of the way: W of one walk is minus W of the other, largest miss
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       6.68191177523049e-51
+      PASS
+4.13        the totals of dJ/W at the end over 2 pi i, added up from the slope of the cost and from the skew: one lap and none
+      EXPECTED  (1, 0)   within 1e-40   [by hand]
+      GOT       (1.0 - 1.4378251199229e-52 i, -5.38376264718011e-52 - 5.68475291294639e-103 i)
+      PASS
+4.14        and on the way: the same sums against i times the angle of z, at all 36 steps of both walks
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       1.6e-49
+      PASS
+
+5. Three boosts that end at rest leave a turn
+---------------------------------------------
+5.01  legs of cost 9/8 (r = ln 4, tanh(r/2) = 3/5): exp(i phi)
+      EXPECTED  272/353 + 225/353 i   within 1e-45   [by hand]
+      GOT       0.770538243626062 + 0.637393767705382 i
+      PASS
+5.02        in the other order
+      EXPECTED  272/353 - 225/353 i   within 1e-45   [by hand]
+      GOT       0.770538243626062 - 0.637393767705382 i
+      PASS
+5.03        the cost of the way home
+      EXPECTED  225/64   within 1e-45   [by hand]
+      GOT       3.515625
+      PASS
+5.04        exactly: (25 + 9 i)^2/|25 + 9 i|^2
+      EXPECTED  272/353 + 225/353 i   exactly   [by hand]
+      GOT       272/353 + 225/353 i
+      PASS
+5.05  legs of cost 1/4 (r = ln 2, tanh(r/2)^2 = 1/9): exp(i phi)
+      EXPECTED  40/41 + 9/41 i   within 1e-45   [by hand]
+      GOT       0.975609756097561 + 0.219512195121951 i
+      PASS
+5.06        the cost of the way home, the speed of a leg, tan(phi/2)
+      EXPECTED  (9/16, 3/5, 1/9)   within 1e-45   [by hand]
+      GOT       (0.5625, 0.6, 0.111111111111111)
+      PASS
+5.07  legs of cost 2/3 (r = ln 3, tanh(r/2)^2 = 1/4): exp(i phi)
+      EXPECTED  15/17 + 8/17 i   within 1e-45   [by hand]
+      GOT       0.882352941176471 + 0.470588235294118 i
+      PASS
+5.08        the cost of the way home, the speed of a leg, tan(phi/2)
+      EXPECTED  (16/9, 4/5, 1/4)   within 1e-45   [by hand]
+      GOT       (1.77777777777778, 0.8, 0.25)
+      PASS
+5.09  r = 1/5: angle of the turn that is left
+      EXPECTED  0.0198667648476169   within 1e-40   [two routes]
+      GOT       0.0198667648476169
+      PASS
+5.10        pi minus the three angles
+      EXPECTED  0.0198667648476169   within 1e-40   [textbook]
+      GOT       0.0198667648476169
+      PASS
+5.11        the area added up
+      EXPECTED  0.0198667648476169   within 1e-25   [textbook]
+      GOT       0.0198667648476169
+      PASS
+5.12        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       6.1e-56
+      PASS
+5.13        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  1.04053618591923   within 1e-40   [textbook]
+      GOT       1.04053618591923
+      PASS
+5.14  r = 1/2: angle of the turn that is left
+      EXPECTED  0.119826719131298   within 1e-40   [two routes]
+      GOT       0.119826719131298
+      PASS
+5.15        pi minus the three angles
+      EXPECTED  0.119826719131298   within 1e-40   [textbook]
+      GOT       0.119826719131298
+      PASS
+5.16        the area added up
+      EXPECTED  0.119826719131298   within 1e-25   [textbook]
+      GOT       0.119826719131298
+      PASS
+5.17        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       7.6e-57
+      PASS
+5.18        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  1.27154031740762   within 1e-40   [textbook]
+      GOT       1.27154031740762
+      PASS
+5.19  r = 0.693147180559945: angle of the turn that is left
+      EXPECTED  0.221314442347791   within 1e-40   [two routes]
+      GOT       0.221314442347791
+      PASS
+5.20        pi minus the three angles
+      EXPECTED  0.221314442347791   within 1e-40   [textbook]
+      GOT       0.221314442347791
+      PASS
+5.21        the area added up
+      EXPECTED  0.221314442347791   within 1e-25   [textbook]
+      GOT       0.221314442347791
+      PASS
+5.22        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       2.5e-57
+      PASS
+5.23        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  1.5625   within 1e-40   [textbook]
+      GOT       1.5625
+      PASS
+5.24  r = 4/5: angle of the turn that is left
+      EXPECTED  0.286741465730438   within 1e-40   [two routes]
+      GOT       0.286741465730438
+      PASS
+5.25        pi minus the three angles
+      EXPECTED  0.286741465730438   within 1e-40   [textbook]
+      GOT       0.286741465730438
+      PASS
+5.26        the area added up
+      EXPECTED  0.286741465730438   within 1e-25   [textbook]
+      GOT       0.286741465730438
+      PASS
+5.27        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       5.1e-57
+      PASS
+5.28        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  1.78873223559744   within 1e-40   [textbook]
+      GOT       1.78873223559744
+      PASS
+5.29  r = 1: angle of the turn that is left
+      EXPECTED  0.420783961638073   within 1e-40   [two routes]
+      GOT       0.420783961638073
+      PASS
+5.30        pi minus the three angles
+      EXPECTED  0.420783961638073   within 1e-40   [textbook]
+      GOT       0.420783961638073
+      PASS
+5.31        the area added up
+      EXPECTED  0.420783961638073   within 1e-25   [textbook]
+      GOT       0.420783961638073
+      PASS
+5.32        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       2.3e-58
+      PASS
+5.33        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  2.38109784554182   within 1e-40   [textbook]
+      GOT       2.38109784554182
+      PASS
+5.34  r = 1.09861228866811: angle of the turn that is left
+      EXPECTED  0.489957326253728   within 1e-40   [two routes]
+      GOT       0.489957326253728
+      PASS
+5.35        pi minus the three angles
+      EXPECTED  0.489957326253728   within 1e-40   [textbook]
+      GOT       0.489957326253728
+      PASS
+5.36        the area added up
+      EXPECTED  0.489957326253728   within 1e-25   [textbook]
+      GOT       0.489957326253728
+      PASS
+5.37        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       8.8e-58
+      PASS
+5.38        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  2.77777777777778   within 1e-40   [textbook]
+      GOT       2.77777777777778
+      PASS
+5.39  r = 1.38629436111989: angle of the turn that is left
+      EXPECTED  0.691111161163424   within 1e-40   [two routes]
+      GOT       0.691111161163424
+      PASS
+5.40        pi minus the three angles
+      EXPECTED  0.691111161163424   within 1e-40   [textbook]
+      GOT       0.691111161163424
+      PASS
+5.41        the area added up
+      EXPECTED  0.691111161163424   within 1e-25   [textbook]
+      GOT       0.691111161163424
+      PASS
+5.42        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       3.2e-58
+      PASS
+5.43        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  4.515625   within 1e-40   [textbook]
+      GOT       4.515625
+      PASS
+5.44  r = 2: angle of the turn that is left
+      EXPECTED  1.05120598593628   within 1e-40   [two routes]
+      GOT       1.05120598593628
+      PASS
+5.45        pi minus the three angles
+      EXPECTED  1.05120598593628   within 1e-40   [textbook]
+      GOT       1.05120598593628
+      PASS
+5.46        the area added up
+      EXPECTED  1.05120598593628   within 1e-25   [textbook]
+      GOT       1.05120598593628
+      PASS
+5.47        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       6.2e-60
+      PASS
+5.48        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  14.1541164180082   within 1e-40   [textbook]
+      GOT       14.1541164180082
+      PASS
+5.49  r = 3: angle of the turn that is left
+      EXPECTED  1.37278994697153   within 1e-40   [two routes]
+      GOT       1.37278994697153
+      PASS
+5.50        pi minus the three angles
+      EXPECTED  1.37278994697153   within 1e-40   [textbook]
+      GOT       1.37278994697153
+      PASS
+5.51        the area added up
+      EXPECTED  1.37278994697153   within 1e-25   [textbook]
+      GOT       1.37278994697153
+      PASS
+5.52        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       2.0e-61
+      PASS
+5.53        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  101.357818061228   within 1e-40   [textbook]
+      GOT       101.357818061228
+      PASS
+5.54  r = 5: angle of the turn that is left
+      EXPECTED  1.54384739343144   within 1e-40   [two routes]
+      GOT       1.54384739343144
+      PASS
+5.55        pi minus the three angles
+      EXPECTED  1.54384739343144   within 1e-40   [textbook]
+      GOT       1.54384739343144
+      PASS
+5.56        the area added up
+      EXPECTED  1.54384739343144   within 1e-25   [textbook]
+      GOT       1.54384739343144
+      PASS
+5.57        what is missing to a pure turn (the body is at rest)
+      EXPECTED  at most 1e-40   [by hand]
+      GOT       6.9e-63
+      PASS
+5.58        the way home: cosh of its rapidity is cosh(r)^2
+      EXPECTED  5507.11646005166   within 1e-40   [textbook]
+      GOT       5507.11646005166
+      PASS
+5.59  largest possible turn, 90 degrees, here at r = 40
+      EXPECTED  1.5707963267949   within 1e-15   [textbook]
+      GOT       1.5707963267949
+      PASS
+5.60        and at r = 200, where the entries of the tables have 174 digits
+      EXPECTED  1.5707963267949   within 1e-45   [textbook]
+      GOT       1.5707963267949
+      PASS
+5.61  small legs, r = 1/1000: phi/(r^2/2), the flat area
+      EXPECTED  1.0   within 1e-06   [textbook]
+      GOT       0.999999833333336
+      PASS
+5.62  unequal legs r1 = 1/2, r2 = 3/2: 2 arctan(tanh(r1/2) tanh(r2/2))
+      EXPECTED  0.308645902365395   within 1e-40   [textbook]
+      GOT       0.308645902365395
+      PASS
+5.63  two boosts along one line instead of two directions: the turn that is left, taken from 39.6 degrees
+      EXPECTED  a miss of at least 30   [must fail]
+      GOT       39.6
+      PASS
+
+6. Two exchanges in a row
+-------------------------
+6.01  boosts z = 2 and 3, loop 0 degrees: J12 from the product of the two tables
+      EXPECTED  25/12   within 1e-45   [by hand]
+      GOT       2.08333333333333
+      PASS
+6.02        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       0.0
+      PASS
+6.03  boosts z = 2 and 3, loop 60 degrees: J12 from the product of the two tables
+      EXPECTED  19/12   within 1e-45   [by hand]
+      GOT       1.58333333333333
+      PASS
+6.04        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.264909196924082   within 1e-45   [by hand]
+      GOT       0.264909196924082
+      PASS
+6.05  boosts z = 2 and 3, loop 90 degrees: J12 from the product of the two tables
+      EXPECTED  13/12   within 1e-45   [by hand]
+      GOT       1.08333333333333
+      PASS
+6.06        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.330297354829254   within 1e-45   [by hand]
+      GOT       0.330297354829254
+      PASS
+6.07  boosts z = 2 and 3, loop 120 degrees: J12 from the product of the two tables
+      EXPECTED  7/12   within 1e-45   [by hand]
+      GOT       0.583333333333333
+      PASS
+6.08        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.312353741956994   within 1e-45   [by hand]
+      GOT       0.312353741956994
+      PASS
+6.09  boosts z = 2 and 3, loop 180 degrees: J12 from the product of the two tables
+      EXPECTED  1/12   within 1e-45   [by hand]
+      GOT       0.0833333333333333
+      PASS
+6.10        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       1.73393347305948e-51
+      PASS
+6.11        loop 0 is J(x y), loop 180 is J(x/y)
+      EXPECTED  (25/12, 1/12)   exactly   [by hand]
+      GOT       (25/12, 1/12)
+      PASS
+6.12        J(x y) + J(x/y) = 2 J(x) J(y) + 2 J(x) + 2 J(y)
+      EXPECTED  13/6   exactly   [by hand]
+      GOT       13/6
+      PASS
+6.13  boosts z = 2 and 2, loop 0 degrees: J12 from the product of the two tables
+      EXPECTED  9/8   within 1e-45   [by hand]
+      GOT       1.125
+      PASS
+6.14        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       0.0
+      PASS
+6.15  boosts z = 2 and 2, loop 60 degrees: J12 from the product of the two tables
+      EXPECTED  27/32   within 1e-45   [by hand]
+      GOT       0.84375
+      PASS
+6.16        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.181818596312694   within 1e-45   [by hand]
+      GOT       0.181818596312694
+      PASS
+6.17  boosts z = 2 and 2, loop 90 degrees: J12 from the product of the two tables
+      EXPECTED  9/16   within 1e-45   [by hand]
+      GOT       0.5625
+      PASS
+6.18        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.221314442347791   within 1e-45   [by hand]
+      GOT       0.221314442347791
+      PASS
+6.19  boosts z = 2 and 2, loop 120 degrees: J12 from the product of the two tables
+      EXPECTED  9/32   within 1e-45   [by hand]
+      GOT       0.28125
+      PASS
+6.20        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.203069953629491   within 1e-45   [by hand]
+      GOT       0.203069953629491
+      PASS
+6.21  boosts z = 2 and 2, loop 180 degrees: J12 from the product of the two tables
+      EXPECTED  0   within 1e-45   [by hand]
+      GOT       5.28490773456349e-102
+      PASS
+6.22        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       1.08370842066218e-51
+      PASS
+6.23        loop 0 is J(x y), loop 180 is J(x/y)
+      EXPECTED  (9/8, 0)   exactly   [by hand]
+      GOT       (9/8, 0)
+      PASS
+6.24        J(x y) + J(x/y) = 2 J(x) J(y) + 2 J(x) + 2 J(y)
+      EXPECTED  9/8   exactly   [by hand]
+      GOT       9/8
+      PASS
+6.25  boosts z = 4 and 4, loop 0 degrees: J12 from the product of the two tables
+      EXPECTED  225/32   within 1e-45   [by hand]
+      GOT       7.03125
+      PASS
+6.26        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       0.0
+      PASS
+6.27  boosts z = 4 and 4, loop 60 degrees: J12 from the product of the two tables
+      EXPECTED  675/128   within 1e-45   [by hand]
+      GOT       5.2734375
+      PASS
+6.28        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.516616978812144   within 1e-45   [by hand]
+      GOT       0.516616978812144
+      PASS
+6.29  boosts z = 4 and 4, loop 90 degrees: J12 from the product of the two tables
+      EXPECTED  225/64   within 1e-45   [by hand]
+      GOT       3.515625
+      PASS
+6.30        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.691111161163424   within 1e-45   [by hand]
+      GOT       0.691111161163424
+      PASS
+6.31  boosts z = 4 and 4, loop 120 degrees: J12 from the product of the two tables
+      EXPECTED  225/128   within 1e-45   [by hand]
+      GOT       1.7578125
+      PASS
+6.32        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.726654489487522   within 1e-45   [by hand]
+      GOT       0.726654489487522
+      PASS
+6.33  boosts z = 4 and 4, loop 180 degrees: J12 from the product of the two tables
+      EXPECTED  0   within 1e-45   [by hand]
+      GOT       3.30306733410218e-101
+      PASS
+6.34        the body has turned by: sin = sin(loop) (W1 W2 + J1 J2 cos(loop))/(2 + J12)
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       4.8766878929798e-51
+      PASS
+6.35        loop 0 is J(x y), loop 180 is J(x/y)
+      EXPECTED  (225/32, 0)   exactly   [by hand]
+      GOT       (225/32, 0)
+      PASS
+6.36        J(x y) + J(x/y) = 2 J(x) J(y) + 2 J(x) + 2 J(y)
+      EXPECTED  225/32   exactly   [by hand]
+      GOT       225/32
+      PASS
+6.37  ratios 7/3 and 5/11, all signs: the composition law of cost
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+6.38  ratios -3/2 and 4, all signs: the composition law of cost
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+6.39  ratios -5 and -1/7, all signs: the composition law of cost
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+6.40  turns with cos 3/5 and 5/13, loop 0 degrees: 1 + J12
+      EXPECTED  -33/65   within 1e-45   [by hand]
+      GOT       -0.507692307692308
+      PASS
+6.41  turns with cos 3/5 and 5/13, loop 90 degrees: 1 + J12
+      EXPECTED  3/13   within 1e-45   [by hand]
+      GOT       0.230769230769231
+      PASS
+6.42  turns with cos 3/5 and 5/13, loop 180 degrees: 1 + J12
+      EXPECTED  63/65   within 1e-45   [by hand]
+      GOT       0.969230769230769
+      PASS
+6.43        loop 0 adds the angles, loop 180 takes their difference: cos(theta1 + theta2), cos(theta1 - theta2)
+      EXPECTED  (-33/65, 63/65)   within 1e-45   [textbook]
+      GOT       (-0.507692307692308, 0.969230769230769)
+      PASS
+6.44  a boost (z = 2), then a turn (cos 3/5), loop 0 degrees: 1 + J12 = 3/4 - (3/5) i sin(loop)
+      EXPECTED  3/4   within 1e-45   [by hand]
+      GOT       0.75 + 0.0 i
+      PASS
+6.45        the loop angle read off the two tables is 90 degrees more
+      EXPECTED  2.16741684132435e-51 + 1.0 i   within 1e-45   [by hand]
+      GOT       0.0 + 1.0 i
+      PASS
+6.46        with that angle the law of cosines gives the same: (1 + J1)(1 + J2) + W1 W2 cos(loop + 90)
+      EXPECTED  3/4   within 1e-45   [by hand]
+      GOT       0.75 + 0.0 i
+      PASS
+6.47        the turn first and the boost after it: 90 degrees less, and 3/4 + (3/5) i sin(loop)
+      EXPECTED  (2.16741684132435e-51 - 1.0 i, 3/4)   within 1e-45   [by hand]
+      GOT       (0.0 - 1.0 i, 0.75 + 0.0 i)
+      PASS
+6.48  a boost (z = 2), then a turn (cos 3/5), loop 30 degrees: 1 + J12 = 3/4 - (3/5) i sin(loop)
+      EXPECTED  3/4 - 3/10 i   within 1e-45   [by hand]
+      GOT       0.75 - 0.3 i
+      PASS
+6.49        the loop angle read off the two tables is 90 degrees more
+      EXPECTED  -0.5 + 0.866025403784439 i   within 1e-45   [by hand]
+      GOT       -0.5 + 0.866025403784439 i
+      PASS
+6.50        with that angle the law of cosines gives the same: (1 + J1)(1 + J2) + W1 W2 cos(loop + 90)
+      EXPECTED  3/4 - 3/10 i   within 1e-45   [by hand]
+      GOT       0.75 - 0.3 i
+      PASS
+6.51        the turn first and the boost after it: 90 degrees less, and 3/4 + (3/5) i sin(loop)
+      EXPECTED  (0.5 - 0.866025403784439 i, 3/4 + 3/10 i)   within 1e-45   [by hand]
+      GOT       (0.5 - 0.866025403784439 i, 0.75 + 0.3 i)
+      PASS
+6.52  a boost (z = 2), then a turn (cos 3/5), loop 90 degrees: 1 + J12 = 3/4 - (3/5) i sin(loop)
+      EXPECTED  3/4 - 3/5 i   within 1e-45   [by hand]
+      GOT       0.75 - 0.6 i
+      PASS
+6.53        the loop angle read off the two tables is 90 degrees more
+      EXPECTED  -1.0 + 4.33483368264871e-51 i   within 1e-45   [by hand]
+      GOT       -1.0 + 2.16741684132435e-51 i
+      PASS
+6.54        with that angle the law of cosines gives the same: (1 + J1)(1 + J2) + W1 W2 cos(loop + 90)
+      EXPECTED  3/4 - 3/5 i   within 1e-45   [by hand]
+      GOT       0.75 - 0.6 i
+      PASS
+6.55        the turn first and the boost after it: 90 degrees less, and 3/4 + (3/5) i sin(loop)
+      EXPECTED  (1.0 + 0.0 i, 3/4 + 3/5 i)   within 1e-45   [by hand]
+      GOT       (1.0 - 2.16741684132435e-51 i, 0.75 + 0.6 i)
+      PASS
+6.56  a boost (z = 2), then a turn (cos 3/5), loop 180 degrees: 1 + J12 = 3/4 - (3/5) i sin(loop)
+      EXPECTED  3/4   within 1e-45   [by hand]
+      GOT       0.75 - 2.60090020958922e-51 i
+      PASS
+6.57        the loop angle read off the two tables is 90 degrees more
+      EXPECTED  -6.50225052397306e-51 - 1.0 i   within 1e-45   [by hand]
+      GOT       -4.33483368264871e-51 - 1.0 i
+      PASS
+6.58        with that angle the law of cosines gives the same: (1 + J1)(1 + J2) + W1 W2 cos(loop + 90)
+      EXPECTED  3/4   within 1e-45   [by hand]
+      GOT       0.75 - 3.90135031438384e-51 i
+      PASS
+6.59        the turn first and the boost after it: 90 degrees less, and 3/4 + (3/5) i sin(loop)
+      EXPECTED  (2.16741684132435e-51 + 1.0 i, 3/4)   within 1e-45   [by hand]
+      GOT       (4.33483368264871e-51 + 1.0 i, 0.75 + 2.60090020958922e-51 i)
+      PASS
+6.60  the law of cosines without the 90 degrees, for the boost and the turn at loop 0: its miss against the product of the two tables
+      EXPECTED  a miss of at least 0.5   [must fail]
+      GOT       0.6
+      PASS
+6.61  300 random pairs of any two kinds, complex ratios and complex units: how many miss the law of cosines with the loop angle read off the tables
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+6.62  300 random pairs of exchanges with fractions as entries: how many miss 1 + J12 = yin + yang, the change of sign after half a turn, or the sum 2 J1 J2 + 2 J1 + 2 J2
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+6.63  the yang term averaged over 24 evenly spread loops, z = 2 and 3: the mean of 1 + J12 is the yin product 25/12
+      EXPECTED  25/12   within 1e-45   [by hand]
+      GOT       2.08333333333333
+      PASS
+
+7. Four massless particles: the two color orders of gluons, and gravitons
+-------------------------------------------------------------------------
+7.01  18 points (three energies, six angles), the four momenta add up to zero: worst miss
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       1.5e-51
+      PASS
+7.02  18 points (three energies, six angles), J_t, J_u = -(J_t + 2), W^2 = -J_t J_u = -4tu/s^2: worst miss
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       5.3e-51
+      PASS
+7.03  18 points (three energies, six angles), |A(1,2,4,3)| = 2/|J_t| and |A(1,2,3,4)| = 2/|J_u|: worst miss
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       5.3e-51
+      PASS
+7.04  18 points (three energies, six angles), |M|/kappa^2 = 4|s|/|W|^2: worst miss
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       1.3e-50
+      PASS
+7.05  18 points (three energies, six angles), |M|/kappa^2 = (8/3)|s||z^2{J,z}|: worst miss
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       1.6e-50
+      PASS
+7.06  18 points (three energies, six angles), the relation of Kawai, Lewellen and Tye against the closed formula of Berends, Giele and Kuijf: worst miss
+      EXPECTED  at most 1e-40   [two routes]
+      GOT       5.3e-51
+      PASS
+7.07  exactly, cos(theta/2) = 4/5: J_t, J_u, and the squares of the two orders and of gravity
+      EXPECTED  (-18/25, -32/25, 625/81, 625/256, 390625/1296)   exactly   [by hand]
+      GOT       (-18/25, -32/25, 625/81, 625/256, 390625/1296)
+      PASS
+7.08        the closed formula gives the same size
+      EXPECTED  390625/1296   exactly   [textbook]
+      GOT       390625/1296
+      PASS
+7.09  exactly, cos(theta/2) = 12/13: J_t, J_u, and the squares of the two orders and of gravity
+      EXPECTED  (-50/169, -288/169, 28561/625, 28561/20736, 815730721/810000)   exactly   [by hand]
+      GOT       (-50/169, -288/169, 28561/625, 28561/20736, 815730721/810000)
+      PASS
+7.10        the closed formula gives the same size
+      EXPECTED  815730721/810000   exactly   [textbook]
+      GOT       815730721/810000
+      PASS
+7.11  exactly, cos(theta/2) = 15/17: J_t, J_u, and the squares of the two orders and of gravity
+      EXPECTED  (-128/289, -450/289, 83521/4096, 83521/50625, 6975757441/12960000)   exactly   [by hand]
+      GOT       (-128/289, -450/289, 83521/4096, 83521/50625, 6975757441/12960000)
+      PASS
+7.12        the closed formula gives the same size
+      EXPECTED  6975757441/12960000   exactly   [textbook]
+      GOT       6975757441/12960000
+      PASS
+7.13  exactly, cos(theta/2) = 5/13: J_t, J_u, and the squares of the two orders and of gravity
+      EXPECTED  (-288/169, -50/169, 28561/20736, 28561/625, 815730721/810000)   exactly   [by hand]
+      GOT       (-288/169, -50/169, 28561/20736, 28561/625, 815730721/810000)
+      PASS
+7.14        the closed formula gives the same size
+      EXPECTED  815730721/810000   exactly   [textbook]
+      GOT       815730721/810000
+      PASS
+7.15  45 degrees: |A(1,2,4,3)| = 1/sin^2(22.5) = 4 + 2 sqrt 2, |A(1,2,3,4)| = 1/cos^2(22.5) = 4 - 2 sqrt 2
+      EXPECTED  (6.82842712474619, 1.17157287525381)   within 1e-45   [by hand]
+      GOT       (6.82842712474619, 1.17157287525381)
+      PASS
+7.16  the order 1 2 3 4 set beside 2/|J_t| at 45 degrees: relative miss
+      EXPECTED  a miss of at least 0.8   [must fail]
+      GOT       0.828427
+      PASS
+7.17  60 degrees: J_t, |W|^2, the two orders, gravity over (kappa^2 s), from the spinors
+      EXPECTED  (-1/2, 3/4, 4, 4/3, 16/3)   within 1e-45   [by hand]
+      GOT       (-0.5, 0.75, 4.0, 1.33333333333333, 5.33333333333333)
+      PASS
+7.18  90 degrees: J_t, |W|^2, the two orders, gravity over (kappa^2 s), from the spinors
+      EXPECTED  (-1, 1, 2, 2, 4)   within 1e-45   [by hand]
+      GOT       (-1.0, 1.0, 2.0, 2.0, 4.0)
+      PASS
+7.19  120 degrees: J_t, |W|^2, the two orders, gravity over (kappa^2 s), from the spinors
+      EXPECTED  (-3/2, 3/4, 4/3, 4, 16/3)   within 1e-45   [by hand]
+      GOT       (-1.5, 0.75, 1.33333333333333, 4.0, 5.33333333333333)
+      PASS
+7.20  s is the energy: s, t, u, then J = 2t/s and its kind
+      EXPECTED  (4, -36/25, -64/25, -18/25, turn)   exactly   [by hand]
+      GOT       (4, -36/25, -64/25, -18/25, turn)
+      PASS
+7.21        it is the J of z = 7/25 + 24/25 i; squares of |A| = 2/|J| and |M|/kappa^2 = 4|s|/|W|^2
+      EXPECTED  (-18/25, 625/81, 390625/1296)   exactly   [by hand]
+      GOT       (-18/25, 625/81, 390625/1296)
+      PASS
+7.22  u is the energy: s, t, u, then J = 2t/s and its kind
+      EXPECTED  (-64/25, -36/25, 4, 9/8, boost)   exactly   [by hand]
+      GOT       (-64/25, -36/25, 4, 9/8, boost)
+      PASS
+7.23        it is the J of z = 4; squares of |A| = 2/|J| and |M|/kappa^2 = 4|s|/|W|^2
+      EXPECTED  (9/8, 256/81, 268435456/31640625)   exactly   [by hand]
+      GOT       (9/8, 256/81, 268435456/31640625)
+      PASS
+7.24  t is the energy: s, t, u, then J = 2t/s and its kind
+      EXPECTED  (-64/25, 4, -36/25, -25/8, trade)   exactly   [by hand]
+      GOT       (-64/25, 4, -36/25, -25/8, trade)
+      PASS
+7.25        it is the J of z = -4; squares of |A| = 2/|J| and |M|/kappa^2 = 4|s|/|W|^2
+      EXPECTED  (-25/8, 256/625, 268435456/31640625)   exactly   [by hand]
+      GOT       (-25/8, 256/625, 268435456/31640625)
+      PASS
+7.26  z^2 {J, z} at z = 2: -3/(2 W^2) = -3/(2 J (J + 2))
+      EXPECTED  -8/3   exactly   [by hand]
+      GOT       -8/3
+      PASS
+7.27        = -6 z^2/(z^2 - 1)^2
+      EXPECTED  -8/3   exactly   [by hand]
+      GOT       -8/3
+      PASS
+7.28  z^2 {J, z} at z = -3: -3/(2 W^2) = -3/(2 J (J + 2))
+      EXPECTED  -27/32   exactly   [by hand]
+      GOT       -27/32
+      PASS
+7.29        = -6 z^2/(z^2 - 1)^2
+      EXPECTED  -27/32   exactly   [by hand]
+      GOT       -27/32
+      PASS
+7.30  z^2 {J, z} at z = 1 + 1 i: -3/(2 W^2) = -3/(2 J (J + 2))
+      EXPECTED  48/25 + 36/25 i   exactly   [by hand]
+      GOT       48/25 + 36/25 i
+      PASS
+7.31        = -6 z^2/(z^2 - 1)^2
+      EXPECTED  48/25 + 36/25 i   exactly   [by hand]
+      GOT       48/25 + 36/25 i
+      PASS
+7.32  z^2 {J, z} at z = 1/2 + 7/10 i: -3/(2 W^2) = -3/(2 J (J + 2))
+      EXPECTED  54998400/25694761 - 11875500/25694761 i   exactly   [by hand]
+      GOT       54998400/25694761 - 11875500/25694761 i
+      PASS
+7.33        = -6 z^2/(z^2 - 1)^2
+      EXPECTED  54998400/25694761 - 11875500/25694761 i   exactly   [by hand]
+      GOT       54998400/25694761 - 11875500/25694761 i
+      PASS
+7.34  gravity as |s| times the square of one order, at 60 degrees: relative miss
+      EXPECTED  a miss of at least 0.2   [must fail]
+      GOT       2.0
+      PASS
+7.35  gravity as one order alone, 2/|J_t|, at 60 degrees: relative miss
+      EXPECTED  a miss of at least 0.2   [must fail]
+      GOT       0.25
+      PASS
+7.36  nearly straight on, J_t = -10^-10: gravity over (kappa^2 s) divided by gauge
+      EXPECTED  1.0   within 1e-09   [by hand]
+      GOT       1.00000000005
+      PASS
+7.37  negative helicity on 1 and 3 instead: |M| is smaller by (t/s)^4
+      EXPECTED  531441/6250000   exactly   [textbook]
+      GOT       531441/6250000
+      PASS
+7.38  negative helicity on 1 and 4 instead: |M| is smaller by (u/s)^4
+      EXPECTED  268435456/31640625   exactly   [textbook]
+      GOT       268435456/31640625
+      PASS
+
+8. The field of a body at rest, in cost and skew alone
+------------------------------------------------------
+8.01  z = 1: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (0, 0, 0, 2)   exactly   [by hand]
+      GOT       (0, 0, 0, 2)
+      PASS
+8.02        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (0, 0)   exactly   [by hand]
+      GOT       (0, 0)
+      PASS
+8.03  z = 3/2: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (1/12, 5/12, 1/5, 25/12)   exactly   [by hand]
+      GOT       (1/12, 5/12, 1/5, 25/12)
+      PASS
+8.04        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (1/25, 1/25)   exactly   [by hand]
+      GOT       (1/25, 1/25)
+      PASS
+8.05        N = J/W, R = W^2/J
+      EXPECTED  (1/5, 25/12)   exactly   [by hand]
+      GOT       (1/5, 25/12)
+      PASS
+8.06  z = 2: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (1/4, 3/4, 1/3, 9/4)   exactly   [by hand]
+      GOT       (1/4, 3/4, 1/3, 9/4)
+      PASS
+8.07        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (1/9, 1/9)   exactly   [by hand]
+      GOT       (1/9, 1/9)
+      PASS
+8.08        N = J/W, R = W^2/J
+      EXPECTED  (1/3, 9/4)   exactly   [by hand]
+      GOT       (1/3, 9/4)
+      PASS
+8.09  z = 3: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (2/3, 4/3, 1/2, 8/3)   exactly   [by hand]
+      GOT       (2/3, 4/3, 1/2, 8/3)
+      PASS
+8.10        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (1/4, 1/4)   exactly   [by hand]
+      GOT       (1/4, 1/4)
+      PASS
+8.11        N = J/W, R = W^2/J
+      EXPECTED  (1/2, 8/3)   exactly   [by hand]
+      GOT       (1/2, 8/3)
+      PASS
+8.12  z = 4: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (9/8, 15/8, 3/5, 25/8)   exactly   [by hand]
+      GOT       (9/8, 15/8, 3/5, 25/8)
+      PASS
+8.13        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (9/25, 9/25)   exactly   [by hand]
+      GOT       (9/25, 9/25)
+      PASS
+8.14        N = J/W, R = W^2/J
+      EXPECTED  (3/5, 25/8)   exactly   [by hand]
+      GOT       (3/5, 25/8)
+      PASS
+8.15  z = 5: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (8/5, 12/5, 2/3, 18/5)   exactly   [by hand]
+      GOT       (8/5, 12/5, 2/3, 18/5)
+      PASS
+8.16        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (4/9, 4/9)   exactly   [by hand]
+      GOT       (4/9, 4/9)
+      PASS
+8.17        N = J/W, R = W^2/J
+      EXPECTED  (2/3, 18/5)   exactly   [by hand]
+      GOT       (2/3, 18/5)
+      PASS
+8.18  z = 6: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (25/12, 35/12, 5/7, 49/12)   exactly   [by hand]
+      GOT       (25/12, 35/12, 5/7, 49/12)
+      PASS
+8.19        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (25/49, 25/49)   exactly   [by hand]
+      GOT       (25/49, 25/49)
+      PASS
+8.20        N = J/W, R = W^2/J
+      EXPECTED  (5/7, 49/12)   exactly   [by hand]
+      GOT       (5/7, 49/12)
+      PASS
+8.21  z = 9: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (32/9, 40/9, 4/5, 50/9)   exactly   [by hand]
+      GOT       (32/9, 40/9, 4/5, 50/9)
+      PASS
+8.22        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (16/25, 16/25)   exactly   [by hand]
+      GOT       (16/25, 16/25)
+      PASS
+8.23        N = J/W, R = W^2/J
+      EXPECTED  (4/5, 50/9)   exactly   [by hand]
+      GOT       (4/5, 50/9)
+      PASS
+8.24  z = 19: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (162/19, 180/19, 9/10, 200/19)   exactly   [by hand]
+      GOT       (162/19, 180/19, 9/10, 200/19)
+      PASS
+8.25        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (81/100, 81/100)   exactly   [by hand]
+      GOT       (81/100, 81/100)
+      PASS
+8.26        N = J/W, R = W^2/J
+      EXPECTED  (9/10, 200/19)   exactly   [by hand]
+      GOT       (9/10, 200/19)
+      PASS
+8.27  z = 199: J, W, clock rate N, distance R c^2/GM
+      EXPECTED  (19602/199, 19800/199, 99/100, 20000/199)   exactly   [by hand]
+      GOT       (19602/199, 19800/199, 99/100, 20000/199)
+      PASS
+8.28        N^2 = J/(J + 2) = 1 - 2/R
+      EXPECTED  (9801/10000, 9801/10000)   exactly   [by hand]
+      GOT       (9801/10000, 9801/10000)
+      PASS
+8.29        N = J/W, R = W^2/J
+      EXPECTED  (99/100, 20000/199)   exactly   [by hand]
+      GOT       (99/100, 20000/199)
+      PASS
+8.30  R = 3 GM/c^2, light goes round in a circle: J, N^2
+      EXPECTED  (1, 1/3)   within 1e-45   [textbook]
+      GOT       (1.0, 0.333333333333333)
+      PASS
+8.31  R = 4 GM/c^2, the innermost circle a body can fall onto from far away: J, N^2
+      EXPECTED  (2, 1/2)   within 1e-45   [textbook]
+      GOT       (2.0, 0.5)
+      PASS
+8.32  R = 6 GM/c^2, the innermost stable circle: J, N^2
+      EXPECTED  (4, 2/3)   within 1e-45   [textbook]
+      GOT       (4.0, 0.666666666666667)
+      PASS
+8.33  a body on a circle at cost J: energy^2 = J^2/((J + 2)(J - 1))
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+8.34        last bound circle, J = 2: energy^2, the energy of a body at rest far away
+      EXPECTED  1   exactly   [textbook]
+      GOT       1
+      PASS
+8.35        last stable circle, J = 4: energy^2, and its slope
+      EXPECTED  (8/9, 0)   exactly   [textbook]
+      GOT       (8/9, 0)
+      PASS
+8.36        light goes round where R/N is smallest: (R/N)^2 and its slope at J = 1
+      EXPECTED  (27, 0)   exactly   [textbook]
+      GOT       (27, 0)
+      PASS
+8.37  the other sheet, z = 1/2: same J and R, the clock rate J/W has changed sign
+      EXPECTED  (1/4, 9/4, -1/3)   exactly   [by hand]
+      GOT       (1/4, 9/4, -1/3)
+      PASS
+8.38  the other sheet, z = 1/3: same J and R, the clock rate J/W has changed sign
+      EXPECTED  (2/3, 8/3, -1/2)   exactly   [by hand]
+      GOT       (2/3, 8/3, -1/2)
+      PASS
+8.39  near the horizon, u = 10^-20: N/u
+      EXPECTED  1/2   within 1e-38   [by hand]
+      GOT       0.5
+      PASS
+8.40        pull at the horizon in c^4/GM: dN/du over R
+      EXPECTED  1/4   within 1e-38   [textbook]
+      GOT       0.25
+      PASS
+8.41  N = J/W and S = 2 + J solve the three equations of a field with nothing in it, for every z
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+8.42        dS/du = N S: along a rod dR/dl = N, the distance grows at the rate of the clock
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+8.43        S dN/du = 1: along a rod dN/dl = 1/R^2, the clock rate grows by Newton's inverse square
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+8.44        the law 'clock_only' in the same three equations
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+8.45        the law 'scalar' in the same three equations
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+8.46        the law 'no_self_action' in the same three equations
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+8.47        the law 'unequal_columns' in the same three equations
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+8.48  the whole curvature from the metric, in fractions, at 24 places outside, on the other sheet and at negative z: how many have a Ricci tensor that is not zero or a squared Riemann tensor that is not 48/(2 + J)^6
+      EXPECTED  0   exactly   [textbook]
+      GOT       0
+      PASS
+8.49        'clock_only' at z = 8 (U = 1/4): largest of the three left sides over S^2
+      EXPECTED  1/24   exactly   [by hand]
+      GOT       1/24
+      PASS
+8.50        'clock_only' at z = 8: largest entry of its Ricci tensor, from the whole curvature; expected from the three equations
+      EXPECTED  1/24   exactly   [two routes]
+      GOT       1/24
+      PASS
+8.51        'scalar' at z = 8: largest entry of its Ricci tensor, from the whole curvature; expected from the three equations
+      EXPECTED  5/27   exactly   [two routes]
+      GOT       5/27
+      PASS
+8.52        'no_self_action' at z = 8: largest entry of its Ricci tensor, from the whole curvature; expected from the three equations
+      EXPECTED  17/432   exactly   [two routes]
+      GOT       17/432
+      PASS
+8.53        'unequal_columns' at z = 8: largest entry of its Ricci tensor, from the whole curvature; expected from the three equations
+      EXPECTED  262144/18458141   exactly   [two routes]
+      GOT       262144/18458141
+      PASS
+8.54  inside, tan(chi/2) = 1/2: J, N^2, Ricci, squared Riemann
+      EXPECTED  (-2/5, -1/4, 0, 46875/16384)   exactly   [by hand]
+      GOT       (-2/5, -1/4, 0, 46875/16384)
+      PASS
+8.55        time since the horizon: chi + sin(chi)
+      EXPECTED  1.72729521800161   within 1e-40   [by hand]
+      GOT       1.72729521800161
+      PASS
+8.56  inside, tan(chi/2) = 1: J, N^2, Ricci, squared Riemann
+      EXPECTED  (-1, -1, 0, 48)   exactly   [by hand]
+      GOT       (-1, -1, 0, 48)
+      PASS
+8.57        time since the horizon: chi + sin(chi)
+      EXPECTED  2.5707963267949   within 1e-40   [by hand]
+      GOT       2.5707963267949
+      PASS
+8.58  inside, tan(chi/2) = 2: J, N^2, Ricci, squared Riemann
+      EXPECTED  (-8/5, -4, 0, 46875/4)   exactly   [by hand]
+      GOT       (-8/5, -4, 0, 46875/4)
+      PASS
+8.59        time since the horizon: chi + sin(chi)
+      EXPECTED  3.01429743558818   within 1e-40   [by hand]
+      GOT       3.01429743558818
+      PASS
+8.60        from the horizon to the end: pi GM/c^3
+      EXPECTED  3.14159265358979   within 1e-40   [textbook]
+      GOT       3.14159265358979
+      PASS
+8.61  on the trades, z = -2: J, R c^2/GM, N^2
+      EXPECTED  (-9/4, -1/4, 9)   exactly   [by hand]
+      GOT       (-9/4, -1/4, 9)
+      PASS
+
+9. The Sun: four classical tests, and three laws that fail one
+--------------------------------------------------------------
+9.01  cost_and_skew: redshift of light from the Sun's surface
+      EXPECTED  2.1225e-6   within 5e-05   [two routes]
+      GOT       2.12250482294421e-6
+      PASS
+9.02        bending at the Sun's edge, seconds of arc
+      EXPECTED  1.7512   within 5e-05   [two routes]
+      GOT       1.75119383918623
+      PASS
+9.03        extra delay of a radar echo from Mars behind the Sun, microseconds
+      EXPECTED  247.24   within 5e-05   [two routes]
+      GOT       247.240429505995
+      PASS
+9.04        advance of Mercury's perihelion, seconds of arc in a century
+      EXPECTED  42.98   within 0.0002   [two routes]
+      GOT       42.9805483704102
+      PASS
+9.05  clock_only: redshift of light from the Sun's surface
+      EXPECTED  2.1225e-6   within 5e-05   [two routes]
+      GOT       2.12250707545996e-6
+      PASS
+9.06        bending at the Sun's edge, seconds of arc
+      EXPECTED  0.8756   within 5e-05   [two routes]
+      GOT       0.875597683330156
+      PASS
+9.07        extra delay of a radar echo from Mars behind the Sun, microseconds
+      EXPECTED  123.62   within 5e-05   [two routes]
+      GOT       123.620222943752
+      PASS
+9.08        advance of Mercury's perihelion, seconds of arc in a century
+      EXPECTED  21.49   within 0.0002   [two routes]
+      GOT       21.490274060307
+      PASS
+9.09  scalar: redshift of light from the Sun's surface
+      EXPECTED  2.1225e-6   within 5e-05   [two routes]
+      GOT       2.12250707545996e-6
+      PASS
+9.10        bending at the Sun's edge, seconds of arc
+      EXPECTED  0.0   within 5e-05   [two routes]
+      GOT       0.0
+      PASS
+9.11        extra delay of a radar echo from Mars behind the Sun, microseconds
+      EXPECTED  0.0   within 5e-05   [two routes]
+      GOT       0.0
+      PASS
+9.12        advance of Mercury's perihelion, seconds of arc in a century
+      EXPECTED  -7.163   within 0.0002   [two routes]
+      GOT       -7.16342411459575
+      PASS
+9.13  no_self_action: redshift of light from the Sun's surface
+      EXPECTED  2.1225e-6   within 5e-05   [two routes]
+      GOT       2.12250932798288e-6
+      PASS
+9.14        bending at the Sun's edge, seconds of arc
+      EXPECTED  1.7512   within 5e-05   [two routes]
+      GOT       1.7511945690224
+      PASS
+9.15        extra delay of a radar echo from Mars behind the Sun, microseconds
+      EXPECTED  247.24   within 5e-05   [two routes]
+      GOT       247.240445887681
+      PASS
+9.16        advance of Mercury's perihelion, seconds of arc in a century
+      EXPECTED  57.31   within 0.0002   [two routes]
+      GOT       57.3074000997781
+      PASS
+9.17  unequal_columns: redshift of light from the Sun's surface
+      EXPECTED  2.1225e-6   within 5e-05   [two routes]
+      GOT       2.12250594920148e-6
+      PASS
+9.18        bending at the Sun's edge, seconds of arc
+      EXPECTED  1.3134   within 5e-05   [two routes]
+      GOT       1.31339567851158
+      PASS
+9.19        extra delay of a radar echo from Mars behind the Sun, microseconds
+      EXPECTED  185.43   within 5e-05   [two routes]
+      GOT       185.430322129519
+      PASS
+9.20        advance of Mercury's perihelion, seconds of arc in a century
+      EXPECTED  32.24   within 0.0002   [two routes]
+      GOT       32.2354110395786
+      PASS
+9.21  bending against 4GM/b + (15 pi/4)(GM/b)^2, b the straight line's distance
+      EXPECTED  8.49002731512216e-6   within 1e-09   [textbook]
+      GOT       8.49002731471418e-6
+      PASS
+9.22  Mercury against 6 pi GM/(a (1 - e^2)) for each orbit
+      EXPECTED  42.9805444014879   within 1e-06   [textbook]
+      GOT       42.9805483704102
+      PASS
+9.23  echo against 4GM/c^3 ln(4 r1 r2/b^2)
+      EXPECTED  247.240162432012   within 0.001   [textbook]
+      GOT       247.240429505995
+      PASS
+9.24  clocks alone: bending relative to the full law, off by
+      EXPECTED  a miss of at least 0.49   [must fail]
+      GOT       0.5
+      PASS
+9.25  clocks and rulers that change alike: bending, off by the whole
+      EXPECTED  a miss of at least 0.99   [must fail]
+      GOT       1.0
+      PASS
+9.26  no self action: Mercury relative to the full law, off by
+      EXPECTED  a miss of at least 0.33   [must fail]
+      GOT       0.333333
+      PASS
+9.27  unequal entries: bending relative to the full law, off by
+      EXPECTED  a miss of at least 0.24   [must fail]
+      GOT       0.25
+      PASS
+9.28  redshift of sunlight as a speed, m/s: seen from far away, and from the distance of the Earth
+      EXPECTED  (636.31, 633.35)   within 1e-05   [textbook]
+      GOT       (636.310937987298, 633.351791676606)
+      PASS
+9.29  redshift in m/s, seen from the distance of the Earth: what was measured, and the law within the error of 6
+      EXPECTED  638   within 0.00940439   [measured]
+      GOT       633.351791676606
+      PASS
+9.30  bending: gamma, read off the integral over the path: what was measured, and the law within the error of 0.00012
+      EXPECTED  0.99992   within 0.00012001   [measured]
+      GOT       1.00000401257211
+      PASS
+9.31  echo: gamma, read off the integral over the path: what was measured, and the law within the error of 0.002
+      EXPECTED  1   within 0.002   [measured]
+      GOT       1.00000092759971
+      PASS
+9.32  Mercury, seconds of arc in a century: what was measured, and the law within the error of 0.0009
+      EXPECTED  42.9799   within 2.094e-05   [measured]
+      GOT       42.9805483704102
+      PASS
+9.33        'clock_only': gamma read off the bending and off the echo
+      EXPECTED  (0.0, 0.0)   within 2e-05   [textbook]
+      GOT       (2.87853509552358e-6, 5.3005728765558e-7)
+      PASS
+9.34        this gamma misses the one measured with radar echoes by so many times the error
+      EXPECTED  a miss of at least 200   [must fail]
+      GOT       500.0
+      PASS
+9.35        'scalar': gamma read off the bending and off the echo
+      EXPECTED  (-1.0, -1.0)   within 2e-05   [textbook]
+      GOT       (-1.0, -1.0)
+      PASS
+9.36        this gamma misses the one measured with radar echoes by so many times the error
+      EXPECTED  a miss of at least 200   [must fail]
+      GOT       1000.0
+      PASS
+9.37        'unequal_columns': gamma read off the bending and off the echo
+      EXPECTED  (0.5, 0.5)   within 2e-05   [textbook]
+      GOT       (0.500003351050329, 0.500000695699966)
+      PASS
+9.38        this gamma misses the one measured with radar echoes by so many times the error
+      EXPECTED  a miss of at least 200   [must fail]
+      GOT       250.0
+      PASS
+9.39        'clock_only' misses the measured value by so many times the error
+      EXPECTED  a miss of at least 1000   [must fail]
+      GOT       8332.66
+      PASS
+9.40        'scalar' misses the measured value by so many times the error
+      EXPECTED  a miss of at least 1000   [must fail]
+      GOT       16666.0
+      PASS
+9.41        'no_self_action' misses the measured value by so many times the error
+      EXPECTED  a miss of at least 1000   [must fail]
+      GOT       15919.4
+      PASS
+9.42        'unequal_columns' misses the measured value by so many times the error
+      EXPECTED  a miss of at least 1000   [must fail]
+      GOT       4166.0
+      PASS
+9.43  at the Sun's surface J = (z + 1/z)/2 - 1 with z = 2/U
+      EXPECTED  471140.950041083   within 1e-45   [by hand]
+      GOT       471140.950041083
+      PASS
+
+10. The price of motion is its energy
+------------------------------------
+10.01  z = 3/2, price 1/12: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (13/12, 5/12, 5/13, 13/12)   exactly   [by hand]
+      GOT       (13/12, 5/12, 5/13, 13/12)
+      PASS
+10.02        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 5/13)   exactly   [by hand]
+      GOT       (1, 5/13)
+      PASS
+10.03  z = 2, price 1/4: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (5/4, 3/4, 3/5, 5/4)   exactly   [by hand]
+      GOT       (5/4, 3/4, 3/5, 5/4)
+      PASS
+10.04        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 3/5)   exactly   [by hand]
+      GOT       (1, 3/5)
+      PASS
+10.05  z = 3, price 2/3: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (5/3, 4/3, 4/5, 5/3)   exactly   [by hand]
+      GOT       (5/3, 4/3, 4/5, 5/3)
+      PASS
+10.06        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 4/5)   exactly   [by hand]
+      GOT       (1, 4/5)
+      PASS
+10.07  z = 4, price 9/8: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (17/8, 15/8, 15/17, 17/8)   exactly   [by hand]
+      GOT       (17/8, 15/8, 15/17, 17/8)
+      PASS
+10.08        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 15/17)   exactly   [by hand]
+      GOT       (1, 15/17)
+      PASS
+10.09  z = 5, price 8/5: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (13/5, 12/5, 12/13, 13/5)   exactly   [by hand]
+      GOT       (13/5, 12/5, 12/13, 13/5)
+      PASS
+10.10        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 12/13)   exactly   [by hand]
+      GOT       (1, 12/13)
+      PASS
+10.11  z = 6, price 25/12: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (37/12, 35/12, 35/37, 37/12)   exactly   [by hand]
+      GOT       (37/12, 35/12, 35/37, 37/12)
+      PASS
+10.12        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 35/37)   exactly   [by hand]
+      GOT       (1, 35/37)
+      PASS
+10.13  z = 7, price 18/7: E/m, |P|/m, v/c, lab time per own time
+      EXPECTED  (25/7, 24/7, 24/25, 25/7)   exactly   [by hand]
+      GOT       (25/7, 24/7, 24/25, 25/7)
+      PASS
+10.14        E^2 - P^2, and v from the ratio z: (z^2 - 1)/(z^2 + 1)
+      EXPECTED  (1, 24/25)   exactly   [by hand]
+      GOT       (1, 24/25)
+      PASS
+10.15  mass 3, price 1/4: E^2 - P^2 = 9
+      EXPECTED  9   exactly   [by hand]
+      GOT       9
+      PASS
+10.16  slow bodies: price over v^2/2 at v = 1/1000
+      EXPECTED  1.0   within 1e-06   [textbook]
+      GOT       1.00000075000063
+      PASS
+10.17  Newton's v^2/2 in place of the price at v = 3/5: relative miss
+      EXPECTED  a miss of at least 0.25   [must fail]
+      GOT       0.28
+      PASS
+
+11. The mean cost of a mismatch is half of Pearson's distance
+------------------------------------------------------------
+11.01  p = 1/2, q = 1/4: p J(p/q), and (p - q)^2/(2 q)
+      EXPECTED  (1/8, 1/8)   exactly   [by hand]
+      GOT       (1/8, 1/8)
+      PASS
+11.02  p = 1/2, q = 3/4: p J(p/q), and (p - q)^2/(2 q)
+      EXPECTED  (1/24, 1/24)   exactly   [by hand]
+      GOT       (1/24, 1/24)
+      PASS
+11.03  p = 3/5, q = 2/5: p J(p/q), and (p - q)^2/(2 q)
+      EXPECTED  (1/20, 1/20)   exactly   [by hand]
+      GOT       (1/20, 1/20)
+      PASS
+11.04  p = 2, q = 1: p J(p/q), and (p - q)^2/(2 q)
+      EXPECTED  (1/2, 1/2)   exactly   [by hand]
+      GOT       (1/2, 1/2)
+      PASS
+11.05  P = (1/2, 1/2), Q = (1/4, 3/4): mean cost, half of chi^2
+      EXPECTED  (1/6, 1/6)   exactly   [by hand]
+      GOT       (1/6, 1/6)
+      PASS
+11.06        relative entropy D
+      EXPECTED  0.14384103622589   within 1e-45   [by hand]
+      GOT       0.14384103622589
+      PASS
+11.07        0 <= D <= 2 x mean cost
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.08        means of the skew: W(P/Q) under P is the mean cost, W(P/Q) under Q is minus the mean cost under Q
+      EXPECTED  (1/6, 1/8, -1/8)   exactly   [by hand]
+      GOT       (1/6, 1/8, -1/8)
+      PASS
+11.09  P = (1/2, 1/3, 1/6), Q = (1/3, 1/3, 1/3): mean cost, half of chi^2
+      EXPECTED  (1/12, 1/12)   exactly   [by hand]
+      GOT       (1/12, 1/12)
+      PASS
+11.10        relative entropy D
+      EXPECTED  0.087208023960758   within 1e-45   [by hand]
+      GOT       0.087208023960758
+      PASS
+11.11        0 <= D <= 2 x mean cost
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.12        means of the skew: W(P/Q) under P is the mean cost, W(P/Q) under Q is minus the mean cost under Q
+      EXPECTED  (1/12, 1/9, -1/9)   exactly   [by hand]
+      GOT       (1/12, 1/9, -1/9)
+      PASS
+11.13  P = (1/4, 3/4), Q = (1/4, 3/4): mean cost, half of chi^2
+      EXPECTED  (0, 0)   exactly   [by hand]
+      GOT       (0, 0)
+      PASS
+11.14        relative entropy D
+      EXPECTED  0.0   within 1e-45   [by hand]
+      GOT       0.0
+      PASS
+11.15        0 <= D <= 2 x mean cost
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.16        means of the skew: W(P/Q) under P is the mean cost, W(P/Q) under Q is minus the mean cost under Q
+      EXPECTED  (0, 0, 0)   exactly   [by hand]
+      GOT       (0, 0, 0)
+      PASS
+11.17  Q = (1/4, 3/4), P = (1/4 + 3e/4, 3/4 - 3e/4), e = 1/4: mean cost 3 e^2/2
+      EXPECTED  3/32   exactly   [by hand]
+      GOT       3/32
+      PASS
+11.18        D over the mean cost: 1 - 2e/3 + 7e^2/6, with a miss of order e^3
+      EXPECTED  0.90625   within 0.046875   [by hand]
+      GOT       0.885447908987954
+      PASS
+11.19        largest distance of p/q from one, and the mean of the skew
+      EXPECTED  (3/4, 3/32)   exactly   [by hand]
+      GOT       (3/4, 3/32)
+      PASS
+11.20        |D/mean cost - 1| is at most x/(3 (1 - x)^2), x the largest distance
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.21  Q = (1/4, 3/4), P = (1/4 + 3e/4, 3/4 - 3e/4), e = 1/10: mean cost 3 e^2/2
+      EXPECTED  3/200   exactly   [by hand]
+      GOT       3/200
+      PASS
+11.22        D over the mean cost: 1 - 2e/3 + 7e^2/6, with a miss of order e^3
+      EXPECTED  0.945   within 0.003   [by hand]
+      GOT       0.943335858860123
+      PASS
+11.23        largest distance of p/q from one, and the mean of the skew
+      EXPECTED  (3/10, 3/200)   exactly   [by hand]
+      GOT       (3/10, 3/200)
+      PASS
+11.24        |D/mean cost - 1| is at most x/(3 (1 - x)^2), x the largest distance
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.25  Q = (1/4, 3/4), P = (1/4 + 3e/4, 3/4 - 3e/4), e = 1/100: mean cost 3 e^2/2
+      EXPECTED  3/20000   exactly   [by hand]
+      GOT       3/20000
+      PASS
+11.26        D over the mean cost: 1 - 2e/3 + 7e^2/6, with a miss of order e^3
+      EXPECTED  0.99345   within 3e-06   [by hand]
+      GOT       0.993448039819091
+      PASS
+11.27        largest distance of p/q from one, and the mean of the skew
+      EXPECTED  (3/100, 3/20000)   exactly   [by hand]
+      GOT       (3/100, 3/20000)
+      PASS
+11.28        |D/mean cost - 1| is at most x/(3 (1 - x)^2), x the largest distance
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.29  Q = (1/4, 3/4), P = (1/4 + 3e/4, 3/4 - 3e/4), e = 1/1000: mean cost 3 e^2/2
+      EXPECTED  3/2000000   exactly   [by hand]
+      GOT       3/2000000
+      PASS
+11.30        D over the mean cost: 1 - 2e/3 + 7e^2/6, with a miss of order e^3
+      EXPECTED  0.9993345   within 3e-09   [by hand]
+      GOT       0.999334498004058
+      PASS
+11.31        largest distance of p/q from one, and the mean of the skew
+      EXPECTED  (3/1000, 3/2000000)   exactly   [by hand]
+      GOT       (3/1000, 3/2000000)
+      PASS
+11.32        |D/mean cost - 1| is at most x/(3 (1 - x)^2), x the largest distance
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.33  z = 1/2: W - J and W + J
+      EXPECTED  (-1, -1/2)   exactly   [by hand]
+      GOT       (-1, -1/2)
+      PASS
+11.34        ln z lies between them
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+11.35  z = 1: W - J and W + J
+      EXPECTED  (0, 0)   exactly   [by hand]
+      GOT       (0, 0)
+      PASS
+11.36        ln z lies between them
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+11.37  z = 2: W - J and W + J
+      EXPECTED  (1/2, 1)   exactly   [by hand]
+      GOT       (1/2, 1)
+      PASS
+11.38        ln z lies between them
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+11.39  z = 3: W - J and W + J
+      EXPECTED  (2/3, 2)   exactly   [by hand]
+      GOT       (2/3, 2)
+      PASS
+11.40        ln z lies between them
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+11.41  z = 4: W - J and W + J
+      EXPECTED  (3/4, 3)   exactly   [by hand]
+      GOT       (3/4, 3)
+      PASS
+11.42        ln z lies between them
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+11.43  P = (1, 0), Q = (1 - q, q), q = 1/2: D over the mean cost = 2 (1 - q) ln(1/(1 - q))/q
+      EXPECTED  1.38629436111989   within 1e-45   [by hand]
+      GOT       1.38629436111989
+      PASS
+11.44  P = (1, 0), Q = (1 - q, q), q = 1/10: D over the mean cost = 2 (1 - q) ln(1/(1 - q))/q
+      EXPECTED  1.89648928184087   within 1e-45   [by hand]
+      GOT       1.89648928184087
+      PASS
+11.45  P = (1, 0), Q = (1 - q, q), q = 1/1000: D over the mean cost = 2 (1 - q) ln(1/(1 - q))/q
+      EXPECTED  1.9989996664999   within 1e-45   [by hand]
+      GOT       1.9989996664999
+      PASS
+11.46  2000 random pairs of histories with six outcomes: how many break mean cost = mean skew = chi^2/2 or the limits 0 <= D <= 2 x mean cost
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.47  the coefficient 1 used everywhere: at P = (1, 0), Q = (999/1000, 1/1000) D is larger than once the mean cost, by a share of
+      EXPECTED  a miss of at least 0.9   [must fail]
+      GOT       0.999
+      PASS
+
+12. Arrays for the figures and the film
+--------------------------------------
+12.01  a line of 41 costs from -6 to 4: how many turns, boosts, trades
+      EXPECTED  (9, 16, 16)   exactly   [by hand]
+      GOT       (9, 16, 16)
+      PASS
+12.02  35 angles: gravity over (kappa^2 s) is the product of the two orders
+      EXPECTED  at most 1e-45   [two routes]
+      GOT       1.4e-48
+      PASS
+12.03  37 loops: the arrays against the product of the two tables
+      EXPECTED  at most 1e-45   [two routes]
+      GOT       8.6e-50
+      PASS
+12.04  80 ratios p/q from 1/20 to 4: x ln x - x + 1 is never above (x - 1)^2
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+12.05  200 complex ratios in sixteenths: how many miss (1 + J)^2 - W^2 = 1 or z^2 {J, z} = -3/(2 W^2)
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+12.06  36 angles inside the horizon: R = 2 + J, N^2 = J/(J + 2)
+      EXPECTED  at most 1e-45   [two routes]
+      GOT       5.3e-51
+      PASS
+
+13. There and straight back, and three ways to break the law
+-----------------------------------------------------------
+13.01  z, then 1/z, the law: J12 = 0 x W^2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+13.02  z, then 1/z, broken: loop: J12 = 1 x W^2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+13.03  z, then 1/z, broken: sheets: J12 = 2 x W^2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+13.04  z, then 1/z, broken: mirror: J12 = -1 x W^2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+13.05  at z = 2: the law, loop, sheets, mirror
+      EXPECTED  (0, 9/16, 9/8, -9/16)   exactly   [by hand]
+      GOT       (0, 9/16, 9/8, -9/16)
+      PASS
+13.06  at z = 3: the law, loop, sheets, mirror
+      EXPECTED  (0, 16/9, 32/9, -16/9)   exactly   [by hand]
+      GOT       (0, 16/9, 32/9, -16/9)
+      PASS
+13.07  at z = 4: the law, loop, sheets, mirror
+      EXPECTED  (0, 225/64, 225/32, -225/64)   exactly   [by hand]
+      GOT       (0, 225/64, 225/32, -225/64)
+      PASS
+13.08  lamps for the law: the loop shows, giving differs from getting, both sides see one cost
+      EXPECTED  (1, 1, 1)   exactly   [by hand]
+      GOT       (1, 1, 1)
+      PASS
+13.09  lamps for loop: the loop shows, giving differs from getting, both sides see one cost
+      EXPECTED  (0, 1, 1)   exactly   [by hand]
+      GOT       (0, 1, 1)
+      PASS
+13.10  lamps for sheets: the loop shows, giving differs from getting, both sides see one cost
+      EXPECTED  (1, 0, 1)   exactly   [by hand]
+      GOT       (1, 0, 1)
+      PASS
+13.11  lamps for mirror: the loop shows, giving differs from getting, both sides see one cost
+      EXPECTED  (1, 1, 0)   exactly   [by hand]
+      GOT       (1, 1, 0)
+      PASS
+
+14. With letters: identities that hold for every value
+-----------------------------------------------------
+14.01  (1 + J)^2 - W^2 = 1
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.02  W^2 = J (J + 2)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.03  (z - 1)^2/(2 z) = (z + 1/z)/2 - 1 and (z - 1)(z + 1)/(2 z) = (z - 1/z)/2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.04  1 + J + W = z and 1 + J - W = 1/z
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.05  J(1/z) = J(z) and W(1/z) = -W(z)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.06  J(-z) = -J(z) - 2 and W(-z) = -W(z)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.07  dJ/W = dz/z
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.08  1 + J(z y) = (1 + J(z))(1 + J(y)) + W(z) W(y)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.09  J(z y) + J(z/y) = 2 J(z) J(y) + 2 J(z) + 2 J(y)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.10  1 + J12 = (1 + J1)(1 + J2) + 2 (a1 b1 a2 c2 + c1 d1 b2 d2)/(det1 det2)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.11  half a turn in the middle changes the sign of the last term and of nothing else
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.12  s + t + u = 0 gives J_u = -(J_t + 2) and J_t (J_t + 2) = -J_t J_u = -4tu/s^2 = W^2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.13  z^2 {J, z} = -3/(2 W^2) = -6 z^2/(z^2 - 1)^2
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.14  N^2 = J/(J + 2) has the same bend as J
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.15  J/W = (z - 1)/(z + 1) and J/(J + 2) = (J/W)^2 = 1 - 2/(2 + J)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.16  2 + J = W^2/J = (z + 1)^2/(2 z)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.17  (m (1 + p))^2 - m^2 p (p + 2) = m^2, and with p = J(z) the momentum is m W and the speed (z^2 - 1)/(z^2 + 1)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.18  p J(p/q) = (p - q)^2/(2 q)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.19  p W(p/q) = p J(p/q) + (p - q) and q W(p/q) = -q J(p/q) + (p - q)
+      EXPECTED  the same for every value of the letters   [letters]
+      GOT       the same
+      PASS
+14.20  a wrong sign, (1 + J)^2 + W^2 = 1
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+14.21  a wrong side, J(1/z) = -J(z)
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+14.22  a wrong factor, z^2 {J, z} = -1/W^2
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+14.23  the yang term left out, 1 + J12 = (1 + J1)(1 + J2)
+      EXPECTED  not the same   [must fail]
+      GOT       not the same
+      PASS
+
+516 tests, 516 passed, 0 failed
