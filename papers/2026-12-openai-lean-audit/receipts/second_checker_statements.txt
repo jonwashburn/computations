@@ -1,0 +1,89 @@
+Is the theorem nanoda accepted the theorem of OpenAI's statement file?
+Comparison of two export files in Python (tools/f386_statement_in_export.py), Mathlib and Lean's core included.
+An export does not preserve implicit/explicit marks: lean4export writes one copy of expressions equal up to names and marks. In the compiled files the marks agree.
+
+== BSD.lean   (bytes=277337300 lines=5183932 sha256=f7d75f959ddbf16d2f6cf8d997cde4126fa57c5d9f7f2997943f3edfda18bd74)
+WeierstrassCurve.Affine.Rat.weakBSD
+  statement: same aeb83bab34bada62 aeb83bab34bada62
+  declarations it depends on: 6955 in the statement file's export, 6955 in the solution's; 0 differ, 0 more only in implicit/explicit marking {'def': 2606, 'inductive': 1359, 'thm': 2967, 'opaque': 18, 'quot': 3, 'axiom': 2}
+RESULT same
+
+== ShaFiniteness.lean   (bytes=268169823 lines=5009981 sha256=6986f02e98cc05c23299685b18cfc1a6666b91526d19b031f3b356b39cead8ea)
+WeierstrassCurve.Affine.Rat.finite_tateShafarevich
+  statement: same e2455310b2b25b2d e2455310b2b25b2d
+  declarations it depends on: 7378 in the statement file's export, 7378 in the solution's; 0 differ, 0 more only in implicit/explicit marking {'def': 2589, 'thm': 3335, 'inductive': 1437, 'opaque': 12, 'axiom': 2, 'quot': 3}
+RESULT same
+
+== ShaAV.lean   (bytes=643089260 lines=12097732 sha256=8dd7733de85833d2ad9d4c001a6e2b582103a08f71b843e0c89c8ffef76645c4)
+SAV.AbVar.finite_tateShafarevich
+  statement: same 5b93a19c590e673a 5b93a19c590e673a
+  declarations it depends on: 9060 in the statement file's export, 9060 in the solution's; 0 differ, 0 more only in implicit/explicit marking {'def': 3222, 'thm': 4147, 'inductive': 1674, 'opaque': 12, 'quot': 3, 'axiom': 2}
+RESULT same
+
+== TateDivisorsSurface.lean   (bytes=448831799 lines=8484231 sha256=0454c00d445da34c28fe1275e85bdf374f2205142835fb2855d3e087e21bf0fd)
+OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface
+  statement: same 542e074444dbd7b2 542e074444dbd7b2
+  declarations it depends on: 9476 in the statement file's export, 9476 in the solution's; 0 differ, 2 more only in implicit/explicit marking {'inductive': 1868, 'thm': 4063, 'def': 3529, 'quot': 3, 'axiom': 2, 'opaque': 11}
+    thm OAI.ArithmeticGeometry.FunctionField.Kummer.c1Q._proof_1 ['type: binder kind of ℓ: implicit / default']
+    thm OAI.ArithmeticGeometry.FunctionField.cycleQ._proof_1 ['type: binder kind of ℓ: implicit / default']
+OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral
+  statement: same dbb73e0580f43e01 dbb73e0580f43e01
+  declarations it depends on: 9434 in the statement file's export, 9434 in the solution's; 0 differ, 1 more only in implicit/explicit marking {'inductive': 1868, 'thm': 4037, 'def': 3513, 'quot': 3, 'axiom': 2, 'opaque': 11}
+    thm OAI.ArithmeticGeometry.FunctionField.cycleZ._proof_1 ['type: binder kind of ℓ: implicit / default']
+RESULT same
+
+== FunctionFieldBSD.lean   (bytes=769395107 lines=14407951 sha256=1dc6f0983e2cad120f2189b4d238f46448c9a6a6856d370ae612951c538d2512)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 0 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+RESULT same
+
+== Controls: the function-field statement file unchanged, and with six changes planted one at a time
+-- Control   (planted: nothing (control)   ->   )
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 0 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+RESULT same
+-- FieldWeakened   (planted: dim : Order.krullDim X = 1   ->   dim : Order.krullDim X ≤ 1)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 3 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+    inductive OAI.ArithmeticGeometry.FunctionField.Curve ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.Curve.mk ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.Curve.rec ['inductive / inductive']
+RESULT DIFFERENT
+-- FieldDropped   (planted:   high (i : ℕ) : 1 < i → dim i = 0)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 3 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+    inductive OAI.ArithmeticGeometry.FunctionField.VolumeData ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.VolumeData.mk ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.VolumeData.rec ['inductive / inductive']
+RESULT DIFFERENT
+-- LimitChanged   (planted: Tendsto (fun n => m.height d (s n) / (n : ℝ)^2)   ->   Tendsto (fun n => m.height d (s n) / (n : ℝ)))
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 3 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+    inductive OAI.ArithmeticGeometry.FunctionField.NT ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.NT.mk ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.NT.rec ['inductive / inductive']
+RESULT DIFFERENT
+-- InstanceChanged   (planted:   [finite : Finite k]   ->     [finite : Nonempty k])
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 3 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+    inductive OAI.ArithmeticGeometry.FunctionField.Curve ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.Curve.mk ['inductive / inductive']
+    inductive OAI.ArithmeticGeometry.FunctionField.Curve.rec ['inductive / inductive']
+RESULT DIFFERENT
+-- ExponentSign   (planted: (B.q : ℝ) ^ V.χ *   ->   (B.q : ℝ) ^ (-V.χ) *)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: same 6f8e92d50de42b37 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 1 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+    def OAI.ArithmeticGeometry.FunctionField.formula ['value.body.body.body.body.body.body.body.body.body.fn.arg.arg.arg.fn.fn.fn: const / app', 'value.body.body.body.body.body.body.body.body.body.fn.arg.arg.arg.fn.fn.arg: const / bvar', 'value.body.body.body.body.body.body.body.body.body.fn.arg.arg.arg.fn.arg: const / bvar', 'v
+RESULT DIFFERENT
+-- ClauseDropped   (planted:             c ≠ 0 ∧ Tendsto   ->               Tendsto)
+OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer
+  statement: DIFFERENT 035ed935338740e2 6f8e92d50de42b37
+  declarations it depends on: 12410 in the statement file's export, 12410 in the solution's; 0 differ, 0 more only in implicit/explicit marking {'def': 4582, 'inductive': 2191, 'thm': 5614, 'quot': 3, 'axiom': 2, 'opaque': 18}
+RESULT DIFFERENT

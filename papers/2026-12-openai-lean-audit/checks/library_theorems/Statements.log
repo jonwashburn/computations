@@ -1,0 +1,100 @@
+'audit_selmer_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAV.cor10' depends on axioms: [propext, Classical.choice, Quot.sound]
+SAV.cor10 : SAV.Corollary1_10
+def SAV.Corollary1_10 : Prop :=
+∀ (k : Type) [inst : Field k] [NumberField k] (A : SAV.AbVar k) (K : Type) [inst_2 : Field K] [inst_3 : NumberField K]
+  [inst_4 : Algebra k K] (p : ℕ) [inst_5 : Fact (Nat.Prime p)],
+  let S := SAV.AbVar.SelInf A K p;
+  let M := SAV.AbVar.Point A K;
+  Module.Finite ℤ M ∧
+    (∀ (x : S), ∃ n, p ^ n • x = 0) ∧
+      (∃! κ, SAV.AbVar.KummerFormula A K p κ) ∧
+        (∃! ρ, SAV.AbVar.GaloisFormula A K p ρ) ∧
+          ∀ (κ : TensorProduct ℤ (SAV.Selmer.QpZp p) (SAV.AbVar.Point A K) →+ SAV.AbVar.SelInf A K p)
+            (ρ : Gal(K/k) →* AddMonoid.End (SAV.AbVar.SelInf A K p)),
+            SAV.AbVar.KummerFormula A K p κ →
+              SAV.AbVar.GaloisFormula A K p ρ →
+                Function.Injective ⇑κ ∧
+                  IsGreatest {H | SAV.Selmer.IsDivisible H} (AddMonoidHom.range κ) ∧
+                    Finite (S ⧸ AddMonoidHom.range κ) ∧
+                      SAV.Selmer.corank p S = Module.rank ℤ M ∧
+                        ∃ e,
+                          (∀ (q : ℚ_[p]) (P : M), e (q ⊗ₜ[ℤ] P) = q ⊗ₜ[ℤ_[p]] SAV.Selmer.pointTate κ P) ∧
+                            ∀ (σ : Gal(K/k)) (v : TensorProduct ℤ ℚ_[p] M),
+                              (SAV.Selmer.Vp.map p (ρ σ)) (e v) =
+                                e ((LinearMap.baseChange ℚ_[p] (AddMonoidHom.toIntLinearMap (SAV.AbVar.map A ↑σ))) v)
+def SAV.Selmer.corank.{u_1} : (p : ℕ) → [Fact (Nat.Prime p)] → (S : Type u_1) → [AddCommGroup S] → Cardinal.{u_1} :=
+fun p [Fact (Nat.Prime p)] S [AddCommGroup S] => Module.rank ℤ_[p] (S →+ SAV.Selmer.QpZp p)
+def SAV.AbVar.SelInf : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → (K : Type) → [inst_1 : Field K] → [Algebra k K] → [NumberField K] → ℕ → Type :=
+fun {k} [Field k] A K [Field K] [Algebra k K] [NumberField K] p =>
+  AddCommGroup.DirectLimit (fun i => ↥(SAV.AbVar.Sel A K (p ^ i))) (SAV.AbVar.transition A K p)
+def SAV.AbVar.Sel : {k : Type} →
+  [inst : Field k] →
+    (A : SAV.AbVar k) →
+      (K : Type) →
+        [inst_1 : Field K] → [inst_2 : Algebra k K] → [NumberField K] → (n : ℕ) → AddSubgroup (SAV.AbVar.Hn A K n) :=
+fun {k} [Field k] A K [Field K] [Algebra k K] [NumberField K] n =>
+  {
+    carrier :=
+      {x |
+        ∀ (v : SAV.Place K),
+          ∃ P, SAV.AbVar.IsKummer A (SAV.Place.Completion v) n P ((SAV.AbVar.resHn A (SAV.Place.lift v k) n) x)},
+    add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+def SAV.AbVar.IsKummer : {k : Type} →
+  [inst : Field k] →
+    (A : SAV.AbVar k) →
+      (K : Type) →
+        [inst_1 : Field K] → [inst_2 : Algebra k K] → (n : ℕ) → SAV.AbVar.Point A K → SAV.AbVar.Hn A K n → Prop :=
+fun {k} [Field k] A K [Field K] [Algebra k K] n P x =>
+  ∃ Q, n • Q = (SAV.AbVar.toGeom A K) P ∧ ∃ z, (SAV.AbVar.d A K) Q = ↑z ∧ (SAV.AbVar.mkHn A K n) z = x
+def SAV.AbVar.Hn : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → (K : Type) → [inst_1 : Field K] → [Algebra k K] → ℕ → Type :=
+fun {k} [Field k] A K [Field K] [Algebra k K] n => ↥(SAV.AbVar.Zn A K n) ⧸ SAV.AbVar.Bn A K n
+def SAV.AbVar.Zn : {k : Type} →
+  [inst : Field k] →
+    (A : SAV.AbVar k) → (K : Type) → [inst_1 : Field K] → [inst_2 : Algebra k K] → ℕ → AddSubgroup ↥(SAV.AbVar.Z A K) :=
+fun {k} [Field k] A K [Field K] [Algebra k K] n =>
+  { carrier := {z | n • z = 0}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+def SAV.AbVar.Bn : {k : Type} →
+  [inst : Field k] →
+    (A : SAV.AbVar k) →
+      (K : Type) → [inst_1 : Field K] → [inst_2 : Algebra k K] → (n : ℕ) → AddSubgroup ↥(SAV.AbVar.Zn A K n) :=
+fun {k} [Field k] A K [Field K] [Algebra k K] n =>
+  { carrier := {z | ∃ Q, n • Q = 0 ∧ (SAV.AbVar.d A K) Q = ↑z}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+def SAV.AbVar.Point : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → (R : Type) → [inst_1 : CommRing R] → [Algebra k R] → Type :=
+fun {k} [Field k] A R [CommRing R] [Algebra k R] => Additive (SAV.spec k R ⟶ SAV.AbVar.sch A)
+def OAI.NumberTheory.RankCircuits.HW.localFactor : WeierstrassCurve ℚ → ℂ → Nat.Primes → ℂ :=
+fun E s p =>
+  have poly := WeierstrassCurve.localPolynomial ℤ_[↑p] (WeierstrassCurve.baseChange E ℚ_[↑p]);
+  (Polynomial.eval₂ (Int.castRingHom ℂ) (↑↑p ^ (-s)) poly)⁻¹
+def WeierstrassCurve.localPolynomial.{u_1, u_2} : (R : Type u_1) →
+  [inst : CommRing R] →
+    [inst_1 : IsDomain R] →
+      [IsDiscreteValuationRing R] →
+        {K : Type u_2} →
+          [inst_3 : Field K] → [inst_4 : Algebra R K] → [IsFractionRing R K] → WeierstrassCurve K → Polynomial ℤ :=
+fun R [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K} [Field K] [Algebra R K] [IsFractionRing R K] W =>
+  if WeierstrassCurve.HasGoodReduction R (WeierstrassCurve.minimal R W) then
+    1 -
+        Polynomial.C
+            (↑(Nat.card (IsLocalRing.ResidueField R)) + 1 -
+              ↑(Nat.card
+                  (WeierstrassCurve.Affine.Point
+                    (WeierstrassCurve.toAffine (WeierstrassCurve.reduction R (WeierstrassCurve.minimal R W)))))) *
+          Polynomial.X +
+      Polynomial.C ↑(Nat.card (IsLocalRing.ResidueField R)) * Polynomial.X ^ 2
+  else
+    if WeierstrassCurve.HasSplitMultiplicativeReduction R (WeierstrassCurve.minimal R W) then 1 - Polynomial.X
+    else if WeierstrassCurve.HasMultiplicativeReduction R (WeierstrassCurve.minimal R W) then 1 + Polynomial.X else 1
+def WeierstrassCurve.LFunction.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → WeierstrassCurve K → ArithmeticFunction ℤ :=
+fun {K} [Field K] [NumberField K] W =>
+  ArithmeticFunction.eulerProduct fun p =>
+    WeierstrassCurve.localEulerFactor (↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers K p))
+      (WeierstrassCurve.baseChange W (IsDedekindDomain.HeightOneSpectrum.adicCompletion K p))
+protected def WeierstrassCurve.LSeries.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → WeierstrassCurve K → ℂ → ℂ :=
+fun {K} [Field K] [NumberField K] W s => LSeries (Int.cast ∘ ⇑(WeierstrassCurve.LFunction W)) s
+exit=0

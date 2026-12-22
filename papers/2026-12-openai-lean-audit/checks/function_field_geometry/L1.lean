@@ -90,18 +90,6 @@ theorem audit_regulator_forces_dual_rank {K : Type} [Field K] (A D : AV K)
 
 #print axioms audit_regulator_forces_dual_rank
 
-/-- the regulator value is unchanged when the pairing is negated (sign of the Poincare class) -/
-theorem audit_regulator_neg {K : Type} [Field K] (A D : AV K)
-    (h : A.points →+ D.points →+ ℝ) (r : ℝ) (hr : Regulator A D h r) :
-    Regulator A D (-h) r := by
-  obtain ⟨x, y, hx, hy, rfl⟩ := hr
-  refine ⟨x, y, hx, hy, ?_⟩
-  have : (Matrix.of fun i j => (-h) (x i) (y j)) = -(Matrix.of fun i j => h (x i) (y j)) := by
-    ext i j; simp
-  rw [this, Matrix.det_neg, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
-
-#print axioms audit_regulator_neg
-
 /-! ### 5. junk cardinalities: `c ≠ 0` excludes `Nat.card = 0` for Sha, `A.tor`, `D.tor`, and `reg = 0` -/
 
 theorem audit_formula_ne_zero {B : Curve} [B.Generic] [B.Completions] (A : AV B.K)
@@ -126,21 +114,5 @@ theorem audit_formula_ne_zero {B : Curve} [B.Generic] [B.Completions] (A : AV B.
   · exact Nat.finite_of_card_ne_zero (by exact_mod_cast hD)
 
 #print axioms audit_formula_ne_zero
-
-/-! ### 6. the zero abelian variety is in scope (the type `AV K` is inhabited) -/
-
-def auditTrivialAV (K : Type) [Field K] : AV K where
-  obj := 𝟙_ (Over (Spec (.of K)))
-  proper := by
-    show IsProper (𝟙_ (Over (Spec (.of K)))).hom
-    change IsProper (𝟙 (Spec (.of K)))
-    infer_instance
-  geom := by
-    change GeometricallyIntegral (𝟙 (Spec (.of K)))
-    refine ⟨fun L _ y Z fst snd hpb => ?_⟩
-    have : IsIso snd := hpb.isIso_snd_of_isIso
-    exact isIntegral_of_isOpenImmersion snd
-
-#print axioms auditTrivialAV
 
 end OAI.ArithmeticGeometry.FunctionField

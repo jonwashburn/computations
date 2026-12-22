@@ -1,3 +1,6 @@
-exit=1
+F386Replay (one module at a time): exit=1
 OK Decoy.SolutionGood 3
+FAIL Decoy.SolutionSkipKernel while replaying declaration 'Decoy.bogus': (kernel) declaration type mismatch, 'Decoy.bogus' has type   True but it is expected to have type   False
+F386ReplayCount (the same, with a counter): exit=1
+OK Decoy.SolutionGood 3 already_present=0
 FAIL Decoy.SolutionSkipKernel while replaying declaration 'Decoy.bogus': (kernel) declaration type mismatch, 'Decoy.bogus' has type   True but it is expected to have type   False

@@ -1,0 +1,106 @@
+Second checker: nanoda, an independent Lean type checker written in Rust
+
+nanoda_lib    https://github.com/ammkrn/nanoda_lib       commit 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+lean4export   https://github.com/leanprover/lean4export  commit 076e8e57707e813375e8f9da8bf989799ace9680, built with Lean 4.34.1
+binaries      nanoda_bin 0a36ff546c94001b442b738eefe77c4bef02698e5702f17d4a8fa57fff98e545
+              lean4export 8c5d64ba68f4d3a68b3bcb7e1c5f188e35ae573b29470b8d4530a62324c9ddd1
+
+settings used for every run (tools/f386_nanoda.sh); FunctionField shown
+{"export_file_path": "/work/second/FunctionField.ndjson", "use_stdin": false, "num_threads": 24, "stack_size_bytes": 1073741824,
+ "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": true,
+ "nat_extension": true, "string_extension": true, "print_success_message": true}
+
+== The six theorems with everything they depend on, Mathlib and Lean's core included
+export BSD exit=0 bytes=9322283744 lines=165321429 sha256=00a8a2ebe159f50b3341505f91301255fa1912f52989df86e742d01d9c3591aa
+exporter messages: 0 bytes
+nanoda BSD exit=0 seconds=181 threads=24 Checked 480276 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+records by kind:
+      3 axiom
+  84154 def
+  10887 inductive
+    115 opaque
+      4 quot
+ 362590 thm
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+the theorems asked for, present as theorems: ['WeierstrassCurve.Affine.Rat.weakBSD']
+
+export ShaFiniteness exit=0 bytes=3828119224 lines=69592354 sha256=8d62931e54a9f524a928bc7d843c0840bdba9b0d52a4d8ccb0b4f2709dfc4ca1
+exporter messages: 0 bytes
+nanoda ShaFiniteness exit=0 seconds=70 threads=24 Checked 213137 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+records by kind:
+      3 axiom
+  41338 def
+   3765 inductive
+     72 opaque
+      4 quot
+ 160133 thm
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+the theorems asked for, present as theorems: ['WeierstrassCurve.Affine.Rat.finite_tateShafarevich']
+
+export ShaAV exit=0 bytes=4108370314 lines=74517606 sha256=8b094484a04aedd2defc63eac8afd7129c8401d4c0dccc8f4bd4ffdffb6215d0
+exporter messages: 0 bytes
+nanoda ShaAV exit=0 seconds=79 threads=24 Checked 227583 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+records by kind:
+      3 axiom
+  44470 def
+   4097 inductive
+     80 opaque
+      4 quot
+ 170402 thm
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+the theorems asked for, present as theorems: ['SAV.AbVar.finite_tateShafarevich']
+
+export FunctionField exit=0 bytes=2942999529 lines=53843861 sha256=152c991aa708ecbf4c925d483af8187b4ca263bdf5f064f86da871ada6b5cfb2
+exporter messages: 0 bytes
+nanoda FunctionField exit=0 seconds=93 threads=24 Checked 216190 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+records by kind:
+      3 axiom
+  39900 def
+   3590 inductive
+     66 opaque
+      4 quot
+ 165132 thm
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+the theorems asked for, present as theorems: ['OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer', 'OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface', 'OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral', 'OAI.ArithmeticGeometry.FunctionField.birch_swinnerton_dyer', 'OAI.ArithmeticGeometry.FunctionField.tate_divisors_surface']
+
+== SAV.cor10, the Selmer corank theorem that has no statement file
+export Selmer exit=0 bytes=4121893208 lines=74773995 sha256=9d84056bc410ab9e8e99d13961886083da88a168564afc61de7986d086fecdbb
+exporter messages: 0 bytes
+nanoda Selmer exit=0 seconds=86 threads=16 Checked 227355 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+records by kind:
+      3 axiom
+  44237 def
+   4052 inductive
+     80 opaque
+      4 quot
+ 170542 thm
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+the theorems asked for, present as theorems: ['SAV.cor10']
+
+Declaration counts against our own closure walk (tools/f386_export_counts.py):
+BSD.ndjson constants in the export: 480276 {'types': 10888, 'ctors': 11632, 'recs': 10890, 'def': 84154, 'thm': 362590, 'axiom': 3, 'quot': 4, 'opaque': 115}
+  reached by the closure walker: 470764 ; of these missing from the export: 0 []
+  in the export only: 9512 {'recs': 9512}
+FunctionField.ndjson constants in the export: 216190 {'types': 3590, 'ctors': 3903, 'recs': 3592, 'def': 39900, 'thm': 165132, 'axiom': 3, 'quot': 4, 'opaque': 66}
+  reached by the closure walker: 213428 ; of these missing from the export: 0 []
+  in the export only: 2762 {'recs': 2762}
+ShaAV.ndjson constants in the export: 227583 {'types': 4097, 'ctors': 4428, 'recs': 4099, 'def': 44470, 'thm': 170402, 'axiom': 3, 'quot': 4, 'opaque': 80}
+  reached by the closure walker: 224267 ; of these missing from the export: 0 []
+  in the export only: 3316 {'recs': 3316}
+ShaFiniteness.ndjson constants in the export: 213137 {'types': 3765, 'ctors': 4055, 'recs': 3767, 'def': 41338, 'thm': 160133, 'axiom': 3, 'quot': 4, 'opaque': 72}
+  reached by the closure walker: 210076 ; of these missing from the export: 0 []
+  in the export only: 3061 {'recs': 3061}
+
+The message "Unable to print axioms" is about printing: the settings ask for no axiom listing. An axiom outside the three named stops the run (see the controls).
+
+== Controls: six small solutions to a toy statement
+nanoda decoy_Good exit=0 seconds=1 threads=2 Checked 3072 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+nanoda decoy_ChangedDef exit=0 seconds=0 threads=2 Checked 509 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ]
+nanoda decoy_Axiom exit=1 seconds=0 threads=2 Error: export file declares unpermitted axiom "Decoy.convenient"  run with `-h` or `--help` for help
+nanoda decoy_Sorry exit=1 seconds=0 threads=2 Error: export file declares unpermitted axiom "sorryAx"  run with `-h` or `--help` for help
+nanoda decoy_Native exit=1 seconds=0 threads=2 Error: export file declares unpermitted axiom "Decoy.small._native.native_decide.ax_1_1"  run with `-h` or `--help` for help
+nanoda decoy_SkipKernel exit=101 seconds=0 threads=2  thread 'thread_1' (110) panicked at src/tc.rs:1006:71: assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ChangedDef weakens a definition and is a correct proof of the weaker statement, so a type checker accepts it; the statement comparison is what catches it.
+
+== Control at full size: one proof in the middle of the function-field export replaced by its own statement (tools/f386_break_export.py)
+nanoda FF_broken exit=101 seconds=93 threads=24  thread 'thread_18' (24) panicked at src/tc.rs:1006:71: assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
