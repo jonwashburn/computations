@@ -1,0 +1,296 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={Exchange Physics from Reversible Pairs to Causal Histories},pdfauthor={Jonathan Washburn},pdfsubject={Reciprocal cost, Lorentz geometry and causal order},pdfkeywords={Exchange Physics, reversible exchange, causal histories, Lorentz group, reciprocal cost}}
+\RecognitionRunningHeads{Exchange Physics from Reversible Pairs to Causal Histories}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SL}{\mathrm{SL}(2,\C)}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\definecolor{deep}{HTML}{00647C}
+\definecolor{berry}{HTML}{94184D}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Exchange Physics from Reversible Pairs\\to Causal Histories}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\begin{center}\small Preprint \quad $\cdot$ \quad Version 1.0 \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Not peer reviewed\end{center}
+\begin{abstract}
+What can two participants tell us about spacetime? Exchange Physics assigns an elementary encounter two complex entries and an invertible linear change of those entries. Define its price as the mean squared gain on unit inputs, less one. Requiring the same price for the inverse selects precisely the matrices with determinant of modulus one. The price then equals the reciprocal cost of the larger squared singular value. On Hermitian comparisons the allowed changes act as the proper orthochronous Lorentz group. A second premise concerns what survives an encounter. Each participant retains the order of its own encounters. We prove that these local lists determine a finite history up to swaps on disjoint pairs. For four participants we give six schedules with four distinct histories but only three linear maps on the array. The construction gives a local light cone and a causal order. A physical law must still relate the two across many encounters.
+\end{abstract}
+
+\section{Who could tell the difference?}
+Suppose $A$ meets $B$, and $C$ meets $D$. Then $B$ meets $C$. A chronicler writes the first two encounters in the opposite order. Who could correct the account?
+
+Each participant can say exactly whom it met and in what order. All four agree with both versions. Now let the chronicler move the last encounter into the middle of the original list. $C$ can point to the error. It met $D$ before it met $B$.
+
+The distinction matters even if an observer can prepare any initial array and read the final array perfectly. We will construct two histories that this observer cannot tell apart by any such experiment. The participants can.
+
+\newpage
+\section{What an exchange specifies}
+An \emph{account} is a place in the description where an encounter can change a value and leave a trace. The same $B$ that meets $A$ can later meet $C$. The name $B$ lets us follow that participant across both changes. It says nothing about where $B$ lies in space.
+
+We use the following premises of Exchange Physics \cite[chs.~7--10]{book}, \cite[\S\S1--2]{gravity}. Stating them separately lets us see where the geometry enters and where the order enters.
+
+\begin{enumerate}[leftmargin=2em,itemsep=.4em,label=\textbf{P\arabic*.}]
+\item \textbf{Pair.} An elementary encounter has two distinct accounts in a specified order. Their values form $v\in\C^2$ with its usual Hermitian norm. The change $v\mapsto Mv$ is complex linear and invertible. In a finite array of accounts it acts as the identity on every other entry.
+\item \textbf{Price.} Use the same normalized, unitarily invariant distribution of unit inputs to price a change and its inverse. The price is the average of $\lVert Mv\rVert^2-1$. We admit precisely those changes for which the two prices agree and call them \emph{price reversible}.
+\item \textbf{History.} Both participants retain the occurrence of each recorded encounter and its place among their own encounters. The two entries refer to the same occurrence. The physical history makes no distinction between adjacent exchanges on disjoint pairs performed in either order.
+\end{enumerate}
+
+The first two premises specify a class of possible changes. The third says what is distinguishable about a sequence of them. Its last clause is a physical identification. Commutation of two matrices alone could never tell us what a participant remembers.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \dx/\word in {0/{p\,q\,r},4.55/{q\,p\,r},9.1/{p\,r\,q}}{
+\begin{scope}[xshift=\dx cm]
+\foreach \name/\h in {A/2.1,B/1.4,C/.7,D/0}{
+\node[anchor=east] at (-.06,\h) {$\name$};
+\draw[black!45] (0,\h)--(3.4,\h);}
+\node at (1.7,-.5) {$\word$};
+\end{scope}}
+\foreach \xx/\yy/\letter/\tone in {.6/1.4/p/deep,1.7/0/q/deep,2.8/.7/r/berry,5.15/0/q/deep,6.25/1.4/p/deep,7.35/.7/r/berry,9.7/1.4/p/deep,10.8/.7/r/berry,11.9/0/q/deep}{
+\draw[line width=1.1pt,\tone] (\xx,\yy)--++(0,.7);
+\foreach \hh in {0,.7}{\fill[\tone] (\xx,\yy+\hh) circle (2.2pt);}
+\node[right,text=\tone] at (\xx+.015,\yy+.35) {$\letter$};}
+\end{tikzpicture}
+\caption{Read each account from left to right. The encounters are $p=AB$, $q=CD$ and $r=BC$. In the first two drawings every row reads identically. In the third, $C$ sees $r$ before $q$. Horizontal separation serves only to print a list.}
+\label{fig:words}
+\end{figure}
+
+We first ask how far the geometry of a single pair takes us. We then return to the four participants and ask what their histories add.
+
+\newpage
+\section{When does the inverse have the same price?}
+Let $d\mu$ be the probability measure in P2 and let $M\adj$ denote the conjugate transpose. The matrix $\int vv\adj\,d\mu(v)$ commutes with all unitaries. Diagonal phase changes force its off-diagonal entries to vanish and interchanging the two coordinates makes the diagonal entries equal. Its trace is one, so it is $I/2$. Hence
+\begin{equation}\label{eq:price}
+ \pr(M)=\int_{\lVert v\rVert=1}\lVert Mv\rVert^2\,d\mu(v)-1
+       =\tfrac12\tr(M\adj M)-1.
+\end{equation}
+Averaging the two readings on any orthonormal basis suffices. The reference norm and the ensemble are part of the prescription. The price may be negative before we impose reversibility.
+
+\begin{theorem}[Reversible pair]\label{thm:pair}
+For an invertible complex $2\times2$ matrix $M$,
+\begin{equation}\label{eq:equivalence}
+ \pr(M)=\pr(M^{-1}) \quad\Longleftrightarrow\quad |\det M|=1.
+\end{equation}
+On this class, if $\sigma$ is the larger singular value, then
+\begin{equation}\label{eq:j}
+ \pr(M)=J(\sigma^2),\qquad J(x)=\tfrac12(x+x^{-1})-1
+             =\frac{(x-1)^2}{2x},\quad x>0.
+\end{equation}
+The price is nonnegative and vanishes exactly for unitary changes.
+\end{theorem}
+\begin{proof}
+Write $x\ge y>0$ for the eigenvalues of $M\adj M$. The squared singular values of $M^{-1}$ are $x^{-1},y^{-1}$. By \eqref{eq:price},
+\[
+  2\bigl(\pr(M)-\pr(M^{-1})\bigr)=(x+y)\bigl(1-(xy)^{-1}\bigr).
+\]
+The first factor is positive and $xy=|\det M|^2$. Equality of prices therefore gives $xy=1$ and conversely. Substituting $y=x^{-1}$ gives \eqref{eq:j}. Equality to zero requires $x=y=1$, equivalently $M\adj M=I$.
+\end{proof}
+
+\textbf{A worked exchange.} Set $M=\diag(2,1/2)$. The two basis readings are $4$ and $1/4$. Undoing the change interchanges them. In either direction the price is
+\begin{equation}\label{eq:nine}
+ \tfrac12(4+1/4)-1=9/8=J(4).
+\end{equation}
+Reciprocity is an equality of averages. A single input along the first axis distinguishes the two directions immediately.
+
+The pair assumption does real work. In three dimensions $\diag(4,1/2,1/2)$ has determinant one. The sums of squared gains are $33/2$ forward and $129/16$ backward. Unit determinant alone no longer suffices.
+
+\newpage
+\section{Where the light cone comes from}
+The price selects the changes of a pair. To see their geometric action, form the quadratic comparison $vv\adj$. The real span of these comparisons is the space of Hermitian $2\times2$ matrices, by spectral decomposition. Use four real coordinates on this space,
+\begin{equation}\label{eq:cone}
+ X(t,x,y,z)=
+ \begin{pmatrix} t+z& x-iy\\x+iy&t-z\end{pmatrix},
+ \qquad \det X=t^2-x^2-y^2-z^2.
+\end{equation}
+A change of the pair takes $X$ to $MXM\adj$. Thus the change acts on all comparisons and scales their determinant by $|\det M|^2$. The very condition that makes the two prices agree preserves this quadratic form.
+
+\begin{theorem}[Local kinematics]\label{thm:cone}
+On Hermitian comparisons the price-reversible changes induce precisely the proper orthochronous Lorentz group. Multiplication of $M$ by a common phase has no effect on this action. Choosing determinant one leaves two representatives $S$ and $-S$ in $\SL$ for each Lorentz transformation.
+\end{theorem}
+\begin{proof}
+If $|\det M|=1$, choose a square root of $\det M$ and divide $M$ by it. The resulting $S$ has determinant one. Its action preserves \eqref{eq:cone} and maps positive definite matrices to positive definite matrices, so the forward time cone is preserved. The polar decomposition $S=UH$ has $U\in\SU$ and $H$ positive Hermitian of determinant one. The first group is a three-sphere and $H$ connects to $I$ by $H^s$, $0\le s\le1$. Thus the action lies in the identity component.
+
+For a traceless complex matrix $K$, the differential at the identity sends $X$ to $KX+XK\adj$. If this vanishes for all Hermitian $X$, taking $X=I$ makes $K$ skew Hermitian. It then commutes with every Hermitian matrix and is scalar, hence zero. Both groups have real dimension six. The inverse function theorem makes the image an open subgroup, which must be the whole connected component. Finally, an $S$ fixing every $X$ is unitary by $X=I$, then scalar by commutation. Its determinant leaves only $\pm I$.
+\end{proof}
+
+For $v\ne0$, $vv\adj$ has determinant zero and positive trace. Conversely every nonzero future null matrix is positive of rank one and has this form, uniquely up to the phase of $v$. The positive time orientation here comes from positivity of a comparison. The construction does not assign a spacetime position to an encounter.
+
+The spinor action in this proof is classical \cite{larsson}. The physical proposal is to obtain its determinant condition by comparing an exchange with its inverse \cite{book,gravity}.
+
+\newpage
+\section{What the price can and cannot see}
+\subsection{The two directions of a boost}
+Take the one-parameter family $M_\eta=\diag(e^{\eta/2},e^{-\eta/2})$ for real $\eta$. The two diagonal entries of $X$ transform especially simply,
+\[
+ t'+z'=e^\eta(t+z),\qquad t'-z'=e^{-\eta}(t-z).
+\]
+The off-diagonal entries stay fixed. Adding and subtracting gives the boost of rapidity $\eta$ along $z$. Its price and half the signed difference of its two basis readings are
+\begin{equation}\label{eq:boost}
+ \pr(M_\eta)=J(e^\eta)=\cosh\eta-1,\qquad
+ D(e^\eta)=\tfrac12(e^\eta-e^{-\eta})=\sinh\eta .
+\end{equation}
+Thus $1+J(e^\eta)+D(e^\eta)=e^\eta$. The orientation of the ordered basis matters. The price cannot distinguish a boost from its inverse. The two readings together can.
+
+The reciprocal cost $J$ has an independent history. Conditions on comparing positive quantities lead to this calibrated function \cite{cost,dalembert,ledger}. Here we began with the gain of a linear change. The reciprocal pair of gains produced the same function. In the chosen frame, $1+\pr(M)$ is the time component of $M I M\adj$, the image of the unit time direction. The price uses this reference frame. We make no assumption that it is invariant under arbitrary boosts of the apparatus.
+
+\subsection{A change with zero price}
+There is a different way a reading can miss a change. For the unitary matrix
+\[
+ U_\omega=\diag(e^{-i\omega/2},e^{i\omega/2}),
+\]
+the price vanishes for every $\omega$. Yet the off-diagonal entry $x+iy$ of $X$ acquires a factor $e^{i\omega}$. At $\omega=2\pi$ the pair changes sign while its Hermitian comparison returns to its starting value. At $4\pi$ the pair itself returns.
+
+A common phase disappears from the comparison of an isolated pair. It need not be common to the whole array. If just the entries of $A,B$ acquire a minus sign, a later encounter of $B,C$ can compare the changed sign of $B$ with the unchanged sign of $C$. For this reason we retain the actual matrix of each encounter when composing a history.
+
+\textbf{Three different readings.} The scalar price loses the direction of a boost. The Hermitian comparison loses the common phase of its pair. Even the complete linear action on all participants can lose information about the order of encounters. To see the third loss we need to say exactly what counts as the same history.
+
+\newpage
+\section{What the participants can reconstruct}
+Fix a finite set of accounts. Each event $e$ has an ordered pair of distinct accounts, a specified matrix and an occurrence label. Write $S_e$ for its two accounts. Labels distinguish two occurrences of the same operation. They say nothing about a global time. Equivalently, two local lists can match repetitions of an identical directed operation by its first, second and subsequent occurrences on that pair.
+
+A schedule $w$ lists each event once in order of application, from left to right. The local list $w_a$ consists of the events whose $S_e$ contains $a$, in that order. Define a history to be a class under the following move and its repetitions,
+\begin{equation}\label{eq:swap}
+  uefv\ \sim\ ufev \qquad\text{if } S_e\cap S_f=\varnothing .
+\end{equation}
+This is the trace equivalence of concurrency theory \cite{maz}. In P1 the two changes commute on the array because they read and write separate entries. Each history therefore gives a well-defined linear map on the array.
+
+\begin{theorem}[Reconstruction from local order]\label{thm:trace}
+Two finite schedules of the same labelled events represent the same history exactly when $w_a=w'_a$ for every account $a$.
+\end{theorem}
+\begin{proof}
+A permitted swap changes no local list. Conversely, let $e$ be the first event of $w$. It is first on both of its accounts. Since the lists agree, every event preceding $e$ in $w'$ misses both accounts. Swap $e$ to the front of $w'$ one place at a time. Remove the common first event. The shorter words still agree at each account, so induction finishes the proof, starting with the empty word.
+\end{proof}
+
+\subsection{When do separate lists fit together?}
+Suppose the participants hand us their lists independently. First require each event to appear exactly once at each of its two accounts, with the same data, and nowhere else. Draw an arrow from every entry to the next entry at the same account.
+
+\begin{proposition}\label{prop:cycle}
+The lists come from a schedule exactly when the arrows have no directed cycle. If realizable, they specify one history.
+\end{proposition}
+\begin{proof}
+A schedule puts the tail of each arrow before its head, forbidding cycles. Conversely, every finite nonempty acyclic directed graph has a vertex with no incoming arrow, since following predecessors indefinitely would repeat a vertex. Print such a vertex first and continue on the remaining graph. The resulting order respects every list. Theorem~\ref{thm:trace} identifies all the choices.
+\end{proof}
+
+\newpage
+\section{Causality without a master list}
+Consider three meetings $e=AB$, $f=BC$, $g=CA$. Suppose $B$ reports $e$ before $f$, $C$ reports $f$ before $g$, and $A$ reports $g$ before $e$. Every occurrence has two matching entries. Each account is individually consistent. Taken together the reports require $e$ to precede itself. No history has these local lists.
+
+For consistent lists let $e\prec f$ mean there is a nonempty directed path from $e$ to $f$ along the local arrows. This defines a strict partial order. Its physical meaning is the possibility of influence through a chain of participants. Whether a particular change actually influences a later reading depends on the matrices and the state.
+
+\begin{proposition}[What order is forced]\label{prop:forced}
+For distinct events $e,f$ in a history, $e\prec f$ exactly when every schedule in that history puts $e$ before $f$.
+\end{proposition}
+\begin{proof}
+Every schedule respects each arrow and hence every path. If there is no path from $e$ to $f$, adding the arrow $f\to e$ creates no cycle. The construction in Proposition~\ref{prop:cycle} now gives a schedule with $f$ before $e$ that respects all the original lists.
+\end{proof}
+
+In particular, disjoint events can have a forced order. In $p\,r\,q$ the events $p=AB$ and $q=CD$ share no participant. Yet $B$ puts $p$ before $r$ and $C$ puts $r$ before $q$. The middle encounter relays the order. In $p\,q\,r$ there is no such path between $p$ and $q$. One can impose an extra sorting convention to print a schedule, but the participants provide no reason to prefer one of these two printings.
+
+\subsection{Two graphs and a conservation law}
+The partial order lives on events. A different graph lives on accounts. Join two accounts if an encounter has linked them. The list of encounters supplies that graph without a prior lattice. It supplies no distance between neighbors.
+
+Count the first end of each ordered pair as outgoing and the second as incoming. In a region $U$ of accounts let $I_U$ count internal encounters, $X_U$ those crossing its boundary, $O_U$ all ends in $U$, and $N_U$ incoming ends less outgoing ends. Then
+\begin{equation}\label{eq:ends}
+ O_U=2I_U+X_U,\qquad |N_U|\le X_U .
+\end{equation}
+An internal pair adds two ends and zero net count. A crossing adds one end and a signed unit. For $L$ events the whole array has $2L$ ends and net count zero. This conservation law concerns incidence. The amplitudes themselves need not sum to a constant.
+
+\newpage
+\section{Four histories, three observable maps}
+Return to Figure~\ref{fig:words}. Give $p$ and $q$ the exchange of \eqref{eq:nine}. At $r$ let $B$ and $C$ exchange values. On the array these rules read
+\begin{equation}\label{eq:three}
+\begin{aligned}
+p(a,b,c,d)&=(2a,b/2,c,d),\\
+q(a,b,c,d)&=(a,b,2c,d/2),\\
+r(a,b,c,d)&=(a,c,b,d).
+\end{aligned}
+\end{equation}
+The swap has determinant $-1$ on its pair and price zero. All three changes satisfy P2 with equal forward and inverse prices. The role of the ordered ends in \eqref{eq:ends} is to label participation even for a symmetric operation like the swap.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Schedules & $B$ sees & $C$ sees & Final array\\
+\midrule
+$pqr,\ qpr$ & $pr$ & $qr$ & $(2a,2c,b/2,d/2)$\\
+$prq$ & $pr$ & $rq$ & $(2a,c,b,d/2)$\\
+$qrp$ & $rp$ & $qr$ & $(2a,c,b,d/2)$\\
+$rpq,\ rqp$ & $rp$ & $rq$ & $(2a,c/2,2b,d/2)$\\
+\bottomrule
+\end{tabular}
+\caption{[Calculated] Apply the letters from left to right. Each row is one history. $A$ sees only $p$ and $D$ sees only $q$. All six schedules have the same encounter graph and the same net counts.}
+\label{tab:histories}
+\end{table}
+
+\begin{proposition}\label{prop:loss}
+Even with these three events known in advance, the complete input-output map fails to determine the history.
+\end{proposition}
+\begin{proof}
+In $prq$, $B$ first halves its value. The swap passes that value to $C$, which doubles it. In $qrp$, $C$ first doubles its value. The swap passes that value to $B$, which halves it. The two compositions agree for every input,
+\[
+ (q\circ r\circ p)(a,b,c,d)=(p\circ r\circ q)(a,b,c,d)=(2a,c,b,d/2).
+\]
+Both $B$ and $C$ report opposite orders in the two cases. By Theorem~\ref{thm:trace} the histories differ. Direct substitution gives the other two rows of Table~\ref{tab:histories}. Their coefficients of $c$ in the second position are $2$ and $1/2$, distinct from each other and from $1$.
+\end{proof}
+
+The example also gives a way to distinguish the histories within the model. Prepare $b=c=1$. A probe of $B$ immediately before $r$ reads $1/2$ in $prq$ and $1$ in $qrp$. A probe at the end reads $1$ in both. This comparison presumes access to the intermediate entry without disturbing it. The local order already distinguishes the cases without such a probe.
+
+\newpage
+\section{What connects a light cone to a history?}
+A light cone answers a question about a pair. Which quadratic comparisons remain null when we change the pair? A history answers a question about many encounters. Which event must precede another, however we write out the encounters? The temptation is to identify these two uses of causal structure immediately.
+
+The four accounts give a reason to pause. Leave all three matrices unchanged and move $r$ from last place to the middle. The same Lorentz action is available at each encounter. Yet $p$ and $q$, previously incomparable, can now be linked by a path. Conversely, one can vary the stretch of $p$ continuously through the family $M_\eta$ without changing a single local list of occurrence labels. Neither piece of information determines the other.
+
+\subsection{What belongs to the proposal}
+The cost in \eqref{eq:j} has appeared in comparison theory \cite{cost,dalembert,ledger}. The spinor representation in Theorem~\ref{thm:cone} belongs to the theory of the Lorentz group \cite{larsson}. Theorem~\ref{thm:trace} specializes trace theory \cite{maz}, and causal partial orders from local succession are familiar in distributed systems \cite{lamport}.
+
+Exchange Physics \cite{book,gravity} gives these constructions a common physical subject. The two entries used to price an elementary change belong to the very participants whose later encounters transmit order. That is why we can ask about the action and the history of the same process, and calculate what is lost by observing only its final action. The model assumes two complex entries, the reference ensemble and persistence of local order. Neither the dimension of a pair nor the existence of persistent traces follows from equal pricing alone.
+
+\subsection{The next physical question}
+For a theory of spacetime we would need a law selecting or weighting histories and a way of comparing the frames of overlapping pairs. In a regime with a smooth spacetime description, one must show that the directions along which disturbances propagate agree with the null directions obtained from the comparison matrices. This requires a physical account of propagation and scale. The signature of \eqref{eq:cone} alone cannot supply one.
+
+A sharper target is to recover curved geometry and its response to matter without inserting a background metric or Einstein's equation into the exchange law \cite[\S12.2]{book}, \cite[\S10.2]{gravity}. The first question for any candidate law is already visible in Table~\ref{tab:histories}. When two histories have exactly the same final action, what physical information, if any, makes their weights different?
+
+\newpage
+\section*{Reproducing the finite example}
+The four rows of Table~\ref{tab:histories} can be recovered without choosing test amplitudes. Start with four distinct symbols $a,b,c,d$, each with coefficient one. Read each permutation of $p,q,r$ from left to right. A stretch multiplies the two affected coefficients by $2$ and $1/2$. A swap interchanges the symbols together with their coefficients. Append the letter to the two local lists at every step. Group the six results first by their lists and then by their final arrays. This compares linear maps for all complex inputs using only rational arithmetic.
+
+The accompanying \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-exchange-physics}{calculation files} give the enumeration and the basis gains in Section~3. They test the examples. The general statements follow from the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{book}
+J. Washburn, \emph{The Structure of Reality: Recognition, Necessity, and the Physical Foundation}, third edition, Exchange Physics Edition, version 3.0 (22 December 2026), chapters 7--10 and 12. \doi{10.5281/zenodo.25541928}.
+
+\bibitem{gravity}
+J. Washburn, \emph{Quantum Gravity from the Recognition Ledger: Exchange-Physics Foundations, Continuum Results, Lattice Obstructions, and the Open Frontier}, preprint, version 6.0 (22 December 2026), sections 1, 2 and 10.2. \doi{10.5281/zenodo.25542119}.
+
+\bibitem{cost}
+J. Washburn and M. Lj. Zlatanović, Uniqueness of the canonical reciprocal cost, \emph{Mathematics} \textbf{14}, 935 (2026). \doi{10.3390/math14060935}.
+
+\bibitem{dalembert}
+J. Washburn, M. Lj. Zlatanović and E. Allahyarov, The d'Alembert inevitability theorem, \emph{Mathematics} \textbf{14}, 1386 (2026). \doi{10.3390/math14081386}.
+
+\bibitem{ledger}
+S. Pardo-Guerra, J. Washburn and E. Allahyarov, A coherence theorem for conserved comparison ledgers: Structural axioms pin down the scale, the cost, and the ratio, \emph{Mathematics} \textbf{14}, 2672 (2026). \doi{10.3390/math14152672}.
+
+\bibitem{larsson}
+J. Larsson and K. Larsson, The Lorentz group and the Kronecker product of matrices (2021). \href{https://arxiv.org/abs/2110.15118}{arXiv:2110.15118}.
+
+\bibitem{maz}
+A. Mazurkiewicz, Concurrent program schemes and their interpretations, \emph{DAIMI Report Series} \textbf{6}, no.~78 (1977). \doi{10.7146/dpb.v6i78.7691}.
+
+\bibitem{lamport}
+L. Lamport, Time, clocks, and the ordering of events in a distributed system, \emph{Communications of the ACM} \textbf{21}, 558--565 (1978). \doi{10.1145/359545.359563}.
+\end{thebibliography}
+\end{document}
