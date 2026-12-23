@@ -1,0 +1,25 @@
+% Portable reading copy for this paper. No institute fonts or mark required.
+% MIT licensed with the calculation files.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{recognitionphysics-paper}[2026/12/23 Independent typesetting of the calculation source]
+\RequirePackage[a4paper,margin=23mm,headheight=15pt]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,tikz,booktabs,caption,microtype,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\RequirePackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\footnotesize\thepage}
+\newcommand{\RecognitionRunningHeads}[2]{%
+  \fancyhead[L]{\scriptsize #1}\fancyhead[R]{\scriptsize #2}}
+\newcommand{\RecognitionPaperTitle}[4]{%
+  \thispagestyle{plain}
+  \begin{center}
+  {\footnotesize\textsc{Reading copy}}\par\medskip
+  {\LARGE\bfseries #1\par}\medskip
+  {\large #2\par}
+  {\small #3\par\href{mailto:#4}{#4}\par}
+  \end{center}}
