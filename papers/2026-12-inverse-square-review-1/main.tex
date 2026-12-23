@@ -1,0 +1,267 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={The Inverse-Square Law from Ordered Exchanges},pdfauthor={Jonathan Washburn},pdfsubject={Optical equilibrium in a static spherical weak field},pdfkeywords={Exchange Physics, gravitational focusing, inverse-square law, kinetic stress, weak gravity}}
+\RecognitionRunningHeads{The Inverse-Square Law from Ordered Exchanges}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\definecolor{sea}{HTML}{00647C}
+\definecolor{wine}{HTML}{921644}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{The Inverse-Square Law\\from Ordered Exchanges}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\begin{center}\small Preprint \quad $\cdot$ \quad Version 1.0 \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Not peer reviewed\end{center}
+\begin{abstract}
+In a static weak field outside a spherical mass, doubling the distance from the center reduces the gravitational acceleration to a quarter of its magnitude. Which part of an exchange law accounts for that ratio, and which part makes the acceleration point inward? We construct a phase comparison for two reversible exchanges. Its signal is proportional to the spacetime product of a light ray's tangent and a stream's four-momentum. The crossing rate supplies the same factor again. We couple this product to differences between neighboring rays by a signed comparison cost. Given local equilibrium and a common metric interpretation, radial and tangential rays force the clock and spatial gradients to agree in a static, spherical weak field with suitable boundary conditions. The resulting acceleration is proportional to enclosed mass divided by radius squared. Two choices of the signed coupling give opposite regular fields for the same density and detector. The construction fixes neither the sign nor the strength of gravity.
+\end{abstract}
+\section{A quarter in either direction}
+Put two small test bodies outside a spherical source at distances $R$ and $2R$ from its center. Release both from rest. Suppose we know the ratio of their initial acceleration magnitudes. What do we still need to know to draw the arrows?
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \y/\sg/\word/\col in {1/-1/Inward/sea,0/1/Outward/wine}{
+ \node[anchor=east] at (-.65,\y) {\word};
+ \draw[fill=black!10] (0,\y) circle (.31);
+ \fill (0,\y) circle (.032);
+ \foreach \x/\len in {3/1.36,6/.34}{
+   \draw[\col,line width=1.15pt,-{Latex[length=1.8mm,width=1.4mm]}] (\x,\y) -- ++({\sg*\len},0);
+   \fill (\x,\y) circle (.052);
+ }}
+\foreach \x/\lab in {0/0,3/R,6/2R}{
+ \draw[densely dotted] (\x,-.5) -- (\x,-.35);
+ \node[below] at (\x,-.46) {$\lab$};}
+\end{tikzpicture}
+\captionof{figure}{[Calculated] The two rules give the same lengths in opposite directions. Only the upper row describes the attraction of ordinary matter.}
+\end{center}
+The distinction matters in Exchange Physics. A pair can retain a difference of phase when its two weights agree across histories. We first extract that difference, then ask what law would make nearby light paths respond to it.
+\newpage
+\section{Two encounters in opposite orders}
+An exchange acts on a column of two complex amplitudes \cite{ep}. Their squared moduli are the two weights. Consider the reversible turn
+\begin{equation}\label{turn}
+ U(z)=\frac{1}{\sqrt{1+|z|^2}}
+ \begin{pmatrix}1&-\bar z\\ z&1\end{pmatrix},
+ \qquad U(z)^\dagger=U(-z)=U(z)^{-1}.
+\end{equation}
+Its columns are orthogonal and each has unit length. Start in $e=(1,0)^{\mathsf T}$. Compare the same turns in opposite orders, with the rightmost matrix acting first. Write $q=|z|^2$. Direct multiplication gives
+\begin{equation}\label{paths}
+ \begin{split}
+ U(z)U(iz)e&=\frac{1}{1+q}\begin{pmatrix}1-iq\\(1+i)z\end{pmatrix},\\
+ U(iz)U(z)e&=\frac{1}{1+q}\begin{pmatrix}1+iq\\(1+i)z\end{pmatrix}.
+ \end{split}
+\end{equation}
+The first entries have the same modulus. The second entries coincide. Yet the difference is accessible to the next encounter. Take $z=1$. Applying $U(-1)$ to either output $(a,d)^{\mathsf T}$ gives first weight $|a+d|^2/2$.
+\begin{center}
+\captionof{table}{[Calculated] Each row lists the turns in time order. The last column uses the same third turn in both rows.}
+\label{tab:pair}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+First two inputs & First weight & Second weight & Next first weight\\
+\midrule
+$i$ then $1$ & $1/2$ & $1/2$ & $1/2$\\
+$1$ then $i$ & $1/2$ & $1/2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To compare arbitrary inputs let $a_-$ and $a_+$ be the first entries of the upper and lower columns in \eqref{paths}, respectively. We specify a coherent readout with a fixed relative phase reference. Its signal is
+\begin{equation}\label{jump}
+ J(z)=\Im\frac{a_+-a_-}{(a_++a_-)/2}=2|z|^2 .
+\end{equation}
+The mean is $1/(1+q)$ and never vanishes at finite input. The formula is exact, though a small denominator makes the readout sensitive to noise. The two weights alone cannot implement it. Interchanging the two arms reverses the signal. We fix their order throughout, including when we compare two laws of motion.
+
+An earlier beam example \cite{beam} asks how much information survives when an observer receives only reciprocal costs of width comparisons. Here we supply the signed phase comparison and ask the separate question of what it does to the next relative displacement.
+\newpage
+\section{Why motion enters twice}
+Use signature $(+,-,-,-)$ and $c=1$. Express all variables in fixed reference units, including the affine parameter along a ray. No conversion to laboratory units is inferred. For a two-component input $k=(a,d)^{\mathsf T}$ define
+\begin{equation}\label{ray}
+ K(k)=\left(\frac{|a|^2+|d|^2}{2},\,\Re(a\bar d),\,-\Im(a\bar d),\,
+              \frac{|a|^2-|d|^2}{2}\right).
+\end{equation}
+This is the vector of the Hermitian matrix $kk^\dagger$ in the pair construction \cite{ep}. Its determinant vanishes. Conversely a nonzero future null vector gives a positive rank-one Hermitian matrix, hence such a $k$. Write $K=K(k)$ with $K^0>0$.
+
+\begin{proposition}\label{source}
+Use a fixed complex bilinear detector $z(k,u)$ that vanishes for $k=u$. Represent each stream by one straight worldline direction $P=K(u)+K(v)$ with $P^0>0$, and use $nP^0$ labels per spatial volume, $n\geq0$. Add the two signals \eqref{jump} at each crossing. The signal per transverse area and affine interval for a finite mixture is
+\begin{equation}\label{stress}
+ Q(K)=\alpha\sum_p n_p(K\cdot P_p)^2,\qquad \alpha=4|\beta|^2,
+\end{equation}
+where $\beta$ is the detector's coefficient on the ordered basis pair.
+\end{proposition}
+\begin{proof}
+Testing the two basis vectors and their sum on the diagonal kills both diagonal coefficients and makes the off-diagonal coefficients opposite. Hence $z(k,u)=\beta\det[k,u]$. Expansion of \eqref{ray} gives $|\det[k,u]|^2=2K\cdot K(u)$. The two signals therefore add to $\alpha K\cdot P$ independently of the decomposition of $P$. Both spinors contribute at the same event on a single stream with velocity fixed by $P$.
+
+Write $\mathbf e=\mathbf K/K^0$ and $\mathbf v=\mathbf P/P^0$. On the null sheet $t=\mathbf e\cdot\mathbf x$, the position of the crossing worldline at time zero is $\mathbf x-\mathbf v(\mathbf e\cdot\mathbf x)$. Its Jacobian determinant is $1-\mathbf e\cdot\mathbf v\geq0$. A unit affine step sweeps longitudinal length $K^0$. The resulting flux is
+\begin{equation}\label{flux}
+ nP^0K^0(1-\mathbf e\cdot\mathbf v)=nK\cdot P .
+\end{equation}
+Parallel light has zero transverse crossing flux. Multiplying by the signal per crossing and summing gives \eqref{stress}.
+\end{proof}
+The sum multiplying $\alpha$ is $T_{ab}K^aK^b$ for the discrete kinetic stress $T_{ab}=\sum_p n_p P_{pa}P_{pb}$, the finite-stream form of the momentum moment in \cite[Eq.~(51)]{kinetic}. Here $P_{pa}$ denotes component $a$ of the lowered momentum of stream $p$. The detector gain $\alpha$ is free. Interactions and binding stresses require more than this population of streams.
+\newpage
+\section{A rule for neighboring rays}
+At a point on a light ray take a plane transverse to its motion in a local inertial frame. Let $S$ denote a real, twice continuously differentiable comparison field on this plane. We specify the cost of changing its central value $s$. This step introduces an interaction between matter and the field.
+
+For a comparison matrix $A$ take the mean squared gain on unit inputs, less one \cite{ep}. For displacements we use a real shear. It is reversible and generally nonunitary, distinct from the turns in \eqref{turn}. Put
+\begin{equation}\label{price}
+ p(A)=\tfrac12\tr(A^\dagger A)-1,\qquad
+ N(s)=\begin{pmatrix}1&s\\0&1\end{pmatrix},\qquad p(N(s))=s^2/2 .
+\end{equation}
+Since $N(s)N(t)=N(s+t)$, subtracting the two separate prices leaves
+\begin{equation}\label{mixed}
+ p(N(s)N(t))-p(N(s))-p(N(t))=st .
+\end{equation}
+This term can have either sign even though the separate shear prices are nonnegative.
+
+\textbf{[Assumed] Local work.} At spacing $h>0$, take the four neighbors at $\pm h$ on each of two perpendicular unit axes. Write $S_j$ for their values. Charge each incident edge once for its difference. At a crossing charge the mixed part alone between $\sigma s$ and the contact signal. The real constant $\sigma$ converts the field to the signed reference of the detector. With $Q$ from \eqref{stress}, work per unit affine interval is
+\begin{equation}\label{work}
+ W_h(s)=\tfrac12\sum_{j=1}^4(s-S_j)^2+h^2\sigma s Q(K).
+\end{equation}
+Using only the mixed term, weighting it by area, and choosing a common conversion are physical assumptions. Reciprocity of $p(N(s))$ under inversion does not impose them.
+
+\begin{proposition}\label{balance}
+Let $\delta_h$ move $S(0)$ to the minimum of \eqref{work} with neighbors fixed. Local equilibrium $\delta_h=o(h^2)$ is equivalent to
+\begin{equation}\label{focus}
+ \Delta_\perp S=\kappa T_{ab}K^aK^b,\qquad\kappa=\sigma\alpha ,
+\end{equation}
+at the center.
+\end{proposition}
+\begin{proof}
+The second derivative of $W_h$ is $4$. Setting the first derivative to zero gives
+\begin{equation}\label{move}
+ 4\delta_h=\sum_{j=1}^4 S_j-4S(0)-h^2\sigma Q(K).
+\end{equation}
+Divide by $h^2$. The centered differences tend to the sum of the two transverse second derivatives. The limit vanishes exactly under \eqref{focus}.
+\end{proof}
+\newpage
+\section{When the rays describe one geometry}
+A separate equilibrium on each transverse plane need not describe spacetime. We state the geometric assumption explicitly. Use the curvature convention
+\begin{equation}\label{convention}
+ R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}
+ +\Gamma^a_{ce}\Gamma^e_{db}-\Gamma^a_{de}\Gamma^e_{cb},
+ \qquad \Ric_{bd}=R^a{}_{bad}.
+\end{equation}
+Here $R(K,E,K,E)=R_{abcd}K^aE^bK^cE^d$. In a local orthonormal frame choose two orthogonal unit spacelike vectors perpendicular to the ray and the observer.
+
+\textbf{[Assumed] Common optical reading.} For every ray and every unit transverse direction $E$, let the central second derivative satisfy
+\begin{equation}\label{reading}
+ \partial_E^2 S=-R(K,E,K,E)
+\end{equation}
+for one metric curvature tensor at the event. The negative Hessian then gives the transverse relative acceleration in the geodesic deviation convention of \eqref{convention}. For the projected curvature description see \cite{blau}. A trace-free quadratic addition changes the shear without changing \eqref{focus}.
+
+\begin{proposition}\label{geometry}
+With \eqref{reading}, equilibrium in every light direction is equivalent at the event to
+\begin{equation}\label{einstein}
+ \Ric_{ab}-\tfrac12 Rg_{ab}+\Lambda(x)g_{ab}=\kappa T_{ab}
+\end{equation}
+for some scalar $\Lambda(x)$, where $R$ is the scalar curvature.
+\end{proposition}
+\begin{proof}
+Complete $K$ and the transverse vectors to a null frame with a second null vector $L$ satisfying $K\cdot L=1$. The two cross terms involving $K,L$ vanish in the Ricci contraction with $K,K$ by antisymmetry. The remaining trace is precisely $\Delta_\perp S$.
+
+Set $B=\Ric-\kappa T$. In orthonormal coordinates $B$ vanishes quadratically on $(1,\mathbf e)$ for every unit $\mathbf e$. Testing both signs of each coordinate axis yields $B_{0i}=0$ and $B_{ii}=-B_{00}$. Testing the normalized sums of pairs of spatial axes gives $B_{ij}=0$ for $i\ne j$ spatial. Hence $B=B_{00}g$. Absorb the scalar into \eqref{einstein}. Conversely the metric terms vanish on every null vector.
+\end{proof}
+\textbf{Why the common reading matters.} Take the vacuum directions
+\[
+ K=((1+t^2)/2,0,t,(1-t^2)/2),\qquad X=(0,1,0,0)\ \text{transverse}.
+\]
+Give each plane a quadratic $S$ with opposite diagonal second derivatives, the first equal to $-t^4(1-t^2)/(1+t^2)$. Every trace is zero. But $R(K,X,K,X)$ from any one tensor is polynomial in $t$ of degree at most four. The required rational function is not polynomial, since $1+t^2$ does not divide its numerator.
+
+Jacobson uses the null-direction argument of Proposition~\ref{geometry} with a horizon heat balance \cite{jacobson}. In a smooth connected spacetime, constant coupling and conserved stress give constant $\Lambda$ by the contracted Bianchi identity. Our argument is pointwise. It supplies neither an evolution law for the comparison fields nor a value of $\Lambda$.
+\newpage
+\section{What a radial ray and a sideways ray determine}
+Take a static, spherical field in three spatial dimensions. In isotropic coordinates write
+\begin{equation}\label{metric}
+ \dd s^2=(1+2\Phi)\dd t^2-(1-2\Psi)\dd\mathbf x^2,
+ \qquad r=|\mathbf x|,\quad f=\Phi',\quad g=\Psi'.
+\end{equation}
+Use the linear approximation throughout this section. The potentials and the source term are first order. Evaluate their contractions on the background frame. Let $\rho$ be a prescribed continuous nonnegative density at rest, with pressure negligible at this order. Its mechanical support is outside the model. The two potentials start independent.
+
+\begin{theorem}\label{law}
+Assume \eqref{focus} and \eqref{reading} in all directions for $r>0$. Suppose $f,g$ are continuously differentiable there, $f$ extends continuously to the center and $(f-g)/r\to0$ at infinity. Then for every $r>0$,
+\begin{equation}\label{mass}
+ f(r)=g(r)=\frac{\kappa}{8\pi}\frac{M(r)}{r^2},
+ \qquad M(r)=4\pi\int_0^r \rho(s)s^2\,\dd s .
+\end{equation}
+\end{theorem}
+\begin{proof}
+At a point on the first spatial axis, the Hessians of $\Phi,\Psi$ have diagonals $(A,B,B)$ and $(C,D,D)$ with $A=f'$, $B=f/r$, $C=g'$, $D=g/r$. From \eqref{metric} the first-order connection has $\Gamma^0_{0i}=\Gamma^i_{00}=\partial_i\Phi$ and
+$\Gamma^i_{jk}=-\delta^i_j\partial_k\Psi-\delta^i_k\partial_j\Psi+\delta_{jk}\partial_i\Psi$.
+Substitution into \eqref{convention} gives
+\begin{equation}\label{ricci}
+ \Ric_{00}=\nabla^2\Phi,\quad \Ric_{0i}=0,\quad
+ \Ric_{ij}=\delta_{ij}\nabla^2\Psi+\partial_i\partial_j(\Psi-\Phi).
+\end{equation}
+For unit time component, radial and tangential rays both read $\kappa\rho$. Thus
+\begin{equation}\label{tworays}
+ 2(B+C+D)=\kappa\rho,\qquad A+B+C+3D=\kappa\rho .
+\end{equation}
+Subtracting gives $A-C=B-D$, exactly $((f-g)/r)'=0$ after division by $r$. The condition at infinity sets the constant to zero. Substituting $g=f$ in the radial equation gives
+\begin{equation}\label{shell}
+ f'+2f/r=\kappa\rho/2,\qquad (r^2 f)'=\kappa r^2\rho/2 .
+\end{equation}
+Integration from the center gives \eqref{mass} since $r^2f\to0$ there.
+\end{proof}
+For a slow test body, the geodesic equation gives $a_r=-\Gamma^r_{00}=-f$ at leading order \cite{will}. Outside the source, $r^2 f$ is constant. The inverse square enters through this three-dimensional flux law. The boundary condition has separately removed a possible term $f-g$ proportional to $r$.
+\newpage
+\section{Can the boundary conditions select attraction?}
+One way to lose a sign is to give the observer too little information. Here the observer has the phase, the orientation of the detector, the matter density and the boundary conditions. Even with these data, two conversion laws survive.
+
+\begin{proposition}\label{sign}
+Fix a responding detector with sufficiently small gain $\alpha>0$ in the units of \eqref{profile}. In the same linear approximation, the two choices $\sigma=+1$ and $\sigma=-1$ both admit regular, decaying gradients for the same source. For this source the acceleration signs are opposite at every positive radius.
+\end{proposition}
+\begin{proof}
+Use dimensionless radius and density and set
+\begin{equation}\label{profile}
+ \rho(r)=\frac{6}{(1+r)^4},\qquad
+ f_\sigma(r)=g_\sigma(r)=\frac{\sigma\alpha r}{(1+r)^3}.
+\end{equation}
+The gradients vanish at the center and at infinity. They are integrable at infinity, so both potentials can be chosen to vanish there. For $r>0$,
+\begin{equation}\label{verify}
+ f_\sigma'+2 f_\sigma/r=\frac{3\sigma\alpha}{(1+r)^4}
+ =\frac{\kappa\rho}{2}.
+\end{equation}
+With equal gradients, \eqref{ricci} gives $\Ric(K,K)=2(f_\sigma'+2 f_\sigma/r)(K^0)^2$ for every null $K$. Thus all directions satisfy the required trace. At each event take a quadratic field on each plane with the central Hessian prescribed by \eqref{reading}. Proposition~\ref{balance} gives equilibrium. Finally $a_r=-f_\sigma$ changes sign when $\sigma$ changes sign.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1.72cm,y=9cm,font=\small]
+ \draw[->] (0,-.18) -- (0,.19) node[above] {$a_r/\alpha$};
+ \draw[->] (0,0) -- (6.34,0) node[right] {$r$};
+ \foreach \x in {1,2,3,4,5,6}{
+   \draw (\x,0) -- (\x,-.008);
+   \node[below] at (\x,-.164) {\scriptsize $\x$};}
+ \draw[sea,line width=1.15pt] plot[domain=0:6,samples=181] (\x,{-\x/(1+\x)^3});
+ \draw[wine,dashed,line width=1.15pt] plot[domain=0:6,samples=181] (\x,{\x/(1+\x)^3});
+ \node[sea] at (3.6,-.115) {Inward \quad $\sigma=+1$};
+ \node[wine] at (3.6,.115) {Outward \quad $\sigma=-1$};
+\end{tikzpicture}
+\captionof{figure}{[Calculated] The sign of the conversion reverses the acceleration everywhere away from the center. The density in \eqref{profile} extends to infinity. The enclosed mass therefore varies across this plot.}
+\end{center}
+These are solutions of two different laws. Reversing both the detector convention and the conversion would leave the mixed work unchanged. Measuring which way a body falls distinguishes the two laws at fixed convention.
+\newpage
+\section{What fixes the exponent}
+The crossing calculation explains the two factors of $K\cdot P$ in the source. The exponent on distance has a different origin. The local work and common optical reading give a second-order equation for a three-dimensional radial field. Equation~\eqref{shell} says that the flux through a sphere changes only where the sphere sweeps through matter. For two exterior radii the flux is the same. At leading order, four times the background area therefore means a quarter of the acceleration magnitude at fixed nonzero coupling.
+
+The flux law is familiar. Verlinde \cite{verlinde} obtains the radial law with a spherical information screen and equipartition. Here the comparison takes place on a plane transverse to a ray. The area of a sphere enters when we integrate the radial equation. A different microscopic mechanism that supplied the same trace equation and geometric reading would give the same exterior ratio. An observation of that ratio alone cannot identify this detector.
+
+For ordinary attraction the coefficient playing the role of Newton's constant in these units is $\kappa/(8\pi)>0$. Choosing a positive conversion puts that fact into the model. A microscopic explanation still has to fix the direction and size of the next relative displacement from the same exchanges that set the phase reference. It must also account for tides in empty space, where the local crossing signal vanishes even around a massive body.
+
+\subsection*{Reproducing the calculations}
+The \href{https://github.com/jonwashburn/computations/tree/2026-12-inverse-square-v1.0/papers/2026-12-inverse-square}{calculation files} include the two orders, crossing flux, local variation, curvature contractions, radial solution and figure data. In \texttt{github.com/jonwashburn/computations}, select tag \texttt{2026-12-inverse-square-v1.0} and directory \texttt{papers/2026-12-inverse-square}. These calculations test the algebra under the stated assumptions.
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{beam} J. Washburn. \emph{Equal Comparison Costs and Opposite Focusing in a Light Beam}. Preprint (2026). \doi{10.5281/zenodo.25422748}.
+\bibitem{kinetic} O. Sarbach and T. Zannias. Relativistic kinetic theory: An introduction (2013). \ax{1303.2899}.
+\bibitem{blau} M. Blau, M. Borunda, M. O'Loughlin and G. Papadopoulos. Penrose limits and spacetime singularities (2004). \ax{hep-th/0312029}.
+\bibitem{jacobson} T. Jacobson. Thermodynamics of spacetime: The Einstein equation of state. \emph{Phys. Rev. Lett.} \textbf{75}, 1260--1263 (1995). \doi{10.1103/PhysRevLett.75.1260}.
+\bibitem{will} C. M. Will. The confrontation between general relativity and experiment. \emph{Living Rev. Relativ.} \textbf{17}, 4 (2014). \doi{10.12942/lrr-2014-4}.
+\bibitem{verlinde} E. Verlinde. On the origin of gravity and the laws of Newton (2011). \ax{1001.0785}.
+\end{thebibliography}
+\endgroup
+\end{document}
