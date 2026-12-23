@@ -1,0 +1,756 @@
+\documentclass[12pt]{article}
+\newif\ifHouse
+\IfFileExists{recognitionphysics-paper.sty}{\Housetrue}{\Housefalse}
+\ifHouse
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,caption,tikz,hyperref}
+  \usetikzlibrary{arrows.meta}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}
+    {\LARGE\bfseries #1\par}\bigskip #2\par #3\par #4\end{center}}
+  \setlength{\emergencystretch}{2em}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+\fi
+\hypersetup{pdftitle={When Does Static Charge Fix Photon Emission?},
+  pdfauthor={Jonathan Washburn},pdfsubject={Light modes and radiation from a conserved current}}
+\RecognitionRunningHeads{When Does Static Charge Fix Photon Emission?}{Jonathan Washburn}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Om}{\Omega_{\mathrm s}}
+\newcommand{\assumed}{\textsf{\footnotesize [Assumed]}}
+\newcommand{\given}{\textsf{\footnotesize [Model input / derived bound]}}
+\newcommand{\calc}{\textsf{\footnotesize [Calculated]}}
+\newtheorem{proposition}{Proposition}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{When Does Static Charge\\Fix Photon Emission?}{Jonathan Washburn}
+{Recognition Physics Institute, Austin, Texas}{jon@recognitionphysics.org}
+
+\begin{abstract}
+One observer measures the interaction of two stationary charges. A second
+observer counts photons from a specified motion of the same charges.
+Can the first measurement set the scale of the second? In a chosen
+frame, two response rules can agree for all charges at rest in that
+frame and give different counts for a prescribed current. We identify
+the extra assumption that connects the two. For two complex coordinates with an
+$\mathrm{SL}(2,\CC)$-invariant weight, a static phase rule, unit Coulomb
+energy and equal-time decay fix the response to $\dd^3p/(4\pi^2|p|)$
+in natural units. In a periodic box we count the two transverse modes at
+each nonzero momentum. If the normalized waves and
+the static phase share a coupling, their weights recover this measure.
+For a neutral pair that separates and returns, we obtain an absolute
+photon spectrum and recover the cycle average of the Liénard power.
+\end{abstract}
+
+\section{One charge measurement and two lines of sight}
+
+Measure the force between stationary charges and write their interaction
+energy as $\kappa QP/r$ at separation $r$. Here static means electrostatic.
+Now put a positive charge
+and its negative partner together. Leave the negative one still. Move the
+positive one out along a straight line and back, starting and ending at
+rest. An external agent prescribes the motion. The initial radiation field
+is empty.
+
+An observer looking straight along the path sees zero directional radiation
+from this motion. A second observer, looking from the side, can ask a
+sharper question. How many photons should arrive in a narrow frequency
+band and a small solid angle over repeated trials? Count each isolated
+pulse separately, with the field initially empty each time.
+
+Geometry accounts for the dark direction. The bright direction also
+tests how strongly the current drives light. We separate three questions.
+What does a single transfer between particles fix? What sets the scale
+of a static response? What connects that scale to photon emission?
+
+\newpage
+\section{What a direct transfer leaves free}
+
+Use $c=\hbar=1$ until Section~\ref{sec:source}. A finite example isolates
+the first question. Label a state by two integer particle momenta and the
+occupation of one wave of momentum and energy $+1$. Retain the states
+\[
+ |0\rangle=(0,0\,\vert\,0),\qquad |s\rangle=(-1,1\,\vert\,0),
+ \qquad |\gamma\rangle=(-1,0\,\vert\,1).
+\]
+Each has total momentum zero. The free energy is the sum of the squared
+particle momenta and the occupation. For a transfer of nonzero integer $h$
+from one particle to the other use the matrix element $1/h^2$. Emission
+reduces the emitting momentum by one and has amplitude $b\sqrt{n+1}$
+from occupation $n$, with the conjugate amplitude for absorption.
+Restrict these rules to the listed states. In their displayed order,
+for real $b$ the Hamiltonian is
+\[
+ H_b=\begin{pmatrix}0&1&b\\1&2&b\\b&b&2\end{pmatrix}.
+\]
+
+\begin{proposition}\label{prop:free}
+The direct matter transfer and its leading transition probability can
+agree for models with different leading photon-sector occupations.
+\end{proposition}
+\begin{proof}
+Take any differentiable unitary step with $U_b(0)=I$ and
+$U_b'(0)=-\ii H_b$, for instance the exponential. It preserves total
+momentum on this space. The off-diagonal entries start at zero, so
+\[
+ \lim_{t\to0}\frac{|\langle s|U_b(t)|0\rangle|^2}{t^2}=1,
+ \qquad
+ \lim_{t\to0}\frac{|\langle\gamma|U_b(t)|0\rangle|^2}{t^2}=b^2.
+\]
+The first coefficient is independent of the second.
+\end{proof}
+
+Only the bare transfer element is fixed. The energy levels of $H_b$ can
+change with $b$, as can the later matter probabilities. The photon state
+has free energy two units above the initial state. The limit describes
+short-time mixing. It says nothing about asymptotic radiation or equality
+of the measured static energies.
+
+\textbf{The physical comparison.} In Section~\ref{sec:box} we prescribe
+the sources externally. That lets us vary the radiation strength while
+holding the entire static energy rule fixed. We will state exactly
+where we require the same coupling for both.
+
+\newpage
+\section{Which complex entries describe the same light?}\label{sec:cone}
+
+An exchange entry here means a column $u=(a,b)^{\mathsf T}\in\CC^2$
+that labels a possible wave. Use planar area on each copy of $\CC$. Set
+\begin{equation}\label{eq:map}
+ K=|a|^2+|b|^2,\qquad w=2\bar a b,\qquad
+ p=-(\Re w,\Im w,|a|^2-|b|^2).
+\end{equation}
+\assumed\ Read $K$ as angular frequency and $p$ as signed wave vector.
+Then $|p|=K$. Every future null vector of positive energy occurs.
+Indeed the two squared moduli are $(K-p_3)/2$ and $(K+p_3)/2$, and
+$w$ supplies the relative phase when both are nonzero. Equivalently,
+$(K,p)$ determines $uu^\dagger$. Two nonzero columns give the same
+matrix exactly when they differ by a common unit phase. This includes
+the poles, where one component vanishes. The partner
+$(\bar b,-\bar a)^{\mathsf T}$ sends $p$ to $-p$. At $K>0$ this is a
+different direction already present in the signed momentum space.
+
+\begin{proposition}\label{prop:push}
+For every nonnegative Borel function $f$ on the future cone,
+\begin{equation}\label{eq:push}
+ \int_{\CC^2}f(K,p)\,\dd^2a\,\dd^2b
+ =\frac{\pi}{4}\int_{\RR^3\setminus\{0\}}
+       f(|p|,p)\,\frac{\dd^3p}{|p|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $x=|a|^2$, $y=|b|^2$ and let $\alpha_1,\alpha_2$ be the arguments.
+The volume element is
+$\tfrac14\dd x\,\dd y\,\dd\alpha_1\,\dd\alpha_2$.
+At fixed $x,y$ the azimuth of $p$ is $\alpha_2-\alpha_1+\pi$
+modulo $2\pi$. Integrating once around the common phase leaves $2\pi$
+times azimuthal measure. Now put $\mu=(y-x)/(x+y)$.
+The absolute Jacobian from $(K,\mu)$ to $(x,y)$ is $K/2$.
+Together the factors give
+\[
+ \frac14\,2\pi\,\frac K2\,\dd K\,\dd\Om
+    =\frac{\pi}{4}\,\frac{\dd^3p}{K},
+\]
+where $\dd\Om$ is area on the unit sphere. The omitted coordinate
+axes have zero volume. Nonnegativity permits the successive integrations
+even if the result is infinite.
+\end{proof}
+
+This is the Kustaanheimo--Stiefel volume identity up to coordinate
+conventions~\cite[Lemma 3.1(c)]{fournais}. The common phase contributes
+volume. Polarization will be determined by the transverse response.
+
+\newpage
+\section{The static phase sets the response scale}\label{sec:static}
+
+\assumed\ Let the entry weight be a locally finite nonnegative Borel measure
+invariant under $u\mapsto Mu$ for every $M\in\mathrm{SL}(2,\CC)$.
+This frame assumption concerns the weight alone. It is stronger than
+spatial isotropy.
+It leaves exactly
+\begin{equation}\label{eq:entry}
+ C\,\dd^2a\,\dd^2b + a_0\delta_0,\qquad C,a_0\geq0.
+\end{equation}
+
+To see this, remove the origin. Complete the first column $u$ to a matrix
+$S(u)=[u,(-\bar b,\bar a)^{\mathsf T}/K]$ of determinant one. All completions
+are $S(u)N(z)$, where $N(z)$ has diagonal entries one, upper right
+entry $z\in\CC$ and lower left entry zero. This parametrization and its
+inverse are continuous. Lift the measure by integrating over $\dd^2z$ in
+each fiber. Left multiplication sends $u$ to $Mu$ and translates $z$
+by a function of $M,u$, so the lift is left invariant and locally finite.
+Ordinary four-volume gives another such lift since the real Jacobian of
+$M$ is $|\det M|^2=1$. By uniqueness of left Haar measure the two lifts
+are proportional, including the trivial zero case. Integrating against a
+function of $z$ of integral one gives the same conclusion on the columns.
+Only the origin remains, and it is fixed.
+
+Let $\nu$ be the measure induced on $(K,p)$. For $\epsilon>0$, $r=|x|>0$
+define the ordered response
+\begin{equation}\label{eq:ordered}
+ G_\epsilon(t,x)=\int\ee^{-(\epsilon+\ii t)K+\ii p\cdot x}\dd\nu
+ =\frac{C\pi^2}{r^2+(\epsilon+\ii t)^2}+a_0 .
+\end{equation}
+Indeed the angular integral in~\eqref{eq:push} is
+$4\pi\sin(Kr)/(Kr)$ and the remaining damped sine integral is elementary.
+
+\assumed\ Read the interaction energy for two distinct unit charges from
+the phase rate of both orders, excluding self terms. First take the long
+observation limit at fixed damping, then remove the damping. This gives
+\begin{equation}\label{eq:energy}
+ U(r)=\lim_{\epsilon\downarrow0} 2\int_0^\infty
+    -\Im G_\epsilon(t,x)\,\dd t
+ =\lim_{\epsilon\downarrow0}\frac{2C\pi^2}{r}\arctan\frac r\epsilon
+ =\frac{C\pi^3}{r}.
+\end{equation}
+For the middle equality a primitive of $-\Im G_\epsilon/(C\pi^2)$ when
+$C>0$ is
+\[
+ \frac{1}{2r}\left(\arctan\frac{t-r}{\epsilon}
+                         -\arctan\frac{t+r}{\epsilon}\right).
+\]
+For $C=0$ the phase rate vanishes. The sign in~\eqref{eq:energy}
+specifies repulsion for like charges. It is part of the static rule.
+
+\newpage
+\begin{proposition}\label{prop:scale}
+For a locally finite nonnegative $\mathrm{SL}(2,\CC)$-invariant entry
+measure and the phase prescription~\eqref{eq:energy}, $U(r)=1/r$ fixes
+$C=\pi^{-3}$. If $G_\epsilon(0,x)\to0$ as $|x|\to\infty$ for one
+fixed $\epsilon>0$, the entire response measure is
+\begin{equation}\label{eq:response}
+ \boxed{\displaystyle\dd\nu=\frac{\dd^3p}{4\pi^2K},\quad K=|p|>0.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:energy} gives the $1/r$ shape. Calibration at one
+positive separation thus fixes $C$. The equal-time limit
+in~\eqref{eq:ordered} is exactly $a_0$. Apply Proposition~\ref{prop:push}.
+\end{proof}
+
+The two requirements have different content. The imaginary part cannot
+see a real constant. A weight at zero would therefore survive the static
+test alone. Equal-time decay at large separation, often called clustering
+for this response, rules it out.
+
+\section{How many polarizations can a current excite?}\label{sec:pol}
+
+At nonzero $p$ put $n=p/K$. At frequency $K=|p|$ conservation gives
+$K\rho=p\cdot j$, so $\rho=n\cdot j$. Write
+$j_\perp=j-n(n\cdot j)$. Then
+$|j|^2-|\rho|^2=|j_\perp|^2$.
+This identity explains the transverse norm. To identify the outputs
+of a device we must also specify how it responds to current.
+
+\assumed\ Suppose the response at this momentum factors through
+$j_\perp$ by a complex-linear map into a finite-dimensional complex
+space. Add the squared moduli of its output amplitudes. Choose real
+orthonormal transverse axes $e_1,e_2$. In units with the common
+strength divided out, require the following probe readings at each
+momentum.
+\[
+\begin{array}{c|cccc}
+ \text{input}&e_1&e_2&e_1+e_2&e_1+\ii e_2\\ \hline
+ \text{squared norm}&1&1&2&2
+\end{array}
+\]
+If $v_1,v_2$ are the output columns, the first two readings give unit
+norms. The other two make the real and imaginary parts of
+$\langle v_1,v_2\rangle$ vanish. Thus the map is an isometry onto a
+two-dimensional image. For any $j$ the polarization sum is
+\begin{equation}\label{eq:pol}
+ \sum_{\lambda=1}^2 |e_\lambda^*\cdot j|^2
+     = |j|^2-|n\cdot j|^2.
+\end{equation}
+
+These are two accessible polarizations. Additional channels orthogonal to
+the image would be silent to these currents. A measurement integrated
+over directions could also hide an angular redistribution of gain. The
+four readings specify the response locally.
+
+\newpage
+\section{Counting modes and weighting them}\label{sec:box}
+
+In a periodic cube of side $L$ take waves
+$L^{-3/2}\ee^{\ii p_m\cdot x}$ with $p_m=\Delta m$,
+$\Delta=2\pi/L$ and $m\in\ZZ^3\setminus\{0\}$. Each has positive
+frequency $K_m=|p_m|$ and two transverse polarizations.
+The constant mode has no positive frequency. Opposite momenta correspond
+to different traveling waves even for a real field, whose negative-frequency
+part is supplied by conjugation.
+
+For a bounded window $D$ with boundary of volume zero, ordinary cell
+sums give
+\begin{equation}\label{eq:count}
+ \lim_{L\to\infty}\frac{2}{L^3}\#\{m\ne0:p_m\in D\}
+      =\frac{2}{(2\pi)^3}\int_D\dd^3p .
+\end{equation}
+For example the nearest shell has six signed momenta and twelve modes.
+This is a count. Equation~\eqref{eq:response} is a response. The missing
+step between them is the weight of one driven wave.
+
+\subsection{A static comparison in the same box}
+
+Define the nonconstant coefficients of the periodic Coulomb interaction
+by folding each Gaussian layer of
+$1/|x|=(2/\sqrt{\pi})\int_0^\infty \ee^{-s^2|x|^2}\dd s$
+onto the cube before integrating in $s$. Unfolding the character integral
+of a layer gives its ordinary Fourier transform divided by $L^3$.
+For $K=K_m>0$ this yields
+\begin{equation}\label{eq:fold}
+ A_m=\frac{2\pi}{L^3}\int_0^\infty s^{-3}\ee^{-K^2/(4s^2)}\dd s
+     =\frac{4\pi}{L^3K^2}.
+\end{equation}
+This procedure avoids a divergent sum of image potentials. The constant
+coefficient is omitted. Only differences of energies will enter.
+
+Take a pair of opposite unit charges separated by a wave phase $\theta$.
+In the pair of Fourier terms $m,-m$ their cross energy is
+$-2A_m\cos\theta$.
+
+\assumed\ Give these charges labels $\sqrt d$ and $-\sqrt d$,
+with $d\ge0$. Use the following static phase for the wave pair over time $t$
+\[
+ \exp\!\left[-\ii t\frac{d}{K^2}|\ee^{-\ii\theta}-1|^2\right].
+\]
+Compare $\theta=\pi$ with $\theta=\pi/2$. Self terms cancel. Matching
+the phase ratio to the Coulomb ratio gives
+\begin{equation}\label{eq:match}
+ \ee^{-2\ii td/K^2}=\ee^{-2\ii t A_m}\quad\text{for all }t>0
+ \quad\Longleftrightarrow\quad d=\frac{4\pi}{L^3}.
+\end{equation}
+Equality near zero fixes the derivative. One observation time would
+leave an integer-turn ambiguity.
+
+\newpage
+\subsection{What the current gives one oscillator}\label{sec:drive}
+
+\assumed\ For each signed momentum and polarization use an independent
+oscillator in its vacuum. In the interaction picture take a linear drive
+$f(t)a^\dagger+\overline{f(t)}a$ with
+\begin{equation}\label{eq:drive}
+ f(t)=\sqrt{\frac{g}{2K}}\,\ee^{\ii Kt}
+   e_\lambda^*\cdot\int\ee^{-\ii p\cdot x}j(t,x)\,\dd^3x .
+\end{equation}
+Here $1/\sqrt{2K}$ is the canonical oscillator coordinate factor, from
+$a=(KX+\ii P_X)/\sqrt{2K}$ for unit oscillator mass. The squared wave
+normalization $L^{-3}$ is included in $g$. Thus $g L^3$ is a squared
+coupling before box normalization.
+
+\assumed\ Set $g=d$ for the same unit charges. In terms of the
+coefficients above, the multiplier of $|J_\perp|^2/(2K)$ in the mean
+count per signed wave equals $K^2$ times the coefficient of
+$|\ee^{-\ii\theta}-1|^2$ in the static energy per opposite pair.
+
+For clarity, let $\alpha(t)=-\ii\int_0^t f(s)\dd s$. In the occupation
+basis the solution has components $c_\ell=B\alpha^\ell/\sqrt{\ell!}$.
+Substitution into
+$\ii\dot c_\ell=f\sqrt\ell\,c_{\ell-1}+\bar f\sqrt{\ell+1}\,c_{\ell+1}$
+gives $\ii\dot B=\bar f\alpha B$, $B(0)=1$, and
+$|B|^2=\ee^{-|\alpha|^2}$. The probabilities are Poisson with mean
+$|\alpha|^2$. This classical-current result is familiar from
+Glauber~\cite{glauber} and Bagrov et al.~\cite{bagrov}.
+
+Let $J(p)$ be the time integral of the vector in~\eqref{eq:drive},
+including the phase $\ee^{\ii Kt}$ but before polarization projection
+and normalization. With~\eqref{eq:pol} and, in the last equality,
+$g=d$ from the matching condition and $d$ from~\eqref{eq:match},
+\begin{equation}\label{eq:cell}
+ \EE N_m=\frac{g}{2K_m}|J_\perp(p_m)|^2
+        =\frac{\Delta^3}{4\pi^2 K_m}|J_\perp(p_m)|^2 .
+\end{equation}
+This weight multiplies a sum over polarizations. Both are already included.
+
+\newpage
+\subsection{Where the two calculations meet}
+
+The continuum calculation assigns the signed cell of volume $\Delta^3$
+the density in~\eqref{eq:response} evaluated at its center times its volume.
+Call this weight $W_m$. Equations~\eqref{eq:fold} and~\eqref{eq:match}
+give the two readings of the same coefficient,
+\[
+ W_m=\frac{\Delta^3}{4\pi^2K_m}=\frac{d}{2K_m},
+ \qquad \frac{2W_m}{K_m}=A_m .
+\]
+To see the second relation, insert $\Delta=2\pi/L$. The cell
+weight is $2\pi/(L^3K_m)$, so $2W_m/K_m$ is the Fourier coefficient
+$4\pi/(L^3K_m^2)$ of the potential fixed in Section~\ref{sec:static}.
+This compares the two static calculations after taking the continuum
+time limit and folding the resulting potential. It avoids integrating
+an undamped single oscillator over infinite time. The two time orders
+in~\eqref{eq:energy} and the two signs of momentum in the cosine pair
+are separate factors.
+
+For radiation, the normalized oscillator gives $g/(2K_m)$ instead.
+With $g=d$ this is precisely $W_m$. In Section~\ref{sec:static} frame
+invariance fixes the shape away from zero and the Coulomb law sets
+the scale. The box starts with the full Coulomb law. With the stated
+phase conventions the static weights agree by construction.
+
+\textbf{What a force measurement leaves free.} Allow a preferred frame.
+Use the same static energy and phases for charges at rest in that frame
+in two models. Set $g=d$ in one and $g=2d$ in the other. In both,
+charges at rest have $j=0$ and leave the transverse oscillators in
+their vacuum. For the same prescribed motion the second model doubles
+each nonzero mean in~\eqref{eq:cell}. There is no feedback to the source.
+A steady current, by contrast, enters~\eqref{eq:drive} even when it is
+time independent. We have fixed neither the response to such currents
+nor the interactions of charges at rest in other frames. This comparison
+does not impose Lorentz covariance on the two response rules.
+
+For one bright pair of opposite waves put
+$S=(|J_\perp(p)|^2+|J_\perp(-p)|^2)/(2K)>0$.
+Independence gives probability $P_0=\ee^{-gS}$ of no photons in the pair,
+so $g=-\log(P_0)/S$. One reading can fix a common scalar. It cannot
+fix arbitrary direction-dependent weights. An unknown factor in the
+measure and an inverse factor in the squared drive cancel in the mean.
+
+\newpage
+\section{An out-and-back pulse in laboratory units}\label{sec:source}
+
+Fix $\kappa>0$ by the static energy $\kappa QP/r$ in laboratory
+coordinates. Use time in seconds as the common coordinate. The conversions
+for charge, length, momentum and energy are
+\begin{equation}\label{eq:units}
+ q=Q\sqrt{\frac{\kappa}{\hbar c}},\qquad
+ L=\frac{L_{\rm lab}}{c},\qquad \mathbf P=\frac{\hbar p}{c},
+ \qquad E=\hbar K,\quad K=\omega .
+\end{equation}
+For example $\hbar q_1q_2/(r/c)=\kappa Q_1Q_2/r$. In a ball
+$K\le R$ the limiting number of modes per laboratory volume
+from~\eqref{eq:count} is $R^3/(3\pi^2c^3)$. Differentiation gives
+$\omega^2/(\pi^2c^3)$ per angular frequency or $8\pi f^2/c^3$ per
+hertz, since $\omega=2\pi f$. The same factor $2\pi$ converts any
+spectrum per angular frequency to one per hertz at the corresponding
+frequency.
+
+\given\ Prescribe a single excursion with $\Omega>0$ and $|V|<c$,
+\begin{equation}\label{eq:pulse}
+ T=\frac{2\pi}{\Omega},\qquad
+ z(t)=\frac V\Omega(1-\cos\Omega t),\qquad
+ \dot z(t)=V\sin\Omega t,\qquad 0\le t\le T .
+\end{equation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=2cm,>=Stealth]
+\draw[->] (-.045,0)--(1.085,0) node[right] {$t$};
+\draw[->] (0,-.07)--(0,1.26) node[above] {$z$};
+\draw[densely dotted] (0,1) node[left] {$2V/\Omega$} -- (.5,1)--(.5,0);
+\draw[very thick,domain=0:1,samples=101] plot (\x,{(1-cos(360*\x))/2});
+\foreach \a/\lab in {0/0,.5/{T/2},1/T}{
+ \draw (\a,.035)--(\a,-.035) node[below] {$\lab$};}
+\fill (0,0) circle (1.5pt) (.5,1) circle (1.5pt) (1,0) circle (1.5pt);
+\node[font=\small] at (.50,1.23) {Turnaround};
+\node[font=\small] at (.15,.68) {Out};
+\node[font=\small] at (.88,.68) {Back};
+\end{tikzpicture}
+\caption{\calc\ Position of the moving charge for $V>0$. The partner
+stays at $z=0$. Both charges are at rest at the start and the end.}
+\end{figure}
+
+Outside the interval put $z=0$. With $\hat z$ a unit vector along the
+axis, let $\delta_y$ denote a point mass at $y$. The charge and current are
+\[
+ \rho(t)=Q(\delta_{z(t)\hat z}-\delta_0),\qquad
+ j(t)=Q\dot z(t)\hat z\,\delta_{z(t)\hat z}.
+\]
+Against a smooth test function the continuity equation reduces to the
+integral of the time derivative of
+$Q[\varphi(t,z(t)\hat z)-\varphi(t,0)]$. The endpoint values vanish,
+so the prescribed source is conserved, including at the joins.
+The idealization specifies an external current. It does not assign a
+finite Coulomb self energy or a force law at coincident points.
+
+Let $\mu=\cos\theta=n\cdot\hat z$ and define the laboratory Fourier amplitude
+\begin{equation}\label{eq:fourier}
+ A(\omega,\mu)=\int_0^T Q\dot z(t)
+      \exp\!\left[\ii\omega\left(t-\frac{\mu z(t)}{c}\right)\right]\dd t .
+\end{equation}
+The time delay in this integral depends on the direction of observation.
+In the units of~\eqref{eq:cell},
+$J=\hat z\sqrt{\kappa/(\hbar c^3)}\,A$. A stationary partner contributes
+charge but no spatial current.
+
+\newpage
+\subsection{The photon spectrum}
+\begin{proposition}\label{prop:pulse}
+Use the transverse response of Section~\ref{sec:pol}, the static
+calibration~\eqref{eq:match} and independent normalized vacuum
+oscillators~\eqref{eq:drive} with $g=d$. For the prescribed
+pulse~\eqref{eq:pulse} the mean count per pulse duration, angular
+frequency and solid angle is
+\begin{equation}\label{eq:spectrum}
+ \boxed{\displaystyle
+ D(\omega,\theta)=\frac1T\frac{\dd^2\EE N}{\dd\omega\,\dd\Om}
+  =\frac{\kappa\omega(1-\mu^2)}{4\pi^2\hbar c^3 T}
+       |A(\omega,\mu)|^2,\qquad \omega>0.}
+\end{equation}
+For a bounded frequency and direction window with negligible boundary,
+the box counts in expectation converge to $T$ times the integral of $D$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:pol} multiplies the squared axial amplitude by
+$1-\mu^2$. Sum~\eqref{eq:cell} in the window.
+Away from zero the integrand is continuous before the window is applied.
+Since $\int_0^T\dot z\,\dd t=0$, subtracting one from the exponential
+gives $A=O(\omega)$ uniformly in angle near zero. Thus
+$|J_\perp|^2/K$ extends continuously by zero. The cell sums converge
+to the volume integral, and $\dd^3p=\omega^2\dd\omega\,\dd\Om$
+gives~\eqref{eq:spectrum}. The returning pulse is insensitive to a possible
+atom at zero.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round]
+\foreach \x/\lab in {0/Along the path,5/Oblique view,10/From the side}{
+ \begin{scope}[shift={(\x,0)}]
+  \node[font=\small] at (0,2.74) {\lab};
+  \draw[->,line width=1pt] (0,0)--(0,1.8) node[above left] {$j$};
+  \fill (0,0) circle (1.5pt);
+ \end{scope}}
+\draw[densely dashed,->] (.13,0)--(.13,2.24) node[right] {$n$};
+\node[font=\small] at (0,-.49) {$j_\perp=0$};
+\draw[densely dashed,->] (5,0)--(6.99,1.493) node[right] {$n$};
+\draw[gray] (5,1.8)--(5.864,.648);
+\draw[gray] (5.864,.648)--(5.728,.546)--(5.626,.682)--(5.762,.784);
+\draw[->,line width=1.6pt] (5,0)--(4.136,1.152) node[left] {$j_\perp$};
+\draw[densely dotted] (4.136,1.152)--(5,1.8);
+\node[font=\small] at (5,-.49) {$|j_\perp|=|j|\sin\theta$};
+\draw[densely dashed,->] (10,0)--(12.1,0) node[right] {$n$};
+\draw[->,line width=1.6pt] (10,0)--(10,1.8);
+\node[font=\small] at (10,-.49) {$j_\perp=j$};
+\end{tikzpicture}
+\caption{A sight line $n$ selects the part of the current perpendicular
+to it. The projection determines the angular zero. The time delay
+in~\eqref{eq:fourier} also changes the spectrum away from that zero.}
+\end{figure}
+
+On the axis $D=0$ at every frequency. Broadside, at $\omega=\Omega$,
+$A=\ii\pi QV/\Omega$ and
+\begin{equation}\label{eq:bright}
+ D_* = D(\Omega,\pi/2)=\frac{\kappa Q^2 V^2}{8\pi\hbar c^3}.
+\end{equation}
+A counter with nonzero opening angle integrates over nearby directions,
+even when centered on the axis. For $QV\ne0$ a sufficiently small window
+about the side view and $\omega=\Omega$ has positive mean count.
+
+\newpage
+\subsection{What a change of angle does to the count}
+
+One might expect the pattern at a given frequency to be exactly
+$\sin^2\theta$. That would follow if the time delay were neglected.
+For $QV\ne0$, put $\beta=V/c$, $s=\omega/\Omega$ and $x=\Omega t$.
+The full relative density is
+\begin{equation}\label{eq:ratio}
+ \frac{D}{D_*}=\frac{s(1-\mu^2)}{\pi^2}
+ \left|\int_0^{2\pi}\!\sin x\,
+       \ee^{\ii s[x-\beta\mu(1-\cos x)]}\dd x\right|^2 .
+\end{equation}
+A reversal of the sight line gives the same density for this pulse.
+Substituting $x\mapsto 2\pi-x$ conjugates the integral for the opposite
+direction up to a phase and a sign.
+
+\begin{table}[ht]
+\centering
+\caption{\calc\ Mean density relative to the broadside value
+at the pulse frequency. \given\ The peak speed is $V=3c/5$.
+Each column uses the same denominator $D_*$.}
+\label{tab:angles}
+\begin{tabular}{r rr}
+\toprule
+$\theta$ & $\omega/\Omega=1$ & $\omega/\Omega=3/2$\\
+\midrule
+$0^\circ$ & 0.000000 & 0.000000\\
+$30^\circ$ & 0.233592 & 0.117698\\
+$60^\circ$ & 0.733282 & 0.314300\\
+$90^\circ$ & 1.000000 & 0.389073\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For instance, at $30^\circ$ and $s=1$ the projection alone would
+give $1/4$. The delay reduces the result to the first nonzero entry
+of Table~\ref{tab:angles}. Bringing the observer to the side removes
+the delay, so the broadside reference itself is independent of this
+correction.
+
+\textbf{Numerical method.} The accompanying calculation integrates
+the real and imaginary parts and independently encloses the printed
+values. For the latter, drop the constant phase, expand
+$\exp(\ii s\beta\mu\cos x)$ through degree 26 and integrate the
+finite Fourier series term by term. The absolute error in the integral
+is at most $4|s\beta\mu|^{27}/27!$, since
+$\int_0^{2\pi}|\sin x|\dd x=4$. The calculation propagates this bound
+through the square before rounding. The numbers describe the specified
+trajectory. Changing its speed changes the table.
+
+A real detector also has efficiency and finite bandwidth. For an ideal
+counter the mean for one pulse is $T\int D\,\dd\omega\,\dd\Om$ over its
+window. For independent detection with known efficiency one weights the
+integrand by that efficiency. Even for a bright window the count in a
+single trial can be zero.
+
+\newpage
+\section{From photons to radiated power}\label{sec:power}
+
+The energy integral tests the normalization over all frequencies. For
+fixed $\mu$ put $u=t-\mu z(t)/c$ and
+$B(t)=1-\mu\dot z(t)/c\ge1-|\beta|>0$. The new time increases
+from zero to $T$. Define $h(u)=Q\dot z(t)/B(t)$ there and zero outside.
+Then $A=\int h(u)\ee^{\ii\omega u}\dd u$ and
+\[
+ h(0)=h(T)=0,\qquad h'(u)=Q\ddot z(t)/B(t)^3 \quad(0<u<T).
+\]
+The first two interior derivatives extend to finite one-sided values,
+uniformly in angle for fixed $|\beta|<1$. Two integrations by parts,
+retaining the endpoint terms on the second, give $A=O(\omega^{-2})$.
+Thus the large-$K$ integrands against $\dd^3p$ are $O(K^{-5})$ for
+number and $O(K^{-4})$ for energy. Both tails vanish also for the box sums
+as $L$ increases. Indeed for radii $R$ larger than the cell diameter,
+the total cell volume with centers between $R$ and $2R$ is $O(R^3)$
+by containment in a ball of radius $3R$. Summing these bounds over
+doubling radii proves uniform tail control. The low-frequency estimate
+in Proposition~\ref{prop:pulse} handles the origin.
+
+Since $h$ is real, Parseval's identity on the positive half-line gives
+\begin{equation}\label{eq:parseval}
+ \int_0^\infty\omega^2|A|^2\dd\omega
+ =\pi\int_{\RR}|h'(u)|^2\dd u
+ =\pi Q^2\int_0^T\frac{\ddot z(t)^2}{B(t)^5}\dd t .
+\end{equation}
+For $|y|<1$, substituting $w=1-\mu y$ and integrating powers of $w$
+(with $y=0$ by continuity) gives
+\[
+ \int_{-1}^1\frac{1-\mu^2}{(1-\mu y)^5}\dd\mu
+   =\frac{4}{3(1-y^2)^3}.
+\]
+Multiply~\eqref{eq:spectrum} by $\hbar\omega$, use~\eqref{eq:parseval}
+and integrate the azimuth. We obtain
+\begin{equation}\label{eq:lienard}
+ \overline P=\int\hbar\omega D\,\dd\omega\,\dd\Om
+ =\frac{2\kappa Q^2}{3c^3T}
+    \int_0^T\frac{\ddot z(t)^2}{(1-\dot z(t)^2/c^2)^3}\,\dd t .
+\end{equation}
+This is the average of the Liénard power for collinear velocity and
+acceleration~\cite[Chap.~14]{jackson}. The $2$ in this equation results
+from angular integration. An extra polarization factor in~\eqref{eq:cell}
+would spoil the comparison.
+
+\newpage
+For the trajectory~\eqref{eq:pulse}, take $x=\Omega t$ and substitute
+$w=\tan x$ on the first quadrant. With $b=1-\beta^2$,
+\[
+ \int_0^{\pi/2}\frac{\cos^2x}{(1-\beta^2\sin^2x)^3}\dd x
+ =\int_0^\infty\frac{1+w^2}{(1+b w^2)^3}\dd w
+ =\frac{\pi(3b+1)}{16b^{3/2}} .
+\]
+The last equality follows by setting $\sqrt b\,w=\tan y$ and
+integrating $\cos^4 y$ and $\sin^2 y\cos^2 y$. All four quadrants
+contribute equally. Hence
+\begin{equation}\label{eq:power}
+ \boxed{\displaystyle
+ \overline P=\frac{\kappa(QV\Omega)^2(4-3\beta^2)}
+                   {12c^3(1-\beta^2)^{3/2}} .}
+\end{equation}
+At low speed the leading term is
+$\kappa Q^2V^2\Omega^2/(3c^3)$, the cycle-averaged Larmor power.
+
+Recovering that power tests the factors in the calculation. The
+classical comparison uses a common charge already, so agreement cannot
+independently establish $g=d$.
+
+\section{What the two observers can decide}
+
+For opposite charges of magnitude $Q$ the first observer measures an
+attractive force of magnitude $F$ at separation $r$. The static law
+gives $\kappa Q^2=Fr^2$. With $g=d$, the second observer can use a force,
+a distance and the peak speed to predict a spectral density. At the
+side of the path and the pulse frequency $f=1/T$, the prediction
+per hertz from~\eqref{eq:bright} is
+\[
+  2\pi D_* = \frac{Fr^2}{\hbar c}\frac{\beta^2}{4}
+            =\frac{q^2\beta^2}{4}.
+\]
+\given\ Take $V=3c/5$ and $q^2=1$. \calc\ The mean density is
+$0.09$ photons per second per hertz per steradian. Increase both
+charge magnitudes by $\sqrt{2}$ at fixed motion. The force doubles and
+the density becomes $0.18$ in the same units. These examples use
+illustrative charges. The time unit here comes from dividing the
+mean for one pulse by its duration.
+
+The absolute value matters. An independent, constant multiplier in the
+radiation strength would preserve the doubling and every ratio in
+Table~\ref{tab:angles}. It would change the two numbers above. A useful
+photon test needs independent measurements of the motion, static strength,
+detector efficiency, angular acceptance and frequency response.
+A steady transverse current also probes the drive in~\eqref{eq:drive}.
+A photon count is one way to test the identification.
+
+\newpage
+\subsection{What the comparison assumes}
+
+The Coulomb law is exact in this model. The same coefficient is used
+for the static Fourier components and for radiation at nonzero frequency.
+A real system with scale-dependent interactions would require a separate
+account of how the long-distance charge relates to each response.
+The model omits charge form factors, vacuum corrections, recoil and
+radiation reaction. Its external agent supplies the prescribed motion.
+
+The change of variables, classical-current statistics and power law
+all have established precedents. Putting them together locates the
+extra premise. The phase rule fixes the static coefficient. The wave
+normalization and transverse projection determine how a given drive
+contributes to a count. The equality of the two coupling strengths is
+the physical link between these steps. Standard electromagnetism already
+uses one charge for both roles. There are stronger theoretical reasons
+for connecting them. In a perturbative theory of physical photon
+helicities, Lorentz invariance of the scattering matrix constrains the
+coupling to conserved currents and requires a direct Coulomb
+term~\cite{weinberg}. Covariance of the full interaction phase would
+already be a stronger premise for prescribed currents than the invariance
+of a measure assumed in Section~\ref{sec:static}.
+The spectrum uses Sections 5 and 6. No relation between $b$ and $g$
+is assumed. The open question here is whether
+more basic rules of the finite exchange description in Section 2 can
+force that identification when the charges themselves move dynamically.
+
+\textbf{Reproduction.} The
+\href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-static-charge-photon-emission}{\underline{calculation and source}}
+include the numerical enclosures for Table~\ref{tab:angles}, the
+absolute example and numerical comparisons for the power integral.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{fournais}
+S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof and
+T. Ø. Sørensen. \href{https://doi.org/10.1007/s00220-008-0664-5}{Analytic
+structure of many-body Coulombic wave functions}.
+\emph{Communications in Mathematical Physics} \textbf{289} (2009),
+291--310. \href{https://arxiv.org/abs/0806.1004}{arXiv:0806.1004}.
+\bibitem{glauber}
+R. J. Glauber. \href{https://doi.org/10.1103/PhysRev.84.395}{Some notes
+on multiple-boson processes}. \emph{Physical Review} \textbf{84} (1951), 395--400.
+\bibitem{bagrov}
+V. G. Bagrov, D. M. Gitman, A. A. Shishmarev and A. J. D. Farias Jr.
+\href{https://doi.org/10.1107/S1600577520005809}{Quantum states of an
+electromagnetic field interacting with a classical current and their
+applications to radiation problems}. \emph{Journal of Synchrotron
+Radiation} \textbf{27} (2020). \href{https://arxiv.org/abs/2003.10634}{arXiv:2003.10634}.
+\bibitem{jackson}
+J. D. Jackson. \emph{Classical Electrodynamics}, 3rd ed. Wiley (1998).
+\bibitem{weinberg}
+S. Weinberg. \href{https://doi.org/10.1103/PhysRev.138.B988}{Photons
+and gravitons in perturbation theory. Derivation of Maxwell's and
+Einstein's equations}. \emph{Physical Review} \textbf{138} (1965), B988.
+\end{thebibliography}
+\endgroup
+\end{document}

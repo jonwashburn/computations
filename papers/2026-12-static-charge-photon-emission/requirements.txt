@@ -1,0 +1,2 @@
+# CPython 3.10.12 is the reference runtime.
+# All imports are from its standard library. There are no third-party dependencies.
