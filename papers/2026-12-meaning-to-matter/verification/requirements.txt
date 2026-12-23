@@ -1,0 +1,2 @@
+# CPython == 3.10.12 (Linux x86-64), standard library only. No pip dependencies.
+# Optional PDF policy scan uses the external Poppler tools pdftotext and pdfinfo.

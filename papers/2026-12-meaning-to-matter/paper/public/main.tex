@@ -1,0 +1,633 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.13in,headheight=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,libertinus,microtype,booktabs,tikz}
+\usepackage{fancyhdr,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{sea}{HTML}{006C71}
+\definecolor{rust}{HTML}{A34122}
+\definecolor{pale}{HTML}{C9D6D9}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}FINITELY MANY PARTICIPANTS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Memory, operational meaning and mass}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\partline}[1]{\par\bigskip\noindent{\color{sea}\bfseries\sffamily #1}\par\smallskip}
+\newcommand{\calctag}{\textsf{\footnotesize[Calculated]}}
+\newcommand{\boundtag}{\textsf{\footnotesize[Model input / derived bound]}}
+\newcommand{\assumetag}{\textsf{\footnotesize[Assumed]}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\hypersetup{pdftitle={Passive physical memory, operational meaning and invariant mass in finite complex-exchange webs},pdfauthor={Jonathan Washburn}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries MATHEMATICAL PHYSICS \enspace / \enspace INFORMATION THEORY}\par
+\vspace{8pt}
+\noindent{\fontsize{21}{24}\selectfont\bfseries\color{ink}
+Passive physical memory,\\operational meaning and invariant mass\\
+in finite complex-exchange webs\par}
+\vspace{7pt}\noindent\rlap{\raisebox{5pt}[0pt][0pt]{\makebox[\linewidth]{\sffamily\small\color{ink}\textbf{Jonathan Washburn}\enspace\textperiodcentered\enspace Recognition Physics Research Institute, Austin, TX\hfill 23 December 2026}}}{\color{sea}\rule{\linewidth}{1.1pt}}\par
+\noindent\textbf{Abstract.}
+Which partner did a system meet first? We study a web of finitely many participants with continuously variable amplitudes. Under one discontinuous rule, a passive observer hearing ordered pairs and kinds can identify the first partner almost surely after every possible finite interruption. An arbitrarily close preparation with identical energy and momentum leaves no such trace. We give an exact criterion for passive recovery and prove that continuous encounter probabilities exclude this uniform guarantee. When interruptions are weighted by their probabilities, one continuous law separates observers with growing resources from every fixed reader of finite response rank. We then ask which differences an operation requires a signal to preserve. For a specified encoding of positive reciprocal corrections, the least error $D$ of a common correction and the total weight $W$ give joint invariant mass squared $D(2W+D)/4$. A trusted amplitude reference removes the necessity of positive signal mass. For a pair of null flows we derive a balance condition for bounded motion. An added spacelike transfer satisfies it, but supplies no local interaction. A separate interference zero neither triggers reversal nor ensures bounded motion.
+
+\section{What the total leaves out}
+Two systems can have exactly the same conserved quantities and give different answers to a question about their past. The comparison here uses the same quantity twice. A squared area determines how often a particular pair meets. The sum of those areas determines the mass of the entire system. We can therefore follow what moves between pairs while the sum stays fixed.
+
+We call a distinction \emph{operational} when it affects the possible reports or actions in a specified task. Two tasks will matter. A listener can wait for an encounter that reveals a difference. A recipient can also ask which correction to apply. The first task depends on the law of future encounters. The second requires a physical specification of how a correction is transmitted. We give examples where removing one observation or changing one calibration changes the answer.
+
+\subsection{A finite web}
+Let $H$ be a finite matrix with two complex columns. Its rows $h_i$ label the participants. Write $G=H^*H$ and use the conventions
+\[
+ E=(G_{00}+G_{11})/2,\qquad
+ \mathbf p=(\Re G_{01},\Im G_{01},(G_{00}-G_{11})/2).
+\]
+For rows $u,v$, put $F(u,v)=|u_0v_1-u_1v_0|^2$ and $F_{ij}=F(h_i,h_j)$. Expansion gives
+\begin{equation}\label{eq:total}
+ m^2:=E^2-|\mathbf p|^2=\det G=\sum_{i<j}F_{ij}.
+\end{equation}
+Indeed, in the determinant expansion the terms with equal row indices cancel and the two orders of each remaining pair give its squared area. We take $m\ge0$. This invariant also survives a common determinant-one complex change of the two columns, by congruence of $G$. Encounter dynamics below preserve $G$ itself.
+
+\noindent\boundtag\quad
+For $m^2>0$, select a distinct ordered pair $ij$ and kind $k$ with probability
+\begin{equation}\label{eq:law}
+ \frac{F_{ij}}{2m^2}\,p_k(F_{ij}).
+\end{equation}
+There are finitely many kinds. The nonnegative $p_k$ sum to one at every attainable area. Apply the fixed unitary $U_k$ to those two rows in that order. Each meeting also emits a sign, specified below. Its two alternatives give the same new $H$. Summing signs thus gives exactly~\eqref{eq:law}. Identity writing tables make the signs independent fair choices. Contact counts measure the number of meetings. No physical clock rate is assumed.
+
+\partline{PART I \quad What a passive listener can recover}
+\section{The first partner and a silent twin}
+\begin{proposition}
+One rule permits recovery of the first partner of participant zero after any possible finite continuation. Arbitrarily near the same initial state at identical $G$, the rule can leave all possible histories indistinguishable to a future listener.
+\end{proposition}
+\begin{proof}
+Use identity writings and rows $(1,0),(0,1),(0,1)$. The first partner $j$ is equally likely to be either of the other two participants. When $F_{ij}\ge1$, turn by
+\[
+ U=\frac15\begin{pmatrix}3&4i\\4i&3\end{pmatrix}.
+\]
+Otherwise do nothing. Here $i$ in the matrix is the imaginary unit. Both orders produce the same update. Write $a_n+ib_n=((3+4i)/5)^n$. After $n$ turns the rows at $0,j$ are $(a_n,ib_n),(ib_n,a_n)$, and the remaining row stays $(0,1)$. Indeed the three squared areas, starting with $0j$ and then the other pair containing zero, are $1,a_n^2,b_n^2$. For $n\ge1$ the integers $5^na_n,5^nb_n$ are congruent to $3,4$ modulo five. Multiplication by $3+4i$ preserves those residues. Thus neither coordinate vanishes, the last two areas are strictly below the threshold and only $0j$ can turn. This proves the assertion by induction.
+
+After the first turn the unordered probabilities in this order are
+\[ (\frac{1}{2}, \frac{9}{50}, \frac{8}{25}).\qquad\text{\calctag} \]
+The probability of seeing no turn in the next $k$ encounters is $2^{-k}$ at every allowed arrival. Waiting for a turn therefore identifies $j$ almost surely. It cannot reveal the order of that first pair, since the two orders leave the same state.
+
+Even each nonturning pair returns. For its area $u_n$ we have $u_n+u_{n+1}\ge 2/5$ by adding the two squared projections of a unit vector onto axes with scalar product $3/5$ (the eigenvalues of the sum of projectors are $1\pm3/5$). Immediate contact or a turn followed by contact has probability at least $u_n/2+u_{n+1}/4\ge1/10$. Missing any specified pair for $2k$ meetings has probability at most $(9/10)^k$.
+
+Replace the first column by $(\sqrt{1-2t^2},t,-t)^{\mathsf T}$ for $0<t<1/2$. Its norm and inner product with the second column are unchanged. The areas become $1-2t^2,1-2t^2,4t^2$. Every pair can meet and none can turn. With the same identity writings all continuations leave the entire state unchanged. Taking $t$ arbitrarily small proves the assertion.
+\end{proof}
+
+The successful preparation lies exactly at a discontinuity. The difference between two guarantees becomes crucial once that discontinuity is removed.
+
+\section{The test for a patient reader}
+\subsection{Observations and stopping}
+A separate nonzero finite matrix $C$ with one row per participant determines the signs. For each kind take a complex two-by-two table $M$ with determinant one. Divide $M$ and $\operatorname{adj}(M^*)$ by $\sqrt{\tr(M^*M)/2}$ and embed each on the ordered pair, acting identically off it. Call the results $L_+,L_-$. On sign $b$ update $C$ to $L_bC$ with conditional probability $\|K_b C\|_F^2/\|C\|_F^2$, where $K_b=L_b/\sqrt2$ on the entire space and $\|\cdot\|_F$ is the Frobenius norm. Both signs have positive probability by invertibility. Direct multiplication on the pair and its complement gives
+\begin{equation}\label{eq:both}
+ \sum_b K_b^*K_b=I,\qquad \sum_b K_b K_b^*=I.
+\end{equation}
+For instance, the two unscaled products on the pair sum to $\tr(M^*M)I$ in either order. The second identity matters even though the first already normalizes the probabilities.
+
+Fix two positive-probability histories from one preparation. For each, let $S_j$ be the set of states at its end and after every further finite continuation of positive conditional probability. For a reader hearing ordered pairs, kinds and signs use $(H,C)$. For a reader hearing pairs in order and kinds alone use $H$. Each list is countable, closed under supported steps, and the next state is determined by the state and the observed letter. A reader knows the candidates and law. It starts without the intervening observations, issues at most one permanent answer and cannot affect the future. Independent private randomness is permitted. An answer must be decided from a finite prefix when issued. Silence scores zero.
+
+\begin{theorem}[Patient reader]\label{th:patient}
+Write $P_x^n$ for the distribution of the next $n$ letters at $x$. Fix any $0<r<1$. For either alphabet the following are equivalent.
+\begin{enumerate}
+\item One reader has success at least $1/2+\eta$ for some $\eta>0$ at every state on both lists.
+\item For each $\epsilon>0$ one deterministic reader answers almost surely at every such state with error at most $\epsilon$.
+\item For each $j$ and each $x\in S_j$ some finite $n=n(x)$ satisfies
+\[
+ \inf_{Q\in\operatorname{conv}\{P_y^n:y\in S_{1-j}\}}
+ \TV(P_x^n,Q)>r,\qquad
+ \TV(P,Q)=\tfrac12\sum_w |P(w)-Q(w)|.
+\]
+The convex hull uses finite mixtures.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We first obtain a finite test for each target $x$, with success bounded above chance by the same positive amount at $x$ and on the entire opposite list. From the first condition, truncate the event of answering $j$ at a time when its probability at $x$ exceeds $1/2+\eta/2$. At every opposite state it is at most $1/2-\eta$. Averaging over private randomness assigns a number in $[0,1]$ to each word.
+
+Alternatively, from the third condition use finite-dimensional minimax on the closed convex hull and the cube of tests $0\le f(w)\le1$. Taking the closure preserves the infimum. Since $\max_f(P-Q)f=\TV(P,Q)$, some $f$ gives a gap exceeding $r$ against all opponents. If $P_x^n f=a$, mix $f$ equally with constant acceptance $1-a+r/2$. This constant lies in $[0,1]$ and gives margin at least $r/4$ on each side. In either construction approximate the acceptance probability assigned to each word by dyadics within half the margin. The direction of each ordered pair relative to a fixed ordering of participants supplies a fair bit conditional on every past, by~\eqref{eq:law}. Bits obtained after the tested word implement the rounding without private coins.
+
+Suppose the resulting uniform success bound is $p>1/2$. Repeat for three votes, updating the hypothesized target using every letter already seen. If a prefix is impossible there, use any target on that same list. Under an opponent the true state always stays on its list. Conditional success for each vote is therefore at least $p$ under either hypothesis. Backward induction for the increasing majority event bounds its probability below by $3p^2-2p^3$. Indeed at each vote the continuation bound with a correct vote is at least the one with an incorrect vote. Substituting $p$ for the conditional success can only lower the bound. Only finitely many prefixes occur in this finite tree. Iteration drives the bound to one because the gain is $p(1-p)(2p-1)$. A test with errors at most $\delta$ separates its target from opposite mixtures by at least $1-2\delta$. Padding to its maximum depth proves the third condition for every $r<1$.
+
+Finally enumerate both lists, revisiting every state infinitely often. At stage $k\ge1$ test one target per list with errors at most $\epsilon 2^{-k}$. Evaluate all stages from the beginning of the same observed stream, waiting until the needed prefixes are available. Answer on the first acceptance with a fixed tie rule. Wrong acceptances have total probability at most $\epsilon$ by the union bound. Silence implies failure at arbitrarily accurate stages targeting the actual state, hence has probability zero. This proves the second condition, which implies the first. No common deadline or computable enumeration of tests is asserted.
+\end{proof}
+
+\section{Why continuity defeats the uniform guarantee}
+\begin{theorem}\label{th:obstruction}
+If every $p_k$ is continuous on the real line, the first condition of Theorem~\ref{th:patient} fails for every two supported histories of the same preparation, even with signs and independent randomness.
+\end{theorem}
+\begin{proof}
+Work on the closure of the reachable $H$ matrices in the compact unitary orbit. At each limit the contact weights remain nonnegative and sum to one by continuity. Supported contacts map this closure into itself. To define effects even on zero-rate branches one can first use the same finite recursion on the full orbit and require the effect bounds only on the closure. A finite signed test has a continuous matrix effect $X(H)$ with $0\le X\le I$ and acceptance
+$\tr(C^*X(H)C)/\|C\|_F^2$.
+Induct backwards from scalar effects at the leaves. For each contact pull the two successor effects back by $K_b^*(\cdot)K_b$, sum over signs and average over contacts using~\eqref{eq:law}. This also covers zero-rate branches and randomized decisions.
+
+Fix the opposite list $S$. At each $H$ let $V_H$ be the span of the columns of all limit matrices of $C_n/\|C_n\|_F$ for $(H_n,C_n)\in S$ and $H_n\to H$. An empty span is zero. A positive contraction accepts these limits with certainty exactly when it fixes $V_H$. Its least possible squared Frobenius norm is $\dim V_H$, attained uniquely by the orthogonal projection $P_H$ onto that space. Indeed in a basis beginning in $V_H$ it must have an identity block there. The set of pairs $(H,C/\|C\|_F)$ after taking the closure is compact. In particular, the norm of $(I-P_H)C'/\|C'\|_F$ tends uniformly to zero on members of $S$ whose entries $H'$ approach $H$.
+
+Let $H'=UH$ be a supported contact, suppressing the pair embedding. The same contact and both signs remain possible nearby by continuity. Passing to limits shows $K_b V_H\subseteq V_{H'}$ for both signs. By invertibility the dimension cannot decrease. We explain why the reverse bound also holds, since rank alone need not be continuous at a return.
+
+For an effect $Y$ set $\Phi(Y)=\sum_b K_b^*YK_b$. Expanding squares with~\eqref{eq:both} gives
+\[
+ \|Y\|_F^2-\|\Phi(Y)\|_F^2
+ =\sum_b\|YK_b-K_b\Phi(Y)\|_F^2 .
+\]
+The same contact remains supported at every repetition since its own area is invariant. Some positive powers $U^{n_j}$ converge to $I$ by compactness, taking differences of two increasingly close powers. Every unit vector in $V_{H'}$ comes from a finite linear combination of columns of normalized limits. For each such limit matrix $Z$, propagate it through $n_j-1$ repetitions. Every normalized successor lies in the closed set at $U^{n_j}H$, by continuity for this fixed finite path. Hence the acceptance of $P_H$ on all those successors tends uniformly to one. Equivalently
+\[
+ \tr\bigl(Z^*\Phi^{n_j-1}(P_H)Z\bigr)\longrightarrow 1 .
+\]
+Here each contact is conditioned upon, and summing the writing probabilities uses only~\eqref{eq:both}. Any convergent subsequence of these pulled-back effects therefore limits to a contraction fixing $V_{H'}$. Its squared norm is at most $\dim V_H$. This proves equality of dimensions.
+
+Now $\Phi(P_{H'})$ fixes $V_H$ because every $K_b$ carries that space into $V_{H'}$. Minimality and contraction force $\Phi(P_{H'})=P_H$ and $P_{H'}K_b=K_bP_H$. At the first state on $S$ the projection fixes every column of its writing matrix $C$. Transport backwards to the common initial state, using injectivity, and then forwards down the other history. At its endpoint $x$ the projection fixes every column of $C(x)$ too.
+
+If a uniform reader existed, the amplification proof would give finite tests whose complements accept $S$ uniformly with probability tending to one and reject $x$ with probability tending to one. At the entries of $x$ take a convergent subsequence of the complementary effects. For each fixed test, continuity passes its uniform lower bound on $S$ to every normalized limit there. The limiting effect thus fixes $V_{H(x)}$ and must accept $x$ with certainty. This is a contradiction.
+\end{proof}
+
+\subsection{A correlation that survives every fixed delay}
+A guarantee at each state is stronger than a guarantee averaged over all histories of a given length. Use two nonparallel rows, the identity turn and $M=\operatorname{diag}(2,1/2)$. Start both rows of $C$ at $(1,0)$. Adjust the observed sign for order, calling the row with the larger multiplier the label. Each update is a permutation of the diagonal entries of $\sqrt{8/17}\,M$. The first label is fair.
+
+For every finite sequence its probability is the equal mixture of two product laws. In component $j$ the label is $j$ with probability $p$ and the order is an independent fair bit. To see this, multiply the diagonal updates along the sequence. The squared norm is a sum of two row contributions, and the successive conditional denominators cancel. The larger squared multiplier divided by two gives $p$. After observing a label the two mixture weights are $p,1-p$ in its favor. Integrating out any fixed number of intervening meetings leaves those weights unchanged. Thus the next label predicts the original with the following probability.
+\[ p=\frac{16}{17},\quad p^2+(1-p)^2=\frac{257}{289},\quad 2p(1-p)=\frac{32}{289}.\qquad\text{\calctag} \]
+Here the last term is the probability of disagreement. For a finite binary decision always answering and accepting label zero with probabilities $u,v$ in the two components, the mean success is $1/2+(2p-1)(u-v)/2$. It is strictly below $p$ since both laws assign positive probability to every finite word. Majority votes approach $p$ by the law of large numbers. Yet opposite labels in succession multiply the amounts by $(8/17)I$ in either order, so two different starts can reach identical states.
+
+\section{A phase that first appears on the third contact}
+Use the initial rows $(1,0),(0,1),(i/2,1/2)$, with $m^2=3/2$, and identity writings. At area $f$ the total probability of a turn is $\min(1,\max(0,2f-1))$. Split it equally between $A=U$ of the first example and
+$B=\operatorname{diag}((3+4i)/5,(3-4i)/5)$. Otherwise the contact is idle.
+Rows zero and one stay orthonormal, and row two stays fixed. Indeed the minors $u=\det(h_0,h_2)$ and $v=\det(h_1,h_2)$ have combined squared modulus $1/2$. Thus only the pair $01$ in either order can turn, and it always turns. Put
+\[
+ p=(x,y,z)=(2\Re(u\bar v),2\Im(u\bar v),|u|^2-|v|^2).
+\]
+The initial point is $(0,1/2,0)$ and $|p|=1/2$. Multiplication of the two minors by the turn matrices gives ordinary rotations. Write $c=-7/25$, $s=24/25$. Either order of $A$ takes $(y,z)$ to $(cy-sz,sy+cz)$. The turn $B^+$ on $01$ takes $(x,y)$ to $(cx-sy,sx+cy)$, and $B^-$ on $10$ inverts it. Each of the four directed turns has probability $1/6$. The idle letter $L=02$ has probability $(1/2+z)/6$, as does $20$. The remaining two idle orders each have probability $(1/2-z)/6$.
+
+\begin{proposition}\label{prop:three}
+Condition on either of the formations $B^+A$ and $B^-A$, taking $A$ on $01$. Their present row outer products agree up to a common unitary change of basis. All observations through two more encounters have the same law. A specified three-contact event has different probabilities.
+\end{proposition}
+\begin{proof}
+Each formation costs $1/36$ over signs, or $1/144$ for either prescribed sign at each step. Together they account for $1/18$ of starts. The rotations give
+\[ p_+=(-\frac{12}{25}, \frac{49}{1250}, -\frac{84}{625}),\quad p_-=(\frac{12}{25}, \frac{49}{1250}, -\frac{84}{625}).\qquad\text{\calctag} \]
+The first two rows are an orthonormal basis. In that basis the squared magnitudes of the two components of the third row are fixed by $|v|^2,|u|^2$. Independent phase choices on the basis vectors therefore align its outer product as well as the other two. All word probabilities of length two agree because $z$ and every one-step value of $z$ agree. Signs are fair. But the event $B^+ A L$, with the first two contacts ordered $01$, uses first $y'=sx+cy$ and then $z'=sy'+cz$. Its probability is $(1/2+z')/216$. Thus
+\[ \Pr_-(B^+AL)-\Pr_+(B^+AL)=\frac{757393}{168750000}-\frac{66193}{168750000}=\frac{64}{15625}.\qquad\text{\calctag} \]
+The difference includes both preliminary turns. Erasing the orientation of $B$ loses even this distinction. Reflecting $x$ and interchanging $B^+$ and $B^-$ preserves every transition weight and intertwines successors. The resulting equality on all finite cylinders extends to the full observed stream, also after any fixed number of missed encounters.
+\end{proof}
+
+\subsection{Two kinds of late reader}
+Fix the number $n$ of missed encounters independently of their outcomes. A delay selected from the hidden history could favor exceptional paths and lies outside this guarantee. Average over their actual probabilities, separately after each formation. A reader starts afresh. For a specified answer let $q(w)$ be the probability, over private randomness, that it has been announced by the end of the chronological word $w$. These probabilities lie in $[0,1]$, are nondecreasing on extension and sum to at most one over the two answers. Call the response rank finite when
+\[
+ \dim_{\R}\operatorname{span}\{v\mapsto q(wv)-q(w):w\text{ a finite word}\}<\infty
+\]
+on the available alphabet. Fixed finite classical registers with linear transitions and linear readout qualify, as do finite quantum registers with fixed updates $X\mapsto\sum_j M_j X M_j^*$ per letter and linear readout. Indeed each residual depends linearly on the state reached after $w$. All control memory must be included, and permanent valid announcements are required.
+
+\begin{theorem}\label{th:late}
+For each $\epsilon>0$ one passive reader hearing ordered contacts and kinds answers almost surely at each state attainable after either formation and succeeds with probability at least $1-\epsilon$ for each formation at every fixed delay $n$, averaged as above. In contrast, for any fixed passive reader with even one answer of finite response rank, including one hearing the signs, the upper limit of equal-prior success as $n\to\infty$ is at most $1/2$.
+\end{theorem}
+\begin{proof}
+We give the details of the distinction between rare histories and rare future words.
+
+\paragraph{The two sets of states are disjoint.}
+Omit idle steps and cancel adjacent inverse $B$ turns. Multiply a resulting point at reduced length $k$ by $2\cdot25^k$, obtaining integers $(X,Y,Z)$. Modulo five, $Y\ne0$, and the final letter of a nonempty reduced word is determined by
+\[
+ A:\ X=0,\ Z=3Y,\qquad B^+:\ Z=0,\ X=2Y,\qquad B^-:\ Z=0,\ X=3Y .
+\]
+For the induction, the initial numerator is $(0,1,0)$. An $A$ update gives $Y'=3Y+Z$ modulo five. This is nonzero whether $Z=0$ or $Z=3Y$. For $B^\pm$ the update gives $Y'=3Y\mp X$, which can vanish only after the excluded inverse. The other coordinates give the displayed marks directly. Hence the denominator of $2y$ determines $k$, and removing the last rotation reconstructs the word. The first $A$ protects its preceding $B$ from cancellation. No point is shared, and $y\ne0$ ensures all eight contact letters remain possible.
+
+\paragraph{Fixed windows lose the starting point.}
+Unobserved steps are independent choices of isometries $I,A,B^+,B^-$ with weights $1/3,1/3,1/6,1/6$. Let $K$ be the compact closure of the forward orbit of the initial point. In the compact orthogonal group, positive powers of any element approach the identity along a subsequence. Consequently the closure of the generated semigroup contains inverses and is a group. Its orbit is $K$. For any neighborhood of the initial point, each point in $K$ can therefore be sent into it by a forward word. By continuity and a finite subcover there is a common length $L\ge1$ after padding with idles, and a probability at least $\alpha=6^{-L}$ of landing there from every start.
+
+Write $P$ for the averaging operator. For any continuous $f$ on $K$, every $P^n f$ has the same modulus of continuity bound as $f$ by isometry. Choose the neighborhood so their oscillations inside it are at most $\delta$. Comparing two starts, split off mass $\alpha$ in the neighborhood from each distribution after $L$ steps. Then
+\[
+ \operatorname{osc}(P^{n+L} f)
+ \le (1-\alpha)\operatorname{osc}(P^n f)+\alpha\delta .
+\]
+Iteration and arbitrary $\delta$ give vanishing oscillation. Finite word probabilities are continuous functions of the starting point. Every fixed window thus converges in total variation between starts, meaning the distance tends to zero.
+
+\paragraph{Small neighborhoods become unlikely.}
+For any $\eta>0$ take more than $2/\eta$ distinct powers of $A$ applied to the initial point. They are distinct by the word calculation. Choose a ball diameter below their minimum separation. For a continuous tent function between zero and one supported in such a ball and equal to one on a smaller concentric ball, the sum of its values on the points after a common word is at most one. Averaging, then using vanishing oscillation, bounds the probability of the smaller ball by $\eta$ at all sufficiently late times, uniformly in the start. This also works at either pole $z=\pm1/2$. At a given attainable target the finitely many earlier opposing distributions miss it by disjointness and have finite support. Shrinking its ball makes the same estimate valid at every opposing delay.
+
+\paragraph{An unrestricted schedule.}
+The probabilities of $L,AL,B^+AL$ (directed turns on $01$) are affine functions with independent linear parts, recovering $z,y,x$ successively. For any target $p$, express $p\cdot q$ as a constant plus a linear combination of the three probabilities evaluated at $q$. Replace negative coefficients by positive ones on complements and normalize by the sum of absolute coefficients. The resulting randomized test has a positive gap at $p$ against all points outside a prescribed ball, since $p\cdot(p-q)=|p-q|^2/2$. The coefficients are uniformly bounded for $p$ on the sphere. Center and round the tests as in Theorem~\ref{th:patient}. Updating the candidate after each observed letter preserves the distance from any rival. Thus the same conditional amplification gives arbitrarily small errors for this fixed ball. Choose both the opposing ball probability and the error outside it below half the stage budget. The enumeration in Theorem~\ref{th:patient} now bounds the wrong-answer probability at every fixed delay. At each attainable state the target tests still force almost sure termination. This existence argument permits an infinite schedule of tests on exact states. Finitely many participants allow infinitely many such states.
+
+\paragraph{Why a fixed register cannot wait its way out.}
+For every available letter its probability is bounded away from zero except near the two poles. The preceding small-ball argument supplies, for any tolerance, a positive floor outside an exceptional set of smaller probability at every sufficiently late arrival. The signs simply halve a letter probability. The same assertion holds for every fixed word. Indeed if a first letter has probability at least $a>0$ and the tail at its successor is below its floor, the next delayed distribution sees that bad tail with at least $a$ times the probability of those starts. First allocate half the tolerance to first-letter failures, then use $a$ times the remaining tolerance for the tail and multiply the floors. Induction and a finite union give a common floor $b>0$ for any finite collection of words outside probability $\eta$ at all sufficiently late times.
+
+For the finite-rank answer let $f_w(v)=q(wv)-q(w)$. On their finite-dimensional span finitely many evaluations separate points, since all evaluations together do. Every member is bounded, so equivalence of norms gives words $v_i$ and $C_0\ge1$ with
+\[
+ \sup_v f_w(v)\le C_0\max_i f_w(v_i).
+\]
+Zero rank is immediate. Take a block of length at least one and at least the maximum of these word lengths. At a good state the best such word occurs as a prefix with probability at least $b$. By monotonicity the expected increase over the block is at least $c=b/C_0$ times the expected increase still possible before the eventual limit. The latter is bounded by $\sup_v f_w(v)$ for each prefix and state. This comparison averages private randomness without conditioning on silence.
+
+Let $e_j$ be the expected eventual announcement probability minus the probability through $j$ blocks. Passivity makes the physical marginal after each block the distribution at a later delay, even when it is correlated with the observed prefix. Since the remaining increase is at most one, $e_{j+1}\le(1-c)e_j+c\eta$, whence $e_j\le(1-c)^j+\eta$. First make $\eta$ small, then fix sufficiently many blocks. The finite-window comparison now makes the two eventual probabilities arbitrarily close at late delays. Exclusivity bounds the sum of the two correct probabilities by one plus this difference in absolute value. This proves the upper limit. Always naming one formation attains one half with equal priors.
+\end{proof}
+\paragraph{How long must the reader listen?}
+Let $d_T(n)$ denote the total variation distance between the two laws of the next $T$ letters after $n$ missed encounters. Suppose a reader succeeds under each formation with probability at least $1-\epsilon$, with $\epsilon<1/2$. At either formation $j$, a wrong announcement has probability at most $\epsilon$. A correct announcement by $T$ has probability at most $\epsilon+d_T(n)$, by comparison with that very announcement under the opposite formation. Thus for the number $\tau$ of observations until an answer,
+\[
+ \Pr_{j,n}(\tau\le T)\le2\epsilon+d_T(n),\qquad
+ \mathbb E_{j,n}\min(\tau,T)\ge T(1-2\epsilon-d_T(n)).
+\]
+For each fixed $T$ the distance tends to zero. Taking $T$ arbitrarily large shows that the mean waiting time tends to infinity with delay. For any \emph{finite} set of delays, almost sure termination of the constructed reader lets us truncate its tree at a common finite depth with arbitrarily small loss of success. The truncated tree itself is a finite register, with a state for each prefix through that depth. The argument supplies no practical depth estimate.
+\begin{center}\begin{tikzpicture}[font=\footnotesize\sffamily]
+\draw[ink] (0,0) -- (12,0);
+\draw[pale] (0.00000000,0.00000000) -- (12.00000000,0.00000000);
+\node[left,ink] at (0.00000000,0.00000000) {0};
+\draw[pale] (0.00000000,0.60000000) -- (12.00000000,0.60000000);
+\node[left,ink] at (0.00000000,0.60000000) {1};
+\draw[pale] (0.00000000,1.20000000) -- (12.00000000,1.20000000);
+\node[left,ink] at (0.00000000,1.20000000) {2};
+\draw[pale] (0.00000000,1.80000000) -- (12.00000000,1.80000000);
+\node[left,ink] at (0.00000000,1.80000000) {3};
+\draw[pale] (0.00000000,2.40000000) -- (12.00000000,2.40000000);
+\node[left,ink] at (0.00000000,2.40000000) {4};
+\draw[pale] (0.00000000,3.00000000) -- (12.00000000,3.00000000);
+\node[left,ink] at (0.00000000,3.00000000) {5};
+\node[below,ink] at (0.00000000,0.00000000) {0};
+\node[below,ink] at (2.00000000,0.00000000) {4};
+\node[below,ink] at (4.00000000,0.00000000) {8};
+\node[below,ink] at (6.00000000,0.00000000) {12};
+\node[below,ink] at (8.00000000,0.00000000) {16};
+\node[below,ink] at (10.00000000,0.00000000) {20};
+\node[below,ink] at (12.00000000,0.00000000) {24};
+\draw[sea,line width=1.15pt] plot coordinates {(0.00000000,2.45760000)
+(0.50000000,1.40902400)
+(1.00000000,0.80784043)
+(1.50000000,0.46316184)
+(2.00000000,0.26554612)
+(2.50000000,0.15224644)
+(3.00000000,0.08728796)
+(3.50000000,0.05004510)
+(4.00000000,0.02869252)
+(4.50000000,0.01645038)
+(5.00000000,0.00943155)
+(5.50000000,0.00540742)
+(6.00000000,0.00310026)
+(6.50000000,0.00177748)
+(7.00000000,0.00101909)
+(7.50000000,0.00058428)
+(8.00000000,0.00033499)
+(8.50000000,0.00019206)
+(9.00000000,0.00011011)
+(9.50000000,0.00006313)
+(10.00000000,0.00003620)
+(10.50000000,0.00002075)
+(11.00000000,0.00001190)
+(11.50000000,0.00000682)
+(12.00000000,0.00000391)};
+\fill[rust] (0.00000000,2.45760000) circle (1.6pt);
+\fill[rust] (1.00000000,0.80784043) circle (1.6pt);
+\fill[rust] (2.00000000,0.26554612) circle (1.6pt);
+\fill[rust] (3.00000000,0.08728796) circle (1.6pt);
+\fill[rust] (4.00000000,0.02869252) circle (1.6pt);
+\fill[rust] (5.00000000,0.00943155) circle (1.6pt);
+\fill[rust] (6.00000000,0.00310026) circle (1.6pt);
+\fill[rust] (7.00000000,0.00101909) circle (1.6pt);
+\fill[rust] (8.00000000,0.00033499) circle (1.6pt);
+\fill[rust] (9.00000000,0.00011011) circle (1.6pt);
+\fill[rust] (10.00000000,0.00003620) circle (1.6pt);
+\fill[rust] (11.00000000,0.00001190) circle (1.6pt);
+\fill[rust] (12.00000000,0.00000391) circle (1.6pt);
+\node[below,ink] at (6,-0.43) {Missed encounters};
+\end{tikzpicture}
+\par\small\calctag\quad Difference in probabilities of $B^+AL$, multiplied by $1000$. Points use the exact mean rotation at each delay since the event probability is affine. The difference of the two initial points lies along the $x$-axis, which the mean step scales by $(2+c)/3$. Hence $\Delta_n=\frac{64}{15625}\left(\frac{43}{75}\right)^n$. This is one fixed observation window. The theorem supplies no common decay rate across registers.
+\end{center}
+\noindent\textsf{\footnotesize[Estimated]}\quad At delay $24$ this contrast is about $6.52\times 10^{-9}$. With event probabilities $u,v$ and $N$ independent trials of each formation, the variance of the frequency difference is $[u(1-u)+v(1-v)]/N$. Equating one standard deviation to the contrast gives about $1.09\times10^{14}$ trials per formation. This illustrates sampling cost alone. It sets no detection power and allows no systematic error.
+\par
+A register selected for a prescribed delay or an external counter can evade the fixed-rank restriction. An active probe that changes encounters also changes the physical marginal used in the block estimate. Its performance is outside the theorem. In particular, hearing just one participant can be consequential. A listener hearing only the partners of participant zero loses the orientation of $B$ and hence the entire contrast between the two formations.
+
+\clearpage
+\partline{PART II \quad From operational meaning to invariant mass}
+\section{Which part of a history must a description preserve?}
+The listener in Part I tried to distinguish two origins using a particular stream of observations. We now specify what a recipient needs to do and ask which origins may share a description. A second step will be needed to turn that requirement into a statement about mass.
+
+For each origin $x$ and question $t$, let $C_x(t)$ be the set of faithful answers or actions. Here the symbol $C_x$ denotes a response profile. The task is to recover the entire profile, including the exclusion of any inadmissible answer. Choosing a single allowed act may require less information.
+
+\begin{proposition}[Minimum content]
+Suppose every origin can leave at least one receipt, including a missing delivery as a receipt if possible. A decoder from receipts exists exactly when every two origins sharing a receipt have equal profiles. The coarsest faithful deterministic description is $x\mapsto C_x$, unique up to renaming its used values.
+\end{proposition}
+\begin{proof}
+The decoder must give a single judgment on each proposed answer to each question at a given receipt. Conversely the common profile of origins compatible with a receipt supplies all judgments. Any faithful description therefore determines the profile, which is itself faithful. Two coarsest descriptions determine each other on their images and so differ by a bijection. This establishes logical sufficiency. It supplies no apparatus for reading a receipt.
+\end{proof}
+
+\subsection{Two afternoons}
+Consider two accounts of an afternoon with the same final positions. In one, two participants spent the afternoon together. In the other, one waited alone. An endpoint question can give the same answer in both accounts. A question about the sequence of encounters can distinguish them. We specify exactly how much sequence information survives a change of convention when fragments must compose.
+
+Take finite lists of events. Each event records an ordered pair of distinct participants, a two-row unitary operation and a binary label called voluntary status. This label is part of the supplied data. We infer nothing about its origin. A retelling permits swaps of adjacent events with disjoint participants and a single choice of unit complex phases on the participants. The latter conjugates each operation by the corresponding diagonal pair of phases. It preserves order of the two participants and the status. A shared clock here means that a participant uses the same phase convention throughout the entire concatenation.
+
+\begin{theorem}[Order in context]
+Two fragments $h,g$ admit a retelling in every common prefix and suffix if and only if the list of events incident to each participant agrees literally, in order, with all event data. These local lists are a minimum description for this task.
+\end{theorem}
+\begin{proof}
+Use prefix $h$ and empty suffix. A retelling of $hh$ as $hg$ applies identical phases to both copies. Swaps leave all incident lists unchanged. For each participant the first transformed copy must agree with its original list by equality of the prefixes of that length. The second transformed copy is identical to the first, so the list in $g$ must equal that in $h$.
+
+Conversely, take the first event of $h$. In $g$ its first occurrence on either participant must be the same event, since it heads both lists. Every event before it is disjoint from it. Swap it to the front, remove this common first event and repeat. Empty local lists require an empty fragment. These swaps work in every context, with identity phases. Necessity and sufficiency give the minimum by taking the questions to be retellability against every comparison list in every context. Retelling is an equivalence relation since common phase changes commute with swaps.
+\end{proof}
+The use of a coherent copy as prefix matters. The theorem ranges over all list contexts. It gives no assurance that an observer can prepare that prefix or recover a lost history.
+
+\section{The cost of a single correction}
+A positive comparison $(l,r)$ calls for the operation $(u,v)\mapsto(u/q,vq)$ on positive reciprocal bonds, where $q=l/r$. On $(q,1/q)$ this restores balance. The ratio suffices to reenact the operation, and acting on $(1,1)$ recovers it from the second output. Thus the ratio is the minimum content for this particular task. It need not specify who acted.
+
+\noindent\assumetag\quad
+For a finite nonempty family choose weights $w_i=l_i r_i$ and comparison cost $J(z)=(z+z^{-1})/2-1$. Encode each comparison by the real row
+\begin{equation}\label{eq:cal}
+ h_i=\big((l_i+r_i)/2,(l_i-r_i)/2\big).
+\end{equation}
+The cost, weights and encoding are three calibration choices. Faithful reenactment alone selects none of them. With the comparisons fixed, multiplying every signal row by $\lambda\ne0$ preserves all rays and instructions while multiplying $m$ by $|\lambda|^2$. Thus a requirement for distinct rays gives no universal positive lower bound on mass.
+
+\begin{theorem}[Common error and joint mass]\label{th:mass}
+Let $A=\sum_i l_i^2$, $B=\sum_i r_i^2$, $W=\sum_i w_i$. Let $D$ be the least total cost of applying one correction $s>0$ to all comparisons. Under the stated calibration
+\begin{equation}\label{eq:mass}
+\boxed{\displaystyle m^2=\frac{AB-W^2}{4}=\frac{D(2W+D)}4
+=\frac14\sum_{i,j} w_iw_j J(q_i/q_j).}
+\end{equation}
+The mass vanishes exactly when all corrections agree.
+\end{theorem}
+\begin{proof}
+For each comparison $w_i J(q_i/s)=(l_i-sr_i)^2/(2s)$. Summation gives
+\[
+ \sum_i w_i J(q_i/s)=\sqrt{AB}-W+\frac{(\sqrt A-s\sqrt B)^2}{2s}.
+\]
+Hence the minimizer is uniquely $\sqrt{A/B}$ and $D=\sqrt{AB}-W$. The sum of squares vanishes precisely when every $q_i=s$. The determinant of two encoded rows is $(r_i l_j-l_i r_j)/2$. Squaring and summing over unordered pairs gives $(AB-W^2)/4$ by expansion. Each ordered term $w_iw_jJ(q_i/q_j)$ is half the squared numerator. Now apply~\eqref{eq:total} and substitute $W+D=\sqrt{AB}$.
+\end{proof}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Comparisons & Rows & $E$ & Best $s$ & $W$ & $D$ & $m$ \\
+\midrule
+$(1, 3), (1, 3)$ & $(2, -1), (2, -1)$ & $5$ & $1/3$ & $6$ & $0$ & $0$ \\
+$(1, 3), (3, 1)$ & $(2, -1), (2, 1)$ & $5$ & $1$ & $6$ & $4$ & $4$ \\
+\bottomrule\end{tabular}
+\par\smallskip\calctag\quad Energy and joint mass for equal and opposed corrections.
+\end{center}
+Each signal by itself has zero mass. The two rows of the table have the same energy and different momenta. For $D>0$, equation~\eqref{eq:mass} gives $D=m$ exactly when $3D=2W$, as in the second row. Rescaling all comparisons by $t>0$ multiplies $D,W,m$ alike by $t^2$.
+
+\subsection{What a receiver can infer}
+Suppose the receiver must infer an instruction from a nonzero complex row after multiplication by an arbitrary unknown nonzero complex number. The possible receipts of a signal are exactly its nonzero multiples. Thus distinct instructions must have different rays, which gives positive pair mass by~\eqref{eq:total}. This is also sufficient for logical recovery if no ray carries conflicting instructions. To infer different instructions from positive mass one needs the additional requirement that equivalent instructions always use the same ray.
+
+An encounter instrument gives a related statistical reading. Add a signal from~\eqref{eq:cal} to the two references $(1,-1),(1,1)$. Its two squared areas with the references are $l^2,r^2$, up to the same positive factor from unknown gain. By~\eqref{eq:law} the ratio of the respective first-contact probabilities is $q^2$, summing both orders, all kinds and both signs. The ratio survives a common gain on a preparation. We require fixed preparation statistics across trials. An internal meeting between the references has positive probability for every instruction. One such outcome cannot tell them apart.
+
+With trusted absolute strength send $(q,0)$ to the two unit axes. An exact amplitude receipt then gives $q$ directly. If only contacts are observable, the probability that the signal misses the first meeting is $1/(1+q^2)$, which determines positive $q$. All these signals together have zero mass. The reference itself has positive mass. This second inference identifies $q$ from an exact probability law. Every finite hit and miss string across independent fresh trials has positive probability for every $q>0$. Such data permit estimation with sampling uncertainty and cannot decode the instruction exactly. The distinction between an amplitude receipt, a probability law and sampled outcomes also applies to the unknown-gain example.
+
+\subsection{Four probes for the total}
+\begin{proposition}
+For $m^2>0$, the four exact first-contact hit probabilities, each for the same web augmented by one specified calibrated row, determine $G$.
+\end{proposition}
+\begin{proof}
+The odds of a hit by the added row $v$ versus an internal meeting are $\sum_i F(v,h_i)/m^2$. For $v=(1,0),(0,1),(1,1),(1,i)$ respectively the four numerators are
+\[
+ G_{11},\quad G_{00},\quad \tr G-2\Re G_{01},\quad \tr G-2\Im G_{01}.
+\]
+These follow by expanding each squared determinant. From the odds one therefore reads the Hermitian matrix $G/m^2$ by linear inversion. Its determinant is $1/m^2$, so dividing by that determinant recovers $G$.
+\end{proof}
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Web & Odds in probe order & $(G_{00},G_{11},\Re G_{01},\Im G_{01})$ & $m^2$ \\
+\midrule
+$\text{Opposed}$ & $(\frac{1}{8}, \frac{1}{2}, \frac{5}{8}, \frac{5}{8})$ & $(8, 2, 0, 0)$ & $16$ \\
+$\text{Phase}$ & $(\frac{5}{6}, \frac{5}{6}, \frac{5}{3}, 2)$ & $(\frac{5}{4}, \frac{5}{4}, 0, -\frac{1}{4})$ & $3/2$ \\
+\bottomrule\end{tabular}
+\par\smallskip\calctag\quad Opposed corrections and the initial three-row phase example.
+\end{center}
+Estimating the probabilities requires four ensembles of repeated preparations, identical before the probe rows are added. The total does not determine the incident lists or even which pair contributed most to it. Inversion also becomes sensitive to errors when the determinant of the inferred matrix is small.
+
+\section{Writing a local difference in an encounter}
+Take $a=(2,-1)$ and $b=(2,1)$ from the comparison example. Start with $(a,b,a)$ and follow the pair $02$. At every contact choose with equal probabilities between
+\[
+ U=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix},
+ \qquad V=U^{-1}.
+\]
+Conjugation by $\operatorname{diag}(1,-1)$ interchanges the operations. Once there is a common first $U$, the choice between repeating and undoing it changes what happens next.
+
+The two nonzero initial squared areas are both $16$, giving $m^2=32$ throughout. A directed $01$ meeting has probability $1/4$, unchanged on its immediate repetition. Sum over all writings. Two successive $01$ meetings with specified kinds each cost a factor $1/8$. Since $U^2(a,b)^{\mathsf T}=(b,-a)^{\mathsf T}$ and $VU=I$, the two paths give the following local totals.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Kinds & Path probability & Rows at $0,2$ & Local $m$ & Next pair $02$ \\
+\midrule
+$UU$ & $1/64$ & $(2, 1), (2, -1)$ & $4$ & $1/2$ \\
+$UV$ & $1/64$ & $(2, -1), (2, -1)$ & $0$ & $0$ \\
+\bottomrule\end{tabular}
+\par\smallskip\calctag\quad Two specified paths and the conditional probability of contact.
+\end{center}
+Here the last column sums both directions of the next contact given the path. The unused paths remain in the probability law. Local mass can change while the total stays fixed.
+
+In a separate law always use $U$. The first encounter must involve the middle participant and one of the others. At the affected outside site the new row contains $b$ with coefficient of modulus $1/\sqrt2$. The other outside site still has $a$, so their squared area becomes $8$ in every case. The particular path $01$ then $10$ implements a turn and its inverse with probability $1/16$, restoring all three rows.
+
+\section{What a lasting pair would require}
+Use units with propagation speed and the phase scale set to one. Write $p,q$ for the individual energy-momentum four-vectors of two independent rows, and use the scalar product of signature $(+,-,-,-)$. By~\eqref{eq:total} each vector is null. For $P=p+q$ and $K=p-q$,
+\[
+ P^2=m^2>0,\qquad P\cdot K=0,\qquad K^2=-m^2.
+\]
+A nonzero impulse along $K$ taking $p$ to another null flow must send it to $q$, since $(p-\lambda K)^2=\lambda(1-\lambda)m^2$. A full row swap implements the interchange. On the isolated pair with that sole kind and identical starting writing data, the ordered contacts are fair and the sign law given the past depends only on the writing data. No passive contact and sign stream distinguishes one positive mass from another in this example.
+
+\begin{theorem}[Boundary balance]\label{th:balance}
+Take a finite directed graph with vertex positions $x_v$ and edge flows $f_e$ in spacetime. Put $b_v$ equal to incoming minus outgoing flow, zero at internal vertices. Divide the boundary into early and late vertices. Write their positions as $d_v$ and $TP+d_v$ respectively, with $\sum_{\rm late}b_v=P$. Then
+\[
+ \sum_{e:u\to v} f_e\cdot(x_v-x_u)=T m^2+\sum_{\rm boundary} b_v\cdot d_v.
+\]
+For fixed positive $m$, uniformly bounded offsets and uniformly bounded total boundary traffic, graphs with every displacement parallel to its null flow cannot realize arbitrarily large $T$.
+\end{theorem}
+\begin{proof}
+Group endpoints in the sum. The coefficient at each vertex is $b_v$. Substitution gives the identity. In a fixed frame the absolute remainder is bounded by $\max_v\|d_v\|_2\sum_v\|b_v\|_2$ on the boundary, using Euclidean norms. Each parallel null term is zero. A bounded remainder cannot cancel the growing term.
+\end{proof}
+For the comparisons the leading term is exactly $TD(2W+D)/4$. The boundedness assumptions concern a family of graphs and apply even if the number of internal exchanges grows.
+
+\subsection{Accounting for an impulse}
+Start the flows $p,q$ at $-rK,+rK$ with $r\ge0$. End them at $(r+s)P+sK$ and $(r+s)P-sK$ with $s>0$. Their displacements are $2(r+s)p$ and $2(r+s)q$. Send $K$ from the first endpoint to the second. Then $p-K=q$ and $q+K=p$, so the next flight can begin with the flows reversed. The added edge contributes $K\cdot(-2sK)=2sm^2$. In the boundary formula the leading term is $(r+s)m^2$ and the offset term is $(s-r)m^2$ using the outgoing reversed flows as late boundary deliveries. The numbers balance. The transfer is spacelike, simultaneous in the center frame. This accounting leaves the mechanism of transmission open.
+
+\subsection{A coherent probe of the separation}
+\noindent\assumetag\quad
+Use a separate three-site experiment. A basis state specifies the location of one row with flow $q$ among two identical rows with flow $p$. For a directed contact $ij$ multiply the amplitudes at those two sites by $1/2$, set the other to zero, then apply $(I+iS_{ij})/\sqrt2$ where $S_{ij}$ interchanges the two sites. The squared norm ratio gives the contact probability. The mixer is unitary since $S_{ij}$ is a self-adjoint involution. Four directed pairs include each site, so these probabilities sum to one. With a definite location these are the contact weights of the three rows. Coherent mixing is an additional prescription.
+
+Give the first site a displacement $2sK$ relative to the second. Weight each configuration by the phase from pairing this displacement with the flow at the first site. Starting with amplitudes proportional to $(1,-i,0)$ gives
+\[
+ (e^{i\alpha},-i e^{i\beta},0),\qquad
+ \alpha-\beta=2sK\cdot(q-p)=2sm^2 .
+\]
+The first directed encounter $01$ has probability $1/4$. After it the first component is $(e^{i\alpha}+e^{i\beta})/(2\sqrt2)$ and the total squared norm is $1/2$ in this unnormalized convention. Applying the next mask gives
+\begin{equation}\label{eq:wave}
+ R(s)=\Pr(02\mid01)=\frac{1+\cos(2sm^2)}8,\qquad
+ \Pr(01\text{ then }02)=R(s)/4 .
+\end{equation}
+Independent writing alternatives are summed. Here $m$ is the mass of the original pair.
+
+\begin{proposition}[Dark turns]
+The first zero at positive $s$ is $a=\pi/(2m^2)$. If every flight reverses at this first zero, the center-frame radius at a turn is $\pi/(2m)$ and both the diameter and elapsed center time between consecutive such turns are $\pi/m$. Requiring only a zero at each turn permits unbounded turning radii.
+\end{proposition}
+\begin{proof}
+Here bounded motion means a uniform bound on center-frame radius over the entire sequence of flights. The zeros are the odd positive multiples of $a$ for $s\ge0$. In the center frame $P=(m,\mathbf0)$ and $K$ is spatial of length $m$. The endpoint radius is $sm$ and flight time is $(r+s)m$. Straight paths interpolate between the endpoints. Taking $r=s=a$ after the first flight proves boundedness and unbounded elapsed time. Alternatively set $s=a+2r$ at every turn. From $r=0$ the $n$th return has $s=(2^n-1)a$ for $n\ge1$, always dark and unbounded. Each flight still crosses the center. The separation repeatedly returns to zero.
+\end{proof}
+\begin{center}\begin{tikzpicture}[font=\footnotesize\sffamily]
+\draw[ink] (0,0) -- (12,0);
+\draw[pale] (0.00000000,0.00000000) -- (12.00000000,0.00000000);
+\node[left,ink] at (0.00000000,0.00000000) {0};
+\draw[pale] (0.00000000,1.50000000) -- (12.00000000,1.50000000);
+\node[left,ink] at (0.00000000,1.50000000) {1/8};
+\draw[pale] (0.00000000,3.00000000) -- (12.00000000,3.00000000);
+\node[left,ink] at (0.00000000,3.00000000) {1/4};
+\node[below,ink] at (0.00000000,0.00000000) {0};
+\node[below,ink] at (1.50000000,0.00000000) {1};
+\node[below,ink] at (3.00000000,0.00000000) {2};
+\node[below,ink] at (4.50000000,0.00000000) {3};
+\node[below,ink] at (6.00000000,0.00000000) {4};
+\node[below,ink] at (7.50000000,0.00000000) {5};
+\node[below,ink] at (9.00000000,0.00000000) {6};
+\node[below,ink] at (10.50000000,0.00000000) {7};
+\node[below,ink] at (12.00000000,0.00000000) {8};
+\draw[sea,line width=1.15pt] plot coordinates {(0.00000000,3.00000000)
+(0.09375000,2.97117792)
+(0.18750000,2.88581930)
+(0.28125000,2.74720442)
+(0.37500000,2.56066017)
+(0.46875000,2.33335535)
+(0.56250000,2.07402515)
+(0.65625000,1.79263548)
+(0.75000000,1.50000000)
+(0.84375000,1.20736452)
+(0.93750000,0.92597485)
+(1.03125000,0.66664465)
+(1.12500000,0.43933983)
+(1.21875000,0.25279558)
+(1.31250000,0.11418070)
+(1.40625000,0.02882208)
+(1.50000000,0.00000000)
+(1.59375000,0.02882208)
+(1.68750000,0.11418070)
+(1.78125000,0.25279558)
+(1.87500000,0.43933983)
+(1.96875000,0.66664465)
+(2.06250000,0.92597485)
+(2.15625000,1.20736452)
+(2.25000000,1.50000000)
+(2.34375000,1.79263548)
+(2.43750000,2.07402515)
+(2.53125000,2.33335535)
+(2.62500000,2.56066017)
+(2.71875000,2.74720442)
+(2.81250000,2.88581930)
+(2.90625000,2.97117792)
+(3.00000000,3.00000000)
+(3.09375000,2.97117792)
+(3.18750000,2.88581930)
+(3.28125000,2.74720442)
+(3.37500000,2.56066017)
+(3.46875000,2.33335535)
+(3.56250000,2.07402515)
+(3.65625000,1.79263548)
+(3.75000000,1.50000000)
+(3.84375000,1.20736452)
+(3.93750000,0.92597485)
+(4.03125000,0.66664465)
+(4.12500000,0.43933983)
+(4.21875000,0.25279558)
+(4.31250000,0.11418070)
+(4.40625000,0.02882208)
+(4.50000000,0.00000000)
+(4.59375000,0.02882208)
+(4.68750000,0.11418070)
+(4.78125000,0.25279558)
+(4.87500000,0.43933983)
+(4.96875000,0.66664465)
+(5.06250000,0.92597485)
+(5.15625000,1.20736452)
+(5.25000000,1.50000000)
+(5.34375000,1.79263548)
+(5.43750000,2.07402515)
+(5.53125000,2.33335535)
+(5.62500000,2.56066017)
+(5.71875000,2.74720442)
+(5.81250000,2.88581930)
+(5.90625000,2.97117792)
+(6.00000000,3.00000000)
+(6.09375000,2.97117792)
+(6.18750000,2.88581930)
+(6.28125000,2.74720442)
+(6.37500000,2.56066017)
+(6.46875000,2.33335535)
+(6.56250000,2.07402515)
+(6.65625000,1.79263548)
+(6.75000000,1.50000000)
+(6.84375000,1.20736452)
+(6.93750000,0.92597485)
+(7.03125000,0.66664465)
+(7.12500000,0.43933983)
+(7.21875000,0.25279558)
+(7.31250000,0.11418070)
+(7.40625000,0.02882208)
+(7.50000000,0.00000000)
+(7.59375000,0.02882208)
+(7.68750000,0.11418070)
+(7.78125000,0.25279558)
+(7.87500000,0.43933983)
+(7.96875000,0.66664465)
+(8.06250000,0.92597485)
+(8.15625000,1.20736452)
+(8.25000000,1.50000000)
+(8.34375000,1.79263548)
+(8.43750000,2.07402515)
+(8.53125000,2.33335535)
+(8.62500000,2.56066017)
+(8.71875000,2.74720442)
+(8.81250000,2.88581930)
+(8.90625000,2.97117792)
+(9.00000000,3.00000000)
+(9.09375000,2.97117792)
+(9.18750000,2.88581930)
+(9.28125000,2.74720442)
+(9.37500000,2.56066017)
+(9.46875000,2.33335535)
+(9.56250000,2.07402515)
+(9.65625000,1.79263548)
+(9.75000000,1.50000000)
+(9.84375000,1.20736452)
+(9.93750000,0.92597485)
+(10.03125000,0.66664465)
+(10.12500000,0.43933983)
+(10.21875000,0.25279558)
+(10.31250000,0.11418070)
+(10.40625000,0.02882208)
+(10.50000000,0.00000000)
+(10.59375000,0.02882208)
+(10.68750000,0.11418070)
+(10.78125000,0.25279558)
+(10.87500000,0.43933983)
+(10.96875000,0.66664465)
+(11.06250000,0.92597485)
+(11.15625000,1.20736452)
+(11.25000000,1.50000000)
+(11.34375000,1.79263548)
+(11.43750000,2.07402515)
+(11.53125000,2.33335535)
+(11.62500000,2.56066017)
+(11.71875000,2.74720442)
+(11.81250000,2.88581930)
+(11.90625000,2.97117792)
+(12.00000000,3.00000000)};
+\fill[rust] (1.50000000,0.00000000) circle (1.6pt);
+\fill[rust] (4.50000000,0.00000000) circle (1.6pt);
+\fill[rust] (10.50000000,0.00000000) circle (1.6pt);
+\node[below,ink] at (6,-0.43) {Turn coordinate $s/a$};
+\end{tikzpicture}
+\par\small\calctag\quad Conditional response $R(s)$ with the first three expanding turns marked. For $m=4$ the first dark radius is $\pi/8\approx 0.392699$ in the chosen units.
+\end{center}
+A stronger condition would suffice for bounded radii. If a continuous rule $s=f(r)\ge0$ avoids the maximum $R=1/4$ for every $r\ge0$, its range cannot cross any bright value $2ka$ above $f(0)$ by the intermediate value theorem. Choose such a bright upper bound $M$. Zero is also bright, so $f$ has a strictly positive minimum on $[0,M]$. After the first turn the radii are bounded and the flight times bounded below by a positive constant. Neither the isolated pair nor the coherent probe selects a rule. A zero probability for one outcome supplies no trigger for a reversal.
+
+\clearpage
+\section{What a tabletop experiment could test}
+\subsection{Inferring a total from light intensities}
+A two-mode interferometer can test the algebra at a calibrated scale. Prepare the rows as complex mode amplitudes in separate time bins and sum intensities across bins. For each probe $v$, measure the projection with amplitude $v_0 h_{i1}-v_1 h_{i0}$. A normalized analyzer divides it by $\|v\|$, so multiply the observed intensity by $\|v\|^2$ before summing. Axis, diagonal and quadrature settings give the four numerators above. This is the intensity principle of \href{https://cfp.physics.northwestern.edu/documents/MeasuringStokesParameters.pdf}{Berry, Gabrielse and Livingston, \emph{Measurement of the Stokes parameters of light}} with an explicit choice of quadrature sign. The absolute intensity scale matters.
+
+One can compare the reconstructed determinant with a separate sweep of the common correction, measuring the summed squared residuals divided by $2s$ and using independently calibrated input products for $W$. Use separate intensity standards for the probe measurements, the residual sweep and the calibration of $W$. A shared intensity gain $g>0$ would multiply the inferred determinant by $g^2$ and both $D$ and $W$ by $g$, preserving apparent agreement even at the wrong scale. Propagate uncertainties in gains, phase and the location of the minimum. Agreement tests the two implementations of the chosen calibration. A discrepancy alone cannot locate an error in preparation, measurement or the physical identification of the variables. A direct intensity measurement supplies the numerators. Testing the odds as encounter frequencies additionally requires a device that samples the stated contact law.
+
+\subsection{Estimating a contrast from contact counts}
+For a short-delay test of fading, implement the two formations, randomize the intervening turns with their stated weights, and feed subsequent observations to a fixed register. Compare the three-contact frequencies and the register's finite-time answer rates at increasing delays, counting silence as failure. One concrete register says minus on $B^+AL$ and plus on every other three-letter word. Its equal-prior success is $(1+\Delta_n)/2$. Prepare the formations directly or count the added cost of retaining only the prescribed prefixes of a longer experiment. Each subsequent three-letter trial counts, including a failure to see either preliminary turn.
+\par\noindent\textsf{\footnotesize[Estimated]}\quad A possible pilot uses $200000$ independent preparations per formation at each of delays $0$ and $2$. The contrasts are $0.004096$ and approximately $0.001346$, with predicted standard errors $0.000156$ and $0.000152$. For each contrast separately form equal-tailed exact $97.5\%$ binomial intervals $[L_\pm,U_\pm]$. The interval $[L_--U_+,U_--L_+]$ then has at least $95\%$ coverage by the union bound. Treat a possible differential bias above a tenth of the predicted gap as grounds to defer interpretation. This is a proposed tolerance.
+
+A controller imposing the probabilities tests an implementation of the encounter law. Finite data can probe the predicted contrasts over the delays tested. They cannot establish the limiting statement for every reader, or show that nature selects this encounter law. The spacelike transfer supplies no local mechanism. The interference calculation supplies no coupling that would reverse the pair at a zero. A physical explanation of particle confinement would have to supply that dynamics. The problem remains open.
+\end{document}
