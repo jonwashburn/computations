@@ -1,0 +1,161 @@
+\section{The dial and one history of ten exchanges}\label{sec:dial}
+
+\subsection{Turning an outside trace into the aperture}
+
+Counting an outside account inside $A$ on paper widens $\share A$, but a physical widening requires an exchange across the boundary between $O$ and $A$. The simplest physical coupling moves a single unit from two accounts of an outsider into two initially empty receiving accounts of the aperture.
+
+\begin{theorem}[The dial]\label{thm:dial}
+Let a pure joint state $\ket\psi\in\mathcal H_R\otimes\mathcal H_{A_0}\otimes\mathcal H_{O_{\mathrm{pair}}}\otimes\mathcal H_{O'}$ have $S(R)>0$, where $O_{\mathrm{pair}}$ consists of two accounts $(o_0,o_1)$ holding exactly one unit, so its support lies in $\operatorname{span}\{\ket{10},\ket{01}\}$. Adjoin two empty receiving accounts $A_{\mathrm{rec}}=(r_0,r_1)$ in $\ket{00}$ to the aperture $A=A_0 A_{\mathrm{rec}}$. Apply two exchanges of the one-unit rule \eqref{eq:rule}, turning $(o_0,r_0)$ and $(o_1,r_1)$ by the \emph{same} real angle $t$:
+\[
+U(t)=\begin{pmatrix}\cos t & -\sin t\\ \sin t & \cos t\end{pmatrix}.
+\]
+Set $q=\sin^2 t$, and let $\ket{\psi(t)}$ be the resulting state, $\share{A}(0)$ the share before the turn, and $\share{A O_{\mathrm{pair}}}$ the share before the turn with $O_{\mathrm{pair}}$ counted inside the aperture. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item The aperture's share is linear in $q=\sin^2 t$:
+\begin{equation}\label{eq:dial-share}
+\share{A}(t)=(1-q)\,\share{A}(0)+q\,\share{A O_{\mathrm{pair}}}.
+\end{equation}
+\item The aperture finds the outsider's unit on $A_{\mathrm{rec}}$ with probability $q=\sin^2 t$, independent of $R$.
+\item Consider any bipartite correlation payoff that is an ordinary linear functional of outcome probabilities (hence linear in $\rho_{RA}$) optimized over admissible local measurement families $Y$ on $R$ and $M$ on $A$, where $A$'s admissible class is closed under compression to the orthogonal subspaces of $A_{\mathrm{rec}}$ and independent block sums across them (such as unrestricted finite positive-operator-valued measures or the compact Clauser--Horne--Shimony--Holt contractions of \cref{sec:signature}, excluding constrained instruments that lock choices across sectors). For each fixed admissible far-side measurement family $Y$ on $R$, let $f_0(Y)$ and $f_1(Y)$ be the suprema of payoffs achievable by $A$ over its admissible class on the erased sector $\rho_{RA_0}$ and the transmitted sector $\rho_{RA_0 O_{\mathrm{pair}}}$ respectively. Then
+\begin{equation}\label{eq:dial-score}
+F(q)=\sup_{Y}\bigl[(1-q)f_0(Y)+q\,f_1(Y)\bigr]
+\leq (1-q)\sup_Y f_0(Y)+q\sup_Y f_1(Y).
+\end{equation}
+For interior $0<q<1$, when the suprema in \cref{eq:dial-score} are attained (as holds for the compact Clauser--Horne--Shimony--Holt class), equality holds in \cref{eq:dial-score} if and only if there exists a common far-side measurement family $Y$ that simultaneously maximizes both $f_0(Y)$ and $f_1(Y)$; at $q\in\{0,1\}$ equality is automatic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write the initial state before the turn as
+\[
+\ket{\psi}\otimes\ket{00}_{r_0 r_1}=\ket{\phi_0}_{R A_0 O'}\ket{10}_{o_0 o_1}\ket{00}_{r_0 r_1}+\ket{\phi_1}_{R A_0 O'}\ket{01}_{o_0 o_1}\ket{00}_{r_0 r_1},
+\]
+where $\norm{\phi_0}^2+\norm{\phi_1}^2=1$. Applying $U(t)$ to $(o_0,r_0)$ sends $\ket{10}\ket{00}\mapsto\cos t\,\ket{10}\ket{00}+\sin t\,\ket{00}\ket{10}$ and leaves $\ket{01}\ket{00}$ fixed. Applying $U(t)$ to $(o_1,r_1)$ with the same angle $t$ sends $\ket{01}\ket{00}\mapsto\cos t\,\ket{01}\ket{00}+\sin t\,\ket{00}\ket{01}$ and leaves the first branch fixed. Hence
+\begin{equation}\label{eq:dial-split}
+\ket{\psi(t)}=\cos t\,\ket{\Phi_{\mathrm{out}}}\ket{00}_{r_0 r_1}+\sin t\,\ket{\Phi_{\mathrm{in}}}\ket{00}_{o_0 o_1},
+\end{equation}
+where $\ket{\Phi_{\mathrm{out}}}=\ket{\phi_0}\ket{10}_{o_0 o_1}+\ket{\phi_1}\ket{01}_{o_0 o_1}$ is $\ket\psi$ itself, and $\ket{\Phi_{\mathrm{in}}}=\ket{\phi_0}\ket{10}_{r_0 r_1}+\ket{\phi_1}\ket{01}_{r_0 r_1}$ is the exact copy of $\ket\psi$ with the two accounts of $O_{\mathrm{pair}}$ transferred into $A_{\mathrm{rec}}$.
+
+Because $\ket{00}_{r_0 r_1}$ is orthogonal to $\operatorname{span}\{\ket{10}_{r_0 r_1},\ket{01}_{r_0 r_1}\}$ inside $A_{\mathrm{rec}}$ and $\ket{00}_{o_0 o_1}$ is orthogonal to $\operatorname{span}\{\ket{10}_{o_0 o_1},\ket{01}_{o_0 o_1}\}$ inside $O_{\mathrm{pair}}$, tracing out $O=O_{\mathrm{pair}}O'$ yields a block-diagonal reduced state on $RA$:
+\begin{equation}\label{eq:dial-rho}
+\rho_{RA}(t)=(1-q)\bigl(\rho_{RA_0}\otimes\ketbra{00}{00}_{r_0 r_1}\bigr)\oplus q\,\rho_{RA_0 O_{\mathrm{pair}}}^{\mathrm{copied}},
+\end{equation}
+and tracing out $R$ yields the corresponding block-diagonal state $\rho_A(t)=(1-q)(\rho_{A_0}\otimes\ketbra{00}{00})\oplus q\,\rho_{A_0 O_{\mathrm{pair}}}^{\mathrm{copied}}$. From \cref{eq:dial-rho}, the probability of observing one unit on $A_{\mathrm{rec}}$ is $q=\sin^2 t$, proving (b). Since the two blocks live on orthogonal subspaces of $A$, the von Neumann entropy decomposes as $S((1-q)\sigma_0\oplus q\,\sigma_1)=\Hb(q)+(1-q)S(\sigma_0)+q\,S(\sigma_1)$. Applying this to both $S(A)$ and $S(RA)$ cancels $\Hb(q)$ identically, while $S(R)$ is unchanged because the dial acts unitarily on $A\cup O$ (preserving $\rho_R$):
+\[
+I(R:A)_t=(1-q)\,I(R:A_0)+q\,I(R:A_0 O_{\mathrm{pair}}).
+\]
+Dividing by $2S(R)$ proves \cref{eq:dial-share}. For (c), only the aperture $A$ has access to the sector flag on $A_{\mathrm{rec}}$; the far side $R$ must choose one admissible measurement family $Y$ without knowing which sector occurred. Given any fixed $Y$ on $R$, because $A$'s admissible class is closed under compression to the two orthogonal sectors of $A_{\mathrm{rec}}$ and taking independent direct sums across them, the supremum over $A$'s measurements equals $(1-q)f_0(Y)+q\,f_1(Y)$. Taking the supremum over $Y$ yields $F(q)=\sup_Y[(1-q)f_0(Y)+q\,f_1(Y)]$. The upper bound in \cref{eq:dial-score} is immediate; at $q\in\{0,1\}$ equality is trivial, while for interior $0<q<1$ when the suprema are attained, the weighted sum of nonnegative optimality deficits vanishes if and only if some $Y^*$ achieves both $f_0(Y^*)=\max_Y f_0(Y)$ and $f_1(Y^*)=\max_Y f_1(Y)$.
+\end{proof}
+
+In quantum optics, the map taking the two-mode qubit $O_{\mathrm{pair}}$ into $A_{\mathrm{rec}}$ in \cref{eq:dial-split} is the quantum erasure channel \cite{BennettDiVincenzoSmolin1997} with erasure probability $1-q=\cos^2 t$ and transmission probability $q=\sin^2 t$.
+
+\begin{example}[Bell-pair counterexample to unconditional affine score optimization]\label{ex:bell-counter}
+Take trivial $A_0$ and $O'$, and prepare the single Bell pair between $R$ and the outsider $O_{\mathrm{pair}}$:
+\[
+\ket\psi=\frac{1}{\sqrt2}\bigl(\ket0_R\ket{10}_{o_0 o_1}+\ket1_R\ket{01}_{o_0 o_1}\bigr).
+\]
+Here $S(R)=1$, $\share A(0)=0$, $\share{A O_{\mathrm{pair}}}=1$, and \cref{eq:dial-share} gives $\share A(q)=q$. After the dial turn, the erased block is $(I_R/2)\otimes\ketbra{00}{00}_{r_0 r_1}$ (whose CHSH maximum under \cref{sec:signature}, allowing deterministic $\pm 1$ readings, is $2$) and the transmitted block is a maximally entangled Bell pair (CHSH maximum $2\sqrt2$). At an extremum of the linear CHSH functional, each qubit reading on $R$ is either constant $\pm 1$ or a traceless Pauli observable $n\cdot\sigma$. As shown in \cref{thm:signature}, if either $Y$ or $Y'$ is constant $\pm 1$, the total score is bounded by $2$ (attainable by constant readings). If both $Y$ and $Y'$ are traceless, then $\tr((I_R/2)Y)=\tr((I_R/2)Y')=0$, so the erased block contributes identically $0$ while the transmitted block attains $2\sqrt2$. Hence the exact maximum over local measurements is
+\begin{equation}\label{eq:bell-counter}
+F(q)=\max\bigl(2,\,2\sqrt2\,q\bigr),
+\end{equation}
+which equals $\val{aperture.dial.bell_pair_counterexample.optimal_chsh}{2}$ at $q=\val{aperture.dial.bell_pair_counterexample.sin2_t}{1/2}$ (where $\share A=\val{aperture.dial.bell_pair_counterexample.share}{1/2}$), strictly below the naive affine combination $(1-q)\cdot 2+q\cdot 2\sqrt2=1+\sqrt2\approx\val{aperture.dial.bell_pair_counterexample.affine_prediction}{2.4142}$ by a gap of $\val{aperture.dial.bell_pair_counterexample.gap}{0.4142}$. In general, $F(q)$ is convex in $q=\sin^2 t$ as a pointwise supremum of affine functions; the strict gap here follows directly from the incompatibility of optimal far-side settings across the two sectors (and sits alongside Clauser--Horne--Shimony--Holt monogamy, where no-signalling and quantum monogamy cap the sum of the two identical $q=1/2$ bipartite scores with $A$ and $O$ under common far-side settings at $4$ \cite{TonerVerstraete2006,Toner2009}). Giving $R$ knowledge of the erasure flag would be a different experiment; without it, affine interpolation of the optimized score requires a common far-side optimizer.
+\end{example}
+
+\begin{remark}[Scope of the dial hypotheses]\label{rem:dial-scope}
+The hypotheses of \cref{thm:dial} are sufficient for \cref{eq:dial-share} and cannot all be dropped arbitrarily: turning the two receiving accounts by unequal angles ($\sin^2 t_1=1/10$, $\sin^2 t_2=9/10$ at $V=1/\sqrt2$) breaks the common block factor and misses \cref{eq:dial-share} by more than two percentage points, and encoding the outsider's trace as empty versus full on a single account curves the share nonlinearly. However, neither initializing $A_{\mathrm{rec}}$ \emph{empty} ($\ket{00}$) nor choosing the same sign for both angles is strictly necessary: turning $(o_0,r_0)$ by $+t$ and $(o_1,r_1)$ by $-t$ applies only a local relative phase on the transferred branch (leaving $S(A)$ and $S(RA)$ identical), and starting both receiving accounts \emph{full} in $\ket{11}_{r_0 r_1}$ leaves one full-full pair fixed and rotates amplitude $-\sin t$ from the empty-full pair on each single-unit branch of $O_{\mathrm{pair}}$, yielding an orthogonal erased flag $\ket{11}$ against a transmitted single-hole qubit (with a common minus sign) and the exact same affine share \eqref{eq:dial-share} (verified across the test grid to $\val{aperture.dial.full_receivers.bound}{<10^{-13}}$ in the companion suite).
+\end{remark}
+
+\subsection{One history of ten exchanges}\label{sec:ten}
+
+We exhibit all three share-changing mechanisms of \cref{sec:share}, the two-sided formulas of \cref{sec:sides}, and the dial of \cref{thm:dial} inside a single finite history governed exclusively by the one-unit rule \eqref{eq:rule}, where both dial sectors \emph{do} share a common far-side optimizer.
+
+Take eight accounts partitioned into the far side $R=\{0,1\}$, the aperture $A=\{2,3,4,5\}$, and an outsider $O=\{6,7\}$. Start from the definite three-unit state
+\[
+\ket{\psi_0}=\ket{1_0 0_1\,1_2 0_3 0_4 0_5\,1_6 0_7},
+\]
+so one unit stands on each of accounts $0$, $2$, and $6$, and the remaining five accounts are empty. Write $e(a,b;c,s)$ for the real one-unit exchange of \cref{eq:rule} sending $\ket{1_a 0_b}\mapsto c\ket{1_a 0_b}+s\ket{0_a 1_b}$ and $\ket{0_a 1_b}\mapsto -s\ket{1_a 0_b}+c\ket{0_a 1_b}$ ($c^2+s^2=1$). All ten matrices have determinant $+1$. A three-exchange \emph{mark} of account $0$ by a two-account partner $(p,q)$ with parameters $(c,s)$ is the sequence
+\[
+\mathcal M\bigl((p,q),0;c,s\bigr)=\bigl[\,e(p,0;0,1),\; e(0,q;c,s),\; e(p,0;0,-1)\,\bigr].
+\]
+When $p$ starts full and $q$ starts empty, $\mathcal M$ preserves the final occupation of account $0$ while imprinting two conditional states on $(p,q)$ (physically distinct whenever $cs\neq 0$, coinciding when $s=0$, including the outside mark at $V=1$, and differing only by an overall sign when $c=0$): if account $0$ is empty, the unit moves from $p$ to $0$, rotates by $(c,s)$ with $q$, and returns its $0$-component to $p$ (giving $c\ket{1_p 0_q}+s\ket{0_p 1_q}$); if account $0$ is full, the first exchange acts as the identity on $\ket{1_p 1_0}$, the second rotates $(0,q)$ by $(c,s)$, and the third moves the $p$-unit back onto $0$ on the transferred $q$-branch with a minus sign, restoring account $0$ full and leaving $c\ket{1_p 0_q}-s\ket{0_p 1_q}$ on $(p,q)$.
+
+Given $V\in[0,1]$ and $t\in[0,\pi/2]$, set $u=\sqrt{(1+V)/2}$, $v=\sqrt{(1-V)/2}$, $c=\cos t$, and $s=\sin t$. The ten exchanges are:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item $e(0,1;1/\sqrt2,1/\sqrt2)$ inside $R$, and $e(2,3;1/\sqrt2,1/\sqrt2)$ inside $A$ (exchanges 1--2);
+\item $\mathcal M((2,3),0;1/\sqrt2,1/\sqrt2)$ joining $R$ and $A$ (exchanges 3--5);
+\item $\mathcal M((6,7),0;u,v)$ joining $R$ and $O$ (exchanges 6--8);
+\item $e(6,4;c,s)$ and $e(7,5;c,s)$ joining $O$ and $A$ (exchanges 9--10).
+\end{enumerate}
+
+\begin{theorem}[Ten exchanges under one rule]\label{thm:ten}
+Starting from $\ket{\psi_0}$ and applying exchanges $1$ through $10$ under \cref{eq:rule}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item After exchanges $0$, $1$, and $2$, $S(R)=0$ (nothing is shared yet).
+\item After exchange $5$, $\share A=1$, $\share O=0$, and the optimal Bell signature (\cref{sec:signature}) is $2\sqrt2$.
+\item After exchange $8$, the outsider holds one unit across $(6,7)$ with side overlap $V$, so
+\[
+\share A=1-\tfrac12\Hb\Bigl(\frac{1+V}2\Bigr),\qquad \mathcal B_{\max}=2\sqrt{1+V^2}.
+\]
+\item After exchange $10$,
+\begin{align}
+\share A(t)&=\cos^2 t\Bigl(1-\tfrac12\Hb\Bigl(\frac{1+V}2\Bigr)\Bigr)+\sin^2 t,\label{eq:ten-share}\\
+\mathcal B_{\max}(t)&=\cos^2 t\,2\sqrt{1+V^2}+\sin^2 t\,2\sqrt2,\label{eq:ten-sig}
+\end{align}
+and $\mathcal B_{\max}(t)$ is reached by readings constructed solely from one-unit turns and single-account occupation lookups on each side's accounts.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Exchanges $1$ and $2$ act wholly inside $R$ and $A$ respectively, producing the product state
+\[
+\ket{\psi_2}=\tfrac12\bigl(\ket{10}+\ket{01}\bigr)_R\bigl(\ket{10}+\ket{01}\bigr)_{23}\ket{00}_{45}\ket{10}_{67},
+\]
+for which $S(R)=0$. Direct action of exchanges $3$--$5$ on $(0,2,3)$ yields
+\[
+\ket{\psi_5}=\frac{1}{\sqrt2}\bigl(\ket{10}_R\ket{10}_{23}+\ket{01}_R\ket{01}_{23}\bigr)\ket{00}_{45}\ket{10}_{67},
+\]
+a maximally entangled pair between $R$ and $\{2,3\}$ with $O$ factored out, giving $\share A=1$, $\share O=0$, and signature $2\sqrt2$. Exchanges $6$--$8$ apply $\mathcal M((6,7),0;u,v)$ on $(0,6,7)$, yielding
+\[
+\ket{\psi_8}=\frac{1}{\sqrt2}\ket{10}_R\ket{10}_{23}\ket{00}_{45}\bigl(u\ket{10}_{67}-v\ket{01}_{67}\bigr)+\frac{1}{\sqrt2}\ket{01}_R\ket{01}_{23}\ket{00}_{45}\bigl(u\ket{10}_{67}+v\ket{01}_{67}\bigr).
+\]
+Since $u^2+v^2=1$ and $u^2-v^2=V$, the outsider holds one unit across $(6,7)$ with side overlap $\abs{\braket{o_0}{o_1}}=V$, where $\ket{o_0}=u\ket{10}-v\ket{01}$ and $\ket{o_1}=u\ket{10}+v\ket{01}$. Applying \cref{cor:inside} and \cref{thm:signature} yields (c).
+
+For (d), exchanges $9$ and $10$ satisfy all hypotheses of \cref{thm:dial} with $O_{\mathrm{pair}}=(6,7)$ and $A_{\mathrm{rec}}=(4,5)$, establishing \cref{eq:ten-share} immediately. For the Bell signature \eqref{eq:ten-sig}, examine the two orthogonal blocks of \cref{eq:dial-rho}: the erased block $\rho_{RA_0}$ has correlation tensor $\diag(V,-V,1)$ on $\operatorname{span}\{\ket{10}_R,\ket{01}_R\}\otimes\operatorname{span}\{\ket{10}_{23},\ket{01}_{23}\}$, while the transmitted block $\rho_{RA_0 O_{\mathrm{pair}}}^{\mathrm{copied}}$ is pure maximally entangled with correlation tensor equivalent to $\diag(1,-1,1)$. By \cref{thm:signature}, \emph{both} sectors attain their CHSH maxima ($2\sqrt{1+V^2}$ and $2\sqrt2$, respectively) at the exact same pair of far-side axes $Y=\sigma_z$, $Y'=\sigma_x$ on $R$ (independent of $V$). Equality therefore holds in \cref{eq:dial-score}, proving \cref{eq:ten-sig}.
+
+To attain \cref{eq:ten-sig} using only one-unit turns and single-account occupation lookups without a nondestructive two-rail count measurement, the aperture first applies the inverse conditional mark $\mathcal M((4,5),2;u,-v)$ internally on accounts $(2,4,5)$. On the erased branch ($\ket{00}_{45}$), $\mathcal M((4,5),2;u,-v)$ acts identically as the identity: on $\ket{0_2 0_4 0_5}$ all three exchanges fix the empty state, while on $\ket{1_2 0_4 0_5}$ the first exchange moves the unit to $4$ as $-\ket{0_2 1_4 0_5}$, the second fixes $\ket{0_2 0_5}$, and the third returns it to $2$ as $+\ket{1_2 0_4 0_5}$. On the transmitted branch, account $2$ mirrors account $0$ exactly, so $\mathcal M((4,5),2;u,-v)$ inverts $\mathcal M((6,7),0;u,v)$ identically and maps both $\ket{10}_{23}\ket{o_0}_{45}$ and $\ket{01}_{23}\ket{o_1}_{45}$ onto $\ket{10}_{23}\ket{10}_{45}$ and $\ket{01}_{23}\ket{10}_{45}$, factoring out account $5$ empty ($\ket{0_5}$). Reading the single occupation bit of account $4$ now distinguishes the erased branch ($\ket{0_4}$, weight $\cos^2 t$) from the transmitted branch ($\ket{1_4}$, weight $\sin^2 t$) with zero disturbance to the reduced block states and subsequent bipartite statistics (discarding the flag outcome would dephase a coherent superposition across the global pure state), after which $A$ turns $(2,3)$ by the sector-optimal angle $\pm\frac12\arctan V$ (if $4$ is empty) or $\pm\pi/8$ (if $4$ is full) and reads account $2$, while $R$ reads account $0$ before or after an even turn on $(0,1)$.
+\end{proof}
+
+Having two accounts per end is necessary for number-conserving rule-made readings without an external coherent phase reference (the particle-number superselection setting \cite{BartlettRudolphSpekkens2007}) to exceed the classical limit $2$.
+
+\begin{proposition}[One account per end never passes $2$]\label{prop:one_account}
+If the two sides of an end are encoded on a single account as $\ket0$ (zero units) and $\ket1$ (one unit), and readings are constructed exclusively from one-unit-rule exchanges \eqref{eq:rule}, occupation lookups, and separate number-incoherent ancillas (with definite unit counts and no shared coherent phase reference across number sectors), then every effective observable on that end is diagonal in $\{\ket0,\ket1\}$. Consequently, no combination of such readings on two ends can yield a Clauser--Horne--Shimony--Holt value above $2$.
+\end{proposition}
+
+\begin{proof}
+Every exchange of \cref{eq:rule} conserves the total number of units. Acting on the single account together with ancillas initialized in definite unit-number states (or mixtures thereof) preserves total unit number, so tracing out the ancillas projects every induced positive-operator-valued measure element onto the diagonal subspace $\operatorname{span}\{\ketbra00,\ketbra11\}$. All resulting Hermitian observables on that end commute with one another, and any Bell combination of commuting observables with eigenvalues in $[-1,1]$ satisfies $\mathcal B\leq 2$.
+\end{proof}
+
+\begin{table}[tb]
+\caption{Worked trajectory of the ten-exchange history at $V=1/\sqrt2\approx\val{aperture.history.V}{0.70711}$ and $t=36^\circ$ ($\sin^2 t=\val{aperture.history.sin2_t}{0.34549}$, $\cos^2 t=\val{aperture.history.cos2_t}{0.65451}$). For steps $0$--$2$, $S(R)=0$ and the share is undefined. Formulas \eqref{eq:ten-share}--\eqref{eq:ten-sig} match direct joint-state simulation across $\val{aperture.dial.cases}{66}$ pairs $(V,\sin^2 t)$ to $\val{aperture.dial.agrees.bound}{<10^{-13}}$. Provenance: step count, case count, $V$, $t$, and $\sin^2 t$ \Input; $\cos^2 t$, shares, outside shares, and signatures \Calc.}\label{tab:ten}
+\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+After step & Parts joined & $\share A$ & $\share O$ & Signature $\mathcal B$\\
+\midrule
+$0$ & start ($\ket{\psi_0}$) & -- & -- & $\val{aperture.history.after_0.signature}{2}$\\
+$5$ & $R$ and $A$ (opened) & $\val{aperture.history.after_5.share}{1}$ & $\val{aperture.history.after_5.outside}{0}$ & $\val{aperture.history.after_5.signature}{2.8284}$\\
+$8$ & $R$ and $O$ (marked at $V$) & $\val{aperture.history.after_8.share}{0.69956}$ & $\val{aperture.history.after_8.outside}{0.30044}$ & $\val{aperture.history.after_8.signature}{2.4495}$\\
+$10$ & $O$ and $A$ (dial at $t=36^\circ$) & $\val{aperture.history.after_10.share}{0.80336}$ & $\val{aperture.history.after_10.outside}{0.19664}$ & $\val{aperture.history.after_10.signature}{2.5804}$\\
+$10$ ($t=45^\circ$) & $O$ and $A$ ($\sin^2 t=\val{aperture.dial.points.t_45.sin2_t}{1/2}$) & $\val{aperture.dial.points.t_45.share}{0.84978}$ & $\val{aperture.dial.points.t_45.outside}{0.15022}$ & $\val{aperture.dial.points.t_45.signature}{2.6390}$\\
+$10$ ($t=90^\circ$) & $O$ and $A$ ($\sin^2 t=\val{aperture.dial.points.full.sin2_t}{1}$) & $\val{aperture.dial.points.full.share}{1}$ & $\val{aperture.dial.points.full.outside}{0}$ & $\val{aperture.dial.points.full.signature}{2.8284}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_aperture_dial.pdf}
+\caption{Left: share of the aperture (solid warm ochre) and of the outside (dashed blue) as a function of $V$ for even sides ($p=1/2$), uneven aperture shares for $p=9/10$ (dotted warm ochre) and $p=\val{aperture.uneven.points.p_99_100_V_1.p}{99/100}$ (dash-dot black), and the rejected rival $(1+V^2)/2$ (grey dash-dot-dot). Right: the dial of \cref{thm:ten} at $V=1/\sqrt2$, showing the exact linear progression of $\share A$ and the Bell signature $\mathcal B_{\max}$ in $\sin^2 t$, with the worked point $t=36^\circ$ ($\sin^2 t=\val{aperture.history.sin2_t}{0.34549}$) marked. Data from \Calc{} curves.}\label{fig:dial}
+\end{figure}
+
+\Cref{tab:ten} records the worked trajectory at $V=1/\sqrt2$ and $t=36^\circ$, and \cref{fig:dial} displays both the two-sided curves and the linear dial. Notice an immediate structural contrast: exchanges $6$--$8$ never touch $A$, yet lower $\share A$ from $\val{aperture.history.after_5.share}{1}$ to $\val{aperture.history.after_8.share}{0.69956}$ by posting a mark of $R$ into $O$. Exchanges $9$--$10$ never touch $R$, yet raise $\share A$ back toward $1$ by turning that mark into $A$. \Cref{sec:silence} proves that neither maneuver transmits a signal across a broken path.

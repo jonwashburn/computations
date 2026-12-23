@@ -1,0 +1,199 @@
+% =====================================================================================================================
+\section{Mirror Sign, Self-Interaction, and Count-by-Count Structure}\label{sec:mirror_self}
+
+The remaining structure of the physical interactions flows from two consequences of the four-end relations: how an antiparticle is read relative to its particle, and how quanta interact with their own kind.
+
+\subsection{The mirror sign and coupling normalizations}
+
+For an even count $N = 2m + 2$ ($m \ge 0$, $K = m + 1$), consider a helicity-preserving first-side vertex coupling an account $a$ of count $c$ and its mirror $a'$ of count $-c$ to a quantum $Q$ of count $N$. Because three different orderings and normalizations appear in the literature and in our derivations, we record the exact conversion between them under our unified rules D4, D5, and D8 (\cref{def:demands}, \cref{app:signs}):
+\begin{enumerate}
+\item \emph{Raw quantum-first coupling} $g(Q, a, a')$, defined by the first-side vertex
+\[
+V_1(Q, a, a') = g(Q, a, a')\,\ang{Q}{a}^{m+1+c}\,\ang{a}{a'}^{-(m+1)}\,\ang{a'}{Q}^{m+1-c} .
+\]
+\item \emph{Raw account-first coupling} $g(a, Q, a')$ in
+\begin{equation}\label{eq:act_preserve}
+V_1(a, Q, a') = g(a, Q, a')\, \ang{a}{Q}^{m+1+c}\,\ang{Q}{a'}^{m+1-c}\,\ang{a'}{a}^{-(m+1)} .
+\end{equation}
+Swapping $Q$ (even count $N$) and $a$ carries Koszul sign $+1$ and bracket sign $(-1)^{m+1}$, so $g(a, Q, a') = (-1)^{m+1} g(Q, a, a')$.
+\item \emph{Rescaled coupling} $g_+$, defined by $V_1(a, Q, a') = -g_+ X^{m+1} Y^c$ with $X, Y$ from \eqref{eq:XY_def}: since the bracket product in \eqref{eq:act_preserve} equals $(-1)^{c+m+1} X^{m+1} Y^c$, this gives
+\[
+g_+ = (-1)^{c+m+2}\, g(a, Q, a') = (-1)^{c+1}\, g(Q, a, a') .
+\]
+\item \emph{Soft-factor coupling} $g_{\mathrm{soft}}(Q; a)$ entering \cref{thm:soft}: including the D4 sewing weight $\sigma(c) = (-1)^{c(c-1)/2}$ on the internal account line of count $c$ gives
+\begin{equation}\label{eq:soft_coupling_map}
+g_{\mathrm{soft}}(Q; a) = (-1)^{c(c+1)/2}\, g(Q, a, a') = -\sigma(c)\, g_+ .
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[Mirror sign]\label{thm:mirror}
+Under D1--D8 (\cref{def:demands}), let $g_{\mathrm{soft}}(Q; a')$ be the soft-factor coupling of the mirror species $a'$ (count $-c$) to the same even-count quantum $Q$ ($N = 2m + 2$). Then for every integer account count $c \in \Z$ (both bosonic and fermionic),
+\begin{equation}\label{eq:mirror_sign}
+g_{\mathrm{soft}}(Q; a') = (-1)^{N/2}\, g_{\mathrm{soft}}(Q; a) = (-1)^{m+1}\, g_{\mathrm{soft}}(Q; a) .
+\end{equation}
+Consequently, a particle and its antiparticle cancel in a soft sum at count $2$ ($g_{\mathrm{soft}}(a) + g_{\mathrm{soft}}(a') = \val{mirror.count_2.charge_and_mirror}{0}$) and add at count $4$ ($g_{\mathrm{soft}}(a) + g_{\mathrm{soft}}(a') = \val{mirror.count_4.charge_and_mirror}{2}\,g_{\mathrm{soft}}(a)$).
+\end{theorem}
+\begin{proof}
+In the all-incoming vertex $V_1(Q, a, a')$, swap legs $a$ (count $+c$) and $a'$ (count $-c$). By graded permutation covariance (D8), $V_1(Q, a', a) = (-1)^{c(-c)} V_1(Q, a, a') = (-1)^c V_1(Q, a, a')$. On the other hand, swapping the last two slots multiplies the $(m+1)$-bracket monomial by $(-1)^{m+1}$, so the raw quantum-first couplings satisfy
+\[
+g(Q, a', a) = (-1)^{m + 1 + c}\, g(Q, a, a') .
+\]
+Converting both sides to soft-factor couplings via \eqref{eq:soft_coupling_map} (with count $-c$ on $a'$, where $(-c)(-c+1)/2 = c(c-1)/2 = c(c+1)/2 - c$) cancels the fermionic sign $(-1)^c$ identically:
+\[
+\frac{g_{\mathrm{soft}}(Q; a')}{g_{\mathrm{soft}}(Q; a)} = \frac{(-1)^{c(c-1)/2}}{(-1)^{c(c+1)/2}}\,(-1)^{m + 1 + c} = (-1)^{-c}\,(-1)^{m + 1 + c} = (-1)^{m+1} . \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Mirror cancellation versus neutral atoms]\label{rem:fermion_atom}
+Notice that \cref{thm:mirror} derives the mirror sign directly within the single all-incoming $(\ell, -\lt)$ convention of \cref{def:entry} without any auxiliary spinor continuation: the fermionic Koszul sign $(-1)^c$ from D8b is canceled identically by the ratio $\sigma(-c)/\sigma(c) = (-1)^c$ of the D4 sewing weights. Physically, the mirror of an electron is a positron, \emph{not} a proton. Electron-positron cancellation at count $2$ follows from \cref{thm:mirror}, whereas one-to-one electron-proton neutrality requires the one-loop anomaly conditions of \cref{sec:atom}.
+\end{remark}
+
+\subsection{Self-interaction at counts 2 and 4}
+
+Define the rescaled vertex ratios on an incoming account $e$, quantum $q$, and outgoing account $e'$ (listed incoming as $-e'$):
+\begin{equation}\label{eq:XY_def}
+X = \frac{\ang{e}{q}\ang{q}{e'}}{\ang{e}{e'}}, \qquad Y = \frac{\ang{e}{q}}{\ang{e'}{q}},
+\end{equation}
+and $\tilde{X}, \tilde{Y}$ analogously in square brackets $[\cdot,\cdot]$. In terms of \eqref{eq:XY_def}, the first-side vertex is $-g_+ X^{m+1} Y^c$ and the conjugate second-side vertex (by D5 \eqref{eq:conjugation_law}) is $-g_- \tilde{X}^{m+1}\tilde{Y}^{-c}$ with $g_- = \overline{g_+}$ (and $h_+, h_-$ for $Q$ itself, setting $c = N$).
+
+\begin{lemma}[Four-channel residues for a helicity-preserving quantum]\label{lem:four_channels}
+Suppose account $a$ (count $c$) and quantum $Q$ (count $N = 2m+2$) each preserve their species upon absorbing $Q$ or $Q'$, and no other species enters the $(f,p)$, $(f,q)$, or $(f,n)$ channels of the chart \eqref{eq:chart}. Writing $G = g_+ g_-$ and stripping the internal account sewing sign $\sigma(c)$ from the amplitude (putting $\tilde{\phi} = \sigma(c)\,\phi$), D4 and D5 require:
+\begin{align}
+\text{at } x = 0\; (\delta = 0,\; y \neq 0)&: \quad -x\,\tilde{\phi} \to (-1)^{m+1} G\, y^{-(m+1)}, \nonumber\\
+\text{at } x = y \neq 0&: \quad (x - y)\,\tilde{\phi} \to (-1)^{m+1} G\, y^{-(m+1)}, \nonumber\\
+\text{at } y = 0,\; x \neq 0\; (\beta = 0)&: \quad y\,\tilde{\phi} \to \sigma(c)\sigma(N)\,g_- h_+\, x^{-(m+1)}, \nonumber\\
+\text{at } y = 0,\; x \neq 0\; (\gamma = 0)&: \quad y\,\tilde{\phi} \to \sigma(c)\sigma(N)\,g_+ h_-\, x^{-(m+1)} . \label{eq:four_channels}
+\end{align}
+\end{lemma}
+The direct algebraic evaluation on \eqref{eq:chart} is given in \cref{app:signs} (note that at $N = 4$, $\sigma(4) = +1$, and substituting $g_+ = -\sigma(c)\kappa_{\mathrm{soft}}$ and $h_+ = -\kappa_{\mathrm{soft}}$ yields $\sigma(c) g_- h_+ = |\kappa_{\mathrm{soft}}|^2$ identically on all four channels).
+
+\begin{theorem}[Self-coupling separation of light and gravity]\label{thm:self_sep}
+Under the hypotheses of \cref{lem:four_channels} and D1--D5, put $H = \sigma(c)\sigma(N)\,g_- h_+ = \sigma(c)\sigma(N)\,g_+ h_-$. Then:
+\begin{enumerate}
+\item[(a)] For count $2$ ($m = 0$): $H = 0$. Whenever $a$ couples with nonzero strength ($g_\pm \neq 0$), this forces $h_+ = h_- = \val{self_action.light_on_light}{0}$ (and for a single isolated count-$2$ species, identical-boson antisymmetry $c_{1,1,1} = -c_{1,1,1}$ independently forces zero minimal cubic self-coupling). Thus a single abelian count-$2$ quantum has no minimal cubic self-interaction at tree level.
+\item[(b)] For count $4$ ($m = 1$): $G = H$. If $G \neq 0$, then $g_{\mathrm{soft}}(Q; Q) = g_{\mathrm{soft}}(Q; a)$: gravity couples to itself with the exact same soft strength as to the account ($\val{self_action.gravity_on_itself_over_on_everything}{1}$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:h_def} (using $\tilde{h}(x, y) = x y (x-y)\tilde{\phi}(x,y)$) and \cref{lem:four_channels}, for $y \neq 0$ the entire function $x \mapsto \tilde{h}(x, y)$ satisfies $\tilde{h}(0, y) = \tilde{h}(y, y) = (-1)^{m+1} G\, y^{1 - m}$ and extends continuously to $y = 0$ ($x \neq 0$) along both $\beta = 0$ and $\gamma = 0$ with value $H x^{1 - m}$. Continuity across both branches gives $g_- h_+ = g_+ h_-$, and compactness of $|x| = 1, |y| \le \half$ gives uniform convergence $\tilde{h}(x, y) \to H x^{1-m}$ as $y \to 0$.
+
+For $m = 1$ (count $4$, $\sigma(4) = +1$), $x \mapsto \tilde{h}(x, y) - H$ is entire and converges uniformly to $0$ on $|x| = 1$ as $y \to 0$; by the maximum modulus principle its value at $x = 0$, namely $G - H$, must vanish. Dividing $\sigma(c) g_- h_+ = \sigma(c) g_+ h_- = g_+ g_-$ by $g_\pm \neq 0$ gives $h_+ = \sigma(c) g_+$ and $h_- = \sigma(c) g_-$, hence $g_{\mathrm{soft}}(Q; Q) = -h_+ = -\sigma(c) g_+ = g_{\mathrm{soft}}(Q; a)$.
+
+For $m = 0$ (count $2$), $\tilde{h}(0, y) = -G y$, so $u_y(x) = (\tilde{h}(x, y) + G y)/x$ is entire in $x$ and converges uniformly to $H$ on $|x| = 1$ as $y \to 0$. Evaluating at $x = y$ (inside the unit disk for $|y| < 1$) gives $u_y(y) = 0$. By the maximum modulus principle on $u_y(x) - H$, $|H| \le \sup_{|x|=1} |u_y(x) - H| \to 0$, forcing $H = 0$.
+\end{proof}
+
+Note the exact scope of \cref{thm:self_sep}(a): it excludes a minimal ($K = 1$) cubic photon self-vertex at tree level; it does not exclude higher-derivative four-photon contact terms, graviton-mediated light-by-light scattering, or loop-induced light-by-light scattering.
+
+When multiple species of count $2$ or count $4$ are present, evaluating both helicity branches of the invariant four-point function yields their algebraic structure under explicitly stated hypotheses:
+
+\begin{theorem}[Compact-type gauge algebras at count 2; diagonal uniqueness at count 4]\label{thm:gauge_unique}
+Under D1--D8 (using full graded permutation covariance D8 for arbitrary bosonic or fermionic matter multiplets in (a), and D8a in (c)) for finitely many species:
+\begin{enumerate}
+\item[(a)] \emph{Count-$2$ Lie algebra (uses D8 and two-account vector exchange).} Let count-$2$ species $i = 1, \dots, d_G$ act on finite account multiplets of counts $c, d$ via soft-normalized coupling matrices $(T_i^{\mathrm{soft}})_{ua} = (-1)^{c(c+1)/2} g(i, a, u')$ and $(T_i^{\mathrm{soft}})_{vb} = (-1)^{d(d+1)/2} g(i, b, v')$, with $g(l; i, j) = g(l, i, j')$ the three-quantum coupling. Applying \cref{thm:reading_acts} ($n = 2, K = 1, \epsilon = +1$) on $(i, j', a, b')$ gives the $c$-independent mixed commutator relation
+\begin{equation}\label{eq:lie}
+T_i^{\mathrm{soft}} (T_j^{\mathrm{soft}})^\dagger - (T_j^{\mathrm{soft}})^\dagger T_i^{\mathrm{soft}} = -\sum_l g(l; i, j)\, (T_l^{\mathrm{soft}})^\dagger .
+\end{equation}
+Consider general two-account scattering $(a, b \to u, v)$ with independent incoming flavors $(a:+c, b:+d, u':-c, v':-d)$ on the chart \eqref{eq:chart} in the dimension-$0$ vector-exchange sector. Stripping $\alpha^{d - c}$ leaves the invariant scalar function $\phi(x, y)$ whose $y = 0$ residues on $\beta = 0$ and $\gamma = 0$ carry the identical kinematic prefactor $(-1)^{cd + 1}\sigma(c)\sigma(d) x^{1 - d}$ (\cref{app:signs}), forcing for all flavor pairs $(a, u)$ and $(b, v)$
+\begin{equation}\label{eq:two_acct}
+\sum_{i=1}^{d_G} (T_i^{\mathrm{soft}\,\dagger})_{ua}\,(T_i^{\mathrm{soft}})_{vb} = \sum_{i=1}^{d_G} (T_i^{\mathrm{soft}})_{ua}\,(T_i^{\mathrm{soft}\,\dagger})_{vb} .
+\end{equation}
+Taking the joint representation across all coupled matter multiplets and splitting off the common kernel via a unitary basis change on the count-$2$ species space (so the active matrices $\{T_i^{\mathrm{soft}}\}$ are linearly independent), \eqref{eq:two_acct} implies $(T_j^{\mathrm{soft}})^\dagger \in \operatorname{span}_{\C}\{T_i^{\mathrm{soft}}\}$ for every $j$. Consequently, the real Hermitian subspace $\{X \in \operatorname{span}_{\C}\{T_i^{\mathrm{soft}}\} : X^\dagger = X\}$ is closed under $\ii[\cdot, \cdot]$ and defines a \emph{compact-type} real Lie algebra (a direct sum of an abelian center and compact semisimple ideals). In a Hermitian basis $(T_i^{\mathrm{soft}})^\dagger = T_i^{\mathrm{soft}}$, $[T_i^{\mathrm{soft}}, T_j^{\mathrm{soft}}] = \ii\sum_l f_{ijl} T_l^{\mathrm{soft}}$ with real structure constants obeying the Jacobi identity on the faithful quotient representation (and directly when $i, j$ are external legs). For a single abelian species ($d_G = 1$) with diagonal charges, \eqref{eq:two_acct} reads $\overline{q_a}\, q_b = q_a\, \overline{q_b}$ for all charged species $a, b$: all nonzero charge ratios $q_b / q_a$ are strictly real, so fixing one overall phase convention renders every charge real. (Note that compact-type Lie algebra structure neither quantizes abelian $\mathfrak{u}(1)$ charges nor selects global group topology.)
+\item[(b)] \emph{What is carried is read.} Conditional on \eqref{eq:lie}, if a count-$2$ quantum $W$ shifts a conserved count-$2$ charge by $\Delta q \neq 0$ and couples to at least one transition among the finite multiplet, then some count-$2$ quantum must couple to $W$ itself.
+\item[(c)] \emph{Diagonal uniqueness and active-gravity cutoff at count $4$.} Suppose that in a fixed species basis every count-$4$ species acts diagonally on all species (no flavor-changing gravitational vertex $G_\alpha : a \to b$ for $a \neq b$, and no $G_\alpha : G_\beta \to G_\gamma$ for $\beta \neq \gamma$). On any component linked by nonzero generic momentum-transferring amplitudes in that basis (applying the soft rule separately to each graviton together with Bose relabeling D8a of two positive-helicity graviton legs), at most one count-$4$ species has nonzero coupling. Moreover, if an \emph{active} ($\kappa \neq 0$) universal count-$4$ quantum couples to that connected component, no species of count $|c| \ge 5$ can belong to it. (For general non-diagonal spin-$2$ self-couplings within local, positive-metric, at-most-two-derivative perturbative deformations of free multi-graviton Fierz--Pauli Lagrangians, an orthogonal change of basis decomposes the theory into decoupled single-graviton sectors \cite{Boulanger2001}, \Input.)
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Equation \eqref{eq:lie} is \eqref{eq:rel_deg1} at $n = 2, K = 1, \epsilon = +1$, where $\nu_{2,c} = -(-1)^{c(c+1)/2}$ yields $X_T - X_U = (-1)^{c(c+1)/2} X_S$; multiplying by $(-1)^{c(c+1)/2}$ converts $T_i$ to $T_i^{\mathrm{soft}}$ and removes all $c$-dependence. On the four-end chart \eqref{eq:chart} for independent outgoing flavors $(a:+c, b:+d, u':-c, v':-d)$, D1 and D2 force $F = \alpha^{d - c}\,\phi(x, y)$. In the dimension-$0$ vector-exchange sector, evaluating both branches of $y = \det(P_f + P_n) = 0$ ($\beta = 0$ and $\gamma = 0$) via \eqref{eq:sewing_law}--\eqref{eq:conjugation_law} and full D8 yields $y\,\phi(x, y) \to (-1)^{cd + 1}\sigma(c)\sigma(d) x^{1 - d}$ times the left-hand side of \eqref{eq:two_acct} on $\beta = 0$ and the exact same factor times the right-hand side of \eqref{eq:two_acct} on $\gamma = 0$ (\cref{app:signs}; e.g.\ $-x$ at $(c, d) = (0, 0)$ and $+1/x$ at $(0, 2)$ for unit soft couplings). Because $\phi(x, y)$ depends solely on $(x, y)$, both $y \to 0$ limits at fixed $x \neq 0$ must coincide, giving \eqref{eq:two_acct} for all flavor pairs $(a, u)$ and $(b, v)$. Note that \eqref{eq:two_acct} is invariant under any unitary basis rotation $T_i^{\mathrm{soft}} \mapsto \sum_k U_{ik} T_k^{\mathrm{soft}}$ on the count-$2$ species space $\C^{d_G}$. Performing a unitary change of species basis to split $\C^{d_G} = \ker \rho \oplus (\ker \rho)^\perp$ isolates the active subset of matrices $\{T_i^{\mathrm{soft}}\}$ acting linearly independently in $\mathrm{End}(H)$ on the joint matter space $H$. Choosing dual linear functionals $\varphi_j$ on $\mathrm{End}(H)$ with $\varphi_j(T_i^{\mathrm{soft}}) = \delta_{ij}$ and applying $\mathrm{id} \otimes \varphi_j$ to \eqref{eq:two_acct} gives $(T_j^{\mathrm{soft}})^\dagger = \sum_i \varphi_j((T_i^{\mathrm{soft}})^\dagger)\, T_i^{\mathrm{soft}} \in \operatorname{span}_{\C}\{T_i^{\mathrm{soft}}\}$. Thus $V = \operatorname{span}_{\C}\{T_i^{\mathrm{soft}}\}$ is closed under both Hermitian adjoints and commutators, so $\{\ii X : X \in V, X^\dagger = X\}$ is a real Lie subalgebra of the compact algebra $\mathfrak{u}(\dim H)$, hence of compact type. For $d_G = 1$ with diagonal matrix $T^{\mathrm{soft}} = \diag(q_1, \dots)$, \eqref{eq:two_acct} gives $\overline{q_a}\, q_b = q_a\, \overline{q_b}$ (fixing relative reality and ruling out non-real charge ratios such as $\diag(1, \ii)$).
+
+(b) Let $a_{\max}$ attain the maximum charge $q_{\max}$ among states participating in a transition mediated by $W$ (assuming $\Delta q > 0$, so $(T_W^{\mathrm{soft}})_{ba}$ is nonzero only for $q_b = q_a + \Delta q$; if $\Delta q < 0$, take the minimum). Because no state $b$ of charge $q_{\max} + \Delta q$ exists in the finite multiplet, every outgoing transition from $a_{\max}$ raising the charge vanishes, so $((T_W^{\mathrm{soft}})^\dagger T_W^{\mathrm{soft}})_{a_{\max}, a_{\max}} = \sum_b |(T_W^{\mathrm{soft}})_{b, a_{\max}}|^2 = 0$, whereas $(T_W^{\mathrm{soft}} (T_W^{\mathrm{soft}})^\dagger)_{a_{\max}, a_{\max}} = \sum_a |(T_W^{\mathrm{soft}})_{a_{\max}, a}|^2 > 0$ because at least one state $a$ of charge $q_{\max} - \Delta q$ transitions to $a_{\max}$. Thus $[T_W^{\mathrm{soft}}, (T_W^{\mathrm{soft}})^\dagger] \neq 0$, and \eqref{eq:lie} forces some $g(l; W, W) \neq 0$.
+
+(c) Suppose two distinct diagonal count-$4$ species $G_1, G_2$ both couple with nonzero strengths $\kappa_1, \kappa_2$ to a component linked by nonzero generic momentum-transferring amplitudes. Applying the soft conservation law (\cref{thm:deflection}) separately to $G_1$ forces $G_1$ to couple universally with strength $\kappa_1$ to every species in the component, including $G_2$ via the vertex $(G_1, G_2, G_2')$. Relabeling the two positive-helicity count-$4$ legs $(G_1, G_2)$ via Bose symmetry D8a exhibits this same nonzero vertex as $G_2$ converting $G_1$ into $G_2$, contradicting the diagonal hypothesis unless $\kappa_1 = 0$ (or $\kappa_2 = 0$). Finally, if an active ($\kappa \neq 0$) universal diagonal count-$4$ quantum couples to a species of count $c$ in the component, the nonzero helicity-preserving vertex $(4, c, -c)$ has $K = 2$, so the room bound (\cref{thm:room_bound}) forces $|c| \le K + 2 = 4$. (Active gravity is essential here: without count-$4$ gravity, specific four-point sectors with count-$8$ non-reading vertices satisfy D1--D6 on all six pole branches, including a standalone count-$8$ species with $K = 12$ vertex $(8, 8, 8)$ and amplitude $|g|^2(\ang{1}{2}\sq{3}{4})^8 \mant^2 \manu^2 / \mans$, a count-$8$ species coupled to a scalar via $K = 8$ vertex $(8, 8, 0)$ with amplitude $|g|^2(\ang{1}{2}\sq{3}{4})^8 / \mans$ whose second-side vertex carries $\sq{3}{4}^8$, and the $(+8, 0, -8, 0)$ amplitude $|g|^2(\ang{1}{2}\sq{2}{3})^8(1/\mans + 1/\mant)$, with companion factorization ratios $\val{self_action.impostors.count_8_without_gravity.ratio_888}{1}$, $\val{self_action.impostors.count_8_without_gravity.ratio_880}{1}$, and $\val{self_action.impostors.count_8_without_gravity.ratio_8080}{1}$ across $\val{self_action.impostors.count_8_without_gravity.all_branch_cuts}{90}$ all-branch cuts; we limit this counterexample to those verified four-point sectors without asserting an all-multiplicity completion.)
+\end{proof}
+
+\subsection{Pure self-interaction of a single integer helicity}
+
+We now consider a self-contained sector of massless quanta of a single integer helicity $h \ge 0$ (count $2h$; here $h$ denotes helicity, distinct from the cleared chart function $h(x, y)$ of \cref{sec:four_ends,sec:missing_axiom}) with both helicity signs, coupling only via the minimal $(+h, +h, -h)$ cubic sector and its conjugate (excluding higher-derivative $(+h,+h,+h)$ cubics by dimension projection or the fixed-$\mans$ fall-off below; for $h = 0$, species $a$ and their mirrors $a'$ form complex scalar pairs with $c_{abc} = g(a, b, c')$ symmetric in $(a, b)$). Take four external legs $1, 2, 3, 4$ with counts $(+2h, +2h, -2h, -2h)$ (helicities $+h, +h, -h, -h$), Mandelstam invariants $\mans = \ang{1}{2}\sq{1}{2}$, $\mant = \ang{1}{4}\sq{1}{4}$, $\manu = \ang{1}{3}\sq{1}{3}$ ($\mans + \mant + \manu = 0$), and spinor carrier $\mathcal{C} = \ang{1}{2}\sq{3}{4}$ (which carries exact D1 counts $(+2h, +2h, -2h, -2h)$ when raised to $\mathcal{C}^{2h}$, distinct from the quantum count $N$).
+
+\begin{theorem}[Closed self-interaction of a single integer helicity]\label{thm:own_ledger}
+Let a finite set of species all have integer helicity $h \ge 0$ (count $2h$) with both helicity signs, restricting to the minimal $(+h,+h,-h)$ cubic vertices with first-side couplings $c_{abc} = g(a, b, c')$ obeying Bose exchange symmetry $c_{bac} = (-1)^h c_{abc}$ (D8a), conjugate second-side couplings $\tilde{g}(a', b', c) = (-1)^h \overline{c_{abc}}$ (D5), and positive intermediate weights with sewing weight $\sigma(\pm 2h) = (-1)^h$ (D4). Put
+\[
+S_{ab;cd} = \sum_e c_{abe}\overline{c_{cde}}, \qquad T_{ab;cd} = \sum_e \overline{c_{dea}} c_{bec}, \qquad U_{ab;cd} = \sum_e c_{aec}\overline{c_{deb}} .
+\]
+Suppose the four-quantum amplitude $W_{ab;cd}$ is meromorphic with only simple poles at $\mans, \mant, \manu = 0$ holding the products of two $(+h,+h,-h)$ / $(-h,-h,+h)$ three-point vertices under \eqref{eq:sewing_law}--\eqref{eq:conjugation_law}, and satisfies $W_{ab;cd} / \mathcal{C}^{2h} \to 0$ as $|\mant| \to \infty$ at fixed $\mans \neq 0$. Then:
+\begin{enumerate}
+\item[(a)] The amplitude is uniquely fixed off the poles to
+\begin{equation}\label{eq:own_weight}
+W_{ab;cd} = \left(-\frac{\mathcal{C}^2}{\mans}\right)^h \left(\frac{T_{ab;cd}}{\mant} + \frac{U_{ab;cd}}{\manu}\right) ,
+\end{equation}
+and simple-pole factorization at $\mans = 0$ holds if and only if
+\begin{equation}\label{eq:own_STU}
+\begin{aligned}
+h = 0 &:\; S = 0, & h = 1 &:\; S = T - U,\\
+h = 2 &:\; S = T = U, & h \ge 3 &:\; S = T = U = 0 .
+\end{aligned}
+\end{equation}
+\item[(b)] A nonzero coupling table exists if and only if $h = 1$ (count $2$) or $h = 2$ (count $4$).
+\item[(c)] \emph{Self-sourcing and species count.} Requiring some species to act as a source of its own kind ($c_{aaa} \neq 0$, which requires $(-1)^h = +1$) leaves uniquely $h = 2$ (count $4$). Likewise, any nonzero closed table with fewer than $\val{self_action.kinds_needed.count_2}{3}$ species forces $h = 2$.
+\item[(d)] \emph{Exact four-quantum sizes.} For head-on scattering at energy $E = 1$ and scattering angle $\theta$ with unit coupling, \eqref{eq:own_weight} reproduces the color-projected Parke--Taylor gluon sizes \cite{ParkeTaylor1986} $|A_2| = 2/(1-\cos\theta)$ (for $(T, U) = (0, 1)$) and $2/(1+\cos\theta)$ (for $(T, U) = (1, 0)$) at count $2$, and the Kawai--Lewellen--Tye four-graviton size \cite{KLT1986} $|M_4| = 16/\sin^2\theta$ (for $(T, U) = (1, 1)$) at count $4$ (\cref{fig:self_weights}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We first derive the exact normalized channel residues directly from \eqref{eq:sewing_law}--\eqref{eq:conjugation_law}. On the generic $\mans = 0$ branch $\sq{1}{2} = \ang{3}{4} = 0$ (where $\mathcal{C} = \ang{1}{2}\sq{3}{4} \neq 0$), $P_e = P_1 + P_2 = -(P_3 + P_4) = \ell_e \lt_e^T$ has $\lt_e \parallel \lt_1 \parallel \lt_2$ and $\ell_e \parallel \ell_3 \parallel \ell_4$, with $-e = (\ell_e, -\lt_e)$ entering $(1, 2, -e)$ (first side, $K = h$, coupling $c_{abe}$) and $+e$ entering $(+e, 3, 4)$ (second side, $\tilde{K} = h$, cyclic permutation $(e, 3, 4) \to (3, 4, e)$ gives $+1$, D5 coupling $(-1)^h \overline{c_{cde}}$). The D4 sewing weight $\sigma(2h) = (-1)^h$ cancels the D5 factor $(-1)^h$ identically ($\sigma(2h)(-1)^h = +1$), leaving
+\[
+\left(\frac{\ang{1}{2}^3}{\ang{2}{e}\ang{e}{1}}\right)^h \left(\frac{\sq{3}{4}^3}{\sq{4}{e}\sq{e}{3}}\right)^h S_{ab;cd} .
+\]
+Using $\ang{2}{e}\sq{e}{3} = \ang{2}{1}\sq{1}{3}$ and $\ang{e}{1}\sq{4}{e} = +\ang{1}{e}\sq{e}{4} = +\ang{1}{2}\sq{2}{4}$, while momentum conservation gives $\ang{2}{1}\sq{1}{3}\ang{1}{2}\sq{2}{4} = -\ang{1}{2}\sq{3}{4}\cdot\ang{1}{4}\sq{1}{4} = -\mathcal{C}\mant$, the residue at $\mans = 0$ equals exactly $(-\mathcal{C}^2/\mant)^h S_{ab;cd}$ (for example, at $h = 1$ with $\ell = ((1,0),(0,1),(2,3),(2,3))$ and $\lt = ((2,0),(3,0),(1,5),(-2,-5))$, both the sewn product and $-\mathcal{C}^2/\mant$ evaluate identically to $+\val{mirror.graded_crossing.h1_s_residue}{5/6}$). Similarly, on the $\mant = 0$ branch $\ang{1}{4} = \sq{2}{3} = 0$, the product $\sigma(2h)\, A_L(1, 4, -e)\, A_R(+e, 2, 3)$ (with $\sigma(2h) = (-1)^h$, D5 $(-1)^h$, and $c_{ebc} = (-1)^h c_{bec}$) evaluates to $(-\mathcal{C}^2/\mans)^h T_{ab;cd}$. On the opposite $\mant = 0$ branch $\sq{1}{4} = \ang{2}{3} = 0$, $\sigma(-2h)(-1)^h = +1$ gives $(-\mathcal{C}^2/\mans)^h \sum_e c_{aed}\overline{c_{ceb}}$; because the invariant ratio $\lim_{\mant\to 0} \mant W_{ab;cd} / (-\mathcal{C}^2/\mans)^h$ depends solely on the Mandelstam limit, equality of the two $\mant = 0$ branches forces $\sum_e c_{aed}\overline{c_{ceb}} = T_{ab;cd}$ for any valid complex coupling table. Swapping legs $3 \leftrightarrow 4$ (species $c \leftrightarrow d$, which exchanges $\mant \leftrightarrow \manu$ and multiplies $\mathcal{C}^{2h}$ by $(-1)^{2h} = +1$) on that opposite $\mant$-branch product directly yields $(-\mathcal{C}^2/\mans)^h \sum_e c_{aec}\overline{c_{deb}} = (-\mathcal{C}^2/\mans)^h U_{ab;cd}$ at $\manu = 0$.
+
+At fixed $\mans \neq 0$, $R(\mant) = W / (-\mathcal{C}^2/\mans)^h$ is meromorphic in $\mant$ with simple poles only at $\mant = 0$ (residue $T$) and $\mant = -\mans$ (where $\manu = 0$, residue $-U$), and vanishes as $|\mant| \to \infty$. By Liouville's theorem, $R(\mant) = T/\mant + U/\manu$, proving \eqref{eq:own_weight}. Near $\mans = 0$ ($\manu = -\mant - \mans$),
+\[
+\frac{T}{\mant} + \frac{U}{\manu} = \frac{T - U}{\mant} + \frac{U\,\mans}{\mant(\mant + \mans)} .
+\]
+Matching against the simple $\mans$-channel pole $(-\mathcal{C}^2/\mant)^h S / \mans$ on a generic branch $\mathcal{C} \neq 0$:
+\begin{itemize}
+\item At $h = 0$, \eqref{eq:own_weight} has no pole at $\mans = 0$, forcing $S = 0$.
+\item At $h = 1$, matching the $1/\mans$ residue gives $S = T - U$.
+\item At $h = 2$, removing the double pole $1/\mans^2$ requires $T = U$, and matching the remaining simple pole gives $S = U = T$.
+\item At $h \ge 3$, a nonzero $T = U$ leaves a pole of order $h - 1 \ge 2$ at $\mans = 0$; removing all higher-order poles forces $T = U = 0$, and then $S = 0$.
+\end{itemize}
+Because $S_{ab;ab} = \sum_e |c_{abe}|^2 \ge 0$ under D5, $S = 0$ forces every $c_{abe} = 0$, proving (a) and (b).
+
+For (c), $c_{aaa} = (-1)^h c_{aaa}$ vanishes at $h = 1$, while a single species with $c_{1,1,1} = 1$ closes at $h = 2$.
+
+\emph{Exclusion of two species at $h = 1$.} With two species $\{1, 2\}$, antisymmetry fixes $c_{1,1,e} = c_{2,2,e} = 0$ and leaves $c_{1,2,1} = x, c_{1,2,2} = y \in \C$. Evaluating $S = T - U$ at $(a, b, c, d) = (1, 2, 1, 2)$ gives $S = |x|^2 + |y|^2$, $T = |x|^2$, and $U = 0$, forcing $y = 0$; swapping labels $1 \leftrightarrow 2$ gives $x = 0$. Thus $h = 1$ requires at least $3$ species (realized by the totally antisymmetric $\mathfrak{so}(3)$ tensor $c_{abc} = \epsilon_{abc}$).
+
+\emph{Exhaustive ternary census at three species.} Represent any $3$-species antisymmetric table ($c_{bac} = -c_{abc}$) by the $3\times 3$ cyclic matrix $M$ whose rows correspond to the cyclic pairs $(23, 31, 12)$: $M_{1,k} = c_{2,3,k}$, $M_{2,k} = c_{3,1,k}$, $M_{3,k} = c_{1,2,k}$ ($k = 1, 2, 3$). Exhaustive enumeration across all $3^9 - 1 = \val{self_action.tables_of_three_kinds.tried}{19682}$ nonzero tables with entries in $\{-1, 0, 1\}$ finds exactly $\val{self_action.tables_of_three_kinds.pass}{20}$ solutions of $S = T - U$. Every survivor has symmetric orthogonal $M$ ($M^T = M$, $M^2 = I$, $\operatorname{rank} M = 3$).
+
+\emph{Killing-form classification and off-diagonal witness.} Computing the full $3\times 3$ Killing matrix $B_{ij} = \tr(\mathrm{ad}_i \mathrm{ad}_j)$ shows that every survivor satisfies the Jacobi identity, $B^2 = 4I$, and $\det B = \val{self_action.tables_of_three_kinds.killing_det}{-8}$ (nonsingular simple Lie algebras). Read naively as real structure constants under real basis changes $\mathrm{GL}(3, \R)$, the $20$ tables split into exactly $\val{self_action.tables_of_three_kinds.compact_so3}{2}$ compact $\mathfrak{so}(3)$ tables with trace $\val{self_action.tables_of_three_kinds.compact_trace}{-6}$ ($\pm\epsilon_{abc}$ with $B = -2I$), exactly $\val{self_action.tables_of_three_kinds.split_sl2r}{18}$ split real $\mathfrak{sl}(2, \R) \cong \mathfrak{so}(2, 1)$ tables with trace $+\val{self_action.tables_of_three_kinds.split_trace}{2}$ and eigenvalues $(2, 2, -2)$, and $\val{self_action.tables_of_three_kinds.degenerate_solvable}{0}$ degenerate or solvable tables. Inspecting diagonal entries of $B$ alone misses off-diagonal split tables: for example, $M = \bigl(\begin{smallmatrix}1&0&0\\0&0&1\\0&1&0\end{smallmatrix}\bigr)$ has Killing diagonal $(2, 0, 0)$ yet full Killing matrix $B = \bigl(\begin{smallmatrix}2&0&0\\0&0&2\\0&2&0\end{smallmatrix}\bigr)$ with $\det B = -8$ and eigenvalues $(2, 2, -2)$.
+
+\emph{Unitary equivalence to compact $\mathfrak{so}(3)$.} Because the complex three-point coupling $c_{abc}$ carries two covariant ($+1$) indices and one contravariant ($-1$) index, $S = T - U$ is invariant under unitary species rotations $U \in \mathrm{U}(3)$ acting by $c'_{abc} = \sum U_{aa'} U_{bb'} \overline{U_{cc'}} c_{a'b'c'}$. For any symmetric orthogonal survivor ($M = M^T$, $M^2 = I$), the explicit Gaussian-rational unitary matrix $U = \half(I + M) + \tfrac{\ii}{2}(I - M)$ (equivalently diagonalizing $M = O\,\mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)\,O^T$ with $O \in \mathrm{SO}(3)$ and multiplying each $\lambda_k = -1$ eigenstate by $\ii$) sends $c_{abc}$ to $(\det U)\,\epsilon_{abc}$, mapping \emph{all $\val{self_action.tables_of_three_kinds.unitary_so3}{20}$ surviving tables explicitly to a unit phase times $\epsilon_{abc}$ (compact $\mathfrak{so}(3)$)}. Thus the ternary census reconciles completely with \cref{thm:gauge_unique}(a): up to a unitary species redefinition, every closing ternary table realizes compact $\mathfrak{so}(3)$.
+
+For (d), at $E = 1$, $\mans = 4$, $\mant = -2(1+\cos\theta)$, $\manu = -2(1-\cos\theta)$, and $|\mathcal{C}| = \mans = 4$; inserting $(T, U) = (0, 1)$, $(1, 0)$, and $(1, 1)$ into \eqref{eq:own_weight} yields $2/(1-\cos\theta)$, $2/(1+\cos\theta)$, and $16/\sin^2\theta$ directly.
+\end{proof}
+
+\begin{remark}[Four explicit counterexamples clarifying hypothesis boundaries]\label{rem:impostors}
+Four explicit models (each verified in the companion scripts; items 1--3 directly in the four-end channel algebra and item 4 via direct rational evaluation of its closed scalar amplitude) show the exact boundaries of the channel algebra \eqref{eq:own_STU} and the auxiliary universality assumptions:
+\begin{enumerate}
+\item \emph{Disconnected gravitons.} Two count-$4$ species with self-couplings $\val{self_action.impostors.two_gravities.strength_1}{1}$ and $\val{self_action.impostors.two_gravities.strength_2}{5}$ and zero cross-coupling satisfy \eqref{eq:own_STU} and self-sourcing ($c_{aaa} \neq 0$). Thus closing plus self-sourcing selects count $4$ alone; universal strength requires the separate hypothesis of a connected web.
+\item \emph{Ghost states (role of positivity D5).} Assigning one of two species a negative metric weight in $S, T, U$ allows $c_{abc} \equiv 1$ to close with self-sourcing at \emph{every} even helicity ($h = 2, 4, \dots$, count $8$ included), because all channel sums cancel identically ($1 - 1 = 0$).
+\item \emph{Multi-species basis rotation.} Rotating one active count-$4$ species and one inert species by $\cos\alpha = 3/5, \sin\alpha = 4/5$ yields a basis state with $c_{ijk} = v_i v_j v_k$ ($v = (3/5, 4/5)$) whose own three-point strength squared is $(3/5)^6 = \val{self_action.impostors.mixture.own_strength_squared}{729/15625}$, whereas its inclusive four-point residue carries $(3/5)^4 = \val{self_action.impostors.mixture.strength_in_the_weight}{81/625}$. Self-act strength equals soft-emission strength in a single-kind (or decoupled diagonal) basis, not in an arbitrary mixed basis.
+\item \emph{Fixed-$\mans$ fall-off (removal of count $0$).} The fall-off hypothesis $W/\mathcal{C}^{2h} \to 0$ holds at fixed $\mans$ (not fixed $\mant$, where $|M_4| \propto \mans^2/|\mant|$ grows with $\mans$), and is the sole hypothesis excluding $h = 0$ in \cref{thm:own_ledger}: replacing ``vanishes'' by ``bounded'' allows a self-coupled scalar amplitude $g^2(1/\mans + 1/\mant + 1/\manu) + c_0$ with cubic poles and a constant contact term (whose fixed-$\mans$ limit at $|\mant| \to \infty$ is $g^2/\mans + c_0$, e.g.\ $\val{self_action.impostors.scalar_fixed_s.fixed_s_limit}{7/2}$ in the companion sample).
+\end{enumerate}
+\end{remark}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_self_weights.pdf}
+\caption{\emph{Left}: Exact tree-level four-quantum amplitude sizes $|W|$ at $E = 1$ versus scattering angle $\theta$ on a logarithmic scale: count-$4$ gravitons ($16/\sin^2\theta$, solid gold) and color-projected count-$2$ gluons ($2/(1-\cos\theta)$ solid cyan; $2/(1+\cos\theta)$ dashed magenta). Open circles mark the direct spinor evaluation at $\cos\theta = 3/5$ ($\val{self_action.weights.at_3_4_5.count_4}{25}$, $\val{self_action.weights.at_3_4_5.count_2_one_order}{5}$, $\val{self_action.weights.at_3_4_5.count_2_other_order}{5/4}$) and angular-formula evaluations at $60^\circ$ ($\val{self_action.weights.deg_60.count_4}{64/3}$, $\val{self_action.weights.deg_60.count_2_one_order}{4}$) and $90^\circ$ ($\val{self_action.weights.deg_90.count_4}{16}$, $\val{self_action.weights.deg_90.count_2_one_order}{2}$); abelian light has size $\val{self_action.weights.at_3_4_5.light}{0}$. \emph{Right}: Summary of the three four-end channel balance regimes. Provenance: \Calc.}\label{fig:self_weights}
+\end{figure}
+
+\subsection{The open counts: count 0 and count 3}
+
+Two remaining counts are \emph{undecided} by our base tree-level demands rather than excluded:
+
+\paragraph{Count 0 (massless scalar).} By \cref{thm:pair_bound}(b), a massless scalar admits a $K = 0$ self-interaction $(0,0,0)$ with dimensionful coupling, and reads nothing conserved ($\val{counts.0.free_strengths}{4}$ free strengths at four deflected legs). It has no helicity-preserving coupling to spinning massless species ($c \neq 0$), but admits a $K = 1$ helicity-flipping Yukawa vertex $(0, 1, 1)$. Because a massive body mixes both helicities, a massless count-$0$ scalar can mediate a $1/r^2$ long-range force on massive bodies with arbitrary species-dependent strengths. It is therefore a third way to be felt at long range, though not a third way to read a conserved quantity. No such massless scalar force has been observed.
+
+\paragraph{Count 3 (massless spin-$3/2$ gravitino).} By \cref{thm:reading_acts}, count $3$ admits a $K = 2$ reading vertex shifting an account's count by $\pm 1$. Under our unified graded sewing and Fermi antisymmetry rule D8b ($\epsilon = -1$ when swapping odd-count legs, \cref{app:signs}), \eqref{eq:rel_deg1} at $n = 3, K = 2, i = j, a = b$ (where $\nu_{3,c} = +(-1)^{c(c+1)/2}$) reduces directly to the \emph{sum} of the two positive diagonal norms, $X_S = (-1)^{c(c+1)/2}(D_{\mathrm{down}} + D_{\mathrm{up}})$. Whenever any count-$3$ reading vertex is nonzero, $X_S \neq 0$, requiring an exchanged count-$4$ quantum (gravity). Conditional further on a single active universal diagonal graviton of soft strength $\kappa \neq 0$, the raw quantum-first couplings $g(4, a, a') = (-1)^{c(c+1)/2}\kappa$ and $g(4, 3, 3') = +\kappa$ (from \eqref{eq:soft_coupling_map}) give $X_S = (-1)^{c(c+1)/2}|\kappa|^2$, so the diagonal channel balance becomes
+\begin{equation}\label{eq:susy_sum}
+\sum_{b:\, c_b = c - 1} |g(3, a, b')|^2 + \sum_{b:\, c_b = c + 1} |g(3, b, a')|^2 = |\kappa|^2
+\end{equation}
+with exact $+1$ sign on both sides for every species $a$ (every integer count $c$) in the connected component, requiring every species to possess at least one superpartner (``twin'') differing by one unit of count. Equality of count-$2$ charges between superpartners follows from the count-$2$ charge Ward identity (covariance of the count-$3$ transition under count-$2$ gauge transformations) together with the pair bound \cref{thm:pair_bound} excluding a minimal $(2, 3, -3)$ coupling of the gravitino itself. If even a single species in the connected component lacks a superpartner, no count-$3$ reading act can coexist with universal gravity under D8b. Stepping downward from the room-bound maximum count $+4$ ($h = +2$) to $-4$ ($h = -2$) spans $8$ helicity steps of $\Delta h = -1/2$; note that the two-dimensional four-leg spinor kernel of \cref{thm:deflection}(b) alone does not establish a full supersymmetry algebra, and establishing the off-diagonal supersymmetry algebra together with the bound $\mathcal{N} \le 8$ on the number of independent extended supersymmetries (for massless multiplets capped at $|h| \le 2$, each $\mathcal{N}$ counting one complex spin-$1/2$ supercharge doublet rather than individual real charge components) uses the massless supermultiplet representation analysis of Haag, {\L}opusza\'nski, and Sohnius \cite{HaagLopuszanskiSohnius1975}, Grisaru and Pendleton \cite{GrisaruPendleton1977}, and McGady and Rodina \cite{McGadyRodina2013} (\Input). Whether nature realizes such superpartners at low energy is not decided by D1--D8; none has been observed.

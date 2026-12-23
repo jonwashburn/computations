@@ -1,0 +1,110 @@
+\section{Two sides and their marks}\label{sec:sides}
+
+\subsection{The share of a thing with two sides}
+
+The simplest thing with something to tell has two sides: your unit is on the one or on the other of your two accounts. Suppose that each meeting has left only a conditional product \emph{mark}: it preserved the side of the thing and placed $A$ and $O$ into pure product marker states depending on that side (nondemolition of the side alone does not guarantee this factorization if markers on $A$ and $O$ began entangled). Then the joint state is
+\begin{equation}\label{eq:sides}
+\ket\psi=\sqrt p\;\ket0_R\ket{a_0}_A\ket{o_0}_O+\sqrt{1-p}\;\ket1_R\ket{a_1}_A\ket{o_1}_O,\qquad 0<p<1,
+\end{equation}
+where $\ket0_R,\ket1_R$ are orthogonal and the other vectors are unit vectors, not necessarily orthogonal. How alike the two sides look from a part is the overlap
+\begin{equation}\label{eq:overlaps}
+V_A=\abs{\braket{a_0}{a_1}},\qquad V_O=\abs{\braket{o_0}{o_1}} .
+\end{equation}
+At $V=1$ a part has no idea of the side. At $V=0$ it can tell the side with certainty. We need the binary entropy $\Hb(x)=-x\log_2x-(1-x)\log_2(1-x)$ and
+\begin{equation}\label{eq:ell}
+\ell(p,V)=\tfrac12\Bigl(1+\sqrt{1-4p(1-p)(1-V^2)}\Bigr) .
+\end{equation}
+
+\begin{theorem}[Two sides]\label{thm:sides}
+In the state \eqref{eq:sides}, with $V_AV_O<1$,
+\begin{equation}\label{eq:general}
+\share A=\frac12+\frac{\Hb\bigl(\ell(p,V_A)\bigr)-\Hb\bigl(\ell(p,V_O)\bigr)}{2\,\Hb\bigl(\ell(p,V_AV_O)\bigr)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A mixture of two pure states with the weights $p$ and $1-p$ and the overlap $V$ has two eigenvalues with the sum $1$ and the product $p(1-p)(1-V^2)$. These are $\ell(p,V)$ and $1-\ell(p,V)$. Since $\ket0_R$ and $\ket1_R$ are orthogonal, the state of $A$ is such a mixture with the overlap $V_A$, and that of $O$ with $V_O$. So $S(A)=\Hb(\ell(p,V_A))$ and $S(RA)=S(O)=\Hb(\ell(p,V_O))$. By the same argument the state of $R$ has the entropy of the state of $AO$, where the two sides are pure states with the overlap $V_AV_O$. Hence $S(R)=\Hb(\ell(p,V_AV_O))$, which is positive for $V_AV_O<1$. Insert the three entropies in \cref{eq:share}.
+\end{proof}
+
+Two special cases carry the names in this paper.
+
+\begin{corollary}[An account of the thing inside]\label{cor:inside}
+Let the aperture tell the two sides apart with certainty, $V_A=0$. This is so whenever one of its accounts is full on one side and empty on the other. With $V=V_O$,
+\begin{equation}\label{eq:uneven}
+\share A=1-\frac{\Hb(L)}{2\,\Hb(p)},\qquad L=\ell(p,V)=\tfrac12\Bigl(1+\sqrt{1-4p(1-p)(1-V^2)}\Bigr),
+\end{equation}
+and for even sides, $p=1/2$,
+\begin{equation}\label{eq:even}
+\share A=1-\tfrac12\,\Hb\Bigl(\frac{1+V}2\Bigr) .
+\end{equation}
+Both increase with $V$, from $1/2$ at $V=0$ to $1$ at $V=1$.
+\end{corollary}
+
+\begin{corollary}[An account of the thing outside]\label{cor:outside}
+Let the world outside tell the two sides apart with certainty, $V_O=0$. Then $\share A=\Hb(\ell(p,V_A))/(2\Hb(p))\leq 1/2$, decreasing with $V_A$ from $1/2$ at $V_A=0$ to $0$ for a blank aperture ($V_A=1$).
+\end{corollary}
+
+\begin{proof}[Proof of both]
+$\ell(p,0)=\max(p,1-p)$, so $\Hb(\ell(p,0))=\Hb(p)$. For $V_A=0$, \cref{eq:general} becomes \cref{eq:uneven}, and at $p=1/2$ we have $\ell(1/2,V)=(1+V)/2$. For $V_O=0$ it becomes $\Hb(\ell(p,V_A))/(2\Hb(p))$. Since $\Hb$ decreases on $[1/2,1]$ and $\ell(p,V)$ increases with $V$, the share in \cref{cor:inside} increases with $V_O$ from $1/2$ to $1$, whereas the share in \cref{cor:outside} decreases with $V_A$ from $1/2$ to $0$. At $V=1$, $\ell=1$ and $\Hb(1)=0$.
+\end{proof}
+
+The hypothesis $V_A=0$ in \cref{cor:inside} cannot simply be dropped: a blank aperture has share $0$ when the thing's partner stands outside, whereas \cref{eq:even} would give $1/2$. Likewise, conditional product marks preserving the side basis are sufficient for \cref{eq:sides}, whereas general side-changing interactions need not yield that state family (even if a special operation happens to map into it).
+
+\paragraph{Taking somebody in.} Suppose the world outside consists of several accounts whose conditional marker states factorize as a product $\ket{o_i}=\bigotimes_k\ket{o_{i,k}}$ (as occurs when initially unentangled outside accounts each meet only the side of $R$ independently; separate meetings alone do not force factorization if those accounts began entangled). Then $V_O=\prod_kV_k$. Taking the $j$th of them into the aperture leaves $V_A=0$ and removes one factor from $V_O$. If $0<V_O$ and $V_j<1$, the share grows, although nobody has touched the thing. The aperture has become wider because the world outside knows less.
+
+\begin{table}[tb]
+\caption{The share of a thing with two sides when the aperture tells them apart ($V_A=0$) and outside contact only leaves marks. The last column is \cref{eq:even}, which holds only for even sides ($p=1/2$); at $p=\val{aperture.uneven.points.p_9_10_V_9_10.p}{9/10}$ and $V=\val{aperture.uneven.points.p_9_10_V_9_10.V}{9/10}$ the even formula understates the share by $\val{aperture.uneven.even_formula_misses_by}{0.00823}$. Provenance: $p$ and $V$ \Input, the remaining columns \Calc.}\label{tab:sides}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$p$ & $V$ & $L=\ell(p,V)$ & $\share A$, \cref{eq:uneven} & even formula, \cref{eq:even}\\
+\midrule
+$\val{aperture.uneven.points.p_1_2_V_0.p}{1/2}$ & $\val{aperture.uneven.points.p_1_2_V_0.V}{0}$ & $\val{aperture.uneven.points.p_1_2_V_0.larger_weight}{0.50000}$ & $\val{aperture.uneven.points.p_1_2_V_0.share}{0.50000}$ & $\val{aperture.uneven.points.p_1_2_V_0.even_formula}{0.50000}$\\
+$\val{aperture.uneven.points.p_1_2_V_1_2.p}{1/2}$ & $\val{aperture.uneven.points.p_1_2_V_1_2.V}{1/2}$ & $\val{aperture.uneven.points.p_1_2_V_1_2.larger_weight}{0.75000}$ & $\val{aperture.uneven.points.p_1_2_V_1_2.share}{0.59436}$ & $\val{aperture.uneven.points.p_1_2_V_1_2.even_formula}{0.59436}$\\
+$\val{aperture.uneven.points.p_1_2_V_9_10.p}{1/2}$ & $\val{aperture.uneven.points.p_1_2_V_9_10.V}{9/10}$ & $\val{aperture.uneven.points.p_1_2_V_9_10.larger_weight}{0.95000}$ & $\val{aperture.uneven.points.p_1_2_V_9_10.share}{0.85680}$ & $\val{aperture.uneven.points.p_1_2_V_9_10.even_formula}{0.85680}$\\
+$\val{aperture.uneven.points.p_7_10_V_1_2.p}{7/10}$ & $\val{aperture.uneven.points.p_7_10_V_1_2.V}{1/2}$ & $\val{aperture.uneven.points.p_7_10_V_1_2.larger_weight}{0.80414}$ & $\val{aperture.uneven.points.p_7_10_V_1_2.share}{0.59515}$ & $\val{aperture.uneven.points.p_7_10_V_1_2.even_formula}{0.59436}$\\
+$\val{aperture.uneven.points.p_7_10_V_9_10.p}{7/10}$ & $\val{aperture.uneven.points.p_7_10_V_9_10.V}{9/10}$ & $\val{aperture.uneven.points.p_7_10_V_9_10.larger_weight}{0.95837}$ & $\val{aperture.uneven.points.p_7_10_V_9_10.share}{0.85831}$ & $\val{aperture.uneven.points.p_7_10_V_9_10.even_formula}{0.85680}$\\
+$\val{aperture.uneven.points.p_9_10_V_1_2.p}{9/10}$ & $\val{aperture.uneven.points.p_9_10_V_1_2.V}{1/2}$ & $\val{aperture.uneven.points.p_9_10_V_1_2.larger_weight}{0.92720}$ & $\val{aperture.uneven.points.p_9_10_V_1_2.share}{0.59884}$ & $\val{aperture.uneven.points.p_9_10_V_1_2.even_formula}{0.59436}$\\
+$\val{aperture.uneven.points.p_9_10_V_9_10.p}{9/10}$ & $\val{aperture.uneven.points.p_9_10_V_9_10.V}{9/10}$ & $\val{aperture.uneven.points.p_9_10_V_9_10.larger_weight}{0.98260}$ & $\val{aperture.uneven.points.p_9_10_V_9_10.share}{0.86503}$ & $\val{aperture.uneven.points.p_9_10_V_9_10.even_formula}{0.85680}$\\
+$\val{aperture.uneven.points.p_99_100_V_1_2.p}{99/100}$ & $\val{aperture.uneven.points.p_99_100_V_1_2.V}{1/2}$ & $\val{aperture.uneven.points.p_99_100_V_1_2.larger_weight}{0.99252}$ & $\val{aperture.uneven.points.p_99_100_V_1_2.share}{0.60648}$ & $\val{aperture.uneven.points.p_99_100_V_1_2.even_formula}{0.59436}$\\
+$\val{aperture.uneven.points.p_99_100_V_9_10.p}{99/100}$ & $\val{aperture.uneven.points.p_99_100_V_9_10.V}{9/10}$ & $\val{aperture.uneven.points.p_99_100_V_9_10.larger_weight}{0.99812}$ & $\val{aperture.uneven.points.p_99_100_V_9_10.share}{0.87762}$ & $\val{aperture.uneven.points.p_99_100_V_9_10.even_formula}{0.85680}$\\
+$\val{aperture.uneven.points.p_99_100_V_1.p}{99/100}$ & $\val{aperture.uneven.points.p_99_100_V_1.V}{1}$ & $\val{aperture.uneven.points.p_99_100_V_1.larger_weight}{1.00000}$ & $\val{aperture.uneven.points.p_99_100_V_1.share}{1.00000}$ & $\val{aperture.uneven.points.p_99_100_V_1.even_formula}{1.00000}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The signature}\label{sec:signature}
+
+What the share means can be tested by two people. You have the thing and I have the aperture. In every round each of us picks one of two readings, and each reading gives $+1$ or $-1$. The combination of Clauser, Horne, Shimony and Holt \cite{Bell1964,CHSH1969} is
+\begin{equation}\label{eq:chsh}
+\mathcal B=\langle YM\rangle+\langle YM'\rangle+\langle Y'M\rangle-\langle Y'M'\rangle,
+\end{equation}
+where $Y,Y'$ are your readings and $M,M'$ are mine: Hermitian operators on $R$ and on $A$ with their eigenvalues in $[-1,1]$. Any classical local-hidden-variable model (local responses, setting independence, and shared classical randomness) stays at or below $2$, whereas a shared quantum past can exceed $2$. We call the largest value of $\mathcal B$ over all readings the \emph{signature} of the relation.
+
+\begin{theorem}[Signature]\label{thm:signature}
+In the state \eqref{eq:sides} with $V_A=0$ and $V=V_O$, the signature is
+\begin{equation}\label{eq:signature}
+2\sqrt{1+4p(1-p)V^2},\qquad\text{and for even sides}\qquad 2\sqrt{1+V^2} .
+\end{equation}
+It is reached with your two readings at a right angle, independent of $V$.
+\end{theorem}
+
+\begin{proof}
+The state of $RA$ lives on the span of $\ket0\ket{a_0}$ and $\ket1\ket{a_1}$, inside the four-dimensional space $\C^2\otimes\C^2$ of the two orthogonal pairs. Only the compressions of the readings to these pairs matter, and they are again Hermitian with norm at most one. Such matrices on $\C^2$ are mixtures of $\pm1$ and of $n\cdot\sigma$, with unit vectors $n\in\R^3$ and the Pauli matrices $\sigma$. $\mathcal B$ is linear in each reading, so its maximum is reached at these extreme points.
+
+If one reading is $\pm1$, then $\mathcal B\leq2$. For $Y=s=\pm1$, let $y=\pm1$ be the outcome of $Y'$. Given $y$, $\mathcal B$ is the mean of $s(M+M')+y(M-M')$, which is $2sM$ or $2sM'$. The other three cases are alike.
+
+If all four are of the form $n\cdot\sigma$, let $T_{ij}=\tr\rho\,\sigma_i\otimes\sigma_j$, and let $y,y',m,m'$ be the four vectors. Then $\mathcal B=y\cdot T(m+m')+y'\cdot T(m-m')$, and $m+m'=2\cos\theta\,c$, $m-m'=2\sin\theta\,c'$ with orthogonal unit vectors $c$, $c'$. Hence
+\[
+\mathcal B\leq2\cos\theta\,\abs{Tc}+2\sin\theta\,\abs{Tc'}\leq2\sqrt{\abs{Tc}^2+\abs{Tc'}^2}\leq2\sqrt{\tau_1^2+\tau_2^2},
+\]
+where $\tau_1\geq\tau_2\geq\tau_3$ are the singular values of $T$. This is the correlation-tensor criterion of R., P. and M. Horodecki \cite{Horodecki1995}. Rephasing $\ket{o_1}$ (with the compensating phase absorbed into $\ket{a_1}$) so that $\braket{o_1}{o_0}=V\geq 0$, the reduced state on $RA$ is
+\[
+p\,\ketbra{00}{00}+(1-p)\,\ketbra{11}{11}+\sqrt{p(1-p)}\,V\bigl(\ketbra{00}{11}+\ketbra{11}{00}\bigr),
+\]
+and $T=\diag(\kappa,-\kappa,1)$ with $\kappa=2\sqrt{p(1-p)}\,V\leq1$. So $\tau_1^2+\tau_2^2=1+\kappa^2$. The bound is reached with $y=e_3$, $y'=e_1$, $m,m'=\cos\theta\,e_3\pm\sin\theta\,e_1$ and $\tan\theta=\kappa$. It is at least $2$, so the first case adds nothing.
+\end{proof}
+
+At $V=1$ and $p=1/2$ this reaches Tsirelson's bound $2\sqrt2$ \cite{Cirelson1980}; for pure entangled states ($V=1$ and any $0<p<1$), Bell violation holds generically \cite{Gisin1991,PopescuRohrlich1992}, and the exact maximum $2\sqrt{1+4p(1-p)V^2}$ follows directly from the Horodecki criterion above. For the states \eqref{eq:sides} with $V_A=0$ the share and the signature tell the same story: $\share A>1/2$, a signature above $2$ and $V>0$ are one condition, and both numbers grow with $V$. The signature is not a consequence of the absence of signals alone, since correlations without signals can reach $4$ \cite{PopescuRohrlich1994}.
+
+The overlap $V=V_O$ attenuates the joint $RA$ branch coherence (with $V_A=0$, raw single-party interference at $R$ alone vanishes even at $V_O=1$); in the specified balanced recombination experiment ($p=1/2$) where $R$ and $A$ are recombined together (or after erasing the $A$ record), $V$ equals the fringe visibility and $\sqrt{1-V^2}$ is the path distinguishability of the outside mark \cite{JaegerShimonyVaidman1995,Englert1996}. An aperture is as wide as the world outside is ignorant.

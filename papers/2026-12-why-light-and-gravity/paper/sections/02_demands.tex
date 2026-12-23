@@ -1,0 +1,102 @@
+% =====================================================================================================================
+\section{Entries, Vertices, and the Eight Demands}\label{sec:demands}
+
+We set up the exact spinor-helicity kinematics for massless exchanges in four-dimensional flat spacetime with signature $(+,-,-,-)$ and units $\hbar = c = 1$. To keep the notation uniform throughout the paper, we reserve $c_i \in \Z$ for the \emph{count} (twice helicity) of leg $i$ and $h_i = c_i/2$ for its helicity. Standard amplitude terminology maps directly onto our exchange-record vocabulary: an \emph{entry} is a massless spinor pair $(\ell, \lt)$; \emph{own-unit scaling} is the massless little-group action; an \emph{act} is a three-point vertex; a \emph{place} is a factorization channel; an \emph{account} is a source or matter leg; \emph{room} is the maximum polynomial degree of a cleared four-point amplitude; and a \emph{web} is a connected interaction component. We use standard amplitude terminology alongside these compact names below.
+
+\begin{definition}[Entries, brackets, and counts]\label{def:entry}
+A \emph{spinor pair} is a nonzero vector in $\C^2$. For pairs $a=(a_0,a_1)^T$ and $b=(b_0,b_1)^T$, define the $\SL$-invariant antisymmetric bracket
+\begin{equation}\label{eq:bracket}
+\ang{a}{b} = a_0 b_1 - a_1 b_0 .
+\end{equation}
+An \emph{entry} $e = (\ell_e, \lt_e)$ consists of two nonzero pairs $\ell_e, \lt_e \in \C^2 \setminus \{0\}$. We write $\ang{e}{f} = \ang{\ell_e}{\ell_f}$ and $\sq{e}{f} = \ang{\lt_e}{\lt_f}$. The \emph{total} (energy-momentum matrix) of $e$ is the rank-one $2\times 2$ matrix
+\begin{equation}\label{eq:total}
+P_e = \ell_e \lt_e^T, \qquad \det P_e = 0 .
+\end{equation}
+For real momenta $(E, p_x, p_y, p_z)$ we recover $E = \half(P_{00}+P_{11})$, $p_x = \half(P_{01}+P_{10})$, $p_y = \frac{1}{2\ii}(P_{10}-P_{01})$, and $p_z = \half(P_{00}-P_{11})$, so $\det P_e = E^2 - \mathbf{p}^2 = 0$. The momentum $P_e$ determines $(\ell_e, \lt_e)$ up to the \emph{own-unit} (little-group) rescaling $(\ell_e, \lt_e) \mapsto (t\ell_e, t^{-1}\lt_e)$ for $t \in \C\setminus\{0\}$. For any two entries $e,f$,
+\begin{equation}\label{eq:det_pair}
+\det(P_e + P_f) = \ang{e}{f}\sq{e}{f} .
+\end{equation}
+We fix the negation convention $-e = (\ell_e, -\lt_e)$, which has total $P_{-e} = -P_e$.
+\end{definition}
+
+\begin{definition}[Kinds, mirrors, and closed records]\label{def:record}
+A physical model consists of a finite set of \emph{kinds} (species). Each kind $a$ carries an integer \emph{count} $c_a \in \Z$, equal to twice its helicity ($h_a = c_a/2$), and possesses a \emph{mirror} (antiparticle of opposite helicity) $a'$ with count $c_{a'} = -c_a$. A \emph{closed record} of $r$ ends is an ordered list of $r$ labeled entries $e_1, \dots, e_r$ with assigned kinds $a_1, \dots, a_r$ satisfying momentum balance:
+\begin{equation}\label{eq:balance}
+\sum_{i=1}^r P_{e_i} = 0 .
+\end{equation}
+All legs are listed in all-incoming convention: an outgoing particle of kind $a$ and momentum $P$ is entered as an incoming leg of mirror kind $a'$ with entry $-e = (\ell_e, -\lt_e)$ and total $-P$. A \emph{weight} (amplitude) is a complex function $F((e_1,a_1),\dots,(e_r,a_r))$ on closed records. A record of three ends is a three-point vertex (\emph{act}). When studying a particle $Q$ of count $n$ emitted or absorbed by a source particle $a$ of count $c$, we call $Q$ the \emph{quantum} and $a$ the \emph{account}.
+\end{definition}
+
+We state eight explicit demands on the weights $F$. Demands D1--D7 capture standard tree-level massless on-shell $S$-matrix consistency \cite{BenincasaCachazo2007}; Demand D8 states graded Bose/Fermi permutation covariance so that every sewing and relabeling sign is fixed uniquely by one convention (\cref{app:signs}).
+
+\begin{definition}[The Eight Demands]\label{def:demands}
+\begin{enumerate}
+\item[\textbf{D1.}] \emph{Little-group scaling (own units).} Replacing a single entry $e_i$ by $(t\ell_i, t^{-1}\lt_i)$ for $t \in \C\setminus\{0\}$ multiplies $F$ by $t^{c_i}$. (In conventions where positive helicity scales with $t^{-2h}$, our $c_i$ equals $+2h_i$ on angle spinors $\ell_i$, used consistently throughout.)
+\item[\textbf{D2.}] \emph{Lorentz frame invariance.} Replacing every $\ell_i \mapsto A\ell_i$ and $\lt_i \mapsto B\lt_i$ with $A, B \in \SL$ leaves $F$ unchanged.
+\item[\textbf{D3.}] \emph{Analyticity and simple poles.} For $r \ge 4$ ends and any subset $J \subset \{1,\dots,r\}$ with $2 \le |J| \le r-2$, put $P_J = \sum_{i\in J} P_{e_i}$. The locus where $\det P_J = 0$ and $P_J \neq 0$ is the \emph{place} (factorization channel) of $J$. The weight $F$ is holomorphic wherever no $\det P_J$ vanishes, and near any record lying on the place of $J$ alone (identifying $J$ with its complement), $\det(P_J)\,F$ extends continuously to the place.
+\item[\textbf{D4.}] \emph{Graded pole factorization (sewing).} On the place of $J$ alone, write $P_J = \ell_M \lt_M^T \neq 0$, put $M = (\ell_M, \lt_M)$ and $-M = (\ell_M, -\lt_M)$, and permute the external legs to $(J, J^c)$ using the graded permutation rule D8 (producing the Koszul sign $\sigma_{\mathrm{perm}}(J)$). Then the continuous limit of $\det(P_J)\,F(J, J^c)$ equals
+\begin{equation}\label{eq:sewing_law}
+\lim_{\det P_J \to 0} \det(P_J)\,F(J, J^c) = \sum_{M} \sigma(c_M)\, A_L\bigl(J,\, (M', -M)\bigr)\, A_R\bigl((M, +M),\, J^c\bigr) ,
+\end{equation}
+where $\sigma(c_M) = (-1)^{c_M(c_M - 1)/2}$ is the pure-real spin-statistics sewing weight. Under $(\ell_M, \lt_M) \mapsto (t\ell_M, t^{-1}\lt_M)$, $A_L$ scales by $t^{-c_M}$ and $A_R$ by $t^{+c_M}$, so \eqref{eq:sewing_law} is independent of the spinor factorization of $P_J$; under swapping $(J, J^c) \leftrightarrow (J^c, J)$, $M \leftrightarrow M'$ ($c_M \mapsto -c_M$) multiplies \eqref{eq:sewing_law} by $\sigma(-c_M)/\sigma(c_M) = (-1)^{c_M} = (-1)^{c_M^2}$, matching the exact Koszul sign of swapping $J$ and $J^c$ (\cref{app:signs}). For two-end subsets $J=\{i,j\}$, $\det P_J = \ang{i}{j}\sq{i}{j}$ vanishes on two branches ($\ang{i}{j}=0$ and $\sq{i}{j}=0$), and factorization holds on both.
+\item[\textbf{D5.}] \emph{Slot-symmetric conjugation and positivity (no ghosts).} On open three-point branches (\cref{thm:acts}), replacing all three incoming species by their mirrors $(a_1, a_2, a_3) \mapsto (a_1', a_2', a_3')$ in the \emph{identical slot order} maps a $K$-bracket first-side coupling $g(a_1, a_2, a_3)$ to the conjugate second-side coupling
+\begin{equation}\label{eq:conjugation_law}
+\tilde{g}(a_1', a_2', a_3') = (-1)^K\, \overline{g(a_1, a_2, a_3)} .
+\end{equation}
+Because $(-1)^K$ depends only on $K = \half\sum c_i$ and not on slot positions, \eqref{eq:conjugation_law} is identically covariant under every permutation of the three legs (\cref{app:signs}). Every intermediate species $M$ enters \eqref{eq:sewing_law} with positive metric norm (no negative-metric ghosts).
+\item[\textbf{D6.}] \emph{Flat momentum balance.} Conservation \eqref{eq:balance} holds in a single fixed flat frame.
+\item[\textbf{D7.}] \emph{Tree level.} No closed loops appear in $F$. (In \cref{sec:atom}, one-loop anomaly conditions are introduced explicitly as external inputs rather than derived from D7.)
+\item[\textbf{D8.}] \emph{Graded permutation covariance (spin-statistics).} Swapping any two adjacent legs $(e_i, a_i)$ and $(e_{i+1}, a_{i+1})$ of counts $(c_i, c_{i+1})$ in any all-incoming amplitude $F$ multiplies $F$ by the Koszul sign $(-1)^{c_i c_{i+1}}$:
+  \begin{itemize}
+  \item[\textbf{D8a}] \emph{(Even-count Bose symmetry):} $+1$ whenever at least one of the two swapped legs has even count (used in relabeling \cref{thm:pair_bound,thm:room_bound} and in \cref{thm:gauge_unique}(a)).
+  \item[\textbf{D8b}] \emph{(Odd-count Fermi antisymmetry):} $-1$ whenever both swapped legs have odd count (used in fermionic mirror signs and the conditional count-$3$ norm sum in \cref{sec:mirror_self}; not required to exclude reading acts at counts $n \ge 5$).
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+Note the exact logical dependence on the grading signs in D4, D5, and D8: the positive-norm bounds (\cref{thm:pair_bound,thm:room_bound}) and the elimination of counts $n \ge 5$ (\cref{thm:reading_acts}(b)) depend only on a common nonzero phase within each fixed-count sum and hold for either choice of odd exchange sign; the specific relative signs governing the count-$2$ commutator (\cref{thm:gauge_unique}(a)), fermionic mirror couplings (\cref{thm:mirror}), and the count-$3$ sum of norms (see \eqref{eq:susy_sum}) rely on the full unified graded sewing convention \eqref{eq:sewing_law}--\eqref{eq:conjugation_law} together with D8 (altering D8b while retaining the $J \leftrightarrow J^c$ block-exchange identity would require modifying the sewing weight $\sigma(c_M)$ accordingly).
+
+\begin{remark}[Scale-free electrodynamics ansatz]\label{rem:scale_free}
+A restricted scale-free ansatz tailored solely to electrodynamics imposes additional constraints: dimensionless three-point vertices ($K = 1$), identical scaling on initial and final source legs, strictly vanishing amplitudes under large complex momentum shifts (\cref{sec:missing_axiom}), and restricting intermediate channels to photons and matter. Count-$4$ gravity violates all of these except equal initial-final scaling. Relaxing those specialized electrodynamic clauses is therefore necessary even to pose the question of whether spin-$2$ interactions exist; we return to the exact shift obstruction in \cref{sec:missing_axiom}.
+\end{remark}
+
+The first structural constraint follows from D1 and D2 alone.
+
+\begin{proposition}[Even total count]\label{prop:even_sum}
+If a closed record $(e_1,\dots,e_r)$ with counts $(c_1,\dots,c_r)$ has a nonzero weight $F$ obeying D1 and D2, then $\sum_{i=1}^r c_i$ is even. In particular, an odd-count quantum cannot leave an account's count unchanged in any three-point vertex.
+\end{proposition}
+\begin{proof}
+Applying the frames $A = -I$, $B = -I \in \SL$ maps every $(\ell_i, \lt_i)$ to $(-\ell_i, -\lt_i)$ and leaves $F$ invariant by D2. The exact same transformation is obtained by setting $t = -1$ in D1 on every leg simultaneously, multiplying $F$ by $\prod_{i=1}^r (-1)^{c_i} = (-1)^{\sum c_i}$. If $F \neq 0$, then $(-1)^{\sum c_i} = 1$, so $\sum c_i$ is even. For an account of count $c$ taking in a quantum of count $n$ and emerging with count $c$, the three incoming counts are $(n, c, -c)$ with sum $n$, which must be even.
+\end{proof}
+
+Notice what \cref{prop:even_sum} says and does not say. Odd counts do \emph{not} vanish or fail conservation: count $1$ is spin-$1/2$ matter (electrons, neutrinos, quarks), and odd-count quanta can participate in vertices that change a partner's count by an odd integer. What fails for odd counts $n = 1, 3, 5, 7, \dots$ is a helicity-preserving vertex $(n, c, -c)$, because the formal bracket number $K = n/2$ is half-integral.
+
+\begin{theorem}[Three-point vertices on the open branches]\label{thm:acts}
+Let $e_1, e_2, e_3$ form a closed three-end record with counts $(c_1, c_2, c_3)$ and total $s = c_1 + c_2 + c_3$. Then either all three pairs $\lt_1, \lt_2, \lt_3$ are proportional or all three pairs $\ell_1, \ell_2, \ell_3$ are proportional. Restrict to the two open nondegenerate branches:
+\begin{itemize}
+\item \emph{First side:} all $\lt_i$ are parallel and all $\ang{i}{j} \neq 0$;
+\item \emph{Second side:} all $\ell_i$ are parallel and all $\sq{i}{j} \neq 0$,
+\end{itemize}
+excluding the degenerate collinear intersection where both sets of spinors are simultaneously parallel and every bracket vanishes. Under D1 and D2, if $s$ is odd then $F = 0$. If $s$ is even, put $K = s/2$ on the first side and $\tilde{K} = -s/2$ on the second side. Then there exist complex constants $g$ and $\tilde{g}$ (the \emph{strengths}) such that
+\begin{align}
+F_{\mathrm{first}} &= g\,\ang{1}{2}^{K - c_3}\,\ang{2}{3}^{K - c_1}\,\ang{3}{1}^{K - c_2}, \qquad 2K = c_1 + c_2 + c_3, \label{eq:act_first}\\
+F_{\mathrm{second}} &= \tilde{g}\,\sq{1}{2}^{\tilde{K} + c_3}\,\sq{2}{3}^{\tilde{K} + c_1}\,\sq{3}{1}^{\tilde{K} + c_2}, \qquad 2\tilde{K} = -(c_1 + c_2 + c_3). \label{eq:act_second}
+\end{align}
+\end{theorem}
+\begin{proof}
+Since $P_1 + P_2 + P_3 = 0$, taking determinants gives $\ang{1}{2}\sq{1}{2} = \det(P_1+P_2) = \det(-P_3) = 0$, and cyclically $\ang{2}{3}\sq{2}{3} = \ang{3}{1}\sq{3}{1} = 0$. If $\ang{1}{2} \neq 0$, then $\sq{1}{2} = 0$, so $\lt_1$ and $\lt_2$ are nonzero multiples of a single spinor $\chi$; then $P_3 = -(\ell_1\lt_1^T + \ell_2\lt_2^T)$ has row space spanned by $\chi$, so $\lt_3$ is also a multiple of $\chi$. Conversely, if $\sq{1}{2} \neq 0$, all three $\ell_i$ are parallel.
+
+On the open first-side branch ($\ang{i}{j} \neq 0$, $\lt_i = \alpha_i \chi$ with $\alpha_i \neq 0$), balance \eqref{eq:balance} reads $\alpha_1\ell_1 + \alpha_2\ell_2 + \alpha_3\ell_3 = 0$. Contracting with $\ell_1, \ell_2, \ell_3$ fixes the ratios $\alpha_1 : \alpha_2 : \alpha_3 = \ang{2}{3} : \ang{3}{1} : \ang{1}{2}$ unambiguously because all three brackets are nonzero. The remaining common scale of $\chi$ is removed by a frame transformation $B \in \SL$ satisfying $B\chi = b\chi$, leaving $F$ invariant by D2. Thus $F$ depends solely on the three $\SL$-invariants $\ang{1}{2}, \ang{2}{3}, \ang{3}{1} \in \C\setminus\{0\}$, which vary independently. Applying D1 to leg $1$ ($\ell_1 \mapsto t_1\ell_1$, $\lt_1 \mapsto t_1^{-1}\lt_1$, rescaling $\alpha_1 \mapsto t_1^{-1}\alpha_1$ consistently) fixes the homogeneity exponents uniquely:
+\[
+a_{12} + a_{31} = c_1, \qquad a_{12} + a_{23} = c_2, \qquad a_{23} + a_{31} = c_3 ,
+\]
+giving $a_{12} = (c_1+c_2-c_3)/2 = K - c_3$ and its cyclic permutations, which is \eqref{eq:act_first}. The open second-side branch is identical upon exchanging $\ell \leftrightarrow \lt$ and negating all counts. Vanishing for odd $s$ follows from \cref{prop:even_sum}.
+\end{proof}
+
+\begin{remark}[Collinear intersection and momentum-dimension projection]\label{rem:dim_norm}
+On the degenerate collinear intersection where all $\ell_i$ and all $\lt_i$ are simultaneously parallel, all brackets vanish and D1--D2 alone do not fix a zero-count weight (e.g.\ an indicator function supported on that intersection); every four-point factorization channel analyzed in \cref{sec:four_ends} evaluates three-point vertices strictly on the open nondegenerate branches of \cref{thm:acts}. We adopt the canonical four-dimensional amplitude dimension normalization (\Input): each spinor carries mass dimension $1/2$, each bracket carries momentum dimension $1$ (scaling as $\sigma^2$ under uniform complex spinor scaling $(\ell_i, \lt_i) \mapsto (\sigma\ell_i, \sigma\lt_i)$), a $K$-bracket three-point vertex has momentum dimension $K$, and a pole residue product of two sub-amplitudes of momentum dimensions $d_L, d_R$ divided by $\det P_J$ (momentum dimension $2$, spinor scaling $\sigma^4$) has momentum dimension $d = d_L + d_R - 2$ (scaling as $\sigma^{2d}$). For any integer $d$, the Fourier integral
+\begin{equation}\label{eq:fourier_proj}
+F_{(d)}(\ell, \lt) = \frac{1}{2\pi}\int_0^{2\pi} \mathrm{e}^{-2\ii d\theta}\, F(\mathrm{e}^{\ii\theta}\ell, \mathrm{e}^{\ii\theta}\lt)\,\rd\theta
+\end{equation}
+extracts the homogeneous Laurent coefficient of spinor scaling degree $2d$ off the poles. Because a uniform scaling $\mathrm{e}^{\ii\theta}$ commutes with D1--D3 and preserves all pole loci, $F_{(d)}$ obeys D1--D3 and D6, while D4 projects on regular subrecords onto the dimension convolution $\sum_{d_L + d_R - 2 = d}$ over pairs of lower-point dimensions summing to $d + 2$ (for example, two $K = 1$ cubics contribute to a $d = 0$ four-point pole, not to $d = 1$; a single homogeneous projection $F_{(d)}$ need not satisfy the original unprojected D4 with unchanged lower-point amplitudes). Equal bracket counts $K_1 = \tilde{K}_2 = K$ on opposite vertices follow specifically from the balanced four-point sector $(n, -n, c, -c)$ studied in \cref{thm:reading_acts}, so $F_{(2K-2)}$ isolates that single $K$-bracket sector cleanly and excludes contact terms of any other momentum dimension.
+\end{remark}

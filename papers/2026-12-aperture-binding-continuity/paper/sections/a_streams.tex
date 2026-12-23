@@ -1,0 +1,113 @@
+\section{Proofs for return streams, trace invariance, and closed forms}\label{app:streams}
+
+This appendix supplies the complete proofs of the anchor-degree bound used in \cref{thm:phi_bounds}, clockless trace invariance in \cref{thm:phi_invariances}(b), and the exact closed-form weights in \cref{thm:matched}(b).
+
+\begin{lemma}[Anchor-degree bound $4M\leq\degend{a}(h)$]\label{lem:four-m}
+For any finite history $h$ and any key $w=(a,p,q)$ whose stream $z(h,w)$ has length $M$,
+\begin{equation}\label{eq:four-m}
+4M\leq\degend{a}(h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $e_{i_0},e_{i_1},\dots,e_{i_{K-1}}$ be the own list of account $a$ in $h$ (\cref{def:swap}), indexed by $0\leq t<K$, where each non-self exchange contributes $1$ to $\degend{a}(h)$ and each self-exchange contributes $2$, so $K\leq\degend{a}(h)$. By \cref{def:excursion}, every accepted paired return with key $w=(a,p,q)$ starting at own-list position $t$ occupies four consecutive positions $t,t+1,t+2,t+3$ in $a$'s own list:
+\begin{itemize}[leftmargin=1.6em]
+\item $t$: outgoing $\ev{a}{p_1}$ (first excursion launch),
+\item $t+1$: incoming $\ev{p_{\abs{p}}}{a}$ (first excursion return),
+\item $t+2$: outgoing $\ev{a}{q_1}$ (second excursion launch),
+\item $t+3$: incoming $\ev{q_{\abs{q}}}{a}$ (second excursion return).
+\end{itemize}
+Because $p\cap q=\emptyset$, we have $p_1\neq q_1$. Suppose two distinct occurrences of the \emph{same} key $w=(a,p,q)$ begin at own-list positions $t<t'$. We claim $t'\geq t+4$:
+\begin{itemize}[leftmargin=1.6em]
+\item $t'\neq t+1$ and $t'\neq t+3$, because positions $t+1$ and $t+3$ are incoming to $a$, whereas any return launch is outgoing from $a$;
+\item $t'\neq t+2$, because position $t+2$ departs to $q_1$, whereas any occurrence of $w$ must depart first to $p_1\neq q_1$.
+\end{itemize}
+Hence the $M$ blocks $\{t,t+1,t+2,t+3\}$ belonging to the $M$ occurrences of $w$ are pairwise disjoint subsets of $\{0,\dots,K-1\}$, giving $4M\leq K\leq\degend{a}(h)$.
+\end{proof}
+
+\begin{proposition}[Clockless trace invariance of paired-return streams]\label{prop:trace-inv}
+If $h_1$ and $h_2$ are equivalent histories (\cref{def:swap}), then for every key $w=(a,p,q)$, $z(h_1,w)=z(h_2,w)$ as ordered lists, $\degend{a}(h_1)=\degend{a}(h_2)$, and $\phi(B,h_1)=\phi(B,h_2)$ for every aperture $B$.
+\end{proposition}
+
+\begin{proof}
+It suffices to check a single swap of two neighboring disjoint exchanges $e_k=(\ev{a_k}{b_k};U_k)$ and $e_{k+1}=(\ev{a_{k+1}}{b_{k+1}};U_{k+1})$ with $\{a_k,b_k\}\cap\{a_{k+1},b_{k+1}\}=\emptyset$. Let $\sigma$ be the transposition $(k\;k+1)$ on index positions $\{0,\dots,N-1\}$.
+
+Because $e_k$ and $e_{k+1}$ share no account, for every account $c$ the own list of $c$ in $h_2$ is obtained from the own list of $c$ in $h_1$ by relabelling each index $j$ to $\sigma(j)$ while keeping their exact order (\cref{lem:order}). Consequently:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item For every account $c$, $\degend{c}(h_2)=\degend{c}(h_1)$, and for every index $j$ belonging to account $c$'s own list, the ``very next exchange touching $c$'' pointer satisfies $\mathrm{next}_c^{h_2}(\sigma(j))=\sigma(\mathrm{next}_c^{h_1}(j))$ (with the last contact in $c$'s own list assigned a null successor fixed by $\sigma$).
+\item A sequence of indices $j_0<j_1<\dots<j_r$ forms a valid return excursion from $a$ in $h_1$ if and only if $\sigma(j_0),\dots,\sigma(j_r)$ forms a valid return excursion from $a$ in $h_2$. Indeed, adjacent steps $j_{m-1}$ and $j_m$ share account $v_m$, so $\{j_{m-1},j_m\}$ can never equal the disjoint pair $\{k,k+1\}$; hence $\sigma(j_{m-1})<\sigma(j_m)$ strictly for every $m$, and every intervening-absence and next-contact condition transfers verbatim with the identical matrix product $H$.
+\item By the same token, for a fixed anchor $a$, two distinct paired-return launches $i<i'$ both touch $a$, so $\{i,i'\}\neq\{k,k+1\}$, and therefore $\sigma(i)<\sigma(i')$.
+\end{enumerate}
+Hence $h_1$ and $h_2$ accept the exact same paired returns for every key $w$ in the exact same order, giving $z(h_1,w)=z(h_2,w)$, $W(h_1,w)=W(h_2,w)$, and $\phi(B,h_1)=\phi(B,h_2)$.
+\end{proof}
+
+\begin{proposition}[Exact closed-form weights for period-$2$/period-$4$ schedules]\label{prop:closed-form-proof}
+Let $k=2r+1$ ($r\geq 0$) and $m=4k+4=8(r+1)$. Suppose a key $w=(a,p,q)$ produces the observation stream $z=[(x_j,y_j)]_{j=0}^{m-1}$ with $x_j=\alpha_j=(-1)^j$ and $y_j=\beta_j=(-1)^{\lfloor j/2\rfloor}$. Then
+\begin{equation}\label{eq:exact-weight-formula}
+W(h,w)=\frac{4k}{\degend{a}(h)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Here $M=m=4k+4\geq 8$. From \cref{eq:lag-params},
+\[
+n=\Bigl\lfloor\frac{4k+1}{2}\Bigr\rfloor=2k,\qquad L=(4k+4)-2-2k=2k+2=4(r+1).
+\]
+Compute the half-differences $v_j=(x_{j+1}-x_j)/2$ and $u_j=(y_{j+1}-y_j)/2$ for $0\leq j\leq 4k+2$:
+\begin{itemize}[leftmargin=1.6em]
+\item Since $x_j=(-1)^j$, $v_j=(-1)^{j+1}$ for all $j$. Because $L=2k+2$ is even, $v_{j+L}=v_j$ and $v_{j+L+1}=-v_j$, so $v_j v_{j+L}=1$ and $v_j v_{j+L+1}=-1$ for every $0\leq j<n$. Thus
+\[
+C_0(x)=1,\qquad C_1(x)=-1.
+\]
+\item Since $y_j=(-1)^{\lfloor j/2\rfloor}$ repeats $(+1,+1,-1,-1)$ with period $4$, $u_j$ repeats $(0,-1,0,+1)$ with period $4$: $u_j=0$ when $j$ is even, and $u_j^2=1$ when $j$ is odd. Because $L=4(r+1)$ is a multiple of $4$, $u_{j+L}=u_j$ for every $j$, whereas $u_{j+L+1}=u_{j+1}$ has opposite parity to $u_j$, so $u_j u_{j+L+1}=0$ for every $j$. Since $n=2k$ is even, exactly $k$ indices in $\{0,\dots,2k-1\}$ are odd and $k$ are even. Thus
+\[
+C_0(y)=\frac{k}{2k}=\frac12,\qquad C_1(y)=0.
+\]
+\end{itemize}
+Therefore $\area(z)=\abs{C_0(x)C_1(y)-C_1(x)C_0(y)}=\abs{1\cdot 0-(-1)\cdot\frac12}=\frac12$, and
+\[
+W(h,w)=\frac{4n}{\degend{a}(h)}\,\area(z)=\frac{4(2k)}{\degend{a}(h)}\cdot\frac12=\frac{4k}{\degend{a}(h)}.
+\]
+Substituting $\degend{a}(h)=4m=16(k+1)$ for $h_3$, $6m=24(k+1)$ for $h_{\mathrm{ref}}$ (and hub $0$ of $h_{\mathrm{emb}}$), and $8m=32(k+1)$ for hub $3$ of $h_{\mathrm{emb}}$ yields $\frac{k}{4(k+1)}$, $\frac{k}{6(k+1)}$, and $\frac{k}{8(k+1)}$ in \cref{eq:closed-forms}.
+\end{proof}
+
+\begin{proposition}[Complete key enumeration for matched and four-account webs]\label{prop:key-enum}
+Let $k=2r+1$ ($r\geq 0$) and $m=4k+4$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item In the standalone triple $h_3(a_0,a_1,a_2;m)$, exactly two keys occur: $(a_0,[a_1],[a_2])$ and $(a_0,[a_2],[a_1])$, both with weight $k/(4(k+1))$. Hence $\phi(\{a_0,a_1,a_2\},h_3)=k/(4(k+1))$.
+\item In the six-account reference web $h_{\mathrm{ref}}(m)$, exactly four keys occur: $(0,[1],[2])$, $(0,[2],[3])$, and $(3,[4],[5])$ each of weight $k/(6(k+1))$, and the wraparound key $(0,[3],[1])$ of weight $0$. Hence $\phi(\{0,\dots,5\},h_{\mathrm{ref}})=k/(6(k+1))$.
+\item In the nine-account embedded web $h_{\mathrm{emb}}(m)$, the only keys supported inside $M=\{0,\dots,5\}$ are the exact same four keys of part (b), with $(0,[1],[2])$ and $(0,[2],[3])$ at weight $k/(6(k+1))$, $(3,[4],[5])$ at weight $k/(8(k+1))$ (since $\degend{3}=8m$), and $(0,[3],[1])$ at weight $0$; every additional key in $h_{\mathrm{emb}}(m)$ visits the bath account $6\notin M$. Hence $\phi(M,h_{\mathrm{emb}})=k/(8(k+1))$.
+\item In the four-account block $h_4(a_0,a_1,a_2,a_3;m)$ defined in \cref{app:continuity}, exactly three keys occur: $(a_0,[a_1],[a_2])$ and $(a_0,[a_2],[a_3])$ each of weight $4k/\degend{a_0}$, and the wraparound key $(a_0,[a_3],[a_1])$ of weight $0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Observe first that in every web above, each leaf account touches only its unique hub, so every outgoing exchange from a leaf enters that hub; consequently, no two excursions from a leaf can have disjoint nonempty interiors ($p\cap q=\emptyset$), and leaves carry zero keys. Every key is therefore anchored at a hub.
+
+For (a), the own list of hub $a_0$ in $h_3$ alternates round by round as
+\[
+\ev{a_0}{a_1},\;\ev{a_1}{a_0},\;\ev{a_0}{a_2},\;\ev{a_2}{a_0}
+\]
+for $j=0,\dots,m-1$. Every maximal return excursion from $a_0$ is a single ping $a_0\to a_1\to a_0$ (response $\alpha_j$) or $a_0\to a_2\to a_0$ (response $\beta_j$). Starting at each round $j$, the consecutive pair of returns at hub $a_0$ is either the within-round key $(a_0,[a_1],[a_2])$ (length $M=m$, stream $(\alpha_j,\beta_j)$, weight $k/(4(k+1))$ by \cref{prop:closed-form-proof}) or the wraparound key $(a_0,[a_2],[a_1])$ bridging round $j$ to round $j+1$ ($0\leq j\leq m-2$). For the wraparound key, $M=m-1=4k+3$, so \cref{eq:lag-params} gives $n=\lfloor 4k/2\rfloor=2k$ and $L=(4k+3)-2-2k=2k+1=4r+3$. Its coordinates are $x_j=\beta_j$ and $y_j=\alpha_{j+1}=(-1)^{j+1}$, with half-differences $v_j=(0,-1,0,+1)_{j\bmod 4}$ and $u_j=(-1)^j$. Because $L\equiv 3\pmod 4$ and $L+1\equiv 0\pmod 4$:
+\begin{itemize}[leftmargin=1.6em]
+\item $j$ and $j+L$ have opposite parities, so $v_j v_{j+L}=0$ for all $j$, giving $C_0(x)=0$; meanwhile $v_{j+L+1}=v_j$, so $v_j v_{j+L+1}=v_j^2$ equals $1$ on the $k$ odd indices and $0$ on the $k$ even indices in $\{0,\dots,2k-1\}$, giving $C_1(x)=k/(2k)=1/2$;
+\item since $L$ is odd and $L+1$ is even, $u_j u_{j+L}=-1$ and $u_j u_{j+L+1}=+1$ for all $j$, giving $C_0(y)=-1$ and $C_1(y)=+1$.
+\end{itemize}
+Thus $\area(z)=\abs{0\cdot 1-\frac12(-1)}=\frac12$ and $W(h_3,(a_0,[a_2],[a_1]))=\frac{4(2k)}{4m}\cdot\frac12=\frac{k}{4(k+1)}$, tying $(a_0,[a_1],[a_2])$. No other key exists in $h_3$, proving (a) as both a lower and upper bound.
+
+For (b), in $h_{\mathrm{ref}}$ the own list of hub $0$ cycles per round through the three pings $P(0,1;\alpha_j)$, $P(0,2;\beta_j)$, $P(0,3;\alpha_j)$. Thus the only consecutive return pairs at hub $0$ are:
+\begin{itemize}[leftmargin=1.6em]
+\item $(0,[1],[2])$ with stream $(\alpha_j,\beta_j)$ ($M=m$), weight $k/(6(k+1))$ by \cref{prop:closed-form-proof};
+\item $(0,[2],[3])$ with stream $(\beta_j,\alpha_j)$ ($M=m$), weight $k/(6(k+1))$ by invariance of $\area(z)$ under swapping $x\leftrightarrow y$ (the signed determinant changes sign while its absolute value is unchanged);
+\item the wraparound $(0,[3],[1])$ with stream $(\alpha_j,\alpha_{j+1})$ ($M=m-1$), which satisfies $y_j=-x_j$ and therefore has weight $0$ by \cref{thm:phi_zeros}(a).
+\end{itemize}
+At hub $3$, each round's own list reads $P(3,4;\alpha_j)$ and $P(3,5;\beta_j)$ first, followed by the incoming bridge $\ev03,\ev30$ ($P(0,3;\alpha_j)$) last. The consecutive pair $(3,[4],[5])$ yields stream $(\alpha_j,\beta_j)$ ($M=m$) and weight $k/(6(k+1))$. After $\ev53$, the very next exchange at hub $3$ is the incoming bridge $\ev03$ (not an outgoing launch from $3$), interrupting any wraparound $(3,[5],[4])$. Nor can the outgoing bridge return $\ev30$ initiate a valid return excursion from $3$: after $\ev30$, the next contact of $0$ is the next round's $\ev01$ (or the history ends after the final round), which returns to $0$ and repeats interior vertex $0$ before touching $3$ again, violating the vertex-simple interior condition. Hence these four keys are exhaustive for $h_{\mathrm{ref}}$; since $(3,[4],[5])$ is the sole key spanning the cut $\{4\}$, $\phi(\{0,\dots,5\},h_{\mathrm{ref}})=k/(6(k+1))$.
+
+For (c), replacing $E_{\mathrm{fill}}$ in each round with the six bath exchanges
+\[
+\bigl[\,(\ev36;U_j^{(0)}),\,(\ev63;U_j^{(1)}),\,(\ev67;U_j^{(2)}),\,(\ev76;U_j^{(3)}),\,(\ev68;U_j^{(4)}),\,(\ev86;U_j^{(5)})\,\bigr]
+\]
+following the bridge $P(0,3;\alpha_j)$ adds two ends per round at hub $3$ (raising $\degend{3}$ from $6m$ to $8m$) and introduces only bath excursions visiting $6\notin M$. At hub $3$, the incoming bridge $\ev03$ still follows $\ev53$ and blocks wraparound, and any pair involving $(\ev36;U_j^{(0)})$ has support containing $6\notin M$. Thus the keys with $V(w)\subseteq M$ are identical to those of $h_{\mathrm{ref}}$, with $(3,[4],[5])$ rescaled by $6m/(8m)$ to $k/(8(k+1))$, establishing both lower and upper bounds on $\phi(M,h_{\mathrm{emb}})$.
+
+For (d), hub $a_0$ of $h_4(a_0,a_1,a_2,a_3;m)$ has the exact same per-round three-ping pattern as hub $0$ of $h_{\mathrm{ref}}$ with signs $(\alpha_j,\beta_j,\alpha_j)$, yielding precisely $(a_0,[a_1],[a_2])$ and $(a_0,[a_2],[a_3])$ at weight $4k/\degend{a_0}$ and the wraparound $(a_0,[a_3],[a_1])$ at weight $0$.
+\end{proof}

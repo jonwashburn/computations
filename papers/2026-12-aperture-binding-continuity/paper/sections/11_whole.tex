@@ -1,0 +1,55 @@
+\PartHeading{III}{The Whole and Continuity}
+
+\section{Whole-universe integration}\label{sec:whole}
+
+Applying the exact same coherence functional $\phi$ and \cref{post:bind} to the entire finite set of accounts $U$, with no special exemption for the whole, yields an exact finite-history classification. Because $U$ has no strict superset, \cref{post:bind} at threshold $\theta\geq 0$ declares the whole to be a single unified perspective if and only if $\phi(U,h)>\theta$.
+
+\begin{theorem}[Spanning classification of the whole]\label{thm:whole}
+Let $U$ be a finite set of accounts, $h$ a finite history on $U$, and $\theta\geq 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\phi(U,h)>\theta$ if and only if $\abs{U}\geq 2$ and every nonempty proper cut $S\in\mathcal C(U)$ is spanned by a key $w$ of $h$ with $W(h,w)>\theta$.
+\item If even one account $a\in U$ is silent in $h$ ($\degend{a}(h)=0$), then $\phi(U,h)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), if $\abs{U}<2$ then $\phi(U,h)=0\leq\theta$ by \cref{eq:phi}. For $\abs{U}\geq 2$, $\phi(U,h)$ is the minimum over the finite nonempty family $\mathcal C(U)$ of the cut maxima $\max(\{0\}\cup\{W(h,w):w\text{ spans }S\})$. A minimum of finitely many numbers strictly exceeds $\theta\geq 0$ if and only if every cut maximum strictly exceeds $\theta$, which (since $\theta\geq 0$) holds if and only if every cut is spanned by some key with $W(h,w)>\theta$. For (b), if $\abs{U}<2$ then $\phi(U,h)=0$; if $\abs{U}\geq 2$ and $a\in U$ participates in no exchange of $h$, then the singleton cut $\{a\}\in\mathcal C(U)$ has no directed crossing at all, so $\phi(U,h)=0$ by \cref{thm:phi_zeros}(b).
+\end{proof}
+
+\begin{theorem}[Mutual-horizon islands and permanent ledger retention]\label{thm:horizon}
+Let $h_{\mathrm{past}}$ and $h_{\mathrm{fut}}$ be finite histories on a finite universe $U$. Suppose $h_{\mathrm{fut}}$ admits a nonempty proper cut $A\in\mathcal C(U)$ with no directed exchange from $A$ to $U\setminus A$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\phi(U,h')=0$ for every history $h'$ equivalent to $h_{\mathrm{fut}}$ under swaps of disjoint exchanges (\cref{def:swap});
+\item (definitional) appending $h_{\mathrm{fut}}$ to $h_{\mathrm{past}}$ preserves all $2(\abs{h_{\mathrm{past}}}+\abs{h_{\mathrm{fut}}})$ owned ends in the full ledger $h_{\mathrm{past}}\Vert h_{\mathrm{fut}}$: no past list entry is erased.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) combines \cref{thm:phi_zeros}(b) (giving $\phi(U,h_{\mathrm{fut}})=0$) with clockless trace invariance (\cref{thm:phi_invariances}(b)). Part (b) is purely definitional from \cref{def:exchange}: every exchange adds $2$ ends to the universe, and append-only list concatenation retains all prior entries (which makes no physical claim that past entries remain readable from later states).
+\end{proof}
+
+\begin{table}[tb]
+\caption{Whole-universe classification on finite webs at $k=\val{whole.k}{257}$ ($m=\val{binding.k257.rounds}{1032}$ rounds) and threshold $\theta=\val{binding.theta}{1/12}$. In the joined six-account web, accounts $1$ and $5$ never directly meet ($\val{whole.pairs_that_never_meet}{0}$ exchanges between them), yet the whole clears $\theta$. Provenance: horizon $k$ and $\theta$ \Input; perspective rule \Post; all $\phi$ values and end counts \Calc.}\label{tab:whole}
+\small
+\begin{tabularx}{\textwidth}{@{}Llll@{}}
+\toprule
+Finite universe $U$ and history & $\phi(U,h)$ & Unified whole? & Remarks\\
+\midrule
+Six accounts, joined by $0\leftrightarrow 3$ bridge & $\val{whole.joined}{257/1548}$ ($\val{whole.joined}{0.16602}$) & yes & $1$ and $5$ never directly meet ($\val{whole.pairs_that_never_meet}{0}$)\\
+Six accounts, bridge replaced by self-exchanges & $\val{whole.parted}{0}$ & no & Each island stays $\val{whole.island}{257/1548}$; $\val{whole.ends_when_parted}{20,640}$ ends\\
+Seven accounts (one silent seventh account) & $\val{whole.one_silent_account}{0}$ & no & Single silent account cuts the whole\\
+Empty history on six accounts & $\val{whole.no_exchange}{0}$ & no & Zero exchanges\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:whole} illustrates \cref{thm:whole,thm:horizon} on the six-account universe (removing the external filler accounts $\{6,7\}$ of \cref{sec:histories}, which would otherwise act as silent or detached accounts). Three important caveats govern the physical reading of \cref{thm:whole,thm:horizon}:
+
+\paragraph{1. Local chains escape far separation.}
+In the joined six-account web of \cref{tab:whole}, accounts $1$ and $5$ never exchange directly ($\val{whole.pairs_that_never_meet}{0}$ direct meetings), yet overlapping keys along the local chain $1\text{--}0\text{--}3\text{--}5$ span every cut and hold $\phi(U)=\val{whole.joined}{257/1548}>\theta$. Direct long-range contact between distant pairs is therefore not required for global cut-based integration.
+
+\paragraph{2. Window-level non-contemporaneous aggregation and strict supersets.}
+The functional $\phi$ aggregates connectivity across the entire selected history window rather than enforcing simultaneous interaction. On five accounts $\{0,1,2,3,4\}$, consider the concatenation $h_3(0,1,2;8)\Vert h_3(3,4,2;8)$. In the first half alone, accounts $3$ and $4$ are silent, so $\phi(U)=\val{whole.two_windows.first}{0}$; in the second half alone, accounts $0$ and $1$ are silent, so $\phi(U)=\val{whole.two_windows.second}{0}$. Yet on the concatenated window, the two keys $(0,[1],[2])$ and $(3,[4],[2])$ overlap at account $2$, span every cut of $\{0,1,2,3,4\}$, and yield $\phi(U)=\val{whole.two_windows.together}{1/8}>\theta$, even though the two halves never act simultaneously and transfer no amplitude between $\{0,1\}$ and $\{3,4\}$. The same concatenated history also demonstrates why \cref{post:bind} must quantify over \emph{all} strict supersets rather than single-account additions: $\{0,1,2\}$ scores $1/8$, adding account $3$ alone or account $4$ alone drops $\phi$ to $0$, yet adding both $3$ and $4$ restores $1/8$, disqualifying $\{0,1,2\}$ as a perspective. Likewise, for $\theta>0$, adding benign self-exchanges outside active probe interiors can dilute anchor degrees to yield $0<\phi(U)<\theta$ without breaking connectivity.
+
+\paragraph{3. Conditional cosmological scope.}
+In de Sitter expansion with Hubble rate $H>0$, speed $c>0$, and any fixed comoving distance $d_0>0$, the elementary inequality $(c/H)\ee^{-Ht}<d_0$ holds for all sufficiently large $t$. That inequality does \emph{not} derive an exchange-history cut from spacetime geometry. Conditionally, if accelerating cosmological expansion produces a nontrivial cut with zero directed crossing on late finite windows, \cref{thm:horizon} forces $\phi(U,h_{\mathrm{fut}})=0$ independently of serialization order while retaining all prior ends in the full ledger; if local chains survive only below $\theta$, then $\phi\leq\theta$. Whether physical vacuum or field degrees of freedom sustain a spanning local chain above threshold across cosmic voids remains open (\cref{sec:scope}).

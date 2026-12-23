@@ -1,0 +1,541 @@
+Keys for the paper: \val{key}{printed text}. One line for each number in fixtures.json that has a name.
+Printed text: an integer, a decimal (compared at the printed rounding), a/b or \frac{a}{b}, 2.2687\times10^{39}, or an inequality <10^{-21}.
+A complex number has two parts: add .re or .im to its key. Third column: one way to print it.
+
+counts.0.count                                             [Model input / derived bound]   \val{counts.0.count}{0}
+counts.0.helicity                                          [Calculated]                    \val{counts.0.helicity}{0}
+counts.0.brackets                                          [Calculated]                    \val{counts.0.brackets}{0}
+counts.0.brackets_whole                                    [Calculated]                    \val{counts.0.brackets_whole}{yes}
+counts.0.powers_read                                       [Calculated]                    \val{counts.0.powers_read}{-1}   (the formula n/2 - 1; no act of this count reads that much)
+counts.0.faint_power                                       [Calculated]                    \val{counts.0.faint_power}{-1}
+counts.0.room                                              [Calculated]                    \val{counts.0.room}{2}   (less than zero: no weight fits)
+counts.0.mirror_sign                                       [Calculated]                    \val{counts.0.mirror_sign}{1}
+counts.0.free_strengths                                    [Calculated]                    \val{counts.0.free_strengths}{4}
+counts.0.long_range                                        [Calculated]                    \val{counts.0.long_range}{undecided}
+counts.0.fails_first                                       [Calculated]                    \val{counts.0.fails_first}{nothing}
+counts.0.reads                                             [Calculated]                    \val{counts.0.reads}{nothing}
+counts.0.verdict                                           [Calculated]                    \val{counts.0.verdict}{Nothing limits it, because it reads nothing that has to balance. Whether one exists is open.}
+counts.0.seen_in_nature                                    [Model input / derived bound]   \val{counts.0.seen_in_nature}{none seen}
+counts.1.count                                             [Model input / derived bound]   \val{counts.1.count}{1}
+counts.1.helicity                                          [Calculated]                    \val{counts.1.helicity}{1/2}
+counts.1.brackets                                          [Calculated]                    \val{counts.1.brackets}{1/2}
+counts.1.brackets_whole                                    [Calculated]                    \val{counts.1.brackets_whole}{no}
+counts.1.powers_read                                       [Calculated]                    \val{counts.1.powers_read}{-1/2}   (the formula n/2 - 1; no act of this count reads that much)
+counts.1.faint_power                                       [Calculated]                    \val{counts.1.faint_power}{-1/2}
+counts.1.room                                              [Calculated]                    \val{counts.1.room}{none}   (an odd count cannot leave the count of its account as it was)
+counts.1.mirror_sign                                       [Calculated]                    \val{counts.1.mirror_sign}{none}   (an odd count cannot leave the count of its account as it was)
+counts.1.free_strengths                                    [Calculated]                    \val{counts.1.free_strengths}{none}   (an odd count cannot leave the count of its account as it was)
+counts.1.long_range                                        [Calculated]                    \val{counts.1.long_range}{no}
+counts.1.fails_first                                       [Calculated]                    \val{counts.1.fails_first}{whole number of areas}
+counts.1.reads                                             [Calculated]                    \val{counts.1.reads}{nothing}
+counts.1.verdict                                           [Calculated]                    \val{counts.1.verdict}{An odd count changes the count of whatever takes it in. This is matter.}
+counts.1.seen_in_nature                                    [Model input / derived bound]   \val{counts.1.seen_in_nature}{electrons, neutrinos, quarks}
+counts.2.count                                             [Model input / derived bound]   \val{counts.2.count}{2}
+counts.2.helicity                                          [Calculated]                    \val{counts.2.helicity}{1}
+counts.2.brackets                                          [Calculated]                    \val{counts.2.brackets}{1}
+counts.2.brackets_whole                                    [Calculated]                    \val{counts.2.brackets_whole}{yes}
+counts.2.powers_read                                       [Calculated]                    \val{counts.2.powers_read}{0}
+counts.2.faint_power                                       [Calculated]                    \val{counts.2.faint_power}{-1}
+counts.2.room                                              [Calculated]                    \val{counts.2.room}{1}   (less than zero: no weight fits)
+counts.2.mirror_sign                                       [Calculated]                    \val{counts.2.mirror_sign}{-1}
+counts.2.free_strengths                                    [Calculated]                    \val{counts.2.free_strengths}{3}
+counts.2.long_range                                        [Calculated]                    \val{counts.2.long_range}{yes}
+counts.2.fails_first                                       [Calculated]                    \val{counts.2.fails_first}{nothing}
+counts.2.reads                                             [Calculated]                    \val{counts.2.reads}{a plain number}
+counts.2.verdict                                           [Calculated]                    \val{counts.2.verdict}{Light. It reads a plain number: the charge.}
+counts.2.seen_in_nature                                    [Model input / derived bound]   \val{counts.2.seen_in_nature}{light, gluons}
+counts.3.count                                             [Model input / derived bound]   \val{counts.3.count}{3}
+counts.3.helicity                                          [Calculated]                    \val{counts.3.helicity}{3/2}
+counts.3.brackets                                          [Calculated]                    \val{counts.3.brackets}{3/2}
+counts.3.brackets_whole                                    [Calculated]                    \val{counts.3.brackets_whole}{no}
+counts.3.powers_read                                       [Calculated]                    \val{counts.3.powers_read}{1/2}   (the formula n/2 - 1; no act of this count reads that much)
+counts.3.faint_power                                       [Calculated]                    \val{counts.3.faint_power}{-1/2}
+counts.3.room                                              [Calculated]                    \val{counts.3.room}{none}   (an odd count cannot leave the count of its account as it was)
+counts.3.mirror_sign                                       [Calculated]                    \val{counts.3.mirror_sign}{none}   (an odd count cannot leave the count of its account as it was)
+counts.3.free_strengths                                    [Calculated]                    \val{counts.3.free_strengths}{none}   (an odd count cannot leave the count of its account as it was)
+counts.3.long_range                                        [Calculated]                    \val{counts.3.long_range}{no}
+counts.3.fails_first                                       [Calculated]                    \val{counts.3.fails_first}{whole number of areas}
+counts.3.reads                                             [Calculated]                    \val{counts.3.reads}{half of energy and momentum}
+counts.3.verdict                                           [Calculated]                    \val{counts.3.verdict}{An odd count changes the count of whatever takes it in. Whether one exists is open. It would need gravity, and a twin for every particle.}
+counts.3.seen_in_nature                                    [Model input / derived bound]   \val{counts.3.seen_in_nature}{none seen}
+counts.4.count                                             [Model input / derived bound]   \val{counts.4.count}{4}
+counts.4.helicity                                          [Calculated]                    \val{counts.4.helicity}{2}
+counts.4.brackets                                          [Calculated]                    \val{counts.4.brackets}{2}
+counts.4.brackets_whole                                    [Calculated]                    \val{counts.4.brackets_whole}{yes}
+counts.4.powers_read                                       [Calculated]                    \val{counts.4.powers_read}{1}
+counts.4.faint_power                                       [Calculated]                    \val{counts.4.faint_power}{-1}
+counts.4.room                                              [Calculated]                    \val{counts.4.room}{0}   (less than zero: no weight fits)
+counts.4.mirror_sign                                       [Calculated]                    \val{counts.4.mirror_sign}{1}
+counts.4.free_strengths                                    [Calculated]                    \val{counts.4.free_strengths}{1}
+counts.4.long_range                                        [Calculated]                    \val{counts.4.long_range}{yes}
+counts.4.fails_first                                       [Calculated]                    \val{counts.4.fails_first}{nothing}
+counts.4.reads                                             [Calculated]                    \val{counts.4.reads}{energy and momentum, once}
+counts.4.verdict                                           [Calculated]                    \val{counts.4.verdict}{Gravity. It reads energy and momentum once, with one strength for everything.}
+counts.4.seen_in_nature                                    [Model input / derived bound]   \val{counts.4.seen_in_nature}{gravity}
+counts.5.count                                             [Model input / derived bound]   \val{counts.5.count}{5}
+counts.5.helicity                                          [Calculated]                    \val{counts.5.helicity}{5/2}
+counts.5.brackets                                          [Calculated]                    \val{counts.5.brackets}{5/2}
+counts.5.brackets_whole                                    [Calculated]                    \val{counts.5.brackets_whole}{no}
+counts.5.powers_read                                       [Calculated]                    \val{counts.5.powers_read}{3/2}   (the formula n/2 - 1; no act of this count reads that much)
+counts.5.faint_power                                       [Calculated]                    \val{counts.5.faint_power}{3/2}
+counts.5.room                                              [Calculated]                    \val{counts.5.room}{none}   (an odd count cannot leave the count of its account as it was)
+counts.5.mirror_sign                                       [Calculated]                    \val{counts.5.mirror_sign}{none}   (an odd count cannot leave the count of its account as it was)
+counts.5.free_strengths                                    [Calculated]                    \val{counts.5.free_strengths}{none}   (an odd count cannot leave the count of its account as it was)
+counts.5.long_range                                        [Calculated]                    \val{counts.5.long_range}{no}
+counts.5.fails_first                                       [Calculated]                    \val{counts.5.fails_first}{whole number of areas}
+counts.5.reads                                             [Calculated]                    \val{counts.5.reads}{nothing}
+counts.5.verdict                                           [Calculated]                    \val{counts.5.verdict}{An odd count changes the count of whatever takes it in, and no act of this count reads anything.}
+counts.5.seen_in_nature                                    [Model input / derived bound]   \val{counts.5.seen_in_nature}{none seen}
+counts.6.count                                             [Model input / derived bound]   \val{counts.6.count}{6}
+counts.6.helicity                                          [Calculated]                    \val{counts.6.helicity}{3}
+counts.6.brackets                                          [Calculated]                    \val{counts.6.brackets}{3}
+counts.6.brackets_whole                                    [Calculated]                    \val{counts.6.brackets_whole}{yes}
+counts.6.powers_read                                       [Calculated]                    \val{counts.6.powers_read}{2}   (the formula n/2 - 1; no act of this count reads that much)
+counts.6.faint_power                                       [Calculated]                    \val{counts.6.faint_power}{2}
+counts.6.room                                              [Calculated]                    \val{counts.6.room}{-1}   (less than zero: no weight fits)
+counts.6.mirror_sign                                       [Calculated]                    \val{counts.6.mirror_sign}{-1}
+counts.6.free_strengths                                    [Calculated]                    \val{counts.6.free_strengths}{0}
+counts.6.long_range                                        [Calculated]                    \val{counts.6.long_range}{no}
+counts.6.fails_first                                       [Calculated]                    \val{counts.6.fails_first}{balance at an angle}
+counts.6.reads                                             [Calculated]                    \val{counts.6.reads}{nothing}
+counts.6.verdict                                           [Calculated]                    \val{counts.6.verdict}{It would read energy and momentum twice. After two bodies deflect at an angle, only the strength zero is left.}
+counts.6.seen_in_nature                                    [Model input / derived bound]   \val{counts.6.seen_in_nature}{none seen}
+counts.7.count                                             [Model input / derived bound]   \val{counts.7.count}{7}
+counts.7.helicity                                          [Calculated]                    \val{counts.7.helicity}{7/2}
+counts.7.brackets                                          [Calculated]                    \val{counts.7.brackets}{7/2}
+counts.7.brackets_whole                                    [Calculated]                    \val{counts.7.brackets_whole}{no}
+counts.7.powers_read                                       [Calculated]                    \val{counts.7.powers_read}{5/2}   (the formula n/2 - 1; no act of this count reads that much)
+counts.7.faint_power                                       [Calculated]                    \val{counts.7.faint_power}{5/2}
+counts.7.room                                              [Calculated]                    \val{counts.7.room}{none}   (an odd count cannot leave the count of its account as it was)
+counts.7.mirror_sign                                       [Calculated]                    \val{counts.7.mirror_sign}{none}   (an odd count cannot leave the count of its account as it was)
+counts.7.free_strengths                                    [Calculated]                    \val{counts.7.free_strengths}{none}   (an odd count cannot leave the count of its account as it was)
+counts.7.long_range                                        [Calculated]                    \val{counts.7.long_range}{no}
+counts.7.fails_first                                       [Calculated]                    \val{counts.7.fails_first}{whole number of areas}
+counts.7.reads                                             [Calculated]                    \val{counts.7.reads}{nothing}
+counts.7.verdict                                           [Calculated]                    \val{counts.7.verdict}{An odd count changes the count of whatever takes it in, and no act of this count reads anything.}
+counts.7.seen_in_nature                                    [Model input / derived bound]   \val{counts.7.seen_in_nature}{none seen}
+counts.8.count                                             [Model input / derived bound]   \val{counts.8.count}{8}
+counts.8.helicity                                          [Calculated]                    \val{counts.8.helicity}{4}
+counts.8.brackets                                          [Calculated]                    \val{counts.8.brackets}{4}
+counts.8.brackets_whole                                    [Calculated]                    \val{counts.8.brackets_whole}{yes}
+counts.8.powers_read                                       [Calculated]                    \val{counts.8.powers_read}{3}   (the formula n/2 - 1; no act of this count reads that much)
+counts.8.faint_power                                       [Calculated]                    \val{counts.8.faint_power}{3}
+counts.8.room                                              [Calculated]                    \val{counts.8.room}{-2}   (less than zero: no weight fits)
+counts.8.mirror_sign                                       [Calculated]                    \val{counts.8.mirror_sign}{1}
+counts.8.free_strengths                                    [Calculated]                    \val{counts.8.free_strengths}{0}
+counts.8.long_range                                        [Calculated]                    \val{counts.8.long_range}{no}
+counts.8.fails_first                                       [Calculated]                    \val{counts.8.fails_first}{balance at an angle}
+counts.8.reads                                             [Calculated]                    \val{counts.8.reads}{nothing}
+counts.8.verdict                                           [Calculated]                    \val{counts.8.verdict}{It would read energy and momentum three times. After two bodies deflect at an angle, only the strength zero is left.}
+counts.8.seen_in_nature                                    [Model input / derived bound]   \val{counts.8.seen_in_nature}{none seen}
+counts.acts.all                                            [Calculated]                    \val{counts.acts.all}{224}
+counts.acts.read_nothing                                   [Calculated]                    \val{counts.acts.read_nothing}{54}
+counts.acts.struck_out                                     [Calculated]                    \val{counts.acts.struck_out}{159}
+counts.acts.left                                           [Calculated]                    \val{counts.acts.left}{11}
+counts.acts.left_count_2                                   [Calculated]                    \val{counts.acts.left_count_2}{3}
+counts.acts.left_count_3                                   [Calculated]                    \val{counts.acts.left_count_3}{3}
+counts.acts.left_count_4                                   [Calculated]                    \val{counts.acts.left_count_4}{5}
+counts.acts.by_rule.frame                                  [Calculated]                    \val{counts.acts.by_rule.frame}{80}
+counts.acts.by_rule.room                                   [Calculated]                    \val{counts.acts.by_rule.room}{31}
+counts.acts.by_rule.passes                                 [Calculated]                    \val{counts.acts.by_rule.passes}{24}
+counts.acts.by_rule.chain                                  [Calculated]                    \val{counts.acts.by_rule.chain}{24}
+deflection.formula.count_2                                 [Calculated]                    \val{deflection.formula.count_2}{0}
+deflection.formula.count_4                                 [Calculated]                    \val{deflection.formula.count_4}{0}
+deflection.formula.count_6                                 [Calculated]                    \val{deflection.formula.count_6}{sin(theta)}
+deflection.formula.count_8                                 [Calculated]                    \val{deflection.formula.count_8}{sqrt(3/2) sin(theta)}
+deflection.angles.30.theta_deg                             [Model input / derived bound]   \val{deflection.angles.30.theta_deg}{30}
+deflection.angles.30.count_2                               [Calculated]                    \val{deflection.angles.30.count_2}{0}
+deflection.angles.30.count_4                               [Calculated]                    \val{deflection.angles.30.count_4}{0}
+deflection.angles.30.count_6                               [Calculated]                    \val{deflection.angles.30.count_6}{1/2}
+deflection.angles.30.count_8                               [Calculated]                    \val{deflection.angles.30.count_8}{0.61237}
+deflection.angles.45.theta_deg                             [Model input / derived bound]   \val{deflection.angles.45.theta_deg}{45}
+deflection.angles.45.count_2                               [Calculated]                    \val{deflection.angles.45.count_2}{0}
+deflection.angles.45.count_4                               [Calculated]                    \val{deflection.angles.45.count_4}{0}
+deflection.angles.45.count_6                               [Calculated]                    \val{deflection.angles.45.count_6}{0.70711}
+deflection.angles.45.count_8                               [Calculated]                    \val{deflection.angles.45.count_8}{0.86603}
+deflection.angles.60.theta_deg                             [Model input / derived bound]   \val{deflection.angles.60.theta_deg}{60}
+deflection.angles.60.count_2                               [Calculated]                    \val{deflection.angles.60.count_2}{0}
+deflection.angles.60.count_4                               [Calculated]                    \val{deflection.angles.60.count_4}{0}
+deflection.angles.60.count_6                               [Calculated]                    \val{deflection.angles.60.count_6}{0.86603}
+deflection.angles.60.count_8                               [Calculated]                    \val{deflection.angles.60.count_8}{1.0607}
+deflection.angles.90.theta_deg                             [Model input / derived bound]   \val{deflection.angles.90.theta_deg}{90}
+deflection.angles.90.count_2                               [Calculated]                    \val{deflection.angles.90.count_2}{0}
+deflection.angles.90.count_4                               [Calculated]                    \val{deflection.angles.90.count_4}{0}
+deflection.angles.90.count_6                               [Calculated]                    \val{deflection.angles.90.count_6}{1}
+deflection.angles.90.count_8                               [Calculated]                    \val{deflection.angles.90.count_8}{1.2247}
+deflection.angles.120.theta_deg                            [Model input / derived bound]   \val{deflection.angles.120.theta_deg}{120}
+deflection.angles.120.count_2                              [Calculated]                    \val{deflection.angles.120.count_2}{0}
+deflection.angles.120.count_4                              [Calculated]                    \val{deflection.angles.120.count_4}{0}
+deflection.angles.120.count_6                              [Calculated]                    \val{deflection.angles.120.count_6}{0.86603}
+deflection.angles.120.count_8                              [Calculated]                    \val{deflection.angles.120.count_8}{1.0607}
+deflection.angles.180.theta_deg                            [Model input / derived bound]   \val{deflection.angles.180.theta_deg}{180}
+deflection.angles.180.count_2                              [Calculated]                    \val{deflection.angles.180.count_2}{0}
+deflection.angles.180.count_4                              [Calculated]                    \val{deflection.angles.180.count_4}{0}
+deflection.angles.180.count_6                              [Calculated]                    \val{deflection.angles.180.count_6}{0}
+deflection.angles.180.count_8                              [Calculated]                    \val{deflection.angles.180.count_8}{0}
+deflection.at_3_4_5.cos_theta                              [Model input / derived bound]   \val{deflection.at_3_4_5.cos_theta}{3/5}
+deflection.at_3_4_5.sin_theta                              [Model input / derived bound]   \val{deflection.at_3_4_5.sin_theta}{4/5}
+deflection.at_3_4_5.count_6                                [Calculated]                    \val{deflection.at_3_4_5.count_6}{4/5}
+deflection.at_3_4_5.count_6_square                         [Calculated]                    \val{deflection.at_3_4_5.count_6_square}{16/25}
+deflection.at_3_4_5.count_8_square                         [Calculated]                    \val{deflection.at_3_4_5.count_8_square}{24/25}
+deflection.best_strengths                                  [Calculated]                    \val{deflection.best_strengths}{equal strengths}   (no other list of four strengths of the same size misses by less, at any angle and any even count from 4 on)
+conserved.one_process.4.count_2                            [Calculated]                    \val{conserved.one_process.4.count_2}{3}
+conserved.one_process.4.count_4                            [Calculated]                    \val{conserved.one_process.4.count_4}{1}
+conserved.one_process.4.count_6                            [Calculated]                    \val{conserved.one_process.4.count_6}{0}
+conserved.one_process.4.count_8                            [Calculated]                    \val{conserved.one_process.4.count_8}{0}
+conserved.one_process.5.count_2                            [Calculated]                    \val{conserved.one_process.5.count_2}{4}
+conserved.one_process.5.count_4                            [Calculated]                    \val{conserved.one_process.5.count_4}{1}
+conserved.one_process.5.count_6                            [Calculated]                    \val{conserved.one_process.5.count_6}{0}
+conserved.one_process.5.count_8                            [Calculated]                    \val{conserved.one_process.5.count_8}{0}
+conserved.one_process.6.count_2                            [Calculated]                    \val{conserved.one_process.6.count_2}{5}
+conserved.one_process.6.count_4                            [Calculated]                    \val{conserved.one_process.6.count_4}{2}
+conserved.one_process.6.count_6                            [Calculated]                    \val{conserved.one_process.6.count_6}{0}
+conserved.one_process.6.count_8                            [Calculated]                    \val{conserved.one_process.6.count_8}{0}
+conserved.one_process.7.count_2                            [Calculated]                    \val{conserved.one_process.7.count_2}{6}
+conserved.one_process.7.count_4                            [Calculated]                    \val{conserved.one_process.7.count_4}{3}
+conserved.one_process.7.count_6                            [Calculated]                    \val{conserved.one_process.7.count_6}{0}
+conserved.one_process.7.count_8                            [Calculated]                    \val{conserved.one_process.7.count_8}{0}
+conserved.one_process.8.count_2                            [Calculated]                    \val{conserved.one_process.8.count_2}{7}
+conserved.one_process.8.count_4                            [Calculated]                    \val{conserved.one_process.8.count_4}{4}
+conserved.one_process.8.count_6                            [Calculated]                    \val{conserved.one_process.8.count_6}{0}
+conserved.one_process.8.count_8                            [Calculated]                    \val{conserved.one_process.8.count_8}{0}
+conserved.one_process.9.count_6                            [Calculated]                    \val{conserved.one_process.9.count_6}{0}
+conserved.one_process.10.count_6                           [Calculated]                    \val{conserved.one_process.10.count_6}{1}
+conserved.every_process.4.count_2                          [Calculated]                    \val{conserved.every_process.4.count_2}{3}
+conserved.every_process.4.count_4                          [Calculated]                    \val{conserved.every_process.4.count_4}{1}
+conserved.every_process.4.count_6                          [Calculated]                    \val{conserved.every_process.4.count_6}{0}
+conserved.every_process.4.count_8                          [Calculated]                    \val{conserved.every_process.4.count_8}{0}
+conserved.every_process.5.count_2                          [Calculated]                    \val{conserved.every_process.5.count_2}{4}
+conserved.every_process.5.count_4                          [Calculated]                    \val{conserved.every_process.5.count_4}{1}
+conserved.every_process.5.count_6                          [Calculated]                    \val{conserved.every_process.5.count_6}{0}
+conserved.every_process.5.count_8                          [Calculated]                    \val{conserved.every_process.5.count_8}{0}
+conserved.every_process.6.count_2                          [Calculated]                    \val{conserved.every_process.6.count_2}{5}
+conserved.every_process.6.count_4                          [Calculated]                    \val{conserved.every_process.6.count_4}{1}
+conserved.every_process.6.count_6                          [Calculated]                    \val{conserved.every_process.6.count_6}{0}
+conserved.every_process.6.count_8                          [Calculated]                    \val{conserved.every_process.6.count_8}{0}
+conserved.every_process.7.count_2                          [Calculated]                    \val{conserved.every_process.7.count_2}{6}
+conserved.every_process.7.count_4                          [Calculated]                    \val{conserved.every_process.7.count_4}{1}
+conserved.every_process.7.count_6                          [Calculated]                    \val{conserved.every_process.7.count_6}{0}
+conserved.every_process.7.count_8                          [Calculated]                    \val{conserved.every_process.7.count_8}{0}
+conserved.every_process.8.count_2                          [Calculated]                    \val{conserved.every_process.8.count_2}{7}
+conserved.every_process.8.count_4                          [Calculated]                    \val{conserved.every_process.8.count_4}{1}
+conserved.every_process.8.count_6                          [Calculated]                    \val{conserved.every_process.8.count_6}{0}
+conserved.every_process.8.count_8                          [Calculated]                    \val{conserved.every_process.8.count_8}{0}
+conserved.every_process.10.count_6                         [Calculated]                    \val{conserved.every_process.10.count_6}{0}
+conserved.note_on_many_ends                                [Calculated]                    \val{conserved.note_on_many_ends}{With six or more ends a single process lets unequal lists pass at count 4, and with ten or more ends one list at count 6. A strength belongs to a kind of particle and is the same in every process. Then only equal strengths are left at count 4, and none at count 6.}
+conserved.half_at_four_ends                                [Calculated]                    \val{conserved.half_at_four_ends}{2}   (count 3 reads one pair l: half of energy and momentum)
+conserved.veronese_rank_drop.ends_5_count_4                [Calculated]                    \val{conserved.veronese_rank_drop.ends_5_count_4}{2}
+conserved.veronese_rank_drop.ends_5_count_6                [Calculated]                    \val{conserved.veronese_rank_drop.ends_5_count_6}{0}
+conserved.veronese_rank_drop.ends_6_count_4                [Calculated]                    \val{conserved.veronese_rank_drop.ends_6_count_4}{3}
+conserved.veronese_rank_drop.ends_6_count_6                [Calculated]                    \val{conserved.veronese_rank_drop.ends_6_count_6}{1}
+conserved.veronese_rank_drop.ends_10_count_4               [Calculated]                    \val{conserved.veronese_rank_drop.ends_10_count_4}{7}
+conserved.veronese_rank_drop.ends_10_count_6               [Calculated]                    \val{conserved.veronese_rank_drop.ends_10_count_6}{5}
+faint.strengths                                            [Calculated]                    \val{faint.strengths}{those of the ends as listed, all coming in: an end that goes out counts with the mirror sign}
+faint.count_2_charges.reference_1                          [Calculated]                    \val{faint.count_2_charges.reference_1}{-122794/591435 + (783412/591435) i}
+faint.count_2_charges.reference_2                          [Calculated]                    \val{faint.count_2_charges.reference_2}{-122794/591435 + (783412/591435) i}
+faint.count_2_charges.reference_3                          [Calculated]                    \val{faint.count_2_charges.reference_3}{-122794/591435 + (783412/591435) i}
+faint.count_2_charges.reference_shows                      [Calculated]                    \val{faint.count_2_charges.reference_shows}{no}
+faint.count_2_lost.reference_1                             [Calculated]                    \val{faint.count_2_lost.reference_1}{3724/118287 + (220892/118287) i}
+faint.count_2_lost.reference_2                             [Calculated]                    \val{faint.count_2_lost.reference_2}{-196049/591435 + (675122/591435) i}
+faint.count_2_lost.reference_3                             [Calculated]                    \val{faint.count_2_lost.reference_3}{-1857541/2365740 + (3773833/2365740) i}
+faint.count_2_lost.reference_shows                         [Calculated]                    \val{faint.count_2_lost.reference_shows}{yes}
+faint.count_4_equal.reference_1                            [Calculated]                    \val{faint.count_4_equal.reference_1}{417088/1774305 + (696976/1774305) i}
+faint.count_4_equal.reference_2                            [Calculated]                    \val{faint.count_4_equal.reference_2}{417088/1774305 + (696976/1774305) i}
+faint.count_4_equal.reference_3                            [Calculated]                    \val{faint.count_4_equal.reference_3}{417088/1774305 + (696976/1774305) i}
+faint.count_4_equal.reference_shows                        [Calculated]                    \val{faint.count_4_equal.reference_shows}{no}
+faint.count_4_tipped.reference_1                           [Calculated]                    \val{faint.count_4_tipped.reference_1}{32643653/136906250 + (2180130638/5544703125) i}
+faint.count_4_tipped.reference_2                           [Calculated]                    \val{faint.count_4_tipped.reference_2}{315012229/1330728750 + (795425918/1996093125) i}
+faint.count_4_tipped.reference_3                           [Calculated]                    \val{faint.count_4_tipped.reference_3}{43905029/177430500 + (116894743/295717500) i}
+faint.count_4_tipped.reference_shows                       [Calculated]                    \val{faint.count_4_tipped.reference_shows}{yes}
+faint.count_6_equal.reference_1                            [Calculated]                    \val{faint.count_6_equal.reference_1}{-44320366328/83170546875 + (23646738304/83170546875) i}
+faint.count_6_equal.reference_2                            [Calculated]                    \val{faint.count_6_equal.reference_2}{44468229512/53894514375 + (-287121184/53894514375) i}
+faint.count_6_equal.reference_3                            [Calculated]                    \val{faint.count_6_equal.reference_3}{881435912/665364375 + (-7224959546/1996093125) i}
+faint.count_6_equal.reference_shows                        [Calculated]                    \val{faint.count_6_equal.reference_shows}{yes}
+faint.count_8_equal.reference_1                            [Calculated]                    \val{faint.count_8_equal.reference_1}{-16336716475744/11228023828125 + (-157670635136/3742674609375) i}
+faint.count_8_equal.reference_2                            [Calculated]                    \val{faint.count_8_equal.reference_2}{-159852587104/485050629375 + (-174618545024/161683543125) i}
+faint.count_8_equal.reference_3                            [Calculated]                    \val{faint.count_8_equal.reference_3}{-13010903752/17964838125 + (65156974232/5988279375) i}
+faint.count_8_equal.reference_shows                        [Calculated]                    \val{faint.count_8_equal.reference_shows}{yes}
+faint.scaling.pos_d1_count_2                               [Calculated]                    \val{faint.scaling.pos_d1_count_2}{4}
+faint.scaling.pos_d1_count_4                               [Calculated]                    \val{faint.scaling.pos_d1_count_4}{16}
+faint.scaling.pos_pole_half_count_2                        [Calculated]                    \val{faint.scaling.pos_pole_half_count_2}{4}
+faint.scaling.pos_pole_half_count_4                        [Calculated]                    \val{faint.scaling.pos_pole_half_count_4}{8}
+faint.scaling.neg_d1_count_2                               [Calculated]                    \val{faint.scaling.neg_d1_count_2}{1/4}
+faint.scaling.neg_d1_count_4                               [Calculated]                    \val{faint.scaling.neg_d1_count_4}{1/16}
+faint.scaling.neg_pole_half_count_2                        [Calculated]                    \val{faint.scaling.neg_pole_half_count_2}{4}
+faint.scaling.neg_pole_half_count_4                        [Calculated]                    \val{faint.scaling.neg_pole_half_count_4}{8}
+faint.scaling.physical_quarter_energy_ratio                [Calculated]                    \val{faint.scaling.physical_quarter_energy_ratio}{4}
+faint.negative_helicity.count_2_charges.reference_1        [Calculated]                    \val{faint.negative_helicity.count_2_charges.reference_1}{-7518/21905 + (-47964/21905) i}
+faint.negative_helicity.count_2_charges.reference_2        [Calculated]                    \val{faint.negative_helicity.count_2_charges.reference_2}{-7518/21905 + (-47964/21905) i}
+faint.negative_helicity.count_2_charges.reference_3        [Calculated]                    \val{faint.negative_helicity.count_2_charges.reference_3}{-7518/21905 + (-47964/21905) i}
+faint.negative_helicity.count_2_charges.reference_shows    [Calculated]                    \val{faint.negative_helicity.count_2_charges.reference_shows}{no}
+faint.negative_helicity.count_2_lost.reference_1           [Calculated]                    \val{faint.negative_helicity.count_2_lost.reference_1}{228/4381 + (-13524/4381) i}
+faint.negative_helicity.count_2_lost.reference_2           [Calculated]                    \val{faint.negative_helicity.count_2_lost.reference_2}{-12003/21905 + (-41334/21905) i}
+faint.negative_helicity.count_2_lost.reference_3           [Calculated]                    \val{faint.negative_helicity.count_2_lost.reference_3}{-113727/87620 + (-231051/87620) i}
+faint.negative_helicity.count_2_lost.reference_shows       [Calculated]                    \val{faint.negative_helicity.count_2_lost.reference_shows}{yes}
+faint.negative_helicity.count_4_equal.reference_1          [Calculated]                    \val{faint.negative_helicity.count_4_equal.reference_1}{98496/153335 + (-164592/153335) i}
+faint.negative_helicity.count_4_equal.reference_2          [Calculated]                    \val{faint.negative_helicity.count_4_equal.reference_2}{98496/153335 + (-164592/153335) i}
+faint.negative_helicity.count_4_equal.reference_3          [Calculated]                    \val{faint.negative_helicity.count_4_equal.reference_3}{98496/153335 + (-164592/153335) i}
+faint.negative_helicity.count_4_equal.reference_shows      [Calculated]                    \val{faint.negative_helicity.count_4_equal.reference_shows}{no}
+faint.negative_helicity.count_4_tipped.reference_1         [Calculated]                    \val{faint.negative_helicity.count_4_tipped.reference_1}{624416931/958343750 + (-514841346/479171875) i}
+faint.negative_helicity.count_4_tipped.reference_2         [Calculated]                    \val{faint.negative_helicity.count_4_tipped.reference_2}{24796881/38333750 + (-20871234/19166875) i}
+faint.negative_helicity.count_4_tipped.reference_3         [Calculated]                    \val{faint.negative_helicity.count_4_tipped.reference_3}{10368243/15333500 + (-82814643/76667500) i}
+faint.negative_helicity.count_4_tipped.reference_shows     [Calculated]                    \val{faint.negative_helicity.count_4_tipped.reference_shows}{yes}
+kinematics.deflected.direction_number                      [Model input / derived bound]   \val{kinematics.deflected.direction_number}{3/10 + (2/5) i}   (tan(theta/2) times the phase of the azimuth)
+mirror.count_2.sign                                        [Calculated]                    \val{mirror.count_2.sign}{-1}
+mirror.count_2.charge_and_mirror                           [Calculated]                    \val{mirror.count_2.charge_and_mirror}{0}
+mirror.count_4.sign                                        [Calculated]                    \val{mirror.count_4.sign}{1}
+mirror.count_4.charge_and_mirror                           [Calculated]                    \val{mirror.count_4.charge_and_mirror}{2}
+mirror.count_6.sign                                        [Calculated]                    \val{mirror.count_6.sign}{-1}
+mirror.count_6.charge_and_mirror                           [Calculated]                    \val{mirror.count_6.charge_and_mirror}{0}
+mirror.count_8.sign                                        [Calculated]                    \val{mirror.count_8.sign}{1}
+mirror.count_8.charge_and_mirror                           [Calculated]                    \val{mirror.count_8.charge_and_mirror}{2}
+mirror.graded_crossing.relabel_301_310_failures            [Calculated]                    \val{mirror.graded_crossing.relabel_301_310_failures}{0}
+mirror.graded_crossing.theorem_3_6_triples                 [Calculated]                    \val{mirror.graded_crossing.theorem_3_6_triples}{504}
+mirror.graded_crossing.h1_s_residue                        [Calculated]                    \val{mirror.graded_crossing.h1_s_residue}{5/6}
+mirror.graded_crossing.h2_s_residue                        [Calculated]                    \val{mirror.graded_crossing.h2_s_residue}{25/36}
+mirror.graded_crossing.six_branch_checks                   [Calculated]                    \val{mirror.graded_crossing.six_branch_checks}{180}
+equal_strength.kinds.hammer_mass                           [Model input / derived bound]   \val{equal_strength.kinds.hammer_mass}{7}
+equal_strength.kinds.feather_mass                          [Model input / derived bound]   \val{equal_strength.kinds.feather_mass}{1}
+equal_strength.free_strengths.all_linked                   [Calculated]                    \val{equal_strength.free_strengths.all_linked}{1}
+equal_strength.free_strengths.feather_not_linked           [Calculated]                    \val{equal_strength.free_strengths.feather_not_linked}{2}
+equal_strength.bodies.count_2                              [Calculated]                    \val{equal_strength.bodies.count_2}{3}
+equal_strength.bodies.count_4                              [Calculated]                    \val{equal_strength.bodies.count_4}{1}
+equal_strength.bodies.count_6                              [Calculated]                    \val{equal_strength.bodies.count_6}{0}
+equal_strength.bodies.backscatter_equal_mass.count_2       [Calculated]                    \val{equal_strength.bodies.backscatter_equal_mass.count_2}{3}
+equal_strength.bodies.backscatter_equal_mass.count_4       [Calculated]                    \val{equal_strength.bodies.backscatter_equal_mass.count_4}{2}
+equal_strength.bodies.backscatter_equal_mass.count_6       [Calculated]                    \val{equal_strength.bodies.backscatter_equal_mass.count_6}{2}
+equal_strength.bodies.backscatter_unequal_mass.count_2     [Calculated]                    \val{equal_strength.bodies.backscatter_unequal_mass.count_2}{3}
+equal_strength.bodies.backscatter_unequal_mass.count_4     [Calculated]                    \val{equal_strength.bodies.backscatter_unequal_mass.count_4}{2}
+equal_strength.bodies.backscatter_unequal_mass.count_6     [Calculated]                    \val{equal_strength.bodies.backscatter_unequal_mass.count_6}{1}
+equal_strength.tipped.formula                              [Calculated]                    \val{equal_strength.tipped.formula}{2 |delta| sin(theta/2)}
+equal_strength.tipped.delta                                [Model input / derived bound]   \val{equal_strength.tipped.delta}{1/100}
+equal_strength.tipped.deg_60                               [Calculated]                    \val{equal_strength.tipped.deg_60}{1/100}
+equal_strength.tipped.deg_90                               [Calculated]                    \val{equal_strength.tipped.deg_90}{0.014142}
+equal_strength.tipped.deg_180                              [Calculated]                    \val{equal_strength.tipped.deg_180}{1/50}
+self_action.counts.0.balances                              [Calculated]                    \val{self_action.counts.0.balances}{no}
+self_action.counts.0.source_of_its_own_kind                [Calculated]                    \val{self_action.counts.0.source_of_its_own_kind}{yes}
+self_action.counts.0.both                                  [Calculated]                    \val{self_action.counts.0.both}{no}
+self_action.counts.2.balances                              [Calculated]                    \val{self_action.counts.2.balances}{yes}
+self_action.counts.2.source_of_its_own_kind                [Calculated]                    \val{self_action.counts.2.source_of_its_own_kind}{no}
+self_action.counts.2.both                                  [Calculated]                    \val{self_action.counts.2.both}{no}
+self_action.counts.4.balances                              [Calculated]                    \val{self_action.counts.4.balances}{yes}
+self_action.counts.4.source_of_its_own_kind                [Calculated]                    \val{self_action.counts.4.source_of_its_own_kind}{yes}
+self_action.counts.4.both                                  [Calculated]                    \val{self_action.counts.4.both}{yes}
+self_action.counts.6.balances                              [Calculated]                    \val{self_action.counts.6.balances}{no}
+self_action.counts.6.source_of_its_own_kind                [Calculated]                    \val{self_action.counts.6.source_of_its_own_kind}{no}
+self_action.counts.6.both                                  [Calculated]                    \val{self_action.counts.6.both}{no}
+self_action.counts.8.balances                              [Calculated]                    \val{self_action.counts.8.balances}{no}
+self_action.counts.8.source_of_its_own_kind                [Calculated]                    \val{self_action.counts.8.source_of_its_own_kind}{yes}
+self_action.counts.8.both                                  [Calculated]                    \val{self_action.counts.8.both}{no}
+self_action.counts_that_balance                            [Calculated]                    \val{self_action.counts_that_balance}{2 and 4}
+self_action.count_with_both                                [Calculated]                    \val{self_action.count_with_both}{4}
+self_action.kinds_needed.count_2                           [Calculated]                    \val{self_action.kinds_needed.count_2}{3}
+self_action.kinds_needed.count_4                           [Calculated]                    \val{self_action.kinds_needed.count_4}{1}
+self_action.tables_of_three_kinds.tried                    [Calculated]                    \val{self_action.tables_of_three_kinds.tried}{19682}
+self_action.tables_of_three_kinds.pass                     [Calculated]                    \val{self_action.tables_of_three_kinds.pass}{20}
+self_action.tables_of_three_kinds.unitary_so3              [Calculated]                    \val{self_action.tables_of_three_kinds.unitary_so3}{20}   (all 20 closing tables rotate explicitly by exact Gaussian-rational U in U(3) to a unit phase times compact so(3) epsilon_{abc})
+self_action.tables_of_three_kinds.compact_so3              [Calculated]                    \val{self_action.tables_of_three_kinds.compact_so3}{2}
+self_action.tables_of_three_kinds.split_sl2r               [Calculated]                    \val{self_action.tables_of_three_kinds.split_sl2r}{18}
+self_action.tables_of_three_kinds.degenerate_solvable      [Calculated]                    \val{self_action.tables_of_three_kinds.degenerate_solvable}{0}
+self_action.tables_of_three_kinds.positive_killing_entry   [Calculated]                    \val{self_action.tables_of_three_kinds.positive_killing_entry}{18}
+self_action.tables_of_three_kinds.killing_det              [Calculated]                    \val{self_action.tables_of_three_kinds.killing_det}{-8}
+self_action.tables_of_three_kinds.compact_trace            [Calculated]                    \val{self_action.tables_of_three_kinds.compact_trace}{-6}
+self_action.tables_of_three_kinds.split_trace              [Calculated]                    \val{self_action.tables_of_three_kinds.split_trace}{2}
+self_action.light_on_light                                 [Calculated]                    \val{self_action.light_on_light}{0}
+self_action.order.one_then_the_other                       [Calculated]                    \val{self_action.order.one_then_the_other}{0 + (1/4) i}
+self_action.order.the_other_then_one                       [Calculated]                    \val{self_action.order.the_other_then_one}{0 + (-1/4) i}
+self_action.order.difference                               [Calculated]                    \val{self_action.order.difference}{0 + (1/2) i}
+self_action.order.difference_for_light                     [Calculated]                    \val{self_action.order.difference_for_light}{0}
+self_action.weights.formula_count_4                        [Calculated]                    \val{self_action.weights.formula_count_4}{16/sin(theta)^2}
+self_action.weights.formula_count_2                        [Calculated]                    \val{self_action.weights.formula_count_2}{2/(1 - cos(theta))}
+self_action.weights.at_3_4_5.count_4                       [Calculated]                    \val{self_action.weights.at_3_4_5.count_4}{25}
+self_action.weights.at_3_4_5.count_2_one_order             [Calculated]                    \val{self_action.weights.at_3_4_5.count_2_one_order}{5}
+self_action.weights.at_3_4_5.count_2_other_order           [Calculated]                    \val{self_action.weights.at_3_4_5.count_2_other_order}{5/4}
+self_action.weights.at_3_4_5.light                         [Calculated]                    \val{self_action.weights.at_3_4_5.light}{0}
+self_action.weights.deg_60.count_4                         [Calculated]                    \val{self_action.weights.deg_60.count_4}{64/3}
+self_action.weights.deg_60.count_2_one_order               [Calculated]                    \val{self_action.weights.deg_60.count_2_one_order}{4}
+self_action.weights.deg_90.count_4                         [Calculated]                    \val{self_action.weights.deg_90.count_4}{16}
+self_action.weights.deg_90.count_2_one_order               [Calculated]                    \val{self_action.weights.deg_90.count_2_one_order}{2}
+self_action.gravity_on_itself_over_on_everything           [Calculated]                    \val{self_action.gravity_on_itself_over_on_everything}{1}
+self_action.impostors.two_gravities.passes                 [Calculated]                    \val{self_action.impostors.two_gravities.passes}{yes}
+self_action.impostors.two_gravities.strength_1             [Model input / derived bound]   \val{self_action.impostors.two_gravities.strength_1}{1}
+self_action.impostors.two_gravities.strength_2             [Model input / derived bound]   \val{self_action.impostors.two_gravities.strength_2}{5}
+self_action.impostors.two_gravities.needs                  [Calculated]                    \val{self_action.impostors.two_gravities.needs}{one strength for everything needs any two kinds to be able to meet in an exchange}
+self_action.impostors.negative_kind.passes_at_count_8      [Calculated]                    \val{self_action.impostors.negative_kind.passes_at_count_8}{yes}
+self_action.impostors.negative_kind.needs                  [Calculated]                    \val{self_action.impostors.negative_kind.needs}{every kind in the middle counts positively}
+self_action.impostors.mixture.own_strength_squared         [Calculated]                    \val{self_action.impostors.mixture.own_strength_squared}{729/15625}
+self_action.impostors.mixture.strength_in_the_weight       [Calculated]                    \val{self_action.impostors.mixture.strength_in_the_weight}{81/625}
+self_action.impostors.mixture.needs                        [Calculated]                    \val{self_action.impostors.mixture.needs}{the strength on itself equals the strength of giving out only when there is exactly one kind}
+self_action.impostors.count_8_without_gravity.ratio_888    [Calculated]                    \val{self_action.impostors.count_8_without_gravity.ratio_888}{1}
+self_action.impostors.count_8_without_gravity.ratio_880    [Calculated]                    \val{self_action.impostors.count_8_without_gravity.ratio_880}{1}
+self_action.impostors.count_8_without_gravity.ratio_8080   [Calculated]                    \val{self_action.impostors.count_8_without_gravity.ratio_8080}{1}
+self_action.impostors.count_8_without_gravity.all_branch_cuts [Calculated]                    \val{self_action.impostors.count_8_without_gravity.all_branch_cuts}{90}
+self_action.impostors.count_8_without_gravity.needs        [Calculated]                    \val{self_action.impostors.count_8_without_gravity.needs}{the |c| <= 4 cutoff requires an active count-4 graviton of nonzero strength on the connected web}
+self_action.impostors.scalar_fixed_s.fixed_s_limit         [Calculated]                    \val{self_action.impostors.scalar_fixed_s.fixed_s_limit}{7/2}
+self_action.impostors.scalar_fixed_s.needs                 [Calculated]                    \val{self_action.impostors.scalar_fixed_s.needs}{vanishing (not mere boundedness) as |t| -> inf at fixed s excludes count-0 scalar self-interaction}
+missing_rule.charge_and_mirror.count_2                     [Calculated]                    \val{missing_rule.charge_and_mirror.count_2}{0}
+missing_rule.charge_and_mirror.count_4                     [Calculated]                    \val{missing_rule.charge_and_mirror.count_4}{2}
+missing_rule.worlds.light_alone.rules_met                  [Calculated]                    \val{missing_rule.worlds.light_alone.rules_met}{yes}
+missing_rule.worlds.light_alone.charge_and_mirror_still_read [Calculated]                    \val{missing_rule.worlds.light_alone.charge_and_mirror_still_read}{no}
+missing_rule.worlds.light_alone.places_tried               [Calculated]                    \val{missing_rule.worlds.light_alone.places_tried}{180}   (single-sector (a,Q,a',Q'): 30 charts x (c = 0, 1) x 3 branches including [f,q] = 0, plus explicit 120 bare-light fn checks and 120 <f,p> = 0 checks)
+missing_rule.worlds.light_alone.places_that_fail           [Calculated]                    \val{missing_rule.worlds.light_alone.places_that_fail}{0}
+missing_rule.worlds.light_and_gravity.rules_met            [Calculated]                    \val{missing_rule.worlds.light_and_gravity.rules_met}{yes}
+missing_rule.worlds.light_and_gravity.charge_and_mirror_still_read [Calculated]                    \val{missing_rule.worlds.light_and_gravity.charge_and_mirror_still_read}{yes}
+missing_rule.worlds.light_and_gravity.places_tried         [Calculated]                    \val{missing_rule.worlds.light_and_gravity.places_tried}{600}   (single-sector pure gravity (a,Q,a',Q'): 30 charts x (c = 0, 1, 2, 3) x 5 branches including [f,q] = 0, plus 120 <f,p> = 0 checks; combined multi-species existence for c <= 2 cited from tree Einstein-Maxwell)
+missing_rule.worlds.light_and_gravity.places_that_fail     [Calculated]                    \val{missing_rule.worlds.light_and_gravity.places_that_fail}{0}
+missing_rule.worlds.wrong_branch_fp_checks                 [Calculated]                    \val{missing_rule.worlds.wrong_branch_fp_checks}{120}   (20 generic closed records on <f,p> = 0, [f,p] != 0 across light c = 0, 1 and gravity c = 0..3)
+missing_rule.worlds.wrong_branch_fp_failures               [Calculated]                    \val{missing_rule.worlds.wrong_branch_fp_failures}{0}   (6th pole branch <f,p> = 0 vanishes identically across all 20 generic records)
+missing_rule.worlds.bare_light_fn_checks                   [Calculated]                    \val{missing_rule.worlds.bare_light_fn_checks}{120}   (30 charts x 2 fn branches (beta=0, gamma=0) x 2 counts (c=0, 1))
+missing_rule.worlds.bare_light_fn_both_branches_failures   [Calculated]                    \val{missing_rule.worlds.bare_light_fn_both_branches_failures}{0}
+missing_rule.worlds.light_c2_wrong_branch_fq               [Calculated]                    \val{missing_rule.worlds.light_c2_wrong_branch_fq}{-1}   (at alpha = 0 ([f,q] = 0), bare light formula with c = 2 leaves cleared residue -1; pure abelian light restricts to c in {0, 1})
+missing_rule.worlds.mixed_scalar_photon_fn_gravity         [Calculated]                    \val{missing_rule.worlds.mixed_scalar_photon_fn_gravity}{-1}   (graviton-exchange fn residue at (1,0,1,1) (beta = 0) from universal soft kappa = 1: rescaled couplings g_+(0) = -1, g_+(2) = +1 give -1)
+missing_rule.worlds.mixed_scalar_photon_fn_gravity_gamma0  [Calculated]                    \val{missing_rule.worlds.mixed_scalar_photon_fn_gravity_gamma0}{-1}   (graviton-exchange fn residue on opposite branch gamma = 0 at (1,1,0,1) from universal soft kappa = 1: equals -1)
+missing_rule.worlds.mixed_scalar_photon_fn_bare_light      [Calculated]                    \val{missing_rule.worlds.mixed_scalar_photon_fn_bare_light}{0}   (bare light cleared fn residue vanishes (0) on both beta = 0 and gamma = 0 branches)
+missing_rule.worlds.what_decides                           [Calculated]                    \val{missing_rule.worlds.what_decides}{Both single-sector four-end amplitudes meet D4 on all six pole branches; full multi-species tree QED (c <= 1) and Einstein-Maxwell (c <= 2) existence is a cited textbook input. Only the answer to the one question tells them apart.}
+shift_clause.growth.count_2.on_count_0                     [Calculated]                    \val{shift_clause.growth.count_2.on_count_0}{0}
+shift_clause.growth.count_2.on_count_1                     [Calculated]                    \val{shift_clause.growth.count_2.on_count_1}{-1}
+shift_clause.growth.count_2.on_count_2                     [Calculated]                    \val{shift_clause.growth.count_2.on_count_2}{-2}
+shift_clause.growth.count_4.on_count_0                     [Calculated]                    \val{shift_clause.growth.count_4.on_count_0}{2}
+shift_clause.growth.count_4.on_count_1                     [Calculated]                    \val{shift_clause.growth.count_4.on_count_1}{1}
+shift_clause.growth.count_4.on_count_2                     [Calculated]                    \val{shift_clause.growth.count_4.on_count_2}{0}
+shift_clause.growth.count_4.on_count_3                     [Calculated]                    \val{shift_clause.growth.count_4.on_count_3}{-1}
+shift_clause.growth.count_4.on_count_4                     [Calculated]                    \val{shift_clause.growth.count_4.on_count_4}{-2}
+shift_clause.sample.z_values.z_0                           [Model input / derived bound]   \val{shift_clause.sample.z_values.z_0}{0}
+shift_clause.sample.z_values.z_9                           [Model input / derived bound]   \val{shift_clause.sample.z_values.z_9}{9}
+shift_clause.sample.z_values.z_99                          [Model input / derived bound]   \val{shift_clause.sample.z_values.z_99}{99}
+shift_clause.sample.z_values.z_999                         [Model input / derived bound]   \val{shift_clause.sample.z_values.z_999}{999}
+shift_clause.sample.light.z_0                              [Calculated]                    \val{shift_clause.sample.light.z_0}{-1}
+shift_clause.sample.light.z_9                              [Calculated]                    \val{shift_clause.sample.light.z_9}{-1/10}
+shift_clause.sample.light.z_99                             [Calculated]                    \val{shift_clause.sample.light.z_99}{-1/100}
+shift_clause.sample.light.z_999                            [Calculated]                    \val{shift_clause.sample.light.z_999}{-1/1000}
+shift_clause.sample.gravity.z_0                            [Calculated]                    \val{shift_clause.sample.gravity.z_0}{4}
+shift_clause.sample.gravity.z_9                            [Calculated]                    \val{shift_clause.sample.gravity.z_9}{121/10}
+shift_clause.sample.gravity.z_99                           [Calculated]                    \val{shift_clause.sample.gravity.z_99}{10201/100}
+shift_clause.sample.gravity.z_999                          [Calculated]                    \val{shift_clause.sample.gravity.z_999}{1002001/1000}
+shift_clause.sample.formula_light                          [Calculated]                    \val{shift_clause.sample.formula_light}{-1/(1 + z)}
+shift_clause.sample.formula_gravity                        [Calculated]                    \val{shift_clause.sample.formula_gravity}{(2 + z)^2/(1 + z)}
+shift_clause.met_by.light_on_count_1                       [Calculated]                    \val{shift_clause.met_by.light_on_count_1}{yes}
+shift_clause.met_by.gravity_on_count_1                     [Calculated]                    \val{shift_clause.met_by.gravity_on_count_1}{no}
+shift_clause.met_by.light_from_account_count               [Calculated]                    \val{shift_clause.met_by.light_from_account_count}{1}
+shift_clause.met_by.gravity_from_account_count             [Calculated]                    \val{shift_clause.met_by.gravity_from_account_count}{3}   (accounts with |c| <= 2 are shut out under both shift orientations)
+shift_clause.both_orientations.light_c_minus_1_forward     [Calculated]                    \val{shift_clause.both_orientations.light_c_minus_1_forward}{1}
+shift_clause.both_orientations.light_c_minus_1_conjugate   [Calculated]                    \val{shift_clause.both_orientations.light_c_minus_1_conjugate}{-1}
+shift_clause.both_orientations.gravity_c_minus_1_forward   [Calculated]                    \val{shift_clause.both_orientations.gravity_c_minus_1_forward}{3}
+shift_clause.both_orientations.gravity_c_minus_1_conjugate [Calculated]                    \val{shift_clause.both_orientations.gravity_c_minus_1_conjugate}{1}
+shift_clause.both_orientations.gravity_c_plus_1_forward    [Calculated]                    \val{shift_clause.both_orientations.gravity_c_plus_1_forward}{1}
+shift_clause.both_orientations.gravity_c_plus_1_conjugate  [Calculated]                    \val{shift_clause.both_orientations.gravity_c_plus_1_conjugate}{3}
+shift_clause.strength_left_for_gravity                     [Calculated]                    \val{shift_clause.strength_left_for_gravity}{0}   (if the rule is demanded of count 4 for accounts of count 0, 1 or 2)
+atom.charges.up                                            [Calculated]                    \val{atom.charges.up}{2/3}
+atom.charges.down                                          [Calculated]                    \val{atom.charges.down}{-1/3}
+atom.charges.neutrino                                      [Calculated]                    \val{atom.charges.neutrino}{0}
+atom.charges.electron                                      [Calculated]                    \val{atom.charges.electron}{-1}
+atom.charges.proton                                        [Calculated]                    \val{atom.charges.proton}{1}
+atom.charges.neutron                                       [Calculated]                    \val{atom.charges.neutron}{0}
+atom.electron_plus_proton                                  [Calculated]                    \val{atom.electron_plus_proton}{0}
+atom.rings.weak                                            [Calculated]                    \val{atom.rings.weak}{3 (up + down) + neutrino + electron = 0}
+atom.rings.light                                           [Calculated]                    \val{atom.rings.light}{neutrino^3 = 0}
+atom.rings.gravity                                         [Calculated]                    \val{atom.rings.gravity}{neutrino = 0}
+atom.without_weak_link.up                                  [Calculated]                    \val{atom.without_weak_link.up}{1}
+atom.without_weak_link.down                                [Calculated]                    \val{atom.without_weak_link.down}{0}
+atom.without_weak_link.neutrino                            [Calculated]                    \val{atom.without_weak_link.neutrino}{0}
+atom.without_weak_link.electron                            [Calculated]                    \val{atom.without_weak_link.electron}{-1}
+atom.without_weak_link.proton                              [Calculated]                    \val{atom.without_weak_link.proton}{2}
+atom.without_weak_link.neutron                             [Calculated]                    \val{atom.without_weak_link.neutron}{1}
+atom.without_weak_link.electron_plus_proton                [Calculated]                    \val{atom.without_weak_link.electron_plus_proton}{1}
+atom.without_weak_link.weak_sum                            [Calculated]                    \val{atom.without_weak_link.weak_sum}{2}
+atom.without_weak_link.light_sum                           [Calculated]                    \val{atom.without_weak_link.light_sum}{0}
+atom.without_weak_link.gravity_sum                         [Calculated]                    \val{atom.without_weak_link.gravity_sum}{0}
+atom.charges_left_free.weak_step                           [Calculated]                    \val{atom.charges_left_free.weak_step}{2}
+atom.charges_left_free.and_weak_ring                       [Calculated]                    \val{atom.charges_left_free.and_weak_ring}{1}
+atom.charges_left_free.and_light_ring                      [Calculated]                    \val{atom.charges_left_free.and_light_ring}{0}
+atom.hydrogen.electron_MeV                                 [Model input / derived bound]   \val{atom.hydrogen.electron_MeV}{0.5109989507}
+atom.hydrogen.proton_MeV                                   [Model input / derived bound]   \val{atom.hydrogen.proton_MeV}{938.2720894}
+atom.hydrogen.binding_eV                                   [Model input / derived bound]   \val{atom.hydrogen.binding_eV}{13.5984346}
+atom.hydrogen.light_reads                                  [Calculated]                    \val{atom.hydrogen.light_reads}{0}
+atom.hydrogen.gravity_reads_MeV                            [Calculated]                    \val{atom.hydrogen.gravity_reads_MeV}{938.7830748}
+atom.hydrogen.without_mirror_sign_MeV                      [Calculated]                    \val{atom.hydrogen.without_mirror_sign_MeV}{1.021997901}   (electron and positron at rest: light reads 0, gravity reads this)
+atom.pull_ratio.electron_and_proton                        [Calculated]                    \val{atom.pull_ratio.electron_and_proton}{2.2687e+39}   (computed from the constants beside it)
+atom.pull_ratio.elementary_charge_C                        [Model input / derived bound]   \val{atom.pull_ratio.elementary_charge_C}{1.602176634e-19}
+atom.pull_ratio.electric_constant_F_per_m                  [Model input / derived bound]   \val{atom.pull_ratio.electric_constant_F_per_m}{8.854187819e-12}
+atom.pull_ratio.gravitational_constant_SI                  [Model input / derived bound]   \val{atom.pull_ratio.gravitational_constant_SI}{6.6743e-11}
+atom.pull_ratio.electron_mass_kg                           [Model input / derived bound]   \val{atom.pull_ratio.electron_mass_kg}{9.109383714e-31}
+atom.pull_ratio.proton_mass_kg                             [Model input / derived bound]   \val{atom.pull_ratio.proton_mass_kg}{1.672621926e-27}
+marks.view.x                                               [Model input / derived bound]   \val{marks.view.x}{2/3}
+marks.view.y                                               [Model input / derived bound]   \val{marks.view.y}{1/3}
+marks.view.z                                               [Model input / derived bound]   \val{marks.view.z}{2/3}
+marks.history_a.push.x                                     [Calculated]                    \val{marks.history_a.push.x}{12/5}
+marks.history_a.push.y                                     [Calculated]                    \val{marks.history_a.push.y}{0}
+marks.history_a.push.z                                     [Calculated]                    \val{marks.history_a.push.z}{-12/5}
+marks.history_a.push_length                                [Calculated]                    \val{marks.history_a.push_length}{3.3941}
+marks.history_a.push_length_square                         [Calculated]                    \val{marks.history_a.push_length_square}{288/25}
+marks.history_a.shift.xx                                   [Calculated]                    \val{marks.history_a.shift.xx}{2/5}
+marks.history_a.shift.xy                                   [Calculated]                    \val{marks.history_a.shift.xy}{-4/5}
+marks.history_a.shift.xz                                   [Calculated]                    \val{marks.history_a.shift.xz}{0}
+marks.history_a.shift.yy                                   [Calculated]                    \val{marks.history_a.shift.yy}{0}
+marks.history_a.shift.yz                                   [Calculated]                    \val{marks.history_a.shift.yz}{4/5}
+marks.history_a.shift.zz                                   [Calculated]                    \val{marks.history_a.shift.zz}{-2/5}
+marks.history_a.shift_length                               [Calculated]                    \val{marks.history_a.shift_length}{1.6971}
+marks.history_a.shift_length_square                        [Calculated]                    \val{marks.history_a.shift_length_square}{72/25}
+marks.history_b.push.x                                     [Calculated]                    \val{marks.history_b.push.x}{9/10}
+marks.history_b.push.y                                     [Calculated]                    \val{marks.history_b.push.y}{6/5}
+marks.history_b.push.z                                     [Calculated]                    \val{marks.history_b.push.z}{-3/2}
+marks.history_b.push_length                                [Calculated]                    \val{marks.history_b.push_length}{2.1213}
+marks.history_b.push_length_square                         [Calculated]                    \val{marks.history_b.push_length_square}{9/2}
+marks.history_b.shift.xx                                   [Calculated]                    \val{marks.history_b.shift.xx}{-3/5}
+marks.history_b.shift.xy                                   [Calculated]                    \val{marks.history_b.shift.xy}{-4/5}
+marks.history_b.shift.xz                                   [Calculated]                    \val{marks.history_b.shift.xz}{1}
+marks.history_b.shift.yy                                   [Calculated]                    \val{marks.history_b.shift.yy}{8/5}
+marks.history_b.shift.yz                                   [Calculated]                    \val{marks.history_b.shift.yz}{0}
+marks.history_b.shift.zz                                   [Calculated]                    \val{marks.history_b.shift.zz}{-1}
+marks.history_b.shift_length                               [Calculated]                    \val{marks.history_b.shift_length}{2.6833}
+marks.history_b.shift_length_square                        [Calculated]                    \val{marks.history_b.shift_length_square}{36/5}
+marks.special_directions.equator_345_shift_equal           [Calculated]                    \val{marks.special_directions.equator_345_shift_equal}{yes}
+marks.special_directions.diagonal_221_lengths_equal        [Calculated]                    \val{marks.special_directions.diagonal_221_lengths_equal}{yes}
+marks.same_ends.push_away                                  [Calculated]                    \val{marks.same_ends.push_away}{0}
+marks.same_ends.push_stay                                  [Calculated]                    \val{marks.same_ends.push_stay}{0}
+marks.same_ends.shift_difference                           [Calculated]                    \val{marks.same_ends.shift_difference}{0}
+marks.same_ends.clock_at_home                              [Model input / derived bound]   \val{marks.same_ends.clock_at_home}{12}
+marks.same_ends.clock_that_travelled                       [Calculated]                    \val{marks.same_ends.clock_that_travelled}{11.314}
+measured.atom_neutrality.limit                             [Model input / derived bound]   \val{measured.atom_neutrality.limit}{1e-21}   (largest charge that electron and proton together can have, in units of the electron's; charge conservation in the decay of the neutron is assumed there)
+measured.titanium_and_platinum.difference                  [Model input / derived bound]   \val{measured.titanium_and_platinum.difference}{-1.5e-15}   (relative difference of the free fall)
+measured.titanium_and_platinum.statistical_error           [Model input / derived bound]   \val{measured.titanium_and_platinum.statistical_error}{2.3e-15}
+measured.titanium_and_platinum.systematic_error            [Model input / derived bound]   \val{measured.titanium_and_platinum.systematic_error}{1.5e-15}
+measured.gravity_falls_neutron_star.limit                  [Model input / derived bound]   \val{measured.gravity_falls_neutron_star.limit}{2.6e-06}   (relative difference of the free fall of a neutron star and a white dwarf, 95 percent confidence)
+measured.gravity_falls_earth_and_moon.parameter            [Model input / derived bound]   \val{measured.gravity_falls_earth_and_moon.parameter}{-2e-05}   (Nordtvedt parameter: does gravity's own energy fall like everything else? 0 means yes)
+measured.gravity_falls_earth_and_moon.error                [Model input / derived bound]   \val{measured.gravity_falls_earth_and_moon.error}{0.00011}
+measured.speed_of_gravity.lowest                           [Model input / derived bound]   \val{measured.speed_of_gravity.lowest}{-3e-15}   (speed of gravity less speed of light, over the speed of light)
+measured.speed_of_gravity.highest                          [Model input / derived bound]   \val{measured.speed_of_gravity.highest}{7e-16}
+assumed.lowest_order                                       [Assumed]                       \val{assumed.lowest_order}{Lowest order: no closed loops. For the charges of the family one closed ring obeys the rules as well.}
+assumed.no_mass                                            [Assumed]                       \val{assumed.no_mass}{Every end is light-like. Bodies with mass come in through Weinberg's result of 1964.}
+assumed.flat_frame                                         [Assumed]                       \val{assumed.flat_frame}{Energy and momentum add up in one flat frame that nothing changes.}
+assumed.no_special_frame                                   [Assumed]                       \val{assumed.no_special_frame}{No frame is special, moving frames included.}
+assumed.smooth                                             [Assumed]                       \val{assumed.smooth}{The weight is differentiable at complex amounts. It is infinite only where one more particle can stand, and there it is the product of the two parts.}
+assumed.positive                                           [Assumed]                       \val{assumed.positive}{An act and its undoing have conjugate strengths, and every kind in the middle counts positively.}
+assumed.even_ends                                          [Assumed]                       \val{assumed.even_ends}{Two ends of even count change places without a sign (Bose symmetry), and two ends of odd count change sign (Fermi antisymmetry); used in graded pole sewing, count-2 self-interaction, count-4 diagonal uniqueness, and count-3 partner balance.}
+assumed.one_web                                            [Assumed]                       \val{assumed.one_web}{Everything is linked to everything else by some chain of exchanges. Used for one strength for all.}
+assumed.shift_dropped                                      [Assumed]                       \val{assumed.shift_dropped}{Strict one-sided decay under a momentum shift holds for bare light on spinning accounts (|c| = 1), fails for charged scalars (c = 0), and is not demanded of count 4.}
+assumed.heavy_weak                                         [Assumed]                       \val{assumed.heavy_weak}{Heavy weak quanta obey the rules by themselves at energies far above their mass, and no further particles turn up there.}
+assumed.alike                                              [Assumed]                       \val{assumed.alike}{Sufficient empirical modeling absences for macroscopic free-fall universality (not derived here): no massless count-0 scalar force on bodies, no light count-3 partner sector, and no second long-range count-2 force coupled to neutral matter.}
+undecided.gravity                                          [Assumed]                       \val{undecided.gravity}{Whether gravity's strength is different from zero. A world with light alone meets the rules.}
+undecided.count_0                                          [Assumed]                       \val{undecided.count_0}{Whether a light quantum of count 0 exists. It could be felt at any distance with any strengths.}
+undecided.count_3                                          [Assumed]                       \val{undecided.count_3}{Whether a quantum of count 3 exists. It needs gravity, and a twin for every particle.}
+undecided.strengths                                        [Assumed]                       \val{undecided.strengths}{How strong light and gravity are.}
+undecided.loops                                            [Assumed]                       \val{undecided.loops}{What happens beyond lowest order.}
+checks.equal_strengths_are_best.cases                      [Calculated]                    \val{checks.equal_strengths_are_best.cases}{156}
+checks.equal_strengths_are_best.limit                      [Calculated]                    \val{checks.equal_strengths_are_best.limit}{exactly}
+checks.four_ends.cases                                     [Calculated]                    \val{checks.four_ends.cases}{60}
+checks.four_ends.limit                                     [Calculated]                    \val{checks.four_ends.limit}{exactly}
+checks.references.cases                                    [Calculated]                    \val{checks.references.cases}{348}
+checks.references.limit                                    [Calculated]                    \val{checks.references.limit}{exactly}
+checks.references_negative.cases                           [Calculated]                    \val{checks.references_negative.cases}{360}
+checks.references_negative.limit                           [Calculated]                    \val{checks.references_negative.limit}{exactly}
+checks.mirror.cases                                        [Calculated]                    \val{checks.mirror.cases}{96}
+checks.mirror.limit                                        [Calculated]                    \val{checks.mirror.limit}{exactly}
+checks.gravity_places.cases                                [Calculated]                    \val{checks.gravity_places.cases}{240}
+checks.gravity_places.limit                                [Calculated]                    \val{checks.gravity_places.limit}{exactly}
+checks.both_worlds.cases                                   [Calculated]                    \val{checks.both_worlds.cases}{780}
+checks.both_worlds.limit                                   [Calculated]                    \val{checks.both_worlds.limit}{exactly}
+checks.rings.cases                                         [Calculated]                    \val{checks.rings.cases}{200}
+checks.rings.limit                                         [Calculated]                    \val{checks.rings.limit}{exactly}
+checks.different_marks.cases                               [Calculated]                    \val{checks.different_marks.cases}{20}
+checks.different_marks.limit                               [Calculated]                    \val{checks.different_marks.limit}{exactly}

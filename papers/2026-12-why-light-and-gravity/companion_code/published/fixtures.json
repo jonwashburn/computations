@@ -1,0 +1,6126 @@
+{
+ "meta": {
+  "title": "Why light and gravity are the only long-range forces: the numbers",
+  "engine": "counts_engine.py 1.0.0",
+  "leaf": "A leaf is an object with 'value'. 'exact' is the same number as a fraction, when it is one. 'tol' is the per-component tolerance: integers must match exactly, nonzero floats within tol x |value|, and floating-point zeros within tol itself.",
+  "text": "A leaf with 'text' instead of 'value' is a word or a formula.",
+  "complex": "[real part, imaginary part]. Exact complex numbers are two fractions as text.",
+  "tags": {
+   "[Calculated]": "computed by the programs beside this file",
+   "[Model input / derived bound]": "taken from the source named, or a fixed setting",
+   "[Estimated]": "an estimate with an error that is not computed",
+   "[Assumed]": "put in, not derived"
+  },
+  "conventions": {
+   "count": "twice the helicity",
+   "area": "<a,b> = a0 b1 - a1 b0 for the pairs l, [a,b] the same for the pairs t",
+   "energy and momentum": "P = l t (a 2 by 2 table); energy = (P00 + P11)/2, x = (P01 + P10)/2, y = (P10 - P01)/(2i), z = (P00 - P11)/2",
+   "listing": "all ends are listed as coming in; an end that goes out has -t",
+   "faint sum (+n)": "sum over ends of g (<q,a> [a,x]/[q,x])^(n/2) / (<q,a> [q,a]), dotted reference x, D1 weight t^(+n), poles at [q,a] = 0",
+   "faint sum (-n)": "sum over ends of g ([q,a] <a,x>/<q,x>)^(n/2) / (<q,a> [q,a]), undotted reference x, D1 weight t^(-n), poles at <q,a> = 0"
+  },
+  "tests": {
+   "passed": 295,
+   "failed": 0
+  }
+ },
+ "counts": {
+  "what": "One line for each count n. The count is twice the helicity. A quantum that leaves the count of its account as it was enters with n/2 areas and reads energy and momentum n/2 - 1 times.",
+  "0": {
+   "count": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "less than zero: no weight fits"
+   },
+   "mirror_sign": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "free_strengths": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "long_range": {
+    "text": "undecided",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "Nothing limits it, because it reads nothing that has to balance. Whether one exists is open.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "none seen",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "1": {
+   "count": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 0.5,
+    "exact": "1/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 0.5,
+    "exact": "1/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": -0.5,
+    "exact": "-1/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": -0.5,
+    "exact": "-1/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "mirror_sign": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "free_strengths": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "long_range": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "whole number of areas",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "An odd count changes the count of whatever takes it in. This is matter.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "electrons, neutrinos, quarks",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "2": {
+   "count": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "faint_power": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "less than zero: no weight fits"
+   },
+   "mirror_sign": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "free_strengths": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "long_range": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "a plain number",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "Light. It reads a plain number: the charge.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "light, gluons",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "3": {
+   "count": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 1.5,
+    "exact": "3/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 1.5,
+    "exact": "3/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 0.5,
+    "exact": "1/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": -0.5,
+    "exact": "-1/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "mirror_sign": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "free_strengths": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "long_range": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "whole number of areas",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "half of energy and momentum",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "An odd count changes the count of whatever takes it in. Whether one exists is open. It would need gravity, and a twin for every particle.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "none seen",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "4": {
+   "count": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "faint_power": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "less than zero: no weight fits"
+   },
+   "mirror_sign": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "free_strengths": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "long_range": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "energy and momentum, once",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "Gravity. It reads energy and momentum once, with one strength for everything.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "gravity",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "5": {
+   "count": {
+    "value": 5,
+    "exact": "5",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 2.5,
+    "exact": "5/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 2.5,
+    "exact": "5/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 1.5,
+    "exact": "3/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": 1.5,
+    "exact": "3/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "mirror_sign": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "free_strengths": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "long_range": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "whole number of areas",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "An odd count changes the count of whatever takes it in, and no act of this count reads anything.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "none seen",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "6": {
+   "count": {
+    "value": 6,
+    "exact": "6",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "less than zero: no weight fits"
+   },
+   "mirror_sign": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "free_strengths": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "long_range": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "balance at an angle",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "It would read energy and momentum twice. After two bodies deflect at an angle, only the strength zero is left.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "none seen",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "7": {
+   "count": {
+    "value": 7,
+    "exact": "7",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 3.5,
+    "exact": "7/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 3.5,
+    "exact": "7/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 2.5,
+    "exact": "5/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": 2.5,
+    "exact": "5/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "mirror_sign": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "free_strengths": {
+    "text": "none",
+    "tag": "[Calculated]",
+    "note": "an odd count cannot leave the count of its account as it was"
+   },
+   "long_range": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "whole number of areas",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "An odd count changes the count of whatever takes it in, and no act of this count reads anything.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "none seen",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "8": {
+   "count": {
+    "value": 8,
+    "exact": "8",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "helicity": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "brackets_whole": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "powers_read": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "the formula n/2 - 1; no act of this count reads that much"
+   },
+   "faint_power": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "room": {
+    "value": -2,
+    "exact": "-2",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "less than zero: no weight fits"
+   },
+   "mirror_sign": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "free_strengths": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "long_range": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "fails_first": {
+    "text": "balance at an angle",
+    "tag": "[Calculated]"
+   },
+   "reads": {
+    "text": "nothing",
+    "tag": "[Calculated]"
+   },
+   "verdict": {
+    "text": "It would read energy and momentum three times. After two bodies deflect at an angle, only the strength zero is left.",
+    "tag": "[Calculated]"
+   },
+   "seen_in_nature": {
+    "text": "none seen",
+    "tag": "[Model input / derived bound]"
+   }
+  },
+  "acts": {
+   "what": "All acts of three ends whose counts lie between -8 and 8 and add up to a positive even number.",
+   "all": {
+    "value": 224,
+    "exact": "224",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "read_nothing": {
+    "value": 54,
+    "exact": "54",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "struck_out": {
+    "value": 159,
+    "exact": "159",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "left": {
+    "value": 11,
+    "exact": "11",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "left_count_2": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "left_count_3": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "left_count_4": {
+    "value": 5,
+    "exact": "5",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "by_rule": {
+    "frame": {
+     "value": 80,
+     "exact": "80",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "room": {
+     "value": 31,
+     "exact": "31",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "passes": {
+     "value": 24,
+     "exact": "24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "chain": {
+     "value": 24,
+     "exact": "24",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "list": {
+    "what": "the acts that read something: the three counts and the number of areas",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "columns": [
+     "count 1",
+     "count 2",
+     "count 3",
+     "areas"
+    ],
+    "rows": [
+     [
+      2,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      -1,
+      1
+     ],
+     [
+      2,
+      2,
+      -2,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      2
+     ],
+     [
+      3,
+      2,
+      -1,
+      2
+     ],
+     [
+      3,
+      3,
+      -2,
+      2
+     ],
+     [
+      4,
+      0,
+      0,
+      2
+     ],
+     [
+      4,
+      1,
+      -1,
+      2
+     ],
+     [
+      4,
+      2,
+      -2,
+      2
+     ],
+     [
+      4,
+      3,
+      -3,
+      2
+     ],
+     [
+      4,
+      4,
+      -4,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "deflection": {
+  "what": "Each particle brings the product of n/2 - 1 of its four-vectors (1, direction), all with the same strength. The miss is the length of what comes in less what goes out, over the length of what comes in.",
+  "formula": {
+   "count_2": {
+    "text": "0",
+    "tag": "[Calculated]"
+   },
+   "count_4": {
+    "text": "0",
+    "tag": "[Calculated]"
+   },
+   "count_6": {
+    "text": "sin(theta)",
+    "tag": "[Calculated]"
+   },
+   "count_8": {
+    "text": "sqrt(3/2) sin(theta)",
+    "tag": "[Calculated]"
+   }
+  },
+  "angles": {
+   "30": {
+    "theta_deg": {
+     "value": 30,
+     "exact": "30",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0.5,
+     "exact": "1/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0.6123724356957945,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "45": {
+    "theta_deg": {
+     "value": 45,
+     "exact": "45",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0.7071067811865476,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0.8660254037844386,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "60": {
+    "theta_deg": {
+     "value": 60,
+     "exact": "60",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0.8660254037844386,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 1.0606601717798212,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "90": {
+    "theta_deg": {
+     "value": 90,
+     "exact": "90",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 1.224744871391589,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "120": {
+    "theta_deg": {
+     "value": 120,
+     "exact": "120",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0.8660254037844386,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 1.0606601717798212,
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "180": {
+    "theta_deg": {
+     "value": 180,
+     "exact": "180",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "at_3_4_5": {
+   "cos_theta": {
+    "value": 0.6,
+    "exact": "3/5",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "sin_theta": {
+    "value": 0.8,
+    "exact": "4/5",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "count_6": {
+    "value": 0.8,
+    "exact": "4/5",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "count_6_square": {
+    "value": 0.64,
+    "exact": "16/25",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "count_8_square": {
+    "value": 0.96,
+    "exact": "24/25",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "best_strengths": {
+   "text": "equal strengths",
+   "tag": "[Calculated]",
+   "note": "no other list of four strengths of the same size misses by less, at any angle and any even count from 4 on"
+  },
+  "curve": {
+   "what": "the miss for equal strengths against the angle",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "columns": [
+    "theta_deg",
+    "count 2",
+    "count 4",
+    "count 6",
+    "count 8"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0,
+     0.08715574274765817,
+     0.10674354894251901
+    ],
+    [
+     10,
+     0,
+     0,
+     0.17364817766693033,
+     0.21267471502406837
+    ],
+    [
+     15,
+     0,
+     0,
+     0.25881904510252074,
+     0.31698729810778065
+    ],
+    [
+     20,
+     0,
+     0,
+     0.3420201433256687,
+     0.41888741645072897
+    ],
+    [
+     25,
+     0,
+     0,
+     0.42261826174069944,
+     0.5175995486233498
+    ],
+    [
+     30,
+     0,
+     0,
+     0.49999999999999994,
+     0.6123724356957944
+    ],
+    [
+     35,
+     0,
+     0,
+     0.573576436351046,
+     0.7024847987720078
+    ],
+    [
+     40,
+     0,
+     0,
+     0.6427876096865393,
+     0.7872508283576474
+    ],
+    [
+     45,
+     0,
+     0,
+     0.7071067811865475,
+     0.8660254037844385
+    ],
+    [
+     50,
+     0,
+     0,
+     0.766044443118978,
+     0.9382090029679941
+    ],
+    [
+     55,
+     0,
+     0,
+     0.8191520442889918,
+     1.0032522651328784
+    ],
+    [
+     60,
+     0,
+     0,
+     0.8660254037844386,
+     1.0606601717798212
+    ],
+    [
+     65,
+     0,
+     0,
+     0.9063077870366499,
+     1.1099958140753974
+    ],
+    [
+     70,
+     0,
+     0,
+     0.9396926207859083,
+     1.1508837179920623
+    ],
+    [
+     75,
+     0,
+     0,
+     0.9659258262890683,
+     1.1830127018922192
+    ],
+    [
+     80,
+     0,
+     0,
+     0.984807753012208,
+     1.2061382448083764
+    ],
+    [
+     85,
+     0,
+     0,
+     0.9961946980917455,
+     1.2200843473953578
+    ],
+    [
+     90,
+     0,
+     0,
+     1.0,
+     1.224744871391589
+    ],
+    [
+     95,
+     0,
+     0,
+     0.9961946980917455,
+     1.2200843473953578
+    ],
+    [
+     100,
+     0,
+     0,
+     0.984807753012208,
+     1.2061382448083764
+    ],
+    [
+     105,
+     0,
+     0,
+     0.9659258262890683,
+     1.1830127018922192
+    ],
+    [
+     110,
+     0,
+     0,
+     0.9396926207859084,
+     1.1508837179920626
+    ],
+    [
+     115,
+     0,
+     0,
+     0.90630778703665,
+     1.1099958140753976
+    ],
+    [
+     120,
+     0,
+     0,
+     0.8660254037844387,
+     1.0606601717798212
+    ],
+    [
+     125,
+     0,
+     0,
+     0.8191520442889917,
+     1.0032522651328784
+    ],
+    [
+     130,
+     0,
+     0,
+     0.766044443118978,
+     0.9382090029679941
+    ],
+    [
+     135,
+     0,
+     0,
+     0.7071067811865476,
+     0.8660254037844386
+    ],
+    [
+     140,
+     0,
+     0,
+     0.6427876096865395,
+     0.7872508283576477
+    ],
+    [
+     145,
+     0,
+     0,
+     0.5735764363510459,
+     0.7024847987720076
+    ],
+    [
+     150,
+     0,
+     0,
+     0.49999999999999994,
+     0.6123724356957944
+    ],
+    [
+     155,
+     0,
+     0,
+     0.4226182617406995,
+     0.5175995486233499
+    ],
+    [
+     160,
+     0,
+     0,
+     0.3420201433256689,
+     0.41888741645072913
+    ],
+    [
+     165,
+     0,
+     0,
+     0.258819045102521,
+     0.316987298107781
+    ],
+    [
+     170,
+     0,
+     0,
+     0.17364817766693028,
+     0.21267471502406832
+    ],
+    [
+     175,
+     0,
+     0,
+     0.0871557427476582,
+     0.10674354894251904
+    ],
+    [
+     180,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "column_tags": [
+    "[Model input / derived bound]",
+    "[Calculated]",
+    "[Calculated]",
+    "[Calculated]",
+    "[Calculated]"
+   ]
+  }
+ },
+ "conserved": {
+  "what": "One strength for each end. The number of lists that satisfy the sum over the ends of strength x (energy and momentum) taken n/2 - 1 times = 0, for every direction the quantum can come from.",
+  "one_process": {
+   "4": {
+    "count_2": {
+     "value": 3,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "5": {
+    "count_2": {
+     "value": 4,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "6": {
+    "count_2": {
+     "value": 5,
+     "exact": "5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "7": {
+    "count_2": {
+     "value": 6,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 3,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "8": {
+    "count_2": {
+     "value": 7,
+     "exact": "7",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 4,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "9": {
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "10": {
+    "count_6": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "every_process": {
+   "4": {
+    "count_2": {
+     "value": 3,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "5": {
+    "count_2": {
+     "value": 4,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "6": {
+    "count_2": {
+     "value": 5,
+     "exact": "5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "7": {
+    "count_2": {
+     "value": 6,
+     "exact": "6",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "8": {
+    "count_2": {
+     "value": 7,
+     "exact": "7",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_8": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "10": {
+    "count_6": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "note_on_many_ends": {
+   "text": "With six or more ends a single process lets unequal lists pass at count 4, and with ten or more ends one list at count 6. A strength belongs to a kind of particle and is the same in every process. Then only equal strengths are left at count 4, and none at count 6.",
+   "tag": "[Calculated]"
+  },
+  "half_at_four_ends": {
+   "value": 2,
+   "exact": "2",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "count 3 reads one pair l: half of energy and momentum"
+  },
+  "veronese_rank_drop": {
+   "what": "Explicit closed records (starting at r = 5, plus r = 6 and r = 10) with pairwise distinct non-parallel spinors and all partial determinants nonzero that drop monomial rank because l_i and t_i are collinear; generic maximal rank is a Zariski-open condition.",
+   "ends_5_count_4": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "ends_5_count_6": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "ends_6_count_4": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "ends_6_count_6": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "ends_10_count_4": {
+    "value": 7,
+    "exact": "7",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "ends_10_count_6": {
+    "value": 5,
+    "exact": "5",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  }
+ },
+ "faint": {
+  "what": "Positive-helicity (+n) soft factor with dotted reference spinors (poles at [q,a] = 0, D1 weight t^(+n), anti-holomorphic soft scaling eps^(-n/2-1), physical scaling E_q^(-1)), plus negative-helicity (-n) dual factor with undotted references (poles at <q,a> = 0, D1 weight t^(-n)). If the reference shows, the strengths fail conservation (*).",
+  "strengths": {
+   "text": "those of the ends as listed, all coming in: an end that goes out counts with the mirror sign",
+   "tag": "[Calculated]"
+  },
+  "count_2_charges": {
+   "what": "charges 1 and -1 before and after",
+   "tag": "[Model input / derived bound]",
+   "strengths": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "reference_1": {
+    "value": [
+     -0.20762044857000347,
+     1.3245952640611394
+    ],
+    "exact": [
+     "-122794/591435",
+     "783412/591435"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_2": {
+    "value": [
+     -0.20762044857000347,
+     1.3245952640611394
+    ],
+    "exact": [
+     "-122794/591435",
+     "783412/591435"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_3": {
+    "value": [
+     -0.20762044857000347,
+     1.3245952640611394
+    ],
+    "exact": [
+     "-122794/591435",
+     "783412/591435"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_shows": {
+    "text": "no",
+    "tag": "[Calculated]"
+   }
+  },
+  "count_2_lost": {
+   "what": "a charge that is not conserved",
+   "tag": "[Model input / derived bound]",
+   "strengths": [
+    1,
+    -1,
+    -1,
+    2
+   ],
+   "reference_1": {
+    "value": [
+     0.031482749583639794,
+     1.8674241463558972
+    ],
+    "exact": [
+     "3724/118287",
+     "220892/118287"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_2": {
+    "value": [
+     -0.33148021337932315,
+     1.141498220429971
+    ],
+    "exact": [
+     "-196049/591435",
+     "675122/591435"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_3": {
+    "value": [
+     -0.7851839170830269,
+     1.5952019241336748
+    ],
+    "exact": [
+     "-1857541/2365740",
+     "3773833/2365740"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_shows": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   }
+  },
+  "count_4_equal": {
+   "what": "one strength for all",
+   "tag": "[Model input / derived bound]",
+   "strengths": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "reference_1": {
+    "value": [
+     0.23507119689117711,
+     0.3928163421734144
+    ],
+    "exact": [
+     "417088/1774305",
+     "696976/1774305"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_2": {
+    "value": [
+     0.23507119689117711,
+     0.3928163421734144
+    ],
+    "exact": [
+     "417088/1774305",
+     "696976/1774305"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_3": {
+    "value": [
+     0.23507119689117711,
+     0.3928163421734144
+    ],
+    "exact": [
+     "417088/1774305",
+     "696976/1774305"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_shows": {
+    "text": "no",
+    "tag": "[Calculated]"
+   }
+  },
+  "count_4_tipped": {
+   "what": "one strength is one percent larger",
+   "tag": "[Model input / derived bound]",
+   "strengths": [
+    1.01,
+    1,
+    1.01,
+    1
+   ],
+   "reference_1": {
+    "value": [
+     0.23843800410865099,
+     0.39319159003666226
+    ],
+    "exact": [
+     "32643653/136906250",
+     "2180130638/5544703125"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_2": {
+    "value": [
+     0.23672159258601724,
+     0.3984913870188296
+    ],
+    "exact": [
+     "315012229/1330728750",
+     "795425918/1996093125"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_3": {
+    "value": [
+     0.24744916460247815,
+     0.3952919357156746
+    ],
+    "exact": [
+     "43905029/177430500",
+     "116894743/295717500"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_shows": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   }
+  },
+  "count_6_equal": {
+   "what": "equal strengths",
+   "tag": "[Model input / derived bound]",
+   "strengths": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "reference_1": {
+    "value": [
+     -0.5328853541700366,
+     0.2843162536797976
+    ],
+    "exact": [
+     "-44320366328/83170546875",
+     "23646738304/83170546875"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_2": {
+    "value": [
+     0.8250975081172164,
+     -0.005327465834504052
+    ],
+    "exact": [
+     "44468229512/53894514375",
+     "-287121184/53894514375"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_3": {
+    "value": [
+     1.3247416680521857,
+     -3.619550338364098
+    ],
+    "exact": [
+     "881435912/665364375",
+     "-7224959546/1996093125"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_shows": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   }
+  },
+  "count_8_equal": {
+   "what": "equal strengths",
+   "tag": "[Model input / derived bound]",
+   "strengths": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "reference_1": {
+    "value": [
+     -1.4549948170596387,
+     -0.0421277967208402
+    ],
+    "exact": [
+     "-16336716475744/11228023828125",
+     "-157670635136/3742674609375"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_2": {
+    "value": [
+     -0.32955856033003006,
+     -1.0800019695820233
+    ],
+    "exact": [
+     "-159852587104/485050629375",
+     "-174618545024/161683543125"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_3": {
+    "value": [
+     -0.7242427491675492,
+     10.880750571527903
+    ],
+    "exact": [
+     "-13010903752/17964838125",
+     "65156974232/5988279375"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "reference_shows": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   }
+  },
+  "scaling": {
+   "what": "Exact scaling ratios for count +2, +4 and -2, -4 under D1 little-group (t = 2), pole-side spinor halving, and physical energy quartering (both spinors halved).",
+   "pos_d1_count_2": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "pos_d1_count_4": {
+    "value": 16,
+    "exact": "16",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "pos_pole_half_count_2": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "pos_pole_half_count_4": {
+    "value": 8,
+    "exact": "8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neg_d1_count_2": {
+    "value": 0.25,
+    "exact": "1/4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neg_d1_count_4": {
+    "value": 0.0625,
+    "exact": "1/16",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neg_pole_half_count_2": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neg_pole_half_count_4": {
+    "value": 8,
+    "exact": "8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "physical_quarter_energy_ratio": {
+    "value": 4,
+    "exact": "4",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "negative_helicity": {
+   "what": "Negative-helicity (-n) dual soft sums with undotted reference spinors (poles at <q,a> = 0, D1 weight t^(-n)).",
+   "count_2_charges": {
+    "what": "charges 1 and -1 before and after",
+    "reference_1": {
+     "value": [
+      -0.34320931294225065,
+      -2.1896370691622917
+     ],
+     "exact": [
+      "-7518/21905",
+      "-47964/21905"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_2": {
+     "value": [
+      -0.34320931294225065,
+      -2.1896370691622917
+     ],
+     "exact": [
+      "-7518/21905",
+      "-47964/21905"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_3": {
+     "value": [
+      -0.34320931294225065,
+      -2.1896370691622917
+     ],
+     "exact": [
+      "-7518/21905",
+      "-47964/21905"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_shows": {
+     "text": "no",
+     "tag": "[Calculated]"
+    }
+   },
+   "count_2_lost": {
+    "what": "a charge that is not conserved",
+    "reference_1": {
+     "value": [
+      0.052042912577037206,
+      -3.0869664460168913
+     ],
+     "exact": [
+      "228/4381",
+      "-13524/4381"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_2": {
+     "value": [
+      -0.5479570874229628,
+      -1.8869664460168911
+     ],
+     "exact": [
+      "-12003/21905",
+      "-41334/21905"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_3": {
+     "value": [
+      -1.297957087422963,
+      -2.636966446016891
+     ],
+     "exact": [
+      "-113727/87620",
+      "-231051/87620"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_shows": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    }
+   },
+   "count_4_equal": {
+    "what": "one strength for all",
+    "reference_1": {
+     "value": [
+      0.6423582352365735,
+      -1.0734144194084847
+     ],
+     "exact": [
+      "98496/153335",
+      "-164592/153335"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_2": {
+     "value": [
+      0.6423582352365735,
+      -1.0734144194084847
+     ],
+     "exact": [
+      "98496/153335",
+      "-164592/153335"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_3": {
+     "value": [
+      0.6423582352365735,
+      -1.0734144194084847
+     ],
+     "exact": [
+      "98496/153335",
+      "-164592/153335"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_shows": {
+     "text": "no",
+     "tag": "[Calculated]"
+    }
+   },
+   "count_4_tipped": {
+    "what": "one strength is one percent larger",
+    "reference_1": {
+     "value": [
+      0.6515584110607493,
+      -1.0744398260018913
+     ],
+     "exact": [
+      "624416931/958343750",
+      "-514841346/479171875"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_2": {
+     "value": [
+      0.6468681253464637,
+      -1.088922111716177
+     ],
+     "exact": [
+      "24796881/38333750",
+      "-20871234/19166875"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_3": {
+     "value": [
+      0.6761824110607494,
+      -1.0801792545733198
+     ],
+     "exact": [
+      "10368243/15333500",
+      "-82814643/76667500"
+     ],
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "reference_shows": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    }
+   }
+  }
+ },
+ "kinematics": {
+  "what": "Every set of ends behind a number of this file. Each end is two pairs of complex numbers, l and t; its energy and momentum are the table l t. All ends are listed as coming in. *_exact are the same numbers as fractions.",
+  "tag": "[Model input / derived bound]",
+  "ends": {
+   "4": [
+    {
+     "l": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "-1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       1.0
+      ],
+      [
+       4.0,
+       -2.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "1"
+      ],
+      [
+       "4",
+       "-2"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -3.0,
+       1.0
+      ],
+      [
+       -2.0,
+       -3.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-3",
+       "1"
+      ],
+      [
+       "-2",
+       "-3"
+      ]
+     ]
+    }
+   ],
+   "5": [
+    {
+     "l": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "-1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       -2.0,
+       -1.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       5.0,
+       -3.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "3"
+      ],
+      [
+       "5",
+       "-3"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -1.0,
+       -3.0
+      ],
+      [
+       -3.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-1",
+       "-3"
+      ],
+      [
+       "-3",
+       "-1"
+      ]
+     ]
+    }
+   ],
+   "6": [
+    {
+     "l": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "-1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       -2.0,
+       -1.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "2"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -4.0,
+       3.0
+      ],
+      [
+       5.0,
+       -3.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-4",
+       "3"
+      ],
+      [
+       "5",
+       "-3"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       -3.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-1",
+       "-1"
+      ],
+      [
+       "-3",
+       "-1"
+      ]
+     ]
+    }
+   ],
+   "7": [
+    {
+     "l": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "-1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       -2.0,
+       -1.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "2"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       2.0
+      ],
+      [
+       4.0,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "2"
+      ],
+      [
+       "4",
+       "0"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       -2.0
+      ],
+      [
+       -1.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "-2"
+      ],
+      [
+       "-1",
+       "-1"
+      ]
+     ]
+    }
+   ],
+   "8": [
+    {
+     "l": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       -1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "-1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -1.0,
+       1.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       1.0
+      ],
+      [
+       -2.0,
+       -1.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       -2.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "2"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "-2"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       -2.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-2",
+       "1"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       2.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "t": [
+      [
+       -1.0,
+       0.0
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       2.0
+      ],
+      [
+       0.0,
+       -2.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "2"
+      ],
+      [
+       "0",
+       "-2"
+      ]
+     ]
+    },
+    {
+     "l": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       -2.0,
+       -4.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-1",
+       "-1"
+      ],
+      [
+       "-2",
+       "-4"
+      ]
+     ]
+    }
+   ]
+  },
+  "deflected": {
+   "what": "Two particles of energy 1 come in along the axis and go out with cosine 3/5 to it, at an azimuth with cosine 3/5 and sine 4/5.",
+   "direction_number": {
+    "value": [
+     0.3,
+     0.4
+    ],
+    "exact": [
+     "3/10",
+     "2/5"
+    ],
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "note": "tan(theta/2) times the phase of the azimuth"
+   },
+   "ends": [
+    {
+     "name": "in, up the axis",
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       2.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "name": "in, down the axis",
+     "l": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "0"
+      ]
+     ]
+    },
+    {
+     "name": "out",
+     "l": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.3,
+       0.4
+      ]
+     ],
+     "t": [
+      [
+       -1.6,
+       0.0
+      ],
+      [
+       -0.48,
+       0.64
+      ]
+     ],
+     "l_exact": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "3/10",
+       "2/5"
+      ]
+     ],
+     "t_exact": [
+      [
+       "-8/5",
+       "0"
+      ],
+      [
+       "-12/25",
+       "16/25"
+      ]
+     ]
+    },
+    {
+     "name": "out, opposite",
+     "l": [
+      [
+       -0.3,
+       0.4
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "t": [
+      [
+       0.48,
+       0.64
+      ],
+      [
+       -1.6,
+       0.0
+      ]
+     ],
+     "l_exact": [
+      [
+       "-3/10",
+       "2/5"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "t_exact": [
+      [
+       "12/25",
+       "16/25"
+      ],
+      [
+       "-8/5",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "faint": {
+   "what": "The faint quantum and three references, pairs t that may be chosen freely.",
+   "quantum": {
+    "l": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.3333333333333333,
+      0.6666666666666666
+     ]
+    ],
+    "t": [
+     [
+      1.2857142857142858,
+      0.0
+     ],
+     [
+      0.42857142857142855,
+      -0.8571428571428571
+     ]
+    ],
+    "l_exact": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/3",
+      "2/3"
+     ]
+    ],
+    "t_exact": [
+     [
+      "9/7",
+      "0"
+     ],
+     [
+      "3/7",
+      "-6/7"
+     ]
+    ]
+   },
+   "references": [
+    [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   ]
+  }
+ },
+ "mirror": {
+  "what": "The same act, read from its other end. Under the unified graded crossing and slot-symmetric conjugation law, a particle and its mirror image carry soft strengths g and (-1)^(n/2) g for both bosonic and fermionic accounts.",
+  "count_2": {
+   "sign": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "charge_and_mirror": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "count_4": {
+   "sign": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "charge_and_mirror": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "count_6": {
+   "sign": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "charge_and_mirror": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "count_8": {
+   "sign": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "charge_and_mirror": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "graded_crossing": {
+   "what": "Exact verification of the unified pure-real graded crossing, slot-symmetric conjugation g_tilde = (-1)^K conj(g), and pole-sewing law sigma(c_M) = (-1)^(c_M(c_M-1)/2).",
+   "relabel_301_310_failures": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "theorem_3_6_triples": {
+    "value": 504,
+    "exact": "504",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "h1_s_residue": {
+    "value": 0.8333333333333334,
+    "exact": "5/6",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "h2_s_residue": {
+    "value": 0.6944444444444444,
+    "exact": "25/36",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "six_branch_checks": {
+    "value": 180,
+    "exact": "180",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  }
+ },
+ "equal_strength": {
+  "what": "Count 4. Strength x (energy, momentum) has to add up before and after every exchange. The heavy body has mass 7, the light one mass 1, the speed of light is 1.",
+  "kinds": {
+   "hammer_mass": {
+    "value": 7,
+    "exact": "7",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "feather_mass": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   }
+  },
+  "exchanges": {
+   "what": "(energy, x, y, z) of both partners before and after",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "hammer_and_light": {
+    "before": [
+     [
+      7,
+      0,
+      0,
+      0
+     ],
+     [
+      7,
+      0,
+      0,
+      7
+     ]
+    ],
+    "after": [
+     [
+      10.5,
+      -3.5,
+      0,
+      7
+     ],
+     [
+      3.5,
+      3.5,
+      0,
+      0
+     ]
+    ]
+   },
+   "feather_and_light": {
+    "before": [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "after": [
+     [
+      1.5,
+      -0.5,
+      0,
+      1
+     ],
+     [
+      0.5,
+      0.5,
+      0,
+      0
+     ]
+    ]
+   },
+   "hammer_and_feather": {
+    "before": [
+     [
+      7.4,
+      0,
+      0,
+      2.4
+     ],
+     [
+      2.6,
+      0,
+      0,
+      -2.4
+     ]
+    ],
+    "after": [
+     [
+      7.4,
+      1.92,
+      0,
+      1.44
+     ],
+     [
+      2.6,
+      -1.92,
+      0,
+      -1.44
+     ]
+    ]
+   }
+  },
+  "free_strengths": {
+   "all_linked": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "feather_not_linked": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "bodies": {
+   "what": "Four ends with mass at an interior deflection angle (0 < theta < pi): per-leg strengths left free. Backscatter (theta = pi) is also recorded as an endpoint exception.",
+   "count_2": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "count_4": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "count_6": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "backscatter_equal_mass": {
+    "count_2": {
+     "value": 3,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "backscatter_unequal_mass": {
+    "count_2": {
+     "value": 3,
+     "exact": "3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_4": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_6": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "tipped": {
+   "what": "Two light-like particles of energy 1 meet head on. One of them has the strength 1 + delta, before and after. The miss is the length of the energy and momentum that do not add up: 2 |delta| sin(theta/2).",
+   "formula": {
+    "text": "2 |delta| sin(theta/2)",
+    "tag": "[Calculated]"
+   },
+   "delta": {
+    "value": 0.01,
+    "exact": "1/100",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "deg_60": {
+    "value": 0.01,
+    "exact": "1/100",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "deg_90": {
+    "value": 0.014142135623730949,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "deg_180": {
+    "value": 0.02,
+    "exact": "1/50",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "hammer_and_light": {
+    "what": "the hammer one percent stronger, light of energy 7 at a right angle: (energy, x, y, z) that do not add up",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "missing": [
+     -0.035,
+     0.035,
+     0,
+     -0.07
+    ]
+   },
+   "curve": {
+    "what": "miss against the angle for three tips",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "columns": [
+     "theta_deg",
+     "delta 0.01",
+     "delta 0.05",
+     "delta -0.2"
+    ],
+    "rows": [
+     [
+      0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      15,
+      0.0026105238444010313,
+      0.013052619222005159,
+      0.052210476888020635
+     ],
+     [
+      30,
+      0.005176380902050415,
+      0.025881904510252074,
+      0.1035276180410083
+     ],
+     [
+      45,
+      0.007653668647301796,
+      0.03826834323650898,
+      0.15307337294603593
+     ],
+     [
+      60,
+      0.009999999999999998,
+      0.049999999999999996,
+      0.19999999999999998
+     ],
+     [
+      75,
+      0.012175228580174413,
+      0.060876142900872066,
+      0.24350457160348826
+     ],
+     [
+      90,
+      0.014142135623730949,
+      0.07071067811865475,
+      0.282842712474619
+     ],
+     [
+      105,
+      0.015867066805824705,
+      0.07933533402912352,
+      0.31734133611649407
+     ],
+     [
+      120,
+      0.017320508075688773,
+      0.08660254037844387,
+      0.34641016151377546
+     ],
+     [
+      135,
+      0.018477590650225736,
+      0.09238795325112868,
+      0.36955181300451473
+     ],
+     [
+      150,
+      0.019318516525781367,
+      0.09659258262890684,
+      0.38637033051562736
+     ],
+     [
+      165,
+      0.01982889722747621,
+      0.09914448613738104,
+      0.39657794454952416
+     ],
+     [
+      180,
+      0.02,
+      0.1,
+      0.4
+     ]
+    ],
+    "column_tags": [
+     "[Model input / derived bound]",
+     "[Calculated]",
+     "[Calculated]",
+     "[Calculated]"
+    ]
+   }
+  }
+ },
+ "self_action": {
+  "what": "Four quanta of one kind of helicity, at lowest order. Finitely many kinds, both hands, an act with the hands reversed has the conjugate strength, every kind in the middle counts positively.",
+  "counts": {
+   "0": {
+    "balances": {
+     "text": "no",
+     "tag": "[Calculated]"
+    },
+    "source_of_its_own_kind": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "both": {
+     "text": "no",
+     "tag": "[Calculated]"
+    }
+   },
+   "2": {
+    "balances": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "source_of_its_own_kind": {
+     "text": "no",
+     "tag": "[Calculated]"
+    },
+    "both": {
+     "text": "no",
+     "tag": "[Calculated]"
+    }
+   },
+   "4": {
+    "balances": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "source_of_its_own_kind": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "both": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    }
+   },
+   "6": {
+    "balances": {
+     "text": "no",
+     "tag": "[Calculated]"
+    },
+    "source_of_its_own_kind": {
+     "text": "no",
+     "tag": "[Calculated]"
+    },
+    "both": {
+     "text": "no",
+     "tag": "[Calculated]"
+    }
+   },
+   "8": {
+    "balances": {
+     "text": "no",
+     "tag": "[Calculated]"
+    },
+    "source_of_its_own_kind": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "both": {
+     "text": "no",
+     "tag": "[Calculated]"
+    }
+   }
+  },
+  "counts_that_balance": {
+   "text": "2 and 4",
+   "tag": "[Calculated]"
+  },
+  "count_with_both": {
+   "value": 4,
+   "exact": "4",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "kinds_needed": {
+   "count_2": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "count_4": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "tables_of_three_kinds": {
+   "tried": {
+    "value": 19682,
+    "exact": "19682",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "pass": {
+    "value": 20,
+    "exact": "20",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "unitary_so3": {
+    "value": 20,
+    "exact": "20",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "all 20 closing tables rotate explicitly by exact Gaussian-rational U in U(3) to a unit phase times compact so(3) epsilon_{abc}"
+   },
+   "compact_so3": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "split_sl2r": {
+    "value": 18,
+    "exact": "18",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "degenerate_solvable": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "positive_killing_entry": {
+    "value": 18,
+    "exact": "18",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "killing_det": {
+    "value": -8,
+    "exact": "-8",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "compact_trace": {
+    "value": -6,
+    "exact": "-6",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "split_trace": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "light_on_light": {
+   "value": 0,
+   "exact": "0",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "order": {
+   "what": "Count 2. What passes between two quanta is the one order less the other order. For two weak quanta on an account with two labels, first label; and for light on a charge 2 and then a charge 3.",
+   "one_then_the_other": {
+    "value": [
+     0.0,
+     0.25
+    ],
+    "exact": [
+     "0",
+     "1/4"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "the_other_then_one": {
+    "value": [
+     0.0,
+     -0.25
+    ],
+    "exact": [
+     "0",
+     "-1/4"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "difference": {
+    "value": [
+     0.0,
+     0.5
+    ],
+    "exact": [
+     "0",
+     "1/2"
+    ],
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "difference_for_light": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "weights": {
+   "what": "Size of the weight of four quanta, two of energy 1 of one hand coming in head on, at the angle theta. Count 4 with strength 1: 16/sin(theta)^2. Count 2 for one order of the labels: 2/(1 - cos(theta)); for the other order 2/(1 + cos(theta)); light: 0.",
+   "formula_count_4": {
+    "text": "16/sin(theta)^2",
+    "tag": "[Calculated]"
+   },
+   "formula_count_2": {
+    "text": "2/(1 - cos(theta))",
+    "tag": "[Calculated]"
+   },
+   "at_3_4_5": {
+    "count_4": {
+     "value": 25,
+     "exact": "25",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_2_one_order": {
+     "value": 5,
+     "exact": "5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_2_other_order": {
+     "value": 1.25,
+     "exact": "5/4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "light": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "deg_60": {
+    "count_4": {
+     "value": 21.333333333333332,
+     "exact": "64/3",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_2_one_order": {
+     "value": 4,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "deg_90": {
+    "count_4": {
+     "value": 16,
+     "exact": "16",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "count_2_one_order": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "gravity_on_itself_over_on_everything": {
+   "value": 1,
+   "exact": "1",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "impostors": {
+   "what": "Five explicit counterexamples clarifying the hypotheses of the four-quantum test and the active-gravity cutoff.",
+   "two_gravities": {
+    "passes": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "strength_1": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "strength_2": {
+     "value": 5,
+     "exact": "5",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "needs": {
+     "text": "one strength for everything needs any two kinds to be able to meet in an exchange",
+     "tag": "[Calculated]"
+    }
+   },
+   "negative_kind": {
+    "passes_at_count_8": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "needs": {
+     "text": "every kind in the middle counts positively",
+     "tag": "[Calculated]"
+    }
+   },
+   "mixture": {
+    "own_strength_squared": {
+     "value": 0.046656,
+     "exact": "729/15625",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "strength_in_the_weight": {
+     "value": 0.1296,
+     "exact": "81/625",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "needs": {
+     "text": "the strength on itself equals the strength of giving out only when there is exactly one kind",
+     "tag": "[Calculated]"
+    }
+   },
+   "count_8_without_gravity": {
+    "ratio_888": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "ratio_880": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "ratio_8080": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "all_branch_cuts": {
+     "value": 90,
+     "exact": "90",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "needs": {
+     "text": "the |c| <= 4 cutoff requires an active count-4 graviton of nonzero strength on the connected web",
+     "tag": "[Calculated]"
+    }
+   },
+   "scalar_fixed_s": {
+    "fixed_s_limit": {
+     "value": 3.5,
+     "exact": "7/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "needs": {
+     "text": "vanishing (not mere boundedness) as |t| -> inf at fixed s excludes count-0 scalar self-interaction",
+     "tag": "[Calculated]"
+    }
+   }
+  }
+ },
+ "missing_rule": {
+  "what": "Count 1 accounts such as an electron of one hand. Whatever they can read counts 2 or 4. The sum of a charge and its mirror image is 0 at count 2 and 2 g at count 4. So the rule is the same as: there is gravity.",
+  "readable": {
+   "what": "counts of the quanta that an account can take in and stay what it is. 1: yes, 0: no",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "columns": [
+    "count of the account",
+    "0",
+    "2",
+    "4",
+    "6"
+   ],
+   "rows": [
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     2,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "column_tags": [
+    "[Model input / derived bound]",
+    "[Calculated]",
+    "[Calculated]",
+    "[Calculated]",
+    "[Calculated]"
+   ]
+  },
+  "charge_and_mirror": {
+   "count_2": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "count_4": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "worlds": {
+   "light_alone": {
+    "rules_met": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "charge_and_mirror_still_read": {
+     "text": "no",
+     "tag": "[Calculated]"
+    },
+    "places_tried": {
+     "value": 180,
+     "exact": "180",
+     "tag": "[Calculated]",
+     "tol": 1e-12,
+     "note": "single-sector (a,Q,a',Q'): 30 charts x (c = 0, 1) x 3 branches including [f,q] = 0, plus explicit 120 bare-light fn checks and 120 <f,p> = 0 checks"
+    },
+    "places_that_fail": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "light_and_gravity": {
+    "rules_met": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "charge_and_mirror_still_read": {
+     "text": "yes",
+     "tag": "[Calculated]"
+    },
+    "places_tried": {
+     "value": 600,
+     "exact": "600",
+     "tag": "[Calculated]",
+     "tol": 1e-12,
+     "note": "single-sector pure gravity (a,Q,a',Q'): 30 charts x (c = 0, 1, 2, 3) x 5 branches including [f,q] = 0, plus 120 <f,p> = 0 checks; combined multi-species existence for c <= 2 cited from tree Einstein-Maxwell"
+    },
+    "places_that_fail": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "wrong_branch_fp_checks": {
+    "value": 120,
+    "exact": "120",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "20 generic closed records on <f,p> = 0, [f,p] != 0 across light c = 0, 1 and gravity c = 0..3"
+   },
+   "wrong_branch_fp_failures": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "6th pole branch <f,p> = 0 vanishes identically across all 20 generic records"
+   },
+   "bare_light_fn_checks": {
+    "value": 120,
+    "exact": "120",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "30 charts x 2 fn branches (beta=0, gamma=0) x 2 counts (c=0, 1)"
+   },
+   "bare_light_fn_both_branches_failures": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "light_c2_wrong_branch_fq": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "at alpha = 0 ([f,q] = 0), bare light formula with c = 2 leaves cleared residue -1; pure abelian light restricts to c in {0, 1}"
+   },
+   "mixed_scalar_photon_fn_gravity": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "graviton-exchange fn residue at (1,0,1,1) (beta = 0) from universal soft kappa = 1: rescaled couplings g_+(0) = -1, g_+(2) = +1 give -1"
+   },
+   "mixed_scalar_photon_fn_gravity_gamma0": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "graviton-exchange fn residue on opposite branch gamma = 0 at (1,1,0,1) from universal soft kappa = 1: equals -1"
+   },
+   "mixed_scalar_photon_fn_bare_light": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "bare light cleared fn residue vanishes (0) on both beta = 0 and gamma = 0 branches"
+   },
+   "what_decides": {
+    "text": "Both single-sector four-end amplitudes meet D4 on all six pole branches; full multi-species tree QED (c <= 1) and Einstein-Maxwell (c <= 2) existence is a cited textbook input. Only the answer to the one question tells them apart.",
+    "tag": "[Calculated]"
+   }
+  }
+ },
+ "shift_clause": {
+  "what": "Shift the momentum along the line of the account by z. The weight goes like z to the power n - 2 - c, with n the count of the quantum and c that of the account. The rule 'the weight goes to zero' is met where the power is negative.",
+  "growth": {
+   "count_2": {
+    "on_count_0": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "on_count_1": {
+     "value": -1,
+     "exact": "-1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "on_count_2": {
+     "value": -2,
+     "exact": "-2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "count_4": {
+    "on_count_0": {
+     "value": 2,
+     "exact": "2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "on_count_1": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "on_count_2": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "on_count_3": {
+     "value": -1,
+     "exact": "-1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "on_count_4": {
+     "value": -2,
+     "exact": "-2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   }
+  },
+  "sample": {
+   "what": "The process with (al, be, ga, de) = (2, 1, 1, 1) and an account of count 1, strength 1, shifted by z.",
+   "z_values": {
+    "z_0": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "z_9": {
+     "value": 9,
+     "exact": "9",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "z_99": {
+     "value": 99,
+     "exact": "99",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    },
+    "z_999": {
+     "value": 999,
+     "exact": "999",
+     "tag": "[Model input / derived bound]",
+     "tol": 1e-12
+    }
+   },
+   "light": {
+    "z_0": {
+     "value": -1,
+     "exact": "-1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z_9": {
+     "value": -0.1,
+     "exact": "-1/10",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z_99": {
+     "value": -0.01,
+     "exact": "-1/100",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z_999": {
+     "value": -0.001,
+     "exact": "-1/1000",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "gravity": {
+    "z_0": {
+     "value": 4,
+     "exact": "4",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z_9": {
+     "value": 12.1,
+     "exact": "121/10",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z_99": {
+     "value": 102.01,
+     "exact": "10201/100",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z_999": {
+     "value": 1002.001,
+     "exact": "1002001/1000",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "formula_light": {
+    "text": "-1/(1 + z)",
+    "tag": "[Calculated]"
+   },
+   "formula_gravity": {
+    "text": "(2 + z)^2/(1 + z)",
+    "tag": "[Calculated]"
+   },
+   "start": {
+    "what": "the ends of this process before the shift",
+    "tag": "[Model input / derived bound]",
+    "ends": [
+     {
+      "name": "account in",
+      "l": [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "t": [
+       [
+        -2.0,
+        0.0
+       ],
+       [
+        -1.0,
+        0.0
+       ]
+      ],
+      "l_exact": [
+       [
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "0"
+       ]
+      ],
+      "t_exact": [
+       [
+        "-2",
+        "0"
+       ],
+       [
+        "-1",
+        "0"
+       ]
+      ]
+     },
+     {
+      "name": "quantum in",
+      "l": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ]
+      ],
+      "t": [
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        -1.0,
+        0.0
+       ]
+      ],
+      "l_exact": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "0"
+       ]
+      ],
+      "t_exact": [
+       [
+        "-1",
+        "0"
+       ],
+       [
+        "-1",
+        "0"
+       ]
+      ]
+     },
+     {
+      "name": "account out",
+      "l": [
+       [
+        2.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ]
+      ],
+      "t": [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "l_exact": [
+       [
+        "2",
+        "0"
+       ],
+       [
+        "1",
+        "0"
+       ]
+      ],
+      "t_exact": [
+       [
+        "1",
+        "0"
+       ],
+       [
+        "0",
+        "0"
+       ]
+      ]
+     },
+     {
+      "name": "quantum out",
+      "l": [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ]
+      ],
+      "t": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ]
+      ],
+      "l_exact": [
+       [
+        "1",
+        "0"
+       ],
+       [
+        "1",
+        "0"
+       ]
+      ],
+      "t_exact": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "0"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "met_by": {
+   "light_on_count_1": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "gravity_on_count_1": {
+    "text": "no",
+    "tag": "[Calculated]"
+   },
+   "light_from_account_count": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_from_account_count": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "accounts with |c| <= 2 are shut out under both shift orientations"
+   }
+  },
+  "both_orientations": {
+   "what": "Exact large-z degrees under forward (N - 2 - c) and conjugate (N - 2 + c) shifts; requiring strict decay under at least one orientation gives min = N - 2 - |c| < 0, which bare abelian light meets on spinning accounts |c| = 1 (failing on charged scalars c = 0; c = 2 lies outside the bare abelian sector) while gravity fails for all |c| <= 2.",
+   "light_c_minus_1_forward": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "light_c_minus_1_conjugate": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_c_minus_1_forward": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_c_minus_1_conjugate": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_c_plus_1_forward": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_c_plus_1_conjugate": {
+    "value": 3,
+    "exact": "3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "strength_left_for_gravity": {
+   "value": 0,
+   "exact": "0",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "note": "if the rule is demanded of count 4 for accounts of count 0, 1 or 2"
+  },
+  "switches": {
+   "what": "Two switches. 1 means demanded. The last two columns say whether a world with light alone and a world with light and gravity are allowed.",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "columns": [
+    "shift rule demanded of count 4",
+    "charge and mirror still read",
+    "light alone",
+    "light and gravity"
+   ],
+   "rows": [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0
+    ]
+   ],
+   "column_tags": [
+    "[Model input / derived bound]",
+    "[Model input / derived bound]",
+    "[Calculated]",
+    "[Calculated]"
+   ]
+  }
+ },
+ "atom": {
+  "what": "One family: up and down quarks in three colors, neutrino, electron. The weak quanta read the left hands of quarks and of leptons and no right hand. Light reads both hands alike. The step between the two members of a weak pair is one charge.",
+  "charges": {
+   "up": {
+    "value": 0.6666666666666666,
+    "exact": "2/3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "down": {
+    "value": -0.3333333333333333,
+    "exact": "-1/3",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neutrino": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "electron": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "proton": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neutron": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "electron_plus_proton": {
+   "value": 0,
+   "exact": "0",
+   "tag": "[Calculated]",
+   "tol": 1e-12
+  },
+  "rings": {
+   "what": "Sums that have to vanish because a quantum does not remember who gave it out. Left hands count plus, right hands minus.",
+   "weak": {
+    "text": "3 (up + down) + neutrino + electron = 0",
+    "tag": "[Calculated]"
+   },
+   "light": {
+    "text": "neutrino^3 = 0",
+    "tag": "[Calculated]"
+   },
+   "gravity": {
+    "text": "neutrino = 0",
+    "tag": "[Calculated]"
+   }
+  },
+  "without_weak_link": {
+   "what": "The same without the weak ring. The rings of light and of gravity are satisfied, and an atom of one proton and one electron has a charge.",
+   "up": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "down": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neutrino": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "electron": {
+    "value": -1,
+    "exact": "-1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "proton": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "neutron": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "electron_plus_proton": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "weak_sum": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "light_sum": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_sum": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "charges_left_free": {
+   "what": "charges left free after each condition",
+   "weak_step": {
+    "value": 2,
+    "exact": "2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "and_weak_ring": {
+    "value": 1,
+    "exact": "1",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "and_light_ring": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "hydrogen": {
+   "electron_MeV": {
+    "value": 0.51099895069,
+    "exact": "51099895069/100000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   },
+   "proton_MeV": {
+    "value": 938.27208943,
+    "exact": "93827208943/100000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   },
+   "binding_eV": {
+    "value": 13.598434599702,
+    "exact": "6799217299851/500000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "NIST Atomic Spectra Database, ver. 5.12, ionization energy of H I"
+   },
+   "light_reads": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "gravity_reads_MeV": {
+    "value": 938.7830747822554,
+    "exact": "469391537391127700149/500000000000000000",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "without_mirror_sign_MeV": {
+    "value": 1.02199790138,
+    "exact": "51099895069/50000000000",
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "electron and positron at rest: light reads 0, gravity reads this"
+   }
+  },
+  "pull_ratio": {
+   "what": "How much stronger light's pull is than gravity's between one electron and one proton, at any distance.",
+   "electron_and_proton": {
+    "value": 2.2686614314855568e+39,
+    "tag": "[Calculated]",
+    "tol": 1e-12,
+    "note": "computed from the constants beside it"
+   },
+   "elementary_charge_C": {
+    "value": 1.602176634e-19,
+    "exact": "801088317/5000000000000000000000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   },
+   "electric_constant_F_per_m": {
+    "value": 8.8541878188e-12,
+    "exact": "22135469547/2500000000000000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   },
+   "gravitational_constant_SI": {
+    "value": 6.6743e-11,
+    "exact": "66743/1000000000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   },
+   "electron_mass_kg": {
+    "value": 9.1093837139e-31,
+    "exact": "91093837139/100000000000000000000000000000000000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   },
+   "proton_mass_kg": {
+    "value": 1.67262192595e-27,
+    "exact": "33452438519/20000000000000000000000000000000000000",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12,
+    "source": "CODATA recommended values, 2022, physics.nist.gov/cuu"
+   }
+  }
+ },
+ "marks": {
+  "what": "Two unit charges of energy 1 come in along z. In history A they leave along x, in history B along y. Charge, energy and momentum at the end are the same. Seen from a direction n: push = sum of q v'/(1 - n.v), shift = sum of E v' v'/(1 - n.v) without its trace, what goes out less what comes in; v' is the part of the velocity v across the line of sight.",
+  "view": {
+   "what": "the direction from which the marks below are seen",
+   "x": {
+    "value": 0.6666666666666666,
+    "exact": "2/3",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "y": {
+    "value": 0.3333333333333333,
+    "exact": "1/3",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "z": {
+    "value": 0.6666666666666666,
+    "exact": "2/3",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   }
+  },
+  "history_a": {
+   "push": {
+    "x": {
+     "value": 2.4,
+     "exact": "12/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "y": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z": {
+     "value": -2.4,
+     "exact": "-12/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "push_length": {
+    "value": 3.394112549695428,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "push_length_square": {
+    "value": 11.52,
+    "exact": "288/25",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "shift": {
+    "xx": {
+     "value": 0.4,
+     "exact": "2/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "xy": {
+     "value": -0.8,
+     "exact": "-4/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "xz": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "yy": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "yz": {
+     "value": 0.8,
+     "exact": "4/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "zz": {
+     "value": -0.4,
+     "exact": "-2/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "shift_length": {
+    "value": 1.697056274847714,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "shift_length_square": {
+    "value": 2.88,
+    "exact": "72/25",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "history_b": {
+   "push": {
+    "x": {
+     "value": 0.9,
+     "exact": "9/10",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "y": {
+     "value": 1.2,
+     "exact": "6/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "z": {
+     "value": -1.5,
+     "exact": "-3/2",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "push_length": {
+    "value": 2.1213203435596424,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "push_length_square": {
+    "value": 4.5,
+    "exact": "9/2",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "shift": {
+    "xx": {
+     "value": -0.6,
+     "exact": "-3/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "xy": {
+     "value": -0.8,
+     "exact": "-4/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "xz": {
+     "value": 1,
+     "exact": "1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "yy": {
+     "value": 1.6,
+     "exact": "8/5",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "yz": {
+     "value": 0,
+     "exact": "0",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    },
+    "zz": {
+     "value": -1,
+     "exact": "-1",
+     "tag": "[Calculated]",
+     "tol": 1e-12
+    }
+   },
+   "shift_length": {
+    "value": 2.6832815729997477,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "shift_length_square": {
+    "value": 7.2,
+    "exact": "36/5",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  },
+  "sky": {
+   "what": "lengths of push and shift for both histories, seen from 20 sampled directions",
+   "tag": "[Calculated]",
+   "tol": 1e-12,
+   "columns": [
+    "n_x",
+    "n_y",
+    "n_z",
+    "push A",
+    "push B",
+    "shift A",
+    "shift B"
+   ],
+   "rows": [
+    [
+     -0.6233766233766234,
+     -0.5194805194805194,
+     0.5844155844155844,
+     2.6934294462680364,
+     2.2554127379814353,
+     2.3157240179973257,
+     2.5428940091399364
+    ],
+    [
+     -0.8925619834710744,
+     -0.19834710743801653,
+     0.4049586776859504,
+     4.754502805537407,
+     1.006338773699599,
+     1.3606971629827576,
+     2.817043427689876
+    ],
+    [
+     -0.8571428571428571,
+     0.2857142857142857,
+     0.42857142857142855,
+     4.118438837901865,
+     1.1897712198383164,
+     1.7364862842489184,
+     2.8
+    ],
+    [
+     -0.5758157389635317,
+     0.5374280230326296,
+     0.6161228406909789,
+     2.6191100034188013,
+     2.4617254268798376,
+     2.3604890446570783,
+     2.451930458590194
+    ],
+    [
+     -0.44341801385681295,
+     -0.8314087759815243,
+     0.3348729792147806,
+     1.3158525386620799,
+     3.4237987983205063,
+     2.7843684082724036,
+     2.395388342917599
+    ],
+    [
+     -0.8571428571428571,
+     -0.42857142857142855,
+     -0.2857142857142857,
+     3.660834522579435,
+     1.1897712198383164,
+     2.455762454059682,
+     2.8
+    ],
+    [
+     -0.7868852459016393,
+     0.5901639344262295,
+     -0.18032786885245902,
+     2.6599870765756735,
+     1.5543099742299913,
+     2.7500535697611608,
+     2.8029086512436496
+    ],
+    [
+     -0.391644908616188,
+     0.8224543080939948,
+     0.412532637075718,
+     1.357311349785744,
+     3.551389246977536,
+     2.7753826218878634,
+     2.1377797909684997
+    ],
+    [
+     0.19047619047619047,
+     -0.9523809523809523,
+     0.23809523809523808,
+     0.6395876782662759,
+     6.6298722747113965,
+     2.8252257347845124,
+     1.8192219436616819
+    ],
+    [
+     0.4260355029585799,
+     -0.5680473372781065,
+     -0.7041420118343196,
+     2.562273192417749,
+     3.0963174163427096,
+     2.501078348944453,
+     2.062047102463592
+    ],
+    [
+     0.38095238095238093,
+     0.7619047619047619,
+     -0.5238095238095238,
+     1.6447105959095303,
+     3.351653484637259,
+     2.7361418363347165,
+     1.952960330896164
+    ],
+    [
+     0.1654259718775848,
+     0.9263854425144747,
+     0.33829611248966085,
+     0.8115227744512598,
+     5.566002236117355,
+     2.8232802184027417,
+     1.3203445899883224
+    ],
+    [
+     0.48,
+     -0.8,
+     0.36,
+     1.4661866990489794,
+     3.1343813433002623,
+     2.764668153021475,
+     2.42535625036333
+    ],
+    [
+     0.8962655601659751,
+     -0.3983402489626556,
+     -0.1950207468879668,
+     4.217166778022708,
+     0.9860049204729241,
+     2.590049450321925,
+     2.8178620412890236
+    ],
+    [
+     0.8275862068965517,
+     0.5517241379310345,
+     -0.10344827586206896,
+     2.987592265883986,
+     1.3533537614688143,
+     2.7949778722274226,
+     2.8217246813810153
+    ],
+    [
+     0.42583392476933996,
+     0.794889992902768,
+     0.43222143364088006,
+     1.4872861072044434,
+     3.3073206877772785,
+     2.755524048618579,
+     2.2012954022279825
+    ],
+    [
+     0.6095238095238096,
+     -0.38095238095238093,
+     0.6952380952380952,
+     3.2451868179503984,
+     2.385771826162155,
+     1.8909237338686866,
+     2.594111248043917
+    ],
+    [
+     0.782608695652174,
+     -0.13043478260869565,
+     0.6086956521739131,
+     4.0147680212813945,
+     1.5827450853128577,
+     0.7469560289353191,
+     2.8139834964873405
+    ],
+    [
+     0.7619047619047619,
+     0.19047619047619047,
+     0.6190476190476191,
+     3.8598767659924906,
+     1.6801816510790841,
+     1.0591414467074478,
+     2.795151511513882
+    ],
+    [
+     0.5747126436781609,
+     0.40229885057471265,
+     0.7126436781609196,
+     3.189382091241191,
+     2.5483886854510716,
+     1.9820198804181373,
+     2.5309847287399534
+    ]
+   ],
+   "column_tags": [
+    "[Model input / derived bound]",
+    "[Model input / derived bound]",
+    "[Model input / derived bound]",
+    "[Calculated]",
+    "[Calculated]",
+    "[Calculated]",
+    "[Calculated]"
+   ]
+  },
+  "special_directions": {
+   "what": "Symmetric viewing directions showing why distinctness holds generically (for the 20 sampled directions) rather than for every single direction on the sphere.",
+   "equator_345_shift_equal": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   },
+   "diagonal_221_lengths_equal": {
+    "text": "yes",
+    "tag": "[Calculated]"
+   }
+  },
+  "same_ends": {
+   "what": "Control: equal ends, another middle. Someone sets out at a third of the speed of light, turns after 6 and is home at 12; or stays. In both cases light of 6 leaves each way in the end.",
+   "push_away": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "push_stay": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "shift_difference": {
+    "value": 0,
+    "exact": "0",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "clock_at_home": {
+    "value": 12,
+    "exact": "12",
+    "tag": "[Model input / derived bound]",
+    "tol": 1e-12
+   },
+   "clock_that_travelled": {
+    "value": 11.31370849898476,
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   }
+  }
+ },
+ "measured": {
+  "what": "Quoted from the papers named, each read in its abstract. Nothing here is computed.",
+  "atom_neutrality": {
+   "limit": {
+    "value": 1e-21,
+    "tag": "[Model input / derived bound]",
+    "note": "largest charge that electron and proton together can have, in units of the electron's; charge conservation in the decay of the neutron is assumed there",
+    "source": "G. Bressi and others, Phys. Rev. A 83, 052101 (2011)"
+   }
+  },
+  "titanium_and_platinum": {
+   "difference": {
+    "value": -1.5e-15,
+    "tag": "[Model input / derived bound]",
+    "note": "relative difference of the free fall",
+    "source": "P. Touboul and others, Phys. Rev. Lett. 129, 121102 (2022)"
+   },
+   "statistical_error": {
+    "value": 2.3e-15,
+    "tag": "[Model input / derived bound]",
+    "source": "P. Touboul and others, Phys. Rev. Lett. 129, 121102 (2022)"
+   },
+   "systematic_error": {
+    "value": 1.5e-15,
+    "tag": "[Model input / derived bound]",
+    "source": "P. Touboul and others, Phys. Rev. Lett. 129, 121102 (2022)"
+   }
+  },
+  "gravity_falls_neutron_star": {
+   "limit": {
+    "value": 2.6e-06,
+    "tag": "[Model input / derived bound]",
+    "note": "relative difference of the free fall of a neutron star and a white dwarf, 95 percent confidence",
+    "source": "A. M. Archibald and others, Nature 559, 73 (2018)"
+   }
+  },
+  "gravity_falls_earth_and_moon": {
+   "parameter": {
+    "value": -2e-05,
+    "tag": "[Model input / derived bound]",
+    "note": "Nordtvedt parameter: does gravity's own energy fall like everything else? 0 means yes",
+    "source": "F. Hofmann and J. Mueller, Class. Quantum Grav. 35, 035015 (2018)"
+   },
+   "error": {
+    "value": 0.00011,
+    "tag": "[Model input / derived bound]",
+    "source": "F. Hofmann and J. Mueller, Class. Quantum Grav. 35, 035015 (2018)"
+   }
+  },
+  "speed_of_gravity": {
+   "lowest": {
+    "value": -3e-15,
+    "tag": "[Model input / derived bound]",
+    "note": "speed of gravity less speed of light, over the speed of light",
+    "source": "LIGO, Virgo, Fermi GBM and INTEGRAL, Astrophys. J. Lett. 848, L13 (2017)"
+   },
+   "highest": {
+    "value": 7e-16,
+    "tag": "[Model input / derived bound]",
+    "source": "LIGO, Virgo, Fermi GBM and INTEGRAL, Astrophys. J. Lett. 848, L13 (2017)"
+   }
+  }
+ },
+ "assumed": {
+  "what": "What the paper puts in. None of these is derived here.",
+  "lowest_order": {
+   "text": "Lowest order: no closed loops. For the charges of the family one closed ring obeys the rules as well.",
+   "tag": "[Assumed]"
+  },
+  "no_mass": {
+   "text": "Every end is light-like. Bodies with mass come in through Weinberg's result of 1964.",
+   "tag": "[Assumed]"
+  },
+  "flat_frame": {
+   "text": "Energy and momentum add up in one flat frame that nothing changes.",
+   "tag": "[Assumed]"
+  },
+  "no_special_frame": {
+   "text": "No frame is special, moving frames included.",
+   "tag": "[Assumed]"
+  },
+  "smooth": {
+   "text": "The weight is differentiable at complex amounts. It is infinite only where one more particle can stand, and there it is the product of the two parts.",
+   "tag": "[Assumed]"
+  },
+  "positive": {
+   "text": "An act and its undoing have conjugate strengths, and every kind in the middle counts positively.",
+   "tag": "[Assumed]"
+  },
+  "even_ends": {
+   "text": "Two ends of even count change places without a sign (Bose symmetry), and two ends of odd count change sign (Fermi antisymmetry); used in graded pole sewing, count-2 self-interaction, count-4 diagonal uniqueness, and count-3 partner balance.",
+   "tag": "[Assumed]"
+  },
+  "one_web": {
+   "text": "Everything is linked to everything else by some chain of exchanges. Used for one strength for all.",
+   "tag": "[Assumed]"
+  },
+  "shift_dropped": {
+   "text": "Strict one-sided decay under a momentum shift holds for bare light on spinning accounts (|c| = 1), fails for charged scalars (c = 0), and is not demanded of count 4.",
+   "tag": "[Assumed]"
+  },
+  "heavy_weak": {
+   "text": "Heavy weak quanta obey the rules by themselves at energies far above their mass, and no further particles turn up there.",
+   "tag": "[Assumed]"
+  },
+  "alike": {
+   "text": "Sufficient empirical modeling absences for macroscopic free-fall universality (not derived here): no massless count-0 scalar force on bodies, no light count-3 partner sector, and no second long-range count-2 force coupled to neutral matter.",
+   "tag": "[Assumed]"
+  }
+ },
+ "undecided": {
+  "what": "What the rules leave open.",
+  "gravity": {
+   "text": "Whether gravity's strength is different from zero. A world with light alone meets the rules.",
+   "tag": "[Assumed]"
+  },
+  "count_0": {
+   "text": "Whether a light quantum of count 0 exists. It could be felt at any distance with any strengths.",
+   "tag": "[Assumed]"
+  },
+  "count_3": {
+   "text": "Whether a quantum of count 3 exists. It needs gravity, and a twin for every particle.",
+   "tag": "[Assumed]"
+  },
+  "strengths": {
+   "text": "How strong light and gravity are.",
+   "tag": "[Assumed]"
+  },
+  "loops": {
+   "text": "What happens beyond lowest order.",
+   "tag": "[Assumed]"
+  }
+ },
+ "checks": {
+  "what": "One line for each result: what was tried and how often. 'exactly' means in fractions, without rounding.",
+  "equal_strengths_are_best": {
+   "what": "At every angle no list of four strengths misses by less than equal strengths. The least miss is zero for count 4 and more than zero for counts 6, 8 and 10.",
+   "cases": {
+    "value": 156,
+    "exact": "156",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "four_ends": {
+   "what": "Four light-like ends in general position leave 4, 3, 1, 0, 0 strengths free for the counts 0, 2, 4, 6, 8.",
+   "cases": {
+    "value": 60,
+    "exact": "60",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "references": {
+   "what": "Positive-helicity (+n) soft reference independence with dotted reference spinors across 4 to 8 ends: drops out iff charge conserved at count 2 and equal strengths at count 4; shows at counts 6 and 8.",
+   "cases": {
+    "value": 348,
+    "exact": "348",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "references_negative": {
+   "what": "Negative-helicity (-n) soft reference independence with undotted reference spinors across 4 to 8 ends and counts 2, 4, 6, 8.",
+   "cases": {
+    "value": 360,
+    "exact": "360",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "mirror": {
+   "what": "An act read from its other end has the strength times (-1)^(n/2) (bracket reversal checks; unified graded crossing verified separately).",
+   "cases": {
+    "value": 96,
+    "exact": "96",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "gravity_places": {
+   "what": "At count 4 every place where one more particle can stand holds the product of the two acts, with one strength for the account and for the quantum itself.",
+   "cases": {
+    "value": 240,
+    "exact": "240",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "both_worlds": {
+   "what": "Pure light sector (c = 0, 1; all 3 branches) and pure gravity sector (c = 0..3; all 5 branches) pass all four-point factorization checks.",
+   "cases": {
+    "value": 780,
+    "exact": "780",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "rings": {
+   "what": "The weak ring says exactly that proton and electron balance. The ring of light says that the neutrino has no charge.",
+   "cases": {
+    "value": 200,
+    "exact": "200",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  },
+  "different_marks": {
+   "what": "The two histories end with the same charge, energy and momentum and leave different marks at all 20 sampled directions.",
+   "cases": {
+    "value": 20,
+    "exact": "20",
+    "tag": "[Calculated]",
+    "tol": 1e-12
+   },
+   "limit": {
+    "text": "exactly",
+    "tag": "[Calculated]"
+   }
+  }
+ }
+}

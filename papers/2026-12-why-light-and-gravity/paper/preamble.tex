@@ -1,0 +1,88 @@
+% Preamble for "Why Light and Gravity Are the Only Long-Range Forces"
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{recognitionphysics-paper}
+\usepackage{array,tabularx}
+\usepackage[nameinlink,noabbrev,capitalize]{cleveref}
+
+\hypersetup{
+  pdftitle={Why Light and Gravity Are the Only Long-Range Forces: Four-Point and Soft Consistency Constraints on Massless Couplings, Universality, and the Missing Axiom},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Mathematical physics},
+  bookmarksdepth=2,
+  pdfkeywords={long-range forces, helicity classification, soft theorems, equivalence principle, spinor-helicity, gauge-gravity anomalies, memory effect}
+}
+\RecognitionRunningHeads{Why Light and Gravity Are the Only Long-Range Forces}{Washburn}
+\setlength{\parskip}{.48em plus .15em minus .05em}
+\allowdisplaybreaks[2]
+\titlespacing*{\paragraph}{0pt}{1.05ex plus .35ex}{.75em}
+\setlist{itemsep=0.2em,parsep=0.1em,topsep=0.3em}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+
+% ==== Theorem environments
+\newtheoremstyle{main}{0.7em}{0.5em}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{upright}{0.7em}{0.5em}{}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{upright}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\numberwithin{equation}{section}
+\makeatletter
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\if@nobreak\nobreak\else\Needspace{5\baselineskip}\fi}
+\makeatother
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\Crefname{figure}{Figure}{Figures}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+
+% ==== Mathematics notation
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\SL}{\mathrm{SL}(2,\C)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ang}[2]{\langle #1, #2 \rangle}
+\newcommand{\sq}[2]{[ #1, #2 ]}
+\newcommand{\lt}{\tilde{\ell}}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\mans}{\symsf{s}}
+\newcommand{\mant}{\symsf{t}}
+\newcommand{\manu}{\symsf{u}}
+
+% ==== Provenance of numbers: \val{key in fixtures.json}{printed form}
+\newcommand{\val}[2]{#2}
+\newcommand{\Calc}{{\small[Calculated]}}
+\newcommand{\Input}{{\small[Model input / derived bound]}}
+\newcommand{\Est}{{\small[Estimated]}}
+\newcommand{\Assumed}{{\small[Assumed]}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% ==== Bibliography formatting
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\bibsep}{0.26em plus 0.08em}

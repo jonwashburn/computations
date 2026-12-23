@@ -1,0 +1,52 @@
+{
+ "about": "Structural map for tests/stub_paper.tex.",
+ "tables": {
+  "tab:ladder": [
+   ["Count", "Powers read", "Mirror sign", "Free strengths"],
+   ["light", "<counts.2.powers_read>", "<counts.2.mirror_sign>", "<counts.2.free_strengths>"],
+   ["gravity", "<counts.4.powers_read>", "<counts.4.mirror_sign>", "<counts.4.free_strengths>"],
+   ["count 6", "<counts.6.powers_read>", "<counts.6.mirror_sign>", "<counts.6.free_strengths>"]
+  ],
+  "tab:atom": [
+   ["up quark charge", "<atom.charges.up>", "[Calculated]"],
+   ["down quark charge", "<atom.charges.down>", "[Calculated]"],
+   ["neutrality limit", "<measured.atom_neutrality.limit>", "[Model input / derived bound]"]
+  ],
+  "after tab:words": [
+   ["light mirror", "g \\to -g"],
+   ["gravity mirror", "g \\to +g"]
+  ]
+ },
+ "captions": {
+  "tab:ladder": "Selected counts on the ladder. [Calculated]",
+  "tab:atom": "Hydrogen atom charges and empirical neutrality.",
+  "tab:words": "Two words."
+ },
+ "figure_captions": {
+  "fig:stub": "Stub ladder summary showing count-2 and count-4 strengths. [Calculated]"
+ },
+ "figure_files": {
+  "fig:stub": ["stub_fig.pdf"]
+ },
+ "citations": {
+  "sec:one": ["a"]
+ },
+ "formulas": {
+  "eq:soft": "\\sum_{a=1}^{N}g_a(y\\cdot P_a\\cdot b)^{n/2-1}=0",
+  "eq:pair": "1+(-1)^{n/2}=0(n=2),1+(-1)^{n/2}=2(n=4)",
+  "after eq:pair": "(-1)^{2/2}=-1,(-1)^{4/2}=1"
+ },
+ "statements": {
+  "thm:mirror": ["n\\ge2", "c_n=(-1)^{n/2}", "1+c_n"]
+ },
+ "numbers_without_key": [
+  {"text": "144", "why": "a page number"}
+ ],
+ "must_print": [
+  "counts.2.free_strengths",
+  "counts.4.free_strengths",
+  "counts.6.free_strengths",
+  "mirror.count_2.sign",
+  "mirror.count_4.sign"
+ ]
+}

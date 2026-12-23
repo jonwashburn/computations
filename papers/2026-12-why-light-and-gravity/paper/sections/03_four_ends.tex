@@ -1,0 +1,190 @@
+% =====================================================================================================================
+\section{Four-End Consistency and the Complete List of Reading Acts}\label{sec:four_ends}
+
+A nondegenerate three-point vertex cannot occur on real noncollinear kinematics because all three spinors on one side must be parallel. Its consistency is tested by embedding it in a four-end closed record $(f, p, n, q)$ representing an account $a$ (count $c$) meeting a quantum $Q$ (count $N$) and emerging as $a$ and $Q$. In all-incoming notation, the four legs carry counts $(c, N, -c, -N)$ with kinds $(a, Q, a', Q')$.
+
+\subsection{The four-end chart}
+
+\begin{lemma}[Four-end spinor chart]\label{lem:chart}
+Consider any closed four-end record $(f,p,n,q)$ with counts $(c, N, -c, -N)$ such that $\ang{f}{p} \neq 0$ and $\sq{n}{q} \neq 0$. Frame transformations (D2) and little-group scalings (D1) bring the record to the canonical chart
+\begin{align}
+\ell_f &= (1, 0)^T, & \ell_p &= (0, 1)^T, & \ell_n &= (\alpha, \beta)^T, & \ell_q &= (\gamma, \delta)^T, \nonumber\\
+\lt_n &= (1, 0)^T, & \lt_q &= (0, 1)^T, & \lt_f &= -(\alpha, \gamma)^T, & \lt_p &= -(\beta, \delta)^T, \label{eq:chart}
+\end{align}
+where $\alpha, \beta, \gamma, \delta \in \C$ satisfy $(\alpha,\beta)\neq(0,0)$, $(\gamma,\delta)\neq(0,0)$, $(\alpha,\gamma)\neq(0,0)$, and $(\beta,\delta)\neq(0,0)$. Conversely, every such quadruple defines a closed record. Putting $x = \alpha\delta$ and $y = \beta\gamma$, the three Mandelstam determinants are
+\begin{equation}\label{eq:chart_dets}
+\det(P_f + P_n) = y, \qquad \det(P_f + P_q) = -x, \qquad \det(P_f + P_p) = x - y .
+\end{equation}
+On the open set $\alpha \neq 0, \gamma \neq 0$, D1 and D2 force the weight $F$ to take the form
+\begin{equation}\label{eq:phi_def}
+F(\alpha, \beta, \gamma, \delta) = \alpha^{N - c}\,\phi(x, y)
+\end{equation}
+for a single function $\phi$ of the two invariants $(x, y)$.
+\end{lemma}
+\begin{proof}
+Since $\ang{f}{p}\neq 0$, choose $A \in \SL$ sending $\ell_f, \ell_p$ to nonzero multiples of $(1,0)^T$ and $(0,1)^T$, and remove those multiples with little-group scalings on $f$ and $p$. Similarly choose $B \in \SL$ and little-group scalings on $n$ and $q$ to set $\lt_n = (1,0)^T$ and $\lt_q = (0,1)^T$. Writing $\ell_n = (\alpha,\beta)^T$ and $\ell_q = (\gamma,\delta)^T$, the balance equation $P_f + P_p + P_n + P_q = 0$ fixes $\lt_f = -(\alpha,\gamma)^T$ and $\lt_p = -(\beta,\delta)^T$ uniquely. Direct evaluation of \eqref{eq:det_pair} gives
+\begin{align*}
+\det(P_f+P_n) &= \ang{f}{n}\sq{f}{n} = \beta\gamma = y, \\
+\det(P_f+P_q) &= \ang{f}{q}\sq{f}{q} = \delta(-\alpha) = -x, \\
+\det(P_f+P_p) &= \ang{f}{p}\sq{f}{p} = 1\cdot(\alpha\delta - \beta\gamma) = x - y .
+\end{align*}
+The subgroup of D1 and D2 preserving the four fixed spinors consists of $A = \diag(u, u^{-1})$, $B = \diag(v, v^{-1})$ paired with little-group scalings $(u^{-1}, u, v, v^{-1})$ on $(f, p, n, q)$. This acts on the chart by $(\alpha,\beta,\gamma,\delta) \mapsto (uv\alpha,\, (v/u)\beta,\, (u/v)\gamma,\, (uv)^{-1}\delta)$, leaving $x$ and $y$ invariant while multiplying $F$ by $u^{-c+N} v^{-c+N} = (uv)^{N-c}$. Setting $uv = \alpha^{-1}$ and $u/v = \gamma^{-1}$ yields \eqref{eq:phi_def}.
+\end{proof}
+
+\begin{lemma}[Residue on the $(f,q)$ place]\label{lem:residue}
+Let $U_M = g(M, Q, a')$ be the first-side strength of the ordered vertex $(M, p, n)$ with incoming counts $(c_M, N, -c)$ and bracket count $K_M = (N + c_M - c)/2$, and let $D_M = \tilde{g}(a, Q', M')$ be the second-side strength of the ordered vertex $(f, q, M')$ with incoming counts $(c, -N, -c_M)$. Under the unified graded sewing and conjugation rules D4, D5, and D8 of \eqref{eq:sewing_law}--\eqref{eq:conjugation_law}, for fixed $\alpha \neq 0$, $\gamma \neq 0$, and $y = \beta\gamma \neq 0$, as $\delta \to 0$ (hence $x \to 0$),
+\begin{equation}\label{eq:residue_fq}
+\begin{aligned}
+\lim_{x\to 0}\bigl(-x\,\phi(x, y)\bigr) &= \sum_{M} (-1)^{N(N+c)}\,\sigma(c_M)\,(-1)^{K_M - c}\, D_M U_M \, y^{K_M - N} \\
+&= \eta_{N, c} \sum_{M} |U_M|^2\, y^{K_M - N} ,
+\end{aligned}
+\end{equation}
+where $\sigma(c_M) = (-1)^{c_M(c_M - 1)/2}$ and $\eta_{N, c} = (-1)^{N(N+1)/2 + c(c-1)/2 + N c}$ depends solely on the external counts $(N, c)$ and is completely independent of $c_M$ and $K_M$.
+\end{lemma}
+\begin{proof}
+At $\delta = 0$ with $\alpha, \gamma, y \neq 0$, no spinor pair in \eqref{eq:chart} vanishes, and by \eqref{eq:chart_dets} the only vanishing determinant is $\det(P_f + P_q) = -x = 0$, with passing total $P_f + P_q = (1,0)^T (-\alpha, 0) \neq 0$. Choose the intermediate entry $M = ((1,0)^T, (-\alpha,0)^T)$, so $-M = ((1,0)^T, (\alpha,0)^T)$. To apply \eqref{eq:sewing_law} with $J = (f, q)$ and $J^c = (p, n)$, move $q$ (count $-N$) leftward past $n$ (count $-c$) and $p$ (count $+N$): by D8, this introduces the Koszul permutation sign $(-1)^{(-N)(-c) + (-N)(N)} = (-1)^{N(N+c)}$.
+
+On $A_L((f, q, M'))$ (with entry $-M$ on $M'$), $\ell_f = (1,0)^T$, $\ell_q = (\gamma,0)^T$, and $\ell_{-M} = (1,0)^T$ are parallel while $\sq{f}{q} = -\alpha$, $\sq{q}{-M} = -\alpha$, and $\sq{-M}{f} = -\alpha\gamma$ are all nonzero, placing the vertex strictly on the open second-side branch of \cref{thm:acts}. With $\tilde{K} = K_M$ and counts $(c, -N, -c_M)$, \eqref{eq:act_second} gives
+\[
+F_{(f,q,M')} = D_M (-\alpha)^{N - c - K_M} (-\alpha)^{c + K_M} (-\alpha\gamma)^{K_M - N} = D_M (-1)^{K_M} \alpha^{K_M} \gamma^{K_M - N} .
+\]
+On $A_R((M, p, n))$ (with entry $+M$ on $M$), $\lt_M = (-\alpha,0)^T$, $\lt_p = (-\beta,0)^T$, and $\lt_n = (1,0)^T$ are parallel while $\ang{M}{p} = 1$, $\ang{p}{n} = -\alpha$, and $\ang{n}{M} = -\beta$ are all nonzero (open first-side branch). With counts $(c_M, N, -c)$, \eqref{eq:act_first} gives
+\[
+F_{(M,p,n)} = U_M (1)^{c + K_M} (-\alpha)^{N - c - K_M} (-\beta)^{K_M - N} = U_M (-1)^{-c} \alpha^{N - c - K_M} \beta^{K_M - N} .
+\]
+Inserting the Koszul permutation sign $(-1)^{N(N+c)}$ and the sewing weight $\sigma(c_M)$ into \eqref{eq:sewing_law} and dividing by $\alpha^{N-c}$ yields the middle expression in \eqref{eq:residue_fq}. Finally, reversing the three slots $(f, q, M') \to (M', q, f)$ applies an odd permutation (bracket sign $(-1)^{K_M}$) with Koszul sign $(-1)^{c(-N) + c(-c_M) + (-N)(-c_M)}$; by D5 \eqref{eq:conjugation_law}, $\tilde{g}(M', Q', a) = (-1)^{K_M}\overline{g(M, Q, a')} = (-1)^{K_M}\overline{U_M}$, so $D_M = (-1)^{c N + c c_M + N c_M}\overline{U_M}$. Substituting $c_M = c + 2K_M - N$ collapses all $K_M$- and $c_M$-dependent signs identically to $\eta_{N, c} = (-1)^{N(N+1)/2 + c(c-1)/2 + N c}$, giving the right-hand side of \eqref{eq:residue_fq}.
+\end{proof}
+
+Define the cleared amplitude function
+\begin{equation}\label{eq:h_def}
+h(x, y) = x\, y\, (x - y)\, \phi(x, y) .
+\end{equation}
+
+\begin{lemma}[Entireness and uniform bound away from the pinch]\label{lem:entire_bound}
+For every fixed $y \neq 0$, the function $x \mapsto h(x, y)$ extends to an entire function on $\C$, with value at $x = 0$ given by
+\begin{equation}\label{eq:h_zero}
+h(0, y) = \eta_{N, c} \sum_{M} |U_M|^2 \, y^{K_M - N + 2} .
+\end{equation}
+Moreover, there exists a finite constant $B > 0$ such that $|h(x, y)| \le B$ whenever $|x| = 1$ and $0 < |y| \le \half$.
+\end{lemma}
+\begin{proof}
+Set $\alpha = \gamma = 1$, $\delta = x$, and $\beta = y$ in \eqref{eq:chart}, so $F(1,y,1,x) = \phi(x,y)$. As long as $(x,y) \neq (0,0)$, no spinor pair in \eqref{eq:chart} vanishes. For fixed $y \neq 0$, the only places encountered as $x$ varies over $\C$ are $x = 0$ (where $P_f + P_q = (1,0)^T(-1,0) \neq 0$) and $x = y$ (where $P_f + P_p = (1,y)^T(-1,-1) \neq 0$), and each is an isolated simple pole. By D3, $h(\cdot, y)$ is holomorphic on $\C \setminus \{0, y\}$ and continuous at $x = 0$ and $x = y$; by Riemann's removable singularity theorem it extends to an entire function of $x$. Evaluating $h(x,y) = y(y-x)(-x\phi(x,y))$ at $x = 0$ via \cref{lem:residue} gives \eqref{eq:h_zero}.
+
+For the bound, consider the compact set $K_0 = \{(x,y) \in \C^2 : |x| = 1,\; |y| \le \half\}$. On $K_0$, both $x \neq 0$ and $x - y \neq 0$ (since $|x-y| \ge \half$), and when $y = 0$ the record lies on the single place $\det(P_f + P_n) = 0$ with $P_f + P_n = (1,0)^T(0,-1) \neq 0$. By D3, $y\,\phi(x,y)$ extends continuously to all of $K_0$, and hence $h(x,y) = x(x-y)\,y\,\phi(x,y)$ is continuous on the compact set $K_0$ and bounded there by a finite constant $B$.
+\end{proof}
+
+Notice that \cref{lem:entire_bound} assumes nothing at the simultaneous double-pinch point $(x,y) = (0,0)$ where all three channels meet.
+
+\subsection{The pair bound and the room bound}
+
+\begin{theorem}[Pair bound and elimination of wrong-side acts]\label{thm:pair_bound}
+Under D1--D6 and permutation covariance D8 for finitely many species, let a first-side three-point vertex on the open branch with incoming counts $(c_1, c_2, c_3)$ and $2K = c_1 + c_2 + c_3$ have nonzero strength. Then
+\begin{equation}\label{eq:pair_bound}
+c_1 + c_2 \ge 0, \qquad c_2 + c_3 \ge 0, \qquad c_3 + c_1 \ge 0 ,
+\end{equation}
+or equivalently $c_i \le 2K$ ($i=1,2,3$), and necessarily $K \ge 0$. On the conjugate second side ($\tilde{K} = -(c_1+c_2+c_3)/2$), $c_i + c_j \le 0$, equivalently $c_i \ge -2\tilde{K}$, and $\tilde{K} \ge 0$. In particular:
+\begin{enumerate}
+\item[(a)] No wrong-side vertex ($K < 0$ on the first side, or $\tilde{K} < 0$ on the second side) has nonzero strength.
+\item[(b)] A vertex with $K = 0$ has $c_1 = c_2 = c_3 = 0$.
+\item[(c)] If an account of count $c$ absorbs a quantum of positive count $N > 0$ on the first side and preserves its own count, then $N \ge |c|$ (for $N = 0$, necessarily $c = 0$). Hence a spinning account ($c \neq 0$) cannot have a helicity-preserving coupling to a count-$0$ quantum.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose a first-side vertex with counts $(c_1, c_2, c_3)$ has nonzero strength $U$. Set $N = c_1$, $c_M = c_2$, and $c = -c_3$, so the vertex is $(M, p, n)$ in \cref{lem:residue}. We show that $N - c = c_1 + c_3 \ge 0$; changing the distinguished leg via permutation covariance (D8) then gives all three inequalities in \eqref{eq:pair_bound}.
+
+Take the slice $\gamma = \delta = 1$, $\alpha = x$, $\beta = y$ in \cref{lem:chart}. Here no spinor pair vanishes at $x = 0, y \neq 0$: explicitly, $\ell_f = (1,0)^T$, $\lt_f = (0,-1)^T$, $\ell_p = (0,1)^T$, $\lt_p = (-y,-1)^T$, $\ell_n = (0,y)^T$, $\lt_n = (1,0)^T$, $\ell_q = (1,1)^T$, $\lt_q = (0,1)^T$, and $P_f + P_q = (0,1)^T(0,1) \neq 0$, while $\det(P_f+P_n) = y \neq 0$ and $\det(P_f+P_p) = -y \neq 0$. By D3, $-x F(x,y,1,1)$ extends continuously to $x = 0$ for every fixed $y \neq 0$. By \eqref{eq:phi_def},
+\[
+-x\,\phi(x, y) = x^{c - N} \bigl(-x\,F(x, y, 1, 1)\bigr) .
+\]
+If $N - c < 0$, then $c - N \ge 1$, so the right-hand side vanishes as $x \to 0$ for every $y \neq 0$. By \cref{lem:residue}, the finite Laurent polynomial $\eta_{N,c} \sum_M |U_M|^2\, y^{K_M - N}$ vanishes identically for all $y \neq 0$, so the coefficient of each distinct power $y^{K - N}$ must vanish:
+\[
+\sum_{M:\, K_M = K} |U_M|^2 = 0 .
+\]
+(Notice that this step uses only positivity of norms within the fixed-count sum $c_M = c + 2K - N$ up to a common nonzero phase, independent of the relative phases between different counts.) Hence $U_M = 0$ for all $M$, contradicting $U \neq 0$. Therefore $c_1 + c_3 = N - c \ge 0$.
+
+Since $c_i = 2K - (c_j + c_k)$ for $\{i,j,k\}=\{1,2,3\}$, \eqref{eq:pair_bound} is equivalent to $c_i \le 2K$ for each $i$. Summing \eqref{eq:pair_bound} yields $4K = 2(c_1+c_2+c_3) \ge 0$, proving (a); conjugation (D5) gives the second-side bounds. If $K=0$, then $c_i \le 0$ for all $i$ with $c_1+c_2+c_3=0$, forcing $c_1=c_2=c_3=0$, proving (b). For a helicity-preserving vertex $(N, c, -c)$ with $N \ge 0$, \eqref{eq:pair_bound} reads $N + c \ge 0$ and $N - c \ge 0$, i.e.\ $N \ge |c|$, proving (c).
+\end{proof}
+
+\begin{theorem}[Room bound; cf.\ McGady--Rodina \cite{McGadyRodina2013}]\label{thm:room_bound}
+Under D1--D6 and permutation covariance D8 for finitely many species, every nonzero first-side vertex on the open branch with incoming counts $(c_1, c_2, c_3)$ and $K = (c_1+c_2+c_3)/2$ satisfies
+\begin{equation}\label{eq:room_bound}
+c_i \le K + 2 \qquad (i = 1, 2, 3) .
+\end{equation}
+On the conjugate second side, every nonzero vertex with $\tilde{K} = -(c_1+c_2+c_3)/2$ satisfies $c_i \ge -(\tilde{K} + 2)$. Consequently, if an account has a helicity-preserving coupling to a quantum of positive count $N > 0$, then $N \le 4$ (and $|N| \le 4$ including the conjugate hand).
+\end{theorem}
+\noindent
+Notice that \eqref{eq:room_bound} is equivalent to the four-point pole-count bound $N_p = 2H + 1 - A \le 3$ of McGady and Rodina \cite{McGadyRodina2013} (identifying $A = K$ and $2H = c_i$); our proof below uses the distinct single-chart maximum-modulus route without imposing extra joint regularity at $x = y = 0$.
+\begin{proof}
+Fix a nonzero first-side vertex with counts $(c_1, c_2, c_3)$ and set $N = c_1$, $c_M = c_2$, $c = -c_3$ as in \cref{lem:residue}. We prove $K \ge N - 2$, i.e.\ $c_1 \le K + 2$; changing the distinguished leg via permutation covariance (D8) gives the bound for $c_2$ and $c_3$.
+
+By \cref{lem:entire_bound}, for each fixed $y$ with $0 < |y| \le \half$, the function $x \mapsto h(x, y)$ is entire on $\C$ and obeys $|h(x, y)| \le B$ on the unit circle $|x| = 1$. By the maximum modulus principle, $|h(0, y)| \le B$ for all $0 < |y| \le \half$. On the other hand, \eqref{eq:h_zero} exhibits $h(0, y)$ as a finite Laurent polynomial in $y$,
+\[
+h(0, y) = \sum_{p \in \Z} C_p\, y^p, \qquad C_p = \eta_{N, c} \sum_{M:\, K_M - N + 2 = p} |U_M|^2 .
+\]
+For any negative integer $p < 0$ and any radius $0 < r \le \half$, Cauchy's integral formula gives
+\[
+|C_p| = \left|\frac{1}{2\pi\ii} \oint_{|y|=r} \frac{h(0, y)}{y^{p+1}}\,\rd y\right| \le B\, r^{-p} \longrightarrow 0 \qquad (r \to 0^+) .
+\]
+Thus $C_p = 0$ for every $p < 0$, forcing $U_M = 0$ whenever $K_M - N + 2 < 0$. Therefore $K \ge N - 2$. For a helicity-preserving vertex $(N, c, -c)$ with $N > 0$ we have $K = N/2$, so $N \le N/2 + 2$, forcing $N \le 4$. The second-side bound follows by conjugation (D5).
+\end{proof}
+
+Combining \cref{prop:even_sum}, \cref{thm:pair_bound}(c), and \cref{thm:room_bound} restricts all positive-helicity helicity-preserving interactions on spinning sources ($c \neq 0$) to counts $N = 2$ and $N = 4$, and on scalar sources ($c = 0$) to $N = 0, 2, 4$, independently of the soft-factor analysis below.
+
+\subsection{Balanced dimension-projected channel polynomial and reading acts}
+
+To avoid ambiguity in terminology, we distinguish two nested classes of three-point vertices throughout the paper: a \emph{helicity-preserving} vertex $(n, c, -c)$ leaves the account's count unchanged (forcing $n$ even and $K = n/2$), whereas a general \emph{reading act} is any first-side vertex with largest incoming count $n = \max(c_1, c_2, c_3) > 0$ and bracket count $1 \le K \le n - 1$ (including helicity-shifting odd-count vertices such as $n = 3, K = 2$, whose separate physical soft power counting $E_q^{K-1-n/2}$ is noted after \cref{thm:soft}). To classify all reading acts, we analyze the balanced four-point sector $(n, -n, c, -c)$ projected to homogeneous momentum dimension $d = 2K - 2$ via \eqref{eq:fourier_proj} (which satisfies D4 in its projected convolution form of \cref{rem:dim_norm} rather than unprojected D4 with unchanged lower amplitudes). Without this projection, a local contact term of higher dimension (for instance $\ang{1}{3}^2\sq{2}{3}^2$ at $n=2, c=0$, which has momentum dimension $4$ and equals $1$ on \eqref{eq:stu_family}) can obey D1--D4 with zero residues while raising the degree of $STU F$.
+
+\begin{theorem}[Balanced channel polynomial and reading acts]\label{thm:reading_acts}
+Consider a first-side vertex with largest incoming count $n = \max(c_1, c_2, c_3) > 0$ and $K$ brackets; call it a \emph{reading act} if $1 \le K \le n - 1$. Consider the balanced four-end closed record $(1, 2, 3, 4) = (i, j', a, b')$ with counts $(n, -n, c, -c)$ on the one-parameter rational family
+\begin{align}
+\ell &= (1,0)^T,\; (0,1)^T,\; (1-z, 1)^T,\; (z, -1)^T, \nonumber\\
+\lt &= (z-1,-z)^T,\; (-1, 1)^T,\; (1, 0)^T,\; (0, 1)^T, \label{eq:stu_family}
+\end{align}
+whose Mandelstam invariants are $S = \det(P_1+P_2) = -1$, $T = \det(P_1+P_3) = z$, and $U = \det(P_1+P_4) = 1 - z$ ($S+T+U=0$). Let $F_{(2K-2)}$ denote the homogeneous dimension-$(2K-2)$ projection \eqref{eq:fourier_proj}, and let $X_T, X_U, X_S$ denote the channel sums over intermediate states defined in \eqref{eq:X_defs}. Put $\nu_{n,c} = (-1)^{n(n+1)/2 + c(c+1)/2}$. Under D1--D6, \cref{rem:dim_norm}, and graded permutation/sewing covariance D8 (with $\epsilon = (-1)^n$ as the relative $U$-to-$T$ quantum exchange sign derived in \cref{app:signs}):
+\begin{enumerate}
+\item[(a)] In every channel ($T$, $U$, and $S$) of the balanced record $(n,-n,c,-c)$, the two opposite three-point vertices automatically carry equal bracket counts $K_1 = \tilde{K}_2 = K$. The cleared function $f(z) = S T U\, F_{(2K-2)}(z)$ is a polynomial in $z$ of degree at most $D = K + 2 - n$, yielding the exact channel relations
+\begin{align}
+K \le n - 3 &: \quad X_T = X_U = X_S = 0, \label{eq:rel_neg}\\
+K = n - 2 &: \quad \nu_{n,c}(-1)^n X_T = \epsilon\,\nu_{n,c}(-1)^n X_U = X_S, \label{eq:rel_deg0}\\
+K = n - 1 &: \quad X_S = \nu_{n,c}(-1)^n \bigl(\epsilon\, X_U - X_T\bigr) . \label{eq:rel_deg1}
+\end{align}
+\item[(b)] Under positivity D5 (and independently of whether $\epsilon = +1$ or $\epsilon = -1$ for odd $n$), the only reading acts ($1 \le K \le n - 1$) with nonzero strength belong to at most three families:
+\begin{itemize}
+\item count $n = 2$ with $K = 1$ (reads a plain number);
+\item count $n = 3$ with $K = 2$ (reads half of energy-momentum);
+\item count $n = 4$ with $K = 2$ (reads total energy-momentum once).
+\end{itemize}
+No reading act exists for any count $n \ge 5$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Check the bracket counts of the two opposite vertices in each channel of $(n,-n,c,-c)$. At $T = 0$ ($z = 0$), vertex $1$ on $(n, c, -c_M)$ (first side) has $2K_1 = n + c - c_M$, while vertex $2$ on $(c_M, -n, -c)$ (second side) has $2\tilde{K}_2 = -(-n - c + c_M) = 2K_1$, so $K_1 = \tilde{K}_2$ automatically. Similarly at $U = 0$ ($z = 1$), $(n, -c, c_{\mathrm{in}})$ and $(-c_{\mathrm{in}}, -n, c)$ satisfy $2K_1' = n - c + c_{\mathrm{in}} = 2\tilde{K}_2'$; and at $S = 0$, $(n, -n, c_S)$ and $(-c_S, c, -c)$ satisfy $2K_S = |c_S|$ on both vertices. Thus the dimension convolution $K_1 + \tilde{K}_2 - 2 = 2K - 2$ (\cref{rem:dim_norm}) isolates the single bracket count $K_1 = \tilde{K}_2 = K$ in all three channels without cross-sector mixing.
+
+On \eqref{eq:stu_family}, all spinors are nonzero for every $z \in \C$, and the only finite poles lie at $z = 0$ ($T = 0$) and $z = 1$ ($U = 0$). By D3, $f(z) = -z(1-z)F_{(2K-2)}(z)$ is entire on $\C$. To bound $f(z)$ as $|z| \to \infty$, put $w = 1/z$ ($w \to 0$). Starting from \eqref{eq:stu_family} at $z = 1/w$, uniformly rescale every spinor by $w^{1/4}$ (multiplying $F_{(2K-2)}$ by $(w^{1/4})^{2(2K-2)} = w^{K-1}$), apply $A = \diag(w^{1/2}, w^{-1/2}) \in \SL$ (invariant by D2), and apply little-group scalings $(w^{-3/4}, w^{1/4}, w^{1/4}, w^{1/4})$ on the four legs (multiplying $F_{(2K-2)}$ by $w^{-\frac{3}{4}n - \frac{1}{4}n + \frac{1}{4}c - \frac{1}{4}c} = w^{-n}$). This maps \eqref{eq:stu_family} to the rescaled family
+\begin{align*}
+\ell' &= (1,0)^T,\; (0,1)^T,\; (w-1, 1)^T,\; (1, -1)^T,\\
+\lt' &= (1-w,-1)^T,\; (-1, 1)^T,\; (1, 0)^T,\; (0, 1)^T,
+\end{align*}
+with $F'_{(2K-2)}(w) = w^{K - 1 - n} F_{(2K-2)}(1/w)$ and invariants $S' = -w$, $T' = 1$, $U' = w - 1$. As $w \to 0$, all four spinor pairs remain nonzero, $P_1' + P_2' = (1,-1)^T(1,-1) \neq 0$, and only $S' = -w \to 0$ vanishes. By D3, the cleared amplitude
+\[
+S' T' U' F'_{(2K-2)}(w) = -w(w-1)\, w^{K - 1 - n} F_{(2K-2)}(1/w) = w^{K + 2 - n}\, f(1/w)
+\]
+remains bounded as $w \to 0$. Therefore $f(z) = O(|z|^{K + 2 - n})$ as $|z| \to \infty$, so $f(z)$ is a polynomial of degree at most $D = K + 2 - n$ (identically zero if $D < 0$). Matching $f(0)$, $f(1)$, and the leading $z^D$ coefficient against the channel residues derived in \cref{app:signs} gives \eqref{eq:rel_neg}--\eqref{eq:rel_deg1}.
+
+(b) Set the external quantum species equal ($i = j$) and the account species equal ($a = b$). By D5 (\cref{app:signs}), $X_T = D_{\mathrm{down}} \ge 0$ (sum of squared moduli over acts $(n, c, -c_{\mathrm{out}})$ in which account $a$ absorbs quantum $i$ and transitions to $c_{\mathrm{out}} = c + n - 2K$) and $X_U = D_{\mathrm{up}} \ge 0$ (sum of squared moduli over acts in which another species of count $c_{\mathrm{in}} = c + 2K - n$ absorbs $i$ and becomes $a$). Any quantum exchanged in the $S$ channel between $(n,-n)$ and $(c,-c)$ has count $n_S = 2K$ and enters with $K$ brackets. Exhaust all reading pairs $1 \le K \le n - 1$:
+\begin{enumerate}
+\item If $K \le n - 3$, \eqref{eq:rel_neg} forces $D_{\mathrm{down}} = D_{\mathrm{up}} = 0$.
+\item If $K = n - 2$ and $n \ge 5$, the passing quantum has count $n_S = 2K = 2n - 4 \ge 6$ with $n_S - K = n - 2 \ge 3$, violating the room bound $n_S \le K + 2$ (\cref{thm:room_bound}). Thus $X_S = 0$, and \eqref{eq:rel_deg0} forces $D_{\mathrm{down}} = D_{\mathrm{up}} = 0$.
+\item If $K = n - 2$ and $n = 3$, then $K = 1$, violating the pair bound $n \le 2K = 2$ (\cref{thm:pair_bound}).
+\item If $K = n - 1$ and $n \ge 4$, the passing quantum has count $n_S = 2K = 2n - 2 \ge 6 > K + 2 = n + 1$, so $X_S = 0$. Then \eqref{eq:rel_deg1} forces $D_{\mathrm{down}}(a) = \epsilon\, D_{\mathrm{up}}(a)$ for every species $a$ (hence $D_{\mathrm{down}}(a) = 0$ whenever $D_{\mathrm{up}}(a) = 0$, \emph{irrespective} of the sign $\epsilon \in \{+1, -1\}$). Because every participating species satisfies $|c| \le 2K$ (\cref{thm:pair_bound}) and there are finitely many species, choose a species $a_{\max}$ of maximum count $c_{\max}$ among those coupled by $K$-bracket acts. Since $2K - n = n - 2 \ge 2 > 0$, absorbing the quantum \emph{lowers} the account's count by $n - 2$ (from $c_{\mathrm{in}}$ down to $c_{\mathrm{out}} = c_{\mathrm{in}} - (n - 2)$). No species exists at count $c_{\max} + (n - 2)$ above $a_{\max}$, so $D_{\mathrm{up}}(a_{\max}) = 0$, forcing $D_{\mathrm{down}}(a_{\max}) = 0$. Descending step by step through the finite species list eliminates every coupling.
+\end{enumerate}
+Thus the only surviving reading pairs $(n, K)$ are $(2, 1)$, $(3, 2)$, and $(4, 2)$.
+\end{proof}
+
+Across all sorted integer triples $(c_1, c_2, c_3)$ with $|c_i| \le 8$ and positive even sum, there are $\val{counts.acts.all}{224}$ candidate acts: $\val{counts.acts.read_nothing}{54}$ satisfy $K \ge n$ (non-reading higher-derivative vertices), while $\val{counts.acts.struck_out}{159}$ are eliminated ($\val{counts.acts.by_rule.frame}{80}$ by the pair bound, $\val{counts.acts.by_rule.room}{31}$ by the room bound, $\val{counts.acts.by_rule.passes}{24}$ by the $K=n-2$ passing-channel bound, and $\val{counts.acts.by_rule.chain}{24}$ by maximum-count descent at $K=n-1$). Exactly $\val{counts.acts.left}{11}$ reading triples remain: $\val{counts.acts.left_count_2}{3}$ of count $2$, $\val{counts.acts.left_count_3}{3}$ of count $3$, and $\val{counts.acts.left_count_4}{5}$ of count $4$ (\cref{fig:ladder}).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ladder.pdf}
+\caption{\emph{Left}: The ladder of counts $n = 0, \dots, 8$, showing the number of free leg strengths remaining after a generic four-end deflection (\cref{sec:faint}). Only $n=2$ (light, $3$ free strengths) and $n=4$ (gravity, $1$ universal strength) read conserved quantities at long range; count $0$ is open (dashed outline, $4$ free strengths) and odd count $3$ is open; odd counts $1, 3, 5, 7$ cannot preserve helicity; counts $6$ and $8$ leave $0$ strengths. Above each rung is the two-turn phase curve $r(\phi)=1+a\cos(n\phi/2)$ over $\phi \in [0, 4\pi]$: for even $n > 0$ it traces $n/2$ radial maxima per full turn ($2\pi$), retraced on the second turn ($n$ maxima over $4\pi$), whereas odd counts require the second turn (drawn faintly) to close. \emph{Right}: Census of all $\val{counts.acts.all}{224}$ candidate three-end triples with $|c_i| \le 8$, leaving exactly $\val{counts.acts.left}{11}$ reading triples across counts $2$, $3$, and $4$. Provenance: \Calc.}\label{fig:ladder}
+\end{figure}

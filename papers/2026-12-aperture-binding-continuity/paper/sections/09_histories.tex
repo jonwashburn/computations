@@ -1,0 +1,98 @@
+\section{Matched-count histories and nested perspectives}\label{sec:histories}
+
+\subsection{Six histories with identical end counts}
+
+A meaningful coherence score must not merely count busy accounts. We construct six families of histories on eight accounts $\{0,1,\dots,7\}$ with identical length $12m$ and identical unsigned end counts at every single account, and evaluate $\phi$ on the six-account aperture $M=\{0,1,2,3,4,5\}$ in exact rational arithmetic.
+
+Recall the three elementary operators $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ ($\tau=+1$), $F=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ ($\tau=-1$), and $Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ ($\tau=0$). A signed two-exchange \emph{ping} from $a$ to $b$ with sign $s\in\{+1,-1\}$ is
+\[
+P(a,b;s)=\bigl[\,(\ev ab;X),\;(\ev ba;U_s)\,\bigr],\qquad U_{+1}=X,\quad U_{-1}=F,
+\]
+whose loop response is $\res(T(U_s)T(X))=s$. Define the period-$2$ and period-$4$ sign sequences
+\[
+\alpha_j=(-1)^j,\qquad \beta_j=(-1)^{\lfloor j/2\rfloor}\qquad (j=0,1,2,\dots).
+\]
+In round $j$, the two three-account halves $\{0,1,2\}$ (hub $0$) and $\{3,4,5\}$ (hub $3$) run
+\[
+H_j(\sigma)=P(0,1;\alpha_j)\Vert P(0,2;\sigma_j)\Vert P(3,4;\alpha_j)\Vert P(3,5;\sigma_j),
+\]
+where $\sigma$ is either $\beta$ (two distinct voices) or $\alpha$ (lockstep). Write $E_{\mathrm{fill}}=[(\ev67;X),\allowbreak(\ev67;X)]$ for two filler exchanges outside $M$. For $m$ rounds ($j=0,\dots,m-1$), define six histories of $12m$ exchanges each:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Reference} ($h_{\mathrm{ref}}(m)$): round $j$ is $H_j(\beta)\Vert\allowbreak P(0,3;\alpha_j)\Vert\allowbreak E_{\mathrm{fill}}$. Two halves are joined by a reciprocal bridge between hubs $0$ and $3$.
+\item \emph{Split} ($h_{\mathrm{split}}(m)$): round $j$ is $H_j(\beta)\Vert\allowbreak [(\ev00;X),\allowbreak(\ev33;X)]\Vert\allowbreak E_{\mathrm{fill}}$. The bridge is replaced by self-exchanges at each hub, preserving every account's end count.
+\item \emph{Lockstep} ($h_{\mathrm{lock}}(m)$): round $j$ is $H_j(\alpha)\Vert\allowbreak P(0,3;\alpha_j)\Vert\allowbreak E_{\mathrm{fill}}$. The bridge is intact, but every sign switches together on period $2$.
+\item \emph{One-way bridge} ($h_{\mathrm{1way}}(m)$): round $j$ is $H_j(\beta)\Vert\allowbreak [(\ev03;X),\allowbreak(\ev03;X)]\Vert\allowbreak E_{\mathrm{fill}}$. Both bridge exchanges are directed $0\to 3$.
+\item \emph{Feed-forward} ($h_{\mathrm{ff}}(m)$): obtained from $h_{\mathrm{ref}}(m)$ by replacing every exchange $(\ev ab;U)$ with $(\ev{\min(a,b)}{\max(a,b)};U)$, leaving no return excursion anywhere.
+\item \emph{Outside drive} ($h_{\mathrm{drive}}(m)$): round $j$ concatenates $H_j(\beta)$ with $[(\ev60;Z),\allowbreak(\ev63;Z),\allowbreak(\ev07;Z),\allowbreak(\ev37;Z)]$. No internal bridge connects the two halves; outside accounts $6$ and $7$ deliver matching diagonal phase kicks to both hubs every round.
+\end{enumerate}
+
+We also define two auxiliary histories: the standalone three-account web $h_3(a_0,a_1,a_2;m)$, whose round $j$ is $P(a_0,a_1;\alpha_j)\Vert P(a_0,a_2;\beta_j)$, and the nine-account \emph{embedded} history $h_{\mathrm{emb}}(m)$, which replaces $E_{\mathrm{fill}}$ in $h_{\mathrm{ref}}(m)$ with six ordered reciprocal bath exchanges per round along the directed pairs $(\ev36),(\ev63),(\ev67),(\ev76),(\ev68),(\ev86)$ using deterministic generic $SU(2)$ matrices (seeded once in the companion code; as \cref{thm:matched} shows, the exact rational scores on $M$ and $\{0,1,2,3\}$ do not depend on the bath matrices).
+
+\begin{theorem}[Matched-count decoy separation and closed forms]\label{thm:matched}
+Set $k=2r+1$ ($r\geq 0$) and $m=4k+4=8(r+1)$ rounds, and fix the threshold $\theta=\val{binding.theta}{1/12}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item All six histories $h_{\mathrm{ref}},h_{\mathrm{split}},h_{\mathrm{lock}},h_{\mathrm{1way}},h_{\mathrm{ff}},h_{\mathrm{drive}}$ at horizon $m$ have length $12m$ and identical unsigned end counts $(6m,2m,2m,6m,2m,2m,2m,2m)$ on accounts $0,\dots,7$.
+\item Exact rational coherence values:
+\begin{equation}\label{eq:closed-forms}
+\begin{gathered}
+\phi\bigl(M,h_{\mathrm{ref}}(m)\bigr)=\frac{k}{6(k+1)},\qquad
+\phi\bigl(M,h_{\mathrm{emb}}(m)\bigr)=\frac{k}{8(k+1)},\\
+\phi\bigl(\{0,1,2\},h_3(0,1,2;m)\bigr)=\frac{k}{4(k+1)},
+\end{gathered}
+\end{equation}
+and $\phi(\{0,1,2,3\},h_{\mathrm{emb}}(m))=\frac{k}{6(k+1)}$ (we prove odd $k=2r+1$ in \cref{app:streams}; the same closed forms also hold for even $k\geq 2$). At $r=0$ ($k=1$, $8$ rounds), $\phi(M,h_{\mathrm{ref}}(8))=1/12=\theta$; for every $r\geq 1$, $\phi(M,h_{\mathrm{ref}}(m))>\theta$.
+\item For every $r\geq 1$, all five decoy histories vanish identically on $M$:
+\[
+\phi(M,h)=0\qquad\text{for }h\in\bigl\{h_{\mathrm{split}}(m),\,h_{\mathrm{lock}}(m),\,h_{\mathrm{1way}}(m),\,h_{\mathrm{ff}}(m),\,h_{\mathrm{drive}}(m)\bigr\},
+\]
+while both detached halves of $h_{\mathrm{split}}(m)$ remain bound at $\phi(\{0,1,2\})=\phi(\{3,4,5\})=\frac{k}{6(k+1)}>\theta$.
+\item Under single-unit evolution \eqref{eq:one}, $h_{\mathrm{drive}}(m)$ relays identically $\val{binding.passes_across.outside_drive}{0}$ amplitude from $\{0,1,2\}$ into $\{3,4,5\}$ at every step (compared with $\val{binding.passes_across.split}{0}$ in $h_{\mathrm{split}}$, and a maximum amplitude of $\val{binding.passes_across.reference}{1}$ across all basis inputs, steps, and right-side accounts in $h_{\mathrm{ref}}$, attained mid-bridge and returning to $0$ after each completed bridge ping).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) is a direct end count per round: in every round of all six histories, hubs $0$ and $3$ each receive $6$ ends and accounts $1,2,4,5,6,7$ each receive $2$ ends (counting self-exchanges as $2$ ends). For (b), \cref{prop:closed-form-proof,prop:key-enum} in \cref{app:streams} enumerate \emph{all} paired-return keys supported inside $M$ (and $\{0,1,2\}$) and evaluate every weight exactly, supplying both lower and upper bounds. On $h_3(0,1,2;m)$, no leaf carries a key and the only two keys at hub $0$, namely $(0,[1],[2])$ and the wraparound key $(0,[2],[1])$, both evaluate to $\frac{k}{4(k+1)}$. On $h_{\mathrm{ref}}(m)$, the complete key set inside $M$ consists of $(0,[1],[2])$, $(0,[2],[3])$, and $(3,[4],[5])$ (each of weight $\frac{k}{6(k+1)}$) together with the wraparound key $(0,[3],[1])$ (weight $0$); these span every proper cut of $M$ and no heavier key exists, so $\phi(M,h_{\mathrm{ref}}(m))=\frac{k}{6(k+1)}$. In $h_{\mathrm{emb}}(m)$, every bath-involving key contains account $6\notin M$, while the extra bath pair $(3,6),(6,3)$ raises hub $3$'s end count from $6m$ to $8m$, dropping $(3,[4],[5])$ to $\frac{k}{8(k+1)}$ while $(0,[1],[2])$ and $(0,[2],[3])$ stay at $\frac{k}{6(k+1)}$; hence $\phi(\{0,1,2,3\})=\frac{k}{6(k+1)}$ and $\phi(M)=\frac{k}{8(k+1)}$.
+
+For (c): in $h_{\mathrm{split}}$, no exchange joins $\{0,1,2\}$ to $\{3,4,5\}$, so $\phi(M)=0$ by \cref{thm:phi_zeros}(b), while each half retains its internal key of weight $\frac{k}{6(k+1)}$. In $h_{\mathrm{lock}}$, every ping carries $\alpha_j$, so every within-round paired-return stream satisfies $y_j=x_j$ and the wraparound stream $(0,[3],[1])$ satisfies $y_j=-x_j$; all vanish by \cref{thm:phi_zeros}(a). In $h_{\mathrm{1way}}$, no directed exchange runs from $\{3,4,5\}$ to $\{0,1,2\}$, so \cref{thm:phi_zeros}(b) gives $\phi(M)=0$. In $h_{\mathrm{ff}}$, every exchange runs from a smaller to a larger index, so no return excursion exists at all. In $h_{\mathrm{drive}}$, no internal exchange crosses the cut $\{0,1,2\}\mid\{3,4,5\}$, so $\phi(M)=0$ by \cref{thm:phi_zeros}(b). For (d), every operator $Z$ in $h_{\mathrm{drive}}$ is diagonal and moves no amplitude between accounts, so the subspace supported on $\{0,1,2\}$ is strictly invariant at every step.
+\end{proof}
+
+Two scope notes belong beside \cref{thm:matched}. First, four of the five matched decoys ($h_{\mathrm{split}}$, $h_{\mathrm{1way}}$, $h_{\mathrm{ff}}$, $h_{\mathrm{drive}}$) vanish by absent directed crossings (\cref{thm:phi_zeros}(b)), leaving the fixed-order period-$2$ decoy $h_{\mathrm{lock}}$ to test the lag-area determinant (\cref{thm:phi_zeros}(a)) where its wraparound is anti-aligned ($y_j=-x_j$), whereas other common-signal schedules can clear $\theta$ even in fixed or alternating order (\cref{rem:phi-limits}); in $h_{\mathrm{drive}}$, the diagonal $Z$ kicks additionally guarantee zero amplitude relay through $\{6,7\}$. Second, as noted in \cref{rem:phi-limits}, scores from webs of different hub degree do not share one asymptote: the three-account standalone score approaches $\val{binding.closed_form.limit_three_accounts}{1/4}$, the six-account reference approaches $\val{binding.closed_form.limit_reference}{1/6}$, and the embedded six-account score approaches $\val{binding.closed_form.limit_embedded}{1/8}$. At every odd $k\geq 3$ ($m\geq 16$ rounds), any threshold $\theta\in[0,1/8)$ separates the six matched histories identically, whereas at $k=1$ ($m=8$ rounds) $h_{\mathrm{ref}}(8)$ scores $1/12$ and is excluded by strict $\phi>1/12$. \Cref{tab:decoys} records the exact values at $k=3$, $k=\val{whole.k}{257}$, and $k=2^{11}+1$ ($m=\val{binding.k2049.rounds}{8200}$ rounds).
+
+\begin{table}[tb]
+\caption{Matched-count separation across six eight-account histories of identical length $12m$ and identical per-account end counts ($\val{binding.k3.exchanges}{192}$, $\val{binding.k257.exchanges}{12,384}$, and $\val{binding.k2049.exchanges}{98,400}$ exchanges at $k=3$, $k=\val{whole.k}{257}$, and $k=2^{11}+1$), plus comparison rows for the nine-account embedded history ($16m$ exchanges) and standalone three-account web ($4m$ exchanges). Threshold $\theta=\val{binding.theta}{1/12}$. Provenance: horizon settings $k,m$ and $\theta$ \Input; all $\phi$ values \Calc.}\label{tab:decoys}
+\small
+\begin{tabularx}{\textwidth}{@{}Llll@{}}
+\toprule
+History and aperture & $k=3$ ($m=\val{binding.k3.rounds}{16}$) & $k=\val{whole.k}{257}$ ($m=\val{binding.k257.rounds}{1032}$) & $k=2^{11}+1$ ($m=\val{binding.k2049.rounds}{8200}$)\\
+\midrule
+Reference, $M=\{0,\dots,5\}$ & $\val{binding.k3.reference}{1/8}$ ($\val{binding.k3.reference}{0.12500}$) & $\val{binding.k257.reference}{257/1548}$ ($\val{binding.k257.reference}{0.16602}$) & $\val{binding.k2049.reference}{683/4100}$ ($\val{binding.k2049.reference}{0.16659}$)\\
+Split, whole $M$ & $\val{binding.k3.split_whole}{0}$ & $\val{binding.k257.split_whole}{0}$ & $\val{binding.k2049.split_whole}{0}$\\
+Split, each half $\{0,1,2\},\{3,4,5\}$ & $\val{binding.k3.split_left}{1/8}$ & $\val{binding.k257.split_left}{257/1548}$ & $\val{binding.k2049.split_left}{683/4100}$\\
+Lockstep, $M$ & $\val{binding.k3.lockstep}{0}$ & $\val{binding.k257.lockstep}{0}$ & $\val{binding.k2049.lockstep}{0}$\\
+One-way bridge, $M$ & $\val{binding.k3.one_way}{0}$ & $\val{binding.k257.one_way}{0}$ & $\val{binding.k2049.one_way}{0}$\\
+Feed-forward, $M$ & $\val{binding.k3.feed_forward}{0}$ & $\val{binding.k257.feed_forward}{0}$ & $\val{binding.k2049.feed_forward}{0}$\\
+Outside drive, $M$ & $\val{binding.k3.outside_drive}{0}$ & $\val{binding.k257.outside_drive}{0}$ & $\val{binding.k2049.outside_drive}{0}$\\
+\midrule
+Embedded in bath, $M$ & $\val{binding.k3.embedded}{3/32}$ ($\val{binding.k3.embedded}{0.09375}$) & $\val{binding.k257.embedded}{257/2064}$ ($\val{binding.k257.embedded}{0.12452}$) & $\val{binding.k2049.embedded}{2049/16400}$ ($\val{binding.k2049.embedded}{0.12494}$)\\
+Embedded in bath, inner $\{0,1,2,3\}$ & $\val{binding.k3.embedded_inner}{1/8}$ & $\val{binding.k257.embedded_inner}{257/1548}$ & $\val{binding.k2049.embedded_inner}{683/4100}$\\
+Standalone three accounts, $\{0,1,2\}$ & $\val{binding.k3.three_accounts}{3/16}$ ($\val{binding.k3.three_accounts}{0.18750}$) & $\val{binding.k257.three_accounts}{257/1032}$ ($\val{binding.k257.three_accounts}{0.24903}$) & $\val{binding.k2049.three_accounts}{2049/8200}$ ($\val{binding.k2049.three_accounts}{0.24988}$)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Nested perspectives inside an active bath}\label{sec:nesting}
+
+Evaluating $\phi$ exhaustively over all $\val{binding.ladder.sets_tested}{502}$ subsets of size at least $2$ in the nine-account embedded history $h_{\mathrm{emb}}(m)$ (the $10$ subsets of size $0$ or $1$ score $0$) illustrates \cref{cor:laminar} and \cref{rem:outermost}. At both $k=\val{whole.k}{257}$ and $k=2^{11}+1$ ($m=\val{binding.k2049.rounds}{8200}$), exactly $\val{binding.ladder.sets_above}{6}$ subsets clear $\theta=\val{binding.theta}{1/12}$, and every subset containing any bath account $\{6,7,8\}$ falls below $\theta$:
+\begin{itemize}[leftmargin=1.6em]
+\item The unique outermost inclusion-maximal passing aperture is $M=\{0,1,2,3,4,5\}$, scoring $\val{binding.ladder.k257.outer}{257/2064}$ at $k=\val{whole.k}{257}$ and $\val{binding.ladder.k2049.outer}{2049/16400}$ at $m=\val{binding.k2049.rounds}{8200}$.
+\item Applying \cref{post:bind} (\cref{eq:perspective}) over \emph{all} strict supersets yields a two-step laminar ladder: the inner perspective $\{0,1,2,3\}$ ($\phi=\val{binding.ladder.k257.inner}{257/1548}$ at $k=\val{whole.k}{257}$, $\val{binding.ladder.k2049.inner}{683/4100}$ at $m=\val{binding.k2049.rounds}{8200}$) sits strictly inside the outer perspective $\{0,1,2,3,4,5\}$. Indeed, adding $4$ alone or $5$ alone to $\{0,1,2,3\}$ leaves the added leaf unspanned and drops $\phi$ to $0$; adding \emph{both} $4$ and $5$ brings hub $3$'s diluted key $(3,[4],[5])$ inside the aperture and yields the strictly smaller positive score on $M$, while every strict superset containing any bath account scores below $\theta$.
+\end{itemize}
+In addition, the companion suite tests the ultrametric gluing inequality \eqref{eq:ultrametric} across $\val{binding.ladder.overlap.pairs}{3756}$ overlapping subset pairs drawn from six generic histories, recording $\val{binding.ladder.overlap.broken}{0}$ violations.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_binding.pdf}
+\caption{Left: exact coherence $\phi$ as a function of odd $k$ ($m=4k+4$ rounds) for the three-account web $k/(4(k+1))$, the six-account reference $k/(6(k+1))$, the embedded six-account web $k/(8(k+1))$, and the five matched-count decoys (identically $0$), with threshold $\theta=\val{binding.theta}{1/12}$ marked. Right: laminar nesting in the nine-account embedded history at $m=\val{binding.k2049.rounds}{8200}$ rounds: the inner perspective $\{0,1,2,3\}$ ($\phi=\val{binding.ladder.k2049.inner}{683/4100}$) nests strictly inside $\{0,1,2,3,4,5\}$ ($\phi=\val{binding.ladder.k2049.outer}{2049/16400}$), while the active bath $\{6,7,8\}$ is excluded. Data \Calc.}\label{fig:binding}
+\end{figure}
+
+Every history in this section is a small synthetic construction designed to test mathematical separability. No biological neural recording (awake, anesthetized, or epileptic) has been evaluated with $\phi$, and no clinical equivalence is established here.

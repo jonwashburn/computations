@@ -1,0 +1,78 @@
+\section{Three structural obstructions}\label{sec:obstructions}
+
+We next establish three structural obstructions that delimit the domain of $\phi$ and show what bare single-unit histories leave underdetermined.
+
+\subsection{Orientation versus single-unit dynamics}
+
+Reversing the debit/credit label of an exchange while permuting the rows and columns of its unitary matrix leaves single-unit amplitude evolution completely unchanged.
+
+\begin{proposition}[Orientation reversal preserves evolution and can kill $\phi$]\label{prop:orientation}
+For any exchange $e=(\ev ab;U)$, define its orientation reversal $\overline e=(\ev ba;XUX)$, where $(XUX)_{00}=U_{11}$, $(XUX)_{01}=U_{10}$, $(XUX)_{10}=U_{01}$, and $(XUX)_{11}=U_{00}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every single-unit amplitude vector $\psi$, $e$ and $\overline e$ produce the exact same updated vector under \cref{eq:one}, and contribute the same unsigned end count to every account.
+\item Let $h=h_3(0,1,2;8)$ be the $8$-round ($\val{binding.obstructions.orientation.exchanges}{32}$-exchange) three-account history of \cref{sec:histories}, and let $h^\uparrow$ be obtained by replacing every exchange $(\ev ab;U)$ with $a>b$ by $\overline e$. Then $h$ and $h^\uparrow$ produce the exact same amplitude vector after every single exchange (largest entrywise difference $\val{binding.obstructions.orientation.difference_of_evolution}{0}$) and the exact same unsigned end counts $(32,16,16)$, yet
+\begin{equation}\label{eq:orientation-kill}
+\phi\bigl(\{0,1,2\},h\bigr)=\val{binding.obstructions.orientation.before}{1/8},
+\qquad
+\phi\bigl(\{0,1,2\},h^\uparrow\bigr)=\val{binding.obstructions.orientation.after}{0}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), if $a=b$ both exchanges act as the identity. If $a\neq b$, then under $\overline e$,
+\[
+\begin{pmatrix}\psi'_b\\\psi'_a\end{pmatrix}=XUX\begin{pmatrix}\psi_b\\\psi_a\end{pmatrix}=XU\begin{pmatrix}\psi_a\\\psi_b\end{pmatrix},
+\]
+so swapping the two entries back gives $\binom{\psi'_a}{\psi'_b}=U\binom{\psi_a}{\psi_b}$, identical to $e$. Both $e$ and $\overline e$ add $1$ to $\degend{a}$ and $1$ to $\degend{b}$. For (b), by (a) every prefix of $h^\uparrow$ matches the corresponding prefix of $h$ identically on every amplitude vector. By \cref{thm:matched}(b) at $k=1$ ($m=8$), $\phi(\{0,1,2\},h)=1/(4\cdot 2)=1/8$. In $h^\uparrow$, however, every exchange runs from a lower index to a higher index ($0\to 1$ or $0\to 2$), so no directed exchange returns to $0$; by \cref{thm:phi_zeros}(b), $\phi(\{0,1,2\},h^\uparrow)=0$.
+\end{proof}
+
+Two companion dynamical facts belong beside \cref{prop:orientation}. First, uniform pointwise reversal $h\mapsto\overline h$ sends $h_3(0,1,2;m)$ alone to score $0$ (every ping now enters hub $0$ before departing, leaving no return excursions from $0$ and only overlapping hub-passing excursions from leaves), yet uniform reversal need not destroy $\phi$ on general histories: for the concatenation $g=h_3(0,1,2;16)\Vert\overline{h_3(0,1,2;16)}$, both $g$ and its uniform reversal $\overline g=\overline{h_3(0,1,2;16)}\Vert h_3(0,1,2;16)$ share the identical positive score $\tfrac12\cdot\val{binding.k3.three_accounts}{3/16}>1/12$ (whereas at $8$ rounds both score $\tfrac12\cdot\val{binding.obstructions.orientation.before}{1/8}<1/12$). Second, in fixed account order $(a,b)$, a ping $P(a,b;s)=[(\ev ab;X),(\ev ba;U_s)]$ acts on amplitudes as $(X U_s X)X=X U_s=\diag(s,1)$, multiplying only the hub amplitude by $s$ and leaving the leaf amplitude fixed (so $P(a,b;-1)$ maps $(1,2)\mapsto(-1,2)$ and squares to $I$). Across every complete $4$-round block ($\prod_{j=0}^3\alpha_j=+1$ and $\prod_{j=0}^3\beta_j=+1$), the net single-unit evolution of both $h_{\mathrm{ref}}(m)$ and $h_3(0,1,2;m)$ returns identically to the identity operator. Consequently, $\phi$ scores the primitive directed history pattern rather than the net endpoint unitary alone. Giving primitive debit/credit orientation an independent dynamical meaning remains open (\cref{sec:scope}).
+
+\subsection{Non-uniqueness of two-account many-body lifts}
+
+A single-unit matrix $U\in U(2)$ specifies how an exchange moves one unit between two accounts (\cref{eq:one}), not what phase two units acquire when both accounts are full.
+
+\begin{proposition}[Two-account lift non-uniqueness]\label{prop:lifts}
+On $\C^2\otimes\C^2$ in the ordered basis $(\ket{00},\allowbreak\ket{10},\allowbreak\ket{01},\allowbreak\ket{11})$, define for each $U\in U(2)$ the two unitary lifts
+\begin{equation}\label{eq:lifts}
+L_+(U)=1\oplus U\oplus 1,\qquad L_-(U)=1\oplus U\oplus\det U,
+\end{equation}
+where $U$ acts on the one-unit subspace $(\ket{10},\ket{01})$ as in \cref{eq:rule}. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Both $L_+(U)$ and $L_-(U)$ are unitary, act identically on the zero-unit and one-unit sectors, and yield the exact same transfer product $\tau(U)$.
+\item Whenever $\det U=1$ (in particular for every real rotation in \cref{sec:ten}), $L_+(U)=L_-(U)$.
+\item For the full swap $U=X$ ($\det X=-1$, $\tau(X)=\val{binding.obstructions.lift.tau}{1}$), let account $2$ begin maximally mixed ($\rho_2=\frac12 I$) and compute the $3\times 3$ Pauli transfer matrix $T_{qp}=\frac14\tr\bigl((I\otimes\sigma_q)\,L\,(\sigma_p\otimes I)\,L^\dagger\bigr)$ measuring how the three Bloch axes of account $1$ map onto account $2$. Then the singular values of $T$ are $(\val{binding.obstructions.lift.plus}{1, 1, 1})$ for $L_+(X)$ and $(\val{binding.obstructions.lift.minus}{1, 0, 0})$ for $L_-(X)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (a) and (b) are immediate because $\abs{\det U}=1$ and the two lifts differ only in the $\ket{11}$ diagonal entry. For (c), $L_+(X)$ is the standard two-qubit swap gate: $L_+(X)(\sigma_p\otimes I)L_+(X)^\dagger=I\otimes\sigma_p$ for all $p\in\{x,y,z\}$, so $T=I_3$ with singular values $(1,1,1)$. By contrast, $L_-(X)$ multiplies $\ket{11}$ by $-1$ relative to $L_+(X)$, and direct matrix conjugation gives
+\begin{align*}
+L_-(X)(\sigma_z\otimes I)L_-(X)^\dagger &= I\otimes\sigma_z,\\
+L_-(X)(\sigma_x\otimes I)L_-(X)^\dagger &= \sigma_z\otimes\sigma_x,\\
+L_-(X)(\sigma_y\otimes I)L_-(X)^\dagger &= \sigma_z\otimes\sigma_y.
+\end{align*}
+Tracing out account $1$ eliminates both $\sigma_z\otimes\sigma_x$ and $\sigma_z\otimes\sigma_y$ (since $\tr\sigma_z=0$), leaving $T=\diag(0,0,1)$ with singular values $(1,0,0)$.
+\end{proof}
+
+Thus bare single-unit histories leave the two-excitation phase (here comparing the ordinary swap $L_+$ on truncated two-state occupations against the fermionic-swap phase $L_-$ as an elementary two-mode derivation, without extrapolating to unrestricted multi-occupancy bosonic dynamics) and hence multi-excitation transfer dynamics underdetermined.
+
+\subsection{Impossibility of unrestricted coarse-graining non-inflation}
+
+One might hope for a binding functional that can never increase when accounts are merged by an arbitrary coarse-graining map $g$, where $g(h)$ replaces every exchange $(\ev ab;U)$ by $(\ev{g(a)}{g(b)};U)$. The next theorem proves that no nontrivial split-vanishing functional can satisfy that requirement universally.
+
+\begin{theorem}[Unrestricted coarse-graining impossibility]\label{thm:coarse}
+Let $\Phi(B,h)\geq 0$ be any nonnegative functional on finite histories and finite apertures satisfying:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \emph{Split vanishing:} if $B=B_1\cup B_2$ is a partition into two nonempty disjoint subsets with no exchange in $h$ joining $B_1$ and $B_2$, then $\Phi(B,h)=0$;
+\item \emph{Unrestricted coarse-graining non-inflation:} for every finite history $h$, every map $g$ between account sets, and every aperture $C$ in the codomain, $\Phi(C,g(h))\leq\Phi(g^{-1}(C),h)$.
+\end{enumerate}
+Then $\Phi(C,h)=0$ for every finite history $h$ containing at least two distinct exchange occurrences that touch $C$.
+\end{theorem}
+
+\begin{proof}
+Let $h=[e_0,\dots,e_{N-1}]$ with $e_j=(\ev{a_j}{b_j};U_j)$, and suppose at least two distinct indices $j_1\neq j_2$ have $\{a_{j_k},b_{j_k}\}\cap C\neq\emptyset$. Construct a lifted history $\tilde h$ on $2N$ fresh accounts $\{0,1,\dots,2N-1\}$ whose $j$-th exchange is $\tilde e_j=(\ev{2j}{2j+1};U_j)$, and define $g(2j)=a_j$, $g(2j+1)=b_j$. Then $g(\tilde h)=h$ identically. Set $B=g^{-1}(C)$, $B_1=B\cap\{2j_1,2j_1+1\}$, and $B_2=B\setminus B_1$. Both $B_1$ and $B_2$ are nonempty (since $j_1$ touches $C$ and $j_2\neq j_1$ also touches $C$). Because every exchange $\tilde e_j$ acts exclusively within $\{2j,2j+1\}$, no exchange of $\tilde h$ joins $B_1$ to $B_2$. By (i), $\Phi(B,\tilde h)=0$; by (ii) and nonnegativity, $0\leq\Phi(C,h)=\Phi(C,g(\tilde h))\leq\Phi(B,\tilde h)=0$.
+\end{proof}
+
+Our functional $\phi$ exhibits both merging erasure and merging forgery directly on the $8$-round three-account web $h=h_3(0,1,2;8)$, which scores $\phi(\{0,1,2\},h)=\val{binding.obstructions.merging.three_accounts}{1/8}$. Merging all three accounts into one account sends every exchange to a self-exchange and erases the score to $\val{binding.obstructions.merging.merged_into_one}{0}$. Conversely, lifting the $32$ exchanges of $h$ onto $\val{binding.obstructions.merging.accounts_apart}{64}$ private accounts gives $\phi=\val{binding.obstructions.merging.all_apart}{0}$, and merging those $64$ accounts back onto $\{0,1,2\}$ forges the score $\val{binding.obstructions.merging.merged_back}{1/8}$. Thus coarse-graining is a scale-dependent structural transformation, not a monotone operation on binding scores.

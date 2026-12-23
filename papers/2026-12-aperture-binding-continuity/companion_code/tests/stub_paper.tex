@@ -1,0 +1,92 @@
+\documentclass{article}
+\newcommand{\val}[2]{#2}
+\newcommand{\Calc}{[Calculated]}
+\newcommand{\Input}{[Model input / derived bound]}
+\newcommand{\Post}{[Postulate]}
+\newcommand{\Est}{[Estimated]}
+\newcommand{\Assumed}{[Assumed]}
+\begin{document}
+% a comment with an ignored number 0.98765 that must not be scanned
+\section{A compact manuscript for verification tests}\label{sec:stub}
+For every pure tripartite state with $S(R)>0$, double-entry conservation gives $\share A + \share O = \val{aperture.double_entry.sum}{1}$, verified across \val{aperture.double_entry.cases}{12} cases to $\val{aperture.double_entry.agrees.worst_miss}{<10^{-13}}$. In 1969, and in arXiv:2612.00001, nothing here is a computed result. A rule of 0.5pt is drawn: \rule{0.8\textwidth}{0.4pt}.
+
+At outside likeness $V = \val{aperture.even.points.V_root_half.V}{\frac{1}{\sqrt{2}}}$, the even-side share is $\val{aperture.even.points.V_root_half.share}{0.6996} = \val{aperture.even.points.V_root_half.share}{0.699\ldots}$ and the best Bell signature is $\val{aperture.even.points.V_root_half.signature}{\sqrt{6}} = \val{aperture.even.points.V_root_half.signature}{2.4495}$, climbing to $\val{aperture.even.points.V_1.signature}{2\sqrt{2}}$ at $V=1$. For uneven sides with $p = 9/10$ and $V = 9/10$, the share is $\val{aperture.uneven.points.p_9_10_V_9_10.share}{0.8650}$, differing from the even formula by $\val{aperture.uneven.even_formula_misses_by}{0.00823}$.
+
+In the ten-exchange history at $t = 36^\circ$, we have $\sin^2 t = \val{aperture.history.sin2_t}{\frac{5-\sqrt{5}}{8}} = \val{aperture.history.sin2_t}{0.3455}$. After ten exchanges, the aperture share is $\val{aperture.history.after_10.share}{0.8034}$, the outside share is $\val{aperture.history.after_10.outside}{0.1966}$, and the signature is $\val{aperture.history.after_10.signature}{2.5804}$. Any local act after the outsider's last visit yields signal $\val{aperture.silence.later_act.signal}{0}$ (tested across \val{aperture.silence.later_act.cases}{99} cases to $\val{aperture.silence.later_act.agrees.bound}{<10^{-13}}$), whereas an act before the visit yields signal $\val{aperture.silence.contrast.earlier_act_signal}{0.2443}$ and optimal guessing chance $\val{aperture.silence.contrast.earlier_act_chance}{0.6221}$. Absorbing the two-state outsider raises the share by $\val{aperture.carrier.cases.outsider_taken_in.cost_bits}{0.3004}$ bits against a ceiling of $\val{aperture.carrier.cases.outsider_taken_in.limit_bits}{1}$ bit.
+
+With threshold $\theta = \val{binding.theta}{\frac{1}{12}}$, the six-account unified web over \val{binding.k2049.exchanges}{98{,}400} exchanges scores $\val{binding.k2049.reference}{\frac{683}{4100}} = \val{binding.k2049.reference}{0.1666}$, while embedded in a bath it scores $\val{binding.k2049.embedded}{2049/16400}$. Orientation reversal sends a three-account web from $\val{binding.obstructions.orientation.before}{1/8}$ to $\val{binding.obstructions.orientation.after}{0}$ with unitary difference $\val{binding.obstructions.orientation.difference_of_evolution}{0}$. The two-account lift has singular values $\val{binding.obstructions.lift.plus}{1, 1, 1}$ for $+1$ and $\val{binding.obstructions.lift.minus}{1, 0, 0}$ for $-1$.
+
+For the whole universe at $k=\val{whole.k}{257}$, the joined six-account web scores $\val{whole.joined}{257/1548}$ and the parted web scores $\val{whole.parted}{0}$.
+
+\begin{table}[t]
+\caption{Six matched histories at \val{binding.k2049.exchanges}{98{,}400} exchanges. Lengths \Input, $\phi$ columns \Calc.}\label{tab:matched}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+History & Exact $\phi$ & Decimal \\
+\midrule
+unified reference & \val{binding.k2049.reference}{683/4100} & \val{binding.k2049.reference}{0.1666} \\
+split whole & \val{binding.k2049.split_whole}{0} & \val{binding.k2049.split_whole}{0.0000} \\
+lockstep & \val{binding.k2049.lockstep}{0} & \val{binding.k2049.lockstep}{0.0000} \\
+one-way & \val{binding.k2049.one_way}{0} & \val{binding.k2049.one_way}{0.0000} \\
+feed-forward & \val{binding.k2049.feed_forward}{0} & \val{binding.k2049.feed_forward}{0.0000} \\
+outside drive & \val{binding.k2049.outside_drive}{0} & \val{binding.k2049.outside_drive}{0.0000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Continuity cases after local silence (16 rounds).}\label{tab:continuity}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Case & Accounts & $\phi$ & Takes part & Provenance \\
+\midrule
+witness & \val{continuity.table.witness.accounts_beyond}{3} & \val{continuity.table.witness.phi}{3/16} & \val{continuity.table.witness.takes_part}{yes} & \Input, \Calc \\
+dead wire & \val{continuity.table.dead_wire.accounts_beyond}{3} & \val{continuity.table.dead_wire.phi}{3/16} & \val{continuity.table.dead_wire.takes_part}{no} & \Input, \Calc \\
+parked outside & \val{continuity.table.parked_outside.accounts_beyond}{3} & \val{continuity.table.parked_outside.phi}{2/11} & \val{continuity.table.parked_outside.takes_part}{no} & \Input, \Calc \\
+parked inside & \val{continuity.table.parked_inside.accounts_beyond}{7} & \val{continuity.table.parked_inside.phi}{12/97} & \val{continuity.table.parked_inside.takes_part}{no} & \Input, \Calc \\
+fetched back first & \val{continuity.table.fetched_back_first.accounts_beyond}{3} & \val{continuity.table.fetched_back_first.phi}{2/11} & \val{continuity.table.fetched_back_first.takes_part}{yes} & \Input, \Calc \\
+sent off at the end & \val{continuity.table.sent_off_at_the_end.accounts_beyond}{3} & \val{continuity.table.sent_off_at_the_end.phi}{12/65} & \val{continuity.table.sent_off_at_the_end.takes_part}{yes} & \Input, \Calc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Words only.}\label{tab:words}
+\begin{tabular}{ll} aperture & a set of accounts \\ outside & everything else \\ \end{tabular}
+\end{table}
+
+Small inline rule summary:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+even share & $1 - H((1+V)/2)/2$ \\
+bell ceiling & $2\sqrt{1+V^2}$ \\
+\end{tabular}
+\end{center}
+
+\begin{equation}\label{eq:double}
+\share A + \share O = 1,\qquad 0 \le \share A \le 1 .
+\end{equation}
+
+\begin{theorem}[Even sides]\label{thm:even}
+For $0 \le V \le 1$ with $V_A = 0$ and $p = 1/2$, the share satisfies $\share A = 1 - \frac{1}{2}H((1+V)/2)$ and the signature is $2\sqrt{1+V^2}$.
+\begin{equation}\label{eq:dial}
+\share{A}(t) = \cos^2 t\,\share{A}(0) + \sin^2 t .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Compute directly from the eigenvalues:
+\[
+L = \frac{1 + V}{2},\qquad S(O) = H(L) .
+\]
+\end{proof}
+
+\begin{postulate}[Bound perspective]\label{post:binding}
+A subset $B$ is one perspective if and only if $\phi(B) > \theta$ and its score strictly falls upon adding any account.
+\end{postulate}
+
+The page number 144 of a textbook is listed as allowed.
+
+\begin{thebibliography}{9}
+\bibitem{a} A. Author, Phys. Rev. 123.456, 789 (1999).
+\end{thebibliography}
+\end{document}

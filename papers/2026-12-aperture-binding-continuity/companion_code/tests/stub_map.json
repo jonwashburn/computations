@@ -1,0 +1,62 @@
+{
+ "about": "Expected tables, formulas, statements, and required keys for tests/stub_paper.tex.",
+ "tables": {
+  "tab:matched": [
+   ["History", "Exact \\phi", "Decimal"],
+   ["unified reference", "<binding.k2049.reference>", "<binding.k2049.reference>"],
+   ["split whole", "<binding.k2049.split_whole>", "<binding.k2049.split_whole>"],
+   ["lockstep", "<binding.k2049.lockstep>", "<binding.k2049.lockstep>"],
+   ["one-way", "<binding.k2049.one_way>", "<binding.k2049.one_way>"],
+   ["feed-forward", "<binding.k2049.feed_forward>", "<binding.k2049.feed_forward>"],
+   ["outside drive", "<binding.k2049.outside_drive>", "<binding.k2049.outside_drive>"]
+  ],
+  "tab:continuity": [
+   ["Case", "Accounts", "\\phi", "Takes part", "Provenance"],
+   ["witness", "<continuity.table.witness.accounts_beyond>", "<continuity.table.witness.phi>", "<continuity.table.witness.takes_part>", "[Model input / derived bound], [Calculated]"],
+   ["dead wire", "<continuity.table.dead_wire.accounts_beyond>", "<continuity.table.dead_wire.phi>", "<continuity.table.dead_wire.takes_part>", "[Model input / derived bound], [Calculated]"],
+   ["parked outside", "<continuity.table.parked_outside.accounts_beyond>", "<continuity.table.parked_outside.phi>", "<continuity.table.parked_outside.takes_part>", "[Model input / derived bound], [Calculated]"],
+   ["parked inside", "<continuity.table.parked_inside.accounts_beyond>", "<continuity.table.parked_inside.phi>", "<continuity.table.parked_inside.takes_part>", "[Model input / derived bound], [Calculated]"],
+   ["fetched back first", "<continuity.table.fetched_back_first.accounts_beyond>", "<continuity.table.fetched_back_first.phi>", "<continuity.table.fetched_back_first.takes_part>", "[Model input / derived bound], [Calculated]"],
+   ["sent off at the end", "<continuity.table.sent_off_at_the_end.accounts_beyond>", "<continuity.table.sent_off_at_the_end.phi>", "<continuity.table.sent_off_at_the_end.takes_part>", "[Model input / derived bound], [Calculated]"]
+  ],
+  "after tab:words": [
+   ["even share", "1 - H((1+V)/2)/2"],
+   ["bell ceiling", "2\\sqrt 1+V^2"]
+  ]
+ },
+ "table_captions": {
+  "tab:matched": "Six matched histories at <binding.k2049.exchanges> exchanges. Lengths [Model input / derived bound], $\\phi$ columns [Calculated].",
+  "tab:continuity": "Continuity cases after local silence (16 rounds).",
+  "tab:words": "Words only."
+ },
+ "table_column_tags": {
+  "tab:matched": [[], ["[Calculated]"], ["[Calculated]"]],
+  "tab:continuity": [[], ["[Model input / derived bound]"], ["[Calculated]"], ["[Calculated]"], []]
+ },
+ "key_tags": {
+  "binding.theta": "[Model input / derived bound]",
+  "aperture.history.after_10.share": "[Calculated]",
+  "whole.rule": "[Postulate]"
+ },
+ "formulas": {
+  "eq:double": "\\share A+\\share O=1,0\\le\\share A\\le1",
+  "eq:dial": "\\share{A}(t)=\\cos^2t\\share{A}(0)+\\sin^2t",
+  "after eq:dial": "L=\\frac{1+V}{2},S(O)=H(L)"
+ },
+ "statements": {
+  "thm:even": ["0\\le V\\le1", "V_A=0", "p=1/2", "\\share A=1-\\frac{1}{2}H((1+V)/2)", "2\\sqrt{1+V^2}"],
+  "post:binding": ["B", "\\phi(B)>\\theta"]
+ },
+ "numbers_without_key": [
+  {"text": "144", "why": "a page number"}
+ ],
+ "exact_snippets": [
+  {"name": "post:binding", "text": "A subset $B$ is one perspective if and only if $\\phi(B) > \\theta$ and its score strictly falls upon adding any account."}
+ ],
+ "must_print": [
+  "aperture.double_entry.sum",
+  "aperture.history.after_10.share",
+  "binding.k2049.reference",
+  "continuity.table.witness.takes_part"
+ ]
+}

@@ -1,0 +1,127 @@
+\section{The coherence functional \texorpdfstring{$\phi$}{phi}}\label{sec:coherence}
+
+\subsection{Construction directly on exchange histories}
+
+We define a parameter-free functional $\phi(B,h)$ directly on a finite directed history $h=[e_0,e_1,\dots,e_{N-1}]$, where each exchange $e_i=(\ev{a_i}{b_i};U_i)$ carries a $2\times 2$ unitary matrix $U_i$ as in \cref{def:exchange}. Working directly on $h$ avoids introducing an ambiguous many-body tensor lift (\cref{prop:lifts}).
+
+\paragraph{1. Transfer extraction and loop response.}
+From each exchange $e=(\ev ab;U)$, extract the diagonal transfer contraction and its scalar transfer product
+\begin{equation}\label{eq:transfer}
+T(e)=\diag(U_{10},U_{01}),\qquad \tau(e)=U_{10}\,\cc{U_{01}}.
+\end{equation}
+Because $U$ is unitary, $\abs{U_{10}}=\abs{U_{01}}\leq 1$, so $\abs{\tau(e)}\leq 1$. For any $2\times 2$ matrix $H$, define its loop response
+\begin{equation}\label{eq:response}
+\res(H)=\frac{\abs{\tr H}^2-\norm{H}_F^2}{2}.
+\end{equation}
+When $H=\diag(u,v)$ is diagonal, $\res(H)=\re(u\cc v)$. Along a closed sequence of exchanges $e_{i_1},\dots,e_{i_r}$ with transfer product $H=T(e_{i_r})\cdots T(e_{i_1})=\diag(\prod U^{(k)}_{10},\prod U^{(k)}_{01})$, we obtain
+\begin{equation}\label{eq:loop-tau}
+\res(H)=\re\Bigl(\prod_{k=1}^{r}\tau(e_{i_k})\Bigr)\in[-1,1].
+\end{equation}
+For the elementary matrices $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $F=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, and $Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, we have $\tau(X)=+1$, $\tau(F)=-1$, and $\tau(Z)=0$.
+
+\paragraph{2. Immediate-contact return excursions and disjoint pairs.}
+Let $h=[e_0,\dots,e_{N-1}]$ and let $\degend{a}(h)=\sum_{i=0}^{N-1}\bigl(\mathbf 1_{a_i=a}+\mathbf 1_{b_i=a}\bigr)$ be the total count of ends owned by account $a$ in $h$ (so a self-exchange $a_i=b_i=a$ contributes $2$).
+
+\begin{definition}[Return excursion and paired return]\label{def:excursion}
+An index $i$ begins a \emph{return excursion} anchored at $a$ if $e_i=(\ev{a}{v_1};U_i)$ with $v_1\neq a$, and there exist strictly increasing indices $i=j_0<j_1<\dots<j_r$ ($r\geq 1$) with distinct intermediate accounts $v_1,\dots,v_r\notin\{a\}$ such that:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item for every $1\leq m\leq r$, the index $j_m$ is the \emph{very next} exchange in $h$ after $j_{m-1}$ that touches $v_m$, and $e_{j_m}$ is outgoing from $v_m$, namely $\ev{v_m}{v_{m+1}}$ (with $v_{r+1}=a$);
+\item $j_r$ is the \emph{very next} exchange in $h$ after $j_0$ that touches $a$ (so $a$ appears at no index strictly between $j_0$ and $j_r$).
+\end{enumerate}
+The interior tuple is $p=(v_1,\dots,v_r)$, its length is $\abs{p}=r$, and its response is $x=\res\bigl(T(e_{j_r})\cdots T(e_{j_0})\bigr)$.
+
+A \emph{paired return} at anchor $a$ starting at $i$ consists of a return excursion $(p,x)$ starting at $i$ (returning at $j_r$) together with a second return excursion $(q,y)$ starting at the very next exchange of $a$ after $j_r$, accepted if and only if $\abs{p}=\abs{q}$ and $p$ and $q$ share no account ($p\cap q=\emptyset$). Its \emph{key} is $w=(a,p,q)$, its vertex support is $V(w)=\{a\}\cup p\cup q$, and its observation is $(x,y)\in[-1,1]^2$.
+\end{definition}
+
+Note the strict local-contact rule: an excursion is invalidated by any intervening incoming exchange or self-exchange in the next-contact interval of the active vertex $v_m$, or by any contact with $a$ strictly between $j_0$ and $j_r$. Unrelated exchanges touching neither $a$ nor the currently active vertex are skipped. Collecting all accepted paired returns with key $w$ in order of their starting index $i$ gives the finite observation stream $z(h,w)=[(x_0,y_0),\dots,(x_{M-1},y_{M-1})]$.
+
+\paragraph{3. Lag cross-product area, normalization, and cut bottleneck.}
+Given a stream $z=[(x_0,y_0),\dots,(x_{M-1},y_{M-1})]$ for key $w=(a,p,q)$, define its weight $W(h,w)$ as follows. If $M<5$, set $\area(z)=0$ and $W(h,w)=0$ by convention. Otherwise set
+\begin{equation}\label{eq:lag-params}
+n=\Bigl\lfloor\frac{M-3}{2}\Bigr\rfloor\geq 1,\qquad L=M-2-n,
+\end{equation}
+form the half-differences $v_j=(x_{j+1}-x_j)/2$ and $u_j=(y_{j+1}-y_j)/2$ for $0\leq j\leq M-2$, and compute the uncentered lag cross-products
+\begin{equation}\label{eq:lags}
+C_t(x)=\frac{1}{n}\sum_{j=0}^{n-1}v_j\,v_{j+L+t},\qquad C_t(y)=\frac{1}{n}\sum_{j=0}^{n-1}u_j\,u_{j+L+t},\qquad t\in\{0,1\}.
+\end{equation}
+Notice that $j+L+t\leq (n-1)+(M-2-n)+1=M-2$, so every index lies in range. Set
+\begin{equation}\label{eq:weight}
+\area(z)=\abs{C_0(x)C_1(y)-C_1(x)C_0(y)},\qquad W(h,w)=\frac{4n}{\degend{a}(h)}\,\area\bigl(z(h,w)\bigr).
+\end{equation}
+Finally, define $\phi(B,h)$ as the cut-bottleneck functional \eqref{eq:bottleneck-abstract} over all keys $w$ of $h$ with support $V(w)$ and weight $W(h,w)$:
+\begin{equation}\label{eq:phi}
+\phi(B,h)=\begin{cases}0,&\abs{B}<2,\\\displaystyle\min_{S\in\mathcal C(B)}\;\max\Bigl(\{0\}\cup\bigl\{W(h,w):w\text{ spans }S\text{ inside }B\bigr\}\Bigr),&\abs{B}\geq 2.\end{cases}
+\end{equation}
+
+Every ingredient of $\phi$ is fixed without free parameters. No uniqueness theorem forces these choices from bare axioms (\cref{sec:scope}); the next theorems establish what this explicit construction does and does not guarantee.
+
+\subsection{Bounds, exact invariances, and structural zeros}
+
+\begin{theorem}[Bounds and minimum size]\label{thm:phi_bounds}
+For every finite history $h$ and finite aperture $B$,
+\begin{equation}\label{eq:phi-bounds}
+0\leq\phi(B,h)\leq 1,
+\end{equation}
+and $\phi(B,h)=0$ whenever $\abs{B}<3$.
+\end{theorem}
+
+\begin{proof}
+Nonnegativity is immediate. Each accepted paired return for key $w=(a,p,q)$ consumes four consecutive appearances of anchor $a$ (departing on $p$, returning from $p$, departing on $q$, returning from $q$), and distinct occurrences of the same key $w$ start at strictly separated outgoing ends of $a$ without sharing either of their two return pairs; \cref{lem:four-m} in \cref{app:streams} proves that $4M\leq\degend{a}(h)$. Since $n=\lfloor(M-3)/2\rfloor$, we have $8n\leq 4(M-3)<4M\leq\degend{a}(h)$, so $4n/\degend{a}(h)<1/2$. Because $x_j,y_j\in[-1,1]$, the half-differences satisfy $\abs{v_j},\abs{u_j}\leq 1$, hence $\abs{C_t(x)},\abs{C_t(y)}\leq 1$ and $\area(z)\leq 2$. Therefore $W(h,w)<(1/2)\cdot 2=1$ strictly on every finite history (the universal ceiling $1$ is loose at every stream length checked: exhaustive search over short and moderate streams never reaches $1/3$), and taking maxima and minima preserves $[0,1]$. Finally, every key $w=(a,p,q)$ has $a\notin p$, $a\notin q$, $p\cap q=\emptyset$, and $\abs{p}=\abs{q}\geq 1$, so $\abs{V(w)}\geq 3$; thus no key lies inside $B$ when $\abs{B}<3$, forcing $\phi(B,h)=0$.
+\end{proof}
+
+\begin{theorem}[Exact invariances of $\phi$]\label{thm:phi_invariances}
+For every finite history $h$ and finite aperture $B$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Relabelling invariance:} For any bijection $\pi$ on accounts, $\phi(\pi(B),\pi(h))=\phi(B,h)$.
+\item \emph{Clockless trace invariance:} If $h_1$ and $h_2$ are equivalent histories (\cref{def:swap}), then $z(h_1,w)=z(h_2,w)$ for every key $w$, $\degend{a}(h_1)=\degend{a}(h_2)$ for every $a$, and $\phi(B,h_1)=\phi(B,h_2)$.
+\item \emph{Post-extraction transport-frame $U(2)$ invariance:} Replacing every extracted transfer matrix $T(e)$ for $e=(\ev ab;U)$ by $G_b\,T(e)\,G_a^\dagger$, where $G_c\in U(2)$ is an arbitrary unitary matrix assigned to account $c$, leaves every loop response $\res(H)$ and $\phi(B,h)$ unchanged.
+\item \emph{Raw-event local $U(1)$ and central-phase invariance:} Assigning an arbitrary phase $\ee^{\ii\alpha_c}$ to each account $c$ (transforming $U_{10}\mapsto\ee^{\ii(\alpha_b-\alpha_a)}U_{10}$, $U_{01}\mapsto\ee^{\ii(\alpha_a-\alpha_b)}U_{01}$) and multiplying each exchange matrix $U_i$ by an independent central phase $\ee^{\ii\gamma_i}$ leaves every loop response $\res(H)$ and $\phi(B,h)$ identically unchanged.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (a) is immediate because relabelling commutes with every step of \cref{def:excursion,eq:lag-params,eq:lags,eq:weight,eq:phi}. Part (b) is proved in \cref{prop:trace-inv} (\cref{app:streams}): swapping two neighboring disjoint exchanges alters no account's own list (\cref{lem:order}), preserves every next-contact pointer, and cannot reorder two distinct paired-return launches at the same anchor $a$. For (c), along any closed excursion $a\to v_1\to\dots\to v_r\to a$, the interior factors $G_{v_m}^\dagger G_{v_m}=I$ telescope away, leaving $H'=G_a H G_a^\dagger$. Both $\abs{\tr H'}^2$ and $\norm{H'}_F^2$ are unitarily invariant, so $\res(H')=\res(H)$. For (d), multiplying $U_i$ by $\ee^{\ii\gamma_i}$ multiplies both $U_{10}$ and $U_{01}$ by $\ee^{\ii\gamma_i}$, so $\tau(e_i)=U_{10}\cc{U_{01}}$ is unchanged for each exchange individually. Under local $U(1)$ rephasing, $\tau(e_i)$ acquires the factor $\ee^{2\ii(\alpha_b-\alpha_a)}$; around any closed excursion $a\to v_1\to\dots\to v_r\to a$, the telescoping sum of phase differences vanishes identically, so $\prod\tau(e_k)$ is unchanged.
+\end{proof}
+
+Two caveats clarify parts (c) and (d). In (c), local $U(2)$ invariance applies \emph{after} extracting the diagonal transfer $T(e)$; conjugating the raw exchange matrix $U$ before extraction by an arbitrary $U(2)$ matrix (for instance, conjugating $X$ by a Hadamard matrix into the diagonal matrix $Z$) changes off-diagonal transfer into diagonal phase kicks and does not preserve $\phi$. In (d), independent per-event central phases leave $\phi$ unchanged even though they alter multi-path amplitude interference under \cref{eq:one}; we record this explicitly in \cref{sec:scope}.
+
+In the companion verification suite, all four parts of \cref{thm:phi_invariances} are tested directly across three reference and bath histories, agreeing to $\val{binding.unchanged.names.bound}{<10^{-13}}$ under relabellings, $\val{binding.unchanged.order.bound}{<10^{-13}}$ across $\val{binding.unchanged.trades}{649}$ disjoint neighbor swaps, $\val{binding.unchanged.u2_transfer_frame.bound}{<10^{-13}}$ under post-extraction $U(2)$ transport-frame conjugations, $\val{binding.unchanged.account_phases.bound}{<10^{-13}}$ under account phases, and $\val{binding.unchanged.common_factor.bound}{<10^{-13}}$ under per-exchange central phases.
+
+\begin{theorem}[Structural zeros and deterministic cut-washout]\label{thm:phi_zeros}
+Let $h$ be a finite history and $B$ a finite aperture.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{One-mode lockstep:} If a key $w$ has observation stream $z(h,w)$ whose two coordinates satisfy $y_j=c\,x_j+d$ for constants $c,d\in\R$ (in particular $y_j=\pm x_j$), then $\area(z)=0$ and $W(h,w)=0$.
+\item \emph{Missing directed cut:} If there exists a proper cut $S\in\mathcal C(B)$ such that no exchange in $h$ has source in $S$ and destination in $B\setminus S$, then $\phi(B,h)=0$.
+\item \emph{Deterministic weak-route washout:} Let $\varepsilon\geq 0$. If there exists a proper cut $S\in\mathcal C(B)$ such that every key $w$ spanning $S$ inside $B$ with stream length $M\geq 5$ has at least one coordinate ($x$ or $y$) satisfying both $\abs{C_0}\leq\varepsilon$ and $\abs{C_1}\leq\varepsilon$, then $\phi(B,h)\leq\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), the conclusion is immediate when $M<5$ by convention; for $M\geq 5$, $u_j=c\,v_j$ for all $j$, so $C_t(y)=c^2 C_t(x)$ for $t\in\{0,1\}$, and $C_0(x)C_1(y)-C_1(x)C_0(y)=c^2(C_0(x)C_1(x)-C_1(x)C_0(x))=0$. For (b), suppose a key $w=(a,p,q)$ spans $S$ inside $B$. If $a\in S$, one of $p$ or $q$ meets $B\setminus S$, so its excursion must step from $S$ to $B\setminus S$, impossible; if $a\in B\setminus S$, one of $p$ or $q$ meets $S$, and since it returns to $a\in B\setminus S$ it must step from $S$ to $B\setminus S$, again impossible. Thus no key spans $S$ inside $B$, giving $\phi(B,h)=0$. For (c), any key with $M<5$ has weight $0\leq\varepsilon$; for $M\geq 5$ with $\abs{C_0(x)},\abs{C_1(x)}\leq\varepsilon$ (the $y$-case is symmetric), since $\abs{C_t(y)}\leq 1$,
+\[
+\area(z)\leq\abs{C_0(x)}\abs{C_1(y)}+\abs{C_1(x)}\abs{C_0(y)}\leq 2\varepsilon.
+\]
+Using $4n/\degend{a}(h)\leq 1/2$ from the proof of \cref{thm:phi_bounds}, we obtain $W(h,w)\leq\varepsilon$ for every key spanning $S$ inside $B$, hence $\phi(B,h)\leq\varepsilon$.
+\end{proof}
+
+\begin{remark}[Structural limits, false passes, fragility, and caveats of $\phi$]\label{rem:phi-limits}
+Because \cref{eq:lags} compares each key's coordinate stream only against itself at lag $L\approx M/2$, $\phi(B,h)$ is a specific periodic lag-area diagnostic rather than a general or robust detector of dynamical binding. For the concrete examples below (which anticipate the notation of \cref{sec:histories}), write $X=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $F=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$, $P(a,b;s)=[(\ev ab;X),(\ev ba;U_s)]$ with $U_{+1}=X$ and $U_{-1}=F$ for a signed ping of response $s\in\{+1,-1\}$, $\alpha_j=(-1)^j$ and $\beta_j=(-1)^{\lfloor j/2\rfloor}$ for the period-$2$ and period-$4$ sign sequences, and $h_3(a_0,a_1,a_2;m)$ for $m$ rounds of $P(a_0,a_1;\alpha_j)\Vert P(a_0,a_2;\beta_j)$. Five concrete limitations follow directly from the definition:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{False passes under common round-level signals (fixed and alternating order):} \Cref{thm:phi_zeros}(a) requires affine synchrony at the level of each \emph{key's} return stream; neither fixed ping order nor alternating ping order excludes a single common sign across all pings of each round.
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Fixed-order counterexample:} On $\{3,4,5\}$ with swap handover and eight rounds of $P(3,4;s_j)$ followed by $P(3,5;s_j)$ in fixed order using the common round signs $s=(+,-,+,-,+,+,-,+)$ ($\val{binding.limitations.fixed_order_common_sign_8_ends}{64}$ ends), the within-round key vanishes while the wraparound key $(3,[5],[4])$ observes $(s_j,s_{j+1})$ ($M=7$, $n=2$, $L=3$) with lag rows $(-1/2,-1/2)$ and $(1/2,-1)$, giving $\phi=\val{binding.limitations.fixed_order_common_sign_8_phi}{3/16}>1/12$ and clearing all four continuity criteria \textbf{C1}--\textbf{C4}. (The period-$2$ decoy $h_{\mathrm{lock}}$ in \cref{sec:histories} vanishes only because its wraparound satisfies $y_j=-x_j$.)
+\item \emph{Three-account alternating-order counterexample:} On $\{0,1,2\}$ (hub $0$), driving both leaves with one common round sign repeating $(+,-,+,-,-,+,-,+)$ while alternating ping order $(1,2)$ for two rounds then $(2,1)$ for two rounds gives $\phi(\{0,1,2\})=\val{binding.limitations.alt_lockstep_3_phi}{1/8}>1/12$ at tested multiples of $8$ ($m=8,16,64,2^{10}$ rounds, while non-multiples such as $m=11,12$ can vanish) and clears \textbf{C1}--\textbf{C4} as a successor web.
+\item \emph{Matched eight-account three-order control:} Using the five directed pings of \cref{sec:histories} (abbreviated $ab$ for $P(a,b;s)$) plus the two filler exchanges on $\{6,7\}$ with one common sign for all five pings of each round, take the shift-free three-order schedule with round $0$ in order $E_0=(03,02,35,01,34)$ (sign $+1$), later even rounds $2i$ ($i\geq 1$) in order $E=(02,35,03,01,34)$ with sign $(-1)^i$, and odd rounds $2i+1$ ($i\geq 0$) in order $O=(02,01,35,34,03)$ with sign repeating $(+,+,-)$ in $i\bmod 3$. At horizons $m=24q+16$ ($q\geq 3$), this yields $\phi(M)=q/(9q+6)>1/12$: specifically $\phi(M)=\val{binding.limitations.alt_lockstep_8_m1048_phi}{43/393}\approx\val{binding.limitations.alt_lockstep_8_m1048_phi}{0.10941}$ at $q=43$ ($m=24\cdot 43+16$) and $\phi(M)=\val{binding.limitations.alt_lockstep_8_k2049_phi}{341/3075}\approx\val{binding.limitations.alt_lockstep_8_k2049_phi}{0.11089}$ at $m=\val{binding.k2049.rounds}{8200}$ ($q=24^{-1}(\val{binding.k2049.rounds}{8200}-16)$). By contrast, the literal two-order periodic $(E,O)$ controls without $E_0$ score $\val{binding.limitations.alt_lockstep_8_two_order_m1032_phi}{85/1548}\leq 1/12$ at $m=\val{binding.k257.rounds}{1032}$ and $\val{binding.limitations.alt_lockstep_8_two_order_m8200_phi}{341/6150}\leq 1/12$ at $m=\val{binding.k2049.rounds}{8200}$ (and no pure two-order parity pair clears $1/12$ in that domain).
+\end{itemize}
+Thus $\phi>\theta$ does \emph{not} exclude a single common round-level signal.
+\item \emph{Single-event fragility:} Inserting one identity self-exchange $(\ev11;X)$ inside the round-$m/4$ ping $0\to 1\to 0$ of $h_{\mathrm{ref}}(\val{binding.k2049.rounds}{8200})$ (\cref{sec:histories}) leaves every final amplitude vector identically unchanged across all eight basis inputs (maximum difference $\val{binding.limitations.single_self_loop_fragility_ev_diff}{0}$), yet breaks the immediate-contact excursion stream and drops $\phi(M)$ from $\val{binding.limitations.single_self_loop_fragility_before_phi}{683/4100}$ to $\val{binding.limitations.single_self_loop_fragility_after_phi}{1/24600}$, shrinking the selected perspective from $M=\{0,\dots,5\}$ to $\{0,2,3,4,5\}$. Dropping a single whole round causes comparable collapse across many positions.
+\item \emph{Non-affine zero pairs:} Two genuinely distinct, non-affine coordinate streams can still yield $\area(z)=0$. For example, taking shifted period-$4$ signs $x_j=\beta_j$ and $y_j=\beta_{j+1}$ produces all four sign pairs $(+1,+1),(+1,-1),(-1,-1),(-1,+1)$ (so $y_j$ is not an affine function of $x_j$), yet at every $m=4k+4$ (odd $k$) both coordinates satisfy $C_0=1/2$ and $C_1=0$, giving $\area(z)=0$ identically.
+\item \emph{Random-sign washout versus aperiodic non-washout:} Bare aperiodicity does \emph{not} force $\phi\to 0$. In $h_3(0,1,2;m)$, multiplying both $(\alpha_j,\beta_j)$ by $d_j=-1$ at positive perfect-square rounds $j$ and $+1$ otherwise yields strictly nonperiodic streams whose lag averages shift by only $O(m^{-1/2})$ along $m=8(r+1)$, so the within-round weight still converges to $1/4$ (reaching $\val{binding.limitations.aperiodic_square_defect_k257_within}{0.19257}$ at $m=\val{binding.k257.rounds}{1032}$ and $\val{binding.limitations.aperiodic_square_defect_k2049_within}{0.22858}$ at $m=\val{binding.k2049.rounds}{8200}$). Quasiperiodic irrational-rotation signs (negative when $\{j(1+\sqrt5)/2\}\geq 1/2$ and $\{j\sqrt3\}\geq 1/2$, respectively) can also exceed $\theta$ (e.g.\ $\phi\approx\val{binding.limitations.aperiodic_irrational_rotation_4074_phi}{0.17174}$ at four thousand seventy-four rounds), though they are horizon-sensitive and dip below $1/12$ at many nearby horizons (e.g.\ $\phi\approx\val{binding.limitations.aperiodic_irrational_rotation_4105_phi}{0.00052}$ at four thousand one hundred five rounds). By contrast, for a \emph{fixed} key whose coordinate stream has independent fair random signs across observations, the two lag windows of length $n$ are separated by $L\geq n+1$ (separating even the underlying signs), giving the elementary fixed-coordinate variance $\mathbb E[C_t^2]=(3n-1)/(8n^2)=O(1/n)$ (while controlling $\phi$ uniformly over selected or growing key families remains open).
+\item \emph{Uniform-star hub-degree ceiling (not a universal degree-$6$ veto):} On a \emph{uniform} equal-spoke star hub of degree $d$ in fixed cyclic round order driven by alternating unlike adjacent $(\alpha_j,\beta_j)$ voices at horizons $m=4k+4$ (odd $k$, noting equal adjacent spokes give $0$ and any shorter wraparound key has $L\equiv 3\pmod 4$ and at most matches the within-round bound), each key satisfies $W\leq k/(2d(k+1))<1/(2d)$, capping such uniform stars with $d\geq 6$ spokes below $\theta=1/12$. However, a degree-$6$ vertex in general admits no such veto: concatenating five triples sharing vertex $0$,
+\[
+h_3(0,1,2;16)\Vert h_3(3,0,4;8)\Vert h_3(5,0,6;8)\Vert h_3(7,0,8;8)\Vert h_3(9,0,10;8),
+\]
+gives vertex $0$ exactly $\val{binding.limitations.nonuniform_degree6_neighbors_of_0}{6}$ distinct neighbors ($\{1,2,3,5,7,9\}$) with $\phi=\val{binding.limitations.nonuniform_degree6_phi}{3/32}>1/12$, and driving six- or seven-spoke stars with non-$(\alpha,\beta)$ voices (alternating $\alpha$ with a period-$3$ $(+,+,-)$ voice) gives $\phi=\val{binding.limitations.six_spoke_period3_m15_phi}{4/45}$ at $m=15$ and $\phi=\val{binding.limitations.seven_spoke_period3_m27_phi}{16/189}$ at $m=27$, both exceeding $1/12$.
+\end{enumerate}
+Consequently, neither $\phi=0$ nor $\phi>\theta$ is a stable or universal classifier: $\phi=0$ does not prove splitting or lockstep, $\phi>\theta$ does not rule out a single common round-level signal, and a single do-nothing event can collapse $\phi$ and alter the selected perspective.
+\end{remark}

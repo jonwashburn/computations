@@ -1,0 +1,870 @@
+Tests of the aperture and binding engine
+Every line EXPECTED was written to this file before its comparison callback executed, and the line GOT after it.
+The word in brackets says where the expected value comes from:
+  by hand                  worked out on paper from the definitions
+  textbook                 standard mathematics or physics, by a route that does not use the function tested
+  two routes               found on another route: a formula on one side, the joint state on the other
+  other program            a number that a separate program gave and that is typed in here
+  must fail                a wrong rule, or a right one outside its conditions, put in on purpose; it has to miss
+  exact rational reference exact rational fraction evaluated independently from the finite definition
+
+1. Double entry: share of the aperture + share of the outside = 1
+-----------------------------------------------------------------
+1.01  12 joint states of three parts with 2 to 5 states each: the two shares add to one
+      EXPECTED  a miss of at most 1e-40   [textbook]
+      GOT       2.7e-51
+      PASS
+1.02  a part of the outside is left out of the count: the sum falls short of one
+      EXPECTED  a miss of at least 0.05   [must fail]
+      GOT       0.32976
+      PASS
+1.03  a thing that stands in one way only has nothing to share
+      EXPECTED  no share   exactly   [by hand]
+      GOT       no share
+      PASS
+1.04  rank-15 purification in (dim R, dim A, dim O) = (4, 16, 8): share(A) = 1, share(O) = 0, ranks (3, 15, 5), no ambient factorization a*b = 16 with a >= 3, b >= 5
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+
+2. Two even sides: 1 - H((1 + V)/2)/2 and 2 sqrt(1 + V^2)
+---------------------------------------------------------
+2.01  V = 0: share and best score
+      EXPECTED  (0.5, 2.0)   within 1e-40   [by hand]
+      GOT       (0.5, 2.0)
+      PASS
+2.02        the same from the joint state of thing, aperture and outside
+      EXPECTED  (0.5, 2.0)   within 1e-24   [two routes]
+      GOT       (0.5, 2.0)
+      PASS
+2.03  V = 3/5: share and best score
+      EXPECTED  (0.639035952556319, 2.33238075793812)   within 1e-40   [by hand]
+      GOT       (0.639035952556319, 2.33238075793812)
+      PASS
+2.04        the same from the joint state of thing, aperture and outside
+      EXPECTED  (0.639035952556319, 2.33238075793812)   within 1e-24   [two routes]
+      GOT       (0.639035952556319, 2.33238075793812)
+      PASS
+2.05  V = 4/5: share and best score
+      EXPECTED  (0.765502203205359, 2.56124969497314)   within 1e-40   [by hand]
+      GOT       (0.765502203205359, 2.56124969497314)
+      PASS
+2.06        the same from the joint state of thing, aperture and outside
+      EXPECTED  (0.765502203205359, 2.56124969497314)   within 1e-24   [two routes]
+      GOT       (0.765502203205359, 2.56124969497314)
+      PASS
+2.07  V = 9/10: share and best score
+      EXPECTED  (0.856801521442022, 2.69072480941474)   within 1e-40   [by hand]
+      GOT       (0.856801521442022, 2.69072480941474)
+      PASS
+2.08        the same from the joint state of thing, aperture and outside
+      EXPECTED  (0.856801521442022, 2.69072480941474)   within 1e-24   [two routes]
+      GOT       (0.856801521442022, 2.69072480941474)
+      PASS
+2.09  V = 1: share and best score
+      EXPECTED  (1.0, 2.82842712474619)   within 1e-40   [by hand]
+      GOT       (1.0, 2.82842712474619)
+      PASS
+2.10        the same from the joint state of thing, aperture and outside
+      EXPECTED  (1.0, 2.82842712474619)   within 1e-24   [two routes]
+      GOT       (1.0, 2.82842712474619)
+      PASS
+2.11  V = 1/sqrt 2: share and best score
+      EXPECTED  (0.699561981653572, 2.44948974278318)   within 1e-14   [other program]
+      GOT       (0.699561981653572, 2.44948974278318)
+      PASS
+2.12  21 values of V: the formula for the share against the joint state
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       2.7e-51
+      PASS
+2.13        the formula for the best score against the nine correlations
+      EXPECTED  a miss of at most 1e-24   [textbook]
+      GOT       5.3e-51
+      PASS
+2.14  5 apertures that hold a trace of the thing and none of its accounts: H((1 + V)/2)/2 against the joint state
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       2.0e-51
+      PASS
+2.15  the first formula applied to such an aperture that has no trace at all, V = 1
+      EXPECTED  a miss of at least 0.99   [must fail]
+      GOT       1.0
+      PASS
+2.16  purified maximally mixed pair I/4: optimal CHSH score attains the constant-reading floor 2
+      EXPECTED  2.0   within 1e-40   [by hand]
+      GOT       2.0
+      PASS
+
+3. Uneven sides: 1 - H(L)/(2 H(p))
+----------------------------------
+3.01  p = 9/10, V = 9/10
+      EXPECTED  0.865031951807529   within 1e-15   [other program]
+      GOT       0.865031951807529
+      PASS
+3.02  p = 1/2, V = 9/10
+      EXPECTED  0.856801521442022   within 1e-15   [other program]
+      GOT       0.856801521442022
+      PASS
+3.03  p = 9/10, V = 9/10: L = (1 + sqrt(1 - 4 x 9/100 x 19/100))/2
+      EXPECTED  0.982597140480546   within 1e-40   [by hand]
+      GOT       0.982597140480546
+      PASS
+3.04  42 pairs (p, V): the formula against the joint state
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       2.7e-51
+      PASS
+3.05  p = 1/2 gives the formula for even sides back, 21 values of V
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       2.7e-51
+      PASS
+3.06  the formula for even sides at p = 9/10, V = 9/10
+      EXPECTED  a miss of at least 0.008   [must fail]
+      GOT       0.00823043
+      PASS
+3.07  extreme imbalance p = 1e-51, V = 1/2: stable rationalized share_uneven matches 140-digit reference
+      EXPECTED  0.624089089746442   within 1e-22   [other program]
+      GOT       0.624089089746442
+      PASS
+3.08  extreme imbalance p = 1e-52, V = 1/2: no zero division and matches 140-digit reference
+      EXPECTED  0.624106462160099   within 1e-22   [other program]
+      GOT       0.624106462160099
+      PASS
+3.09  extreme imbalance exact p = 1 - 10^-60, V = 1/2: exact complement avoids cancellation
+      EXPECTED  0.62422474438347   within 1e-22   [other program]
+      GOT       0.62422474438347
+      PASS
+3.10  direct share(relation(1/2, p), [0], [1]) at p = 1e-40 and 1e-41 agrees with stable formula via SVD Schmidt weights
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       1.3e-51
+      PASS
+
+4. One history of ten exchanges
+-------------------------------
+4.01  the number of exchanges
+      EXPECTED  10   exactly   [by hand]
+      GOT       10
+      PASS
+4.02  sin^2 of 36 degrees
+      EXPECTED  0.345491502812526   within 1e-40   [textbook]
+      GOT       0.345491502812526
+      PASS
+4.03  the joint state is of size one after every exchange
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       5.3e-51
+      PASS
+4.04  after 5 exchanges: share of the aperture and best score
+      EXPECTED  (1.0, 2.82842712474619)   within 2e-14   [other program]
+      GOT       (1.0, 2.82842712474619)
+      PASS
+4.05  after 8 exchanges: share of the aperture and best score
+      EXPECTED  (0.699561981653572, 2.44948974278318)   within 2e-14   [other program]
+      GOT       (0.699561981653572, 2.44948974278318)
+      PASS
+4.06  after 10 exchanges: share of the aperture and best score
+      EXPECTED  (0.803360764114097, 2.58040938834942)   within 2e-14   [other program]
+      GOT       (0.803360764114097, 2.58040938834942)
+      PASS
+4.07  after ten: cos^2 t [1 - H((1 + V)/2)/2] + sin^2 t
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       1.3e-51
+      PASS
+4.08             cos^2 t 2 sqrt(1 + V^2) + sin^2 t 2 sqrt 2
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       5.3e-51
+      PASS
+4.09  no reading does better: the best score of each of the two cases (the outsider's unit is with the aperture or not), weighed by their chances
+      EXPECTED  (2.58040938834942, 0.345491502812526)   within 1e-22   [textbook]
+      GOT       (2.58040938834942, 0.345491502812526)
+      PASS
+
+5. The dial: cos^2 t x (before) + sin^2 t x (with the outsider counted in)
+--------------------------------------------------------------------------
+5.01  66 pairs (V, sin^2 t), ten exchanges each: share by formula against the joint state
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       4.0e-51
+      PASS
+5.02        best score by formula against the joint state
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       2.1e-50
+      PASS
+5.03        the aperture finds the outsider's unit with the chance sin^2 t
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       8.0e-51
+      PASS
+5.04  the two receiving accounts turn by different angles (sin^2 = 1/10 and 9/10): the formula with either angle
+      EXPECTED  a miss of at least 0.02   [must fail]
+      GOT       0.0224529
+      PASS
+5.05  12 pairs (V, sin^2 t) with full receivers |11>: affine share still holds (empty receivers are sufficient, not necessary)
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       4.0e-51
+      PASS
+5.06  Bell-pair dial with trivial A_0 at sin^2 t = 1/2: share equals q = 1/2
+      EXPECTED  1/2   within 1e-40   [by hand]
+      GOT       0.5
+      PASS
+5.07  Bell-pair dial at sin^2 t = 1/2: direct numerical optimization over extreme far-side readings gives CHSH = 2
+      EXPECTED  2.0   within 1e-40   [two routes]
+      GOT       2.0
+      PASS
+5.08  Bell-pair dial at sin^2 t = 1/2: direct optimal CHSH F(1/2) = 2 falls below naive affine 1 + sqrt 2
+      EXPECTED  a miss of at least 0.41   [must fail]
+      GOT       0.414214
+      PASS
+
+6. Nothing shows at the far side, and nothing later shows here
+--------------------------------------------------------------
+6.01  33 pairs (V, sin^2 t): the far side's own state against its state at t = 0
+      EXPECTED  a miss of at most 1e-40   [textbook]
+      GOT       1.3e-51
+      PASS
+6.02  99 acts of the far side after the outsider's last visit there (after exchange 8, 9 or 10): the aperture's own state with and without the act
+      EXPECTED  a miss of at most 1e-40   [textbook]
+      GOT       1.3e-51
+      PASS
+6.03  the same act before that visit, right after exchange 5, 33 pairs: best chance against [1 + sin^2 t sqrt(1 - V^2)]/2
+      EXPECTED  a miss of at most 1e-40   [two routes]
+      GOT       2.7e-51
+      PASS
+6.04  so an act before the visit does show, at V = 0 and t = 90 degrees with certainty
+      EXPECTED  a miss of at least 0.499   [by hand]
+      GOT       0.5
+      PASS
+6.05  and the aperture's own state does move with t
+      EXPECTED  a miss of at least 0.3   [by hand]
+      GOT       0.5
+      PASS
+6.06  V = 1/sqrt 2, t = 36 degrees: signal of the act after exchange 5 and after exchange 8
+      EXPECTED  (0.244299384481068, 0.0)   within 1e-40   [by hand]
+      GOT       (0.244299384481068, 0.0)
+      PASS
+
+7. The price of a wider aperture: gain x S(R) <= log2 d
+-------------------------------------------------------
+7.01  the aperture is empty and takes in the partner of the thing, 2 states: gain of the share
+      EXPECTED  1   within 1e-40   [by hand]
+      GOT       1.0
+      PASS
+7.02        gain x S(R) within log2 d (S(R) in bits)
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.03  the same with a partner of 4 states: gain of the share
+      EXPECTED  1   within 1e-40   [by hand]
+      GOT       1.0
+      PASS
+7.04        gain x S(R) within log2 d (S(R) in bits)
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.05  the outsider of the ten exchanges, one unit on two accounts, 2 states: gain of the share
+      EXPECTED  0.300438018346428   within 1e-40   [by hand]
+      GOT       0.300438018346428
+      PASS
+7.06        gain x S(R) within log2 d (S(R) in bits)
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.07  a full copy, when another copy stays outside: gain of the share
+      EXPECTED  0   within 1e-40   [by hand]
+      GOT       0.0
+      PASS
+7.08        gain x S(R) within log2 d (S(R) in bits)
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+7.09  24 joint states with a carrier of 2, 3 or 4 states: gain x S(R) / log2 d is never above one
+      EXPECTED  yes   exactly   [textbook]
+      GOT       yes
+      PASS
+7.10  the price in bits read with the logarithm of base 4, half as much, is broken by the first case
+      EXPECTED  a miss of at least 0.49   [must fail]
+      GOT       0.5
+      PASS
+
+8. Acts inside one part change no share
+---------------------------------------
+8.01  4 lossless acts inside the thing, on 4 joint states
+      EXPECTED  a miss of at most 1e-40   [textbook]
+      GOT       2.0e-51
+      PASS
+8.02  4 lossless acts inside the aperture, on 4 joint states
+      EXPECTED  a miss of at most 1e-40   [textbook]
+      GOT       0.0
+      PASS
+8.03  4 lossless acts inside the outside, on 4 joint states
+      EXPECTED  a miss of at most 1e-40   [textbook]
+      GOT       2.0e-51
+      PASS
+8.04  one lossless act that joins the aperture and the outside changes the share
+      EXPECTED  a miss of at least 0.01   [must fail]
+      GOT       0.0932332
+      PASS
+
+9. Rules that look alike and are wrong
+--------------------------------------
+9.01  share = V at V = 1/sqrt 2
+      EXPECTED  a miss of at least 0.007   [must fail]
+      GOT       0.0075448
+      PASS
+9.02  share = (1 + V)/2 at V = 1/sqrt 2
+      EXPECTED  a miss of at least 0.15   [must fail]
+      GOT       0.153991
+      PASS
+9.03  share = (1 + V^2)/2 at V = 1/sqrt 2
+      EXPECTED  a miss of at least 0.05   [must fail]
+      GOT       0.050438
+      PASS
+9.04  H with the natural logarithm at V = 1/sqrt 2
+      EXPECTED  a miss of at least 0.09   [must fail]
+      GOT       0.0921903
+      PASS
+9.05  best score = 2 + (2 sqrt 2 - 2) V at V = 1/sqrt 2
+      EXPECTED  a miss of at least 0.13   [must fail]
+      GOT       0.136297
+      PASS
+9.06  best score = sqrt 2 (1 + V) at V = 1/sqrt 2
+      EXPECTED  a miss of at least 0.03   [must fail]
+      GOT       0.0352762
+      PASS
+
+10. The two-question game
+------------------------
+10.01  chance to win at V = 1: 1/2 + sqrt 2/4
+      EXPECTED  0.853553390593274   within 1e-40   [textbook]
+      GOT       0.853553390593274
+      PASS
+
+11. The binding score of six histories with the same number of ends everywhere
+-----------------------------------------------------------------------------
+11.01  k = 3, 16 rounds, reference: score of the six accounts
+      EXPECTED  1/8   exactly   [by hand]
+      GOT       1/8
+      PASS
+11.02        ends of the accounts 0 to 7
+      EXPECTED  (96, 32, 32, 96, 32, 32, 32, 32)   exactly   [by hand]
+      GOT       (96, 32, 32, 96, 32, 32, 32, 32)
+      PASS
+11.03  k = 3, 16 rounds, split: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.04        ends of the accounts 0 to 7
+      EXPECTED  (96, 32, 32, 96, 32, 32, 32, 32)   exactly   [by hand]
+      GOT       (96, 32, 32, 96, 32, 32, 32, 32)
+      PASS
+11.05        the two halves by themselves
+      EXPECTED  (1/8, 1/8)   exactly   [by hand]
+      GOT       (1/8, 1/8)
+      PASS
+11.06  k = 3, 16 rounds, lockstep: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.07        ends of the accounts 0 to 7
+      EXPECTED  (96, 32, 32, 96, 32, 32, 32, 32)   exactly   [by hand]
+      GOT       (96, 32, 32, 96, 32, 32, 32, 32)
+      PASS
+11.08  k = 3, 16 rounds, one_way: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.09        ends of the accounts 0 to 7
+      EXPECTED  (96, 32, 32, 96, 32, 32, 32, 32)   exactly   [by hand]
+      GOT       (96, 32, 32, 96, 32, 32, 32, 32)
+      PASS
+11.10  k = 3, 16 rounds, feed_forward: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.11        ends of the accounts 0 to 7
+      EXPECTED  (96, 32, 32, 96, 32, 32, 32, 32)   exactly   [by hand]
+      GOT       (96, 32, 32, 96, 32, 32, 32, 32)
+      PASS
+11.12  k = 3, 16 rounds, outside_drive: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.13        ends of the accounts 0 to 7
+      EXPECTED  (96, 32, 32, 96, 32, 32, 32, 32)   exactly   [by hand]
+      GOT       (96, 32, 32, 96, 32, 32, 32, 32)
+      PASS
+11.14  k = 3, embedded in a bath: score of the six accounts
+      EXPECTED  3/32   exactly   [by hand]
+      GOT       3/32
+      PASS
+11.15        and of the four accounts 0 1 2 3
+      EXPECTED  1/8   exactly   [by hand]
+      GOT       1/8
+      PASS
+11.16        a hub with two leaves and nothing else
+      EXPECTED  3/16   exactly   [by hand]
+      GOT       3/16
+      PASS
+11.17  k = 257, 1032 rounds, reference: score of the six accounts
+      EXPECTED  257/1548   exactly   [by hand]
+      GOT       257/1548
+      PASS
+11.18        ends of the accounts 0 to 7
+      EXPECTED  (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)   exactly   [by hand]
+      GOT       (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)
+      PASS
+11.19  k = 257, 1032 rounds, split: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.20        ends of the accounts 0 to 7
+      EXPECTED  (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)   exactly   [by hand]
+      GOT       (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)
+      PASS
+11.21        the two halves by themselves
+      EXPECTED  (257/1548, 257/1548)   exactly   [by hand]
+      GOT       (257/1548, 257/1548)
+      PASS
+11.22  k = 257, 1032 rounds, lockstep: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.23        ends of the accounts 0 to 7
+      EXPECTED  (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)   exactly   [by hand]
+      GOT       (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)
+      PASS
+11.24  k = 257, 1032 rounds, one_way: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.25        ends of the accounts 0 to 7
+      EXPECTED  (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)   exactly   [by hand]
+      GOT       (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)
+      PASS
+11.26  k = 257, 1032 rounds, feed_forward: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.27        ends of the accounts 0 to 7
+      EXPECTED  (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)   exactly   [by hand]
+      GOT       (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)
+      PASS
+11.28  k = 257, 1032 rounds, outside_drive: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.29        ends of the accounts 0 to 7
+      EXPECTED  (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)   exactly   [by hand]
+      GOT       (6192, 2064, 2064, 6192, 2064, 2064, 2064, 2064)
+      PASS
+11.30  k = 257, embedded in a bath: score of the six accounts
+      EXPECTED  257/2064   exactly   [by hand]
+      GOT       257/2064
+      PASS
+11.31        and of the four accounts 0 1 2 3
+      EXPECTED  257/1548   exactly   [by hand]
+      GOT       257/1548
+      PASS
+11.32        a hub with two leaves and nothing else
+      EXPECTED  257/1032   exactly   [by hand]
+      GOT       257/1032
+      PASS
+11.33  k = 2049, 8200 rounds, reference: score of the six accounts
+      EXPECTED  683/4100   exactly   [by hand]
+      GOT       683/4100
+      PASS
+11.34        ends of the accounts 0 to 7
+      EXPECTED  (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)   exactly   [by hand]
+      GOT       (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)
+      PASS
+11.35  k = 2049, 8200 rounds, split: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.36        ends of the accounts 0 to 7
+      EXPECTED  (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)   exactly   [by hand]
+      GOT       (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)
+      PASS
+11.37        the two halves by themselves
+      EXPECTED  (683/4100, 683/4100)   exactly   [by hand]
+      GOT       (683/4100, 683/4100)
+      PASS
+11.38  k = 2049, 8200 rounds, lockstep: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.39        ends of the accounts 0 to 7
+      EXPECTED  (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)   exactly   [by hand]
+      GOT       (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)
+      PASS
+11.40  k = 2049, 8200 rounds, one_way: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.41        ends of the accounts 0 to 7
+      EXPECTED  (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)   exactly   [by hand]
+      GOT       (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)
+      PASS
+11.42  k = 2049, 8200 rounds, feed_forward: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.43        ends of the accounts 0 to 7
+      EXPECTED  (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)   exactly   [by hand]
+      GOT       (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)
+      PASS
+11.44  k = 2049, 8200 rounds, outside_drive: score of the six accounts
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.45        ends of the accounts 0 to 7
+      EXPECTED  (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)   exactly   [by hand]
+      GOT       (49200, 16400, 16400, 49200, 16400, 16400, 16400, 16400)
+      PASS
+11.46  k = 2049, embedded in a bath: score of the six accounts
+      EXPECTED  2049/16400   exactly   [by hand]
+      GOT       2049/16400
+      PASS
+11.47        and of the four accounts 0 1 2 3
+      EXPECTED  683/4100   exactly   [by hand]
+      GOT       683/4100
+      PASS
+11.48        a hub with two leaves and nothing else
+      EXPECTED  2049/8200   exactly   [by hand]
+      GOT       2049/8200
+      PASS
+11.49  k = 2049: the reference in lowest terms
+      EXPECTED  683/4100   exactly   [other program]
+      GOT       683/4100
+      PASS
+11.50  r = 0 to 12, k = 2 r + 1: k/(6 (k + 1))
+      EXPECTED  (1/12, 1/8, 5/36, 7/48, 3/20, 11/72, 13/84, 5/32, 17/108, 19/120, 7/44, 23/144, 25/156)   exactly   [by hand]
+      GOT       (1/12, 1/8, 5/36, 7/48, 3/20, 11/72, 13/84, 5/32, 17/108, 19/120, 7/44, 23/144, 25/156)
+      PASS
+11.51  r = 0 gives the threshold itself, and every later r is above it
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+11.52  what passes from the left half to the right half: driven from outside, and joined by the bridge
+      EXPECTED  (0, 1)   exactly   [by hand]
+      GOT       (0, 1)
+      PASS
+11.53        split
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+11.54  alternating-order 3-account lockstep (one common sign per round): phi = 1/8 at m = 8, 16, 64, 1024
+      EXPECTED  (1/8, 1/8, 1/8, 1/8)   exactly   [by hand]
+      GOT       (1/8, 1/8, 1/8, 1/8)
+      PASS
+11.55  shift-free 3-order matched 8-account lockstep (m = 1048 = 24*43+16): matched length/ends, phi = 43/393 > 1/12
+      EXPECTED  (12576, yes, 43/393, ((0, 1, 2), (0, 1, 2, 3, 4, 5), (3, 4, 5)))   exactly   [exact rational reference]
+      GOT       (12576, yes, 43/393, ((0, 1, 2), (0, 1, 2, 3, 4, 5), (3, 4, 5)))
+      PASS
+11.56  shift-free 3-order matched 8-account lockstep (m = 8200 = 24*341+16): matched length/ends, phi = 341/3075 > 1/12
+      EXPECTED  (98400, yes, 341/3075, ((0, 1, 2), (0, 1, 2, 3, 4, 5), (3, 4, 5)))   exactly   [exact rational reference]
+      GOT       (98400, yes, 341/3075, ((0, 1, 2), (0, 1, 2, 3, 4, 5), (3, 4, 5)))
+      PASS
+11.57  literal 2-order periodic control (E/O without E0, m = 1032): fails threshold at phi = 85/1548 <= 1/12
+      EXPECTED  (12384, yes, 85/1548, ())   exactly   [exact rational reference]
+      GOT       (12384, yes, 85/1548, ())
+      PASS
+11.58  literal 2-order periodic control (E/O without E0, m = 8200): fails threshold at phi = 341/6150 <= 1/12
+      EXPECTED  (98400, yes, 341/6150, ((0, 1, 2), (3, 4, 5)))   exactly   [exact rational reference]
+      GOT       (98400, yes, 341/6150, ((0, 1, 2), (3, 4, 5)))
+      PASS
+11.59  fixed-order 8-round common-sign triple (+,-,+,-,+,+,-,+): wrap key gives phi = 3/16, 64 ends, C1-C4 all pass
+      EXPECTED  (3/16, 64, yes, yes, yes)   exactly   [by hand]
+      GOT       (3/16, 64, yes, yes, yes)
+      PASS
+11.60  single do-nothing event (1->1; X) inside round 2050 of h_ref(8200): phi(M) collapses 683/4100 -> 1/24600, ev_diff = 0, perspective shrinks to (0,2,3,4,5)
+      EXPECTED  (683/4100, 1/24600, 0, ((0, 2, 3, 4, 5)))   exactly   [exact rational reference]
+      GOT       (683/4100, 1/24600, 0, ((0, 2, 3, 4, 5)))
+      PASS
+11.61  aperiodic square-defect signs on 3-account star (m = 1032): within-round weight and phi = 17025/88408 (~0.1926 > 1/12)
+      EXPECTED  (17025/88408, 17025/88408)   exactly   [exact rational reference]
+      GOT       (17025/88408, 17025/88408)
+      PASS
+11.62  aperiodic square-defect signs on 3-account star (m = 8200): within-round 2560413/11201200 (~0.2286), phi = 7683199/33603600 (> 1/12)
+      EXPECTED  (2560413/11201200, 7683199/33603600)   exactly   [exact rational reference]
+      GOT       (2560413/11201200, 7683199/33603600)
+      PASS
+11.63  aperiodic irrational-rotation signs (j*(1+sqrt 5)/2, j*sqrt 3 mod 1 >= 1/2, m = 4074): phi = 474601/2763530 (~0.1717 > 1/12)
+      EXPECTED  474601/2763530   exactly   [exact rational reference]
+      GOT       474601/2763530
+      PASS
+11.64  aperiodic irrational-rotation horizon sensitivity (same rule at m = 4105): dips below threshold to 4356/8419355 (~0.000517)
+      EXPECTED  4356/8419355   exactly   [exact rational reference]
+      GOT       4356/8419355
+      PASS
+11.65  6-spoke star with period-2/period-3 voices (m = 15): phi = 4/45 > 1/12
+      EXPECTED  4/45   exactly   [by hand]
+      GOT       4/45
+      PASS
+11.66  7-spoke star with period-2/period-3 voices (m = 27): phi = 16/189 > 1/12
+      EXPECTED  16/189   exactly   [by hand]
+      GOT       16/189
+      PASS
+11.67  non-uniform 6-neighbor concatenation h3(0,1,2;16)||h3(3,0,4;8)||h3(5,0,6;8)||h3(7,0,8;8)||h3(9,0,10;8): vertex 0 has 6 neighbors {1,2,3,5,7,9}, phi = 3/32 > 1/12
+      EXPECTED  ((1, 2, 3, 5, 7, 9), 6, 3/32)   exactly   [by hand]
+      GOT       ((1, 2, 3, 5, 7, 9), 6, 3/32)
+      PASS
+
+12. Perspectives inside one another
+----------------------------------
+12.01  k = 257: of the 502 sets of two or more of nine accounts, how many score above 1/12
+      EXPECTED  6   exactly   [other program]
+      GOT       6
+      PASS
+12.02        the perspectives and their scores
+      EXPECTED  ((0, 1, 2, 3), 257/1548, (0, 1, 2, 3, 4, 5), 257/2064)   exactly   [by hand]
+      GOT       ((0, 1, 2, 3), 257/1548, (0, 1, 2, 3, 4, 5), 257/2064)
+      PASS
+12.03        sets above the threshold that lie in no larger one
+      EXPECTED  ((0, 1, 2, 3, 4, 5))   exactly   [by hand]
+      GOT       ((0, 1, 2, 3, 4, 5))
+      PASS
+12.04  k = 2049: of the 502 sets of two or more of nine accounts, how many score above 1/12
+      EXPECTED  6   exactly   [other program]
+      GOT       6
+      PASS
+12.05        the perspectives and their scores
+      EXPECTED  ((0, 1, 2, 3), 683/4100, (0, 1, 2, 3, 4, 5), 2049/16400)   exactly   [by hand]
+      GOT       ((0, 1, 2, 3), 683/4100, (0, 1, 2, 3, 4, 5), 2049/16400)
+      PASS
+12.06        sets above the threshold that lie in no larger one
+      EXPECTED  ((0, 1, 2, 3, 4, 5))   exactly   [by hand]
+      GOT       ((0, 1, 2, 3, 4, 5))
+      PASS
+12.07  exact rational ordering at N = 10^30, round 0 (gap ~1.25e-61): bottleneck stays exactly 1/8
+      EXPECTED  1/8   exactly   [by hand]
+      GOT       1/8
+      PASS
+12.08  exact rational strict-superset drop at N = 10^22, round 1 (gap ~1.25e-45): (0, 1, 2) stays a strict perspective
+      EXPECTED  (yes, ((0, 1, 2), (0, 1, 2, 3, 4)))   exactly   [by hand]
+      GOT       (yes, ((0, 1, 2), (0, 1, 2, 3, 4)))
+      PASS
+12.09  overlapping sets of 6 chance histories: how often the union scores less than both, how many pairs there are (6 x 626), and whether in more than 1400 of the 1536 pairs of sets of three or more accounts both score above zero
+      EXPECTED  (0, 3756, yes)   exactly   [by hand]
+      GOT       (0, 3756, yes)
+      PASS
+
+13. What leaves the score as it is
+---------------------------------
+13.01  a phase for every account, 3 histories: all weights
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       2.0e-51
+      PASS
+13.02  a common phase for every exchange
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       3.3e-52
+      PASS
+13.03  a U(2) transfer frame for every account, 3 histories: all weights
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       2.7e-51
+      PASS
+13.04  other names for the accounts
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       0.0
+      PASS
+13.05  neighbors without a common account trade places: at least 300 such trades were made
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+13.06        all weights, and what the history does to every amplitude
+      EXPECTED  a miss of at most 1e-40   [by hand]
+      GOT       0.0
+      PASS
+
+14. What the score does not survive
+----------------------------------
+14.01  8 rounds of a hub with two leaves, and the same exchanges all written from the lower to the higher number: the scores
+      EXPECTED  (1/8, 0)   exactly   [by hand]
+      GOT       (1/8, 0)
+      PASS
+14.02        the largest difference in what the two do to any amplitude, and the ends
+      EXPECTED  (0, (32, 16, 16), (32, 16, 16))   exactly   [by hand]
+      GOT       (0, (32, 16, 16), (32, 16, 16))
+      PASS
+14.03        also after every single exchange
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+14.04  one full trade between two accounts that may both be full, with +1 or -1 for the full pair: what the second shows of the first
+      EXPECTED  (1, 1, 1, 1, 0, 0)   within 1e-40   [by hand]
+      GOT       (1.0, 1.0, 1.0, 1.0, 0.0, 0.0)
+      PASS
+14.05        the number tau is the same
+      EXPECTED  (1, 1)   exactly   [by hand]
+      GOT       (1, 1)
+      PASS
+14.06  all three accounts merged into one: the score
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+14.07  every exchange on two accounts of its own, and these 64 accounts merged into three: the scores
+      EXPECTED  (0, 1/8)   exactly   [by hand]
+      GOT       (0, 1/8)
+      PASS
+
+15. The whole
+------------
+15.01  six accounts and nothing else, joined by the bridge: score of the whole
+      EXPECTED  257/1548   exactly   [by hand]
+      GOT       257/1548
+      PASS
+15.02  the bridge is gone: the whole, and the two islands
+      EXPECTED  (0, 257/1548, 257/1548)   exactly   [by hand]
+      GOT       (0, 257/1548, 257/1548)
+      PASS
+15.03        ends in the parted window
+      EXPECTED  20640   exactly   [by hand]
+      GOT       20640
+      PASS
+15.04  accounts 1 and 5 never meet in the joined history
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+15.05  one account more that takes part in nothing: score of all seven
+      EXPECTED  0   exactly   [by hand]
+      GOT       0
+      PASS
+15.06  a history in two halves of time, 0 1 2 first and 3 4 2 after: each half alone, and both together
+      EXPECTED  (0, 0, 1/8)   exactly   [by hand]
+      GOT       (0, 0, 1/8)
+      PASS
+15.07  the four kinds of whole: joined, parted into two bound islands, one silent account, no exchange at all
+      EXPECTED  (yes, no, no, no)   exactly   [by hand]
+      GOT       (yes, no, no, no)
+      PASS
+
+16. After a part falls silent
+----------------------------
+16.01  witness, 16 rounds: the accounts beyond take over and go on. The score, the new ends, handed over, least ever there, there at the end, most met by a scored exchange, takes part
+      EXPECTED  (3/16, 128, 1, 1, 1, 1, yes)   exactly   [by hand]
+      GOT       (3/16, 128, 1, 1, 1, 1, yes)
+      PASS
+16.02        what comes after the handover is all that the first accounts can reach and that lies in no past of theirs, and they have no end in it
+      EXPECTED  (yes, 0)   exactly   [by hand]
+      GOT       (yes, 0)
+      PASS
+16.03  dead wire, 16 rounds: they go on, but nothing was handed over. The score, the new ends, handed over, least ever there, there at the end, most met by a scored exchange, takes part
+      EXPECTED  (3/16, 128, 0, 0, 0, 0, no)   exactly   [by hand]
+      GOT       (3/16, 128, 0, 0, 0, 0, no)
+      PASS
+16.04        what comes after the handover is all that the first accounts can reach and that lies in no past of theirs, and they have no end in it
+      EXPECTED  (yes, 0)   exactly   [by hand]
+      GOT       (yes, 0)
+      PASS
+16.05  parked outside, 16 rounds: what was handed over waits outside while they go on, and comes back at the end. The score, the new ends, handed over, least ever there, there at the end, most met by a scored exchange, takes part
+      EXPECTED  (2/11, 134, 1, 0, 1, 0, no)   exactly   [by hand]
+      GOT       (2/11, 134, 1, 0, 1, 0, no)
+      PASS
+16.06        what comes after the handover is all that the first accounts can reach and that lies in no past of theirs, and they have no end in it
+      EXPECTED  (yes, 0)   exactly   [by hand]
+      GOT       (yes, 0)
+      PASS
+16.07  parked inside, 16 rounds: seven accounts: what was handed over always waits on the part that is not busy. The score, the new ends, handed over, least ever there, there at the end, most met by a scored exchange, takes part
+      EXPECTED  (12/97, 390, 1, 1, 1, 0, no)   exactly   [by hand]
+      GOT       (12/97, 390, 1, 1, 1, 0, no)
+      PASS
+16.08        what comes after the handover is all that the first accounts can reach and that lies in no past of theirs, and they have no end in it
+      EXPECTED  (yes, 0)   exactly   [by hand]
+      GOT       (yes, 0)
+      PASS
+16.09  fetched back first, 16 rounds: parked outside and fetched back before they go on. The score, the new ends, handed over, least ever there, there at the end, most met by a scored exchange, takes part
+      EXPECTED  (2/11, 134, 1, 0, 1, 1, yes)   exactly   [by hand]
+      GOT       (2/11, 134, 1, 0, 1, 1, yes)
+      PASS
+16.10        what comes after the handover is all that the first accounts can reach and that lies in no past of theirs, and they have no end in it
+      EXPECTED  (yes, 0)   exactly   [by hand]
+      GOT       (yes, 0)
+      PASS
+16.11  sent off at the end, 16 rounds: they go on with it, and one amplitude leaves at the end. The score, the new ends, handed over, least ever there, there at the end, most met by a scored exchange, takes part
+      EXPECTED  (12/65, 129, 1, 0, 0, 1, yes)   exactly   [by hand]
+      GOT       (12/65, 129, 1, 0, 0, 1, yes)
+      PASS
+16.12        what comes after the handover is all that the first accounts can reach and that lies in no past of theirs, and they have no end in it
+      EXPECTED  (yes, 0)   exactly   [by hand]
+      GOT       (yes, 0)
+      PASS
+16.13  C1-false control swap empty: score, ends, handed over, least, end, met, takes part
+      EXPECTED  (0, 0, 1, 1, 1, 0, no)   exactly   [by hand]
+      GOT       (0, 0, 1, 1, 1, 0, no)
+      PASS
+16.14  C1-false control dead wire empty: score, ends, handed over, least, end, met, takes part
+      EXPECTED  (0, 0, 0, 0, 0, 0, no)   exactly   [by hand]
+      GOT       (0, 0, 0, 0, 0, 0, no)
+      PASS
+16.15  C1-false control double park: score, ends, handed over, least, end, met, takes part
+      EXPECTED  (0, 6, 1, 0, 1, 0, no)   exactly   [by hand]
+      GOT       (0, 6, 1, 0, 1, 0, no)
+      PASS
+16.16  witness, 1032 rounds: the score, the new ends, handed over, least, end, met, takes part
+      EXPECTED  (257/1032, 8256, 1, 1, 1, 1, yes)   exactly   [other program]
+      GOT       (257/1032, 8256, 1, 1, 1, 1, yes)
+      PASS
+16.17  dead wire, 1032 rounds: the score, the new ends, handed over, least, end, met, takes part
+      EXPECTED  (257/1032, 8256, 0, 0, 0, 0, no)   exactly   [other program]
+      GOT       (257/1032, 8256, 0, 0, 0, 0, no)
+      PASS
+16.18  all 9 truth assignments consistent with (at work => score) and (never away => back at the end) are realized
+      EXPECTED  9   exactly   [by hand]
+      GOT       9
+      PASS
+16.19  exactly 2 of 12 ordered pairwise implications hold (at work => score, never away => back at the end)
+      EXPECTED  ((at work, score), (never away, back at the end))   exactly   [by hand]
+      GOT       ((at work, score), (never away, back at the end))
+      PASS
+16.20  mixed orthogonal input superpositions on account 3: exact Gram infimum is 0 (not basis minimum 9/25)
+      EXPECTED  0.0   within 1e-40   [by hand]
+      GOT       0.0
+      PASS
+16.21  exact rational Gram leakage at N = 10^30 (loss ~4e-60): least_weight == s^2 < 1, all_norm_inside False, inverse most_weight == 1
+      EXPECTED  (yes, no, no, yes, yes)   exactly   [by hand]
+      GOT       (yes, no, no, yes, yes)
+      PASS
+16.22  exact rational Gram leakage at N = 10^80 (loss ~4e-160): least_weight == s^2 < 1, all_norm_inside False, inverse most_weight == 1
+      EXPECTED  (yes, no, no, yes, yes)   exactly   [by hand]
+      GOT       (yes, no, no, yes, yes)
+      PASS
+16.23  inactive-side degeneracy on 7 accounts: score 1/8, 128 ends, takes part yes
+      EXPECTED  (1/8, 128, yes)   exactly   [by hand]
+      GOT       (1/8, 128, yes)
+      PASS
+16.24  self-loop sensitivity degeneracy: phi = 1/11 both ways, C4 flips from no (354 ends) to yes (356 ends)
+      EXPECTED  (1/11, 354, no, 1/11, 356, yes)   exactly   [by hand]
+      GOT       (1/11, 354, no, 1/11, 356, yes)
+      PASS
+16.25  self-loop before (354 ends), input on leaf 5: exact stream (length, weight, idle) for keys (6,4), (4,5), (5,6)
+      EXPECTED  ((28, 1/11, 28), (29, 12/143, 1), (28, 1/11, 0))   exactly   [by hand]
+      GOT       ((28, 1/11, 28), (29, 12/143, 1), (28, 1/11, 0))
+      PASS
+16.26  self-loop after (356 ends), input on leaf 5: exact stream (length, weight, idle) for keys (6,4), (4,5), (5,6)
+      EXPECTED  ((27, 2/11, 27), (28, 1/11, 0), (28, 1/11, 0))   exactly   [by hand]
+      GOT       ((27, 2/11, 27), (28, 1/11, 0), (28, 1/11, 0))
+      PASS
+16.27  the state is handed over and nothing happens: new ends and score
+      EXPECTED  (0, 0)   exactly   [by hand]
+      GOT       (0, 0)
+      PASS
+16.28  every exchange has its other end outside the set: new ends and score
+      EXPECTED  (4128, 0)   exactly   [by hand]
+      GOT       (4128, 0)
+      PASS
+16.29  each account gives once and nothing returns: new ends and score
+      EXPECTED  (3, 0)   exactly   [by hand]
+      GOT       (3, 0)
+      PASS
+16.30  each account exchanges only with itself: new ends and score
+      EXPECTED  (6192, 0)   exactly   [by hand]
+      GOT       (6192, 0)
+      PASS
+16.31  all exchanges on one account: new ends and score
+      EXPECTED  (8256, 0)   exactly   [by hand]
+      GOT       (8256, 0)
+      PASS
+
+17. Curves for the drawings
+--------------------------
+17.01  the curve of the share climbs all the way
+      EXPECTED  yes   exactly   [by hand]
+      GOT       yes
+      PASS
+
+202 tests, 202 passed, 0 failed

@@ -1,0 +1,51 @@
+% =====================================================================================================================
+\section{Empirical Benchmarks and Sensitivity to Premises}\label{sec:benchmarks}
+
+The derivations in \cref{sec:four_ends,sec:mirror_self,sec:atom} yield sharp structural zeros at tree and one-loop level (exact electron-proton charge cancellation, universal linear tree coupling to mass-energy, identical lowest-order coupling of gravitational self-energy) that match general relativity and the Standard Model in their tested regimes. \Cref{tab:measured} collects five dated precision experimental constraints from the literature (\Input), taking special care to distinguish independent physical tests from checks of inputs already assumed in the derivations.
+
+\begin{table}[tb]
+\centering
+\caption{Empirical constraints relevant to neutrality, universal free fall, self-sourcing, and propagation speed. All experimental values are \Input, quoted directly from the cited observational publications with their reported confidence or uncertainty conventions and inference notes; nothing in this table is fitted or derived by the companion scripts. Row 5 checks the massless-quantum input rather than an independent prediction; rows 3 and 4 probe gravitational self-energy indirectly under full nonlinear relativistic dynamics (relevant to the tree-level self-coupling equality of \cref{thm:self_sep}(b) and \cref{thm:own_ledger}(c)).}\label{tab:measured}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{50mm}L@{}}
+\toprule
+Observable & Role & Observed bound & Source, year, and inference notes\\
+\midrule
+Atom neutrality $|q_p + q_e|/e$ & tests \cref{prop:charges} & $<\val{measured.atom_neutrality.limit}{10^{-21}}$ & Bressi et al.\ (2011) \cite{Bressi2011}; upper bound ($1\sigma$ acoustic neutrality of $\mathrm{SF}_6$ gas), inferred via $q_n = q_p + q_e - q_\nu$ assuming $q_\nu = 0$\\[.4em]
+Weak equivalence (Ti vs.\ Pt), $\eta$ & tests \cref{prop:massive_web} + \cref{rem:free_fall} & $\val{measured.titanium_and_platinum.difference}{-1.5\times 10^{-15}}$ $\pm\,\val{measured.titanium_and_platinum.statistical_error}{2.3\times 10^{-15}}$ (stat) $\pm\,\val{measured.titanium_and_platinum.systematic_error}{1.5\times 10^{-15}}$ (syst) & MICROSCOPE final release, Touboul et al.\ (2022) \cite{Touboul2022}; central value with $1\sigma$ statistical and systematic uncertainties\\[.4em]
+Strong equivalence (Earth--Moon), $\eta_N$ & indirect self-energy test & $\val{measured.gravity_falls_earth_and_moon.parameter}{-2\times 10^{-5}}$ $\pm\,\val{measured.gravity_falls_earth_and_moon.error}{1.1\times 10^{-4}}$ & Lunar laser ranging, Hofmann and M\"uller (2018) \cite{HofmannMueller2018}; Nordtvedt parameter, $1\sigma$ uncertainty\\[.4em]
+Strong equivalence (triple pulsar), $|\Delta|$ & indirect self-energy test & $<\val{measured.gravity_falls_neutron_star.limit}{2.6\times 10^{-6}}$ ($95\%$ CL) & Triple pulsar timing (neutron star vs.\ white dwarf), Archibald et al.\ (2018) \cite{Archibald2018}; $95\%$ confidence limit\\[.4em]
+Speed of gravity, $(c_g - c)/c$ & checks massless input & $\val{measured.speed_of_gravity.lowest}{-3\times 10^{-15}}$ to $\val{measured.speed_of_gravity.highest}{7\times 10^{-16}}$ & Binary neutron star merger, Abbott et al.\ (2017) \cite{GW170817_2017}; multimessenger arrival-time window\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three important caveats apply to \cref{tab:measured}. First, because every quantum in our framework is entered as a lightlike spinor pair ($\det P = 0$), row $5$ ($c_g = c$) checks an input hypothesis rather than an independent prediction. Second, universal linear tree coupling (\cref{prop:massive_web}) does not by itself prove exact weak or strong equivalence for composite self-gravitating bodies: moving from linear coupling to macroscopic free fall requires the additional absence-of-extra-forces assumptions in \cref{rem:free_fall} together with full nonlinear relativistic dynamics for binding and gravitational self-energy (probed indirectly by lunar laser ranging and the triple pulsar). Third, MICROSCOPE's final result $\eta = \val{measured.titanium_and_platinum.difference}{-1.5\times 10^{-15}} \pm \val{measured.titanium_and_platinum.statistical_error}{2.3\times 10^{-15}}\,(\mathrm{stat}) \pm \val{measured.titanium_and_platinum.systematic_error}{1.5\times 10^{-15}}\,(\mathrm{syst})$ ($1\sigma$ uncertainties \cite{Touboul2022}) constrains differential free fall to finite experimental precision; a count-$4$ graviton accompanied by a very weakly coupled massless count-$0$ scalar (such as a Brans--Dicke scalar with large coupling parameter) is not excluded by qualitative counting alone and is bounded only by experiment.
+
+\clearpage
+\paragraph{Illustrative counterfactual models when premises are relaxed.}
+To clarify the scope of the theorems, \cref{tab:premises} collects illustrative physical and mathematical counterfactual models associated with relaxing each premise in \cref{sec:demands} and \cref{sec:atom}. Several of the cited constructions alter additional representation, kinematic, or finiteness assumptions alongside the named premise; the table therefore maps model sensitivity rather than asserting isolated logical necessity of each premise on its own.
+
+\begin{table}[!htb]
+\centering
+\caption{Illustrative counterfactual models associated with relaxing premises from \cref{def:demands} and \cref{sec:atom}. Several cited constructions also modify representation, kinematic, or finiteness structures, so entries illustrate model sensitivity rather than proving isolated necessity of a single premise. Provenance: all premises are \Assumed; algebraic counterexamples are \Calc{} and external models are cited \Input.}\label{tab:premises}
+\footnotesize\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{29mm}L@{}}
+\toprule
+Premise relaxed & Where used & Illustrative counterfactual model\\
+\midrule
+Little-group helicity (D1) & \cref{thm:acts,thm:pair_bound} & Continuous-spin representations carrying an infinite internal helicity tower rather than fixed integer/half-integer helicity \cite{SchusterToro2013}.\\[.15em]
+Frame invariance (D2) & \cref{thm:acts,thm:deflection} & Higher-rank tensor excitations in non-relativistic condensed-matter media (fractons) with restricted mobility \cite{Pretko2017}.\\[.15em]
+Analyticity / pole structure (D3) & \cref{lem:entire_bound,thm:room_bound} & Non-analytic weights (e.g.\ multiplying pole residues by non-analytic phases or branch cuts, bypassing Liouville's theorem analytically) or rational four-point weights carrying extra unphysical singularities outside physical Mandelstam channels (such as a composite pole $1/(\mans - \mant)$, cf.\ \cite{BenincasaConde2011}).\\[.15em]
+Pole factorization (D4) & \cref{lem:residue,thm:reading_acts,thm:soft} & Arbitrary meromorphic four-point functions whose channel residues do not factor into products of three-point vertices, decoupling four-end consistency from three-point kinematics.\\[.15em]
+Positivity / no ghosts (D5) & \cref{thm:pair_bound,thm:room_bound,thm:own_ledger} & With one negative-metric species, the even-helicity self-interaction channel algebra \eqref{eq:own_STU} closes with self-sourcing at every even helicity (counts $4, 8, \dots$; \cref{rem:impostors}).\\[.15em]
+Momentum conservation (D6) & \cref{thm:soft,thm:deflection} & Models with broken translation invariance: count-$4$ momentum universality fails while internal count-$2$ charge conservation can persist \cite{Vegh2013}.\\[.15em]
+Flat frame (D6) & \cref{thm:deflection,thm:reading_acts} & Higher-spin gauge theories in anti-de Sitter space involving infinite towers of interacting massless spins (modifying both curvature and finiteness) \cite{FradkinVasiliev1987}.\\[.15em]
+Tree level (D7) & \cref{sec:four_ends,sec:mirror_self} & Asymptotically free non-abelian count-$2$ theories (such as QCD) can confine, removing gluons from macroscopic range; light scatters off light via loops; couplings run.\\[.15em]
+Massless entries & \cref{thm:acts,thm:room_bound} & Massive resonances of arbitrary spin with exponentially short Yukawa range (e.g.\ mesons).\\[.15em]
+Even-count symmetry (D8a) & \cref{thm:gauge_unique}(a) & Under a modified exchange law ($\epsilon = -1$ between distinct count-$2$ species, replacing the commutator in \eqref{eq:lie} by an anticommutator $\{T_1, T_2^\dagger\} = 0$), $T_1 = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ and $T_2 = \bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$ satisfy that single anticommutator relation with zero self-coupling (removable by Klein redefinitions \cite{Luders1958,Araki1961}); constructing a full four-point amplitude requires that modified exchange law.\\[.15em]
+Connected diagonal web & \cref{prop:massive_web,thm:gauge_unique}(c) & Two disconnected count-$4$ sectors with unequal strengths ($\val{self_action.impostors.two_gravities.strength_1}{1}$ and $\val{self_action.impostors.two_gravities.strength_2}{5}$; \cref{rem:impostors}).\\[.15em]
+Weak closed ring (\cref{sec:atom}) & \cref{prop:charges} & Unbalanced proton charge $+2$, neutron charge $+1$ passing the reduced light and gravitational trace sums.\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,226 @@
+% =====================================================================================================================
+\section{Faint Quanta, Conservation at an Angle, and Massive Bodies}\label{sec:faint}
+
+We now connect the algebraic classification of \cref{sec:four_ends} to physical conservation laws by probing an $r$-end process with a soft massless quantum.
+
+\subsection{The positive-helicity soft factor and sum rule}
+
+\begin{theorem}[Soft factor and conservation sum rule]\label{thm:soft}
+Let $E$ be a closed record of $r \ge 4$ massless legs $a = 1, \dots, r$ in general position (no multi-particle determinant $\det P_J$ vanishes for $2 \le |J| \le r - 2$, and no two $\ell_a$ or $\lt_a$ are parallel), with nonzero weight $A(E)$. Adjoin one soft quantum $q$ of positive count $+n$ ($n = 2s = 2m + 2$ with $s \ge 1, m \ge 0$, helicity $+s$). Suppose the $(r+1)$-end weight $F(q, E)$ obeys D1--D6 and D8 (so the global pair bound of \cref{thm:pair_bound} excludes any first-side vertex with $K < s$ attached to $q$, or equivalently assume no $K < s$ vertices exist) for $\lt_q$ in a punctured neighborhood of $0$ at each fixed generic $\ell_q$ (not parallel to any $\ell_a$), with unscaled dotted direction $\tilde{u}$ avoiding all soft-hard poles ($\sq{\tilde{u}}{w_a} \neq 0$). On each leg $a$ (count $c_a$), let $g_{ab}^{\mathrm{soft}} = (-1)^{c_a(c_a+1)/2} g(q, a, b')$ denote the soft-normalized coupling (\cref{app:signs}) of any $K = s$ helicity-preserving first-side transition $(q, a, b')$ (taking $g_{ab}^{\mathrm{soft}} = 0$ if none exists), and put $w_a = \ang{a}{q}\lt_a$.
+\begin{enumerate}
+\item[(a)] \emph{General residue identity.} Let $B_{a\to b}(0)$ denote the limit as $\lt_q \to 0$ of the $r$-end weight in which leg $a$ has been replaced by species $b$ (with count $c_b = c_a$). Then for every $\ell_q, \tilde{y} \in \C^2$,
+\begin{equation}\label{eq:soft_general}
+\sum_{a=1}^r \sum_{b:\, c_b = c_a} g_{ab}^{\mathrm{soft}}\, B_{a\to b}(0)\, \sq{\tilde{y}}{w_a}^m = 0 .
+\end{equation}
+If the leading $K = s$ couplings of $q$ are \emph{diagonal} ($g_{ab}^{\mathrm{soft}} = g_a\,\delta_{ab}$, so every leg $a$ remains the same species and $B_{a\to a}(0) = A(E) \neq 0$), dividing by $A(E)$ gives the scalar conservation law
+\begin{equation}\label{eq:soft_conserved}
+\sum_{a=1}^r g_a\,\sq{\tilde{y}}{w_a}^m = \sum_{a=1}^r g_a\,(\ell_q^T \varepsilon P_a \varepsilon \tilde{y})^m = 0 \qquad \forall\, \ell_q, \tilde{y} \in \C^2 ,
+\end{equation}
+where $\varepsilon = \bigl(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\bigr)$. Equivalently, the couplings $g_a$ conserve $m = n/2 - 1$ symmetric powers of total momentum $P_a$.
+\item[(b)] \emph{Contour reconstruction and scaling.} Under the diagonal-coupling hypothesis, for any generic reference spinor $x \in \C^2$ (not parallel to $\lt_q$ or any $\lt_a$), scaling $\lt_q \mapsto \epsilon\lt_q$ at fixed generic $\ell_q$ (and $\lt_q$ off all hard poles $\sq{q}{a} = 0$) yields as $\epsilon \to 0^+$ the leading soft behavior
+\begin{equation}\label{eq:soft_sum}
+F(q(\ell_q, \epsilon\lt_q), E) = A(E)\sum_{a=1}^r \frac{g_a}{\ang{q}{a}\sq{q}{a}}\left(\frac{\ang{q}{a}\sq{a}{x}}{\sq{q}{x}}\right)^{s}\!\cdot \epsilon^{-(s+1)} + O(\epsilon^{-s}) ,
+\end{equation}
+retaining softer $K > s$ contributions and $B_a(\epsilon) - A(E)$ inside the $O(\epsilon^{-s})$ remainder. The displayed soft factor carries exact D1 weight $t^{+2s} = t^{+n}$ under $(\ell_q, \lt_q) \mapsto (t\ell_q, t^{-1}\lt_q)$, has simple poles only at $\sq{q}{a} = 0$, and is independent of the arbitrary reference spinor $x$ \emph{for all generic soft directions $\ell_q$} if and only if \eqref{eq:soft_conserved} holds. Under physical energy rescaling $(\ell_q, \lt_q) \mapsto (\sqrt{E_q}\,\ell_q, \sqrt{E_q}\,\lt_q)$ (including the $1/E_q$ propagator), the leading term scales as $E_q^{-1}$ whenever its coefficient is nonzero.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $E$ is in general position and $\ell_q$ is not parallel to any $\ell_a$, choose two legs $1$ and $2$ with $\sq{w_1}{w_2} \neq 0$. For small $\lt_q$, deform legs $1$ and $2$ to
+\[
+P_1(q) = P_1 - \frac{\sq{q}{w_2}}{\sq{w_1}{w_2}}\, \ell_q w_1^T, \qquad P_2(q) = P_2 - \frac{\sq{w_1}{q}}{\sq{w_1}{w_2}}\, \ell_q w_2^T ,
+\]
+leaving $P_3, \dots, P_r$ unchanged. Since $w_1 = \ang{1}{q}\lt_1$ is a multiple of $\lt_1$, $P_1(q) = (\ell_1 - \frac{\sq{q}{w_2}}{\sq{w_1}{w_2}}\ang{1}{q}\ell_q)\lt_1^T$ remains rank one (and similarly for $P_2(q)$); Schouten's identity $\sq{q}{w_2}w_1 + \sq{w_1}{q}w_2 = \sq{w_1}{w_2}\lt_q$ ensures exact momentum balance $P_1(q) + P_2(q) + \sum_{a=3}^r P_a + \ell_q\lt_q^T = 0$; and every $w_a = \ang{a}{q}\lt_a$ stays identically unchanged because $\ang{\ell_q}{\ell_q} = 0$. Consequently,
+\[
+\det\bigl(P_a(q) + P_q\bigr) = \ang{a}{q}\sq{a}{q} = \sq{w_a}{q} = -\sq{q}{w_a} \qquad (a = 1, \dots, r) .
+\]
+
+Fix generic spinors $\tilde{u}, \tilde{y} \in \C^2$ satisfying $\sq{\tilde{y}}{\tilde{u}} \neq 0$, $\sq{\tilde{u}}{w_a} \neq 0$, and $\sq{\tilde{y}}{w_a} \neq 0$ for all $a = 1, \dots, r$, and set $\lt_q(z) = \epsilon\tilde{u} + z\tilde{y}$ with $z \in \C$ and $\epsilon > 0$ small. Choose a fixed radius $\rho > 0$ small enough that no channel determinant $\det P_J$ other than the $r$ soft-hard pairs $\{q, a\}$ (and their complements) vanishes on $|z| \le \rho$ for $0 \le \epsilon \le \epsilon_0$, while for small $\epsilon$ all $r$ collinear poles $z_a = -\epsilon\sq{\tilde{u}}{w_a}/\sq{\tilde{y}}{w_a}$ (each a nonzero constant multiple of $\epsilon$) lie strictly inside $0 < |z| < \rho$. By D3, $F(z) = F(q(\ell_q, \lt_q(z)), E(q(z)))$ is meromorphic inside $|z| \le \rho$ with simple poles only at $z = z_a$, and satisfies $|F(z)| \le M$ on $|z| = \rho$ for a constant $M$ independent of $\epsilon$.
+
+At $z = z_a$, $\lt_q$ is parallel to $\lt_a$: write $\lt_q = \rho_a \lt_a$. Then $w_a = (\ang{a}{q}/\rho_a)\lt_q = \omega_a \lt_q$, and contracting with $\tilde{y}$ yields $\omega_a = \sq{\tilde{y}}{w_a}/(\epsilon\sq{\tilde{y}}{\tilde{u}})$ (scaling as $\epsilon^{-1}$). In any first-side vertex $(q, a, b')$ of bracket count $K$ with intermediate momentum $P_b = P_a + P_q = (\ell_a + \rho_a\ell_q)\lt_a^T$, $\ell_b = \ell_a + \rho_a\ell_q$ gives $\ang{q}{a} = -\ang{a}{q}$, $\ang{a}{b} = \rho_a\ang{a}{q}$, and $\ang{b}{q} = \ang{a}{q}$. Using $2K = n + c_a - c_b$ (hence $(K+c_b)+(K-n)+(K-c_a) = K$) and $\rho_a = \ang{a}{q}/\omega_a$, the first-side monomial \eqref{eq:act_first} evaluates to
+\[
+\ang{q}{a}^{K + c_b}\ang{a}{b}^{K - n}\ang{b}{q}^{K - c_a} = (-1)^{K + c_b}\,\rho_a^{K - n}\,\ang{a}{q}^K = (-1)^{K + c_b}\,\omega_a^{n - K}\,\ang{a}{q}^{2K - n} ,
+\]
+which scales as $\epsilon^{K - n}$ at fixed $\ell_q$. By the pair bound (\cref{thm:pair_bound}), $c_b \le 2K - n + c_a$ and $K \ge s = n/2$ for every nonzero vertex attached to $q$ (with $K = s$ forcing $c_b = c_a$ since $2K = n + c_a - c_b$, and yielding precisely $(-1)^{s+c_a}\omega_a^s$). Because $K$ is integral, every softer vertex with $K > s$ has $K \ge s + 1$ and contributes $O(\epsilon^{K - n}) = O(\epsilon^{1 - s})$ to the residue. Moreover, because the hard record $E$ is in general position, each $r$-end subamplitude $B_{a\to b}(\epsilon)$ is holomorphic in $\epsilon$ near $\epsilon = 0$ by D3, so $B_{a\to b}(\epsilon) = B_{a\to b}(0) + O(\epsilon)$. For $K = s = m + 1$ ($c_b = c_a$), moving $q$ (even count $n$) to stand beside leg $a$ has Koszul sign $+1$; multiplying by the D4 sewing weight $\sigma(c_a) = (-1)^{c_a(c_a-1)/2}$ from \eqref{eq:sewing_law} combines with $(-1)^{s + c_a} = (-1)^{m + 1 + c_a}$ to yield $(-1)^{m + 1}\cdot (-1)^{c_a(c_a+1)/2} g(q, a, b') = (-1)^{m+1} g_{ab}^{\mathrm{soft}}$ times $\omega_a^{m+1}$. Dividing by the $z$-slope $-\sq{\tilde{y}}{w_a}$ of $\det(P_a(q) + P_q) = -\sq{q}{w_a}$ gives
+\begin{equation}\label{eq:soft_res}
+\operatorname{Res}_{z=z_a} F(z) = (-1)^m \sum_{b:\, c_b = c_a} g_{ab}^{\mathrm{soft}}\,\frac{\sq{\tilde{y}}{w_a}^m}{(\epsilon\sq{\tilde{y}}{\tilde{u}})^{m+1}}\, B_{a\to b}(0) + O(\epsilon^{1-s}) .
+\end{equation}
+
+(a) Integrating $F(z)$ around $|z| = \rho$ gives $|\sum_{a=1}^r \operatorname{Res}_{z=z_a} F(z)| \le \rho M$. Multiplying by $\epsilon^{m+1} = \epsilon^s$ and sending $\epsilon \to 0^+$ annihilates the $O(\epsilon^{1-s})$ remainder (which becomes $O(\epsilon)$) and gives \eqref{eq:soft_general} for all generic $\tilde{y}$ and $\ell_q$, and hence by polynomial continuity for all $\ell_q, \tilde{y} \in \C^2$. Under diagonal leading couplings $g_{ab}^{\mathrm{soft}} = g_a\delta_{ab}$ with $B_{a\to a}(0) = A(E) \neq 0$, dividing by $A(E)$ yields \eqref{eq:soft_conserved}.
+
+(b) Integrating $F(z)/z$ around $|z| = \rho$ yields
+\[
+F(0) + \sum_{a=1}^r \frac{\operatorname{Res}_{z=z_a} F(z)}{z_a} = \frac{1}{2\pi\ii}\oint_{|z|=\rho} \frac{F(z)}{z}\,\rd z = O(1) \qquad (\epsilon \to 0^+) .
+\]
+Because each $z_a = -\epsilon\sq{\tilde{u}}{w_a}/\sq{\tilde{y}}{w_a}$ is a nonzero constant multiple of $\epsilon$, dividing the $O(\epsilon^{1-s})$ remainder in \eqref{eq:soft_res} by $z_a$ gives precisely $O(\epsilon^{-s})$. Substituting \eqref{eq:soft_res} into $F(0) = -\sum_a \operatorname{Res}_{z=z_a} F(z)/z_a + O(1)$, setting $\lt_q = \epsilon\tilde{u}$ and renaming the arbitrary spinor $\tilde{y} \to x$, and using $\sq{q}{w_a} = -\ang{q}{a}\sq{q}{a}$ together with $\sq{x}{w_a}/\sq{x}{q} = -\ang{q}{a}\sq{a}{x}/\sq{q}{x}$ gives the overall sign $(-1)^m \cdot (-1) \cdot (-1) \cdot (-1)^{m+1} \cdot (-1) = +1$, reproducing \eqref{eq:soft_sum} directly. For the equivalence with reference independence: differentiating the soft sum $S_q(x) = \sum_a g_a \ang{q}{a}^{s-1} \sq{a}{x}^s / (\sq{q}{a}\sq{q}{x}^s)$ with respect to $x$ along any variation $\delta x$ uses Schouten's identity $\sq{a}{\delta x}\sq{q}{x} - \sq{a}{x}\sq{q}{\delta x} = \sq{q}{a}\sq{x}{\delta x}$ to cancel the $\sq{q}{a}$ denominator identically, and $\ang{q}{a}\sq{a}{x} = (-\ang{a}{q})(-\sq{x}{a}) = +\sq{x}{w_a}$ gives
+\[
+\delta_x S_q(x) = \frac{s\,\sq{x}{\delta x}}{\sq{q}{x}^{s+1}} \sum_{a=1}^r g_a\,\ang{q}{a}^{s-1}\,\sq{a}{x}^{s-1} = \frac{s\,\sq{x}{\delta x}}{\sq{q}{x}^{s+1}} \sum_{a=1}^r g_a\,\sq{x}{w_a}^m .
+\]
+Thus $\delta_x S_q(x) = 0$ for all generic $x$ and \emph{all} generic soft directions $\ell_q$ if and only if \eqref{eq:soft_conserved} holds. (Quantifying over all generic $\ell_q$ is essential: on \eqref{eq:stu_family} at $z = 2$, the non-universal tuple $(-4, 24, 3, 0)$ yields $\sum_a g_a w_a = (0, 0)^T$ at $\ell_q = (1, 3)^T$ yet yields $(-7, 8)^T \neq 0$ at $\ell_q = (1, 4)^T$.)
+\end{proof}
+
+\noindent
+\emph{Remark on general-count physical power counting.} Separately from the even-count soft theorem above, under physical energy rescaling $(\ell_q, \lt_q) \mapsto (\sqrt{E_q}\,\ell_q, \sqrt{E_q}\,\lt_q)$ (so $\rho_a \propto \sqrt{E_q}$ and $\ang{a}{q} \propto \sqrt{E_q}$), the first-side $K$-bracket monomial $(-1)^{K+c_b}\rho_a^{K-n}\ang{a}{q}^K$ scales as $E_q^{(K-n)/2 + K/2} = E_q^{K - n/2}$; dividing by the $1/E_q$ propagator $\det(P_a + P_q) \propto E_q$ yields the physical pole power $E_q^{K - 1 - n/2}$ for any count $n$ (even or odd). By \cref{thm:pair_bound} ($2K \ge n$), this is never more singular than $E_q^{-1}$, attains $E_q^{-1}$ only at $K = n/2$ (even $n$, or $n = K = 0$), and for odd-count reading acts such as $n = 3, K = 2$ scales as $E_q^{-1/2}$.
+
+\subsection{Conservation at an angle: massless and massive bodies}
+
+\begin{theorem}[Free strengths in massless deflections]\label{thm:deflection}
+Let $E = (e_1, \dots, e_r)$ ($r \ge 4$) be a closed massless record satisfying $\sum_{a=1}^r P_a = 0$, and let $V_m(E) \subset \C^r$ be the linear space of per-leg coupling tuples $(g_1, \dots, g_r)$ satisfying \eqref{eq:soft_conserved} for count $n = 2m + 2$ ($m \ge 0$).
+\begin{enumerate}
+\item[(a)] \emph{Four noncollinear legs ($r = 4$).} Whenever no two $\ell_a$ and no two $\lt_a$ are parallel:
+\begin{itemize}
+\item Count $2$ ($m=0$): $\dim V_0(E) = \val{conserved.one_process.4.count_2}{3}$ ($\sum_{a=1}^4 g_a = 0$).
+\item Count $4$ ($m=1$): $\dim V_1(E) = \val{conserved.one_process.4.count_4}{1}$, spanned exclusively by equal strengths $g_1 = g_2 = g_3 = g_4$.
+\item Count $6$ and above ($m \ge 2$): $\dim V_m(E) = \val{conserved.one_process.4.count_6}{0}$; only $g_1 = g_2 = g_3 = g_4 = 0$ survives.
+\end{itemize}
+\item[(b)] \emph{Spinor-only system ($r = 4$, count $3$).} For four noncollinear legs, the linear system $\sum_{a=1}^4 g_a \ell_a = 0$ has solution dimension $\val{conserved.half_at_four_ends}{2}$.
+\item[(c)] \emph{Higher multiplicity ($r \ge 5$).} Because spinor polynomials of bidegree $(m, m)$ form an $(m+1)^2$-dimensional space, every closed record satisfies the lower bound $\dim V_m(E) \ge \max(0, r - (m+1)^2)$ (with $\dim V_0 = r - 1$ always, $\dim V_1 \ge \max(1, r-4)$, and $\dim V_2 \ge \max(0, r-9)$). For every $r \ge 5$ and every $m \ge 0$, maximal rank $\min(r, (m+1)^2)$ (with $\dim V_1 = 1$ at $r = 5$ by momentum balance) is attained on a nonempty Zariski-open subset of balanced records, giving $\dim V_1 = \max(1, r - 4)$ and $\dim V_2 = \max(0, r - 9)$ (\cref{tab:conserved}, left). Note that forbidding parallel spinors and zero partial determinants alone does \emph{not} guarantee maximal rank already at $r \ge 5$: on the special rational Veronese family $\ell_i = (1, i)^T, \lt_i = v_i(1, i)^T$ ($\sum v_i i^j = 0$ for $j=0,1,2$) with pairwise distinct directions, the column rank drops to $\min(r, 2m+1)$. Already at $r = 5$ ($i = 0, \dots, 4$, $v = (1, -1, -3, 5, -2)$), momentum balance holds with no parallel spinors and no vanishing two-leg determinant, yet the rank drops to $3$, yielding $\dim V_1 = \val{conserved.veronese_rank_drop.ends_5_count_4}{2}$ and $\dim V_2 = \val{conserved.veronese_rank_drop.ends_5_count_6}{0}$ (and at $r = 6$, $\dim V_1 = \val{conserved.veronese_rank_drop.ends_6_count_4}{3}, \dim V_2 = \val{conserved.veronese_rank_drop.ends_6_count_6}{1}$; at $r = 10$, $\dim V_1 = \val{conserved.veronese_rank_drop.ends_10_count_4}{7}, \dim V_2 = \val{conserved.veronese_rank_drop.ends_10_count_6}{5}$).
+\item[(d)] \emph{Universal tuples across open families.} If a single fixed per-leg tuple $(g_1, \dots, g_r)$ satisfies \eqref{eq:soft_conserved} on a nonempty open subset of the balanced $r$-leg variety, then the solution space has dimension $r - 1$ at $m = 0$, dimension $\val{conserved.every_process.4.count_4}{1}$ (all $g_a$ equal) at $m = 1$, and dimension $\val{conserved.every_process.4.count_6}{0}$ ($g_a = 0$) for all $m \ge 2$ (\cref{tab:conserved}, right).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) For $m = 0$, $\sum_{a=1}^4 g_a = 0$ has dimension $3$. For $m = 1$, subtracting $g_4 \sum_{a=1}^4 P_a = 0$ yields $\sum_{a=1}^3 (g_a - g_4) P_a = 0$. For any $i \in \{1,2,3\}$ choose $\ell_q = \ell_j$ and $\tilde{y} = \lt_k$ with $\{i,j,k\} = \{1,2,3\}$; noncollinearity gives $\ang{j}{i}\sq{k}{i} \neq 0$, isolating $g_i = g_4$. For $m \ge 2$, polarizing $(\ell_q^T \varepsilon P_a \varepsilon \tilde{y})^m$ into $m$ independent pairs $(u_s, y_s)$ and choosing $u_1 = \ell_1$, $u_2 = \ell_2$, $y_1 = \lt_3$ with remaining spinors generic annihilates legs $1, 2, 3$ and leaves $g_4$ times a nonzero product of brackets, forcing $g_4 = 0$ and by symmetry all $g_a = 0$.
+
+(b) Two independent linear equations on four variables leave $4 - 2 = 2$ dimensions.
+
+(c) The dimension count $(m+1)^2$ gives the stated lower bounds. For $m = 0$, the single constant row $(1, \dots, 1)$ has rank $1$ on every balanced record, giving $\dim V_0 = r - 1$ immediately. To prove that maximal rank is achieved on a nonempty Zariski-open subset for \emph{every} $r \ge 5$ and $m \ge 1$, fix $b = m + 1 \ge 2$ and take pairwise distinct parameters $t_1, \dots, t_r \in \C$ with $\ell_i = (1, t_i)^T$ and $\lt_i = v_i(1, t_i^b)^T$ ($v_i \neq 0$). Up to the nonzero column multipliers $v_i^m$, the $(m+1)^2 \times r$ evaluation matrix of bidegree $(m, m)$ has entries $t_i^{j + b k}$ ($0 \le j, k \le m$), whose exponents $j + (m+1)k$ run bijectively over $0, 1, \dots, (m+1)^2 - 1$. Because a Vandermonde matrix on pairwise distinct nodes has full rank $\min(r, (m+1)^2)$, maximal rank holds for every choice of nonzero $v_i$. Momentum balance $\sum_{i=1}^r P_i = 0$ is the $4 \times r$ linear system $\sum_{i=1}^r v_i(1, t_i, t_i^b, t_i^{b+1})^T = 0$ with four strictly distinct exponents $(0, 1, b, b+1)$ (since $b \ge 2$). For generic distinct $t_i$, every $4\times 4$ minor of this matrix is a nonzero generalized Vandermonde determinant, so its $(r-4)$-dimensional kernel is contained in none of the $r$ coordinate hyperplanes $\{v_i = 0\}$; picking any vector $v$ outside their finite union gives a balanced record with all $v_i \neq 0$ and maximal rank $\min(r, (m+1)^2)$ simultaneously.
+
+(d) For $m = 0$, $\sum_{a=1}^r g_a = 0$ holds with dimension $r - 1$ directly. For $m > 0$, the balanced $r$-leg variety $\mathcal{B}_r = \{(L, \tilde{L}) \in (\C^{2\times r})^2 : L\tilde{L}^T = 0\}$ is irreducible: the open subset $U = \{\operatorname{rank} L = 2\}$ is a vector bundle of rank $2(r - 2)$ (with fiber $\ker L \oplus \ker L$) over the irreducible Zariski-open variety $\{L \in \C^{2\times r} : \operatorname{rank} L = 2\}$, hence irreducible; conversely, any point with $\operatorname{rank} L \le 1$ satisfies $\dim \ker \tilde{L} \ge r - 2 \ge 2$, so the rows of $L$ can be perturbed arbitrarily inside $\ker \tilde{L}$ to attain rank $2$ while preserving $L\tilde{L}^T = 0$, placing $\operatorname{rank} L \le 1$ inside $\overline{U}$. Since \eqref{eq:soft_conserved} is polynomial in the spinors, vanishing on a nonempty open subset implies vanishing on all of $\mathcal{B}_r$. Pick any four distinct indices (say $1, 2, 3, 4$) and any noncollinear balanced four-end configuration $E_4$. For any $r - 4$ small momenta $P_5, \dots, P_r \to 0$, deform $P_1, P_2$ smoothly to absorb $-\sum_{k=5}^r P_k$ while preserving rank one and momentum balance (iterating the exact two-leg deformation of \cref{thm:soft}). Taking the limit $P_5, \dots, P_r \to 0$ in \eqref{eq:soft_conserved} shows that $(g_1, g_2, g_3, g_4)$ lies in $V_m(E_4)$. By part (a), $g_1 = g_2 = g_3 = g_4$ for $m = 1$ and $g_1 = g_2 = g_3 = g_4 = 0$ for $m \ge 2$. Permuting the four chosen indices extends the conclusion to all $r$ legs.
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\caption{Dimension of the space of conserved per-leg strength tuples $(g_1, \dots, g_r)$ for $r = 4, \dots, 10$ massless legs on maximal-rank balanced records (left) and for a single tuple required across generic processes (right). Blank cells mark cases not included in the explicit companion sample ($r = 9, 10$ test the onset of a single-process count-$6$ kernel at $r = 10$ and its collapse across processes). Provenance: \Calc.}\label{tab:conserved}
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Single maximal-rank process} & \multicolumn{4}{c}{Universal across processes}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Ends $r$ & $n=2$ & $n=4$ & $n=6$ & $n=8$ & $n=2$ & $n=4$ & $n=6$ & $n=8$\\
+\midrule
+$4$ & $\val{conserved.one_process.4.count_2}{3}$ & $\val{conserved.one_process.4.count_4}{1}$ & $\val{conserved.one_process.4.count_6}{0}$ & $\val{conserved.one_process.4.count_8}{0}$ & $\val{conserved.every_process.4.count_2}{3}$ & $\val{conserved.every_process.4.count_4}{1}$ & $\val{conserved.every_process.4.count_6}{0}$ & $\val{conserved.every_process.4.count_8}{0}$\\
+$5$ & $\val{conserved.one_process.5.count_2}{4}$ & $\val{conserved.one_process.5.count_4}{1}$ & $\val{conserved.one_process.5.count_6}{0}$ & $\val{conserved.one_process.5.count_8}{0}$ & $\val{conserved.every_process.5.count_2}{4}$ & $\val{conserved.every_process.5.count_4}{1}$ & $\val{conserved.every_process.5.count_6}{0}$ & $\val{conserved.every_process.5.count_8}{0}$\\
+$6$ & $\val{conserved.one_process.6.count_2}{5}$ & $\val{conserved.one_process.6.count_4}{2}$ & $\val{conserved.one_process.6.count_6}{0}$ & $\val{conserved.one_process.6.count_8}{0}$ & $\val{conserved.every_process.6.count_2}{5}$ & $\val{conserved.every_process.6.count_4}{1}$ & $\val{conserved.every_process.6.count_6}{0}$ & $\val{conserved.every_process.6.count_8}{0}$\\
+$7$ & $\val{conserved.one_process.7.count_2}{6}$ & $\val{conserved.one_process.7.count_4}{3}$ & $\val{conserved.one_process.7.count_6}{0}$ & $\val{conserved.one_process.7.count_8}{0}$ & $\val{conserved.every_process.7.count_2}{6}$ & $\val{conserved.every_process.7.count_4}{1}$ & $\val{conserved.every_process.7.count_6}{0}$ & $\val{conserved.every_process.7.count_8}{0}$\\
+$8$ & $\val{conserved.one_process.8.count_2}{7}$ & $\val{conserved.one_process.8.count_4}{4}$ & $\val{conserved.one_process.8.count_6}{0}$ & $\val{conserved.one_process.8.count_8}{0}$ & $\val{conserved.every_process.8.count_2}{7}$ & $\val{conserved.every_process.8.count_4}{1}$ & $\val{conserved.every_process.8.count_6}{0}$ & $\val{conserved.every_process.8.count_8}{0}$\\
+$9$ & & & $\val{conserved.one_process.9.count_6}{0}$ & & & & & \\
+$10$ & & & $\val{conserved.one_process.10.count_6}{1}$ & & & & $\val{conserved.every_process.10.count_6}{0}$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact angular miss and reference-dependence tests}
+
+To make the failure of counts $n \ge 6$ and of unequal count-$4$ couplings quantitative, consider two massless particles of energy $E = 1$ colliding head-on along $\pm\hat{\mathbf{z}}$ and exiting back-to-back at angle $\theta$ in the $x$--$z$ plane:
+\begin{align*}
+p_1 &= (1, 0, 0, 1), & p_2 &= (1, 0, 0, -1),\\
+p_3 &= (1, \sin\theta, 0, \cos\theta), & p_4 &= (1, -\sin\theta, 0, -\cos\theta).
+\end{align*}
+For real strength tuples $g = (g_1, g_2, g_3, g_4) \in \R^4$, form the Euclidean tensor mismatch $\Delta_m(g) = g_1 p_1^{\otimes m} + g_2 p_2^{\otimes m} - g_3 p_3^{\otimes m} - g_4 p_4^{\otimes m}$ ($m = n/2 - 1$).
+
+\begin{proposition}[Exact fractional deflection miss and fixed-norm optimality]\label{prop:miss}
+For the head-on massless deflection kinematics above:
+\begin{enumerate}
+\item[(a)] For equal strengths $g = (1, 1, 1, 1)$, the ratio of the Euclidean norm of $\Delta_m$ to that of the incoming tensor $p_1^{\otimes m} + p_2^{\otimes m}$ is
+\begin{equation}\label{eq:miss_exact}
+\frac{\|\Delta_m\|}{\|p_1^{\otimes m} + p_2^{\otimes m}\|} =
+\begin{cases}
+0 & (n = 2,\; m = 0),\\
+0 & (n = 4,\; m = 1),\\
+\sin\theta & (n = 6,\; m = 2),\\
+\sqrt{\tfrac{3}{2}}\,\sin\theta & (n = 8,\; m = 3).
+\end{cases}
+\end{equation}
+\item[(b)] Among all nonzero real tuples $g \in \R^4 \setminus \{0\}$ of fixed Euclidean norm $\|g\|_2 = 2$ (equivalently, minimizing the Rayleigh quotient $\|\Delta_m(g)\|^2 / \|g\|_2^2$), the equal-strength tuples $g = \pm(1,1,1,1)$ strictly minimize $\|\Delta_m(g)\|^2$ for every interior deflection angle $\theta \in (0, \pi)$ and every even count $n \ge 4$.
+\item[(c)] At count $4$ ($m = 1$), tipping one body's strength from $1$ to $1 + \delta$ (incoming and outgoing) yields an exact conservation miss of
+\begin{equation}\label{eq:tip_exact}
+\|\Delta_1\| = |\delta|\,\|p_1 - p_3\| = 2\,|\delta|\,\sin\frac{\theta}{2}
+\end{equation}
+in units of the particle energy, which vanishes at forward scattering $\theta = 0$ (zero momentum transfer) and vanishes across $\theta \in (0, \pi]$ if and only if $\delta = 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $m \ge 1$, the pairwise Euclidean dot products are $2$ (identical), $0$ (opposite), $1+\cos\theta$ (near), and $1-\cos\theta$ (far). Thus $\|p_1^{\otimes m} + p_2^{\otimes m}\|^2 = 2^{m+1}$ (taking values $4, 8, 16$ for $m = 1, 2, 3$). The symmetric $4\times 4$ Gram matrix of $\{p_1^{\otimes m}, p_2^{\otimes m}, -p_3^{\otimes m}, -p_4^{\otimes m}\}$ is bisymmetric with orthogonal eigenvectors $(1,1,1,1)$, $(1,1,-1,-1)$, $(1,-1,1,-1)$, and $(1,-1,-1,1)$, whose eigenvalues are $2^m \mp (1+\cos\theta)^m \mp (1-\cos\theta)^m$ and $2^m \mp (1+\cos\theta)^m \pm (1-\cos\theta)^m$. Since $(1\pm\cos\theta)^m > 0$ on $(0, \pi)$, subtracting both gives the unique minimum eigenvalue $\lambda_0 = 2^m - (1+\cos\theta)^m - (1-\cos\theta)^m$ (evaluating to $0$, $2\sin^2\theta$, and $6\sin^2\theta$ at $m = 1, 2, 3$), proving (b). Because $\|(1,1,1,1)\|_2^2 = 4$, the squared miss is $\|\Delta_m(1,1,1,1)\|^2 = 4\lambda_0$ (evaluating to $0$, $8\sin^2\theta$, and $24\sin^2\theta$ at $m = 1, 2, 3$); dividing by $\|p_1^{\otimes m} + p_2^{\otimes m}\|^2 = 2^{m+1}$ gives exact normalized squared ratios $0$, $\sin^2\theta$, and $\frac{3}{2}\sin^2\theta$, proving (a). For (c), $\Delta_1 = \delta(p_1 - p_3)$ has squared Euclidean norm $\delta^2[\sin^2\theta + (1-\cos\theta)^2] = 4\delta^2\sin^2(\theta/2)$.
+\end{proof}
+
+\Cref{tab:deflection} and \cref{fig:deflection} report these exact misses, including the rational $3$--$4$--$5$ angle ($\cos\theta = \val{deflection.at_3_4_5.cos_theta}{3/5}$, $\sin\theta = \val{deflection.at_3_4_5.sin_theta}{4/5}$) where the squared misses at counts $6$ and $8$ are $\val{deflection.at_3_4_5.count_6_square}{16/25}$ and $\val{deflection.at_3_4_5.count_8_square}{24/25}$. Evaluating the positive-helicity soft sum \eqref{eq:soft_sum} directly in exact complex fractions at that $3$--$4$--$5$ process (azimuth $\cos\phi = 3/5, \sin\phi = 4/5$, soft direction $z_q = 1/3 + (2/3)\ii$, and three references $x \in \{(1,0), (0,1), (1,1)\}$, where $(1,0)$ and $(0,1)$ are parallel to incoming hard dotted spinors and evaluate smoothly by continuous extension as $\sq{a}{x} \to 0$) confirms \cref{thm:soft}(b):
+\begin{itemize}
+\item Count $+2$ with conserved charges $(1,-1,-1,1)$: all three references give identically
+\[
+\val{faint.count_2_charges.reference_1.re}{-\frac{122794}{591435}} + \val{faint.count_2_charges.reference_1.im}{\frac{783412}{591435}}\,\ii ,
+\]
+while changing one outgoing charge to $2$ gives three distinct values.
+\item Count $+4$ with equal strengths $(1,1,1,1)$: all three references give identically
+\[
+\val{faint.count_4_equal.reference_1.re}{\frac{417088}{1774305}} + \val{faint.count_4_equal.reference_1.im}{\frac{696976}{1774305}}\,\ii ,
+\]
+while tipping one body by $\delta = \val{equal_strength.tipped.delta}{1/100}$ makes all three references disagree.
+\item Counts $+6$ and $+8$ with equal strengths: all three references disagree sharply.
+\item Exact scaling checks: under D1 rescaling $(\ell_q, \lt_q) \mapsto (2\ell_q, \frac{1}{2}\lt_q)$, the positive-helicity soft sums at counts $+2, +4$ multiply by $\val{faint.scaling.pos_d1_count_2}{4}$ and $\val{faint.scaling.pos_d1_count_4}{16}$ (and their negative-helicity conjugates by $\val{faint.scaling.neg_d1_count_2}{1/4}$ and $\val{faint.scaling.neg_d1_count_4}{1/16}$); halving $\lt_q$ alone multiplies the positive-helicity sums by $\val{faint.scaling.pos_pole_half_count_2}{4}$ and $\val{faint.scaling.pos_pole_half_count_4}{8}$; and halving both spinors (quartering $E_q$) multiplies every leading soft sum by $\val{faint.scaling.physical_quarter_energy_ratio}{4}$, confirming physical $E_q^{-1}$ scaling.
+\end{itemize}
+
+\begin{table}[tb]
+\centering
+\caption{Exact fractional conservation miss \eqref{eq:miss_exact} for two head-on massless particles of energy $1$ deflecting by angle $\theta$, and count-$4$ miss \eqref{eq:tip_exact} when one strength is tipped by $\delta = \val{equal_strength.tipped.delta}{1/100}$ ($1\%$). Blank cells in the final column mark angles omitted from the companion tipped-value table (the full curve appears in \cref{fig:deflection}). Provenance: angles $\theta$ and $\delta$ \Input; misses \Calc.}\label{tab:deflection}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\theta$ & $n = 2$ & $n = 4$ & $n = 6$ ($\sin\theta$) & $n = 8$ ($\sqrt{3/2}\sin\theta$) & $n = 4$, tipped $1\%$\\
+\midrule
+$\val{deflection.angles.30.theta_deg}{30}^\circ$ & $\val{deflection.angles.30.count_2}{0}$ & $\val{deflection.angles.30.count_4}{0}$ & $\val{deflection.angles.30.count_6}{\frac12}$ & $\val{deflection.angles.30.count_8}{0.61237}$ & \\[.25em]
+$\val{deflection.angles.45.theta_deg}{45}^\circ$ & $\val{deflection.angles.45.count_2}{0}$ & $\val{deflection.angles.45.count_4}{0}$ & $\val{deflection.angles.45.count_6}{0.70711}$ & $\val{deflection.angles.45.count_8}{0.86603}$ & \\[.25em]
+$\val{deflection.angles.60.theta_deg}{60}^\circ$ & $\val{deflection.angles.60.count_2}{0}$ & $\val{deflection.angles.60.count_4}{0}$ & $\val{deflection.angles.60.count_6}{0.86603}$ & $\val{deflection.angles.60.count_8}{1.0607}$ & $\val{equal_strength.tipped.deg_60}{\frac1{100}}$\\[.25em]
+$\val{deflection.angles.90.theta_deg}{90}^\circ$ & $\val{deflection.angles.90.count_2}{0}$ & $\val{deflection.angles.90.count_4}{0}$ & $\val{deflection.angles.90.count_6}{1}$ & $\val{deflection.angles.90.count_8}{1.2247}$ & $\val{equal_strength.tipped.deg_90}{0.014142}$\\[.25em]
+$\val{deflection.angles.120.theta_deg}{120}^\circ$ & $\val{deflection.angles.120.count_2}{0}$ & $\val{deflection.angles.120.count_4}{0}$ & $\val{deflection.angles.120.count_6}{0.86603}$ & $\val{deflection.angles.120.count_8}{1.0607}$ & \\[.25em]
+$\val{deflection.angles.180.theta_deg}{180}^\circ$ & $\val{deflection.angles.180.count_2}{0}$ & $\val{deflection.angles.180.count_4}{0}$ & $\val{deflection.angles.180.count_6}{0}$ & $\val{deflection.angles.180.count_8}{0}$ & $\val{equal_strength.tipped.deg_180}{\frac1{50}}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_deflection.pdf}
+\caption{\emph{Left}: Fractional conservation miss \eqref{eq:miss_exact} versus deflection angle $\theta$ for equal strengths across counts $2, 4, 6$, and $8$. Only straight-ahead or exact backward scattering ($\theta=0^\circ, 180^\circ$) allows counts $6$ and $8$ to balance; at every interior angle $0^\circ < \theta < 180^\circ$ no fixed-norm real tuple closes the gap. Open circles mark the checked angles in \cref{tab:deflection}. \emph{Right}: Count-$4$ conservation miss $2|\delta|\sin(\theta/2)$ when one particle's coupling is tipped by $\delta = +\val{equal_strength.tipped.delta}{1/100}$ ($+1\%$), $+5\%$, or $-20\%$. The miss vanishes at $\theta = 0^\circ$ (no momentum transfer) and is strictly proportional to $|\delta|$ for every $\theta \in (0^\circ, 180^\circ]$. Provenance: tipping parameters $\delta$ and chosen angles \Input; curves and misses \Calc.}\label{fig:deflection}
+\end{figure}
+
+\subsection{Massive bodies and universality on a connected web}
+
+To include massive bodies ($p_a^2 = m_a^2 > 0$), we take Weinberg's massive soft theorem \cite{Weinberg1964} as an external input (\Input): a soft massless quantum of integer helicity $s = n/2$ and null momentum $q$ multiplies an amplitude of massive or massless bodies by
+\begin{equation}\label{eq:weinberg_massive}
+S_q^{(s)} = \sum_a \eta_a g_a \frac{(\varepsilon(q)\cdot p_a)^s}{q \cdot p_a} ,
+\end{equation}
+where $\eta_a = +1$ for outgoing and $-1$ for incoming legs. Gauge invariance under $\varepsilon^\mu \to \varepsilon^\mu + \xi q^\mu$ across all null soft directions $q$ and polarizations $\varepsilon$ ($\varepsilon^2 = \varepsilon\cdot q = 0$) holds if and only if
+\begin{equation}\label{eq:massive_conserved}
+\sum_a \eta_a g_a\, (\varepsilon \cdot p_a)^{s-1} = 0 \qquad \forall\, \varepsilon \in \C^4 \text{ with } \varepsilon^2 = 0 .
+\end{equation}
+
+\begin{proposition}[Elastic scattering of massive bodies and connected-web universality]\label{prop:massive_web}
+Assume \eqref{eq:massive_conserved} (\Input) for $2\to 2$ elastic scattering $a + b \to a + b$ of two bodies of masses $m_1, m_2 \ge 0$ (not both zero) with center-of-mass momentum magnitude $p > 0$ and scattering angle $\theta$.
+\begin{enumerate}
+\item[(a)] \emph{Per-leg strength nullities at interior angles $0 < \theta < \pi$.} Treating the four leg couplings $(g_1, g_2, g_3, g_4)$ as independent variables, the solution space of \eqref{eq:massive_conserved} has dimension $\val{equal_strength.bodies.count_2}{3}$ for count $2$ ($s=1$), $\val{equal_strength.bodies.count_4}{1}$ for count $4$ ($s=2$, equal strengths), and $\val{equal_strength.bodies.count_6}{0}$ for count $6$ ($s=3$). At exact backward scattering ($\theta = \pi$), the per-leg nullities rise to $\val{equal_strength.bodies.backscatter_equal_mass.count_2}{3}, \val{equal_strength.bodies.backscatter_equal_mass.count_4}{2}, \val{equal_strength.bodies.backscatter_equal_mass.count_6}{2}$ for equal masses $m_1 = m_2$, and $\val{equal_strength.bodies.backscatter_unequal_mass.count_2}{3}, \val{equal_strength.bodies.backscatter_unequal_mass.count_4}{2}, \val{equal_strength.bodies.backscatter_unequal_mass.count_6}{1}$ for unequal masses $m_1 \neq m_2$.
+\item[(b)] \emph{Per-species couplings and connected webs.} Identifying incoming and outgoing couplings of each species ($g_1 = g_3 = g_a$, $g_2 = g_4 = g_b$, by \cref{thm:mirror} for count $4$ and charge conservation for count $2$): count $2$ leaves $2$ arbitrary species charges ($g_a, g_b$); count $4$ forces $g_a = g_b$ whenever momentum transfers ($p_a' \neq p_a$, including $\theta = \pi$); and count $6$ forces $g_a = g_b = 0$ at every $0 < \theta < \pi$. Consequently, on any connected web of species linked by momentum-transferring exchanges, all participating species share a single diagonal count-$4$ strength $\kappa$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Work in the center-of-mass frame with incoming $p_1^\mu = (E_1, 0, 0, p)$, $p_2^\mu = (E_2, 0, 0, -p)$ and outgoing $p_3^\mu = (E_1, p\sin\theta, 0, p\cos\theta)$, $p_4^\mu = (E_2, -p\sin\theta, 0, -p\cos\theta)$, where $E_1, E_2 > 0$, $p > 0$, and $\sin\theta \neq 0$ for $0 < \theta < \pi$.
+
+For $s = 1$, \eqref{eq:massive_conserved} is $g_3 + g_4 - g_1 - g_2 = 0$, giving per-leg nullity $3$ (and automatic satisfaction for per-species couplings $g_1=g_3=g_a, g_2=g_4=g_b$).
+
+For $s = 2$, complex null vectors span $\C^4$, so \eqref{eq:massive_conserved} is $g_3 p_3^\mu + g_4 p_4^\mu - g_1 p_1^\mu - g_2 p_2^\mu = 0$. At $0 < \theta < \pi$, the $x$-component reads $p\sin\theta(g_3 - g_4) = 0 \implies g_3 = g_4$; the $z$-component then reads $p(g_1 - g_2) = 0 \implies g_1 = g_2$; and the energy component reads $(E_1 + E_2)(g_3 - g_1) = 0 \implies g_1 = g_2 = g_3 = g_4$ (per-leg nullity $1$). For per-species couplings, $(g_a - g_b)(p_1^\mu - p_3^\mu) = 0$ holds even at $\theta = \pi$ whenever $p_3 \neq p_1$, forcing $g_a = g_b$, which propagates transitively along any connected web.
+
+For $s = 3$, a symmetric contravariant tensor $T^{\mu\nu} = g_3 p_3^\mu p_3^\nu + g_4 p_4^\mu p_4^\nu - g_1 p_1^\mu p_1^\nu - g_2 p_2^\mu p_2^\nu$ satisfies $T^{\mu\nu}\varepsilon_\mu\varepsilon_\nu = 0$ for all null $\varepsilon \in \C^4$ if and only if $T^{\mu\nu} = \lambda\,\eta^{\mu\nu}$ for a scalar $\lambda$. Because $p_i^y = 0$ for all four legs, $T^{yy} = 0$ forces $\lambda = 0$, hence $T^{\mu\nu} = 0$ identically. At $0 < \theta < \pi$ ($p\sin\theta \neq 0$), reading off components yields
+\begin{align*}
+T^{xx} = p^2\sin^2\theta\,(g_3 + g_4) = 0 &\implies g_4 = -g_3, \\
+T^{0x} = p\sin\theta\,(E_1 g_3 - E_2 g_4) = p\sin\theta\,(E_1 + E_2)g_3 = 0 &\implies g_3 = g_4 = 0, \\
+T^{zz} = -p^2(g_1 + g_2) = 0 &\implies g_2 = -g_1, \\
+T^{0z} = -p(E_1 g_1 - E_2 g_2) = -p(E_1 + E_2)g_1 = 0 &\implies g_1 = g_2 = 0 .
+\end{align*}
+Thus per-leg (and hence per-species) nullity is $0$ for all $0 < \theta < \pi$.
+
+Finally, at exact backward scattering $\theta = \pi$, all four momenta lie in the $2$-dimensional $(t, z)$ plane, so the linear span of $\{p_i^\mu\}$ has dimension $2$ (giving $s = 2$ per-leg nullity $4 - 2 = 2$ for both equal and unequal masses). For $s = 3$, $T^{yy} = 0$ again forces $T^{\mu\nu} = 0$ on the $2$-dimensional $(t, z)$ plane, whose space of symmetric tensors $\mathrm{Sym}^2(\R^2)$ has dimension $3$: when $m_1 = m_2$ ($E_1 = E_2$), $p_3 = p_2$ and $p_4 = p_1$ give only $2$ distinct projective vectors, so $\{p_i^\mu p_i^\nu\}$ has rank $2$ and nullity $4 - 2 = 2$; when $m_1 \neq m_2$ ($E_1 \neq E_2$), the four momenta define $4$ pairwise distinct projective lines $(E_1 : \pm p)$ and $(E_2 : \pm p)$ in $\R^2$, whose symmetric squares span all $3$ dimensions of $\mathrm{Sym}^2(\R^2)$, giving rank $3$ and nullity $4 - 3 = 1$.
+\end{proof}
+
+As a concrete rational check in the companion fixtures, linking four species (a heavy body of mass $\val{equal_strength.kinds.hammer_mass}{7}$, a light body of mass $\val{equal_strength.kinds.feather_mass}{1}$, light, and gravity's quantum) by three momentum-transferring exchanges leaves $\val{equal_strength.free_strengths.all_linked}{1}$ universal strength, whereas disconnecting the light body raises the nullity to $\val{equal_strength.free_strengths.feather_not_linked}{2}$.
+
+\begin{remark}[From universal linear coupling to universal free fall]\label{rem:free_fall}
+\Cref{prop:massive_web} shows that a single diagonal count-$4$ coupling $\kappa$ is universal across a connected web at linear tree level. Passing from universal linear gravitational coupling to the macroscopic observation that all neutral composite bodies fall identically requires three additional sufficient modeling restrictions (\Assumed, motivated by experiment rather than derived here; the necessity of excluding every partner sector is not proved): (i) no light massless count-$0$ scalar couples non-universally to massive bodies, (ii) no massless count-$3$ superpartner sector acts alongside gravity, and (iii) no hidden second count-$2$ force couples to neutral matter (such as baryon number), together with standard nonlinear relativistic dynamics for bound-state self-energy.
+\end{remark}

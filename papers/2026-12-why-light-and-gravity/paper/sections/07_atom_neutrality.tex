@@ -1,0 +1,85 @@
+% =====================================================================================================================
+\section{Atom Neutrality from One-Loop Anomaly Rings}\label{sec:atom}
+
+By \cref{thm:mirror}, a particle and its antiparticle (such as an electron and a positron) cancel exactly for count $2$ and add for count $4$. Ordinary neutral matter, however, is built from electrons and protons, which are not mirrors of each other. Why does one proton carry the exact opposite electric charge of one electron, allowing light to pass an isolated atom by at long range while gravity reads its full mass-energy?
+
+Because Demand D7 stops at tree level, answering this question requires explicit external one-loop inputs and model assumptions, which we mark as \Assumed{} or \Input:
+\begin{enumerate}
+\item \Assumed{} \emph{One-loop anomaly cancellation.} Gauge invariance and diffeomorphism invariance are extended from tree level to one-loop chiral triangle diagrams (``closed rings''), with no extra unobserved chiral cancellation sector and no suitably transforming shift-symmetric field (such as an axion) coupled via a Green--Schwarz topological counterterm absorbing an anomaly.
+\item \Assumed{} \emph{High-energy weak consistency.} The massive weak $\mathrm{SU}(2)_L$ quanta obey these one-loop anomaly trace conditions by themselves at energies far above their mass.
+\item \Input{} \emph{Observed family content and mixing} (with \Assumed{} absence of a matching right-handed neutrino). One chiral family contains $15$ spin-$1/2$ states: left-handed up and down quarks in $3$ colors plus a left-handed neutrino and electron, and right-handed up and down quarks in $3$ colors plus a right-handed electron. The absence of a matching right-handed neutrino $\nu_R$ carrying electric charge $Q_\nu$ is an explicit assumption (\Assumed) rather than an observed fact; see the remark after \cref{prop:charges}. The chiral $\mathrm{SU}(2)_L$ weak generators couple uniformly to left-handed quark and lepton doublets ($T_3 = \pm\half$) and to no right-handed states (distinct from neutral weak $Z^0$ currents, which mix with hypercharge and couple to both chiralities); electric charge $Q = T_3 + Y$ couples identically (vectorlike) to both hands of $u$, $d$, and $e$. With three families, observed flavor mixing among quarks and among neutrinos ties the families together.
+\end{enumerate}
+
+\subsection{The two one-loop anomaly inputs}
+
+At the level of external states, a massless spin-$1$ quantum of momentum $k = \ell\lt^T$ emitted from a source carries an effective polarization vector $v = r\lt^T / \ang{r}{\ell}$ determined by the source's reference spinor $r$. Changing the reference spinor from $r$ to $r'$ shifts $v$ along $k$:
+\begin{equation}\label{eq:pointer_shift}
+v(r) - v(r') = -\frac{\ang{r}{r'}}{\ang{r}{\ell}\ang{r'}{\ell}}\, k .
+\end{equation}
+Because D1 fixes an external quantum's state solely by its spinor entry and helicity (independent of the emitter's reference $r$), consistent coupling requires the one-loop chiral triangle Ward identities to vanish when any polarization is shifted along its momentum.
+
+Evaluating the chiral triangle diagrams directly requires regulated off-shell three-point current correlators in a \emph{Euclidean} kinematic domain ($k_i^2 < 0$ in $(+,-,-,-)$; writing $A = |k_1^2|$, $B = |k_2^2|$, $C = |k_3^2| > 0$ with $k_3 = -k_1 - k_2$ gives $2k_1\cdot k_2 = A + B - C$, so the Feynman denominator $\Delta = x(1-x)k_1^2 + y(1-y)k_2^2 + 2xy\,k_1\cdot k_2 = -x(1-x-y)A - y(1-x-y)B - xyC$ stays strictly negative across the simplex $\Sigma = \{x, y > 0,\, x+y < 1\}$, e.g.\ $\Delta = -1/3$ at $A=B=C=1, x=y=1/3$) or regulated four-point on-shell unitarity cuts \cite{HuangMcGady2013}; attempting to evaluate the three-point triangle integral directly on massless on-shell kinematics $k_i^2 = 2k_1\cdot k_2 = 0$ makes $\Delta \equiv 0$ identically across $\Sigma$ (and on Lorentzian off-shell invariants such as $(k_1^2, k_2^2, k_3^2) = (1, 1, -2)$, $\Delta$ vanishes inside $\Sigma$ at $x = y = 1/3$). Negativity of $\Delta$ over $\Sigma$ alone does not constitute a regulated anomaly calculation; rather than repeating the regulated loop derivation here, we take both standard one-loop chiral-matter anomaly trace conditions cleanly as external inputs (\Input):
+
+\begin{proposition}[Chiral gauge and mixed gravitational anomaly inputs, \Input]\label{prop:rings}
+Under the one-loop assumptions above, let left-handed spin-$1/2$ states be counted with $+1$ and right-handed states with $-1$ in the trace over a chiral family.
+\begin{enumerate}
+\item[(a)] \emph{Three-gauge chiral anomaly (historical axial triangle: Rosenberg \cite{Rosenberg1963}, Adler \cite{Adler1969}, Bell and Jackiw \cite{BellJackiw1969}; full chiral gauge trace and on-shell unitarity: Alvarez-Gaum\'e and Witten \cite{AlvarezGaumeWitten1984}, Huang and McGady \cite{HuangMcGady2013}).} Cancellation of the parity-odd gauge anomaly for count-$2$ generators $T_a, T_b, T_c$ requires
+\begin{equation}\label{eq:ring_ggg}
+D_{abc} = \sum_{\text{chiral}} \tr\!\bigl(T_a\{T_b, T_c\}\bigr) = 0 .
+\end{equation}
+For plain light ($T = Q$), this gives the reduced cubic trace $\sum_{\text{chiral}} Q^3 = 0$.
+\item[(b)] \emph{Mixed gauge-gravitational anomaly (Delbourgo and Salam \cite{DelbourgoSalam1972}, Eguchi and Freund \cite{EguchiFreund1976}, Alvarez-Gaum\'e and Witten \cite{AlvarezGaumeWitten1984}).} In a dynamical theory with universal count-$4$ gravitational coupling $\kappa$ (\cref{thm:deflection,thm:self_sep}), cancellation of the mixed gauge-gravitational triangle amplitude yields $\kappa^2 \sum_{\text{chiral}} \tr(T_a) = 0$, which requires active gravity ($\kappa \neq 0$) to divide out $\kappa^2$ (alternatively, background gravitational anomaly cancellation on curved spacetimes can be imposed independently):
+\begin{equation}\label{eq:ring_gggrav}
+\sum_{\text{chiral}} \tr(T_a) = 0 .
+\end{equation}
+For plain light, this is $\sum_{\text{chiral}} Q = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Anomaly absorption, active gravity, and higher rings]\label{rem:mass_ring}
+Three scope boundaries deserve explicit emphasis. First, canceling a nonzero chiral anomaly via a Green--Schwarz mechanism requires a suitably transforming shift-symmetric field (such as an axion) together with a topological counterterm rather than a generic dimensionful scalar vertex alone; excluding such cancellation sectors is flagged above as \Assumed. Second, in \cref{prop:charges}, the weak trace condition $W = 2(Q_p + Q_e) = 0$ enforces one-to-one cancellation $Q_p + Q_e = 0$, while the purely electromagnetic cubic condition $\sum_{\text{chiral}} Q^3 = Q_\nu^3 = 0$ fixes \emph{only} $Q_\nu = 0$ (without needing gravity to divide out $\kappa^2$ in \eqref{eq:ring_gggrav}). Third, that loops with three count-$4$ quanta or four and more quanta impose no further independent charge constraints is taken from the standard literature (\Input) \cite{AlvarezGaumeWitten1984}.
+\end{remark}
+
+\subsection{Why the electron and proton balance}
+
+\begin{proposition}[Charge quantization in one chiral family]\label{prop:charges}
+Consider the $15$ chiral spin-$1/2$ states of one family (up and down quarks in $3$ colors, left-handed neutrino, and electron, with vectorlike $u, d, e$ charges and no matching right-handed neutrino), proton $p = uud$, and neutron $n = udd$, assuming \eqref{eq:ring_ggg} (\Input). Because electric charge $Q = T_3 + Y$ shifts by $+1$ across each left-handed $\mathrm{SU}(2)_L$ doublet ($T_3 = \pm\half$), $Q_u - Q_d = Q_\nu - Q_e = 1$, leaving $\val{atom.charges_left_free.weak_step}{2}$ charges free (e.g.\ $Q_d$ and $v = Q_\nu$). Then:
+\begin{enumerate}
+\item[(a)] The mixed $\mathrm{SU}(2)_L^2\text{--}\mathrm{U}(1)_Y$ anomaly condition \eqref{eq:ring_ggg} (with $T_3 = \pm\half$, $D_{Y33} = \sum_{\text{left}} 2\tr(Y T_3^2) = \half W$, equivalently $2\tr_L(T_3 Q^2) = W$ \cite{Bouchiat1972,GrossJackiw1972}) evaluates to
+\[
+W = 3(Q_u + Q_d) + (v + Q_e) = 2(Q_p + Q_e) = 0 ,
+\]
+which holds if and only if $Q_p + Q_e = \val{atom.electron_plus_proton}{0}$, leaving $\val{atom.charges_left_free.and_weak_ring}{1}$ charge free ($v = Q_\nu$).
+\item[(b)] The reduced cubic light anomaly $\sum_{\text{chiral}} Q^3 = v^3 = 0$ (independently confirmed by the gravitational trace $\sum_{\text{chiral}} Q = v = 0$) fixes $v = Q_\nu = \val{atom.charges.neutrino}{0}$, which together with $W = 0$ fixes all charges uniquely ($\val{atom.charges_left_free.and_light_ring}{0}$ free):
+\[
+Q_u = \val{atom.charges.up}{\frac{2}{3}}, \quad Q_d = \val{atom.charges.down}{-\frac{1}{3}}, \quad Q_\nu = \val{atom.charges.neutrino}{0}, \quad Q_e = \val{atom.charges.electron}{-1}, \quad Q_p = \val{atom.charges.proton}{+1}, \quad Q_n = \val{atom.charges.neutron}{0} .
+\]
+\item[(c)] \emph{Necessity of the weak trace.} Dropping $W = 0$ leaves $Q_d$ arbitrary: $Q_u = Q_d + 1$, $Q_p = 3Q_d + 2$, $Q_n = 3Q_d + 1$, while the reduced light and gravitational traces $\tr_{\text{chiral}}(Q^3, Q) = (v^3, v)$ still vanish at $v = 0$. Setting $Q_d = \val{atom.without_weak_link.down}{0}$ gives $(Q_u, Q_d, Q_\nu, Q_e) = (\val{atom.without_weak_link.up}{1}, \val{atom.without_weak_link.down}{0}, \val{atom.without_weak_link.neutrino}{0}, \val{atom.without_weak_link.electron}{-1})$, a proton of charge $\val{atom.without_weak_link.proton}{+2}$ and neutron of charge $\val{atom.without_weak_link.neutron}{+1}$, with $Q_p + Q_e = \val{atom.without_weak_link.electron_plus_proton}{+1}$ and weak-trace failure $W = \val{atom.without_weak_link.weak_sum}{2}$. (Note that this $(1, 0, 0, -1)$ assignment passes only the reduced electromagnetic and gravitational traces $\tr_{\text{chiral}}(Q^3, Q)$; other components of the full electroweak anomaly tensor $D_{abc}$, such as $\tr_{\text{chiral}}(Y^3) = v^3 - \tfrac{3}{4} W$, independently reinstate $W = 0$.)
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since both hands of $u$, $d$, and $e$ carry identical electric charges, they cancel pairwise in $\tr_{\text{chiral}}(Q^3)$ and $\tr_{\text{chiral}}(Q)$, leaving only the left-handed neutrino: $\tr_{\text{chiral}}(Q^3) = v^3$ and $\tr_{\text{chiral}}(Q) = v$. Since $Q = T_3 + Y$ does not commute with the charged $\mathrm{SU}(2)_L$ generators while $Y$ commutes with all of $\mathrm{SU}(2)_L$, the mixed $\mathrm{SU}(2)_L^2\text{--}\mathrm{U}(1)_Y$ trace \eqref{eq:ring_ggg} on left-handed doublets with $T_3 = \pm\half$ ($\tr(T_3^2) = \half$ per doublet) evaluates to $D_{Y33} = \sum_{\text{doublets}} 2\tr(Y T_3^2) = \sum_{\text{doublets}} Y = \half\sum_{\text{left}} Q = \half W$ (rescaled by $2$ to $W = 3(Q_u + Q_d) + (v + Q_e)$, which also equals $2\tr_L(T_3 Q^2)$ since $(Q_u^2 - Q_d^2) = (Q_u - Q_d)(Q_u + Q_d) = Q_u + Q_d$ and $(v^2 - Q_e^2) = v + Q_e$). Substituting $Q_u = Q_d + 1$ and $v = Q_e + 1$ gives $W = 3(2Q_d + 1) + (2Q_e + 1) = 2(3Q_d + 2 + Q_e) = 2(Q_p + Q_e)$, since $Q_p = 2Q_u + Q_d = 3Q_d + 2$. Likewise, direct expansion of $Y = Q - T_3$ gives $\tr_{\text{chiral}}(Y^3) = v^3 - \tfrac{3}{4} W$. Setting $W = 0$ and $v = 0$ fixes $Q_e = -1$, $Q_p = +1$, $Q_d = -1/3$, $Q_u = +2/3$, and $Q_n = Q_u + 2Q_d = 0$. Part (c) follows by direct substitution.
+\end{proof}
+
+Three scope clarifications apply to \cref{prop:charges}. First, without the weak trace $W = 0$, neutral atoms are \emph{not} impossible: two electrons of charge $-1$ would still balance a proton of charge $+2$. What $W = 0$ enforces is exact \emph{one-to-one} electron-proton cancellation. Second, fixing $v = Q_\nu = 0$ relies on the assumption (\Assumed) that no matching weak-singlet right-handed neutrino $\nu_R$ carries electric charge $v$: if an $\mathrm{SU}(2)_L$-singlet $\nu_R$ with charge $v$ is added (a natural question given observed neutrino oscillations), both $\tr_{\text{chiral}}(Q^3)$ and $\tr_{\text{chiral}}(Q)$ vanish identically for every $v$, leaving only $Q_p + Q_e = 0$ while $Q_n = -v$ remains free (and note that dynamical mixed gauge-gravitational cancellation \eqref{eq:ring_gggrav} requires $\kappa \neq 0$ or an independent background gravitational anomaly condition). Third, with three chiral families, anomaly cancellation across all families summed together would still allow opposite charge shifts between families unless observed quark and neutrino mixing tie the three families into identical weak doublets \cite{GengMarshak1989,BabuMohapatra1989,MinahanRamondWarner1990,FootLewVolkas1993}.
+
+\begin{table}[tb]
+\centering
+\caption{Electric charge and mass-energy budget of the hydrogen atom (top), compared with an electron-positron pair at rest and the microscopic force ratio (bottom). Provenance: particle masses, H\,\textsc{i} ionization energy, and SI constants \Input{} (CODATA 2022 \cite{CODATA2022} and NIST Atomic Spectra Database \cite{NIST_ASD}); charges are \Calc{} from \cref{prop:charges}, and the hydrogen total mass-energy, mirror-pair mass-energy, and pull ratio are \Calc{} conditional on the quoted \Input{} constants.}\label{tab:atom}
+\small
+\begin{tabularx}{\textwidth}{@{}Lcc@{}}
+\toprule
+Quantity & Light reads (charge $e$) & Gravity reads (mass-energy)\\
+\midrule
+Electron & $\val{atom.charges.electron}{-1}$ & $\val{atom.hydrogen.electron_MeV}{0.51100}\ \mathrm{MeV}$\\
+Proton ($uud$) & $\val{atom.charges.proton}{+1}$ & $\val{atom.hydrogen.proton_MeV}{938.27209}\ \mathrm{MeV}$\\
+Binding energy (H\,\textsc{i}) & $0$ & $-\val{atom.hydrogen.binding_eV}{13.59843}\ \mathrm{eV}$\\
+Hydrogen atom total & $\val{atom.hydrogen.light_reads}{0}$ & $\val{atom.hydrogen.gravity_reads_MeV}{938.78307}\ \mathrm{MeV}$\\
+\midrule
+Electron + positron at rest (mirror pair) & $\val{mirror.count_2.charge_and_mirror}{0}$ & $\val{atom.hydrogen.without_mirror_sign_MeV}{1.02200}\ \mathrm{MeV}$\\
+Electrostatic / gravitational pull ($e$ and $p$) & \multicolumn{2}{c}{$F_{\mathrm{em}}/F_{\mathrm{grav}} = e^2/(4\pi\varepsilon_0 G m_e m_p) = \val{atom.pull_ratio.electron_and_proton}{2.2687\times 10^{39}}$}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:atom} displays the resulting physical contrast. Between a single electron and proton, the electrostatic pull exceeds gravity by $\val{atom.pull_ratio.electron_and_proton}{2.2687\times 10^{39}}$ (computed as \Calc{} conditional on the CODATA 2022 \Input{} constants $e = \val{atom.pull_ratio.elementary_charge_C}{1.602176634\times 10^{-19}}\ \mathrm{C}$, $\varepsilon_0 = \val{atom.pull_ratio.electric_constant_F_per_m}{8.854187819\times 10^{-12}}\ \mathrm{F/m}$, $G = \val{atom.pull_ratio.gravitational_constant_SI}{6.6743\times 10^{-11}}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}$, $m_e = \val{atom.pull_ratio.electron_mass_kg}{9.109383714\times 10^{-31}}\ \mathrm{kg}$, $m_p = \val{atom.pull_ratio.proton_mass_kg}{1.672621926\times 10^{-27}}\ \mathrm{kg}$ \cite{CODATA2022}). Yet in a neutral atom, the count-$2$ reading cancels identically to $\val{atom.hydrogen.light_reads}{0}$ (at macroscopic distances; short-wavelength optical light resolves internal dipoles and scatters off neutral stones), while gravity reads the full $\val{atom.hydrogen.gravity_reads_MeV}{938.78307}\ \mathrm{MeV}$ and accumulates coherently over every atom in a planet or star.

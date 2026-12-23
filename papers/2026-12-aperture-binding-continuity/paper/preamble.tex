@@ -1,0 +1,128 @@
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{recognitionphysics-paper}
+\usepackage{array,tabularx,multirow}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={The Aperture Law, Conscious Binding, and Continuity},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Mathematical physics},
+  bookmarksdepth=2,
+  pdfkeywords={mutual information, Bell inequality, no-signalling, erasure channel, exchange histories, partial commutation, integrated information, laminar family}
+}
+\PaperRunningHeads{The Aperture Law, Conscious Binding, and Continuity}{Washburn}
+\setlength{\parskip}{.5em plus .15em minus .05em}
+\allowdisplaybreaks[2]
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .4ex}{.8em}
+\setlist{itemsep=0.2em,parsep=0.1em,topsep=0.3em}
+% a page may hold a table at the top and a drawing at the bottom
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.8}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+
+% ---- colours of the drawings: one meaning each. Every distinction is also drawn with a line style or a mark.
+\definecolor{inside}{HTML}{A86A00}   % what the aperture has
+\definecolor{outside}{HTML}{0B62A8}  % what the world outside has
+\definecolor{cutred}{HTML}{B4311A}   % what is cut or missing
+\definecolor{quiet}{gray}{0.45}
+
+% ---- theorems
+\newtheoremstyle{main}{0.7em}{0.5em}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{upright}{0.7em}{0.5em}{}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{upright}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{postulate}{Postulate}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\numberwithin{equation}{section}
+\makeatletter
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\if@nobreak\nobreak\else\Needspace{5\baselineskip}\fi}
+\makeatother
+
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{example}{Example}{Examples}
+\crefname{postulate}{Postulate}{Postulates}
+
+% ---- a part of the paper: a heading across the page, without a page of its own
+\newcommand{\PartHeading}[2]{%
+  \Needspace{12\baselineskip}\par\vspace{2.2ex}%
+  \noindent\rule{\textwidth}{0.6pt}\par\nobreak\vspace{0.6ex}%
+  \phantomsection\addcontentsline{toc}{part}{Part #1. #2}%
+  \noindent{\LARGE\bfseries Part #1. #2\par}\nobreak\vspace{0.4ex}%
+  \noindent\rule{\textwidth}{0.6pt}\par\nobreak\vspace{0.6ex}}
+
+% ---- premises and results set off by a rule at the left, on the white page
+\newtcolorbox{rules}[1][]{enhanced,breakable,colback=white,colframe=white,boxrule=0pt,frame hidden,
+  borderline west={1.4pt}{0pt}{black},left=11pt,right=2pt,top=3pt,bottom=3pt,arc=0pt,
+  before skip=0.8em,after skip=0.8em,parbox=false,#1}
+
+% ---- mathematics
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\braket}[2]{\langle#1\vert#2\rangle}
+\newcommand{\ketbra}[2]{\lvert#1\rangle\langle#2\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\share}[1]{\operatorname{share}(#1)}
+\newcommand{\Hb}{H}                                 % binary entropy in bits
+\newcommand{\hist}{h}                               % a history
+\newcommand{\ev}[2]{#1{\to}#2}                      % an exchange from #1 to #2
+\newcommand{\degend}[1]{d_{#1}}                     % ends owned by an account or a set
+\newcommand{\res}{\rho}                             % response of a transport matrix
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\comp}[1]{#1^{\mathsf c}}
+\newcommand{\fut}{\operatorname{Fut}}
+
+% ---- provenance of numbers: \val{key in the number file}{printed form}
+\newcommand{\val}[2]{#2}
+\newcommand{\Calc}{{\small[Calculated]}}
+\newcommand{\Input}{{\small[Model input / derived bound]}}
+\newcommand{\Post}{{\small[Postulate]}}
+\newcommand{\Est}{{\small[Estimated]}}
+\newcommand{\Assumed}{{\small[Assumed]}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---- links of the bibliography
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\bibsep}{0.10em plus 0.05em}

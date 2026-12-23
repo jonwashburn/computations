@@ -1,0 +1,2 @@
+# Preserve exact bytes on checkout so SHA256SUMS matches on every platform.
+* -text

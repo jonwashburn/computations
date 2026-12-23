@@ -1,0 +1,1915 @@
+{
+ "about": "Strict structural lock for paper/main.tex (tables, table captions, per-column and per-key provenance tags, displayed formulas, theorem/postulate statements, exact snippets, and required flagship keys).",
+ "strict_structure": true,
+ "tables": {
+  "tab:words": [
+   [
+    "Word",
+    "Meaning here",
+    "Usual name"
+   ],
+   [
+    "account",
+    "smallest thing that takes part, empty or full",
+    "two-level system, or a mode with at most one quantum"
+   ],
+   [
+    "exchange",
+    "lossless event between two accounts, with a source and a destination",
+    "two-body unitary gate, with a direction added"
+   ],
+   [
+    "the thing",
+    "what is looked at",
+    "reference system R"
+   ],
+   [
+    "aperture",
+    "set of accounts that looks",
+    "subsystem A"
+   ],
+   [
+    "share",
+    "how much of the thing a part has, from 0 to 1",
+    "normalized mutual information I(R:A)/(2S(R))"
+   ],
+   [
+    "mark",
+    "what a side of the thing leaves in another account",
+    "which-way record"
+   ],
+   [
+    "V",
+    "how alike the two sides look from outside",
+    "overlap of marker states; fringe visibility in balanced RA recombination"
+   ],
+   [
+    "signature",
+    "best Bell value two people can reach",
+    "largest Clauser--Horne--Shimony--Holt value (classical bound 2 under local responses and independent settings)"
+   ],
+   [
+    "the dial",
+    "angle by which a mark is turned toward the aperture",
+    "erasure channel, erased with chance \\cos^2t"
+   ],
+   [
+    "own list",
+    "exchanges of one account in their order",
+    "projection of a trace, local history"
+   ],
+   [
+    "excursion",
+    "there and back in unbroken contact",
+    "closed walk in the event graph"
+   ],
+   [
+    "coherence \\phi",
+    "weakest cut of a set, each cut at its strongest link",
+    "bottleneck connectivity of a weighted hypergraph"
+   ],
+   [
+    "perspective",
+    "set with \\phi>\\theta whose coherence every strict superset lowers",
+    "weighted-hypergraph single-linkage cluster above \\theta"
+   ]
+  ],
+  "tab:sides": [
+   [
+    "p",
+    "V",
+    "L=\\ell(p,V)",
+    "\\share A , eq:uneven",
+    "even formula, eq:even"
+   ],
+   [
+    "<aperture.uneven.points.p_1_2_V_0.p>",
+    "<aperture.uneven.points.p_1_2_V_0.V>",
+    "<aperture.uneven.points.p_1_2_V_0.larger_weight>",
+    "<aperture.uneven.points.p_1_2_V_0.share>",
+    "<aperture.uneven.points.p_1_2_V_0.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_1_2_V_1_2.p>",
+    "<aperture.uneven.points.p_1_2_V_1_2.V>",
+    "<aperture.uneven.points.p_1_2_V_1_2.larger_weight>",
+    "<aperture.uneven.points.p_1_2_V_1_2.share>",
+    "<aperture.uneven.points.p_1_2_V_1_2.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_1_2_V_9_10.p>",
+    "<aperture.uneven.points.p_1_2_V_9_10.V>",
+    "<aperture.uneven.points.p_1_2_V_9_10.larger_weight>",
+    "<aperture.uneven.points.p_1_2_V_9_10.share>",
+    "<aperture.uneven.points.p_1_2_V_9_10.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_7_10_V_1_2.p>",
+    "<aperture.uneven.points.p_7_10_V_1_2.V>",
+    "<aperture.uneven.points.p_7_10_V_1_2.larger_weight>",
+    "<aperture.uneven.points.p_7_10_V_1_2.share>",
+    "<aperture.uneven.points.p_7_10_V_1_2.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_7_10_V_9_10.p>",
+    "<aperture.uneven.points.p_7_10_V_9_10.V>",
+    "<aperture.uneven.points.p_7_10_V_9_10.larger_weight>",
+    "<aperture.uneven.points.p_7_10_V_9_10.share>",
+    "<aperture.uneven.points.p_7_10_V_9_10.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_9_10_V_1_2.p>",
+    "<aperture.uneven.points.p_9_10_V_1_2.V>",
+    "<aperture.uneven.points.p_9_10_V_1_2.larger_weight>",
+    "<aperture.uneven.points.p_9_10_V_1_2.share>",
+    "<aperture.uneven.points.p_9_10_V_1_2.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_9_10_V_9_10.p>",
+    "<aperture.uneven.points.p_9_10_V_9_10.V>",
+    "<aperture.uneven.points.p_9_10_V_9_10.larger_weight>",
+    "<aperture.uneven.points.p_9_10_V_9_10.share>",
+    "<aperture.uneven.points.p_9_10_V_9_10.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_99_100_V_1_2.p>",
+    "<aperture.uneven.points.p_99_100_V_1_2.V>",
+    "<aperture.uneven.points.p_99_100_V_1_2.larger_weight>",
+    "<aperture.uneven.points.p_99_100_V_1_2.share>",
+    "<aperture.uneven.points.p_99_100_V_1_2.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_99_100_V_9_10.p>",
+    "<aperture.uneven.points.p_99_100_V_9_10.V>",
+    "<aperture.uneven.points.p_99_100_V_9_10.larger_weight>",
+    "<aperture.uneven.points.p_99_100_V_9_10.share>",
+    "<aperture.uneven.points.p_99_100_V_9_10.even_formula>"
+   ],
+   [
+    "<aperture.uneven.points.p_99_100_V_1.p>",
+    "<aperture.uneven.points.p_99_100_V_1.V>",
+    "<aperture.uneven.points.p_99_100_V_1.larger_weight>",
+    "<aperture.uneven.points.p_99_100_V_1.share>",
+    "<aperture.uneven.points.p_99_100_V_1.even_formula>"
+   ]
+  ],
+  "tab:ten": [
+   [
+    "After step",
+    "Parts joined",
+    "\\share A",
+    "\\share O",
+    "Signature B"
+   ],
+   [
+    "0",
+    "start ( \\ket \\psi_0 )",
+    "--",
+    "--",
+    "<aperture.history.after_0.signature>"
+   ],
+   [
+    "5",
+    "R and A (opened)",
+    "<aperture.history.after_5.share>",
+    "<aperture.history.after_5.outside>",
+    "<aperture.history.after_5.signature>"
+   ],
+   [
+    "8",
+    "R and O (marked at V )",
+    "<aperture.history.after_8.share>",
+    "<aperture.history.after_8.outside>",
+    "<aperture.history.after_8.signature>"
+   ],
+   [
+    "10",
+    "O and A (dial at t=36^\\circ )",
+    "<aperture.history.after_10.share>",
+    "<aperture.history.after_10.outside>",
+    "<aperture.history.after_10.signature>"
+   ],
+   [
+    "10 ( t=45^\\circ )",
+    "O and A ( \\sin^2 t=<aperture.dial.points.t_45.sin2_t> )",
+    "<aperture.dial.points.t_45.share>",
+    "<aperture.dial.points.t_45.outside>",
+    "<aperture.dial.points.t_45.signature>"
+   ],
+   [
+    "10 ( t=90^\\circ )",
+    "O and A ( \\sin^2 t=<aperture.dial.points.full.sin2_t> )",
+    "<aperture.dial.points.full.share>",
+    "<aperture.dial.points.full.outside>",
+    "<aperture.dial.points.full.signature>"
+   ]
+  ],
+  "tab:carrier": [
+   [
+    "Carrier taken in",
+    "Gain \\Delta\\share A",
+    "S(R) (bits)",
+    "Cost (bits)",
+    "Ceiling \\log_2 d"
+   ],
+   [
+    "Partner of a 2 -state thing ( d=2 )",
+    "<aperture.carrier.cases.pair_taken_in.gain>",
+    "<aperture.carrier.cases.pair_taken_in.size_of_thing_bits>",
+    "<aperture.carrier.cases.pair_taken_in.cost_bits>",
+    "<aperture.carrier.cases.pair_taken_in.limit_bits>"
+   ],
+   [
+    "Partner of a 4 -state thing ( d=4 )",
+    "<aperture.carrier.cases.four_state_pair.gain>",
+    "<aperture.carrier.cases.four_state_pair.size_of_thing_bits>",
+    "<aperture.carrier.cases.four_state_pair.cost_bits>",
+    "<aperture.carrier.cases.four_state_pair.limit_bits>"
+   ],
+   [
+    "Outsider of sec:ten at V=1/\\sqrt2 (code d=2 )",
+    "<aperture.carrier.cases.outsider_taken_in.gain>",
+    "<aperture.carrier.cases.outsider_taken_in.size_of_thing_bits>",
+    "<aperture.carrier.cases.outsider_taken_in.cost_bits>",
+    "<aperture.carrier.cases.outsider_taken_in.limit_bits>"
+   ],
+   [
+    "Second copy while one stays outside ( d=2 )",
+    "<aperture.carrier.cases.second_copy.gain>",
+    "<aperture.carrier.cases.second_copy.size_of_thing_bits>",
+    "<aperture.carrier.cases.second_copy.cost_bits>",
+    "<aperture.carrier.cases.second_copy.limit_bits>"
+   ]
+  ],
+  "tab:rivals": [
+   [
+    "Rival formula",
+    "Rival value",
+    "Exact value",
+    "Miss"
+   ],
+   [
+    "\\share A=V",
+    "<aperture.rivals.likeness.gives>",
+    "<aperture.rivals.likeness.instead_of>",
+    "<aperture.rivals.likeness.misses_by>"
+   ],
+   [
+    "\\share A=(1+V)/2",
+    "<aperture.rivals.larger_chance.gives>",
+    "<aperture.rivals.larger_chance.instead_of>",
+    "<aperture.rivals.larger_chance.misses_by>"
+   ],
+   [
+    "\\share A=(1+V^2)/2 (linear entropy x-x^2 )",
+    "<aperture.rivals.square.gives>",
+    "<aperture.rivals.square.instead_of>",
+    "<aperture.rivals.square.misses_by>"
+   ],
+   [
+    "\\Hb in nats inside eq:even (mixed base)",
+    "<aperture.rivals.natural_logarithm.gives>",
+    "<aperture.rivals.natural_logarithm.instead_of>",
+    "<aperture.rivals.natural_logarithm.misses_by>"
+   ],
+   [
+    "B=2+(2\\sqrt2-2)V",
+    "<aperture.rivals.straight_line.gives>",
+    "<aperture.rivals.straight_line.instead_of>",
+    "<aperture.rivals.straight_line.misses_by>"
+   ],
+   [
+    "B=\\sqrt2(1+V)",
+    "<aperture.rivals.other_line.gives>",
+    "<aperture.rivals.other_line.instead_of>",
+    "<aperture.rivals.other_line.misses_by>"
+   ]
+  ],
+  "tab:decoys": [
+   [
+    "History and aperture",
+    "k=3 ( m=<binding.k3.rounds> )",
+    "k=<whole.k> ( m=<binding.k257.rounds> )",
+    "k=2^ 11 +1 ( m=<binding.k2049.rounds> )"
+   ],
+   [
+    "Reference, M=\\ 0,\\dots,5\\",
+    "<binding.k3.reference> ( <binding.k3.reference> )",
+    "<binding.k257.reference> ( <binding.k257.reference> )",
+    "<binding.k2049.reference> ( <binding.k2049.reference> )"
+   ],
+   [
+    "Split, whole M",
+    "<binding.k3.split_whole>",
+    "<binding.k257.split_whole>",
+    "<binding.k2049.split_whole>"
+   ],
+   [
+    "Split, each half \\ 0,1,2\\ ,\\ 3,4,5\\",
+    "<binding.k3.split_left>",
+    "<binding.k257.split_left>",
+    "<binding.k2049.split_left>"
+   ],
+   [
+    "Lockstep, M",
+    "<binding.k3.lockstep>",
+    "<binding.k257.lockstep>",
+    "<binding.k2049.lockstep>"
+   ],
+   [
+    "One-way bridge, M",
+    "<binding.k3.one_way>",
+    "<binding.k257.one_way>",
+    "<binding.k2049.one_way>"
+   ],
+   [
+    "Feed-forward, M",
+    "<binding.k3.feed_forward>",
+    "<binding.k257.feed_forward>",
+    "<binding.k2049.feed_forward>"
+   ],
+   [
+    "Outside drive, M",
+    "<binding.k3.outside_drive>",
+    "<binding.k257.outside_drive>",
+    "<binding.k2049.outside_drive>"
+   ],
+   [
+    "Embedded in bath, M",
+    "<binding.k3.embedded> ( <binding.k3.embedded> )",
+    "<binding.k257.embedded> ( <binding.k257.embedded> )",
+    "<binding.k2049.embedded> ( <binding.k2049.embedded> )"
+   ],
+   [
+    "Embedded in bath, inner \\ 0,1,2,3\\",
+    "<binding.k3.embedded_inner>",
+    "<binding.k257.embedded_inner>",
+    "<binding.k2049.embedded_inner>"
+   ],
+   [
+    "Standalone three accounts, \\ 0,1,2\\",
+    "<binding.k3.three_accounts> ( <binding.k3.three_accounts> )",
+    "<binding.k257.three_accounts> ( <binding.k257.three_accounts> )",
+    "<binding.k2049.three_accounts> ( <binding.k2049.three_accounts> )"
+   ]
+  ],
+  "tab:whole": [
+   [
+    "Finite universe U and history",
+    "\\phi(U,h)",
+    "Unified whole?",
+    "Remarks"
+   ],
+   [
+    "Six accounts, joined by 0\\leftrightarrow 3 bridge",
+    "<whole.joined> ( <whole.joined> )",
+    "yes",
+    "1 and 5 never directly meet ( <whole.pairs_that_never_meet> )"
+   ],
+   [
+    "Six accounts, bridge replaced by self-exchanges",
+    "<whole.parted>",
+    "no",
+    "Each island stays <whole.island> ; <whole.ends_when_parted> ends"
+   ],
+   [
+    "Seven accounts (one silent seventh account)",
+    "<whole.one_silent_account>",
+    "no",
+    "Single silent account cuts the whole"
+   ],
+   [
+    "Empty history on six accounts",
+    "<whole.no_exchange>",
+    "no",
+    "Zero exchanges"
+   ]
+  ],
+  "tab:continuity": [
+   [
+    "History",
+    "\\abs B_ post",
+    "\\phi",
+    "Ends",
+    "Hand",
+    "Min ( C3 )",
+    "End ( C2 )",
+    "Met",
+    "C4"
+   ],
+   [
+    "Witness ( m=16 )",
+    "<continuity.table.witness.accounts_beyond>",
+    "<continuity.table.witness.phi>",
+    "<continuity.table.witness.new_ends>",
+    "<continuity.table.witness.handed_over>",
+    "<continuity.table.witness.least_there>",
+    "<continuity.table.witness.there_at_the_end>",
+    "<continuity.table.witness.met_in_scored_rounds>",
+    "<continuity.table.witness.takes_part>"
+   ],
+   [
+    "Dead wire ( m=16 )",
+    "<continuity.table.dead_wire.accounts_beyond>",
+    "<continuity.table.dead_wire.phi>",
+    "<continuity.table.dead_wire.new_ends>",
+    "<continuity.table.dead_wire.handed_over>",
+    "<continuity.table.dead_wire.least_there>",
+    "<continuity.table.dead_wire.there_at_the_end>",
+    "<continuity.table.dead_wire.met_in_scored_rounds>",
+    "<continuity.table.dead_wire.takes_part>"
+   ],
+   [
+    "Parked outside ( m=16 )",
+    "<continuity.table.parked_outside.accounts_beyond>",
+    "<continuity.table.parked_outside.phi>",
+    "<continuity.table.parked_outside.new_ends>",
+    "<continuity.table.parked_outside.handed_over>",
+    "<continuity.table.parked_outside.least_there>",
+    "<continuity.table.parked_outside.there_at_the_end>",
+    "<continuity.table.parked_outside.met_in_scored_rounds>",
+    "<continuity.table.parked_outside.takes_part>"
+   ],
+   [
+    "Parked inside ( m=16 )",
+    "<continuity.table.parked_inside.accounts_beyond>",
+    "<continuity.table.parked_inside.phi>",
+    "<continuity.table.parked_inside.new_ends>",
+    "<continuity.table.parked_inside.handed_over>",
+    "<continuity.table.parked_inside.least_there>",
+    "<continuity.table.parked_inside.there_at_the_end>",
+    "<continuity.table.parked_inside.met_in_scored_rounds>",
+    "<continuity.table.parked_inside.takes_part>"
+   ],
+   [
+    "Fetched back first ( m=16 )",
+    "<continuity.table.fetched_back_first.accounts_beyond>",
+    "<continuity.table.fetched_back_first.phi>",
+    "<continuity.table.fetched_back_first.new_ends>",
+    "<continuity.table.fetched_back_first.handed_over>",
+    "<continuity.table.fetched_back_first.least_there>",
+    "<continuity.table.fetched_back_first.there_at_the_end>",
+    "<continuity.table.fetched_back_first.met_in_scored_rounds>",
+    "<continuity.table.fetched_back_first.takes_part>"
+   ],
+   [
+    "Sent off at end ( m=16 )",
+    "<continuity.table.sent_off_at_the_end.accounts_beyond>",
+    "<continuity.table.sent_off_at_the_end.phi>",
+    "<continuity.table.sent_off_at_the_end.new_ends>",
+    "<continuity.table.sent_off_at_the_end.handed_over>",
+    "<continuity.table.sent_off_at_the_end.least_there>",
+    "<continuity.table.sent_off_at_the_end.there_at_the_end>",
+    "<continuity.table.sent_off_at_the_end.met_in_scored_rounds>",
+    "<continuity.table.sent_off_at_the_end.takes_part>"
+   ],
+   [
+    "Swap, empty ( C1 false)",
+    "<continuity.c1_false_controls.swap_empty.accounts_beyond>",
+    "<continuity.c1_false_controls.swap_empty.phi>",
+    "<continuity.c1_false_controls.swap_empty.new_ends>",
+    "<continuity.c1_false_controls.swap_empty.handed_over>",
+    "<continuity.c1_false_controls.swap_empty.least_there>",
+    "<continuity.c1_false_controls.swap_empty.there_at_the_end>",
+    "<continuity.c1_false_controls.swap_empty.met_in_scored_rounds>",
+    "<continuity.c1_false_controls.swap_empty.takes_part>"
+   ],
+   [
+    "Dead wire, empty ( C1 false)",
+    "<continuity.c1_false_controls.dead_wire_empty.accounts_beyond>",
+    "<continuity.c1_false_controls.dead_wire_empty.phi>",
+    "<continuity.c1_false_controls.dead_wire_empty.new_ends>",
+    "<continuity.c1_false_controls.dead_wire_empty.handed_over>",
+    "<continuity.c1_false_controls.dead_wire_empty.least_there>",
+    "<continuity.c1_false_controls.dead_wire_empty.there_at_the_end>",
+    "<continuity.c1_false_controls.dead_wire_empty.met_in_scored_rounds>",
+    "<continuity.c1_false_controls.dead_wire_empty.takes_part>"
+   ],
+   [
+    "Swap, double park ( C1 false)",
+    "<continuity.c1_false_controls.double_park.accounts_beyond>",
+    "<continuity.c1_false_controls.double_park.phi>",
+    "<continuity.c1_false_controls.double_park.new_ends>",
+    "<continuity.c1_false_controls.double_park.handed_over>",
+    "<continuity.c1_false_controls.double_park.least_there>",
+    "<continuity.c1_false_controls.double_park.there_at_the_end>",
+    "<continuity.c1_false_controls.double_park.met_in_scored_rounds>",
+    "<continuity.c1_false_controls.double_park.takes_part>"
+   ],
+   [
+    "Witness ( m=<binding.k257.rounds> )",
+    "<continuity.table.witness.accounts_beyond>",
+    "<continuity.k257.witness.phi>",
+    "<continuity.k257.witness.new_ends>",
+    "<continuity.k257.witness.handed_over>",
+    "<continuity.k257.witness.least_there>",
+    "<continuity.k257.witness.there_at_the_end>",
+    "<continuity.k257.witness.met_in_scored_rounds>",
+    "<continuity.k257.witness.takes_part>"
+   ],
+   [
+    "Dead wire ( m=<binding.k257.rounds> )",
+    "<continuity.table.dead_wire.accounts_beyond>",
+    "<continuity.k257.dead_wire.phi>",
+    "<continuity.k257.dead_wire.new_ends>",
+    "<continuity.k257.dead_wire.handed_over>",
+    "<continuity.k257.dead_wire.least_there>",
+    "<continuity.k257.dead_wire.there_at_the_end>",
+    "<continuity.k257.dead_wire.met_in_scored_rounds>",
+    "<continuity.k257.dead_wire.takes_part>"
+   ]
+  ],
+  "tab:implications": [
+   [
+    "From",
+    "To",
+    "Follows?",
+    "Proof or separating history ( tab:continuity )"
+   ],
+   [
+    "C4 (active work)",
+    "C1 ( \\phi>\\theta )",
+    "yes",
+    "Every cut has a spanning key with W>\\theta"
+   ],
+   [
+    "C3 (never away)",
+    "C2 (back at end)",
+    "yes",
+    "Terminal prefix retention plus inverse unitary"
+   ],
+   [
+    "C1 ( \\phi>\\theta )",
+    "C2 (back at end)",
+    "no",
+    "Dead wire ( \\phi=<continuity.table.dead_wire.phi> , end norm <continuity.table.dead_wire.there_at_the_end> )"
+   ],
+   [
+    "C1 ( \\phi>\\theta )",
+    "C3 (never away)",
+    "no",
+    "Dead wire ( \\phi=<continuity.table.dead_wire.phi> , min norm <continuity.table.dead_wire.least_there> )"
+   ],
+   [
+    "C1 ( \\phi>\\theta )",
+    "C4 (active work)",
+    "no",
+    "Dead wire ( \\phi=<continuity.table.dead_wire.phi> , handed over <continuity.table.dead_wire.handed_over> )"
+   ],
+   [
+    "C2 (back at end)",
+    "C1 ( \\phi>\\theta )",
+    "no",
+    "Swap, empty ( \\phi=<continuity.c1_false_controls.swap_empty.phi> , end norm <continuity.c1_false_controls.swap_empty.there_at_the_end> )"
+   ],
+   [
+    "C2 (back at end)",
+    "C3 (never away)",
+    "no",
+    "Parked outside ( \\phi=<continuity.table.parked_outside.phi> , min norm <continuity.table.parked_outside.least_there> )"
+   ],
+   [
+    "C2 (back at end)",
+    "C4 (active work)",
+    "no",
+    "Parked outside ( \\phi=<continuity.table.parked_outside.phi> , probes idle)"
+   ],
+   [
+    "C3 (never away)",
+    "C1 ( \\phi>\\theta )",
+    "no",
+    "Swap, empty ( \\phi=<continuity.c1_false_controls.swap_empty.phi> , min norm <continuity.c1_false_controls.swap_empty.least_there> )"
+   ],
+   [
+    "C3 (never away)",
+    "C4 (active work)",
+    "no",
+    "Parked inside ( \\phi=<continuity.table.parked_inside.phi> , all probes idle)"
+   ],
+   [
+    "C4 (active work)",
+    "C2 (back at end)",
+    "no",
+    "Sent off at end ( \\phi=<continuity.table.sent_off_at_the_end.phi> , end norm <continuity.table.sent_off_at_the_end.there_at_the_end> )"
+   ],
+   [
+    "C4 (active work)",
+    "C3 (never away)",
+    "no",
+    "Fetched back first ( \\phi=<continuity.table.fetched_back_first.phi> , min norm <continuity.table.fetched_back_first.least_there> )"
+   ]
+  ]
+ },
+ "table_captions": {
+  "tab:words": "Words of this paper beside the usual ones. Provenance: reading an account as a system with two states, an event as a unitary exchange, and an aperture as a set of accounts is [Assumed]. That a person's point of view is such a set is not used in any theorem.",
+  "tab:sides": "The share of a thing with two sides when the aperture tells them apart ($V_A=0$) and outside contact only leaves marks. The last column is \\cref{eq:even}, which holds only for even sides ($p=1/2$); at $p=<aperture.uneven.points.p_9_10_V_9_10.p>$ and $V=<aperture.uneven.points.p_9_10_V_9_10.V>$ the even formula understates the share by $<aperture.uneven.even_formula_misses_by>$. Provenance: $p$ and $V$ [Model input / derived bound], the remaining columns [Calculated].",
+  "tab:ten": "Worked trajectory of the ten-exchange history at $V=1/\\sqrt2\\approx<aperture.history.V>$ and $t=36^\\circ$ ($\\sin^2 t=<aperture.history.sin2_t>$, $\\cos^2 t=<aperture.history.cos2_t>$). For steps $0$--$2$, $S(R)=0$ and the share is undefined. Formulas \\eqref{eq:ten-share}--\\eqref{eq:ten-sig} match direct joint-state simulation across $<aperture.dial.cases>$ pairs $(V,\\sin^2 t)$ to $<aperture.dial.agrees.bound>$. Provenance: step count, case count, $V$, $t$, and $\\sin^2 t$ [Model input / derived bound]; $\\cos^2 t$, shares, outside shares, and signatures [Calculated].",
+  "tab:carrier": "Carrier cost of widening an aperture by a carrier $C$ of effective Hilbert-space dimension $d$ (for the two-rail outsider of \\cref{sec:ten}, $d=2$ is the occupied one-unit code dimension), illustrating \\cref{eq:carrier}. Provenance: $d$ and $\\log_2 d$ [Model input / derived bound]; gains, $S(R)$, and costs [Calculated].",
+  "tab:rivals": "Six rival formulas tested against exact joint states at $V=1/\\sqrt2$ ($p=1/2$, $V_A=0$). Provenance: all columns [Calculated].",
+  "tab:decoys": "Matched-count separation across six eight-account histories of identical length $12m$ and identical per-account end counts ($<binding.k3.exchanges>$, $<binding.k257.exchanges>$, and $<binding.k2049.exchanges>$ exchanges at $k=3$, $k=<whole.k>$, and $k=2^{11}+1$), plus comparison rows for the nine-account embedded history ($16m$ exchanges) and standalone three-account web ($4m$ exchanges). Threshold $\\theta=<binding.theta>$. Provenance: horizon settings $k,m$ and $\\theta$ [Model input / derived bound]; all $\\phi$ values [Calculated].",
+  "tab:whole": "Whole-universe classification on finite webs at $k=<whole.k>$ ($m=<binding.k257.rounds>$ rounds) and threshold $\\theta=<binding.theta>$. In the joined six-account web, accounts $1$ and $5$ never directly meet ($<whole.pairs_that_never_meet>$ exchanges between them), yet the whole clears $\\theta$. Provenance: horizon $k$ and $\\theta$ [Model input / derived bound]; perspective rule [Postulate]; all $\\phi$ values and end counts [Calculated].",
+  "tab:continuity": "Six active post-cessation histories at horizon $m=16$ rounds ($\\theta=<binding.theta>$), three $\\mathbf{C1}$-false controls ($\\phi=0$) completing all nine valid truth assignments, and the long-horizon witness and dead-wire checks at $m=<binding.k257.rounds>$ ($k=<whole.k>$). Extrema are over unit-norm inputs ($\\norm{\\delta}=1$) supported on $B_{\\mathrm{loc}}$: Hand is the minimum handed-over squared norm; Min (\\textbf{C3}) is the minimum retained squared norm across all prefixes; End (\\textbf{C2}) is the minimum terminal squared norm (so $0$ in \\emph{sent off at end} indicates that at least one input leaves $B_{\\mathrm{post}}$); Met is the maximum squared norm met by any scored exchange (a diagnostic that cannot by itself certify \\textbf{C4}). Provenance: $\\abs{B_{\\mathrm{post}}}$, $m$, and $\\theta$ [Model input / derived bound]; all scores, ends, norms, and \\textbf{C4} verdicts [Calculated].",
+  "tab:implications": "All twelve ordered pairwise implications among the four continuity criteria (\\textbf{C1}--\\textbf{C4}) across the general domain ($\\theta\\geq 0$, nonempty $B_{\\mathrm{loc}}$, $\\abs{B_{\\mathrm{post}}}\\geq 2$). Exactly two implications hold universally ($\\mathbf{C4}\\Rightarrow\\mathbf{C1}$ and $\\mathbf{C3}\\Rightarrow\\mathbf{C2}$); the remaining ten are refuted by the nine realized rows of \\cref{tab:continuity} at $\\theta=<binding.theta>$. Provenance: $\\theta$ [Model input / derived bound]; all verdicts and counterexample scores [Calculated]."
+ },
+ "table_column_tags": {
+  "tab:sides": [
+   [
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ]
+  ],
+  "tab:ten": [
+   [],
+   [
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ]
+  ],
+  "tab:carrier": [
+   [],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Model input / derived bound]"
+   ]
+  ],
+  "tab:rivals": [
+   [],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ]
+  ],
+  "tab:decoys": [
+   [],
+   [
+    "[Calculated]",
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Calculated]",
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Calculated]",
+    "[Model input / derived bound]"
+   ]
+  ],
+  "tab:whole": [
+   [],
+   [
+    "[Calculated]"
+   ],
+   [],
+   [
+    "[Calculated]"
+   ]
+  ],
+  "tab:continuity": [
+   [
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Model input / derived bound]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ],
+   [
+    "[Calculated]"
+   ]
+  ],
+  "tab:implications": [
+   [],
+   [],
+   [],
+   [
+    "[Calculated]"
+   ]
+  ]
+ },
+ "key_tags": {
+  "aperture.carrier.cases.four_state_pair.cost_bits": "[Calculated]",
+  "aperture.carrier.cases.four_state_pair.gain": "[Calculated]",
+  "aperture.carrier.cases.four_state_pair.limit_bits": "[Model input / derived bound]",
+  "aperture.carrier.cases.four_state_pair.size_of_thing_bits": "[Calculated]",
+  "aperture.carrier.cases.outsider_taken_in.cost_bits": "[Calculated]",
+  "aperture.carrier.cases.outsider_taken_in.gain": "[Calculated]",
+  "aperture.carrier.cases.outsider_taken_in.limit_bits": "[Model input / derived bound]",
+  "aperture.carrier.cases.outsider_taken_in.size_of_thing_bits": "[Calculated]",
+  "aperture.carrier.cases.pair_taken_in.cost_bits": "[Calculated]",
+  "aperture.carrier.cases.pair_taken_in.gain": "[Calculated]",
+  "aperture.carrier.cases.pair_taken_in.limit_bits": "[Model input / derived bound]",
+  "aperture.carrier.cases.pair_taken_in.size_of_thing_bits": "[Calculated]",
+  "aperture.carrier.cases.second_copy.cost_bits": "[Calculated]",
+  "aperture.carrier.cases.second_copy.gain": "[Calculated]",
+  "aperture.carrier.cases.second_copy.limit_bits": "[Model input / derived bound]",
+  "aperture.carrier.cases.second_copy.size_of_thing_bits": "[Calculated]",
+  "aperture.carrier.tested": "[Model input / derived bound]",
+  "aperture.dial.agrees.bound": "[Model input / derived bound]",
+  "aperture.dial.bell_pair_counterexample.affine_prediction": "[Calculated]",
+  "aperture.dial.bell_pair_counterexample.gap": "[Calculated]",
+  "aperture.dial.bell_pair_counterexample.optimal_chsh": "[Calculated]",
+  "aperture.dial.bell_pair_counterexample.share": "[Calculated]",
+  "aperture.dial.bell_pair_counterexample.sin2_t": "[Model input / derived bound]",
+  "aperture.dial.cases": "[Model input / derived bound]",
+  "aperture.dial.full_receivers.bound": "[Model input / derived bound]",
+  "aperture.dial.points.full.outside": "[Calculated]",
+  "aperture.dial.points.full.share": "[Calculated]",
+  "aperture.dial.points.full.signature": "[Calculated]",
+  "aperture.dial.points.full.sin2_t": "[Model input / derived bound]",
+  "aperture.dial.points.t_45.outside": "[Calculated]",
+  "aperture.dial.points.t_45.share": "[Calculated]",
+  "aperture.dial.points.t_45.signature": "[Calculated]",
+  "aperture.dial.points.t_45.sin2_t": "[Model input / derived bound]",
+  "aperture.double_entry.agrees.bound": "[Model input / derived bound]",
+  "aperture.double_entry.purification_rank15.rank_A": "[Calculated]",
+  "aperture.double_entry.purification_rank15.rank_O": "[Calculated]",
+  "aperture.double_entry.purification_rank15.rank_R": "[Calculated]",
+  "aperture.double_entry.purification_rank15.share_A": "[Calculated]",
+  "aperture.double_entry.sum": "[Calculated]",
+  "aperture.game.after_ten": "[Calculated]",
+  "aperture.game.classical_limit": "[Calculated]",
+  "aperture.game.largest": "[Calculated]",
+  "aperture.game.most": "[Calculated]",
+  "aperture.game.shared_past": "[Calculated]",
+  "aperture.history.V": "[Model input / derived bound]",
+  "aperture.history.after_0.signature": "[Calculated]",
+  "aperture.history.after_10.outside": "[Calculated]",
+  "aperture.history.after_10.share": "[Calculated]",
+  "aperture.history.after_10.signature": "[Calculated]",
+  "aperture.history.after_5.outside": "[Calculated]",
+  "aperture.history.after_5.share": "[Calculated]",
+  "aperture.history.after_5.signature": "[Calculated]",
+  "aperture.history.after_8.outside": "[Calculated]",
+  "aperture.history.after_8.share": "[Calculated]",
+  "aperture.history.after_8.signature": "[Calculated]",
+  "aperture.history.cos2_t": "[Calculated]",
+  "aperture.history.sin2_t": "[Model input / derived bound]",
+  "aperture.rivals.larger_chance.gives": "[Calculated]",
+  "aperture.rivals.larger_chance.instead_of": "[Calculated]",
+  "aperture.rivals.larger_chance.misses_by": "[Calculated]",
+  "aperture.rivals.likeness.gives": "[Calculated]",
+  "aperture.rivals.likeness.instead_of": "[Calculated]",
+  "aperture.rivals.likeness.misses_by": "[Calculated]",
+  "aperture.rivals.natural_logarithm.gives": "[Calculated]",
+  "aperture.rivals.natural_logarithm.instead_of": "[Calculated]",
+  "aperture.rivals.natural_logarithm.misses_by": "[Calculated]",
+  "aperture.rivals.other_line.gives": "[Calculated]",
+  "aperture.rivals.other_line.instead_of": "[Calculated]",
+  "aperture.rivals.other_line.misses_by": "[Calculated]",
+  "aperture.rivals.square.gives": "[Calculated]",
+  "aperture.rivals.square.instead_of": "[Calculated]",
+  "aperture.rivals.square.misses_by": "[Calculated]",
+  "aperture.rivals.straight_line.gives": "[Calculated]",
+  "aperture.rivals.straight_line.instead_of": "[Calculated]",
+  "aperture.rivals.straight_line.misses_by": "[Calculated]",
+  "aperture.silence.contrast.coin_flip": "[Calculated]",
+  "aperture.silence.contrast.earlier_act_chance": "[Calculated]",
+  "aperture.silence.contrast.earlier_act_signal": "[Calculated]",
+  "aperture.silence.contrast.unit_found": "[Calculated]",
+  "aperture.silence.far_side.agrees.bound": "[Model input / derived bound]",
+  "aperture.silence.far_side.cases": "[Model input / derived bound]",
+  "aperture.silence.far_side.signal": "[Calculated]",
+  "aperture.silence.later_act.agrees.bound": "[Model input / derived bound]",
+  "aperture.silence.later_act.cases": "[Model input / derived bound]",
+  "aperture.silence.later_act.signal": "[Calculated]",
+  "aperture.uneven.even_formula_misses_by": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_0.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_1_2_V_0.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_0.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_0.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_1_2_V_0.share": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_1_2.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_1_2_V_1_2.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_1_2.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_1_2.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_1_2_V_1_2.share": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_9_10.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_1_2_V_9_10.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_9_10.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_1_2_V_9_10.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_1_2_V_9_10.share": "[Calculated]",
+  "aperture.uneven.points.p_7_10_V_1_2.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_7_10_V_1_2.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_7_10_V_1_2.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_7_10_V_1_2.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_7_10_V_1_2.share": "[Calculated]",
+  "aperture.uneven.points.p_7_10_V_9_10.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_7_10_V_9_10.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_7_10_V_9_10.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_7_10_V_9_10.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_7_10_V_9_10.share": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_1.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_99_100_V_1.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_1.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_1.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_99_100_V_1.share": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_1_2.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_99_100_V_1_2.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_1_2.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_1_2.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_99_100_V_1_2.share": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_9_10.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_99_100_V_9_10.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_9_10.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_99_100_V_9_10.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_99_100_V_9_10.share": "[Calculated]",
+  "aperture.uneven.points.p_9_10_V_1_2.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_9_10_V_1_2.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_9_10_V_1_2.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_9_10_V_1_2.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_9_10_V_1_2.share": "[Calculated]",
+  "aperture.uneven.points.p_9_10_V_9_10.V": "[Model input / derived bound]",
+  "aperture.uneven.points.p_9_10_V_9_10.even_formula": "[Calculated]",
+  "aperture.uneven.points.p_9_10_V_9_10.larger_weight": "[Calculated]",
+  "aperture.uneven.points.p_9_10_V_9_10.p": "[Model input / derived bound]",
+  "aperture.uneven.points.p_9_10_V_9_10.share": "[Calculated]",
+  "binding.closed_form.limit_embedded": "[Calculated]",
+  "binding.closed_form.limit_reference": "[Calculated]",
+  "binding.closed_form.limit_three_accounts": "[Calculated]",
+  "binding.k2049.embedded": "[Calculated]",
+  "binding.k2049.embedded_inner": "[Calculated]",
+  "binding.k2049.exchanges": "[Model input / derived bound]",
+  "binding.k2049.feed_forward": "[Calculated]",
+  "binding.k2049.lockstep": "[Calculated]",
+  "binding.k2049.one_way": "[Calculated]",
+  "binding.k2049.outside_drive": "[Calculated]",
+  "binding.k2049.reference": "[Calculated]",
+  "binding.k2049.rounds": "[Model input / derived bound]",
+  "binding.k2049.split_left": "[Calculated]",
+  "binding.k2049.split_whole": "[Calculated]",
+  "binding.k2049.three_accounts": "[Calculated]",
+  "binding.k257.embedded": "[Calculated]",
+  "binding.k257.embedded_inner": "[Calculated]",
+  "binding.k257.exchanges": "[Model input / derived bound]",
+  "binding.k257.feed_forward": "[Calculated]",
+  "binding.k257.lockstep": "[Calculated]",
+  "binding.k257.one_way": "[Calculated]",
+  "binding.k257.outside_drive": "[Calculated]",
+  "binding.k257.reference": "[Calculated]",
+  "binding.k257.rounds": "[Model input / derived bound]",
+  "binding.k257.split_left": "[Calculated]",
+  "binding.k257.split_whole": "[Calculated]",
+  "binding.k257.three_accounts": "[Calculated]",
+  "binding.k3.embedded": "[Calculated]",
+  "binding.k3.embedded_inner": "[Calculated]",
+  "binding.k3.exchanges": "[Model input / derived bound]",
+  "binding.k3.feed_forward": "[Calculated]",
+  "binding.k3.lockstep": "[Calculated]",
+  "binding.k3.one_way": "[Calculated]",
+  "binding.k3.outside_drive": "[Calculated]",
+  "binding.k3.reference": "[Calculated]",
+  "binding.k3.rounds": "[Model input / derived bound]",
+  "binding.k3.split_left": "[Calculated]",
+  "binding.k3.split_whole": "[Calculated]",
+  "binding.k3.three_accounts": "[Calculated]",
+  "binding.ladder.k2049.inner": "[Calculated]",
+  "binding.ladder.k2049.outer": "[Calculated]",
+  "binding.ladder.k257.inner": "[Calculated]",
+  "binding.ladder.k257.outer": "[Calculated]",
+  "binding.ladder.overlap.broken": "[Calculated]",
+  "binding.ladder.overlap.pairs": "[Model input / derived bound]",
+  "binding.ladder.sets_above": "[Calculated]",
+  "binding.ladder.sets_tested": "[Model input / derived bound]",
+  "binding.limitations.alt_lockstep_3_phi": "[Calculated]",
+  "binding.limitations.alt_lockstep_8_k2049_phi": "[Calculated]",
+  "binding.limitations.alt_lockstep_8_m1048_phi": "[Calculated]",
+  "binding.limitations.alt_lockstep_8_two_order_m1032_phi": "[Calculated]",
+  "binding.limitations.alt_lockstep_8_two_order_m8200_phi": "[Calculated]",
+  "binding.limitations.aperiodic_irrational_rotation_4074_phi": "[Calculated]",
+  "binding.limitations.aperiodic_irrational_rotation_4105_phi": "[Calculated]",
+  "binding.limitations.aperiodic_square_defect_k2049_within": "[Calculated]",
+  "binding.limitations.aperiodic_square_defect_k257_within": "[Calculated]",
+  "binding.limitations.fixed_order_common_sign_8_ends": "[Calculated]",
+  "binding.limitations.fixed_order_common_sign_8_phi": "[Calculated]",
+  "binding.limitations.nonuniform_degree6_neighbors_of_0": "[Calculated]",
+  "binding.limitations.nonuniform_degree6_phi": "[Calculated]",
+  "binding.limitations.seven_spoke_period3_m27_phi": "[Calculated]",
+  "binding.limitations.single_self_loop_fragility_after_phi": "[Calculated]",
+  "binding.limitations.single_self_loop_fragility_before_phi": "[Calculated]",
+  "binding.limitations.single_self_loop_fragility_ev_diff": "[Calculated]",
+  "binding.limitations.six_spoke_period3_m15_phi": "[Calculated]",
+  "binding.obstructions.lift.minus": "[Calculated]",
+  "binding.obstructions.lift.plus": "[Calculated]",
+  "binding.obstructions.lift.tau": "[Calculated]",
+  "binding.obstructions.merging.accounts_apart": "[Model input / derived bound]",
+  "binding.obstructions.merging.all_apart": "[Calculated]",
+  "binding.obstructions.merging.merged_back": "[Calculated]",
+  "binding.obstructions.merging.merged_into_one": "[Calculated]",
+  "binding.obstructions.merging.three_accounts": "[Calculated]",
+  "binding.obstructions.orientation.after": "[Calculated]",
+  "binding.obstructions.orientation.before": "[Calculated]",
+  "binding.obstructions.orientation.difference_of_evolution": "[Calculated]",
+  "binding.obstructions.orientation.exchanges": "[Model input / derived bound]",
+  "binding.passes_across.outside_drive": "[Calculated]",
+  "binding.passes_across.reference": "[Calculated]",
+  "binding.passes_across.split": "[Calculated]",
+  "binding.theta": "[Model input / derived bound]",
+  "binding.unchanged.account_phases.bound": "[Model input / derived bound]",
+  "binding.unchanged.common_factor.bound": "[Model input / derived bound]",
+  "binding.unchanged.names.bound": "[Model input / derived bound]",
+  "binding.unchanged.order.bound": "[Model input / derived bound]",
+  "binding.unchanged.trades": "[Calculated]",
+  "binding.unchanged.u2_transfer_frame.bound": "[Model input / derived bound]",
+  "continuity.c1_false_controls.dead_wire_empty.accounts_beyond": "[Model input / derived bound]",
+  "continuity.c1_false_controls.dead_wire_empty.handed_over": "[Calculated]",
+  "continuity.c1_false_controls.dead_wire_empty.least_there": "[Calculated]",
+  "continuity.c1_false_controls.dead_wire_empty.met_in_scored_rounds": "[Calculated]",
+  "continuity.c1_false_controls.dead_wire_empty.new_ends": "[Calculated]",
+  "continuity.c1_false_controls.dead_wire_empty.phi": "[Calculated]",
+  "continuity.c1_false_controls.dead_wire_empty.takes_part": "[Calculated]",
+  "continuity.c1_false_controls.dead_wire_empty.there_at_the_end": "[Calculated]",
+  "continuity.c1_false_controls.double_park.accounts_beyond": "[Model input / derived bound]",
+  "continuity.c1_false_controls.double_park.handed_over": "[Calculated]",
+  "continuity.c1_false_controls.double_park.least_there": "[Calculated]",
+  "continuity.c1_false_controls.double_park.met_in_scored_rounds": "[Calculated]",
+  "continuity.c1_false_controls.double_park.new_ends": "[Calculated]",
+  "continuity.c1_false_controls.double_park.phi": "[Calculated]",
+  "continuity.c1_false_controls.double_park.takes_part": "[Calculated]",
+  "continuity.c1_false_controls.double_park.there_at_the_end": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.accounts_beyond": "[Model input / derived bound]",
+  "continuity.c1_false_controls.swap_empty.handed_over": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.least_there": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.met_in_scored_rounds": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.new_ends": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.phi": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.takes_part": "[Calculated]",
+  "continuity.c1_false_controls.swap_empty.there_at_the_end": "[Calculated]",
+  "continuity.degeneracies.inactive_side.new_ends": "[Calculated]",
+  "continuity.degeneracies.inactive_side.phi": "[Calculated]",
+  "continuity.degeneracies.inactive_side.takes_part": "[Calculated]",
+  "continuity.degeneracies.self_loop_after.new_ends": "[Calculated]",
+  "continuity.degeneracies.self_loop_after.phi": "[Calculated]",
+  "continuity.degeneracies.self_loop_after.takes_part": "[Calculated]",
+  "continuity.degeneracies.self_loop_before.new_ends": "[Calculated]",
+  "continuity.degeneracies.self_loop_before.phi": "[Calculated]",
+  "continuity.degeneracies.self_loop_before.takes_part": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_4_5.idle_leaf5": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_4_5.length": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_4_5.weight": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_5_6.idle_leaf5": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_5_6.length": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_5_6.weight": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_6_4.idle_leaf5": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_6_4.length": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.after.k_6_4.weight": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_4_5.idle_leaf5": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_4_5.length": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_4_5.weight": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_5_6.idle_leaf5": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_5_6.length": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_5_6.weight": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_6_4.idle_leaf5": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_6_4.length": "[Calculated]",
+  "continuity.degeneracies.self_loop_streams.before.k_6_4.weight": "[Calculated]",
+  "continuity.k257.dead_wire.handed_over": "[Calculated]",
+  "continuity.k257.dead_wire.least_there": "[Calculated]",
+  "continuity.k257.dead_wire.met_in_scored_rounds": "[Calculated]",
+  "continuity.k257.dead_wire.new_ends": "[Calculated]",
+  "continuity.k257.dead_wire.phi": "[Calculated]",
+  "continuity.k257.dead_wire.takes_part": "[Calculated]",
+  "continuity.k257.dead_wire.there_at_the_end": "[Calculated]",
+  "continuity.k257.witness.handed_over": "[Calculated]",
+  "continuity.k257.witness.least_there": "[Calculated]",
+  "continuity.k257.witness.met_in_scored_rounds": "[Calculated]",
+  "continuity.k257.witness.new_ends": "[Calculated]",
+  "continuity.k257.witness.phi": "[Calculated]",
+  "continuity.k257.witness.takes_part": "[Calculated]",
+  "continuity.k257.witness.there_at_the_end": "[Calculated]",
+  "continuity.table.dead_wire.accounts_beyond": "[Model input / derived bound]",
+  "continuity.table.dead_wire.handed_over": "[Calculated]",
+  "continuity.table.dead_wire.least_there": "[Calculated]",
+  "continuity.table.dead_wire.met_in_scored_rounds": "[Calculated]",
+  "continuity.table.dead_wire.new_ends": "[Calculated]",
+  "continuity.table.dead_wire.phi": "[Calculated]",
+  "continuity.table.dead_wire.takes_part": "[Calculated]",
+  "continuity.table.dead_wire.there_at_the_end": "[Calculated]",
+  "continuity.table.fetched_back_first.accounts_beyond": "[Model input / derived bound]",
+  "continuity.table.fetched_back_first.handed_over": "[Calculated]",
+  "continuity.table.fetched_back_first.least_there": "[Calculated]",
+  "continuity.table.fetched_back_first.met_in_scored_rounds": "[Calculated]",
+  "continuity.table.fetched_back_first.new_ends": "[Calculated]",
+  "continuity.table.fetched_back_first.phi": "[Calculated]",
+  "continuity.table.fetched_back_first.takes_part": "[Calculated]",
+  "continuity.table.fetched_back_first.there_at_the_end": "[Calculated]",
+  "continuity.table.parked_inside.accounts_beyond": "[Model input / derived bound]",
+  "continuity.table.parked_inside.handed_over": "[Calculated]",
+  "continuity.table.parked_inside.least_there": "[Calculated]",
+  "continuity.table.parked_inside.met_in_scored_rounds": "[Calculated]",
+  "continuity.table.parked_inside.new_ends": "[Calculated]",
+  "continuity.table.parked_inside.phi": "[Calculated]",
+  "continuity.table.parked_inside.takes_part": "[Calculated]",
+  "continuity.table.parked_inside.there_at_the_end": "[Calculated]",
+  "continuity.table.parked_outside.accounts_beyond": "[Model input / derived bound]",
+  "continuity.table.parked_outside.handed_over": "[Calculated]",
+  "continuity.table.parked_outside.least_there": "[Calculated]",
+  "continuity.table.parked_outside.met_in_scored_rounds": "[Calculated]",
+  "continuity.table.parked_outside.new_ends": "[Calculated]",
+  "continuity.table.parked_outside.phi": "[Calculated]",
+  "continuity.table.parked_outside.takes_part": "[Calculated]",
+  "continuity.table.parked_outside.there_at_the_end": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.accounts_beyond": "[Model input / derived bound]",
+  "continuity.table.sent_off_at_the_end.handed_over": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.least_there": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.met_in_scored_rounds": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.new_ends": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.phi": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.takes_part": "[Calculated]",
+  "continuity.table.sent_off_at_the_end.there_at_the_end": "[Calculated]",
+  "continuity.table.witness.accounts_beyond": "[Model input / derived bound]",
+  "continuity.table.witness.handed_over": "[Calculated]",
+  "continuity.table.witness.least_there": "[Calculated]",
+  "continuity.table.witness.met_in_scored_rounds": "[Calculated]",
+  "continuity.table.witness.new_ends": "[Calculated]",
+  "continuity.table.witness.phi": "[Calculated]",
+  "continuity.table.witness.takes_part": "[Calculated]",
+  "continuity.table.witness.there_at_the_end": "[Calculated]",
+  "continuity.too_little.nothing_happens.new_ends": "[Calculated]",
+  "continuity.too_little.nothing_happens.phi": "[Calculated]",
+  "continuity.too_little.one_account.new_ends": "[Calculated]",
+  "continuity.too_little.one_account.phi": "[Calculated]",
+  "continuity.too_little.one_way_out.new_ends": "[Calculated]",
+  "continuity.too_little.only_with_others.new_ends": "[Calculated]",
+  "continuity.too_little.only_with_others.phi": "[Calculated]",
+  "continuity.too_little.with_themselves.new_ends": "[Calculated]",
+  "meta.tests.failed": "[Calculated]",
+  "meta.tests.passed": "[Calculated]",
+  "whole.ends_when_parted": "[Calculated]",
+  "whole.island": "[Calculated]",
+  "whole.joined": "[Calculated]",
+  "whole.k": "[Model input / derived bound]",
+  "whole.no_exchange": "[Calculated]",
+  "whole.one_silent_account": "[Calculated]",
+  "whole.pairs_that_never_meet": "[Calculated]",
+  "whole.parted": "[Calculated]",
+  "whole.two_windows.first": "[Calculated]",
+  "whole.two_windows.second": "[Calculated]",
+  "whole.two_windows.together": "[Calculated]",
+  "whole.rule": "[Postulate]",
+  "binding.ladder.rule": "[Postulate]",
+  "continuity.rule": "[Calculated]"
+ },
+ "formulas": {
+  "eq:intro-double": "\\share A+\\share O=1,0\\leq\\share A\\leq1",
+  "eq:intro-ultrametric": "\\min(\\phi(A,h),\\phi(B,h))\\leq\\phi(A\\cup B,h)",
+  "eq:one": "[\\psi_a;\\psi_b]\\longmapsto U[\\psi_a;\\psi_b]",
+  "eq:rule": "\\ket{0_a0_b}\\mapsto\\ket{0_a0_b},\\begin{aligned}\\ket{1_a0_b}\\mapsto U_{00}\\ket{1_a0_b}+U_{10}\\ket{0_a1_b}\\ket{0_a1_b}\\mapsto U_{01}\\ket{1_a0_b}+U_{11}\\ket{0_a1_b}\\end{aligned},\\ket{1_a1_b}\\mapsto\\ket{1_a1_b}",
+  "after sec:share": "I(R:X)=S(R)+S(X)-S(RX)",
+  "eq:share": "\\share X=\\frac{I(R:X)}{2S(R)}",
+  "eq:double": "\\share A+\\share O=1,0\\leq\\share A\\leq1",
+  "after eq:double": "I(R:A)+I(R:O)=2S(R)+S(A)+S(O)-S(RA)-S(RO)=2S(R)",
+  "after eq:double, 2": "\\ket\\psi=15^{-1/2}\\sum_{i=0}^{2}\\sum_{j=0}^{4}\\ket{i}_R\\ket{5i+j}_A\\ket{j}_O",
+  "eq:sides": "\\ket\\psi=\\sqrt p\\ket0_R\\ket{a_0}_A\\ket{o_0}_O+\\sqrt{1-p}\\ket1_R\\ket{a_1}_A\\ket{o_1}_O,0<p<1",
+  "eq:overlaps": "V_A=\\abs{\\braket{a_0}{a_1}},V_O=\\abs{\\braket{o_0}{o_1}}",
+  "eq:ell": "\\ell(p,V)=\\tfrac12(1+\\sqrt{1-4p(1-p)(1-V^2)})",
+  "eq:general": "\\share A=\\frac12+\\frac{\\Hb(\\ell(p,V_A))-\\Hb(\\ell(p,V_O))}{2\\Hb(\\ell(p,V_AV_O))}",
+  "eq:uneven": "\\share A=1-\\frac{\\Hb(L)}{2\\Hb(p)},L=\\ell(p,V)=\\tfrac12(1+\\sqrt{1-4p(1-p)(1-V^2)})",
+  "eq:even": "\\share A=1-\\tfrac12\\Hb(\\frac{1+V}2)",
+  "eq:chsh": "\\mathcal B=\\langle YM\\rangle+\\langle YM'\\rangle+\\langle Y'M\\rangle-\\langle Y'M'\\rangle",
+  "eq:signature": "2\\sqrt{1+4p(1-p)V^2},\\text{andforevensides}2\\sqrt{1+V^2}",
+  "after eq:signature": "\\mathcal B\\leq2\\cos\\theta\\abs{Tc}+2\\sin\\theta\\abs{Tc'}\\leq2\\sqrt{\\abs{Tc}^2+\\abs{Tc'}^2}\\leq2\\sqrt{\\tau_1^2+\\tau_2^2}",
+  "after eq:signature, 2": "p\\ketbra{00}{00}+(1-p)\\ketbra{11}{11}+\\sqrt{p(1-p)}V(\\ketbra{00}{11}+\\ketbra{11}{00})",
+  "after thm:dial": "U(t)=[\\cos t,-\\sin t;\\sin t,\\cos t]",
+  "eq:dial-share": "\\share{A}(t)=(1-q)\\share{A}(0)+q\\share{AO_{\\mathrm{pair}}}",
+  "eq:dial-score": "F(q)=\\sup_{Y}[(1-q)f_0(Y)+qf_1(Y)]\\leq(1-q)\\sup_Yf_0(Y)+q\\sup_Yf_1(Y)",
+  "after eq:dial-score": "\\ket{\\psi}\\otimes\\ket{00}_{r_0r_1}=\\ket{\\phi_0}_{RA_0O'}\\ket{10}_{o_0o_1}\\ket{00}_{r_0r_1}+\\ket{\\phi_1}_{RA_0O'}\\ket{01}_{o_0o_1}\\ket{00}_{r_0r_1}",
+  "eq:dial-split": "\\ket{\\psi(t)}=\\cos t\\ket{\\Phi_{\\mathrm{out}}}\\ket{00}_{r_0r_1}+\\sin t\\ket{\\Phi_{\\mathrm{in}}}\\ket{00}_{o_0o_1}",
+  "eq:dial-rho": "\\rho_{RA}(t)=(1-q)(\\rho_{RA_0}\\otimes\\ketbra{00}{00}_{r_0r_1})\\oplus q\\rho_{RA_0O_{\\mathrm{pair}}}^{\\mathrm{copied}}",
+  "after eq:dial-rho": "I(R:A)_t=(1-q)I(R:A_0)+qI(R:A_0O_{\\mathrm{pair}})",
+  "after ex:bell-counter": "\\ket\\psi=\\frac{1}{\\sqrt2}(\\ket0_R\\ket{10}_{o_0o_1}+\\ket1_R\\ket{01}_{o_0o_1})",
+  "eq:bell-counter": "F(q)=\\max(2,2\\sqrt2q)",
+  "after sec:ten": "\\ket{\\psi_0}=\\ket{1_00_11_20_30_40_51_60_7}",
+  "after sec:ten, 2": "\\mathcal M((p,q),0;c,s)=[e(p,0;0,1),e(0,q;c,s),e(p,0;0,-1)]",
+  "after thm:ten": "\\share A=1-\\tfrac12\\Hb(\\frac{1+V}2),\\mathcal B_{\\max}=2\\sqrt{1+V^2}",
+  "eq:ten-share": "\\share A(t)=\\cos^2t(1-\\tfrac12\\Hb(\\frac{1+V}2))+\\sin^2t,\\mathcal B_{\\max}(t)=\\cos^2t2\\sqrt{1+V^2}+\\sin^2t2\\sqrt2",
+  "eq:ten-sig": "\\share A(t)=\\cos^2t(1-\\tfrac12\\Hb(\\frac{1+V}2))+\\sin^2t,\\mathcal B_{\\max}(t)=\\cos^2t2\\sqrt{1+V^2}+\\sin^2t2\\sqrt2",
+  "after eq:ten-sig": "\\ket{\\psi_2}=\\tfrac12(\\ket{10}+\\ket{01})_R(\\ket{10}+\\ket{01})_{23}\\ket{00}_{45}\\ket{10}_{67}",
+  "after eq:ten-sig, 2": "\\ket{\\psi_5}=\\frac{1}{\\sqrt2}(\\ket{10}_R\\ket{10}_{23}+\\ket{01}_R\\ket{01}_{23})\\ket{00}_{45}\\ket{10}_{67}",
+  "after eq:ten-sig, 3": "\\ket{\\psi_8}=\\frac{1}{\\sqrt2}\\ket{10}_R\\ket{10}_{23}\\ket{00}_{45}(u\\ket{10}_{67}-v\\ket{01}_{67})+\\frac{1}{\\sqrt2}\\ket{01}_R\\ket{01}_{23}\\ket{00}_{45}(u\\ket{10}_{67}+v\\ket{01}_{67})",
+  "eq:before-chance": "P_{\\mathrm{opt}}=\\frac{1+\\sin^2t\\sqrt{1-V^2}}{2}",
+  "after thm:lightcone": "J^+(D)=\\{(y,\\sigma):\\exists(x,\\tau)\\in D,\\sigma\\geq\\tau,d(x,y)\\leq c(\\sigma-\\tau)\\}",
+  "eq:carrier": "(\\share{AC}-\\share A)S(R)=\\tfrac12I(R:C\\mid A)\\leq\\log_2d",
+  "after eq:carrier": "2(\\share{AC}-\\share A)S(R)=I(R:AC)-I(R:A)=I(R:C\\mid A)=(S(AC)-S(A))+(S(RA)-S(RAC))",
+  "eq:perspective": "\\Phi(B,h)>\\theta\\text{and}\\Phi(B',h)<\\Phi(B,h)\\text{foreverystrictsuperset}B'\\supsetneq B",
+  "after prop:independence": "V(w)\\subseteq B,V(w)\\cap S\\neq\\emptyset,V(w)\\cap(B\\setminus S)\\neq\\emptyset",
+  "eq:bottleneck-abstract": "\\Phi(B)=\\min_{S\\in\\mathcal C(B)}\\max(\\{0\\}\\cup\\{W(w):w\\text{spans}S\\text{inside}B\\})",
+  "eq:ultrametric": "\\min(\\Phi(A),\\Phi(B))\\leq\\Phi(A\\cup B)",
+  "eq:laminar": "M_1\\cap M_2=\\emptyset\\text{or}M_1\\subseteq M_2\\text{or}M_2\\subseteq M_1",
+  "eq:transfer": "T(e)=\\diag(U_{10},U_{01}),\\tau(e)=U_{10}\\cc{U_{01}}",
+  "eq:response": "\\res(H)=\\frac{\\abs{\\tr H}^2-\\norm{H}_F^2}{2}",
+  "eq:loop-tau": "\\res(H)=\\re(\\prod_{k=1}^{r}\\tau(e_{i_k}))\\in[-1,1]",
+  "eq:lag-params": "n=\\lfloor\\frac{M-3}{2}\\rfloor\\geq1,L=M-2-n",
+  "eq:lags": "C_t(x)=\\frac{1}{n}\\sum_{j=0}^{n-1}v_jv_{j+L+t},C_t(y)=\\frac{1}{n}\\sum_{j=0}^{n-1}u_ju_{j+L+t},t\\in\\{0,1\\}",
+  "eq:weight": "\\area(z)=\\abs{C_0(x)C_1(y)-C_1(x)C_0(y)},W(h,w)=\\frac{4n}{\\degend{a}(h)}\\area(z(h,w))",
+  "eq:phi": "\\phi(B,h)=\\begin{cases}0,\\abs{B}<2,\\min_{S\\in\\mathcal C(B)}\\max(\\{0\\}\\cup\\{W(h,w):w\\text{spans}S\\text{inside}B\\}),\\abs{B}\\geq2.\\end{cases}",
+  "eq:phi-bounds": "0\\leq\\phi(B,h)\\leq1",
+  "after thm:phi_zeros": "\\area(z)\\leq\\abs{C_0(x)}\\abs{C_1(y)}+\\abs{C_1(x)}\\abs{C_0(y)}\\leq2\\varepsilon",
+  "after rem:phi-limits": "h_3(0,1,2;16)\\Vert h_3(3,0,4;8)\\Vert h_3(5,0,6;8)\\Vert h_3(7,0,8;8)\\Vert h_3(9,0,10;8)",
+  "after sec:histories": "P(a,b;s)=[(\\ev ab;X),(\\ev ba;U_s)],U_{+1}=X,U_{-1}=F",
+  "after sec:histories, 2": "\\alpha_j=(-1)^j,\\beta_j=(-1)^{\\lfloor j/2\\rfloor}(j=0,1,2,\\dots)",
+  "after sec:histories, 3": "H_j(\\sigma)=P(0,1;\\alpha_j)\\Vert P(0,2;\\sigma_j)\\Vert P(3,4;\\alpha_j)\\Vert P(3,5;\\sigma_j)",
+  "eq:closed-forms": "\\begin{gathered}\\phi(M,h_{\\mathrm{ref}}(m))=\\frac{k}{6(k+1)},\\phi(M,h_{\\mathrm{emb}}(m))=\\frac{k}{8(k+1)},\\phi(\\{0,1,2\\},h_3(0,1,2;m))=\\frac{k}{4(k+1)},\\end{gathered}",
+  "after eq:closed-forms": "\\phi(M,h)=0\\text{for}h\\in\\{h_{\\mathrm{split}}(m),h_{\\mathrm{lock}}(m),h_{\\mathrm{1way}}(m),h_{\\mathrm{ff}}(m),h_{\\mathrm{drive}}(m)\\}",
+  "eq:orientation-kill": "\\phi(\\{0,1,2\\},h)=<binding.obstructions.orientation.before>,\\phi(\\{0,1,2\\},h^\\uparrow)=<binding.obstructions.orientation.after>",
+  "after eq:orientation-kill": "[\\psi'_b;\\psi'_a]=XUX[\\psi_b;\\psi_a]=XU[\\psi_a;\\psi_b]",
+  "eq:lifts": "L_+(U)=1\\oplus U\\oplus1,L_-(U)=1\\oplus U\\oplus\\det U",
+  "after eq:lifts": "L_-(X)(\\sigma_z\\otimes I)L_-(X)^\\dagger=I\\otimes\\sigma_z,L_-(X)(\\sigma_x\\otimes I)L_-(X)^\\dagger=\\sigma_z\\otimes\\sigma_x,L_-(X)(\\sigma_y\\otimes I)L_-(X)^\\dagger=\\sigma_z\\otimes\\sigma_y",
+  "after prop:future": "f_t(\\delta)=\\begin{cases}0,\\text{if}\\psi^{(t)}_{a_t}\\neq0\\text{or}\\psi^{(t)}_{b_t}\\neq0,1,\\text{if}\\psi^{(t)}_{a_t}=\\psi^{(t)}_{b_t}=0,\\end{cases}",
+  "after thm:part-inv": "H_{\\mathrm{swap}}=[(\\ev03;X),(\\ev14;X),(\\ev25;X)],H_{\\mathrm{dead}}=[(\\ev03;Z),(\\ev14;Z),(\\ev25;Z)],P_{\\mathrm{park}}=[(\\ev36;X),(\\ev47;X),(\\ev58;X)]",
+  "eq:four-m": "4M\\leq\\degend{a}(h)",
+  "eq:exact-weight-formula": "W(h,w)=\\frac{4k}{\\degend{a}(h)}",
+  "after eq:exact-weight-formula": "n=\\lfloor\\frac{4k+1}{2}\\rfloor=2k,L=(4k+4)-2-2k=2k+2=4(r+1)",
+  "after eq:exact-weight-formula, 2": "C_0(x)=1,C_1(x)=-1",
+  "after eq:exact-weight-formula, 3": "C_0(y)=\\frac{k}{2k}=\\frac12,C_1(y)=0",
+  "after eq:exact-weight-formula, 4": "W(h,w)=\\frac{4n}{\\degend{a}(h)}\\area(z)=\\frac{4(2k)}{\\degend{a}(h)}\\cdot\\frac12=\\frac{4k}{\\degend{a}(h)}",
+  "after prop:key-enum": "\\ev{a_0}{a_1},\\ev{a_1}{a_0},\\ev{a_0}{a_2},\\ev{a_2}{a_0}",
+  "after prop:key-enum, 2": "[(\\ev36;U_j^{(0)}),(\\ev63;U_j^{(1)}),(\\ev67;U_j^{(2)}),(\\ev76;U_j^{(3)}),(\\ev68;U_j^{(4)}),(\\ev86;U_j^{(5)})]",
+  "after prop:part-inv-proof": "P(a_0,a_1;\\alpha_j)\\Vert P(a_0,a_2;\\beta_j)\\Vert P(a_0,a_3;\\alpha_j)",
+  "after prop:part-inv-proof, 2": "h_{\\mathrm{post}}=h_4(3,4,5,9;16)\\Vert P_{\\mathrm{park}}\\Vert h_4(6,7,8,9;16)",
+  "after app:selfloop": "P_6^+\\Vert S_{56}\\Vert P_4^+\\Vert P_5^+\\Vert S_{65}\\Vert S_{33}"
+ },
+ "statements": {
+  "def:exchange": [
+   "e=(\\ev ab;U)",
+   "a",
+   "b",
+   "2\\times2",
+   "U",
+   "U_{00},U_{01},U_{10},U_{11}",
+   "a",
+   "b",
+   "a=b",
+   "a"
+  ],
+  "def:swap": [
+   "c",
+   "\\hist",
+   "\\hist",
+   "c"
+  ],
+  "lem:order": [],
+  "def:share": [
+   "S(R)>0",
+   "X"
+  ],
+  "thm:double": [
+   "S(R)>0"
+  ],
+  "thm:monotone": [
+   "A",
+   "A=A_1A_2",
+   "\\share{A_1}\\leq\\share{A_1A_2}",
+   "\\share{A_1}+\\share{A_2}\\leq1"
+  ],
+  "prop:half": [
+   "RA",
+   "\\share A\\leq1/2"
+  ],
+  "thm:local": [
+   "R",
+   "A",
+   "O",
+   "\\share A",
+   "\\share O"
+  ],
+  "thm:sides": [
+   "V_AV_O<1"
+  ],
+  "cor:inside": [
+   "V_A=0",
+   "V=V_O",
+   "p=1/2",
+   "V",
+   "1/2",
+   "V=0",
+   "1",
+   "V=1"
+  ],
+  "cor:outside": [
+   "V_O=0",
+   "\\share A=\\Hb(\\ell(p,V_A))/(2\\Hb(p))\\leq1/2",
+   "V_A",
+   "1/2",
+   "V_A=0",
+   "0",
+   "V_A=1"
+  ],
+  "thm:signature": [
+   "V_A=0",
+   "V=V_O",
+   "V"
+  ],
+  "thm:dial": [
+   "\\ket\\psi\\in\\mathcal H_R\\otimes\\mathcal H_{A_0}\\otimes\\mathcal H_{O_{\\mathrm{pair}}}\\otimes\\mathcal H_{O'}",
+   "S(R)>0",
+   "O_{\\mathrm{pair}}",
+   "(o_0,o_1)",
+   "\\operatorname{span}\\{\\ket{10},\\ket{01}\\}",
+   "A_{\\mathrm{rec}}=(r_0,r_1)",
+   "\\ket{00}",
+   "A=A_0A_{\\mathrm{rec}}",
+   "(o_0,r_0)",
+   "(o_1,r_1)",
+   "t",
+   "q=\\sin^2t",
+   "\\ket{\\psi(t)}",
+   "\\share{A}(0)",
+   "\\share{AO_{\\mathrm{pair}}}",
+   "O_{\\mathrm{pair}}",
+   "q=\\sin^2t",
+   "A_{\\mathrm{rec}}",
+   "q=\\sin^2t",
+   "R",
+   "\\rho_{RA}",
+   "Y",
+   "R",
+   "M",
+   "A",
+   "A",
+   "A_{\\mathrm{rec}}",
+   "Y",
+   "R",
+   "f_0(Y)",
+   "f_1(Y)",
+   "A",
+   "\\rho_{RA_0}",
+   "\\rho_{RA_0O_{\\mathrm{pair}}}",
+   "0<q<1",
+   "Y",
+   "f_0(Y)",
+   "f_1(Y)",
+   "q\\in\\{0,1\\}"
+  ],
+  "thm:ten": [
+   "\\ket{\\psi_0}",
+   "1",
+   "10",
+   "0",
+   "1",
+   "2",
+   "S(R)=0",
+   "5",
+   "\\share A=1",
+   "\\share O=0",
+   "2\\sqrt2",
+   "8",
+   "(6,7)",
+   "V",
+   "10",
+   "\\mathcal B_{\\max}(t)"
+  ],
+  "prop:one_account": [
+   "2",
+   "\\ket0",
+   "\\ket1",
+   "\\{\\ket0,\\ket1\\}",
+   "2"
+  ],
+  "thm:silence": [
+   "R",
+   "A",
+   "O",
+   "h",
+   "A\\cup O",
+   "t",
+   "O",
+   "A",
+   "\\rho_R",
+   "R\\cup O",
+   "6",
+   "8",
+   "\\rho_A",
+   "R",
+   "A",
+   "O",
+   "R",
+   "8",
+   "A\\cup O",
+   "\\rho_A"
+  ],
+  "prop:before": [
+   "\\rho_A^{(0)}",
+   "R",
+   "\\rho_A^{(1)}",
+   "0",
+   "1",
+   "e(0,1;0,1)",
+   "X",
+   "5",
+   "A",
+   "2P_{\\mathrm{opt}}-1=\\sin^2t\\sqrt{1-V^2}"
+  ],
+  "thm:lightcone": [
+   "x_a(\\tau)",
+   "d(x_a(\\tau_2),x_a(\\tau_1))\\leq c\\abs{\\tau_2-\\tau_1}",
+   "e=(\\ev ab;U)",
+   "(x,\\tau)",
+   "x_a(\\tau)=x_b(\\tau)=x",
+   "h_1,h_2",
+   "D",
+   "U",
+   "D",
+   "A",
+   "\\tau_A",
+   "a\\in A",
+   "(x_a(\\tau_a),\\tau_a)",
+   "(x_a(\\tau_a),\\tau_a)",
+   "h_1",
+   "h_2",
+   "\\rho_A",
+   "A",
+   "A",
+   "D"
+  ],
+  "thm:carrier": [
+   "\\mathcal H_R\\otimes\\mathcal H_A\\otimes\\mathcal H_C\\otimes\\mathcal H_{O'}",
+   "S(R)>0",
+   "\\dim\\mathcal H_C=d",
+   "S(R)",
+   "\\log_2d"
+  ],
+  "post:exp": [],
+  "post:bind": [
+   "\\Phi",
+   "\\theta\\geq0",
+   "B",
+   "h"
+  ],
+  "prop:independence": [
+   "\\mathcal E",
+   "F",
+   "e=(\\ev ab;U)",
+   "e",
+   "F",
+   "F",
+   "F\\equiv\\mathrm{false}",
+   "F\\equiv\\mathrm{true}",
+   "\\mathcal E",
+   "h",
+   "h",
+   "h",
+   "(\\Phi,\\theta)",
+   "h"
+  ],
+  "thm:ultrametric": [
+   "\\mathcal W",
+   "A,B",
+   "A\\cap B\\neq\\emptyset"
+  ],
+  "cor:laminar": [
+   "\\Phi",
+   "M_1",
+   "M_2",
+   "\\theta_1,\\theta_2\\geq0",
+   "M_1\\subsetneq M_2",
+   "\\Phi(M_2)<\\Phi(M_1)"
+  ],
+  "def:excursion": [
+   "i",
+   "a",
+   "e_i=(\\ev{a}{v_1};U_i)",
+   "v_1\\neq a",
+   "i=j_0<j_1<\\dots<j_r",
+   "r\\geq1",
+   "v_1,\\dots,v_r\\notin\\{a\\}",
+   "1\\leq m\\leq r",
+   "j_m",
+   "h",
+   "j_{m-1}",
+   "v_m",
+   "e_{j_m}",
+   "v_m",
+   "\\ev{v_m}{v_{m+1}}",
+   "v_{r+1}=a",
+   "j_r",
+   "h",
+   "j_0",
+   "a",
+   "a",
+   "j_0",
+   "j_r",
+   "p=(v_1,\\dots,v_r)",
+   "\\abs{p}=r",
+   "x=\\res(T(e_{j_r})\\cdots T(e_{j_0}))",
+   "a",
+   "i",
+   "(p,x)",
+   "i",
+   "j_r",
+   "(q,y)",
+   "a",
+   "j_r",
+   "\\abs{p}=\\abs{q}",
+   "p",
+   "q",
+   "p\\cap q=\\emptyset",
+   "w=(a,p,q)",
+   "V(w)=\\{a\\}\\cup p\\cup q",
+   "(x,y)\\in[-1,1]^2"
+  ],
+  "thm:phi_bounds": [
+   "h",
+   "B",
+   "\\phi(B,h)=0",
+   "\\abs{B}<3"
+  ],
+  "thm:phi_invariances": [
+   "\\phi",
+   "h",
+   "B",
+   "\\pi",
+   "\\phi(\\pi(B),\\pi(h))=\\phi(B,h)",
+   "h_1",
+   "h_2",
+   "z(h_1,w)=z(h_2,w)",
+   "w",
+   "\\degend{a}(h_1)=\\degend{a}(h_2)",
+   "a",
+   "\\phi(B,h_1)=\\phi(B,h_2)",
+   "U(2)",
+   "T(e)",
+   "e=(\\ev ab;U)",
+   "G_bT(e)G_a^\\dagger",
+   "G_c\\in U(2)",
+   "c",
+   "\\res(H)",
+   "\\phi(B,h)",
+   "U(1)",
+   "\\ee^{\\ii\\alpha_c}",
+   "c",
+   "U_{10}\\mapsto\\ee^{\\ii(\\alpha_b-\\alpha_a)}U_{10}",
+   "U_{01}\\mapsto\\ee^{\\ii(\\alpha_a-\\alpha_b)}U_{01}",
+   "U_i",
+   "\\ee^{\\ii\\gamma_i}",
+   "\\res(H)",
+   "\\phi(B,h)"
+  ],
+  "thm:phi_zeros": [
+   "h",
+   "B",
+   "w",
+   "z(h,w)",
+   "y_j=cx_j+d",
+   "c,d\\in\\R",
+   "y_j=\\pm x_j",
+   "\\area(z)=0",
+   "W(h,w)=0",
+   "S\\in\\mathcal C(B)",
+   "h",
+   "S",
+   "B\\setminus S",
+   "\\phi(B,h)=0",
+   "\\varepsilon\\geq0",
+   "S\\in\\mathcal C(B)",
+   "w",
+   "S",
+   "B",
+   "M\\geq5",
+   "x",
+   "y",
+   "\\abs{C_0}\\leq\\varepsilon",
+   "\\abs{C_1}\\leq\\varepsilon",
+   "\\phi(B,h)\\leq\\varepsilon"
+  ],
+  "thm:matched": [
+   "k=2r+1",
+   "r\\geq0",
+   "m=4k+4=8(r+1)",
+   "\\theta=<binding.theta>",
+   "h_{\\mathrm{ref}},h_{\\mathrm{split}},h_{\\mathrm{lock}},h_{\\mathrm{1way}},h_{\\mathrm{ff}},h_{\\mathrm{drive}}",
+   "m",
+   "12m",
+   "(6m,2m,2m,6m,2m,2m,2m,2m)",
+   "0,\\dots,7",
+   "\\phi(\\{0,1,2,3\\},h_{\\mathrm{emb}}(m))=\\frac{k}{6(k+1)}",
+   "k=2r+1",
+   "k\\geq2",
+   "r=0",
+   "k=1",
+   "8",
+   "\\phi(M,h_{\\mathrm{ref}}(8))=1/12=\\theta",
+   "r\\geq1",
+   "\\phi(M,h_{\\mathrm{ref}}(m))>\\theta",
+   "r\\geq1",
+   "M",
+   "h_{\\mathrm{split}}(m)",
+   "\\phi(\\{0,1,2\\})=\\phi(\\{3,4,5\\})=\\frac{k}{6(k+1)}>\\theta",
+   "h_{\\mathrm{drive}}(m)",
+   "<binding.passes_across.outside_drive>",
+   "\\{0,1,2\\}",
+   "\\{3,4,5\\}",
+   "<binding.passes_across.split>",
+   "h_{\\mathrm{split}}",
+   "<binding.passes_across.reference>",
+   "h_{\\mathrm{ref}}",
+   "0"
+  ],
+  "prop:orientation": [
+   "\\phi",
+   "e=(\\ev ab;U)",
+   "\\overline e=(\\ev ba;XUX)",
+   "(XUX)_{00}=U_{11}",
+   "(XUX)_{01}=U_{10}",
+   "(XUX)_{10}=U_{01}",
+   "(XUX)_{11}=U_{00}",
+   "\\psi",
+   "e",
+   "\\overline e",
+   "h=h_3(0,1,2;8)",
+   "8",
+   "<binding.obstructions.orientation.exchanges>",
+   "h^\\uparrow",
+   "(\\ev ab;U)",
+   "a>b",
+   "\\overline e",
+   "h",
+   "h^\\uparrow",
+   "<binding.obstructions.orientation.difference_of_evolution>",
+   "(32,16,16)"
+  ],
+  "prop:lifts": [
+   "\\C^2\\otimes\\C^2",
+   "(\\ket{00},\\allowbreak\\ket{10},\\allowbreak\\ket{01},\\allowbreak\\ket{11})",
+   "U\\in U(2)",
+   "U",
+   "(\\ket{10},\\ket{01})",
+   "L_+(U)",
+   "L_-(U)",
+   "\\tau(U)",
+   "\\det U=1",
+   "L_+(U)=L_-(U)",
+   "U=X",
+   "\\det X=-1",
+   "\\tau(X)=<binding.obstructions.lift.tau>",
+   "2",
+   "\\rho_2=\\frac12I",
+   "3\\times3",
+   "T_{qp}=\\frac14\\tr((I\\otimes\\sigma_q)L(\\sigma_p\\otimes I)L^\\dagger)",
+   "1",
+   "2",
+   "T",
+   "(<binding.obstructions.lift.plus>)",
+   "L_+(X)",
+   "(<binding.obstructions.lift.minus>)",
+   "L_-(X)"
+  ],
+  "thm:coarse": [
+   "\\Phi(B,h)\\geq0",
+   "B=B_1\\cup B_2",
+   "h",
+   "B_1",
+   "B_2",
+   "\\Phi(B,h)=0",
+   "h",
+   "g",
+   "C",
+   "\\Phi(C,g(h))\\leq\\Phi(g^{-1}(C),h)",
+   "\\Phi(C,h)=0",
+   "h",
+   "C"
+  ],
+  "thm:whole": [
+   "U",
+   "h",
+   "U",
+   "\\theta\\geq0",
+   "\\phi(U,h)>\\theta",
+   "\\abs{U}\\geq2",
+   "S\\in\\mathcal C(U)",
+   "w",
+   "h",
+   "W(h,w)>\\theta",
+   "a\\in U",
+   "h",
+   "\\degend{a}(h)=0",
+   "\\phi(U,h)=0"
+  ],
+  "thm:horizon": [
+   "h_{\\mathrm{past}}",
+   "h_{\\mathrm{fut}}",
+   "U",
+   "h_{\\mathrm{fut}}",
+   "A\\in\\mathcal C(U)",
+   "A",
+   "U\\setminus A",
+   "\\phi(U,h')=0",
+   "h'",
+   "h_{\\mathrm{fut}}",
+   "h_{\\mathrm{fut}}",
+   "h_{\\mathrm{past}}",
+   "2(\\abs{h_{\\mathrm{past}}}+\\abs{h_{\\mathrm{fut}}})",
+   "h_{\\mathrm{past}}\\Vert h_{\\mathrm{fut}}"
+  ],
+  "def:future": [
+   "A",
+   "h=[e_0,\\dots,e_{N-1}]",
+   "F(A,h)",
+   "e_i",
+   "A",
+   "R_0=A",
+   "F(A,h)",
+   "A",
+   "P_0=A",
+   "A",
+   "\\fut(A,h)",
+   "F(A,h)"
+  ],
+  "prop:future": [
+   "\\fut",
+   "A",
+   "B",
+   "h",
+   "\\theta\\geq0",
+   "h_1",
+   "h_2",
+   "\\fut(A,h_1)",
+   "\\fut(A,h_2)",
+   "\\degend{B}(\\fut(A,h_1))=\\degend{B}(\\fut(A,h_2))",
+   "\\phi(B,\\fut(A,h_1))=\\phi(B,\\fut(A,h_2))",
+   "A",
+   "\\fut(A,h)",
+   "B_{\\mathrm{loc}}",
+   "h_{\\mathrm{post}}",
+   "\\degend{B_{\\mathrm{loc}}}(h_{\\mathrm{post}})=0",
+   "\\phi(C,h_{\\mathrm{post}})>\\theta",
+   "C\\cap B_{\\mathrm{loc}}=\\emptyset",
+   "C",
+   "B_{\\mathrm{loc}}"
+  ],
+  "thm:part-inv": [
+   "h_{\\mathrm{ho}}\\sim h'_{\\mathrm{ho}}",
+   "h_{\\mathrm{post}}\\sim h'_{\\mathrm{post}}",
+   "(B_{\\mathrm{loc}},B_{\\mathrm{post}},h_{\\mathrm{ho}},h_{\\mathrm{post}})",
+   "(B_{\\mathrm{loc}},B_{\\mathrm{post}},h'_{\\mathrm{ho}},h'_{\\mathrm{post}})"
+  ],
+  "thm:witness": [
+   "\\theta=<binding.theta>",
+   "m=8(r+1)",
+   "r\\geq0",
+   "h_{\\mathrm{full}}=h_{\\mathrm{before}}\\Vert\\allowbreak H_{\\mathrm{swap}}\\Vert\\allowbreak h_3(3,4,5;m)",
+   "\\phi(B_{\\mathrm{loc}},h_{\\mathrm{before}})>\\theta",
+   "B_{\\mathrm{loc}}",
+   "\\delta",
+   "B_{\\mathrm{loc}}",
+   "\\phi(B_{\\mathrm{loc}},h_{\\mathrm{post}})=0",
+   "\\fut(B_{\\mathrm{loc}},h_{\\mathrm{full}})=h_{\\mathrm{post}}",
+   "8m",
+   "B_{\\mathrm{post}}",
+   "\\phi(B_{\\mathrm{post}},h_{\\mathrm{post}})=(2r+1)/(4(2r+2))>\\theta",
+   "m=16",
+   "\\mathbf{C1}",
+   "\\mathbf{C4}\\Rightarrow\\mathbf{C1}",
+   "\\mathbf{C3}\\Rightarrow\\mathbf{C2}",
+   "\\mathbf{C1}",
+   "B_{\\mathrm{post}}=\\{3,4,5\\}",
+   "\\phi=0",
+   "H_{\\mathrm{swap}}",
+   "h_{\\mathrm{post}}",
+   "H_{\\mathrm{dead}}",
+   "h_{\\mathrm{post}}",
+   "H_{\\mathrm{swap}}",
+   "h_{\\mathrm{post}}=P_{\\mathrm{park}}\\Vert\\allowbreak P_{\\mathrm{park}}",
+   "\\mathbf{C4}\\Rightarrow\\mathbf{C1}",
+   "\\mathbf{C3}\\Rightarrow\\mathbf{C2}"
+  ],
+  "lem:four-m": [
+   "4M\\leq\\degend{a}(h)",
+   "h",
+   "w=(a,p,q)",
+   "z(h,w)",
+   "M"
+  ],
+  "prop:trace-inv": [
+   "h_1",
+   "h_2",
+   "w=(a,p,q)",
+   "z(h_1,w)=z(h_2,w)",
+   "\\degend{a}(h_1)=\\degend{a}(h_2)",
+   "\\phi(B,h_1)=\\phi(B,h_2)",
+   "B"
+  ],
+  "prop:closed-form-proof": [
+   "2",
+   "4",
+   "k=2r+1",
+   "r\\geq0",
+   "m=4k+4=8(r+1)",
+   "w=(a,p,q)",
+   "z=[(x_j,y_j)]_{j=0}^{m-1}",
+   "x_j=\\alpha_j=(-1)^j",
+   "y_j=\\beta_j=(-1)^{\\lfloor j/2\\rfloor}"
+  ],
+  "prop:key-enum": [
+   "k=2r+1",
+   "r\\geq0",
+   "m=4k+4",
+   "h_3(a_0,a_1,a_2;m)",
+   "(a_0,[a_1],[a_2])",
+   "(a_0,[a_2],[a_1])",
+   "k/(4(k+1))",
+   "\\phi(\\{a_0,a_1,a_2\\},h_3)=k/(4(k+1))",
+   "h_{\\mathrm{ref}}(m)",
+   "(0,[1],[2])",
+   "(0,[2],[3])",
+   "(3,[4],[5])",
+   "k/(6(k+1))",
+   "(0,[3],[1])",
+   "0",
+   "\\phi(\\{0,\\dots,5\\},h_{\\mathrm{ref}})=k/(6(k+1))",
+   "h_{\\mathrm{emb}}(m)",
+   "M=\\{0,\\dots,5\\}",
+   "(0,[1],[2])",
+   "(0,[2],[3])",
+   "k/(6(k+1))",
+   "(3,[4],[5])",
+   "k/(8(k+1))",
+   "\\degend{3}=8m",
+   "(0,[3],[1])",
+   "0",
+   "h_{\\mathrm{emb}}(m)",
+   "6\\notin M",
+   "\\phi(M,h_{\\mathrm{emb}})=k/(8(k+1))",
+   "h_4(a_0,a_1,a_2,a_3;m)",
+   "(a_0,[a_1],[a_2])",
+   "(a_0,[a_2],[a_3])",
+   "4k/\\degend{a_0}",
+   "(a_0,[a_3],[a_1])",
+   "0"
+  ],
+  "prop:future-proof": [
+   "\\fut(A,h)",
+   "h_1",
+   "h_2",
+   "\\fut(A,h_1)",
+   "\\fut(A,h_2)"
+  ],
+  "prop:part-inv-proof": [
+   "h_{\\mathrm{ho}}",
+   "h_{\\mathrm{post}}"
+  ]
+ },
+ "exact_snippets": [
+  {
+   "name": "post:exp full wording and tag",
+   "text": "\\begin{postulate}[Felt interiority at exchange ends, \\Post]\\label{post:exp} Every owned end of every exchange is felt from within. \\end{postulate}"
+  },
+  {
+   "name": "post:bind full biconditional wording and tag",
+   "text": "\\begin{postulate}[Perspective identification, \\Post]\\label{post:bind} Given a coherence functional $\\Phi$ and a nonnegative threshold $\\theta\\geq 0$, a finite aperture $B$ constitutes a unified experiential \\emph{perspective} (a bound point of view of the felt ends in \\cref{post:exp}) in history $h$ if and only if \\begin{equation}\\label{eq:perspective}"
+  },
+  {
+   "name": "scope post:exp tag",
+   "text": "\\Cref{post:exp} (\\Post): every owned exchange end is felt from within."
+  },
+  {
+   "name": "scope post:bind tag",
+   "text": "\\Cref{post:bind} (\\Post): unified experiential perspectives at threshold"
+  },
+  {
+   "name": "C4 every proper cut quantifier",
+   "text": "Criterion \\textbf{C4} holds if for every nonzero $\\delta$ supported on $B_{\\mathrm{loc}}$ and every proper cut $S\\in\\mathcal C(B_{\\mathrm{post}})$, there exists a key $w$ spanning $S$ inside $B_{\\mathrm{post}}$ with $W(h_{\\mathrm{post}},w)>\\theta$ such that \\emph{no} flagged observation in the paired-return stream of $w$ equals $(1,1)$."
+  },
+  {
+   "name": "Remark 8.5 explicit 3-order lockstep schedule and odd-round signs",
+   "text": "round $0$ in order $E_0=(03,02,35,01,34)$ (sign $+1$), later even rounds $2i$ ($i\\geq 1$) in order $E=(02,35,03,01,34)$ with sign $(-1)^i$, and odd rounds $2i+1$ ($i\\geq 0$) in order $O=(02,01,35,34,03)$ with sign repeating $(+,+,-)$ in $i\\bmod 3$."
+  },
+  {
+   "name": "Remark 8.5 fixed-order common-sign triple",
+   "text": "eight rounds of $P(3,4;s_j)$ followed by $P(3,5;s_j)$ in fixed order using the common round signs $s=(+,-,+,-,+,+,-,+)$"
+  },
+  {
+   "name": "Remark 8.5 fixed-coordinate variance formula",
+   "text": "separated by $L\\geq n+1$ (separating even the underlying signs), giving the elementary fixed-coordinate variance $\\mathbb E[C_t^2]=(3n-1)/(8n^2)=O(1/n)$"
+  },
+  {
+   "name": "Remark 8.5 true 6-neighbor concatenation count and neighbors",
+   "text": "gives vertex $0$ exactly $\\val{binding.limitations.nonuniform_degree6_neighbors_of_0}{6}$ distinct neighbors ($\\{1,2,3,5,7,9\\}$)"
+  }
+ ],
+ "numbers_without_key": [],
+ "must_print": [
+  "aperture.double_entry.sum",
+  "aperture.double_entry.agrees.bound",
+  "aperture.double_entry.purification_rank15.rank_A",
+  "aperture.history.after_0.signature",
+  "aperture.uneven.points.p_9_10_V_9_10.share",
+  "aperture.history.sin2_t",
+  "aperture.history.after_5.share",
+  "aperture.history.after_5.signature",
+  "aperture.history.after_8.share",
+  "aperture.history.after_8.signature",
+  "aperture.history.after_10.share",
+  "aperture.history.after_10.outside",
+  "aperture.history.after_10.signature",
+  "aperture.dial.cases",
+  "aperture.dial.bell_pair_counterexample.optimal_chsh",
+  "aperture.dial.bell_pair_counterexample.affine_prediction",
+  "aperture.silence.far_side.signal",
+  "aperture.silence.later_act.signal",
+  "aperture.silence.contrast.earlier_act_signal",
+  "aperture.silence.contrast.earlier_act_chance",
+  "aperture.carrier.cases.outsider_taken_in.cost_bits",
+  "binding.theta",
+  "binding.k3.reference",
+  "binding.k257.reference",
+  "binding.k2049.exchanges",
+  "binding.k2049.reference",
+  "binding.k2049.split_whole",
+  "binding.k2049.lockstep",
+  "binding.k2049.one_way",
+  "binding.k2049.feed_forward",
+  "binding.k2049.outside_drive",
+  "binding.k2049.embedded",
+  "binding.k2049.three_accounts",
+  "binding.ladder.k2049.inner",
+  "binding.ladder.k2049.outer",
+  "binding.unchanged.u2_transfer_frame.bound",
+  "binding.obstructions.orientation.before",
+  "binding.obstructions.orientation.after",
+  "binding.obstructions.orientation.difference_of_evolution",
+  "binding.obstructions.lift.plus",
+  "binding.obstructions.lift.minus",
+  "binding.limitations.alt_lockstep_3_phi",
+  "binding.limitations.alt_lockstep_8_m1048_phi",
+  "binding.limitations.alt_lockstep_8_k2049_phi",
+  "binding.limitations.alt_lockstep_8_two_order_m1032_phi",
+  "binding.limitations.alt_lockstep_8_two_order_m8200_phi",
+  "binding.limitations.fixed_order_common_sign_8_phi",
+  "binding.limitations.fixed_order_common_sign_8_ends",
+  "binding.limitations.single_self_loop_fragility_before_phi",
+  "binding.limitations.single_self_loop_fragility_after_phi",
+  "binding.limitations.single_self_loop_fragility_ev_diff",
+  "binding.limitations.aperiodic_square_defect_k257_within",
+  "binding.limitations.aperiodic_square_defect_k2049_within",
+  "binding.limitations.aperiodic_irrational_rotation_4074_phi",
+  "binding.limitations.aperiodic_irrational_rotation_4105_phi",
+  "binding.limitations.six_spoke_period3_m15_phi",
+  "binding.limitations.seven_spoke_period3_m27_phi",
+  "binding.limitations.nonuniform_degree6_phi",
+  "binding.limitations.nonuniform_degree6_neighbors_of_0",
+  "whole.joined",
+  "whole.parted",
+  "whole.one_silent_account",
+  "continuity.table.witness.phi",
+  "continuity.table.dead_wire.phi",
+  "continuity.table.parked_outside.phi",
+  "continuity.table.parked_inside.phi",
+  "continuity.table.fetched_back_first.phi",
+  "continuity.table.sent_off_at_the_end.phi",
+  "continuity.c1_false_controls.swap_empty.phi",
+  "continuity.c1_false_controls.dead_wire_empty.phi",
+  "continuity.c1_false_controls.double_park.phi",
+  "continuity.k257.witness.phi",
+  "continuity.degeneracies.self_loop_streams.before.k_4_5.weight",
+  "continuity.degeneracies.self_loop_streams.after.k_4_5.weight",
+  "meta.tests.passed",
+  "meta.tests.failed"
+ ]
+}

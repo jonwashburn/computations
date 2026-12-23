@@ -1,0 +1,2 @@
+# Standard library only (Python 3.9 or newer). No third-party packages are required.
+# Every algebraic result is computed in exact rational arithmetic (fractions.Fraction).

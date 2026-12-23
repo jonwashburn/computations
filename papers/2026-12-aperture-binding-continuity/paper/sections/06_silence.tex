@@ -1,0 +1,125 @@
+\section{Silence, light cones, and carrier cost}\label{sec:silence}
+
+\subsection{Exact no-signalling versus audible causal chains}
+
+A wider aperture shares stronger joint correlations with a distant system, never a faster-than-light channel. To avoid a misleading picture of a permanently frozen zero, we separate strictly what cannot move from what does move.
+
+\begin{theorem}[Exact silence of local acts without a path]\label{thm:silence}
+Consider any pure joint state of $R$, $A$, and $O$ after a history $h$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Any unitary act on $A\cup O$ alone (in particular, turning the dial $t$ between $O$ and $A$ in \cref{sec:ten}) leaves the reduced state $\rho_R$ strictly unchanged.
+\item Any unitary act on $R\cup O$ alone (such as the marking exchanges $6$--$8$ in \cref{sec:ten}) leaves the reduced state $\rho_A$ strictly unchanged. Moreover, if no later exchange in the history joins $R$ to $A$ or $O$, then any unitary act on $R$ alone performed after that cutoff (such as after exchange $8$ in \cref{sec:ten}) commutes past all subsequent exchanges on $A\cup O$ and therefore leaves the final reduced state $\rho_A$ strictly unchanged.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), if $U_{AO}$ is unitary on $\mathcal H_A\otimes\mathcal H_O$, then $\tr_{AO}\bigl((I_R\otimes U_{AO})\ketbra{\psi}{\psi}(I_R\otimes U_{AO}^\dagger)\bigr)=\tr_{AO}\ketbra{\psi}{\psi}=\rho_R$ by cyclicity of the partial trace. The first clause of (b) is symmetric with $R$ and $A$ swapped. For the second clause of (b), every unitary act on $R$ alone performed after $R$'s last exchange with $A\cup O$ shares no account with any later exchange on $A\cup O$; by \cref{lem:order} the entire ordered subsequence of late $R$-only acts commutes as a whole past the disjoint $A\cup O$ subsequence to the end of the history (preserving the internal order of noncommuting acts on $R$), where tracing out $R\cup O$ eliminates it completely.
+\end{proof}
+
+In the ten-exchange history of \cref{sec:ten}, \cref{thm:silence} gives two exact zeros and two contrasting nonzero responses:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Far side at every width:} the reduced state $\rho_R(t)$ is identically independent of $t$ (signal $\val{aperture.silence.far_side.signal}{0}$, verified across $\val{aperture.silence.far_side.cases}{33}$ pairs $(V,\sin^2 t)$ to $\val{aperture.silence.far_side.agrees.bound}{<10^{-13}}$).
+\item \emph{Later far-side acts:} any lossless act of $R$ performed after exchange $8$, $9$, or $10$ changes $\rho_A$ by identically $\val{aperture.silence.later_act.signal}{0}$ (verified across $\val{aperture.silence.later_act.cases}{99}$ one-parameter real rotations on $R$ to $\val{aperture.silence.later_act.agrees.bound}{<10^{-13}}$).
+\item \emph{What the aperture sees of the dial itself:} exchanges $9$ and $10$ cross the boundary of $A$, so $\rho_A(t)$ \emph{does} change with $t$; by \cref{thm:dial}(b), $A$ detects the outsider's unit on $(4,5)$ with probability $\sin^2 t$ ($\val{aperture.silence.contrast.unit_found}{0.34549}$ at $t=36^\circ$).
+\item \emph{Earlier far-side acts propagate along the chain:} if $R$ interchanges its two accounts $(0,1)$ right after exchange $5$ (either by a literal swap $X$ or by the one-unit signed quarter-turn $e(0,1;0,1)$ used in the companion script), \emph{before} the outsider's marking exchanges $6$--$8$, then the outsider carries that choice into $A$ through exchanges $9$ and $10$.
+\end{itemize}
+
+\begin{proposition}[Optimal detection of a pre-visit act]\label{prop:before}
+In the ten-exchange history of \cref{sec:ten}, compare the final aperture state $\rho_A^{(0)}$ (no act at $R$) against $\rho_A^{(1)}$ obtained by interchanging accounts $0$ and $1$ via $e(0,1;0,1)$ (or $X$) immediately after exchange $5$, before the outsider's mark. If the two alternatives are equally likely, the highest probability of identifying whether the interchange occurred by any measurement on $A$ is
+\begin{equation}\label{eq:before-chance}
+P_{\mathrm{opt}}=\frac{1+\sin^2 t\sqrt{1-V^2}}{2},
+\end{equation}
+corresponding to a signal bias $2P_{\mathrm{opt}}-1=\sin^2 t\sqrt{1-V^2}$.
+\end{proposition}
+
+\begin{proof}
+Interchanging $(0,1)$ after exchange $5$ exchanges the two branches $\ket{10}_R$ and $\ket{01}_R$ (up to a relative minus sign for $e(0,1;0,1)$, which cancels in $\rho_A$) before the outsider marks account $0$, which swaps the two outsider states $\ket{o_0}=u\ket{10}-v\ket{01}$ and $\ket{o_1}=u\ket{10}+v\ket{01}$ relative to $\ket{10}_{23}$ and $\ket{01}_{23}$. By \cref{eq:dial-rho}, the erased sector $\ket{00}_{45}$ (weight $\cos^2 t$) is identical in $\rho_A^{(0)}$ and $\rho_A^{(1)}$, because the marginal on $\{2,3\}$ is maximally mixed in both cases. On the transmitted sector (weight $\sin^2 t$), $\rho_A^{(0)}$ and $\rho_A^{(1)}$ are mixtures of $\ketbra{10}{10}_{23}\otimes\ketbra{o_0}{o_0}_{45}+\ketbra{01}{01}_{23}\otimes\ketbra{o_1}{o_1}_{45}$ and its swapped counterpart, each divided by $2$. Their difference is block-diagonal in $\ket{10}_{23}$ and $\ket{01}_{23}$, with each block equal to $\pm\frac12\sin^2 t\,(\ketbra{o_0}{o_0}-\ketbra{o_1}{o_1})$. Since $\abs{\braket{o_0}{o_1}}=V$, the two possibly nonzero eigenvalues of $\ketbra{o_0}{o_0}-\ketbra{o_1}{o_1}$ are $\pm\sqrt{1-V^2}$ (vanishing at $V=1$), giving trace norm $\norm{\rho_A^{(0)}-\rho_A^{(1)}}_1=2\sin^2 t\sqrt{1-V^2}$. By Helstrom's theorem \cite{Helstrom1976}, $P_{\mathrm{opt}}=1/2+(1/4)\norm{\rho_A^{(0)}-\rho_A^{(1)}}_1$, which is \cref{eq:before-chance}.
+\end{proof}
+
+At $V=1/\sqrt2$ and $t=36^\circ$, \cref{prop:before} gives a signal bias of $\val{aperture.silence.contrast.earlier_act_signal}{0.24430}$ and best discrimination probability $\val{aperture.silence.contrast.earlier_act_chance}{0.62215}$ against a coin flip $\val{aperture.silence.contrast.coin_flip}{1/2}$; at $V=0$ and $t=90^\circ$ the pre-visit act is identified with certainty ($P_{\mathrm{opt}}=1$), whereas the very same act after exchange $8$ drops identically to $\val{aperture.silence.later_act.signal}{0}$.
+
+\subsection{Light-cone silence}\label{sec:lightcone}
+
+When accounts inhabit a metric space $(X,d)$ with a single time coordinate, no-signalling extends from fixed three-part splits to arbitrary spacetime regions under two explicit physical premises \Assumed: (i) no account moves faster than a finite speed $c$, and (ii) every exchange occurs between two accounts occupying the same point of $X$ at the same time. Lorentz invariance is neither assumed nor derived; the speed limit $c$ is an input.
+
+\begin{theorem}[Light-cone silence]\label{thm:lightcone}
+Suppose every account moves along a trajectory $x_a(\tau)$ obeying $d(x_a(\tau_2),x_a(\tau_1))\leq c\abs{\tau_2-\tau_1}$, and every exchange $e=(\ev ab;U)$ occurs at a spacetime point $(x,\tau)$ with $x_a(\tau)=x_b(\tau)=x$. Let two histories $h_1,h_2$ start from the same initial state, follow the same fixed timed schedule of meeting pairs and tie-breaking rule in causal time order, and differ only in unitary acts inside a spacetime region $D$, where any history-dependent rule choosing $U$ at each meeting outside $D$ is identical in both histories and depends \emph{only} on the causal past of the two meeting accounts. Let $A$ be any set of accounts evaluated at a common time $\tau_A$ (or along a compatible circuit cut where each $a\in A$ is evaluated at a point $(x_a(\tau_a),\tau_a)$ and no selected account interacts again before another selected output) with every evaluation point $(x_a(\tau_a),\tau_a)$ outside the forward light cone
+\[
+J^+(D)=\bigl\{(y,\sigma):\exists(x,\tau)\in D,\;\sigma\geq\tau,\;d(x,y)\leq c(\sigma-\tau)\bigr\}.
+\]
+Then $h_1$ and $h_2$ produce the exact same reduced state $\rho_A$ at the cut, and hence identical probabilities for every measurement on $A$, regardless of the size of $A$ or its prior entanglement with $D$.
+\end{theorem}
+
+\begin{proof}
+First truncate both histories at the evaluation cut, retaining only the pre-cut subhistories $\tilde h_1,\tilde h_2$ (every exchange strictly after the cut lies after the evaluation of $\rho_A$ and does not enter the cut state). Define the causal past $\mathrm{Past}(A)\subseteq\tilde h_j$ recursively as the smallest subset of pre-cut exchanges containing every pre-cut exchange that touches $A$ and closed backward: whenever $e\in\mathrm{Past}(A)$ touches an account $b$, every earlier exchange touching $b$ also belongs to $\mathrm{Past}(A)$. Along any chain of exchanges $(x_0,\tau_0),\dots,(x_k,\tau_k)$ in $\mathrm{Past}(A)$ terminating in an account $a\in A$ evaluated at $(x_a(\tau_a),\tau_a)$, induction and the triangle inequality for $d$ (including the final trajectory segment from $(x_k,\tau_k)$ to $(x_a(\tau_a),\tau_a)$) give $d(x_0,x_a(\tau_a))\leq c(\tau_a-\tau_0)$; hence no exchange in $D$ belongs to $\mathrm{Past}(A)$. By definition of $\mathrm{Past}(A)$ on the compatible cut, no exchange in $\tilde h_j\setminus\mathrm{Past}(A)$ touches $A$ or precedes any exchange in $\mathrm{Past}(A)$ on any shared account; repeated swaps of neighboring disjoint exchanges (\cref{def:swap}) therefore reorder each truncated history into $\tilde h_j\sim h_j^{\mathrm{past}}\Vert h_j^{\mathrm{pre\text{-}other}}$, where every exchange in $h_j^{\mathrm{pre\text{-}other}}$ acts exclusively on accounts outside $A$. By induction in time along the common schedule and tie-breaking rule, every exchange in $h_1^{\mathrm{past}}$ sees the exact same causal past of its two accounts as in $h_2^{\mathrm{past}}$, so the identical local rule assigns identical unitaries: $h_1^{\mathrm{past}}=h_2^{\mathrm{past}}$. By \cref{lem:order}, $\tilde h_1$ and $\tilde h_2$ produce the same intermediate state after $h_j^{\mathrm{past}}$, and the remaining pre-cut operations $h_j^{\mathrm{pre\text{-}other}}$ act strictly outside $A$ and cancel identically under the partial trace over $\comp A$.
+\end{proof}
+
+For arbitrary multi-time measurements at points outside $J^+(D)$ that may lie on one another's causal paths, appending explicit local measurement records that remain isolated after writing at each reading time on the same causal schedule and applying \cref{thm:lightcone} to the joint final state of those records gives identical joint outcome distributions. Two further scope boundaries belong beside \cref{thm:lightcone}. First, the locality condition on a history-dependent law cannot be omitted: if a law sets a distant exchange by reading the choice inside $D$, then $\rho_A$ can change immediately outside $J^+(D)$. Second, if a dynamical law also chooses \emph{which} pair of accounts meets next based on each account's own causal past (an appointment law), extending silence beyond a common fixed schedule remains conjectural unless matching meeting schedules and serialization orders on the unreached region are proved.
+
+\subsection{The carrier cost of a wider aperture}\label{sec:carrier}
+
+Widening an aperture by taking in an outside carrier system $C$ is bounded above by the Hilbert-space dimension of $C$.
+
+\begin{theorem}[Carrier cost bound]\label{thm:carrier}
+In any pure joint state of unit norm on $\mathcal H_R\otimes\mathcal H_A\otimes\mathcal H_C\otimes\mathcal H_{O'}$ with $S(R)>0$ and $\dim\mathcal H_C=d$,
+\begin{equation}\label{eq:carrier}
+\bigl(\share{AC}-\share A\bigr)\,S(R)=\tfrac12 I(R:C\mid A)\leq\log_2 d,
+\end{equation}
+with both $S(R)$ and $\log_2 d$ measured in bits (or in any common logarithm base).
+\end{theorem}
+
+\begin{proof}
+By definition of mutual and conditional mutual information,
+\begin{align*}
+2\bigl(\share{AC}-\share A\bigr)\,S(R)
+  &= I(R:AC)-I(R:A)=I(R:C\mid A)\\
+  &= \bigl(S(AC)-S(A)\bigr)+\bigl(S(RA)-S(RAC)\bigr).
+\end{align*}
+Subadditivity gives $S(AC)-S(A)\leq S(C)$, and the Araki--Lieb triangle inequality \cite{NielsenChuang2010} gives $S(RA)-S(RAC)\leq S(C)$. Adding the two inequalities yields $I(R:C\mid A)\leq 2S(C)\leq 2\log_2 d$. Divide by $2$.
+\end{proof}
+
+\Cref{thm:carrier} is a single-shot entropy bound, not an asymptotic coding theorem. Separately, in the asymptotic many-copy regime of quantum state redistribution \cite{DevetakYard2008} (where a sender holds $CO'$, a receiver holds $A$, $R$ is an inaccessible reference, and free shared entanglement is available), $\frac12 I(R:C\mid A)$ equals the asymptotic communication rate in qubits per copy to transfer $C$ to the receiver; when transferring all remaining outside systems brings the final share to $1$, that asymptotic rate reduces to $(1-\share A)S(R)$ qubits per copy. For a partial carrier $C$, the gain can be strictly smaller than $1-\share A$: in \cref{tab:carrier}, taking in a second classical copy while another copy remains outside leaves the share at $1/2$ with zero gain. \Cref{tab:carrier} records four worked cases from the companion suite (which also checks \cref{eq:carrier} across $\val{aperture.carrier.tested}{24}$ generic joint states of dimensions $d=2,3,4$).
+
+\begin{table}[tb]
+\caption{Carrier cost of widening an aperture by a carrier $C$ of effective Hilbert-space dimension $d$ (for the two-rail outsider of \cref{sec:ten}, $d=2$ is the occupied one-unit code dimension), illustrating \cref{eq:carrier}. Provenance: $d$ and $\log_2 d$ \Input; gains, $S(R)$, and costs \Calc.}\label{tab:carrier}
+\small
+\begin{tabularx}{\textwidth}{@{}Lllll@{}}
+\toprule
+Carrier taken in & Gain $\Delta\share A$ & $S(R)$ (bits) & Cost (bits) & Ceiling $\log_2 d$\\
+\midrule
+Partner of a $2$-state thing ($d=2$) & $\val{aperture.carrier.cases.pair_taken_in.gain}{1}$ & $\val{aperture.carrier.cases.pair_taken_in.size_of_thing_bits}{1}$ & $\val{aperture.carrier.cases.pair_taken_in.cost_bits}{1}$ & $\val{aperture.carrier.cases.pair_taken_in.limit_bits}{1}$\\
+Partner of a $4$-state thing ($d=4$) & $\val{aperture.carrier.cases.four_state_pair.gain}{1}$ & $\val{aperture.carrier.cases.four_state_pair.size_of_thing_bits}{2}$ & $\val{aperture.carrier.cases.four_state_pair.cost_bits}{2}$ & $\val{aperture.carrier.cases.four_state_pair.limit_bits}{2}$\\
+Outsider of \cref{sec:ten} at $V=1/\sqrt2$ (code $d=2$) & $\val{aperture.carrier.cases.outsider_taken_in.gain}{0.30044}$ & $\val{aperture.carrier.cases.outsider_taken_in.size_of_thing_bits}{1}$ & $\val{aperture.carrier.cases.outsider_taken_in.cost_bits}{0.30044}$ & $\val{aperture.carrier.cases.outsider_taken_in.limit_bits}{1}$\\
+Second copy while one stays outside ($d=2$) & $\val{aperture.carrier.cases.second_copy.gain}{0}$ & $\val{aperture.carrier.cases.second_copy.size_of_thing_bits}{1}$ & $\val{aperture.carrier.cases.second_copy.cost_bits}{0}$ & $\val{aperture.carrier.cases.second_copy.limit_bits}{1}$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Two-question game and rejected rival formulas}\label{sec:rivals}
+
+In the Clauser--Horne--Shimony--Holt game with uniformly drawn question pairs, two separated players win with probability $1/2+\mathcal B/8$: at most $\val{aperture.game.shared_past}{3/4}$ under any classical local-hidden-variable strategy (local responses, setting independence, and shared classical randomness, giving $\mathcal B\leq\val{aperture.game.classical_limit}{2}$), $\val{aperture.game.after_ten}{0.82255}$ after the ten exchanges at $V=1/\sqrt2$ and $t=36^\circ$, and at most $\val{aperture.game.most}{0.85355}$ at $V=1$ ($\mathcal B=\val{aperture.game.largest}{2.8284}$).
+
+\Cref{tab:rivals} contrasts \cref{eq:even} and \cref{eq:signature} at $V=1/\sqrt2$ against six superficially similar rival formulas, all rejected numerically by wide margins. (Note that the fourth row mixes logarithm bases, substituting nats in $\Hb$ against bits in $2S(R)=2$; a consistent change of logarithm base in both numerator and denominator cancels identically.) Finally, observe a conditional identification caveat: within the balanced, orthogonal-aperture family ($p=1/2$, $V_A=0$), if an experiment reports only a single Bell value $\mathcal B\in(2,2\sqrt2)$ without independently measuring the outside overlap $V$, then inferring $V$ from \cref{eq:signature} assumes both that the implemented settings realize the optimum and that $V$ is free; under that condition any rival function of $V$ whose range contains the observed value $\mathcal B$ (such as $2+(2\sqrt2-2)V$ on $[0,1]$, or $\sqrt2(1+V)$ on $[\sqrt2-1,1]$, noting the latter takes values below $2$ for $V<\sqrt2-1$) matches the single measured value at its own fitted $V\in[0,1]$. Testing the functional form against $V$ requires varying or measuring the environmental mark independently, and coincides identically with standard quantum mechanics.
+
+\begin{table}[tb]
+\caption{Six rival formulas tested against exact joint states at $V=1/\sqrt2$ ($p=1/2$, $V_A=0$). Provenance: all columns \Calc.}\label{tab:rivals}
+\small
+\begin{tabularx}{\textwidth}{@{}Llll@{}}
+\toprule
+Rival formula & Rival value & Exact value & Miss\\
+\midrule
+$\share A=V$ & $\val{aperture.rivals.likeness.gives}{0.70711}$ & $\val{aperture.rivals.likeness.instead_of}{0.69956}$ & $\val{aperture.rivals.likeness.misses_by}{0.00754}$\\
+$\share A=(1+V)/2$ & $\val{aperture.rivals.larger_chance.gives}{0.85355}$ & $\val{aperture.rivals.larger_chance.instead_of}{0.69956}$ & $\val{aperture.rivals.larger_chance.misses_by}{0.15399}$\\
+$\share A=(1+V^2)/2$ (linear entropy $x-x^2$) & $\val{aperture.rivals.square.gives}{0.75000}$ & $\val{aperture.rivals.square.instead_of}{0.69956}$ & $\val{aperture.rivals.square.misses_by}{0.05044}$\\
+$\Hb$ in nats inside \cref{eq:even} (mixed base) & $\val{aperture.rivals.natural_logarithm.gives}{0.79175}$ & $\val{aperture.rivals.natural_logarithm.instead_of}{0.69956}$ & $\val{aperture.rivals.natural_logarithm.misses_by}{0.09219}$\\
+$\mathcal B=2+(2\sqrt2-2)V$ & $\val{aperture.rivals.straight_line.gives}{2.5858}$ & $\val{aperture.rivals.straight_line.instead_of}{2.4495}$ & $\val{aperture.rivals.straight_line.misses_by}{0.1363}$\\
+$\mathcal B=\sqrt2(1+V)$ & $\val{aperture.rivals.other_line.gives}{2.4142}$ & $\val{aperture.rivals.other_line.instead_of}{2.4495}$ & $\val{aperture.rivals.other_line.misses_by}{0.0353}$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_silence.pdf}
+\caption{Left: signal bias $2P_{\mathrm{opt}}-1$ at the aperture when the far side applies $e(0,1;0,1)$ (or $X$) immediately after exchange $n$ of \cref{sec:ten} ($V=1/\sqrt2$, $t=36^\circ$). Acts before the outsider finishes marking ($n=5,6,7$) propagate along the chain $R\to O\to A$; acts after exchange $8$ ($n=8,9,10$) drop identically to $\val{aperture.silence.later_act.signal}{0}$. Right: far-side reduced-state change across all dial angles $t\in[0^\circ,90^\circ]$ remains identically $\val{aperture.silence.far_side.signal}{0}$ while the Bell signature climbs linearly in $\sin^2 t$. Data from \Calc{} curves.}\label{fig:silence}
+\end{figure}

@@ -1,0 +1,89 @@
+\PartHeading{II}{Conscious Binding}
+
+\section{Postulates and laminar nesting}\label{sec:postulate}
+
+\subsection{Three strictly separated layers}
+
+Part~I treats an aperture as any subset of accounts one chooses to inspect. Drawing a boundary around six unrelated accounts does not make them a unified system, and no algebraic identity on unitary exchanges ever deduces subjective experience. To keep physical mathematics and interpretive postulates strictly separated, we organize conscious binding into three non-overlapping layers.
+
+\begin{postulate}[Felt interiority at exchange ends, \Post]\label{post:exp}
+Every owned end of every exchange is felt from within.
+\end{postulate}
+
+\Cref{post:exp} is a dual-aspect foundational premise (motivated by Levine's explanatory gap \cite{Levine1983} and Chalmers's hard problem of consciousness \cite{Chalmers1995}). No theorem in this paper derives it, and no numerical computation in this paper uses it.
+
+The second layer is purely mathematical (\Calc): directly on finite directed exchange histories $h$, \cref{sec:coherence} constructs an explicit, parameter-free coherence functional $\phi(B,h)\in[0,1]$ that vanishes when $B$ splits across a missing directed cut, when every key stream inside $B$ locks into affine rank-1 synchrony (\cref{thm:phi_zeros}(a)), or when $B$ consists of fewer than three accounts (noting in \cref{rem:phi-limits} that $\phi>\theta$ does \emph{not} exclude a single common round-level signal when ping order alternates across rounds).
+
+The third layer connects that objective functional to unified experiential perspectives.
+
+\begin{postulate}[Perspective identification, \Post]\label{post:bind}
+Given a coherence functional $\Phi$ and a nonnegative threshold $\theta\geq 0$, a finite aperture $B$ constitutes a unified experiential \emph{perspective} (a bound point of view of the felt ends in \cref{post:exp}) in history $h$ if and only if
+\begin{equation}\label{eq:perspective}
+\Phi(B,h)>\theta
+\qquad\text{and}\qquad
+\Phi(B',h)<\Phi(B,h)\quad\text{for every strict superset } B'\supsetneq B .
+\end{equation}
+\end{postulate}
+
+Two conditions in \cref{post:bind} are essential. First, $\theta\geq 0$ prevents a completely silent full universe (which scores $0$ and has no strict superset) from trivially qualifying at $\theta<0$. Second, the strict drop must hold for \emph{every} strict superset $B'\supsetneq B$, not merely for single-account additions $B\cup\{x\}$: as \cref{sec:whole} exhibits on five accounts, adding either of two outside accounts singly can drop $\phi$ to $0$ while adding both together restores the original score.
+
+The following proposition establishes the exact one-way non-entailments among these layers (note that universal feeling in \cref{post:exp} does itself entail symmetry between the two ends of every exchange, so the relation in (a) is one-way).
+
+\begin{proposition}[Non-entailment between layers]\label{prop:independence}
+Let $\mathcal E$ be a nonempty domain of exchanges.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Exchange symmetry does not entail \cref{post:exp}.} A predicate $F$ on owned exchange ends is symmetric if for every exchange $e=(\ev ab;U)$, the source end of $e$ satisfies $F$ if and only if the destination end satisfies $F$. Both the identically false predicate ($F\equiv\mathrm{false}$) and the identically true predicate ($F\equiv\mathrm{true}$, \cref{post:exp}) satisfy this symmetry on $\mathcal E$.
+\item \emph{\Cref{post:exp} does not entail a unique flat subject partition.} Fix any nonempty history $h$ (containing at least two owned ends) and grant that every owned end of $h$ is felt. Both the universal equivalence relation (all ends belong to a single shared subject) and the equality relation (every end is its own separate micro-subject) are equivalence relations on the owned ends of $h$ compatible with the identical history and physical readout.
+\item \emph{Extensional uniqueness of \cref{post:bind}.} Once $(\Phi,\theta)$ is fixed, any two predicates obeying the biconditional \eqref{eq:perspective} select the exact same collection of apertures on every history $h$ (while the experiential identification itself remains a postulate).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), $\mathrm{false}\leftrightarrow\mathrm{false}$ and $\mathrm{true}\leftrightarrow\mathrm{true}$ both hold at every exchange $e\in\mathcal E$, while on any $e\in\mathcal E$ the two predicates disagree. For (b), any nonempty set with at least two elements admits both the coarsest equivalence relation (one class) and the finest equivalence relation (singleton classes), and neither alters $h$ or any function of $h$. Part (c) follows immediately by transitivity of the biconditional.
+\end{proof}
+
+Two structural remarks delimit \cref{post:bind}. First, \cref{prop:independence}(b) treats a flat equivalence relation on owned ends, whereas \cref{post:bind} selects a nested hierarchy of apertures (\cref{cor:laminar} below); formalizing a hierarchical coexperience relation bridging the two remains open. Second, a weak binding requirement that merely asks for \emph{some} real-valued score distinguishing two serializations or increasing an end count admits trivial witnesses: on four accounts with disjoint exchanges $u=(\ev01;I)$ and $v=(\ev23;I)$, a function reading only the first element of the list separates $[u,v]$ from $[v,u]$ despite their trace equivalence, and a single self-exchange raises $\degend{\{0\}}$ from $0$ to $2$ at zero net transfer. A genuine binding functional must be trace-invariant and structurally nontrivial, which is the task of \cref{sec:coherence}.
+
+\subsection{Ultrametric gluing and laminar nesting}
+
+Any coherence functional defined as the minimum over proper cuts of a maximum spanning weight obeys a universal gluing law.
+
+Let $\mathcal W$ be a finite family of weighted hyperedges: each key $w$ has a finite vertex support $V(w)$ and a nonnegative weight $W(w)\geq 0$. For a finite aperture $B$, write $\mathcal C(B)=\{S\subsetneq B:S\neq\emptyset\}$ for the family of nonempty proper cuts of $B$. A key $w$ \emph{spans} a cut $S\in\mathcal C(B)$ \emph{inside $B$} if
+\[
+V(w)\subseteq B,\qquad V(w)\cap S\neq\emptyset,\qquad V(w)\cap(B\setminus S)\neq\emptyset .
+\]
+Define the cut-bottleneck functional $\Phi(B)=0$ if $\abs{B}<2$, and otherwise
+\begin{equation}\label{eq:bottleneck-abstract}
+\Phi(B)=\min_{S\in\mathcal C(B)}\;\max\Bigl(\{0\}\cup\bigl\{W(w):w\text{ spans }S\text{ inside }B\bigr\}\Bigr) .
+\end{equation}
+
+\begin{theorem}[Ultrametric gluing]\label{thm:ultrametric}
+For every weighted hyperedge family $\mathcal W$ and any two finite apertures $A,B$ with $A\cap B\neq\emptyset$,
+\begin{equation}\label{eq:ultrametric}
+\min\bigl(\Phi(A),\,\Phi(B)\bigr)\leq\Phi(A\cup B) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $m=\min(\Phi(A),\Phi(B))$. If $m=0$, \cref{eq:ultrametric} holds because $\Phi\geq 0$. Assume $m>0$, so $\abs{A}\geq 2$ and $\abs{B}\geq 2$, hence $\abs{A\cup B}\geq 2$. Let $S\in\mathcal C(A\cup B)$ be any nonempty proper cut of $A\cup B$. Choose $x\in A\cap B$. Replacing $S$ by $(A\cup B)\setminus S$ if needed (which leaves spanning unchanged), assume $x\in S$. Since $S\neq A\cup B$, there exists $y\in(A\cup B)\setminus S$.
+
+If $y\in A\setminus S$, then $S_A=S\cap A$ contains $x$ and omits $y$, so $S_A\in\mathcal C(A)$. By \cref{eq:bottleneck-abstract}, some key $w$ with $V(w)\subseteq A$ spans $S_A$ and satisfies $W(w)\geq\Phi(A)\geq m$. Since $V(w)\subseteq A\subseteq A\cup B$, $V(w)\cap S\supseteq V(w)\cap S_A\neq\emptyset$, and $V(w)\cap((A\cup B)\setminus S)\supseteq V(w)\cap(A\setminus S_A)\neq\emptyset$, the same key $w$ spans $S$ inside $A\cup B$. If instead $y\in B\setminus S$, the symmetric argument on $S_B=S\cap B\in\mathcal C(B)$ produces a key $w$ spanning $S$ inside $A\cup B$ with $W(w)\geq\Phi(B)\geq m$. Thus every cut $S\in\mathcal C(A\cup B)$ has a spanning key of weight at least $m$, so $\Phi(A\cup B)\geq m$.
+\end{proof}
+
+Ultrametric gluing alone permits two overlapping subsets to clear $\theta$ simultaneously; combining \cref{thm:ultrametric} with the strict-superset condition of \cref{post:bind} excludes partial overlap.
+
+\begin{corollary}[Laminar nesting of perspectives]\label{cor:laminar}
+Let $\Phi$ be given by \cref{eq:bottleneck-abstract}. Suppose $M_1$ and $M_2$ are perspectives under \cref{post:bind} at thresholds $\theta_1,\theta_2\geq 0$ (not necessarily equal). Then
+\begin{equation}\label{eq:laminar}
+M_1\cap M_2=\emptyset \qquad\text{or}\qquad M_1\subseteq M_2 \qquad\text{or}\qquad M_2\subseteq M_1 .
+\end{equation}
+Moreover, whenever $M_1\subsetneq M_2$, the inner perspective has strictly higher coherence: $\Phi(M_2)<\Phi(M_1)$.
+\end{corollary}
+
+\begin{proof}
+Suppose $M_1\cap M_2\neq\emptyset$, $M_1\not\subseteq M_2$, and $M_2\not\subseteq M_1$. Then $M_1\subsetneq M_1\cup M_2$ and $M_2\subsetneq M_1\cup M_2$. Applying \cref{eq:perspective} to both $M_1$ and $M_2$ gives $\Phi(M_1\cup M_2)<\Phi(M_1)$ and $\Phi(M_1\cup M_2)<\Phi(M_2)$, hence $\Phi(M_1\cup M_2)<\min(\Phi(M_1),\Phi(M_2))$, contradicting \cref{thm:ultrametric}. If $M_1\subsetneq M_2$, then $\Phi(M_2)<\Phi(M_1)$ directly from \cref{eq:perspective} applied to $M_1$.
+\end{proof}
+
+\begin{remark}[Perspectives versus outermost passing sets]\label{rem:outermost}
+\Cref{eq:perspective} selects the threshold-component hierarchy of single-linkage clustering \cite{Sibson1973,CarlssonMemoli2010}, permitting strictly nested perspectives with decreasing coherence. This differs from taking only the outermost inclusion-maximal apertures clearing $\theta$. In the embedded nine-account history of \cref{sec:histories}, $\{0,1,2,3,4,5\}$ is the unique outermost passing aperture, while \cref{eq:perspective} identifies a two-step laminar ladder $\{0,1,2,3\}\subsetneq\{0,1,2,3,4,5\}$.
+\end{remark}

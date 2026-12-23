@@ -1,0 +1,94 @@
+\documentclass{article}
+\newcommand{\val}[2]{#2}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ang}[2]{\langle #1, #2 \rangle}
+\newcommand{\sq}[2]{[ #1, #2 ]}
+\newcommand{\Calc}{[Calculated]}
+\newcommand{\Input}{[Model input / derived bound]}
+\newcommand{\Est}{[Estimated]}
+\newcommand{\Assumed}{[Assumed]}
+\begin{document}
+% a comment with a bare number 0.123 that must be ignored
+\section{A compact manuscript for verification tests} \label{sec:one}
+Light (count \val{counts.2.count}{2}) has mirror sign $\val{mirror.count_2.sign}{-1}$ and leaves
+\val{counts.2.free_strengths}{3} free strengths at four ends. Gravity (count \val{counts.4.count}{4}) has mirror sign
+$\val{mirror.count_4.sign}{1}$ and leaves \val{counts.4.free_strengths}{1} free strength. Count 6 leaves
+\val{counts.6.free_strengths}{0} free strengths. In 1964 and in arXiv:1709.04891, nothing here is a computed result.
+A rule of 0.5pt is drawn: \rule{0.8\textwidth}{0.4pt}
+
+When two particles deflect at $30^\circ$, count 6 misses by $\val{deflection.angles.30.count_6}{1/2} = \val{deflection.angles.30.count_6}{0.50}$
+and count 8 misses by $\val{deflection.angles.30.count_8}{\frac{\sqrt{6}}{4}} = \val{deflection.angles.30.count_8}{0.61237} = \val{deflection.angles.30.count_8}{0.612\ldots}$.
+At the 3-4-5 deflection, the direction parameter is $\val{kinematics.deflected.direction_number}{\frac{3+4i}{10}} = \val{kinematics.deflected.direction_number}{0.3+0.4i}$
+with parts $\val{kinematics.deflected.direction_number.re}{3/10}$ and $\val{kinematics.deflected.direction_number.im}{2/5}$.
+The exact soft sum at count 4 is $\val{faint.count_4_equal.reference_1}{\frac{417088+696976i}{1774305}}$, and the Pauli commutator
+yields $\val{self_action.order.difference}{\frac{1}{2}i}$.
+
+Across all $\val{self_action.tables_of_three_kinds.tried}{19{,}682}$ nonzero antisymmetric three-kind tables with entries in $\{-1,0,1\}$,
+exactly $\val{self_action.tables_of_three_kinds.pass}{20}$ close at count 2.
+Under the momentum shift $z=9$, light gives $\val{shift_clause.sample.light.z_9}{-\frac{1}{10}} = \val{shift_clause.sample.light.z_9}{-0.10}$
+while gravity gives $\val{shift_clause.sample.gravity.z_9}{121/10}$.
+In a hydrogen atom, gravity reads $\val{atom.hydrogen.gravity_reads_MeV}{938.783}$ MeV, the electric-to-gravitational pull ratio is
+$\val{atom.pull_ratio.electron_and_proton}{2.2687\times10^{39}}$, and atom neutrality satisfies $\val{measured.atom_neutrality.limit}{<10^{-21}}$.
+The travelling clock shows $\val{marks.same_ends.clock_that_travelled}{8\sqrt{2}} = \val{marks.same_ends.clock_that_travelled}{11.314}$.
+The pulsar free-fall bound is $\val{measured.gravity_falls_neutron_star.limit}{\le 2.6\times10^{-6}}$, and the titanium-platinum
+difference is $\val{measured.titanium_and_platinum.difference}{-1.5\times10^{-15}} \pm \val{measured.titanium_and_platinum.statistical_error}{2.3\times10^{-15}}$.
+
+\begin{table}[t]
+\caption{Selected counts on the ladder. \Calc} \label{tab:ladder}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Count & Powers read & Mirror sign & Free strengths \\
+\midrule
+light & \val{counts.2.powers_read}{0} & $\val{counts.2.mirror_sign}{-1}$ & \val{counts.2.free_strengths}{3} \\
+gravity & \val{counts.4.powers_read}{1} & $\val{counts.4.mirror_sign}{1}$ & \val{counts.4.free_strengths}{1} \\[2pt]
+count 6 & \val{counts.6.powers_read}{2} & $\val{counts.6.mirror_sign}{-1}$ & \val{counts.6.free_strengths}{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Hydrogen atom charges and empirical neutrality.} \label{tab:atom}
+\begin{tabular}{lcl}
+up quark charge & $\val{atom.charges.up}{\frac{2}{3}}$ & \Calc \\
+down quark charge & $\val{atom.charges.down}{-\frac{1}{3}}$ & \Calc \\
+neutrality limit & $\val{measured.atom_neutrality.limit}{<10^{-21}}$ & \Input \\
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Two words.} \label{tab:words}
+\begin{tabular}{ll} light & count two \\ gravity & count four \\ \end{tabular}
+\end{table}
+
+Two rules without a caption:
+\begin{center}
+\begin{tabular}{@{}ll@{}} light mirror & $g \to -g$ \\ gravity mirror & $g \to +g$ \\ \end{tabular}
+\end{center}
+
+The deflection miss for count 6 is $\val{deflection.formula.count_6}{\sin(\theta)}$ and for count 8 is
+$\val{deflection.formula.count_8}{\sqrt{3/2}\sin(\theta)}$. The soft condition is
+\begin{equation}\label{eq:soft}
+\sum_{a=1}^{N} g_a (y \cdot P_a \cdot b)^{n/2 - 1} = 0 .
+\end{equation}
+\begin{theorem}[Mirror sign]\label{thm:mirror}
+For every even count $n \ge 2$ the mirror sign is $c_n = (-1)^{n/2}$, so a charge and its mirror sum to $1 + c_n$. In particular
+\begin{equation}\label{eq:pair} 1 + (-1)^{n/2} = 0 \quad (n=2), \qquad 1 + (-1)^{n/2} = 2 \quad (n=4) . \end{equation}
+\end{theorem}
+\begin{proof} Direct evaluation:
+\[ (-1)^{2/2} = -1, \qquad (-1)^{4/2} = 1 . \]
+\end{proof}
+
+The page number 144 of a reference \cite{a} is listed as allowed (see Section~\ref{sec:one}).
+Spinor brackets $\ang{1}{2}$ and $\sq{1}{2}$ appear alongside $\half$ and $\ii$.
+
+\begin{figure}[t]
+\includegraphics{stub_fig.pdf}
+\caption{Stub ladder summary showing count-2 and count-4 strengths. \Calc}\label{fig:stub}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{a} S. Weinberg, Phys. Rev. 135, B1049 (1964).
+\bibitem{b} S. Weinberg, Phys. Rev. 138, B988 (1965).
+\end{thebibliography}
+\end{document}

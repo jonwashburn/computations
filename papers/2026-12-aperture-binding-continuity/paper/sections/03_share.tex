@@ -1,0 +1,85 @@
+\PartHeading{I}{The Aperture Law}
+
+\section{The share}\label{sec:share}
+
+\subsection{Double entry}
+
+Divide the world into three parts. $R$ is the thing, $A$ is the aperture, and $O$ is everything outside both. The joint state is pure: $\ket\psi\in\mathcal H_R\otimes\mathcal H_A\otimes\mathcal H_O$ is a unit vector, and all spaces have finite dimension. We write $S(X)$ for the von Neumann entropy of the state of a part $X$, in bits, and
+\[
+I(R:X)=S(R)+S(X)-S(RX)
+\]
+for the mutual information. Its universal upper bound is $2S(R)$ \cite{AdamiCerf1997}, attainable when $X$ has sufficient dimension to purify $R$ (a smaller subsystem $X$ can have a strictly smaller maximum, and a large subsystem can still have zero share if $O$ purifies $R$).
+
+\begin{definition}\label{def:share}
+Let $S(R)>0$. The \emph{share} of the thing that a part $X$ has is
+\begin{equation}\label{eq:share}
+\share X=\frac{I(R:X)}{2S(R)} .
+\end{equation}
+\end{definition}
+
+If $S(R)=0$ the thing has no relation to anything, and there is nothing to share.
+
+\begin{theorem}[Double entry]\label{thm:double}
+For every pure state with $S(R)>0$,
+\begin{equation}\label{eq:double}
+\share A+\share O=1,\qquad 0\leq\share A\leq1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a pure state $S(RA)=S(O)$ and $S(RO)=S(A)$. Hence
+\[
+I(R:A)+I(R:O)=2S(R)+S(A)+S(O)-S(RA)-S(RO)=2S(R).
+\]
+Both terms are nonnegative, because entropy is subadditive. Divide by $2S(R)$.
+\end{proof}
+
+The unnormalized identity $I(R:A)+I(R:O)=2S(R)$ is pure-state entropy duality and is the same conservation law underlying Quantum Darwinism \cite{BlumeKohoutZurek2006}. The share is a statement about what could be done. If $\share A=1$, then $\share O=0$ and the state of $RO$ is a product $\rho_R\otimes\rho_O$. Since two purifications of the same state differ by an isometry on the purifying side \cite{NielsenChuang2010}, there is an isometry $V:\operatorname{supp}(\rho_A)\to\mathcal H_{A_R}\otimes\mathcal H_{A_O}$ from the support of $\rho_A$ (equivalently, a unitary on $A$ after adjoining an auxiliary space of suitable dimension) mapping $\ket\psi$ to $\ket\phi_{R A_R}\otimes\ket\chi_{O A_O}$, splitting the support of $A$ into a purifying partner of $R$ and a purifying partner of $O$. The physical space $\mathcal H_A$ itself need not factorize into two subsystems whose dimensions divide $\dim\mathcal H_A$: for example, within qubit-register dimensions $\dim R=4$, $\dim A=16$, and $\dim O=8$, the state
+\[
+\ket\psi=15^{-1/2}\sum_{i=0}^{2}\sum_{j=0}^{4}\ket{i}_R\ket{5i+j}_A\ket{j}_O
+\]
+has $\rho_{RO}=(I_3/3)\otimes(I_5/5)$ on its support (ranks $\val{aperture.double_entry.purification_rank15.rank_R}{3}$ and $\val{aperture.double_entry.purification_rank15.rank_O}{5}$) and $\share A=\val{aperture.double_entry.purification_rank15.share_A}{1}$, yet embedding both purifiers as tensor factors of the entire register $\mathcal H_A$ would require integer dimensions at least $3$ and $5$ whose product divides $16$, and no such pair exists. An isometry $V$ on the rank-$\val{aperture.double_entry.purification_rank15.rank_A}{15}$ support $\operatorname{supp}(\rho_A)$ still splits $A$ into purifying partners of $R$ and $O$, while the world outside has zero correlation with $R$.
+
+\begin{theorem}[A narrower aperture has no larger share]\label{thm:monotone}
+If $A$ consists of two parts, $A=A_1A_2$, then $\share{A_1}\leq\share{A_1A_2}$. Hence two apertures with no account in common satisfy $\share{A_1}+\share{A_2}\leq1$.
+\end{theorem}
+
+\begin{proof}
+The first inequality is $S(RA_1A_2)+S(A_1)\leq S(RA_1)+S(A_1A_2)$, the strong subadditivity of Lieb and Ruskai \cite{LiebRuskai1973}. For the second, $A_2$ lies outside $R$ and $A_1$, so $\share{A_2}\leq1-\share{A_1}$ by the first inequality and \cref{thm:double}.
+\end{proof}
+
+So the share cannot be had twice. The first inequality is strong subadditivity, and the second is weak monotonicity (equivalent to strong subadditivity via purification); in related contexts, entanglement measures obey analogous monogamy relations \cite{CKW2000,KoashiWinter2004}.
+
+\begin{proposition}[Above one half]\label{prop:half}
+If the state of $RA$ is separable, that is, a mixture of product states, then $\share A\leq 1/2$. An aperture with a share above one half is therefore entangled with the thing. The converse is false.
+\end{proposition}
+
+\begin{proof}
+Let $\rho_{RA}=\sum_iq_i\,\rho_i\otimes\sigma_i$. The conditional entropy $S(R|A)=S(RA)-S(A)$ is concave in the state, which is strong subadditivity again. So $S(R|A)\geq\sum_iq_iS(\rho_i)\geq0$, and $I(R:A)=S(R)-S(R|A)\leq S(R)$. This entropic separability inequality is due to Horodecki and Horodecki \cite[pp.~147--152]{HorodeckiHorodecki1994} (proved directly from concavity of conditional entropy \cite{NielsenChuang2010}). For the converse, mix the state $(\ket{00}+\ket{11})/\sqrt2$ of two accounts, with weight $2/5$, and the evenly mixed state, with weight $3/5$. The mixture is entangled, since the weight is above $1/3$, and its share is below one half.
+\end{proof}
+
+\subsection{What can change a share}
+
+\begin{theorem}[Only an exchange between two parts changes a share under lossless local acts]\label{thm:local}
+A lossless unitary act on $R$ alone, on $A$ alone, or on $O$ alone changes neither $\share A$ nor $\share O$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:double} it is enough to follow $\share A$, which is a function of $S(R)$, $S(A)$ and $S(RA)$. An act on $O$ changes none of the three states. An act on $R$ or on $A$ conjugates the states that contain it by a unitary matrix and leaves the other one alone. Entropy does not change under such a conjugation.
+\end{proof}
+
+Three remarks fix the scope of this statement.
+
+\emph{Lossless is needed.} A local channel on $A$ that loses something is a unitary act on $A$ together with an initially independent auxiliary system that afterwards belongs to $O$ (an initially correlated outside register could instead import correlations). Such a lossy channel can lower the share, and by \cref{thm:monotone} it cannot raise it.
+
+\emph{The exchange need not touch the aperture.} An exchange between $R$ and $O$ joins two parts. It can change my share of the thing although nothing has crossed my edge. This is what a mark does, and \cref{sec:sides} computes it.
+
+\emph{No clock.} By \cref{lem:order} the share does not depend on the order in which exchanges without a common account are listed.
+
+\begin{remark}[Where entropy is needed]\label{rem:forced}
+\Cref{eq:double} for the sum (pure-state entropy duality) and \cref{thm:local} hold for any spectral functional $D(\rho)$ that vanishes on pure states, is invariant under appending zero eigenvalues (zero-padding invariance, since complementary reductions of a pure state share nonzero eigenvalues but may have different zero multiplicities), and satisfies $D(\rho_R)\neq 0$. Zero-padding invariance cannot be dropped: for $D(\rho)=\dim(\rho)(1-\tr\rho^2)$ on a Bell pair $RA$ with a pure qubit $O$, we get $D(R)=D(A)=1$, $D(RO)=2$, and $D(O)=D(RA)=0$, giving a sum of $1/2$ rather than $1$. Conservation alone therefore does not single out von Neumann entropy. By contrast, \cref{thm:monotone} and the formulas of \cref{sec:sides,sec:dial} fail for generic spectral functionals: the linear entropy $\sum_i(w_i-w_i^2)$ violates strong subadditivity when $RA_1$ is a Bell pair and $A_2$ is independently maximally mixed (purified outside), where the left-hand side of strong subadditivity equals $1$ and the right-hand side equals $3/4$. If one requires a trace-form size $\sum_i g(w_i)$ with $g$ continuous on $[0,1]$, not identically zero, and additive on product distributions over all finite probability distributions ($\sum_{i,j} g(p_i q_j)=\sum_i g(p_i)+\sum_j g(q_j)$), then $g(w)=-c\,w\log w$ by the main theorem of Chaundy and McLeod \cite[pp.~7--8]{ChaundyMcLeod1960} (developed systematically among sum-form additive characterizations in \cite{AczelDaroczy1975}): indeed, fixing $q$ and setting $f(x)=\sum_j g(x q_j)-g(x)$, product additivity forces $\sum_i f(p_i)$ to depend only on $q$, so comparing a lumped part $x+y$ against two parts $x,y$ makes $f$ additive on $[0,1]$; continuity gives $f(x)=x\sum_j g(q_j)$, and repeating the same argument in $y$ yields $g(xy)=x g(y)+y g(x)$, whose continuous nonzero solutions are $-c\,w\log w$. The constant $c$ cancels in \cref{eq:share}, fixing the share uniquely.
+\end{remark}
+
+\begin{remark}[One number is not an order]\label{rem:order}
+Let the thing be one account that is even between empty and full, and let $\ket\pm=(\ket0\pm\ket1)/\sqrt2$. In the state $(\ket{000}+\ket{111})/\sqrt2$ the aperture, which is the second account, tells with certainty whether the thing is empty or full, and has no idea whether it is $\ket+$ or $\ket-$. With $\ket\pm$ in the place of $\ket0,\ket1$ for the thing it is the other way round. Both apertures have the share one half. The share is a measure of how much, and it does not say which of two apertures is better at a given question.
+\end{remark}

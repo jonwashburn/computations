@@ -1,0 +1,46 @@
+% Why Light and Gravity Are the Only Long-Range Forces
+% Compile with LuaLaTeX and BibTeX: lualatex main && bibtex main && lualatex main && lualatex main
+\documentclass[12pt]{article}
+\input{preamble}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\IfFileExists{brand/recognition-physics-mark.pdf}{\includegraphics[height=12mm]{brand/recognition-physics-mark.pdf}\par\vspace{3mm}}{}%
+{\fontsize{23}{27}\selectfont\bfseries Why Light and Gravity Are the Only\\ Long-Range Forces\par}
+\vspace{1.8mm}
+{\fontsize{13}{17}\selectfont Helicity-Preserving Long-Range Forces, Universal Coupling,\\ and the Missing Axiom for Gravity\par}
+\vspace{4mm}
+{\large Jonathan Washburn}\par
+\vspace{1mm}
+{\small Distinction Labs, Austin, Texas\par}
+\vspace{1mm}
+{\small 22 December 2026\par}
+\end{center}
+\vspace{-4mm}
+
+\begin{abstract}
+\noindent
+We analyze tree-level four-point and soft consistency constraints on interactions among finitely many massless species in flat four-dimensional spacetime, labeling each species by its integer count $c$ (twice helicity: $c = 2$ for light, $c = 4$ for gravity). From Lorentz covariance, analyticity, graded pole factorization, and positive intermediate weights, a single four-end spinor chart (requiring no joint regularity at $x=y=0$) yields the signed first-side pair bound $c_i \le 2K$ ($K \ge 0$) and room bound $c_i \le K + 2$ (and conjugates on the second side). For nonzero leading helicity-preserving couplings $(n, c, -c)$ on spinning massless sources ($c \neq 0$, positive count or conjugate), parity forces $n$ even and confines $|n| \in \{2, 4\}$ (without selecting electromagnetism over non-abelian spin-$1$ theories; count $0$ on scalars, possible scalar forces on massive bodies, count $3$, non-reading vertices $K \ge n$, contact terms, gluon confinement, and macroscopic free fall remain open). On the balanced sector $(n, -n, c, -c)$ projected to momentum dimension $2K-2$, no reading act ($1 \le K \le n-1$) survives at $n \ge 5$, leaving $(n, K) \in \{(2, 1), (3, 2), (4, 2)\}$. Contour reconstruction of the $+n$ soft factor gives $E_q^{-1}$ scaling for diagonal helicity-preserving acts and requires conserving $n/2 - 1$ powers of momentum: four deflected legs leave $\val{conserved.one_process.4.count_2}{3}$ free strengths at count $2$, $\val{conserved.one_process.4.count_4}{1}$ universal strength at count $4$, and $\val{conserved.one_process.4.count_6}{0}$ at $n \ge 6$. Soft mirror couplings flip by $(-1)^{n/2}$, while self-interaction separates abelian light, compact-type count-$2$ algebras ($\ge \val{self_action.kinds_needed.count_2}{3}$ species), and a unique diagonal graviton per connected component (and under a single active universal diagonal graviton, a nonzero count-$3$ reading forces superpartners for all species). Crucially, the base demands allow $\kappa = 0$ (trivially via $F \equiv 0$, and with interacting pure light on $c \in \{0, 1\}$; all-multiplicity QED and Einstein--Maxwell existence is cited). For a spinning species with diagonal couplings, joint reading with its antiparticle (\textsc{pair}) is locally equivalent to count-$4$ coupling; conversely, strict one-sided BCFW shift decay obeyed by bare light on spin-$1/2$ accounts ($|c| = 1$) forces $\kappa = 0$ on any universally linked component containing $|c| \le 2$. Conditional on cited inputs (Weinberg's massive soft factor, one-loop anomaly traces, family content, soft-memory correspondence), we connect these bounds to free fall, electron-proton neutrality, and directional memory. The core results trace to Weinberg, Benincasa--Cachazo, McGady--Rodina, and collaborators; we supply a self-contained chart proof, unified graded sewing, narrowed scopes, counterexamples, and an exact-rational companion suite.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_demands}
+\input{sections/03_four_ends}
+\input{sections/04_faint_and_deflection}
+\input{sections/05_mirror_and_self}
+\input{sections/06_missing_axiom}
+\input{sections/07_atom_neutrality}
+\input{sections/08_soft_marks}
+\input{sections/09_benchmarks_and_premises}
+\input{sections/10_literature_and_open}
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\input{sections/app_a_signs}
+\input{sections/app_b_checks}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

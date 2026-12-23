@@ -1,0 +1,771 @@
+Keys for the paper: \val{key}{printed text}. One line for each number in fixtures.json that has a name.
+Printed text: an integer, a decimal (compared at the printed rounding), a/b or \frac{a}{b}, 2.1225\times10^{-6}, or an inequality <10^{-14}.
+Second column: the tag. Third column: one way to print it.
+
+aperture.double_entry.formula                                  [Calculated]                   share(A) = [S(R) + S(A) - S(RA)]/(2 S(R)),  share(A) + share(O) = 1
+aperture.double_entry.scope                                    [Calculated]                   one joint state of the thing R, the aperture A and everything outside O; S(R) is not zero
+aperture.double_entry.cases                                    [Model input / derived bound]  12
+aperture.double_entry.sum                                      [Calculated]                   1
+aperture.double_entry.agrees.worst_miss                        [Calculated]                   (print the bound beside it)
+aperture.double_entry.agrees.bound                             [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.double_entry.left_out                                 [Calculated]                   0.32976   (how far the sum falls short, at least, when a part of the outside is not counted)
+aperture.double_entry.purification_rank15.dims                 [Model input / derived bound]  4, 16, 8
+aperture.double_entry.purification_rank15.rank_R               [Calculated]                   3
+aperture.double_entry.purification_rank15.rank_A               [Calculated]                   15
+aperture.double_entry.purification_rank15.rank_O               [Calculated]                   5
+aperture.double_entry.purification_rank15.share_A              [Calculated]                   1
+aperture.double_entry.purification_rank15.share_O              [Calculated]                   0
+aperture.even.formula                                          [Calculated]                   share = 1 - H((1 + V)/2)/2
+aperture.even.outside_formula                                  [Calculated]                   H((1 + V)/2)/2
+aperture.even.signature_formula                                [Calculated]                   2 sqrt(1 + V^2)
+aperture.even.scope                                            [Calculated]                   two sides of equal weight; contact with the outside leaves marks only; the aperture has an account of the thing
+aperture.even.points.V_0.V                                     [Model input / derived bound]  0
+aperture.even.points.V_0.share                                 [Calculated]                   1/2 or 0.5
+aperture.even.points.V_0.outside                               [Calculated]                   1/2 or 0.5
+aperture.even.points.V_0.signature                             [Calculated]                   2
+aperture.even.points.V_3_5.V                                   [Model input / derived bound]  3/5 or 0.6
+aperture.even.points.V_3_5.share                               [Calculated]                   0.63904
+aperture.even.points.V_3_5.outside                             [Calculated]                   0.36096
+aperture.even.points.V_3_5.signature                           [Calculated]                   2.3324
+aperture.even.points.V_4_5.V                                   [Model input / derived bound]  4/5 or 0.8
+aperture.even.points.V_4_5.share                               [Calculated]                   0.7655
+aperture.even.points.V_4_5.outside                             [Calculated]                   0.2345
+aperture.even.points.V_4_5.signature                           [Calculated]                   2.5612
+aperture.even.points.V_9_10.V                                  [Model input / derived bound]  9/10 or 0.9
+aperture.even.points.V_9_10.share                              [Calculated]                   0.8568
+aperture.even.points.V_9_10.outside                            [Calculated]                   0.1432
+aperture.even.points.V_9_10.signature                          [Calculated]                   2.6907
+aperture.even.points.V_1.V                                     [Model input / derived bound]  1
+aperture.even.points.V_1.share                                 [Calculated]                   1
+aperture.even.points.V_1.outside                               [Calculated]                   0
+aperture.even.points.V_1.signature                             [Calculated]                   2.8284
+aperture.even.points.V_root_half.V                             [Model input / derived bound]  0.70711
+aperture.even.points.V_root_half.share                         [Calculated]                   0.69956
+aperture.even.points.V_root_half.outside                       [Calculated]                   0.30044
+aperture.even.points.V_root_half.signature                     [Calculated]                   2.4495
+aperture.even.agrees.worst_miss                                [Calculated]                   (print the bound beside it)
+aperture.even.agrees.bound                                     [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.even.without_an_end.formula                           [Calculated]                   share = H((1 + V)/2)/2
+aperture.even.without_an_end.scope                             [Calculated]                   the aperture has traces of the thing and none of its accounts; V is the likeness of what it has on the two sides
+aperture.even.without_an_end.most                              [Calculated]                   1/2 or 0.5
+aperture.even.without_an_end.agrees.worst_miss                 [Calculated]                   (print the bound beside it)
+aperture.even.without_an_end.agrees.bound                      [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.uneven.formula                                        [Calculated]                   share = 1 - H(L)/(2 H(p))
+aperture.uneven.larger_weight                                  [Calculated]                   L = [1 + sqrt(1 - 4 p (1 - p)(1 - V^2))]/2
+aperture.uneven.scope                                          [Calculated]                   0 < p < 1; the aperture is in two orthogonal states on the two sides; contact with the outside leaves marks only
+aperture.uneven.points.p_1_2_V_0.p                             [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_0.V                             [Model input / derived bound]  0
+aperture.uneven.points.p_1_2_V_0.larger_weight                 [Calculated]                   0.5
+aperture.uneven.points.p_1_2_V_0.size_of_thing_bits            [Calculated]                   1
+aperture.uneven.points.p_1_2_V_0.share                         [Calculated]                   0.5
+aperture.uneven.points.p_1_2_V_0.outside                       [Calculated]                   0.5
+aperture.uneven.points.p_1_2_V_0.even_formula                  [Calculated]                   0.5
+aperture.uneven.points.p_1_2_V_1_4.p                           [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_1_4.V                           [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_1_2_V_1_4.larger_weight               [Calculated]                   0.625
+aperture.uneven.points.p_1_2_V_1_4.size_of_thing_bits          [Calculated]                   1
+aperture.uneven.points.p_1_2_V_1_4.share                       [Calculated]                   0.52278
+aperture.uneven.points.p_1_2_V_1_4.outside                     [Calculated]                   0.47722
+aperture.uneven.points.p_1_2_V_1_4.even_formula                [Calculated]                   0.52278
+aperture.uneven.points.p_1_2_V_1_2.p                           [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_1_2.V                           [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_1_2.larger_weight               [Calculated]                   0.75
+aperture.uneven.points.p_1_2_V_1_2.size_of_thing_bits          [Calculated]                   1
+aperture.uneven.points.p_1_2_V_1_2.share                       [Calculated]                   0.59436
+aperture.uneven.points.p_1_2_V_1_2.outside                     [Calculated]                   0.40564
+aperture.uneven.points.p_1_2_V_1_2.even_formula                [Calculated]                   0.59436
+aperture.uneven.points.p_1_2_V_3_4.p                           [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_3_4.V                           [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_1_2_V_3_4.larger_weight               [Calculated]                   0.875
+aperture.uneven.points.p_1_2_V_3_4.size_of_thing_bits          [Calculated]                   1
+aperture.uneven.points.p_1_2_V_3_4.share                       [Calculated]                   0.72822
+aperture.uneven.points.p_1_2_V_3_4.outside                     [Calculated]                   0.27178
+aperture.uneven.points.p_1_2_V_3_4.even_formula                [Calculated]                   0.72822
+aperture.uneven.points.p_1_2_V_9_10.p                          [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_9_10.V                          [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_1_2_V_9_10.larger_weight              [Calculated]                   0.95
+aperture.uneven.points.p_1_2_V_9_10.size_of_thing_bits         [Calculated]                   1
+aperture.uneven.points.p_1_2_V_9_10.share                      [Calculated]                   0.8568
+aperture.uneven.points.p_1_2_V_9_10.outside                    [Calculated]                   0.1432
+aperture.uneven.points.p_1_2_V_9_10.even_formula               [Calculated]                   0.8568
+aperture.uneven.points.p_1_2_V_1.p                             [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_1_2_V_1.V                             [Model input / derived bound]  1
+aperture.uneven.points.p_1_2_V_1.larger_weight                 [Calculated]                   1
+aperture.uneven.points.p_1_2_V_1.size_of_thing_bits            [Calculated]                   1
+aperture.uneven.points.p_1_2_V_1.share                         [Calculated]                   1
+aperture.uneven.points.p_1_2_V_1.outside                       [Calculated]                   0
+aperture.uneven.points.p_1_2_V_1.even_formula                  [Calculated]                   1
+aperture.uneven.points.p_3_5_V_0.p                             [Model input / derived bound]  3/5 or 0.6
+aperture.uneven.points.p_3_5_V_0.V                             [Model input / derived bound]  0
+aperture.uneven.points.p_3_5_V_0.larger_weight                 [Calculated]                   0.6
+aperture.uneven.points.p_3_5_V_0.size_of_thing_bits            [Calculated]                   0.97095
+aperture.uneven.points.p_3_5_V_0.share                         [Calculated]                   0.5
+aperture.uneven.points.p_3_5_V_0.outside                       [Calculated]                   0.5
+aperture.uneven.points.p_3_5_V_0.even_formula                  [Calculated]                   0.5
+aperture.uneven.points.p_3_5_V_1_4.p                           [Model input / derived bound]  3/5 or 0.6
+aperture.uneven.points.p_3_5_V_1_4.V                           [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_3_5_V_1_4.larger_weight               [Calculated]                   0.65811
+aperture.uneven.points.p_3_5_V_1_4.size_of_thing_bits          [Calculated]                   0.97095
+aperture.uneven.points.p_3_5_V_1_4.share                       [Calculated]                   0.52283
+aperture.uneven.points.p_3_5_V_1_4.outside                     [Calculated]                   0.47717
+aperture.uneven.points.p_3_5_V_1_4.even_formula                [Calculated]                   0.52278
+aperture.uneven.points.p_3_5_V_1_2.p                           [Model input / derived bound]  3/5 or 0.6
+aperture.uneven.points.p_3_5_V_1_2.V                           [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_3_5_V_1_2.larger_weight               [Calculated]                   0.76458
+aperture.uneven.points.p_3_5_V_1_2.size_of_thing_bits          [Calculated]                   0.97095
+aperture.uneven.points.p_3_5_V_1_2.share                       [Calculated]                   0.59455
+aperture.uneven.points.p_3_5_V_1_2.outside                     [Calculated]                   0.40545
+aperture.uneven.points.p_3_5_V_1_2.even_formula                [Calculated]                   0.59436
+aperture.uneven.points.p_3_5_V_3_4.p                           [Model input / derived bound]  3/5 or 0.6
+aperture.uneven.points.p_3_5_V_3_4.V                           [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_3_5_V_3_4.larger_weight               [Calculated]                   0.88079
+aperture.uneven.points.p_3_5_V_3_4.size_of_thing_bits          [Calculated]                   0.97095
+aperture.uneven.points.p_3_5_V_3_4.share                       [Calculated]                   0.72857
+aperture.uneven.points.p_3_5_V_3_4.outside                     [Calculated]                   0.27143
+aperture.uneven.points.p_3_5_V_3_4.even_formula                [Calculated]                   0.72822
+aperture.uneven.points.p_3_5_V_9_10.p                          [Model input / derived bound]  3/5 or 0.6
+aperture.uneven.points.p_3_5_V_9_10.V                          [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_3_5_V_9_10.larger_weight              [Calculated]                   0.95211
+aperture.uneven.points.p_3_5_V_9_10.size_of_thing_bits         [Calculated]                   0.97095
+aperture.uneven.points.p_3_5_V_9_10.share                      [Calculated]                   0.85716
+aperture.uneven.points.p_3_5_V_9_10.outside                    [Calculated]                   0.14284
+aperture.uneven.points.p_3_5_V_9_10.even_formula               [Calculated]                   0.8568
+aperture.uneven.points.p_3_5_V_1.p                             [Model input / derived bound]  3/5 or 0.6
+aperture.uneven.points.p_3_5_V_1.V                             [Model input / derived bound]  1
+aperture.uneven.points.p_3_5_V_1.larger_weight                 [Calculated]                   1
+aperture.uneven.points.p_3_5_V_1.size_of_thing_bits            [Calculated]                   0.97095
+aperture.uneven.points.p_3_5_V_1.share                         [Calculated]                   1
+aperture.uneven.points.p_3_5_V_1.outside                       [Calculated]                   0
+aperture.uneven.points.p_3_5_V_1.even_formula                  [Calculated]                   1
+aperture.uneven.points.p_7_10_V_0.p                            [Model input / derived bound]  7/10 or 0.7
+aperture.uneven.points.p_7_10_V_0.V                            [Model input / derived bound]  0
+aperture.uneven.points.p_7_10_V_0.larger_weight                [Calculated]                   0.7
+aperture.uneven.points.p_7_10_V_0.size_of_thing_bits           [Calculated]                   0.88129
+aperture.uneven.points.p_7_10_V_0.share                        [Calculated]                   0.5
+aperture.uneven.points.p_7_10_V_0.outside                      [Calculated]                   0.5
+aperture.uneven.points.p_7_10_V_0.even_formula                 [Calculated]                   0.5
+aperture.uneven.points.p_7_10_V_1_4.p                          [Model input / derived bound]  7/10 or 0.7
+aperture.uneven.points.p_7_10_V_1_4.V                          [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_7_10_V_1_4.larger_weight              [Calculated]                   0.73049
+aperture.uneven.points.p_7_10_V_1_4.size_of_thing_bits         [Calculated]                   0.88129
+aperture.uneven.points.p_7_10_V_1_4.share                      [Calculated]                   0.52299
+aperture.uneven.points.p_7_10_V_1_4.outside                    [Calculated]                   0.47701
+aperture.uneven.points.p_7_10_V_1_4.even_formula               [Calculated]                   0.52278
+aperture.uneven.points.p_7_10_V_1_2.p                          [Model input / derived bound]  7/10 or 0.7
+aperture.uneven.points.p_7_10_V_1_2.V                          [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_7_10_V_1_2.larger_weight              [Calculated]                   0.80414
+aperture.uneven.points.p_7_10_V_1_2.size_of_thing_bits         [Calculated]                   0.88129
+aperture.uneven.points.p_7_10_V_1_2.share                      [Calculated]                   0.59515
+aperture.uneven.points.p_7_10_V_1_2.outside                    [Calculated]                   0.40485
+aperture.uneven.points.p_7_10_V_1_2.even_formula               [Calculated]                   0.59436
+aperture.uneven.points.p_7_10_V_3_4.p                          [Model input / derived bound]  7/10 or 0.7
+aperture.uneven.points.p_7_10_V_3_4.V                          [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_7_10_V_3_4.larger_weight              [Calculated]                   0.89765
+aperture.uneven.points.p_7_10_V_3_4.size_of_thing_bits         [Calculated]                   0.88129
+aperture.uneven.points.p_7_10_V_3_4.share                      [Calculated]                   0.72971
+aperture.uneven.points.p_7_10_V_3_4.outside                    [Calculated]                   0.27029
+aperture.uneven.points.p_7_10_V_3_4.even_formula               [Calculated]                   0.72822
+aperture.uneven.points.p_7_10_V_9_10.p                         [Model input / derived bound]  7/10 or 0.7
+aperture.uneven.points.p_7_10_V_9_10.V                         [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_7_10_V_9_10.larger_weight             [Calculated]                   0.95837
+aperture.uneven.points.p_7_10_V_9_10.size_of_thing_bits        [Calculated]                   0.88129
+aperture.uneven.points.p_7_10_V_9_10.share                     [Calculated]                   0.85831
+aperture.uneven.points.p_7_10_V_9_10.outside                   [Calculated]                   0.14169
+aperture.uneven.points.p_7_10_V_9_10.even_formula              [Calculated]                   0.8568
+aperture.uneven.points.p_7_10_V_1.p                            [Model input / derived bound]  7/10 or 0.7
+aperture.uneven.points.p_7_10_V_1.V                            [Model input / derived bound]  1
+aperture.uneven.points.p_7_10_V_1.larger_weight                [Calculated]                   1
+aperture.uneven.points.p_7_10_V_1.size_of_thing_bits           [Calculated]                   0.88129
+aperture.uneven.points.p_7_10_V_1.share                        [Calculated]                   1
+aperture.uneven.points.p_7_10_V_1.outside                      [Calculated]                   0
+aperture.uneven.points.p_7_10_V_1.even_formula                 [Calculated]                   1
+aperture.uneven.points.p_4_5_V_0.p                             [Model input / derived bound]  4/5 or 0.8
+aperture.uneven.points.p_4_5_V_0.V                             [Model input / derived bound]  0
+aperture.uneven.points.p_4_5_V_0.larger_weight                 [Calculated]                   0.8
+aperture.uneven.points.p_4_5_V_0.size_of_thing_bits            [Calculated]                   0.72193
+aperture.uneven.points.p_4_5_V_0.share                         [Calculated]                   0.5
+aperture.uneven.points.p_4_5_V_0.outside                       [Calculated]                   0.5
+aperture.uneven.points.p_4_5_V_0.even_formula                  [Calculated]                   0.5
+aperture.uneven.points.p_4_5_V_1_4.p                           [Model input / derived bound]  4/5 or 0.8
+aperture.uneven.points.p_4_5_V_1_4.V                           [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_4_5_V_1_4.larger_weight               [Calculated]                   0.81623
+aperture.uneven.points.p_4_5_V_1_4.size_of_thing_bits          [Calculated]                   0.72193
+aperture.uneven.points.p_4_5_V_1_4.share                       [Calculated]                   0.52332
+aperture.uneven.points.p_4_5_V_1_4.outside                     [Calculated]                   0.47668
+aperture.uneven.points.p_4_5_V_1_4.even_formula                [Calculated]                   0.52278
+aperture.uneven.points.p_4_5_V_1_2.p                           [Model input / derived bound]  4/5 or 0.8
+aperture.uneven.points.p_4_5_V_1_2.V                           [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_4_5_V_1_2.larger_weight               [Calculated]                   0.86056
+aperture.uneven.points.p_4_5_V_1_2.size_of_thing_bits          [Calculated]                   0.72193
+aperture.uneven.points.p_4_5_V_1_2.share                       [Calculated]                   0.59637
+aperture.uneven.points.p_4_5_V_1_2.outside                     [Calculated]                   0.40363
+aperture.uneven.points.p_4_5_V_1_2.even_formula                [Calculated]                   0.59436
+aperture.uneven.points.p_4_5_V_3_4.p                           [Model input / derived bound]  4/5 or 0.8
+aperture.uneven.points.p_4_5_V_3_4.V                           [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_4_5_V_3_4.larger_weight               [Calculated]                   0.92426
+aperture.uneven.points.p_4_5_V_3_4.size_of_thing_bits          [Calculated]                   0.72193
+aperture.uneven.points.p_4_5_V_3_4.share                       [Calculated]                   0.73199
+aperture.uneven.points.p_4_5_V_3_4.outside                     [Calculated]                   0.26801
+aperture.uneven.points.p_4_5_V_3_4.even_formula                [Calculated]                   0.72822
+aperture.uneven.points.p_4_5_V_9_10.p                          [Model input / derived bound]  4/5 or 0.8
+aperture.uneven.points.p_4_5_V_9_10.V                          [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_4_5_V_9_10.larger_weight              [Calculated]                   0.96861
+aperture.uneven.points.p_4_5_V_9_10.size_of_thing_bits         [Calculated]                   0.72193
+aperture.uneven.points.p_4_5_V_9_10.share                      [Calculated]                   0.86059
+aperture.uneven.points.p_4_5_V_9_10.outside                    [Calculated]                   0.13941
+aperture.uneven.points.p_4_5_V_9_10.even_formula               [Calculated]                   0.8568
+aperture.uneven.points.p_4_5_V_1.p                             [Model input / derived bound]  4/5 or 0.8
+aperture.uneven.points.p_4_5_V_1.V                             [Model input / derived bound]  1
+aperture.uneven.points.p_4_5_V_1.larger_weight                 [Calculated]                   1
+aperture.uneven.points.p_4_5_V_1.size_of_thing_bits            [Calculated]                   0.72193
+aperture.uneven.points.p_4_5_V_1.share                         [Calculated]                   1
+aperture.uneven.points.p_4_5_V_1.outside                       [Calculated]                   0
+aperture.uneven.points.p_4_5_V_1.even_formula                  [Calculated]                   1
+aperture.uneven.points.p_9_10_V_0.p                            [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_0.V                            [Model input / derived bound]  0
+aperture.uneven.points.p_9_10_V_0.larger_weight                [Calculated]                   0.9
+aperture.uneven.points.p_9_10_V_0.size_of_thing_bits           [Calculated]                   0.469
+aperture.uneven.points.p_9_10_V_0.share                        [Calculated]                   0.5
+aperture.uneven.points.p_9_10_V_0.outside                      [Calculated]                   0.5
+aperture.uneven.points.p_9_10_V_0.even_formula                 [Calculated]                   0.5
+aperture.uneven.points.p_9_10_V_1_4.p                          [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_1_4.V                          [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_9_10_V_1_4.larger_weight              [Calculated]                   0.90697
+aperture.uneven.points.p_9_10_V_1_4.size_of_thing_bits         [Calculated]                   0.469
+aperture.uneven.points.p_9_10_V_1_4.share                      [Calculated]                   0.52398
+aperture.uneven.points.p_9_10_V_1_4.outside                    [Calculated]                   0.47602
+aperture.uneven.points.p_9_10_V_1_4.even_formula               [Calculated]                   0.52278
+aperture.uneven.points.p_9_10_V_1_2.p                          [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_1_2.V                          [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_9_10_V_1_2.larger_weight              [Calculated]                   0.9272
+aperture.uneven.points.p_9_10_V_1_2.size_of_thing_bits         [Calculated]                   0.469
+aperture.uneven.points.p_9_10_V_1_2.share                      [Calculated]                   0.59884
+aperture.uneven.points.p_9_10_V_1_2.outside                    [Calculated]                   0.40116
+aperture.uneven.points.p_9_10_V_1_2.even_formula               [Calculated]                   0.59436
+aperture.uneven.points.p_9_10_V_3_4.p                          [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_3_4.V                          [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_9_10_V_3_4.larger_weight              [Calculated]                   0.95894
+aperture.uneven.points.p_9_10_V_3_4.size_of_thing_bits         [Calculated]                   0.469
+aperture.uneven.points.p_9_10_V_3_4.share                      [Calculated]                   0.73653
+aperture.uneven.points.p_9_10_V_3_4.outside                    [Calculated]                   0.26347
+aperture.uneven.points.p_9_10_V_3_4.even_formula               [Calculated]                   0.72822
+aperture.uneven.points.p_9_10_V_9_10.p                         [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_9_10.V                         [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_9_10.larger_weight             [Calculated]                   0.9826
+aperture.uneven.points.p_9_10_V_9_10.size_of_thing_bits        [Calculated]                   0.469
+aperture.uneven.points.p_9_10_V_9_10.share                     [Calculated]                   0.86503
+aperture.uneven.points.p_9_10_V_9_10.outside                   [Calculated]                   0.13497
+aperture.uneven.points.p_9_10_V_9_10.even_formula              [Calculated]                   0.8568
+aperture.uneven.points.p_9_10_V_1.p                            [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_9_10_V_1.V                            [Model input / derived bound]  1
+aperture.uneven.points.p_9_10_V_1.larger_weight                [Calculated]                   1
+aperture.uneven.points.p_9_10_V_1.size_of_thing_bits           [Calculated]                   0.469
+aperture.uneven.points.p_9_10_V_1.share                        [Calculated]                   1
+aperture.uneven.points.p_9_10_V_1.outside                      [Calculated]                   0
+aperture.uneven.points.p_9_10_V_1.even_formula                 [Calculated]                   1
+aperture.uneven.points.p_19_20_V_0.p                           [Model input / derived bound]  19/20 or 0.95
+aperture.uneven.points.p_19_20_V_0.V                           [Model input / derived bound]  0
+aperture.uneven.points.p_19_20_V_0.larger_weight               [Calculated]                   0.95
+aperture.uneven.points.p_19_20_V_0.size_of_thing_bits          [Calculated]                   0.2864
+aperture.uneven.points.p_19_20_V_0.share                       [Calculated]                   0.5
+aperture.uneven.points.p_19_20_V_0.outside                     [Calculated]                   0.5
+aperture.uneven.points.p_19_20_V_0.even_formula                [Calculated]                   0.5
+aperture.uneven.points.p_19_20_V_1_4.p                         [Model input / derived bound]  19/20 or 0.95
+aperture.uneven.points.p_19_20_V_1_4.V                         [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_19_20_V_1_4.larger_weight             [Calculated]                   0.95329
+aperture.uneven.points.p_19_20_V_1_4.size_of_thing_bits        [Calculated]                   0.2864
+aperture.uneven.points.p_19_20_V_1_4.share                     [Calculated]                   0.52467
+aperture.uneven.points.p_19_20_V_1_4.outside                   [Calculated]                   0.47533
+aperture.uneven.points.p_19_20_V_1_4.even_formula              [Calculated]                   0.52278
+aperture.uneven.points.p_19_20_V_1_2.p                         [Model input / derived bound]  19/20 or 0.95
+aperture.uneven.points.p_19_20_V_1_2.V                         [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_19_20_V_1_2.larger_weight             [Calculated]                   0.96301
+aperture.uneven.points.p_19_20_V_1_2.size_of_thing_bits        [Calculated]                   0.2864
+aperture.uneven.points.p_19_20_V_1_2.share                     [Calculated]                   0.60137
+aperture.uneven.points.p_19_20_V_1_2.outside                   [Calculated]                   0.39863
+aperture.uneven.points.p_19_20_V_1_2.even_formula              [Calculated]                   0.59436
+aperture.uneven.points.p_19_20_V_3_4.p                         [Model input / derived bound]  19/20 or 0.95
+aperture.uneven.points.p_19_20_V_3_4.V                         [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_19_20_V_3_4.larger_weight             [Calculated]                   0.97877
+aperture.uneven.points.p_19_20_V_3_4.size_of_thing_bits        [Calculated]                   0.2864
+aperture.uneven.points.p_19_20_V_3_4.share                     [Calculated]                   0.74109
+aperture.uneven.points.p_19_20_V_3_4.outside                   [Calculated]                   0.25891
+aperture.uneven.points.p_19_20_V_3_4.even_formula              [Calculated]                   0.72822
+aperture.uneven.points.p_19_20_V_9_10.p                        [Model input / derived bound]  19/20 or 0.95
+aperture.uneven.points.p_19_20_V_9_10.V                        [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_19_20_V_9_10.larger_weight            [Calculated]                   0.99089
+aperture.uneven.points.p_19_20_V_9_10.size_of_thing_bits       [Calculated]                   0.2864
+aperture.uneven.points.p_19_20_V_9_10.share                    [Calculated]                   0.86938
+aperture.uneven.points.p_19_20_V_9_10.outside                  [Calculated]                   0.13062
+aperture.uneven.points.p_19_20_V_9_10.even_formula             [Calculated]                   0.8568
+aperture.uneven.points.p_19_20_V_1.p                           [Model input / derived bound]  19/20 or 0.95
+aperture.uneven.points.p_19_20_V_1.V                           [Model input / derived bound]  1
+aperture.uneven.points.p_19_20_V_1.larger_weight               [Calculated]                   1
+aperture.uneven.points.p_19_20_V_1.size_of_thing_bits          [Calculated]                   0.2864
+aperture.uneven.points.p_19_20_V_1.share                       [Calculated]                   1
+aperture.uneven.points.p_19_20_V_1.outside                     [Calculated]                   0
+aperture.uneven.points.p_19_20_V_1.even_formula                [Calculated]                   1
+aperture.uneven.points.p_99_100_V_0.p                          [Model input / derived bound]  99/100 or 0.99
+aperture.uneven.points.p_99_100_V_0.V                          [Model input / derived bound]  0
+aperture.uneven.points.p_99_100_V_0.larger_weight              [Calculated]                   0.99
+aperture.uneven.points.p_99_100_V_0.size_of_thing_bits         [Calculated]                   0.080793
+aperture.uneven.points.p_99_100_V_0.share                      [Calculated]                   0.5
+aperture.uneven.points.p_99_100_V_0.outside                    [Calculated]                   0.5
+aperture.uneven.points.p_99_100_V_0.even_formula               [Calculated]                   0.5
+aperture.uneven.points.p_99_100_V_1_4.p                        [Model input / derived bound]  99/100 or 0.99
+aperture.uneven.points.p_99_100_V_1_4.V                        [Model input / derived bound]  1/4 or 0.25
+aperture.uneven.points.p_99_100_V_1_4.larger_weight            [Calculated]                   0.99063
+aperture.uneven.points.p_99_100_V_1_4.size_of_thing_bits       [Calculated]                   0.080793
+aperture.uneven.points.p_99_100_V_1_4.share                    [Calculated]                   0.52607
+aperture.uneven.points.p_99_100_V_1_4.outside                  [Calculated]                   0.47393
+aperture.uneven.points.p_99_100_V_1_4.even_formula             [Calculated]                   0.52278
+aperture.uneven.points.p_99_100_V_1_2.p                        [Model input / derived bound]  99/100 or 0.99
+aperture.uneven.points.p_99_100_V_1_2.V                        [Model input / derived bound]  1/2 or 0.5
+aperture.uneven.points.p_99_100_V_1_2.larger_weight            [Calculated]                   0.99252
+aperture.uneven.points.p_99_100_V_1_2.size_of_thing_bits       [Calculated]                   0.080793
+aperture.uneven.points.p_99_100_V_1_2.share                    [Calculated]                   0.60648
+aperture.uneven.points.p_99_100_V_1_2.outside                  [Calculated]                   0.39352
+aperture.uneven.points.p_99_100_V_1_2.even_formula             [Calculated]                   0.59436
+aperture.uneven.points.p_99_100_V_3_4.p                        [Model input / derived bound]  99/100 or 0.99
+aperture.uneven.points.p_99_100_V_3_4.V                        [Model input / derived bound]  3/4 or 0.75
+aperture.uneven.points.p_99_100_V_3_4.larger_weight            [Calculated]                   0.99565
+aperture.uneven.points.p_99_100_V_3_4.size_of_thing_bits       [Calculated]                   0.080793
+aperture.uneven.points.p_99_100_V_3_4.share                    [Calculated]                   0.75005
+aperture.uneven.points.p_99_100_V_3_4.outside                  [Calculated]                   0.24995
+aperture.uneven.points.p_99_100_V_3_4.even_formula             [Calculated]                   0.72822
+aperture.uneven.points.p_99_100_V_9_10.p                       [Model input / derived bound]  99/100 or 0.99
+aperture.uneven.points.p_99_100_V_9_10.V                       [Model input / derived bound]  9/10 or 0.9
+aperture.uneven.points.p_99_100_V_9_10.larger_weight           [Calculated]                   0.99812
+aperture.uneven.points.p_99_100_V_9_10.size_of_thing_bits      [Calculated]                   0.080793
+aperture.uneven.points.p_99_100_V_9_10.share                   [Calculated]                   0.87762
+aperture.uneven.points.p_99_100_V_9_10.outside                 [Calculated]                   0.12238
+aperture.uneven.points.p_99_100_V_9_10.even_formula            [Calculated]                   0.8568
+aperture.uneven.points.p_99_100_V_1.p                          [Model input / derived bound]  99/100 or 0.99
+aperture.uneven.points.p_99_100_V_1.V                          [Model input / derived bound]  1
+aperture.uneven.points.p_99_100_V_1.larger_weight              [Calculated]                   1
+aperture.uneven.points.p_99_100_V_1.size_of_thing_bits         [Calculated]                   0.080793
+aperture.uneven.points.p_99_100_V_1.share                      [Calculated]                   1
+aperture.uneven.points.p_99_100_V_1.outside                    [Calculated]                   0
+aperture.uneven.points.p_99_100_V_1.even_formula               [Calculated]                   1
+aperture.uneven.agrees.worst_miss                              [Calculated]                   (print the bound beside it)
+aperture.uneven.agrees.bound                                   [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.uneven.even_formula_misses_by                         [Calculated]                   0.0082304   (at p = 9/10, V = 9/10)
+aperture.uneven.extreme_imbalance.p_1e_51_V_1_2                [Calculated]                   0.62409
+aperture.uneven.extreme_imbalance.p_1e_52_V_1_2                [Calculated]                   0.62411
+aperture.uneven.extreme_imbalance.p_1_minus_1e_60_V_1_2        [Calculated]                   0.62422
+aperture.history.V                                             [Model input / derived bound]  0.70711
+aperture.history.sin2_t                                        [Model input / derived bound]  0.34549   (sin^2 of 36 degrees)
+aperture.history.cos2_t                                        [Calculated]                   0.65451
+aperture.history.t_degrees                                     [Model input / derived bound]  36
+aperture.history.t                                             [Model input / derived bound]  0.62832
+aperture.history.exchanges                                     [Model input / derived bound]  10
+aperture.history.accounts                                      [Model input / derived bound]  8
+aperture.history.agrees.worst_miss                             [Calculated]                   (print the bound beside it)
+aperture.history.agrees.bound                                  [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.history.best_score_bound                              [Calculated]                   2.5804
+aperture.history.after_0.signature                             [Calculated]                   2
+aperture.history.after_5.share                                 [Calculated]                   1
+aperture.history.after_5.outside                               [Calculated]                   0
+aperture.history.after_5.signature                             [Calculated]                   2.8284
+aperture.history.after_8.share                                 [Calculated]                   0.69956
+aperture.history.after_8.outside                               [Calculated]                   0.30044
+aperture.history.after_8.signature                             [Calculated]                   2.4495
+aperture.history.after_10.share                                [Calculated]                   0.80336
+aperture.history.after_10.outside                              [Calculated]                   0.19664
+aperture.history.after_10.signature                            [Calculated]                   2.5804
+aperture.dial.formula                                          [Calculated]                   share(t) = cos^2 t share(before) + sin^2 t share(with the outsider)
+aperture.dial.share_formula                                    [Calculated]                   cos^2 t [1 - H((1 + V)/2)/2] + sin^2 t
+aperture.dial.signature_formula                                [Calculated]                   cos^2 t 2 sqrt(1 + V^2) + sin^2 t 2 sqrt 2
+aperture.dial.scope                                            [Calculated]                   the outsider has one unit on two accounts, and which of the two is full is its trace; each turns with one empty (or both full) account of the aperture, both by the same angle t; affine score equality requires a common maximizing far-side reading across both sectors
+aperture.dial.cases                                            [Model input / derived bound]  66
+aperture.dial.full_receivers.worst_miss                        [Calculated]                   (print the bound beside it)
+aperture.dial.full_receivers.bound                             [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.dial.bell_pair_counterexample.sin2_t                  [Model input / derived bound]  1/2 or 0.5
+aperture.dial.bell_pair_counterexample.share                   [Calculated]                   1/2 or 0.5
+aperture.dial.bell_pair_counterexample.optimal_chsh            [Calculated]                   2
+aperture.dial.bell_pair_counterexample.affine_prediction       [Calculated]                   2.4142
+aperture.dial.bell_pair_counterexample.gap                     [Calculated]                   0.41421
+aperture.dial.points.start.sin2_t                              [Model input / derived bound]  0
+aperture.dial.points.start.share                               [Calculated]                   0.69956
+aperture.dial.points.start.outside                             [Calculated]                   0.30044
+aperture.dial.points.start.signature                           [Calculated]                   2.4495
+aperture.dial.points.t_36.sin2_t                               [Model input / derived bound]  0.34549
+aperture.dial.points.t_36.share                                [Calculated]                   0.80336
+aperture.dial.points.t_36.outside                              [Calculated]                   0.19664
+aperture.dial.points.t_36.signature                            [Calculated]                   2.5804
+aperture.dial.points.t_45.sin2_t                               [Model input / derived bound]  1/2 or 0.5
+aperture.dial.points.t_45.share                                [Calculated]                   0.84978
+aperture.dial.points.t_45.outside                              [Calculated]                   0.15022
+aperture.dial.points.t_45.signature                            [Calculated]                   2.639
+aperture.dial.points.full.sin2_t                               [Model input / derived bound]  1
+aperture.dial.points.full.share                                [Calculated]                   1
+aperture.dial.points.full.outside                              [Calculated]                   0
+aperture.dial.points.full.signature                            [Calculated]                   2.8284
+aperture.dial.agrees.worst_miss                                [Calculated]                   (print the bound beside it)
+aperture.dial.agrees.bound                                     [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.silence.scope                                         [Calculated]                   every reading, of any kind, by the far side alone, at every width t; and every act of the far side after its last meeting with the outsider, seen by the aperture
+aperture.silence.far_side.signal                               [Calculated]                   0   (largest change of the chance of any reading of the far side, over all t)
+aperture.silence.far_side.agrees.worst_miss                    [Calculated]                   (print the bound beside it)
+aperture.silence.far_side.agrees.bound                         [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.silence.far_side.cases                                [Model input / derived bound]  33
+aperture.silence.later_act.signal                              [Calculated]                   0   (largest change of the chance of any reading of the aperture)
+aperture.silence.later_act.agrees.worst_miss                   [Calculated]                   (print the bound beside it)
+aperture.silence.later_act.agrees.bound                        [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.silence.later_act.cases                               [Model input / derived bound]  99
+aperture.silence.contrast.earlier_act_formula                  [Calculated]                   best chance = [1 + sin^2 t sqrt(1 - V^2)]/2
+aperture.silence.contrast.earlier_act_signal                   [Calculated]                   0.2443   (V = 1/sqrt 2, t = 36 degrees; the act comes before the outsider's visit)
+aperture.silence.contrast.earlier_act_chance                   [Calculated]                   0.62215
+aperture.silence.contrast.coin_flip                            [Calculated]                   1/2 or 0.5
+aperture.silence.contrast.unit_found_formula                   [Calculated]                   sin^2 t
+aperture.silence.contrast.unit_found                           [Calculated]                   0.34549
+aperture.silence.contrast.agrees.worst_miss                    [Calculated]                   (print the bound beside it)
+aperture.silence.contrast.agrees.bound                         [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.carrier.formula                                       [Calculated]                   (gain of the share) x S(R) <= log d
+aperture.carrier.scope                                         [Calculated]                   a carrier with d states goes from the outside into the aperture; the same base of logarithm on both sides
+aperture.carrier.cases.pair_taken_in.what                      [Calculated]                   the aperture is empty and takes in the partner of the thing, 2 states
+aperture.carrier.cases.pair_taken_in.gain                      [Calculated]                   1
+aperture.carrier.cases.pair_taken_in.size_of_thing_bits        [Calculated]                   1
+aperture.carrier.cases.pair_taken_in.cost_bits                 [Calculated]                   1
+aperture.carrier.cases.pair_taken_in.limit_bits                [Model input / derived bound]  1
+aperture.carrier.cases.four_state_pair.what                    [Calculated]                   the same with a partner of 4 states
+aperture.carrier.cases.four_state_pair.gain                    [Calculated]                   1
+aperture.carrier.cases.four_state_pair.size_of_thing_bits      [Calculated]                   2
+aperture.carrier.cases.four_state_pair.cost_bits               [Calculated]                   2
+aperture.carrier.cases.four_state_pair.limit_bits              [Model input / derived bound]  2
+aperture.carrier.cases.outsider_taken_in.what                  [Calculated]                   the outsider of the ten exchanges, one unit on two accounts, 2 states
+aperture.carrier.cases.outsider_taken_in.gain                  [Calculated]                   0.30044
+aperture.carrier.cases.outsider_taken_in.size_of_thing_bits    [Calculated]                   1
+aperture.carrier.cases.outsider_taken_in.cost_bits             [Calculated]                   0.30044
+aperture.carrier.cases.outsider_taken_in.limit_bits            [Model input / derived bound]  1
+aperture.carrier.cases.second_copy.what                        [Calculated]                   a full copy, when another copy stays outside
+aperture.carrier.cases.second_copy.gain                        [Calculated]                   0
+aperture.carrier.cases.second_copy.size_of_thing_bits          [Calculated]                   1
+aperture.carrier.cases.second_copy.cost_bits                   [Calculated]                   0
+aperture.carrier.cases.second_copy.limit_bits                  [Model input / derived bound]  1
+aperture.carrier.tested                                        [Model input / derived bound]  24
+aperture.inner_acts.formula                                    [Calculated]                   the share stays what it was
+aperture.inner_acts.scope                                      [Calculated]                   lossless acts inside the thing, inside the aperture or inside the outside; only an exchange that joins two of the three parts can change a share
+aperture.inner_acts.cases                                      [Model input / derived bound]  12
+aperture.inner_acts.agrees.worst_miss                          [Calculated]                   (print the bound beside it)
+aperture.inner_acts.agrees.bound                               [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+aperture.inner_acts.across_changes_by                          [Calculated]                   0.093233   (largest of 3 acts across the edge of the aperture)
+aperture.rivals.likeness.rule                                  [Calculated]                   share = V
+aperture.rivals.likeness.gives                                 [Calculated]                   0.70711
+aperture.rivals.likeness.instead_of                            [Calculated]                   0.69956
+aperture.rivals.likeness.misses_by                             [Calculated]                   0.0075448
+aperture.rivals.larger_chance.rule                             [Calculated]                   share = (1 + V)/2
+aperture.rivals.larger_chance.gives                            [Calculated]                   0.85355
+aperture.rivals.larger_chance.instead_of                       [Calculated]                   0.69956
+aperture.rivals.larger_chance.misses_by                        [Calculated]                   0.15399
+aperture.rivals.square.rule                                    [Calculated]                   share = (1 + V^2)/2
+aperture.rivals.square.gives                                   [Calculated]                   0.75
+aperture.rivals.square.instead_of                              [Calculated]                   0.69956
+aperture.rivals.square.misses_by                               [Calculated]                   0.050438
+aperture.rivals.natural_logarithm.rule                         [Calculated]                   H with the natural logarithm
+aperture.rivals.natural_logarithm.gives                        [Calculated]                   0.79175
+aperture.rivals.natural_logarithm.instead_of                   [Calculated]                   0.69956
+aperture.rivals.natural_logarithm.misses_by                    [Calculated]                   0.09219
+aperture.rivals.straight_line.rule                             [Calculated]                   best score = 2 + (2 sqrt 2 - 2) V
+aperture.rivals.straight_line.gives                            [Calculated]                   2.5858
+aperture.rivals.straight_line.instead_of                       [Calculated]                   2.4495
+aperture.rivals.straight_line.misses_by                        [Calculated]                   0.1363
+aperture.rivals.other_line.rule                                [Calculated]                   best score = sqrt 2 (1 + V)
+aperture.rivals.other_line.gives                               [Calculated]                   2.4142
+aperture.rivals.other_line.instead_of                          [Calculated]                   2.4495
+aperture.rivals.other_line.misses_by                           [Calculated]                   0.035276
+aperture.game.formula                                          [Calculated]                   chance to win = 1/2 + (best score)/8 = 1/2 + sqrt(1 + V^2)/4
+aperture.game.shared_past                                      [Calculated]                   3/4 or 0.75   (the most that two ends can win who share only a past)
+aperture.game.most                                             [Calculated]                   0.85355
+aperture.game.after_ten                                        [Calculated]                   0.82255
+aperture.game.classical_limit                                  [Calculated]                   2
+aperture.game.largest                                          [Calculated]                   2.8284
+binding.formula                                                [Calculated]                   phi(B, h) = min over all cuts of B, max over the pairs of returns across the cut, of the weight
+binding.weight_formula                                         [Calculated]                   (4 n/ends of the hub) |C0(x) C1(y) - C1(x) C0(y)|
+binding.theta                                                  [Model input / derived bound]  1/12 or 0.083333   (the threshold: the score of the reference with 8 rounds, k = 1)
+binding.meaning.reference                                      [Calculated]                   two halves, joined by a two-way bridge between the hubs
+binding.meaning.split                                          [Calculated]                   no bridge: each hub exchanges with itself instead
+binding.meaning.lockstep                                       [Calculated]                   the bridge is there, and all signs change together
+binding.meaning.one_way                                        [Calculated]                   both exchanges of the bridge run from 0 to 3
+binding.meaning.feed_forward                                   [Calculated]                   every exchange is written from the lower to the higher number, so nothing returns
+binding.meaning.outside_drive                                  [Calculated]                   no bridge; two accounts outside touch both hubs in every round and pass nothing on
+binding.closed_form.reference                                  [Calculated]                   k/(6 (k + 1))
+binding.closed_form.embedded                                   [Calculated]                   k/(8 (k + 1))
+binding.closed_form.three_accounts                             [Calculated]                   k/(4 (k + 1))
+binding.closed_form.rounds                                     [Calculated]                   m = 4 k + 4, k = 2 r + 1
+binding.closed_form.limit_reference                            [Calculated]                   1/6 or 0.16667
+binding.closed_form.limit_embedded                             [Calculated]                   1/8 or 0.125
+binding.closed_form.limit_three_accounts                       [Calculated]                   1/4 or 0.25
+binding.k3.rounds                                              [Model input / derived bound]  16
+binding.k3.exchanges                                           [Model input / derived bound]  192
+binding.k3.reference                                           [Calculated]                   1/8 or 0.125
+binding.k3.split_whole                                         [Calculated]                   0
+binding.k3.split_left                                          [Calculated]                   1/8 or 0.125
+binding.k3.split_right                                         [Calculated]                   1/8 or 0.125
+binding.k3.lockstep                                            [Calculated]                   0
+binding.k3.one_way                                             [Calculated]                   0
+binding.k3.feed_forward                                        [Calculated]                   0
+binding.k3.outside_drive                                       [Calculated]                   0
+binding.k3.embedded                                            [Calculated]                   3/32 or 0.09375
+binding.k3.embedded_inner                                      [Calculated]                   1/8 or 0.125
+binding.k3.three_accounts                                      [Calculated]                   3/16 or 0.1875
+binding.k257.rounds                                            [Model input / derived bound]  1032
+binding.k257.exchanges                                         [Model input / derived bound]  12384
+binding.k257.reference                                         [Calculated]                   257/1548 or 0.16602
+binding.k257.split_whole                                       [Calculated]                   0
+binding.k257.split_left                                        [Calculated]                   257/1548 or 0.16602
+binding.k257.split_right                                       [Calculated]                   257/1548 or 0.16602
+binding.k257.lockstep                                          [Calculated]                   0
+binding.k257.one_way                                           [Calculated]                   0
+binding.k257.feed_forward                                      [Calculated]                   0
+binding.k257.outside_drive                                     [Calculated]                   0
+binding.k257.embedded                                          [Calculated]                   257/2064 or 0.12452
+binding.k257.embedded_inner                                    [Calculated]                   257/1548 or 0.16602
+binding.k257.three_accounts                                    [Calculated]                   257/1032 or 0.24903
+binding.k2049.rounds                                           [Model input / derived bound]  8200
+binding.k2049.exchanges                                        [Model input / derived bound]  98400
+binding.k2049.reference                                        [Calculated]                   683/4100 or 0.16659
+binding.k2049.split_whole                                      [Calculated]                   0
+binding.k2049.split_left                                       [Calculated]                   683/4100 or 0.16659
+binding.k2049.split_right                                      [Calculated]                   683/4100 or 0.16659
+binding.k2049.lockstep                                         [Calculated]                   0
+binding.k2049.one_way                                          [Calculated]                   0
+binding.k2049.feed_forward                                     [Calculated]                   0
+binding.k2049.outside_drive                                    [Calculated]                   0
+binding.k2049.embedded                                         [Calculated]                   2049/16400 or 0.12494
+binding.k2049.embedded_inner                                   [Calculated]                   683/4100 or 0.16659
+binding.k2049.three_accounts                                   [Calculated]                   2049/8200 or 0.24988
+binding.passes_across.outside_drive                            [Calculated]                   0   (largest amplitude at any time)
+binding.passes_across.reference                                [Calculated]                   1
+binding.passes_across.split                                    [Calculated]                   0
+binding.limitations.alt_lockstep_3_phi                         [Calculated]                   1/8 or 0.125   (3-account alternating-order lockstep at m = 8, 16, 64, 1024)
+binding.limitations.alt_lockstep_8_m1048_phi                   [Calculated]                   43/393 or 0.10941   (shift-free 3-order E0/E/O matched 8-account lockstep at m = 1048 (q = 43, m = 24q + 16))
+binding.limitations.alt_lockstep_8_k2049_phi                   [Calculated]                   341/3075 or 0.11089   (shift-free 3-order E0/E/O matched 8-account lockstep at m = 8200 (q = 341, m = 24q + 16))
+binding.limitations.alt_lockstep_8_two_order_m1032_phi         [Calculated]                   85/1548 or 0.05491   (literal 2-order E/O periodic control without E0 at m = 1032 (fails threshold <= 1/12))
+binding.limitations.alt_lockstep_8_two_order_m8200_phi         [Calculated]                   341/6150 or 0.055447   (literal 2-order E/O periodic control without E0 at m = 8200 (fails threshold <= 1/12))
+binding.limitations.fixed_order_common_sign_8_phi              [Calculated]                   3/16 or 0.1875   (8-round fixed-order common-sign triple (+,-,+,-,+,+,-,+); passes C1-C4)
+binding.limitations.fixed_order_common_sign_8_ends             [Calculated]                   64   (total ends on {3,4,5} in the 8-round fixed-order common-sign triple)
+binding.limitations.single_self_loop_fragility_before_phi      [Calculated]                   683/4100 or 0.16659   (h_ref(8200) baseline before inserting one (1->1; X) event)
+binding.limitations.single_self_loop_fragility_after_phi       [Calculated]                   1/24600 or 4.065e-05   (h_ref(8200) after inserting one (1->1; X) inside round 2050 ping 0->1->0)
+binding.limitations.single_self_loop_fragility_ev_diff         [Calculated]                   0   (max final amplitude difference across all 8 basis inputs after inserting (1->1; X))
+binding.limitations.single_self_loop_fragility_perspective     [Calculated]                   0 2 3 4 5   (surviving perspective after inserting (1->1; X))
+binding.limitations.aperiodic_square_defect_k257_within        [Calculated]                   17025/88408 or 0.19257
+binding.limitations.aperiodic_square_defect_k2049_within       [Calculated]                   2560413/11201200 or 0.22858
+binding.limitations.aperiodic_square_defect_k2049_phi          [Calculated]                   7683199/33603600 or 0.22864
+binding.limitations.aperiodic_irrational_rotation_4074_phi     [Calculated]                   474601/2763530 or 0.17174
+binding.limitations.aperiodic_irrational_rotation_4105_phi     [Calculated]                   4356/8419355 or 0.00051738
+binding.limitations.six_spoke_period3_m15_phi                  [Calculated]                   4/45 or 0.088889
+binding.limitations.seven_spoke_period3_m27_phi                [Calculated]                   16/189 or 0.084656
+binding.limitations.nonuniform_degree6_phi                     [Calculated]                   3/32 or 0.09375
+binding.limitations.nonuniform_degree6_neighbors_of_0          [Calculated]                   6
+binding.ladder.rule                                            [Postulate]                    phi(B) > theta, and every strict superset C > B has phi(C) < phi(B)
+binding.ladder.scope                                           [Calculated]                   two perspectives of one history are apart, or one lies inside the other   (proved for every history and every threshold that is not negative)
+binding.ladder.inner                                           [Calculated]                   257/1548 or 0.16602
+binding.ladder.outer                                           [Calculated]                   257/2064 or 0.12452
+binding.ladder.sets_tested                                     [Model input / derived bound]  502
+binding.ladder.sets_above                                      [Calculated]                   6
+binding.ladder.inner_accounts                                  [Calculated]                   0 1 2 3
+binding.ladder.outer_accounts                                  [Calculated]                   0 1 2 3 4 5
+binding.ladder.k257.inner                                      [Calculated]                   257/1548 or 0.16602
+binding.ladder.k257.outer                                      [Calculated]                   257/2064 or 0.12452
+binding.ladder.k257.sets_tested                                [Model input / derived bound]  502
+binding.ladder.k257.sets_above                                 [Calculated]                   6
+binding.ladder.k257.inner_accounts                             [Calculated]                   0 1 2 3
+binding.ladder.k257.outer_accounts                             [Calculated]                   0 1 2 3 4 5
+binding.ladder.k2049.inner                                     [Calculated]                   683/4100 or 0.16659
+binding.ladder.k2049.outer                                     [Calculated]                   2049/16400 or 0.12494
+binding.ladder.k2049.sets_tested                               [Model input / derived bound]  502
+binding.ladder.k2049.sets_above                                [Calculated]                   6
+binding.ladder.k2049.inner_accounts                            [Calculated]                   0 1 2 3
+binding.ladder.k2049.outer_accounts                            [Calculated]                   0 1 2 3 4 5
+binding.ladder.overlap.formula                                 [Calculated]                   min(phi(A), phi(B)) <= phi(A and B together), when A and B share an account
+binding.ladder.overlap.pairs                                   [Model input / derived bound]  3756
+binding.ladder.overlap.broken                                  [Calculated]                   0
+binding.unchanged.account_phases.what                          [Calculated]                   every account has a phase of its own
+binding.unchanged.account_phases.worst_miss                    [Calculated]                   (print the bound beside it)
+binding.unchanged.account_phases.bound                         [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+binding.unchanged.common_factor.what                           [Calculated]                   every exchange has a common phase of its own
+binding.unchanged.common_factor.worst_miss                     [Calculated]                   (print the bound beside it)
+binding.unchanged.common_factor.bound                          [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+binding.unchanged.u2_transfer_frame.what                       [Calculated]                   post-extraction U(2) frame conjugation G_b T(e) G_a^dagger at every account
+binding.unchanged.u2_transfer_frame.worst_miss                 [Calculated]                   (print the bound beside it)
+binding.unchanged.u2_transfer_frame.bound                      [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+binding.unchanged.names.what                                   [Calculated]                   the accounts get other names
+binding.unchanged.names.worst_miss                             [Calculated]                   (print the bound beside it)
+binding.unchanged.names.bound                                  [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+binding.unchanged.order.what                                   [Calculated]                   exchanges without a common account are listed in another order
+binding.unchanged.order.worst_miss                             [Calculated]                   (print the bound beside it)
+binding.unchanged.order.bound                                  [Model input / derived bound]  < 1e-13   (a limit that stands in the program)
+binding.unchanged.trades                                       [Calculated]                   649
+binding.obstructions.orientation.what                          [Calculated]                   the same exchanges, each written from the lower to the higher number, its table turned over with it
+binding.obstructions.orientation.before                        [Calculated]                   1/8 or 0.125
+binding.obstructions.orientation.after                         [Calculated]                   0
+binding.obstructions.orientation.difference_of_evolution       [Calculated]                   0
+binding.obstructions.orientation.exchanges                     [Model input / derived bound]  32
+binding.obstructions.lift.what                                 [Calculated]                   a full trade between two accounts that may be empty or full; two full accounts get the factor +1 or -1
+binding.obstructions.lift.plus                                 [Calculated]                   1, 1, 1
+binding.obstructions.lift.minus                                [Calculated]                   1, 0, 0
+binding.obstructions.lift.tau                                  [Calculated]                   1
+binding.obstructions.merging.what                              [Calculated]                   merging accounts can take the score away, and splitting them can too
+binding.obstructions.merging.three_accounts                    [Calculated]                   1/8 or 0.125
+binding.obstructions.merging.merged_into_one                   [Calculated]                   0
+binding.obstructions.merging.all_apart                         [Calculated]                   0
+binding.obstructions.merging.accounts_apart                    [Model input / derived bound]  64
+binding.obstructions.merging.merged_back                       [Calculated]                   1/8 or 0.125
+whole.rule                                                     [Postulate]                    conditional on Postulate 2, the whole is one perspective if and only if phi(everything) > theta
+whole.k                                                        [Model input / derived bound]  257
+whole.joined                                                   [Calculated]                   257/1548 or 0.16602
+whole.parted                                                   [Calculated]                   0
+whole.island                                                   [Calculated]                   257/1548 or 0.16602
+whole.ends_when_parted                                         [Calculated]                   20640
+whole.one_silent_account                                       [Calculated]                   0
+whole.pairs_that_never_meet                                    [Calculated]                   0   (exchanges between the accounts 1 and 5 of the joined web, which is one all the same)
+whole.no_exchange                                              [Calculated]                   0
+whole.two_windows.first                                        [Calculated]                   0
+whole.two_windows.second                                       [Calculated]                   0
+whole.two_windows.together                                     [Calculated]                   1/8 or 0.125
+continuity.rule                                                [Calculated]                   chosen mathematical active-participation predicate C4: phi(B, after) > theta and, for every nonzero input state and every cut of B, at least one key above theta crossing the cut meets the propagated state in every one of its observations
+continuity.table.witness.what                                  [Calculated]                   the accounts beyond take over and go on
+continuity.table.witness.accounts_beyond                       [Model input / derived bound]  3
+continuity.table.witness.phi                                   [Calculated]                   3/16 or 0.1875
+continuity.table.witness.new_ends                              [Calculated]                   128
+continuity.table.witness.handed_over                           [Calculated]                   1   (least squared size over the three inputs)
+continuity.table.witness.left_behind                           [Calculated]                   0
+continuity.table.witness.least_there                           [Calculated]                   1   (least squared size on the accounts beyond at any moment afterwards)
+continuity.table.witness.there_at_the_end                      [Calculated]                   1
+continuity.table.witness.met_in_scored_rounds                  [Calculated]                   1   (most squared size at the two ends of a scored exchange)
+continuity.table.witness.takes_part                            [Calculated]                   yes
+continuity.table.dead_wire.what                                [Calculated]                   they go on, but nothing was handed over
+continuity.table.dead_wire.accounts_beyond                     [Model input / derived bound]  3
+continuity.table.dead_wire.phi                                 [Calculated]                   3/16 or 0.1875
+continuity.table.dead_wire.new_ends                            [Calculated]                   128
+continuity.table.dead_wire.handed_over                         [Calculated]                   0   (least squared size over the three inputs)
+continuity.table.dead_wire.left_behind                         [Calculated]                   1
+continuity.table.dead_wire.least_there                         [Calculated]                   0   (least squared size on the accounts beyond at any moment afterwards)
+continuity.table.dead_wire.there_at_the_end                    [Calculated]                   0
+continuity.table.dead_wire.met_in_scored_rounds                [Calculated]                   0   (most squared size at the two ends of a scored exchange)
+continuity.table.dead_wire.takes_part                          [Calculated]                   no
+continuity.table.parked_outside.what                           [Calculated]                   what was handed over waits outside while they go on, and comes back at the end
+continuity.table.parked_outside.accounts_beyond                [Model input / derived bound]  3
+continuity.table.parked_outside.phi                            [Calculated]                   2/11 or 0.18182
+continuity.table.parked_outside.new_ends                       [Calculated]                   134
+continuity.table.parked_outside.handed_over                    [Calculated]                   1   (least squared size over the three inputs)
+continuity.table.parked_outside.left_behind                    [Calculated]                   0
+continuity.table.parked_outside.least_there                    [Calculated]                   0   (least squared size on the accounts beyond at any moment afterwards)
+continuity.table.parked_outside.there_at_the_end               [Calculated]                   1
+continuity.table.parked_outside.met_in_scored_rounds           [Calculated]                   0   (most squared size at the two ends of a scored exchange)
+continuity.table.parked_outside.takes_part                     [Calculated]                   no
+continuity.table.parked_inside.what                            [Calculated]                   seven accounts: what was handed over always waits on the part that is not busy
+continuity.table.parked_inside.accounts_beyond                 [Model input / derived bound]  7
+continuity.table.parked_inside.phi                             [Calculated]                   12/97 or 0.12371
+continuity.table.parked_inside.new_ends                        [Calculated]                   390
+continuity.table.parked_inside.handed_over                     [Calculated]                   1   (least squared size over the three inputs)
+continuity.table.parked_inside.left_behind                     [Calculated]                   0
+continuity.table.parked_inside.least_there                     [Calculated]                   1   (least squared size on the accounts beyond at any moment afterwards)
+continuity.table.parked_inside.there_at_the_end                [Calculated]                   1
+continuity.table.parked_inside.met_in_scored_rounds            [Calculated]                   0   (most squared size at the two ends of a scored exchange)
+continuity.table.parked_inside.takes_part                      [Calculated]                   no
+continuity.table.fetched_back_first.what                       [Calculated]                   parked outside and fetched back before they go on
+continuity.table.fetched_back_first.accounts_beyond            [Model input / derived bound]  3
+continuity.table.fetched_back_first.phi                        [Calculated]                   2/11 or 0.18182
+continuity.table.fetched_back_first.new_ends                   [Calculated]                   134
+continuity.table.fetched_back_first.handed_over                [Calculated]                   1   (least squared size over the three inputs)
+continuity.table.fetched_back_first.left_behind                [Calculated]                   0
+continuity.table.fetched_back_first.least_there                [Calculated]                   0   (least squared size on the accounts beyond at any moment afterwards)
+continuity.table.fetched_back_first.there_at_the_end           [Calculated]                   1
+continuity.table.fetched_back_first.met_in_scored_rounds       [Calculated]                   1   (most squared size at the two ends of a scored exchange)
+continuity.table.fetched_back_first.takes_part                 [Calculated]                   yes
+continuity.table.sent_off_at_the_end.what                      [Calculated]                   they go on with it, and one amplitude leaves at the end
+continuity.table.sent_off_at_the_end.accounts_beyond           [Model input / derived bound]  3
+continuity.table.sent_off_at_the_end.phi                       [Calculated]                   12/65 or 0.18462
+continuity.table.sent_off_at_the_end.new_ends                  [Calculated]                   129
+continuity.table.sent_off_at_the_end.handed_over               [Calculated]                   1   (least squared size over the three inputs)
+continuity.table.sent_off_at_the_end.left_behind               [Calculated]                   0
+continuity.table.sent_off_at_the_end.least_there               [Calculated]                   0   (least squared size on the accounts beyond at any moment afterwards)
+continuity.table.sent_off_at_the_end.there_at_the_end          [Calculated]                   0
+continuity.table.sent_off_at_the_end.met_in_scored_rounds      [Calculated]                   1   (most squared size at the two ends of a scored exchange)
+continuity.table.sent_off_at_the_end.takes_part                [Calculated]                   yes
+continuity.c1_false_controls.swap_empty.what                   [Calculated]                   handed over, empty post-history (C1 false control)
+continuity.c1_false_controls.swap_empty.accounts_beyond        [Model input / derived bound]  3
+continuity.c1_false_controls.swap_empty.phi                    [Calculated]                   0
+continuity.c1_false_controls.swap_empty.new_ends               [Calculated]                   0
+continuity.c1_false_controls.swap_empty.handed_over            [Calculated]                   1
+continuity.c1_false_controls.swap_empty.least_there            [Calculated]                   1
+continuity.c1_false_controls.swap_empty.there_at_the_end       [Calculated]                   1
+continuity.c1_false_controls.swap_empty.met_in_scored_rounds   [Calculated]                   0
+continuity.c1_false_controls.swap_empty.takes_part             [Calculated]                   no
+continuity.c1_false_controls.dead_wire_empty.what              [Calculated]                   nothing handed over, empty post-history (C1 false control)
+continuity.c1_false_controls.dead_wire_empty.accounts_beyond   [Model input / derived bound]  3
+continuity.c1_false_controls.dead_wire_empty.phi               [Calculated]                   0
+continuity.c1_false_controls.dead_wire_empty.new_ends          [Calculated]                   0
+continuity.c1_false_controls.dead_wire_empty.handed_over       [Calculated]                   0
+continuity.c1_false_controls.dead_wire_empty.least_there       [Calculated]                   0
+continuity.c1_false_controls.dead_wire_empty.there_at_the_end  [Calculated]                   0
+continuity.c1_false_controls.dead_wire_empty.met_in_scored_rounds [Calculated]                   0
+continuity.c1_false_controls.dead_wire_empty.takes_part        [Calculated]                   no
+continuity.c1_false_controls.double_park.what                  [Calculated]                   handed over, parked outside and returned with no active triple (C1 false control)
+continuity.c1_false_controls.double_park.accounts_beyond       [Model input / derived bound]  3
+continuity.c1_false_controls.double_park.phi                   [Calculated]                   0
+continuity.c1_false_controls.double_park.new_ends              [Calculated]                   6
+continuity.c1_false_controls.double_park.handed_over           [Calculated]                   1
+continuity.c1_false_controls.double_park.least_there           [Calculated]                   0
+continuity.c1_false_controls.double_park.there_at_the_end      [Calculated]                   1
+continuity.c1_false_controls.double_park.met_in_scored_rounds  [Calculated]                   0
+continuity.c1_false_controls.double_park.takes_part            [Calculated]                   no
+continuity.k257.witness.phi                                    [Calculated]                   257/1032 or 0.24903
+continuity.k257.witness.new_ends                               [Calculated]                   8256
+continuity.k257.witness.handed_over                            [Calculated]                   1
+continuity.k257.witness.least_there                            [Calculated]                   1
+continuity.k257.witness.there_at_the_end                       [Calculated]                   1
+continuity.k257.witness.met_in_scored_rounds                   [Calculated]                   1
+continuity.k257.witness.takes_part                             [Calculated]                   yes
+continuity.k257.dead_wire.phi                                  [Calculated]                   257/1032 or 0.24903
+continuity.k257.dead_wire.new_ends                             [Calculated]                   8256
+continuity.k257.dead_wire.handed_over                          [Calculated]                   0
+continuity.k257.dead_wire.least_there                          [Calculated]                   0
+continuity.k257.dead_wire.there_at_the_end                     [Calculated]                   0
+continuity.k257.dead_wire.met_in_scored_rounds                 [Calculated]                   0
+continuity.k257.dead_wire.takes_part                           [Calculated]                   no
+continuity.implications.what                                   [Calculated]                   all 12 ordered pairwise implications among C1..C4 derived dynamically from the 9 realized histories
+continuity.degeneracies.inactive_side.phi                      [Calculated]                   1/8 or 0.125
+continuity.degeneracies.inactive_side.new_ends                 [Calculated]                   128
+continuity.degeneracies.inactive_side.takes_part               [Calculated]                   yes
+continuity.degeneracies.self_loop_before.phi                   [Calculated]                   1/11 or 0.090909
+continuity.degeneracies.self_loop_before.new_ends              [Calculated]                   354
+continuity.degeneracies.self_loop_before.takes_part            [Calculated]                   no
+continuity.degeneracies.self_loop_after.phi                    [Calculated]                   1/11 or 0.090909
+continuity.degeneracies.self_loop_after.new_ends               [Calculated]                   356
+continuity.degeneracies.self_loop_after.takes_part             [Calculated]                   yes
+continuity.degeneracies.self_loop_streams.before.k_6_4.length  [Calculated]                   28
+continuity.degeneracies.self_loop_streams.before.k_6_4.weight  [Calculated]                   1/11 or 0.090909
+continuity.degeneracies.self_loop_streams.before.k_6_4.idle_leaf5 [Calculated]                   28
+continuity.degeneracies.self_loop_streams.before.k_4_5.length  [Calculated]                   29
+continuity.degeneracies.self_loop_streams.before.k_4_5.weight  [Calculated]                   12/143 or 0.083916
+continuity.degeneracies.self_loop_streams.before.k_4_5.idle_leaf5 [Calculated]                   1
+continuity.degeneracies.self_loop_streams.before.k_5_6.length  [Calculated]                   28
+continuity.degeneracies.self_loop_streams.before.k_5_6.weight  [Calculated]                   1/11 or 0.090909
+continuity.degeneracies.self_loop_streams.before.k_5_6.idle_leaf5 [Calculated]                   0
+continuity.degeneracies.self_loop_streams.after.k_6_4.length   [Calculated]                   27
+continuity.degeneracies.self_loop_streams.after.k_6_4.weight   [Calculated]                   2/11 or 0.18182
+continuity.degeneracies.self_loop_streams.after.k_6_4.idle_leaf5 [Calculated]                   27
+continuity.degeneracies.self_loop_streams.after.k_4_5.length   [Calculated]                   28
+continuity.degeneracies.self_loop_streams.after.k_4_5.weight   [Calculated]                   1/11 or 0.090909
+continuity.degeneracies.self_loop_streams.after.k_4_5.idle_leaf5 [Calculated]                   0
+continuity.degeneracies.self_loop_streams.after.k_5_6.length   [Calculated]                   28
+continuity.degeneracies.self_loop_streams.after.k_5_6.weight   [Calculated]                   1/11 or 0.090909
+continuity.degeneracies.self_loop_streams.after.k_5_6.idle_leaf5 [Calculated]                   0
+continuity.too_little.nothing_happens.what                     [Calculated]                   the state is handed over and nothing happens
+continuity.too_little.nothing_happens.new_ends                 [Calculated]                   0
+continuity.too_little.nothing_happens.phi                      [Calculated]                   0
+continuity.too_little.only_with_others.what                    [Calculated]                   every exchange has its other end outside the set
+continuity.too_little.only_with_others.new_ends                [Calculated]                   4128
+continuity.too_little.only_with_others.phi                     [Calculated]                   0
+continuity.too_little.one_way_out.what                         [Calculated]                   each account gives once and nothing returns
+continuity.too_little.one_way_out.new_ends                     [Calculated]                   3
+continuity.too_little.one_way_out.phi                          [Calculated]                   0
+continuity.too_little.with_themselves.what                     [Calculated]                   each account exchanges only with itself
+continuity.too_little.with_themselves.new_ends                 [Calculated]                   6192
+continuity.too_little.with_themselves.phi                      [Calculated]                   0
+continuity.too_little.one_account.what                         [Calculated]                   all exchanges on one account
+continuity.too_little.one_account.new_ends                     [Calculated]                   8256
+continuity.too_little.one_account.phi                          [Calculated]                   0
+open.threshold                                                 [Model input / derived bound]  The threshold 1/12 is a chosen parameter setting.
