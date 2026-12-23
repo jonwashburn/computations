@@ -1,0 +1,379 @@
+% Institute edition, 23 December 2026. LuaLaTeX.
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\fi
+\captionsetup{hypcap=false}
+\hypersetup{pdftitle={What One Light Beam Can Tell Us About Curvature},pdfauthor={Jonathan Washburn},
+ pdfsubject={Exchange Physics. Preprint, 23 December 2026.}}
+\RecognitionRunningHeads{Curvature from one light beam}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{plate}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
+\newcommand{\compiled}{\textnormal{\small[Calculated]}\enspace}
+\newcommand{\premise}{\textnormal{\small[Assumed]}\enspace}
+\newcommand{\modelinput}{\textnormal{\small[Model input / derived bound]}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\backmatter}{\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity}{Examples, numerical methods and sources for these calculations.}}\par\raggedright\small}
+\begin{document}
+\RecognitionPaperTitle{What One Light Beam Can Tell Us About Curvature}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\begin{abstract}
+Can one beam of light calibrate a local relation between matter and
+curvature? A moving observer sees both a change of energy per pulse
+and a change of pulse density. Together they sweep through every
+positive energy density. Suppose a single rule reads that density
+from spacetime curvature on spatial planes and gives the same answer
+after arbitrary additions of transverse, trace-free tidal patterns in
+each frame. We prove that the signed spatial sum lies on an affine
+line in the energy density. No continuity of the rule is needed.
+On the connected positive branch containing the beam, agreement for
+all observers, with vacuum included by a limit, is equivalent to the
+Einstein equation with two undetermined constants. An explicit
+curvature of each sign shows why the branch matters.
+\end{abstract}
+
+\section{The moving laboratory}
+
+Imagine a long train of identical light pulses. A laboratory chasing
+the light sees the pulses farther apart. Each pulse also brings less
+energy. If the laboratory sees half the original frequency, these two
+effects together reduce its energy per unit volume to a quarter.
+A laboratory with sideways motion can see that same quarter. What
+must the geometry of those laboratories have in common if it tells
+them how much energy is present?
+
+% BEGIN calculated beam-traffic
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \y/\lab in {0/{Reference},-0.85/{Chasing}}{
+ \node[anchor=east] at (-.18,\y){\lab};
+ \draw[->] (0,\y)--(7.15,\y);
+}
+\foreach \i in {0,...,7} \draw[line width=1.2pt] (.4+.85*\i,-.28)--++(0,.56);
+\foreach \i in {0,...,3} \draw[line width=1.2pt] (.4+1.7*\i,-.99)--++(0,.28);
+\node[anchor=west] at (7.45,0){$e$};
+\node[anchor=west] at (7.45,-.85){$e/4$};
+\end{tikzpicture}
+\captionof{figure}{\compiled Equal lengths in the two laboratories.
+Each stroke represents one pulse. Its height gives the energy per pulse.
+The lower observer sees half as many pulses of half the energy.}
+\end{plate}
+% END calculated beam-traffic
+
+The Einstein equation relates a symmetric tensor built from curvature
+to a symmetric tensor of matter. A local observer measures one number
+from each. The geometric half of this observation also enters the
+small-ball construction of Jacobson \cite{balls}. Here the question is
+whether the functional dependence between the two numbers can itself
+be inferred. The freedom to vary the tidal field will be decisive.
+
+\section{Which observers and which energy?}
+
+Use units with the speed of light equal to one and signature
+$(+---)$. We work at one event. A future unit observer is a vector
+$u$ with $u\cdot u=1$ and $u^0>0$. In Exchange Physics \cite{pairs} we start
+with a reversible comparison of two complex amplitudes. Such a
+comparison is an invertible matrix $A$. Its mean squared gain on an
+orthonormal pair, less one, is
+$C(A)=\tr(A^\dagger A)/2-1$. The squared norms of a two by two
+matrix and its adjugate coincide. Thus
+\[
+   C(A^{-1})+1=\frac{C(A)+1}{|\det A|^2}.
+\]
+Equal gains on reversal require and suffice for $|\det A|=1$.
+For a real four-vector $v$, put
+\[
+ H(v)=\begin{pmatrix}v^0+v^3&v^1-i v^2\\v^1+i v^2&v^0-v^3\end{pmatrix}.
+\]
+The determinant is $v\cdot v$. The map $H\mapsto AHA^\dagger$
+preserves it and preserves the positive cone. Moreover
+$\tr(AH(v)A^\dagger)/2=u\cdot v$ if
+$A^\dagger A=H(u^0,-\mathbf u)$. For each future unit $u$ the
+matrix on the right is positive definite of determinant one.
+Its positive square root supplies $A$. Conversely every such
+$A^\dagger A$ has this form. A common phase has no effect.
+
+This comparison parameterizes the local observers. Treating their
+measurements as measurements of a common Lorentzian metric with
+curvature is a further physical identification. It is at this step
+that geometry beyond a single comparison enters.
+
+\premise Take a uniform parallel beam with direction
+$k=(1,1,0,0)$ and reference energy density $e>0$. Give each pulse
+the energy factor $d=u\cdot k=u^0-u^1$ and use a uniform number
+of trajectories per volume of initial labels. These are the usual
+geometrical optics assumptions for unidirectional radiation.
+
+To count pulses on the observer's simultaneous plane, parameterize it
+by $\mathbf x$ with time $t=\mathbf u\cdot\mathbf x/u^0$. A pulse
+there began at $\mathbf x-\mathbf k t$ at reference time zero.
+The label Jacobian is
+$\det(I-\mathbf k\mathbf u^{\mathsf T}/u^0)=d/u^0$.
+The induced volume is $d^3\mathbf x/u^0$, since the spatial metric
+in these coordinates has determinant $1/(u^0)^2$. Pulse number per
+proper volume acquires a factor $d$. The two factors give
+\begin{equation}\label{eq:beam}
+ z(u)=e\,d^2,\qquad d>0 .
+\end{equation}
+In particular one fixed beam suffices. A separate source for each
+energy is unnecessary.
+
+\section{The spatial sum and the tidal test}
+
+Use $[\nabla_c,\nabla_d]v^a=R^a{}_{bcd}v^b$ in coordinates, with
+$\mathrm{Ric}_{bd}=g^{ac}R_{abcd}$ and scalar curvature
+$\mathcal R=g^{bd}\mathrm{Ric}_{bd}$. In an orthonormal frame with
+time axis $u$, restrict the curvature bilinear form to spatial
+bivectors, using the ordered basis $23,31,12$. Call the resulting
+symmetric three by three matrix $X_u$. It gives the curvature
+reading on every spatial plane through its quadratic form. Define
+\[
+ q(X_u)=-\tr X_u=-(R_{2323}+R_{3131}+R_{1212}).
+\]
+These are components of spacetime curvature. The intrinsic curvature
+of a general spatial slice also depends on how it bends in spacetime.
+Direct contraction gives
+\[
+ \mathrm{Ric}_{00}=-\sum_i R_{0i0i},\qquad
+ \mathcal R=-2\sum_i R_{0i0i}+2\sum_{i<j}R_{ijij},
+\]
+where $i,j$ are spatial. Hence
+\begin{equation}\label{eq:sum}
+ q(X_u)=G(u,u),\qquad G=\mathrm{Ric}-\tfrac12\mathcal R g .
+\end{equation}
+This identity uses no matter equation. In particular $G$ here is
+the Einstein tensor, distinct from Newton's constant.
+
+A possible instrument is any one function
+$E:\mathrm{Sym}_3(\R)\to\R$. It may inspect all six entries.
+Let $W$ be a single, initially unknown curvature associated with the
+beam. We write $X_u(W)$ for its block in each frame.
+
+\premise In every such frame let the instrument read
+\begin{equation}\label{eq:cal}
+ E\bigl(X_u(W)+Z\bigr)=e(u\cdot k)^2
+\end{equation}
+for any finite sum $Z$ of the following tidal patterns, with arbitrary
+real coefficients. Choose an axis of propagation. In the perpendicular
+coordinate plane use either the difference of two perpendicular unit
+squares or its rotation by $45$ degrees. Here a square of $v$ denotes
+the matrix $vv^{\mathsf T}$. A transverse curvature with a common null
+leg produces these spatial patterns. Indeed for an axis $n$ the
+spatial part of $(dt+n^\flat)\wedge v^\flat$ corresponds, up to
+orientation, to $n\times v$ in the bivector basis. Taking the difference
+of the squares for two orthogonal transverse $v$ rotates the two
+directions together and leaves their trace difference zero.
+
+% BEGIN calculated beam-sky
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\angle/\lab in {0/0/{Difference},4/45/{Rotated difference}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[gray] (-1.1,0)--(1.1,0) (0,-1.05)--(0,1.05);
+ \draw[gray,dashed] (0,0) circle (.74);
+ \begin{scope}[rotate=\angle]
+ \draw[thick] (0,0) ellipse (1.04 and .47);
+ \draw[->,thick] (.43,0)--(1.2,0);
+ \draw[->,thick] (-.43,0)--(-1.2,0);
+ \draw[->] (0,.96)--(0,.52);
+ \draw[->] (0,-.96)--(0,-.52);
+ \end{scope}
+ \node at (0,-1.4){\lab};
+ \end{scope}
+}
+\node[align=left] at (8,0){Two independent diagonal\\changes and three mixed\\changes leave the sum fixed.};
+\end{tikzpicture}
+\captionof{figure}{\compiled Two polarizations in one transverse
+plane, drawn schematically. Cycling the propagation axis gives
+five independent trace-free matrices altogether.}
+\end{plate}
+% END calculated beam-sky
+
+For clarity, let $E_{ij}$ denote the matrix units. The differences
+$E_{11}-E_{22}$ and $E_{22}-E_{33}$ span the trace-free diagonals.
+The rotated differences give the three matrices $E_{ij}+E_{ji}$
+for $i<j$. Thus the test reaches every symmetric block with the
+same sum as the beam block. This is a strong local freedom. Existence
+of infinitesimal waves alone would not establish arbitrary finite
+additions to a physical beam in a nonlinear solution.
+
+Set $f(q)=E(\operatorname{diag}(-q,0,0))$. For every observer
+and every block $X$ with $q(X)=q(X_u(W))$, the difference of
+the blocks is accessible by the five changes. Therefore
+\begin{equation}\label{eq:f}
+ E(X)=f(q(X))=e(u\cdot k)^2 .
+\end{equation}
+This reduction is restricted to the sums attained by the calibration.
+
+\section{Why an affine line is forced}
+
+\begin{lemma}\label{lem:level}
+Let $S$ be a symmetric bilinear form. If $f(S(u,u))=e(u^0-u^1)^2$
+for all future unit observers, with $e>0$, then for every $z>0$
+some observer has energy $z$ and $S(u,u)=a+\kappa z$, for fixed
+constants $a$ and $\kappa\ne0$.
+\end{lemma}
+
+\begin{proof}
+A convenient two-parameter set of observers is
+\[
+ u(d,t)=\left(\frac{(1+t^2)/d+d}{2},
+              \frac{(1+t^2)/d-d}{2},t,0\right),\qquad d>0 .
+\]
+Multiplying the sum and difference of the first two coordinates
+gives $1+t^2$, as required. Put $Q(d,t)=S(u(d,t),u(d,t))$.
+Suppose $Q(1,t_1)$ and $Q(1,t_2)$ differ. A number strictly
+between them remains between $Q(d,t_1)$ and $Q(d,t_2)$ when $d$
+is near one. Continuity in $t$ then attains that number for $d=1$
+and for some $d\ne1$. Applying the one function $f$ would give it
+two different values. Thus $Q(1,t)$ is constant. Only the
+continuity of the known quadratic geometry was used.
+
+The coefficient of $t^4$ in $Q(1,t)$ is
+$(S_{00}+2S_{01}+S_{11})/4$. Its vanishing removes the last
+term of
+\[
+ Q(d,0)=\frac{S_{00}-S_{11}}2
+       +\frac{S_{00}-2S_{01}+S_{11}}4 d^2
+       +\frac{S_{00}+2S_{01}+S_{11}}{4d^2}.
+\]
+Set $d=\sqrt{z/e}$. The first term is $a$, and the coefficient
+of $d^2$ divided by $e$ is $\kappa$. If it vanished, $f(a)$
+would have to take every positive value.
+\end{proof}
+
+The observer moving straight along the beam samples a whole ray.
+The sideways motion removes an inverse-square term that such a
+straight scan alone could have left undetected. Applying the lemma
+to $S=G(W)$ and using \eqref{eq:f}, we obtain
+\begin{equation}\label{eq:positive}
+ q(X)=a+\kappa z,\quad z>0\quad\Longrightarrow\quad E(X)=z .
+\end{equation}
+The implication need not reverse on the opposite side of $a$.
+
+\section{Which readings belong together?}
+
+Call $(q,z)$ a positive report when $z>0$ and some block $X$
+satisfies $q(X)=q$, $E(X)=z$. Let $D$ be a connected set of
+positive reports containing the actual beam pairs in all frames.
+Connectedness is in the ordinary plane of the two real readings.
+The beam pairs alone form such a set since future unit observers
+form a connected space and both readings vary continuously there.
+
+\begin{theorem}\label{thm:beam}
+Under \eqref{eq:cal}, the set $D$ is precisely
+$\{(a+\kappa z,z):z>0\}$, with unique $a,\kappa$ and $\kappa\ne0$.
+For any spacetime curvature $R$ and any symmetric tensor $T$ with
+$T(u,u)\ge0$ for all future unit $u$,
+\[
+ \bigl(q(X_u(R)),T(u,u)\bigr)\in\overline D
+ \quad\text{for all such }u
+ \quad\Longleftrightarrow\quad
+ G(R)=a g+\kappa T .
+\]
+\end{theorem}
+
+\begin{proof}
+The lemma places the entire positive ray in $D$. Write
+$b=(q-a)/\kappa$. At every point of $D$ with $b>0$,
+\eqref{eq:positive} gives $b=z$. If $D$ reached $b\le0$,
+the continuous quantity $b-z/2$ would take both signs on $D$.
+Somewhere it would be zero. At that point $b=z/2>0$ would
+force $b=z$, a contradiction. Hence $D$ is the ray, and its
+closure adds exactly $(a,0)$. Two positive energies determine
+the line uniquely.
+
+By \eqref{eq:sum}, membership for all observers now says that
+$G(R)-ag-\kappa T$ vanishes as a quadratic form on future unit
+vectors. Homogeneity extends this to the open future timelike
+cone. A polynomial zero on an open set is identically zero.
+Polarization gives the tensor equation. The converse follows by
+contraction and the stated nonnegativity.
+\end{proof}
+
+% BEGIN calculated beam-branch
+\begin{plate}
+\begin{tikzpicture}[x=.5cm,y=.5cm,>=Stealth]
+ \draw[->] (-6.25,0)--(6.5,0) node[right]{$q$};
+ \draw[->] (0,-.36)--(0,4.56) node[above]{$z$};
+ \draw[thick] (0,0)--(4,4);
+ \draw[thick,dashed] (0,0)--(-4,4);
+ \node[right] at (4,4){$q=z$};
+ \node[left] at (-4,4){$q=-z$};
+ \draw[thick,fill=white] (0,0) circle (2pt);
+ \node[below] at (0,-.24){Vacuum limit};
+\end{tikzpicture}
+\captionof{figure}{\compiled The instrument $E(X)=|q(X)|$ admits
+two positive branches. A connected family of positive reports picks
+one before the zero-energy endpoint is added.}
+\end{plate}
+% END calculated beam-branch
+
+For an explicit ambiguity, put $\ell=k^\flat$, take a unit spacelike
+covector $w$ perpendicular to $\ell$, and set $F=\ell\wedge w$.
+The tensor $F_{ab}F_{cd}$ has the curvature symmetries, including the
+cyclic identity since $F$ is simple. Contracting its first and third
+indices gives $-\ell_b\ell_d$ and its scalar trace vanishes.
+Consequently $W_\pm=\mp e\, F\otimes F$ give
+$G(W_\pm)=\pm e\,\ell\otimes\ell$. The absolute-value instrument
+passes the tidal test for both. Even perfect positive calibration
+of this kind cannot decide which sign produces attraction.
+
+\newpage
+\section{What remains to be explained physically}
+
+With signature $(+---)$, vacuum energy of density $\rho_v$
+contributes $\rho_v g$ to stress. Its contribution to the intercept
+is $+\kappa\rho_v$. We write $G-a g=\kappa T$ when $T$ excludes
+this constant stress. Neither $a$ nor $\kappa$ is determined.
+Using them elsewhere requires a common calibration. A value
+assigned by a discontinuous instrument at an isolated vacuum point
+can differ from the limit. The theorem uses the limit explicitly.
+
+The premise is strong. If the beam itself obeys
+$G(W)=a g+\kappa e\,\ell\otimes\ell$ with $\kappa\ne0$, then
+$E(X)=(q(X)-a)/\kappa$ passes the full test. Conversely, apply
+Theorem~\ref{thm:beam} to the beam itself, with $R=W$ and
+$T=e\,\ell\otimes\ell$, to recover this equation. The test
+characterizes the response and supplies no independent evidence
+for it.
+
+The choice of spatial planes matters. Their signed sum gives
+$G(u,u)$. The corresponding contraction on planes containing the
+time axis gives $\operatorname{Ric}(u,u)$. Light has trace-free
+stress, so a beam alone cannot distinguish the two couplings once
+we allow a free vacuum term. For matter with nonzero trace the
+distinction matters.
+
+The geometric comparison with light is local. The thermodynamic
+arguments of Jacobson \cite{heat,balls} instead use a relation to
+entropy. Here the physical question is whether the same exchanges
+that deliver the pulses also make the energy readable from spatial
+curvature through all five tidal variations. Two allowed calibrations
+with the same full spatial block and unequal energies would rule out
+the instrument. An explanation of its existence, of the accessible
+variations and of the common branch of actual sources would connect
+the local result to dynamics.
+
+\backmatter
+\begin{thebibliography}{9}
+\bibitem{pairs} J. Washburn, \href{https://recognitionphysics.org/publications/exchange-physics/ExchangePhysics.pdf}{Exchange Physics from Reversible Pairs to Causal Histories}, preprint (2026).
+\bibitem{heat} T. Jacobson, \href{https://arxiv.org/abs/gr-qc/9504004}{Thermodynamics of Spacetime: The Einstein Equation of State},
+\emph{Phys. Rev. Lett.} \textbf{75}, 1260 (1995).
+\bibitem{balls} T. Jacobson, \href{https://arxiv.org/abs/1505.04753}{Entanglement Equilibrium and the Einstein Equation},
+\emph{Phys. Rev. Lett.} \textbf{116}, 201101 (2016).
+\end{thebibliography}
+\end{document}

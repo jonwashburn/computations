@@ -1,0 +1,381 @@
+% Institute edition, 23 December 2026. LuaLaTeX.
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\fi
+\captionsetup{hypcap=false}
+\hypersetup{pdftitle={Radiation Entropy and Message Recovery},pdfauthor={Jonathan Washburn},
+ pdfsubject={Exchange Physics. Preprint, 23 December 2026.}}
+\RecognitionRunningHeads{Radiation entropy and message recovery}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{plate}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
+\newcommand{\compiled}{\textnormal{\small[Calculated]}\enspace}
+\newcommand{\premise}{\textnormal{\small[Assumed]}\enspace}
+\newcommand{\modelinput}{\textnormal{\small[Model input / derived bound]}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\backmatter}{\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity}{Examples, numerical methods and sources for these calculations.}}\par\raggedright\small}
+\begin{document}
+\RecognitionPaperTitle{Radiation Entropy and Message Recovery}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\begin{abstract}
+A collector receives radiation whose entropy rises by one bit at
+each early arrival and falls by one bit at each late arrival. Is the
+original message recoverable? We construct two finite exchange
+processes with that same entropy curve for every pure product input.
+One transfers the entire message, including arbitrary correlations
+with a reference. The other emits a fixed preparation and hides
+the message. A third example empties the emitting modes while
+losing phase information. For an unencoded sequence of independent
+two-mode transfers we derive the residual probability that controls
+recovery. The construction separates an entropy test from a channel
+test in a finite model of evaporation.
+\end{abstract}
+
+\section{A curve with two explanations}
+
+Give an emitter two qubits and collect four outputs. For a pure
+product input, suppose the entropy of the collected radiation in
+bits is successively
+\[
+  0,\quad 1,\quad 2,\quad 1,\quad 0 .
+\]
+The final radiation is pure. It could contain both qubits. It
+could also be a pure state prepared in advance while the qubits
+remain elsewhere. Even the intermediate numbers can agree.
+
+% BEGIN calculated radiation-cuts
+\begin{plate}
+\begin{tikzpicture}[x=1.46cm,y=.97cm,>=Stealth]
+ \draw[->] (-.12,0)--(4.65,0) node[right]{arrivals};
+ \draw[->] (0,-.2)--(0,2.6) node[above]{bits};
+ \foreach \x/\y in {0/0,1/1,2/2,3/1,4/0}{
+   \node[below] at (\x,-.07){\x};
+   \fill (\x,\y) circle (2pt);}
+ \draw[thick] (0,0)--(1,1)--(2,2)--(3,1)--(4,0);
+ \draw[gray,dashed] (0,1) node[left,black]{1}--(1,1);
+ \draw[gray,dashed] (0,2) node[left,black]{2}--(2,2);
+ \node[anchor=west,align=left] at (3.15,2.05){Either message\\destination};
+\end{tikzpicture}
+\captionof{figure}{\compiled Two packets, each with an early
+and a late output. For pure product inputs the two protocols give
+identical entropy at every cut. Lines join discrete arrivals.}
+\end{plate}
+% END calculated radiation-cuts
+
+The black hole information question concerns what an outside
+observer can recover. Page studied average entropy and information
+in radiation \cite{average,page}. A rise and fall of entropy is a
+useful diagnostic. Its logical limitations and the importance of
+a unitary map on the entire input space are familiar
+\cite{avery,osuga}. The finite construction below gives both
+outcomes with explicit local contacts and a specified order of
+access. It requires neither a distribution of random states nor
+a geometric identification of the emitter with a black hole.
+
+\section{What the collector can access}
+
+In the Exchange Physics model \cite{pairs} used here, each exchange acts on
+two modes. Operations on disjoint modes commute. Their local order
+therefore leaves more than one possible order of collection. To
+speak of entropy \emph{after} an emission, we specify which modes
+have reached a particular collector.
+
+\premise Use $n\ge1$ distinguishable packets. Each input qubit is
+one excitation in one of two modes, called rails. The occupied
+states $\lvert0\rangle,\lvert1\rangle$ specify the rail, and
+$\lvert v\rangle$ denotes the vacuum, orthogonal to both. The
+collector has coherent access to the received modes, including
+their relative phases. It receives both rails of one output at
+a time. Blank ports initially contain vacuum. No other system
+retains information about the rail in the transfer protocol.
+
+On a single rail and an empty output port use the exchange
+\[
+ U(c,s)=\begin{pmatrix}c&-s\\s&c\end{pmatrix},
+ \qquad c,s\in\R,\quad c^2+s^2=1,
+\]
+on the one-particle basis (interior, output). Use the identity on
+the vacuum and on the doubly occupied state of this two-mode
+system with binary occupations. These blocks give a unitary.
+Use equal rotations on the two rails. A first pass couples each
+input to its own early port with $c=s=1/\sqrt2$. A second
+pass couples the residual interior modes to fresh late ports
+with $c=0,s=1$. The collector first receives all early outputs
+in packet order, then all late outputs in that order.
+
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \node[anchor=east] at (0,0){Rail $b$};
+ \draw[->] (0,0)--(1.6,0);
+ \draw[thick] (1.6,-.32) rectangle (3.6,.32);
+ \node at (2.6,0){Split};
+ \draw[->] (3.6,0)--(5.5,0);
+ \draw[->] (3.6,.15)--(4.32,1.22)--(9.2,1.22);
+ \draw[thick] (5.5,-.32) rectangle (7.5,.32);
+ \node at (6.5,0){Transfer};
+ \draw[->] (7.5,0)--(9.2,0);
+ \node[anchor=west] at (9.2,1.22){Early};
+ \node[anchor=west] at (9.2,0){Late};
+ \node at (6.4,1.52){$1/\sqrt{2}$};
+ \node at (8.38,.3){$1/\sqrt{2}$};
+\end{tikzpicture}
+\captionof{figure}{\premise Both rails undergo the same two
+contacts. Each path is labeled by its final amplitude. Choosing
+complete transfer at the second contact is part of the model.}
+\end{plate}
+
+\begin{proposition}\label{prop:perfect}
+The collector can recover the input state exactly, including its
+joint state with any untouched reference.
+\end{proposition}
+\begin{proof}
+For either rail value $b$, the amplitudes on (interior, early, late)
+go from $(1,0,0)$ to $(c,s,0)$ and then to $(0,s,c)$, where $c,s$
+refer to the first pass. Suppressing the final interior vacuum, the
+isometry is
+\begin{equation}\label{eq:map}
+ \lvert b\rangle\longmapsto
+ s\lvert b\rangle_E\lvert v\rangle_L+
+ c\lvert v\rangle_E\lvert b\rangle_L .
+\end{equation}
+The collector applies $U(c,s)^\dagger$ to the ordered ports
+(late, early) on each rail. It sends $(c,s)$ to $(1,0)$, so the
+late port contains the original qubit and the early port is empty.
+The tensor product of these inverses recovers every basis string
+with the same blank ancillary state. Expanding a joint input as
+$\sum_b\lvert b\rangle\lvert r_b\rangle$, with arbitrary reference
+vectors indexed by strings, proves recovery by linearity. A mixed
+input follows by purification.
+\end{proof}
+
+The decoder requires no knowledge of the unknown message. It uses
+the common contact angles. Learning which rail was occupied in an
+unavailable environment would change the map in \eqref{eq:map}.
+
+\section{The entropy at each cut}
+
+Write $S=-\tr(\rho\log_2\rho)$ for von Neumann entropy in bits,
+with zero eigenvalues omitted. Call a packet split when exactly its
+early port has arrived. Untouched packets have no exterior modes in
+the collector, and completed packets have both ports there.
+
+\begin{theorem}\label{thm:curve}
+For a pure product input and the specified order, after $k$ arrivals
+the nonzero spectrum of the radiation consists of $2^q$ equal
+eigenvalues $2^{-q}$, where $q=\min(k,2n-k)$ for
+$0\le k\le 2n$. Its entropy is $q$ bits. A second isometry can
+give the same spectrum at every cut for every pure product input
+while sending no information about that input to the collector.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:map}, replace the basis value by the prepared state
+of a single qubit. The two alternatives are orthogonal on each side
+of a split, since vacuum and occupation are distinguishable.
+Each has squared amplitude $1/2$. A completed packet contributes
+a pure factor, and an untouched packet contributes no entropy.
+Tensoring the split spectra gives the stated spectrum. Before the
+last early arrival the number of split packets is $k$. After it
+each further arrival completes a packet, leaving $2n-k$.
+
+For the second process, initialize each inaccessible memory qubit in
+$\lvert0\rangle$. Applying $U(0,1)$ on each rail swaps the message
+into memory up to a known phase flip on $\lvert1\rangle$.
+The emitter now has one excitation in rail zero per packet.
+Send this fixed product state through the same two passes.
+This gives the same product-input spectrum, yet the radiation state
+is independent of the original input. Any decoder acting only on
+that state has the same output on two orthogonal inputs.
+\end{proof}
+
+The entire radiation density matrix may differ between these
+experiments. On product inputs their entropies agree. For $0\le x\le1$
+and $k=\lfloor2nx\rfloor$, the normalized entropy obeys
+\[
+ \left|\frac{q}{n}-2\min(x,1-x)\right|\le\frac1n .
+\]
+Indeed the piecewise linear function $t\mapsto\min(t,2n-t)$
+has slope of magnitude one, and rounding changes its argument by
+less than one. This scaling concerns the collector's arrival count.
+It supplies no physical evaporation time.
+
+\subsection{Two changes to the experiment}
+
+First, collect each late port immediately after its early partner.
+For two product packets the entropy sequence is now
+$0,1,0,1,0$. The final decoder is unchanged.
+
+Second, entangle the input packets. For a pure input, let $C$ be
+the completed packets and $D$ the split ones. For each $X\subseteq D$
+the event that precisely $X$ is occupied outside has probability
+$2^{-|D|}$. The complementary occupation patterns in the traced
+modes are orthogonal. Distinct $X$ also give orthogonal exterior
+blocks, each containing the reduced input on $C\cup X$ up to an
+isometry. The entropy of the direct sum is therefore
+\[
+  |D|+2^{-|D|}\sum_{X\subseteq D} S_{\rm in}(C\cup X) .
+\]
+For an input Bell pair, both one-qubit marginals are maximally
+mixed. At the middle cut the four subset entropies are $0,1,1,0$.
+The peak is $2+2/4=5/2$ bits. Each received port has three
+states, including vacuum. The hidden process still sends its fixed
+product preparation and gives $0,1,2,1,0$ on this same Bell input.
+
+% BEGIN calculated radiation-schedules
+\begin{plate}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Arrivals & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Product, early ports first & 0 & 1 & 2 & 1 & 0\\
+Product, each pair together & 0 & 1 & 0 & 1 & 0\\
+Bell pair, early ports first & 0 & $3/2$ & $5/2$ & $3/2$ & 0\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\compiled Entropies in bits in the transfer
+protocol. The collector and the input both matter.}
+\end{plate}
+% END calculated radiation-schedules
+
+\section{An outside test of the message}
+
+Prepare each input qubit maximally entangled with a reference
+that stays outside the emitter. This is the entanglement test for
+a quantum channel \cite{schumacher}. With $R$ the reference and
+$O$ the final radiation, define
+$I(R:O)=S(R)+S(O)-S(RO)$. In the transfer protocol $RO$ is pure,
+and each marginal has entropy $n$. In the second protocol $RO$
+is a product. Thus one gets respectively $2n$ and zero bits.
+These are new inputs to the two processes. The product-input curve
+was never a measurement on half of an entangled state.
+
+% BEGIN calculated radiation-reference
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \foreach \y/\labela/\labelb/\val in {0/{Transfer}/{Radiation}/{4},-1.05/{Swap}/{Memory}/{0}}{
+ \node[anchor=east] at (0,\y){\labela};
+ \node[draw,minimum width=2.4cm,minimum height=.6cm] (ref) at (1.65,\y){Reference};
+ \draw[double,thick] (ref.east)--(5.2,\y);
+ \node[draw,minimum width=2.3cm,minimum height=.6cm] at (6.35,\y){\labelb};
+ \node[anchor=west] at (7.95,\y){$I(R:O)=\val$};
+ }
+\end{tikzpicture}
+\captionof{figure}{\compiled With two maximally entangled test
+pairs the reference remains correlated with the system at the other
+end of the double line. Only radiation is available to the decoder.}
+\end{plate}
+% END calculated radiation-reference
+
+Emptying the interior modes still leaves a possible loss. After
+complete transfer of a qubit, let a hidden control in an equal
+superposition apply either the identity or
+$Z=\operatorname{diag}(1,-1)$. Tracing the control gives
+$(\rho+Z\rho Z)/2$. Both
+$(\lvert0\rangle+\lvert1\rangle)/\sqrt2$ and
+$(\lvert0\rangle-\lvert1\rangle)/\sqrt2$ then give the same
+maximally mixed state. No decoder can distinguish them. Counting
+excitations alone would miss the leak.
+
+\section{How much amplitude may remain?}
+
+Now allow a single rail to meet fresh empty ports in sequence,
+with no return. Let $t_j\in[0,1]$ be the fraction of the surviving
+probability transferred at contact $j$. The two rails use identical
+known contacts. Assume no hidden phase or record and no encoding
+across packets. The residual probability is
+\begin{equation}\label{eq:residual}
+ r=\prod_j(1-t_j).
+\end{equation}
+The outgoing wave has amplitudes $s_j\prod_{i<j}c_i$, where
+$s_j^2=t_j$ and $c_j^2=1-t_j$. Their squared norm telescopes to
+$1-r$. When nonzero, the normalized wave can be rotated to a
+single exterior port on each rail. The remaining amplitude is in
+the interior. Tracing the latter gives a flagged erasure channel
+\cite{bds} with the vacuum as its erasure flag. At $r=1$ only
+the flag appears.
+
+\begin{proposition}\label{prop:erasure}
+For one unencoded packet, exact recovery is equivalent to $r=0$.
+For $n$ independent packets with identical residual $r_n$, uniform
+recovery with vanishing trace-distance error, including a reference,
+is possible exactly when $n r_n\to0$.
+\end{proposition}
+\begin{proof}
+On an erasure the output is independent of the input. For two
+equiprobable basis states, even the best decoder makes an error
+with probability at least $r/2$. The exterior rotation recovers
+perfectly at $r=0$.
+
+For the block let $L=1-(1-r_n)^n$ be the probability of losing
+any packet. The decoder is exact on the no-loss sector. On all
+other sectors its trace distance from the target is at most one
+using half the trace norm. Convexity gives a worst-case upper
+bound $L$ for this decoder. For a uniformly random input basis
+string any nonempty erased subset leaves at least one independent
+fair bit unknown. Even a collective decoder has average probability
+of a wrong string at least $L/2$. Measuring the decoded string
+bounds this probability by the worst-case trace distance.
+Finally
+\[
+ \frac{n r_n}{1+n r_n}\le L\le n r_n .
+\]
+The upper bound is the union bound. For the lower use
+$(1-r_n)^n\le(1+r_n)^{-n}\le(1+n r_n)^{-1}$.
+The bounds prove the equivalence.
+\end{proof}
+
+For finitely many contacts, an exactly empty interior requires
+some $t_j=1$. Persistent release by itself is insufficient. For
+$t_j=1/(j+2)^2$, $j=0,\ldots,k-1$, splitting each factor into
+$(j+1)(j+3)/(j+2)^2$ gives $r=(k+2)/(2(k+1))$, tending to
+$1/2$. In contrast a fixed $t$ strictly between zero and one
+gives $(1-t)^k$. Correlated losses can also change the criterion.
+One shared flag erasing all $n$ qubits with probability $1/n$
+makes $L=1/n$ while $n r_n=1$.
+
+\newpage
+\section{What a gravitational calculation would need to supply}
+
+The examples separate two measurements. The first uses a pure
+product preparation and a specified arrival order. It determines
+how many of the coherent wave packets straddle the cut in this
+particular transfer. The second uses an entangled preparation
+and measures correlations after the last arrival. The former
+cannot substitute for the latter. Even a final pure state can
+be completely independent of the input.
+
+In a gravitational application the contact fractions, the absence
+of message-dependent inaccessible records, the energy source for
+emission and the observer's access to the modes all require physical
+justification. The finite model supplies a way of testing proposed
+answers. Prepare a reference maximally entangled with the entire
+message space. Send the message through the process and exhibit a
+decoder that exactly restores the joint state by acting on the
+radiation alone. Approximate agreement in this one test would
+require a separate bound on the error for arbitrary inputs.
+
+\backmatter
+\begin{thebibliography}{9}
+\bibitem{pairs} J. Washburn, \href{https://recognitionphysics.org/publications/exchange-physics/ExchangePhysics.pdf}{Exchange Physics from Reversible Pairs to Causal Histories}, preprint (2026).
+\bibitem{average} D. N. Page, \href{https://arxiv.org/abs/gr-qc/9305007}{Average Entropy of a Subsystem}, \emph{Phys. Rev. Lett.} \textbf{71}, 1291 (1993).
+\bibitem{page} D. N. Page, \href{https://arxiv.org/abs/hep-th/9306083}{Information in Black Hole Radiation}, \emph{Phys. Rev. Lett.} \textbf{71}, 3743 (1993).
+\bibitem{avery} S. G. Avery, B. D. Chowdhury and A. Puhm,
+\href{https://arxiv.org/abs/1210.6996}{Unitarity and fuzzball complementarity: ``Alice fuzzes but may not even know it!''}, \emph{JHEP} \textbf{09}, 012 (2013).
+\bibitem{osuga} K. Osuga and D. N. Page,
+\href{https://arxiv.org/abs/1607.04642}{Qubit Transport Model for Unitary Black Hole Evaporation without Firewalls}, \emph{Phys. Rev. D} \textbf{97}, 066023 (2018).
+\bibitem{schumacher} B. Schumacher, \href{https://arxiv.org/abs/quant-ph/9604023}{Sending Quantum Entanglement through Noisy Channels}, \emph{Phys. Rev. A} \textbf{54}, 2614 (1996).
+\bibitem{bds} C. H. Bennett, D. P. DiVincenzo and J. A. Smolin, \href{https://arxiv.org/abs/quant-ph/9701015}{Capacities of Quantum Erasure Channels}, \emph{Phys. Rev. Lett.} \textbf{78}, 3217 (1997).
+\end{thebibliography}
+\end{document}

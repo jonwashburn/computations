@@ -1,0 +1,395 @@
+% Institute edition, 23 December 2026. LuaLaTeX.
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\fi
+\captionsetup{hypcap=false}
+\hypersetup{pdftitle={Four Angles in Graviton Scattering},pdfauthor={Jonathan Washburn},
+ pdfsubject={Exchange Physics. Preprint, 23 December 2026.}}
+\RecognitionRunningHeads{Four angles in graviton scattering}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{plate}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
+\newcommand{\compiled}{\textnormal{\small[Calculated]}\enspace}
+\newcommand{\premise}{\textnormal{\small[Assumed]}\enspace}
+\newcommand{\modelinput}{\textnormal{\small[Model input / derived bound]}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\backmatter}{\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity}{Examples, numerical methods and sources for these calculations.}}\par\raggedright\small}
+\begin{document}
+\RecognitionPaperTitle{Four Angles in Graviton Scattering}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\begin{abstract}
+How much of the intermediate particle content of a graviton loop
+survives angular integration? We compare two helicity channels at the
+same momenta. For minimal massless pair amplitudes in four dimensions,
+the difference of two normalized cuts reduces to the integral of a
+cubic polynomial. Four exact samples determine four real squared
+coupling weights. Equal absorptive parts of the loop-to-tree ratios require
+weights $(70,56,28,8)$ for spins $(0,1/2,1,3/2)$, in units with one
+graviton species. This is a conditional inverse result. The chosen
+samples give a poorly conditioned numerical inverse, and the cuts
+alone do not establish a consistent interacting spectrum.
+\end{abstract}
+
+\section{Which way can the inference run?}
+
+In a two-particle cut one sums over states crossing an intermediate
+surface. The two sides of the surface are tree amplitudes. Usually
+one specifies the states and calculates the angular dependence
+\cite{dn,bern}. Here the input is an angular dependence. How many
+different choices of states could have given it?
+
+\begin{plate}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm]
+ \draw[thick,->] (-4,1)--(-2,0);
+ \draw[thick,->] (-4,-1)--(-2,0);
+ \draw[thick,->] (2,0)--(4,1);
+ \draw[thick,->] (2,0)--(4,-1);
+ \draw[thick] (-2,0) to[out=60,in=120] (2,0);
+ \draw[thick] (-2,0) to[out=-60,in=-120] (2,0);
+ \draw[gray,dashed] (0,-1.5)--(0,1.5);
+ \fill (-2,0) circle (2pt) (2,0) circle (2pt);
+ \node at (-4.7,0) {In};
+ \node at (4.75,0) {Out};
+ \node[anchor=west,fill=white] at (.16,.56){$j$};
+ \node[anchor=west,fill=white] at (.16,-.56){$-j$};
+\end{tikzpicture}
+\captionof{figure}{\premise The dashed line cuts the mixed-helicity
+process. We sum over intermediate helicities $j,-j$ and integrate
+over the orientation of the pair. The external particles are gravitons.}
+\end{plate}
+
+There is an immediate candidate for one special angular dependence.
+In a spinor frame the two graviton paths give $A^8+B^8$. To
+complete $(A+B)^8$, the missing coefficients are simply the middle
+seven entries of the eighth binomial row. Pairing equal coefficients
+leaves four numbers. The difficult implication runs in reverse.
+Even when a sum cancels after integration, must the integrand have
+been the binomial completion?
+
+\section{The class of amplitudes}
+
+Use four-dimensional massless scattering with $s>0$ and
+$t=-sy,\ u=-sx$, where $y=(1-\cos\theta)/2$, $x=1-y$ and
+$0<y<1$. We suppress the overall transition phase. Cut conventions
+are fixed below by an angular integral, so a common external
+normalization has no role in the inverse problem.
+
+\premise Take one graviton with helicities $\pm2$. At tree level
+use the two-derivative graviton amplitude
+$g\langle ij\rangle^4[kl]^4/(stu)$ with negative all-outgoing
+legs $i,j$ and positive legs $k,l$. Other four-graviton helicity
+counts vanish. In the planar frame the numerator apart from $g$
+is the fourth power of the invariant of the negative pair.
+Thus the ratio of the helicity-preserving mixed tree to the
+equal-helicity tree is $u^4/s^4=x^4$.
+
+\premise The additional channels are orthogonal pairs of massless
+particles with opposite helicities of magnitude $j=0,1/2,1,3/2$.
+Only mixed incidence produces them. This is an input to the
+comparison, independent of the bracket count below. Include one
+orientation for a real scalar and both orientations with equal
+squared strength for each nonzero spin. Let $n_j$ be the sum of
+the corresponding squared relative couplings per orientation, with
+species normalizations and symmetry factors incorporated. We work
+with these weights, allowing real differences between spectra.
+Unit relative strength in this convention counts one species.
+Different mixtures with equal total weights are indistinguishable.
+
+The angular dependence is part of the restriction to minimal
+amplitudes. Write a rotation as
+\[
+ U(c,d)=\begin{pmatrix}c&-\bar d\\d&\bar c\end{pmatrix},
+ \quad |c|^2+|d|^2=1,\quad v=|c|^2,\quad K(v)=1/[v(1-v)] .
+\]
+Divide each tree by $gs$. The equal-helicity entry is $K(v)$.
+For mixed incidence the intermediate orientation of signed helicity
+$j$ has angular factor
+\begin{equation}\label{eq:pair}
+ K(v)\,\bar c^{\,k}d^{\,8-k},\qquad k=4+2j ,
+\end{equation}
+apart from its constant coupling and a constant phase. The graviton
+orientations have $k=0,8$.
+
+To see why these powers appear, take all-outgoing helicities
+$(-2,+2,j,-j)$. In the minimal class, clearing simple poles with
+$stu$ leaves a polynomial of eight spinor brackets. Under the
+rescaling $(\lambda_i,\widetilde\lambda_i)\mapsto
+(\xi_i\lambda_i,\xi_i^{-1}\widetilde\lambda_i)$ the weight is
+$\xi_i^{-2h_i}$ for helicity $h_i$. Angle brackets are determinants
+of the first spinors and square brackets of the second. Total
+helicity zero requires four of each. Leg 1 must appear in all
+four angle brackets and no square bracket, leg 2 in all four
+square brackets and no angle bracket. Only
+$\langle13\rangle,\langle14\rangle,[23],[24]$ can occur.
+After removing equal energy factors these determinants can be
+taken as $d,\bar c,\bar c,-d$ up to fixed signs, using the two
+basis columns for the incoming pair and the columns of $U$ and
+$\bar U$ for the outgoing pair. If the powers of
+$\langle13\rangle,[23]$ are $a_0,b_0$, the weight on leg 3 gives
+$a_0-b_0=-2j$. The exponent of $\bar c$ is $4-a_0+b_0$,
+as in \eqref{eq:pair}. Extra momentum dependence would change
+the inverse problem.
+
+\section{The finite difference of cuts}
+
+Fix $a=\sqrt{x}$, $b=\sqrt{y}$. Choose the intermediate column
+$c=\sqrt v$, $d=\sqrt{1-v}\,z$, $z=\exp(i\phi)$. The angular
+measure is $d\mu=dv\,d\phi/(2\pi)$. The first column of the
+relative rotation $U(c,d)^\dagger U(a,b)$ is
+\[
+ c'=\bar c a+\bar d b,\qquad d'=cb-da .
+\]
+The reverse rotation has column $(\bar c',-d')$. Multiply
+\eqref{eq:pair} by the conjugate of the corresponding tree from
+the final state. With $w=|c'|^2$, the product is
+$K(v)K(w)A^kB^{8-k}$, where
+\begin{align*}
+ A&=\overline{c'}\,\bar c=av+h z,&
+ B&=-\overline{d'}\,d=a(1-v)-h z,& h&=\sqrt{yv(1-v)} .
+\end{align*}
+In particular $A+B=a$ and $P=AB$ has
+$|P|^2=v(1-v)w(1-w)$. The phase in $B$ matters for odd powers.
+
+Use one regularization $K_\epsilon(v)=(v+\epsilon)^{-1}
++(1-v+\epsilon)^{-1}$, with $\epsilon>0$, on both trees.
+For any numerator $H$ write
+$I_\epsilon(H)=\int K_\epsilon(v)K_\epsilon(w)H\,d\mu$.
+We divide out the same identical-pair factor $1/2$ on the full
+sphere for both graviton cuts. The equal-helicity cut is
+$I_\epsilon(1)$. The additional
+mixed numerator is
+\begin{align*}
+ F_n={}&n_0 A^4B^4+n_{1/2}(A^3B^5+A^5B^3)\\
+       &+n_1(A^2B^6+A^6B^2)+n_{3/2}(AB^7+A^7B).
+\end{align*}
+Define the subtracted cut in these normalized angular units by
+\begin{equation}\label{eq:diff}
+ D_n(y)=\lim_{\epsilon\downarrow0}
+ I_\epsilon\bigl(A^8+B^8+F_n-x^4\bigr).
+\end{equation}
+An identical multiplicative loop correction to the two nonzero
+trees requires this difference of absorptive parts to vanish.
+Crossing alone permutes momenta and helicities together. It need
+not give a common ratio at fixed momenta.
+
+% BEGIN calculated cut-binomial
+\begin{plate}
+\begin{tikzpicture}[x=1.06cm,y=.031cm]
+ \foreach \k/\h in {0/1,1/8,2/28,3/56,4/70,5/56,6/28,7/8,8/1}{
+   \draw[fill=black!12] (\k-.32,0) rectangle (\k+.32,\h);
+   \node[above] at (\k,\h){\h};
+   \node[below] at (\k,0){\k};
+ }
+ \draw (-.6,0)--(8.6,0);
+ \node at (9,0){$k$};
+\end{tikzpicture}
+\captionof{figure}{\compiled Coefficients of $A^kB^{8-k}$ in
+$(A+B)^8$. The two outer terms are supplied by the graviton.
+The middle term occurs once. The other six pair into three spins.}
+\end{plate}
+% END calculated cut-binomial
+
+Set $m=(70,56,28,8)$ in order of increasing spin. Then
+$A^8+B^8+F_m=(A+B)^8=x^4$. More generally,
+$F_n=Px^3 Q_n(P/x)$, where
+\begin{align}
+ Q_n(p)={}&n_0p^3+n_{1/2}p^2(1-2p)+n_1p(1-4p+2p^2)\notag\\
+ &+n_{3/2}(1-6p+9p^2-2p^3).\label{eq:Q}
+\end{align}
+This follows by expanding paired powers with $A+B=a$.
+Write $Q=Q_n-Q_m$. For fixed interior $y$, the numerator
+in \eqref{eq:diff} is $Px^3Q(P/x)$. Its product with the
+regulated factors is bounded in absolute value by a constant times
+$1/|P|$, since $K_\epsilon\le K$. At the four distinct singular
+directions, one of $v,1-v,w,1-w$ vanishes quadratically in angular
+distance and the other three remain nonzero. The resulting inverse
+distance is integrable in two angular dimensions. For this or any
+common cutoff converging to $K$ away from the poles and bounded by
+a fixed multiple of $K$, dominated convergence gives
+\[
+ D_n(y)=x^3\int\frac{Q(P/x)}{\bar P}\,d\mu .
+\]
+
+\section{Doing both angular integrations}
+
+\begin{lemma}\label{lem:cut}
+With $p(t)=t(1-t)$ and $r=y/x$, the cut is real and equals
+\begin{equation}\label{eq:integral}
+ D_n(y)=2x^2\int_0^1\frac{Q(p(t))}{r+t}\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the unit circle $\bar P=P(1/z)$. The azimuthal integral becomes
+a contour integral with factor
+\[
+ \frac{1}{zP(1/z)}
+ =\frac{1}{xv(z-z_1)}+\frac{1}{x(1-v)(z-z_2)},\qquad
+ z_1=-\frac{h}{av},\quad z_2=\frac{h}{a(1-v)} .
+\]
+The factor $Q(P(z)/x)$ is a polynomial in $z$. The first pole
+lies inside for $v>y$, the second for $1-v>y$. The boundary
+equalities have measure zero in $v$. At the first pole,
+$P(z_1)=(v-y)(1-v)/x$. At the second the value is obtained by
+replacing $v$ with $1-v$. The residues, after the change of variable
+in the second, give two identical integrals. Their sum is
+\[
+ 2x^2\int_y^1 Q\bigl((v-y)(1-v)/x^2\bigr)\frac{dv}{v}.
+\]
+Set $v=y+xt$ to obtain \eqref{eq:integral}.
+\end{proof}
+
+The subtraction turns a sum over helicity paths into a weighted
+average of a single cubic. For pure gravity the cubic is
+$-Q_m(p)=-(8-20p+16p^2-2p^3)$. Its sign is negative throughout
+$0\le p\le1/4$. This difference of matrix elements need not be
+positive even when the regulated state sum is a positive Gram form.
+
+\section{Four exact angles}
+
+\begin{theorem}\label{thm:four}
+If two weight vectors give identical values of $D_n(y)$ at
+$y=1/2,2/3,3/4,4/5$, they coincide. In particular, the unique
+weights with zero difference at all four samples are
+$(70,56,28,8)$. Those weights give zero at every interior angle.
+\end{theorem}
+\begin{proof}
+Let $q=Q_n-Q_{n'}$. The four ratios $r$ are $1,2,3,4$.
+Replace $t$ by $1-t$ and average in \eqref{eq:integral}. Since
+\[
+ \tfrac12\left(\frac1{r+t}+\frac1{r+1-t}\right)
+ =\frac{2r+1}{2[r(r+1)+p(t)]},
+\]
+the four equalities imply
+$\int_0^1 q(p(t))/(c+p(t))\,dt=0$ for
+$c\in C=\{2,6,12,20\}$. The polynomial $q$ has degree at most
+three. Thus
+\[
+ \frac{q(p)}{\prod_{c\in C}(c+p)}
+ =\sum_{c\in C}\frac{q(-c)}{\prod_{b\in C,\ b\ne c}(b-c)}
+   \frac1{c+p}.
+\]
+Indeed, clearing denominators gives two cubics agreeing at the
+four negative nodes. Take this linear combination of the integral
+equalities. It yields
+\[
+   \int_0^1\frac{q(p(t))^2}{\prod_{c\in C}(c+p(t))}\,dt=0 .
+\]
+The integrand is continuous and nonnegative. Hence $q$ vanishes
+throughout $[0,1/4]$. The successive coefficients in \eqref{eq:Q},
+beginning with the constant, recover the four weights in descending
+spin order. The binomial identity supplies the stated zero.
+\end{proof}
+
+The four weights coincide with the lower-spin multiplicities of
+four-dimensional maximal supergravity at unit relative strength.
+Table~2 of Dunbar and Norridge \cite{dn} counts 35 complex
+scalars, equivalent here to 70 real scalars.
+The calculation identifies sums of squared strengths. It does not
+infer supersymmetry, distinguish copies with the same total weight,
+or produce an interacting theory from this one cut.
+
+\section{The precision required by the inverse}
+
+% BEGIN calculated cut-samples
+\begin{plate}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$r$ & $y$ & $r(r+1)$ & $D_0(y)$\\
+\midrule
+1 & $1/2$ & 2 & $-1.811419556$\\
+2 & $2/3$ & 6 & $-0.468525069$\\
+3 & $3/4$ & 12 & $-0.186736411$\\
+4 & $4/5$ & 20 & $-0.092649470$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\compiled Pure-graviton cut differences in the
+normalization of \eqref{eq:diff}, rounded to nine decimal places.
+Here $\theta=\arccos(1-2y)$. The subscript zero means no
+additional species.}
+\end{plate}
+% END calculated cut-samples
+
+The four-by-four sensitivity matrix $M$ maps changes in the
+weights to changes in the four differences. Its columns are
+\eqref{eq:integral} with $Q$ replaced by the four basis polynomials
+in \eqref{eq:Q}. No columns or rows have been rescaled.
+% BEGIN calculated cut-condition
+\compiled In the maximum row-sum norm,
+\[
+ 41\,020\,472\,087 < \|M\|_\infty\|M^{-1}\|_\infty
+                   < 41\,020\,472\,088 .
+\]
+% END calculated cut-condition
+This is a worst-case relative sensitivity for the linear system
+$M n=D_n-D_0$ with a nonzero right side. It depends on the choice
+of angular samples, units and norm. It is large enough that the
+rounded table should not be inverted to estimate a spectrum.
+
+To see where the sensitivity enters, let $b=Mn\ne0$ and suppose
+the data change by $\Delta b$, with $M$ fixed. Then
+\[
+ \frac{\|\Delta n\|_\infty}{\|n\|_\infty}
+ \le \|M^{-1}\|_\infty\|M\|_\infty
+       \frac{\|\Delta b\|_\infty}{\|b\|_\infty}.
+\]
+Indeed $\Delta n=M^{-1}\Delta b$ and
+$\|b\|_\infty\le\|M\|_\infty\|n\|_\infty$.
+This estimate allows independent signed errors in the four data.
+A bound for a particular nonnegative spectrum or for correlated
+errors may be much smaller.
+
+\newpage
+\subsection{Bounding the numerical error}
+
+To reproduce the interval, expand each polynomial in $t$ and use moments
+$L_j=\int_0^1 t^j/(r+t)\,dt$. Polynomial division gives
+$L_j=1/j-rL_{j-1}$ for $j\ge1$ and
+$L_0=\ln(1+1/r)$. With $\xi=1/(2r+1)$ the first $N$ terms of
+$2\sum_{i\ge0}\xi^{2i+1}/(2i+1)$ leave a remainder between zero
+and $2\xi^{2N+1}/[(2N+1)(1-\xi^2)]$. Use $N=90$ and propagate
+these rational intervals. For the center matrix $M_0$ and error
+bound $\eta\ge\|M-M_0\|_\infty$, put $\nu=\|M_0^{-1}\|_\infty$.
+When $\nu\eta<1$, the inverse norm lies between
+$\nu/(1+\nu\eta)$ and $\nu/(1-\nu\eta)$ by the inverse identity and
+the geometric series. Multiplying by the bounds
+$\|M_0\|_\infty\pm\eta$ gives the displayed interval. The table
+uses $D_0=-Mm$. Each row of $-M_0m$ has absolute error bounded by
+$\eta\|m\|_\infty$. Both endpoints give the same printed digits.
+For scale, the rational bounds give $\eta<10^{-70}$ and
+$321\,314\,930\,856<\nu<321\,314\,930\,857$.
+
+\section{What would the angles tell us?}
+
+The test concerns the leading two-particle absorptive contribution.
+Four values identify weights within the class. To test the class
+itself one needs further data or restrictions on those weights.
+Exchange Physics \cite{pairs} must separately supply the asymptotic particles,
+the minimal amplitudes and the rule for which intermediate states
+propagate. A common helicity factor is a substantial extra condition.
+If it is dropped, the pure-graviton differences in the table are
+available. A full scattering law would also have to reconcile other
+cuts, radiation and probability conservation across all channels.
+
+\backmatter
+\begin{thebibliography}{9}
+\bibitem{pairs} J. Washburn, \href{https://recognitionphysics.org/publications/exchange-physics/ExchangePhysics.pdf}{Exchange Physics from Reversible Pairs to Causal Histories}, preprint (2026).
+\bibitem{dn} D. C. Dunbar and P. S. Norridge,
+\href{https://arxiv.org/abs/hep-th/9408014}{Calculation of Graviton Scattering Amplitudes Using String-Based Methods},
+\emph{Nucl. Phys. B} \textbf{433}, 181 (1995).
+\bibitem{bern} Z. Bern, L. Dixon, D. C. Dunbar, M. Perelstein and
+J. S. Rozowsky, \href{https://arxiv.org/abs/hep-th/9802162}{On the Relationship between Yang--Mills Theory and Gravity and its Implication for Ultraviolet Divergences}, \emph{Nucl. Phys. B} \textbf{530}, 401 (1998).
+\end{thebibliography}
+\end{document}

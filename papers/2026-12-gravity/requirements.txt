@@ -1,0 +1,2 @@
+# Reference interpreter: CPython 3.10.12. Python 3.10+ required.
+# No packages to install. All functions use the standard library.

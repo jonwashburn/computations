@@ -1,0 +1,333 @@
+% Institute edition, 23 December 2026. LuaLaTeX.
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+  \setlength{\emergencystretch}{3em}
+\fi
+\captionsetup{hypcap=false}
+\hypersetup{pdftitle={Counting Horizon States and Measuring Gravity},pdfauthor={Jonathan Washburn},
+ pdfsubject={Exchange Physics. Preprint, 23 December 2026.}}
+\RecognitionRunningHeads{Counting horizon states and measuring gravity}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{plate}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\medskip}
+\newcommand{\compiled}{\textnormal{\small[Calculated]}\enspace}
+\newcommand{\premise}{\textnormal{\small[Assumed]}\enspace}
+\newcommand{\modelinput}{\textnormal{\small[Model input / derived bound]}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\backmatter}{\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity}{Examples, numerical methods and sources for these calculations.}}\par\raggedright\small}
+\begin{document}
+\RecognitionPaperTitle{Counting Horizon States and Measuring Gravity}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\begin{abstract}
+A horizon with $m$ independent binary degrees of freedom can
+distinguish $2^m$ alternatives. Does that count determine how strongly
+matter gravitates? We compare two assignments to the same cut. One
+converts a logarithmic cost of exchange into area. The other requires
+the horizon entropy to fit in the binary capacity. They agree exactly
+only for balanced binary splits. Even then they fix the ratio of area
+per bit to Newton's constant and leave the absolute scale free.
+With errors allowed, we derive a sharp bound on the fraction of
+splits whose bias reaches a given threshold. A separate heat balance
+shows why a measurement of heat and enthalpy can still miss a
+constant contribution to stress.
+\end{abstract}
+
+\section{One count, two possible areas}
+
+Imagine two complete descriptions of a small horizon patch. Each
+specifies the same independent yes-or-no alternatives and the same
+probabilities. In the second description double both the area of
+each slot and Newton's constant $G$. Every count and probability
+is unchanged. The entropy assigned by the usual area law is unchanged
+as well. A rod capable of measuring the area would distinguish
+the two descriptions. What can replace that rod?
+
+% BEGIN calculated area-scales
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \x/\s/\txt in {0/1/{$a,\ G$},6/1.41421356237/{$2a,\ 2G$}}{
+  \begin{scope}[shift={(\x,0)},scale=\s]
+   \draw (0,0) rectangle (2,1);
+   \draw (1,0)--(1,1);
+   \node at (.5,.5){$0/1$};
+   \node at (1.5,.5){$0/1$};
+   \node at (1,-.4){\txt};
+  \end{scope}}
+ \node at (4,.6){$A/(4G)$ equal};
+\end{tikzpicture}
+\captionof{figure}{\compiled Two binary slots in each description
+give four alternatives. The second patch has twice the area.
+The geometric entropy in each is $2\ln 2$ at saturation.}
+\end{plate}
+% END calculated area-scales
+
+Work in units $c=\hbar=k_{\mathrm B}=1$ and use natural logarithms.
+
+\modelinput For a stationary black hole in Einstein gravity the relation
+$S_{\rm BH}=A/(4G)$ gives the reference normalization \cite{wald}.
+The possibility of equally spaced areas with an integer degeneracy
+has a long history \cite{bm}. The elementary ratio $4\ln 2$ for a
+binary degeneracy is familiar. The issue here is what happens when
+the same degrees of freedom must also pay a cost depending on their
+branch probabilities.
+
+\section{From reciprocal comparison to a binary cost}
+
+In Exchange Physics \cite{pairs} a positive ratio $x$ can be compared in either
+direction. The arithmetic mean of the gains $x,x^{-1}$ above unit
+gain is
+\begin{equation}\label{eq:J}
+ J(x)=\frac{x+x^{-1}}{2}-1=\frac{(x-1)^2}{2x}.
+\end{equation}
+Consider one binary split with probabilities $t,1-t$ strictly between
+zero and one. Use the amplitude ratio $x=\sqrt{t/(1-t)}$. Then
+\[
+ 1+J(x)=\frac1{2\sqrt{t(1-t)}} .
+\]
+A second way to obtain this expression is to give the two possible
+answers equal weight when assessing their log losses. The resulting
+cross entropy is
+\begin{equation}\label{eq:cost}
+ w(t)=-\tfrac12\ln t-\tfrac12\ln(1-t)
+      =\ln 2+\ln(1+J(x)).
+\end{equation}
+The excess over $\ln 2$ is the relative entropy of a fair binary
+law with respect to the actual law, in that order. The ordinary
+entropy $-t\ln t-(1-t)\ln(1-t)$ averages with the actual weights
+and goes down under bias. The cross entropy goes up.
+
+Both statistics concern the outcomes. Consider a two-mode rotation
+whose first column is $(\sqrt{t},\sqrt{1-t})^{\mathsf T}$. It preserves
+the norm of every input. Its mean squared gain less one vanishes even
+for unequal probabilities. Assigning the binary cost to an area
+therefore entails a choice of observable. Unitarity does not make
+that choice.
+
+% BEGIN calculated area-odds
+\begin{plate}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Split & $x$ & $J(x)$ & $w(t)$\\
+\midrule
+$t=1/2$ & $1$ & $0$ & $\ln 2$\\
+$t=1/5$ & $1/2$ & $1/4$ & $\ln(5/2)$\\
+$t=(2-\sqrt{3})/4$ & $2-\sqrt{3}$ & $1$ & $2\ln 2$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\compiled The last split consumes twice the
+binary capacity under the proposed cost assignment, although the
+number of alternatives stays two.}
+\end{plate}
+% END calculated area-odds
+
+\section{Two requirements on a single cut}
+
+Take $m>0$ independent binary slots, each assigned area $a>0$.
+Their total area is $A=ma$. Use the same $G>0$ for both requirements.
+Let $p_i\ge0$ be the excess gain at slot $i$, with $p_i=J(x_i)$
+in the binary model. Write
+\[
+ B=m\ln 2,\qquad D=\sum_{i=1}^m\ln(1+p_i).
+\]
+The number $B$ is the maximum entropy of $m$ bits. The number
+$B+D$ is the sum of the costs in \eqref{eq:cost}.
+
+\premise The proposed area response identifies that cost with the
+area in entropy units. Independently, suppose that all the states
+counted by the geometric entropy can be distinguished by these same
+slots. The two requirements are respectively
+\begin{equation}\label{eq:joint}
+  A=4G(B+D),\qquad \frac{A}{4G}\le B .
+\end{equation}
+The second inequality follows if a state space of dimension
+$\exp(A/(4G))$ must fit in one of dimension $2^m$. Equivalently one
+can impose the entropy capacity directly. Its direction is essential.
+A bound on the matter entropy flowing through a light sheet by its
+area \cite{bousso} is a different statement and cannot supply this
+inequality. Both the conversion factor and the identification of
+the two cuts in \eqref{eq:joint} are physical inputs.
+
+\begin{theorem}\label{thm:scale}
+The requirements \eqref{eq:joint} are equivalent to
+\[
+    p_i=0 \text{ for every }i,\qquad a=4G\ln 2.
+\]
+For every positive $G$ there is such a solution.
+\end{theorem}
+\begin{proof}
+Substitution gives $4GD\le0$. Each logarithm is nonnegative
+and vanishes exactly at zero excess. Hence $D=0$ and every $p_i$
+vanishes. Divide the remaining area equation by $m$. Conversely
+this value of $a$ and zero excess saturate both requirements.
+\end{proof}
+
+For binary amplitudes this forces $t_i=1/2$. The choice of cost
+matters. Any cost with the same unique minimum gives the same
+conclusion. With ordinary entropy in place of cost, every bias
+fits the capacity. With one extra accessible bit per slot, even the
+last split in Table~1 fits. Neither requirement establishes the
+physical existence of a fundamental area.
+
+The ambiguity persists after fixing a positive mass $\mu$ in an
+independent sector. For any dimensionless $d>0$ choose
+\[
+    a=d/\mu^2,\qquad G=d/(4\mu^2\ln 2).
+\]
+With all splits balanced these choices give exactly the same
+binary data. Even $G\mu^2$ varies. This freedom in the equations
+goes beyond a relabeling of units. A measurement of $a\mu^2$
+on the very same cut would remove it, conditional on the area
+response.
+
+\section{What a finite error permits}
+
+Allow nonnegative tolerances $\epsilon_w,\epsilon_c$ in area units.
+The two relevant one-sided bounds are
+\begin{equation}\label{eq:slack}
+   4G(B+D)\le A+\epsilon_w,\qquad A\le4GB+\epsilon_c .
+\end{equation}
+
+\begin{proposition}\label{prop:thermal}
+The discrepancy satisfies
+\[
+ 4GD\le\epsilon_w+\epsilon_c .
+\]
+For binary splits write $x_i=\exp(-z_i)$ and let $N_\delta$ count
+the slots with $|z_i|\ge\delta>0$. Then
+\begin{equation}\label{eq:band}
+ 4G N_\delta\ln\cosh\delta\le\epsilon_w+\epsilon_c.
+\end{equation}
+Both bounds are sharp.
+\end{proposition}
+\begin{proof}
+Eliminate $A$ between the two inequalities. Since
+$1+J(\exp(-z))=\cosh z$, every selected slot contributes at least
+$\ln\cosh\delta>0$. The other terms are nonnegative. Set
+$|z_i|=\delta$ on the selected slots and zero elsewhere, take
+$A=4GB$, $\epsilon_c=0$ and $\epsilon_w=4GD$ to attain equality.
+\end{proof}
+
+Thus for fixed $G$ and $\delta$, if the combined tolerance per slot
+tends to zero then $N_\delta/m$ tends to zero. A small fraction by
+itself is insufficient. Even one slot with $p_i=\exp(m)-1$
+would give $D\ge m$.
+
+% BEGIN calculated area-budget
+\begin{plate}
+\begin{tikzpicture}[x=.92cm,y=1cm,>=Stealth]
+ \draw[->] (0,0)--(9.1,0) node[right]{$N_\delta$};
+ \draw[->] (0,0)--(0,2.75) node[above]{$D$};
+ \fill[black!7] (0,0)--(8,2.4)--(0,2.4)--cycle;
+ \draw[very thick] (0,0)--(8,2.4);
+ \foreach \k in {0,1,...,8}{
+    \draw (\k,0)--++(0,-.06) node[below]{\k};
+    \fill (\k,.3*\k) circle (1.7pt);}
+ \node at (2.1,1.85){Above the bound};
+ \node at (6.4,.8){Excluded};
+ \node[anchor=west] at (8.12,2.4){$8\ln\cosh\delta$};
+\end{tikzpicture}
+\captionof{figure}{\compiled For eight slots the dots give the
+least possible excess at each integer count. For $\delta=\ln 2$
+each step adds $\ln(5/4)$ to this minimum. The line guides the eye.}
+\end{plate}
+% END calculated area-budget
+
+\subsection{What is meant by a thermal split?}
+
+If the same binary odds are the ratio of excitation and de-excitation
+rates at inverse temperature $\beta>0$ and gap $E_i>0$, detailed
+balance reads $x_i^2=\exp(-\beta E_i)$. Thus
+$z_i=\beta E_i/2>0$. At exact agreement even one such gap conflicts
+with Theorem~\ref{thm:scale}. For an interval bounded away from
+zero, \eqref{eq:band} bounds the number of exceptions at finite
+precision. This is a test of identifying the two quantities. A
+detector coupled to different degrees of freedom escapes the test.
+
+There is a second ambiguity even if the detector is independent.
+The pairs $(\beta,E_i)$ and $(s\beta,E_i/s)$ give the same odds
+for any $s>0$. A calibrated energy gap and its measured ratio would
+fix $\beta$ under detailed balance. Nothing in the binary count fixes
+the relation of that gap to a gravitational acceleration or a
+redshift.
+
+\section{What a heat measurement leaves invisible}
+
+An independent heat measurement is a natural candidate for additional
+information. A simple balance shows exactly what it can miss. Take a
+homogeneous region with positive volumes $V_k$, energy densities
+$\rho_k$ and pressures $P_k$. At each step use pressure at the
+initial endpoint. For $N$ steps suppose we know the enthalpy densities
+$u_0,\ldots,u_N$ and the signed heat inputs $Q_0,\ldots,Q_{N-1}$, with
+\begin{equation}\label{eq:heat}
+ u_k=\rho_k+P_k,\qquad
+ Q_k=\rho_{k+1}V_{k+1}-\rho_k V_k+P_k(V_{k+1}-V_k).
+\end{equation}
+
+\begin{proposition}
+For a known positive volume path the data in \eqref{eq:heat}
+determine $(\rho_k,P_k)$ up to precisely one constant shift
+$(\rho_k+c,P_k-c)$. If the volumes are unknown, every positive
+path is compatible with any real data and any real initial density,
+when no further constraints are imposed.
+\end{proposition}
+\begin{proof}
+Eliminate $P_k$ to obtain
+\[
+ \rho_{k+1}-\rho_k=
+ \frac{Q_k-u_k(V_{k+1}-V_k)}{V_{k+1}} .
+\]
+The right side determines the increments for any chosen positive
+path. Starting from any $\rho_0$ and setting $P_k=u_k-\rho_k$
+constructs a solution. Two solutions on that path differ by a
+constant in density and by its negative in pressure. These changes
+cancel in both readings.
+\end{proof}
+
+If $u_N$ is omitted, the same argument determines the densities
+up to the shift, but leaves the final pressure $P_N$ free.
+
+% BEGIN calculated area-heat
+\begin{plate}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & $V_0$ & $V_1$ & $\rho_0$ & $\rho_1$ & $P_0$ & $(u_0,Q_0)$\\
+\midrule
+First description & 2 & 3 & 4 & 5 & 1 & $(5,8)$\\
+Shifted by 2 & 2 & 3 & 6 & 7 & $-1$ & $(5,8)$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\compiled The same heat and enthalpy in consistent
+units. The shift changes the pressure work and the change of internal
+energy by equal and opposite amounts.}
+\end{plate}
+% END calculated area-heat
+
+The shift has the stress pattern of a vacuum term. An independent
+equation of state, a gravitational response to absolute stress, or a
+density measurement could distinguish it. Heat balance alone leaves
+it invisible. Thus the two calibration problems have distinct
+experimental answers. One needs an independent area and evidence
+that its changes respond to the counted degrees of freedom. The
+other needs a reading sensitive to the constant part of the stress.
+
+\backmatter
+\begin{thebibliography}{9}
+\bibitem{pairs} J. Washburn, \href{https://recognitionphysics.org/publications/exchange-physics/ExchangePhysics.pdf}{Exchange Physics from Reversible Pairs to Causal Histories}, preprint (2026).
+\bibitem{wald} R. M. Wald, \href{https://arxiv.org/abs/gr-qc/9912119}{The Thermodynamics of Black Holes}, \emph{Living Rev. Relativ.} \textbf{4}, 6 (2001).
+\bibitem{bm} J. D. Bekenstein and V. F. Mukhanov, \href{https://arxiv.org/abs/gr-qc/9505012}{Spectroscopy of the Quantum Black Hole}, \emph{Phys. Lett. B} \textbf{360}, 7 (1995).
+\bibitem{bousso} R. Bousso, \href{https://arxiv.org/abs/hep-th/9905177}{A Covariant Entropy Conjecture}, \emph{JHEP} \textbf{07}, 004 (1999).
+\end{thebibliography}
+\end{document}
