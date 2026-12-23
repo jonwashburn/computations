@@ -1,0 +1,753 @@
+\documentclass[12pt]{article}
+\newif\ifHouse
+\IfFileExists{recognitionphysics-paper.sty}{\Housetrue}{\Housefalse}
+\ifHouse
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,caption,tikz,hyperref}
+  \usetikzlibrary{arrows.meta}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}
+    {\LARGE\bfseries #1\par}\bigskip #2\par #3\par #4\end{center}}
+  \setlength{\emergencystretch}{2em}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+\fi
+\hypersetup{pdftitle={Stable Hydrogen and Observable Light in a Relativistic Cavity Model},
+  pdfauthor={Jonathan Washburn},pdfsubject={Binding, photon transfer and work in a two-mode cavity}}
+\RecognitionRunningHeads{Stable Hydrogen and Observable Light}{Jonathan Washburn}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ev}{\mathrm{eV}}
+\newcommand{\given}{\textnormal{\small[Assumed]}}
+\newcommand{\bound}{\textnormal{\small[Model input / derived bound]}}
+\newcommand{\calcd}{\textnormal{\small[Calculated]}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\RecognitionPaperTitle{Stable Hydrogen and Observable Light\\in a Relativistic Cavity Model}{Jonathan Washburn}{Recognition Physics Institute, Austin, Texas}{jon@recognitionphysics.org}
+
+\begin{abstract}
+A receiver can click even when an atom and its light field start at their lowest energy. We ask how much energy remains in the receiver after allowing for the work of switching. We fix the Coulomb source, choose one orbital per axial angular momentum and retain one circular polarization in each of two opposite directions. The selection omits one $1s$ spin state and replaces the stretched $3d$ orbital by a negative trial state. With a filled reference, unbounded pair and photon counts, and $0<\alpha\le 1/100$, this model has a unique atomic ground state. The essential spectrum across angular sectors starts at the dressed ion energy plus the electron mass. The resulting spectral binding differs from the bare Dirac value by at most $180\alpha^3 k$, where $k$ is the bare $2p$ to $1s$ spacing. This comparison supplies no ionization channel. From the ground state the click probability is at most $1/2000$ and switching covers the mean reading. From a bare $2p$ preparation a matched receiver retains at least $499k/2000$ above mean switching work at a specified time. A separate example shows that subtracting the free filled energy can fail as more matter modes enter.
+\end{abstract}
+
+\section{Who supplied the energy?}
+
+Take a hydrogen atom and its field in their joint ground state. Connect a detector, wait, then disconnect it. A later measurement finds the detector excited. Has the atom radiated away some of its ground-state energy?
+
+The switch is part of this experiment. In a sudden switch the state stays the same while the Hamiltonian changes. The change in mean energy is work. Let $P$ be the probability of finding a receiver of gap $k$ excited after disconnection. Let $W$ count the signed mean work done on the system at both changes of contact. If the receiver started ready, conservation between switches gives
+\begin{equation}\label{eq:balance}
+ kP-W=\text{initial mean energy of atom and field}
+             -\text{their final mean energy}.
+\end{equation}
+Each side refers to an ensemble of runs. A single surviving click does not determine either mean. The ground state, if it exists, makes the right side nonpositive. An excited atom must do better to demonstrate net delivery.
+
+Two questions now belong together. Does a relativistic atom interacting with light have a lowest energy in its charge sector? Can that very interaction move an observable amount of energy into a receiver? We give a model in which one can follow the current matrix all the way to both answers. Three aspects of its construction matter.
+
+\begin{itemize}
+\item The unrestricted signed one-electron operator has no lower bound. Selecting orbitals already bounds the one-electron energies. Filling the selected negative states does a different job. It makes them unavailable to the extra electron. Removing an occupant costs energy and leaves a positively charged vacancy. We retain creation and annihilation of electron--hole pairs.
+\item The same light modes enter the atom and the ion. An ion plus a remote extra electron sets a spectral threshold across angular momenta. We must account for processes available to the ion too.
+\item The receiver has no direct coupling to matter. We compute a nonzero optical matrix element, match the receiver to it, and estimate the error made by following just three resonant configurations.
+\end{itemize}
+
+We use $\hbar=c=1$. The source is external and fixed. Electron mass $m>0$, charges, the exclusion rule and the choice of orbitals and fields are inputs. The charge magnitude is $\sqrt{4\pi\alpha}$, with $0<\alpha\le 1/100$. Write
+\[
+ g=m\sqrt{1-\alpha^2},\qquad
+ k=m\sqrt{1-\alpha^2/4}-g,\qquad \eta=180\alpha^3 k .
+\]
+The two radiation modes have prescribed energy $k$. The word cavity refers to this discrete choice and a specified mode normalization. The electronic functions extend through all space. We impose no reflecting wall on the electron.
+
+\begin{theorem}[Spectral binding and delivery]\label{thm:main}
+Use the chain of Sections~\ref{sec:chain} and~\ref{sec:labels}, with only the $+1/2$ member of the $1s$ doublet and the two chosen light modes. The ion and atom without a receiver each have a normalized ground state, unique up to phase in this model. Denote their respective energies by $I$ and $A$. Over all axial sectors the atomic essential spectrum starts at $I+m$. The spectral binding $B=I+m-A$ satisfies
+\begin{equation}\label{eq:binding}
+ |B-(m-g)|\le\eta,\qquad
+ \frac{m\alpha^2}{2}-\eta\le B\le
+ \frac{m\alpha^2}{2}(1+\alpha^2)+\eta,\qquad 0<k<B .
+\end{equation}
+
+Let $a>0$ be the forward $2p$ to $1s$ emission amplitude defined in \eqref{eq:links}. Connect the ready receiver of strength $a$ for a time $t$.
+\begin{enumerate}
+\item From the dressed atom at energy $A$, $P(t)>0$ for sufficiently small $t>0$, yet $kP(t)\le W(t)\le k/2000$ for every $t\ge0$.
+\item Prepare instead a bare stretched $2p$ electron above the reference, with both modes empty. Set $T=\pi/(\sqrt2\,a)$. In separate runs the following configurations each have probability at least $1/4$ at the indicated time.
+\[
+\begin{array}{c|cccc}
+ &\text{electron}&\text{forward photons}&\text{reverse photons}&\text{receiver}\\ \hline
+ T/2&1s&1&0&\text{ready}\\
+ T&1s&0&0&\text{excited}
+\end{array}
+\]
+Neither configuration has a hole. From the dressed ground state these joint outcomes have zero probability at every time. Disconnecting at $T$ in the excited preparation gives
+\begin{equation}\label{eq:net}
+ kP(T)\ge k/4,\qquad |W(T)|\le k/2000,\qquad
+ kP(T)-W(T)\ge 499k/2000 .
+\end{equation}
+\end{enumerate}
+In both preparations the receiver excitation probability stays constant after disconnection.
+\end{theorem}
+
+The joint tests resolve the indicated bare orbitals and mode occupations, even though matter and light still interact. They are separate experiments. A reading at $T/2$ would change the state in a run continued to $T$. No photon trajectory is inferred. Preparing the bare $2p$ state supplies energy before the protocol starts. The lower bounds deliberately allow all the drive errors to add. They are guarantees, not estimates of the fraction typically transferred.
+
+\subsection{Relation to earlier results}
+
+The Dirac Coulomb spectrum and the use of holes are standard \cite{thaller}. Stability depends on the choice of state space even among models that exclude pairs \cite{liebloss}. Barbaroux, Dimassi and Guillot proved existence of a ground state for relativistic electrons, positrons and photons in a Coulomb field with cutoffs \cite{bdg}. Passivity constrains work extraction from ground states \cite{passivity}. The cost of changing contact also arises in energy storage \cite{battery}. In a different setting, resonance theory in nonrelativistic quantum electrodynamics addresses lifetimes of excited atoms \cite{hhh}.
+
+Our question concerns an explicit connection between spectral and measurement statements. We bound the dressed threshold, two time-dependent joint probabilities and the work of a persistent receiver for one specified matrix. The construction is narrow enough that all three estimates can use the same control of pair and photon occupations. It does not yield a free-space line width, a lifetime or a limit over all electron and radiation modes.
+
+In the tables, \calcd\ marks arithmetic from the stated equations. The label \bound\ marks an input or a proved bound, as specified in the caption. We mark a physical assumption or calibration with \given.
+
+\section{Which states are empty?}\label{sec:chain}
+
+Let $\vec{\sigma}$ denote the Pauli matrices and $\mathbf p=-\ii\nabla$. In a two-block convention the signed one-electron operator is
+\begin{equation}\label{eq:dirac}
+ h_D=\begin{pmatrix}
+ \vec{\sigma}\cdot\mathbf p&m\\m&-\vec{\sigma}\cdot\mathbf p
+ \end{pmatrix}-\frac{\alpha}{r}.
+\end{equation}
+An eigenvalue at $g$ in the gap does not bound this operator below. For example, modulate a smooth compactly supported scalar function away from the origin by $\exp(\ii L z)$ and put it in the spin-down component of the first block. The mean per unit norm is $-L+O(1)$. Taking the photon vacuum leaves that expectation unchanged under an interaction linear in creation and annihilation, even with nonzero coupling.
+
+This issue also concerns the current of the $1s$ electron itself. We first give the orbitals and then exhibit the connection to negative energies.
+
+\subsection{The selected orbitals}
+
+For principal index $n=1,2,\ldots$ put
+\begin{align*}
+ \gamma_n&=\sqrt{n^2-\alpha^2}, &d_n&=m\alpha/n,
+ &\beta_n&=\frac{\alpha}{n+\gamma_n},\\
+ G_n(r)&=r^{\gamma_n}\ee^{-d_n r}, & F_n&=-\beta_n G_n,
+ &e_n&=m\gamma_n/n .
+\end{align*}
+Write $\mu=z/r$, $\xi=(x+\ii y)/r$. Define
+\[
+ T_\ell[G,F]=\frac{\xi^\ell}{r}
+ \begin{pmatrix}
+ G-\ii\mu F\\ -\ii\xi F\\ G+\ii\mu F\\ \ii\xi F
+ \end{pmatrix},\qquad n=\ell+1 .
+\]
+The action of \eqref{eq:dirac} on this angular form reduces by differentiation to
+\[
+ \begin{pmatrix}
+ (m-\alpha/r)G-F'-nF/r\\
+ G'-nG/r+(-m-\alpha/r)F
+ \end{pmatrix}.
+\]
+Inserting $G_n,F_n$ yields $e_n(G_n,F_n)^{\mathsf T}$ since
+$\gamma_n^2+\alpha^2=n^2$. We abbreviate $T_\ell[G_n,F_n]$ by $T_\ell$.
+The squared norm is $8\pi Z_n$, with
+\[
+ L_j=\int_0^1(1-\mu^2)^j\dd\mu,\qquad
+ Z_n=L_{n-1}\int_0^\infty (G_n^2+F_n^2)\dd r .
+\]
+
+We select one normalized orbital $v_j$ for each integer $j$ of axial angular momentum $j+1/2$. The following list gives vectors before normalization and the corresponding diagonal values $\varepsilon_j$.
+\begin{itemize}
+\item At $j=0,1$ take $T_j$. At $j\ge3$ take $-T_j$. Their energies are $e_{j+1}$.
+\item At $j=2$ take $T_2[-F_3,G_3]$.
+\item At $j=-\ell-1$ with $\ell\ge0$, let $w=T_\ell(x,-y,-z)$, numbering components from zero. Take $\ii(w_3,w_2,-w_1,-w_0)^{\mathsf T}$.
+\end{itemize}
+The last two choices give, respectively for $n=3$ and $n=\ell+1$,
+\begin{equation}\label{eq:negative}
+ \varepsilon_j=-e_n-2\alpha\,d_n/\gamma_n
+ =-\frac{m}{n}\left(\gamma_n+\frac{2\alpha^2}{\gamma_n}\right)<-m.
+\end{equation}
+Indeed, $F_n/G_n$ is constant, so the derivative terms in the radial quadratic density cancel. A quarter turn of the radial pair reverses its free quadratic density. For negative $j$ the spatial half turn with spin flip preserves the free operator, while the signed block exchange reverses it. In either case the potential is unchanged and $\av{1/r}=d_n/\gamma_n$ by integration by parts. Distinct axial characters are orthogonal and $h_D$ respects them, so these expectations are the diagonal of the compression.
+
+The negative entries in \eqref{eq:negative} are expectations in trial states, not additional bound eigenvalues. They approach $-m$ as $n$ grows and are bounded below. The modulated functions used above are no longer available. Thus the selection has already removed the unbounded one-electron descent before any state is filled.
+
+Two omissions will matter. At $j=-1$ the trial replaces the other $1s$ spin state. The model breaks the symmetry of the doublet. At $j=2$ the trial replaces the positive stretched $3d$ orbital, placing a pair channel next to the optical levels while excluding a competing positive transition. The projection discards components of the current as well as of $h_Dv_j$. We give no small-error estimate for either omission. In particular $\eta$ will bound the change caused by light \emph{within} the chosen chain.
+
+\subsection{The circular current reaches negative energies}
+
+Define $C v=(0,v_0,0,-v_2)^{\mathsf T}$, the spin-lowering combination of the transverse velocity matrices. Before any orbital selection, apply $\ee^{-\ii kz}C$ to $T_0$. With $b_1=\beta_1$ the resulting vector is
+\[
+ \chi=\ee^{-\ii kz}\frac{G_1}{r}
+ (0,1+\ii b_1\mu,0,-1+\ii b_1\mu)^{\mathsf T}.
+\]
+Write $J=\int_0^\infty G_1^2\dd r$. Direct evaluation gives
+\begin{align}
+ \frac{\norm{\chi}^2}{8\pi J}&=1+b_1^2/3,\nonumber\\
+ \frac{\br{\chi}{h_D\chi}}{8\pi J}
+ &=-m(1-b_1^2/3)-
+ \left[\alpha(1+b_1^2/3)+2b_1/3\right]\frac{d_1}{\gamma_1}.
+ \label{eq:image}
+\end{align}
+To see the derivative term, only the two spin-down components enter the bra. Their phase derivatives cancel and
+$\partial_z\mu=(1-\mu^2)/r$. The kinetic density times $r^2$ is
+$-2b_1(1-\mu^2)G_1^2/r$. The other terms follow by integrating $1$ and $\mu^2$ over the sphere. Since $b_1\le\alpha$ and $d_1/\gamma_1\ge m\alpha$, the second line is strictly less than $-m\norm{\chi}^2/(8\pi J)$. Any spectral representation with these two moments gives nonzero weight below $-m$. This is a current matrix statement. It gives no energy-conserving decay rate.
+
+We now prescribe occupations for the selected orbitals. With an empty reference the extra electron could occupy a negative site. With the negative sites filled, $1s$ is the lowest available positive state. The current can remove a reference electron while populating a positive state. That creates an electron and a hole of zero combined charge. The inverse annihilates the pair. The hole labels an absence in this reference. We do not identify it with an eigenmode of a free positron. Section~\ref{sec:boundary} shows why filling alone cannot ensure stability under arbitrary enlargement.
+
+\subsection{Two waves and their strengths}
+
+Choose one circular polarization for each direction of travel, with the same helicity. The two photons then carry opposite axial angular momenta, $+1$ forward and $-1$ in reverse. Mode selection is an assumption. A physical implementation would have to suppress competing modes at the same frequency. Use an effective mode volume $V=(2\pi/k)^3$ and define
+\[
+ \sigma=\sqrt{\frac{4\pi\alpha}{kV}}=k\sqrt{\frac{\alpha}{2\pi^2}} .
+\]
+The forward emission coefficient is
+\[
+ c_j=\ii\sigma\int_{\RR^3} v_{j-1}^\dagger C v_j\,\ee^{-\ii kz}\dd^3x.
+\]
+The reverse emission matrix is the adjoint of this electronic matrix. Each mode also has the adjoint absorption process. The azimuthal integral enforces the indicated unit change of $j$. A common phase for each mode has been chosen to make the entries real.
+
+For clarity the following scalar formulas specify all the coefficients without angular spinors. Set
+\[
+ O_n=\int_0^1(1-\mu^2)^n\int_0^\infty
+     G_n G_{n+1}\cos(kr\mu)\dd r\dd\mu,\qquad
+ f_n=\frac{O_n}{\sqrt{Z_n Z_{n+1}}}.
+\]
+Then
+\begin{equation}\label{eq:links}
+\begin{aligned}
+ c_{-n}&=\sigma\beta_n f_n\quad(n\ge1),&
+ c_j&=\sigma\beta_j f_j\quad(j\ge4),\\
+ c_1&=a=\sigma\beta_1 f_1,&
+ c_2&=\sigma\beta_2\beta_3 f_2,\qquad c_3=\sigma f_3,\\
+ c_0&=\frac{\sigma}{Z_1}\int_0^1(1+\beta_1^2\mu^2)
+       \int_0^\infty G_1^2\cos(kr\mu)\dd r\dd\mu.&&
+\end{aligned}
+\end{equation}
+For example, between successive unrotated angular forms the current times $r^2$ before the common $\ii$ is $2\ii F_n G_{n+1}(1-\mu^2)^n$. The two terms containing the lower component of the higher orbital cancel. Inserting $-F_3$ in the upper slot produces $c_2$ and inserting $G_3$ in the lower slot with the next orbital negated produces $c_3$. The reflected sequence exchanges the two adjacent indices and reflects $\mu$. At the central crossing, after multiplication by $\ii$, the two spin products sum to $2G_1^2(1+\beta_1^2\mu^2)$. Pairing $\mu$ and $-\mu$ removes the sine. No long-wavelength replacement of the cosine is used.
+
+In particular the other circular polarization of a reverse wave could take the same $+1$ as the forward photon. Changing only the sign of $k$ in the spatial phase leaves the $2p$ to $1s$ integral unchanged because only the cosine contributes. The omitted mode would compete at resonance with the full strength $a$. The exit estimate in Lemma~\ref{lem:drive} cannot absorb that coupling. We assume complete suppression and give no tolerance for imperfect suppression.
+
+\subsection{Bounds on the current}
+
+\begin{lemma}\label{lem:scale}
+Every $c_j$ is positive and at most $\sigma$. Also
+\begin{align}
+ \sum_{j\in\ZZ}c_j^2&\le 6\sigma^2,&
+ \frac{\sigma\alpha}{12}&\le a\le\sigma\alpha,&
+ c_2&\le\sigma\alpha^2,\label{eq:strength}\\
+ k&\le 2m\alpha^2/5,&
+ \sigma&\le k/40\le m\alpha/10000,&
+ \sigma^2&\le 3ma/2500.\label{eq:small}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Rationalizing the difference of square roots gives
+\[
+ \frac{3m\alpha^2}{8}\le k=
+ \frac{3m\alpha^2/4}{\sqrt{1-\alpha^2/4}+\sqrt{1-\alpha^2}}
+ \le\frac{3m\alpha^2}{8}(1+2\alpha^2).
+\]
+Thus $k\le 2m\alpha^2/5$ and the two bounds on $\sigma$ follow from its definition. Cauchy--Schwarz gives $|f_n|\le1$. In $c_0$, use $\cos v\ge1-v^2/2$ and the radial second moment
+$(2\gamma_1+1)(2\gamma_1+2)/(2d_1)^2\le3/d_1^2$.
+The zero-frequency ratio is $(1+\beta_1^2/3)/(1+\beta_1^2)$, so
+$1-3\alpha^2\le c_0/\sigma\le1$.
+
+For the sign of all the overlaps, put
+$K_n(x)=\int_0^1(1-\mu^2)^n\cos(x\mu)\dd\mu$.
+Integration by parts gives $K'_n(x)=-x K_{n+1}(x)/(2n+2)$. For $d>0$,
+\[
+ \int_0^\infty r^{2n+1}\ee^{-dr}K_n(kr)\dd r
+  =\frac{C_n}{(d^2+k^2)^{n+1}},\qquad
+ C_1=4,\quad C_{n+1}=4(n+1)^2 C_n .
+\]
+The first case follows from $K_1(x)=2(\sin x-x\cos x)/x^3$. Differentiate in $k$ for the recursion. To obtain $O_n$ take $d=d_n+d_{n+1}$ and multiply the integrand by $r^{-\delta}$ for $\delta=2n+1-\gamma_n-\gamma_{n+1}>0$. Write this power as
+$\int_0^\infty t^{\delta-1}\ee^{-tr}\dd t/\Gamma(\delta)$.
+The interchange is absolutely integrable by $|K_n|\le1$ and the positive radial exponents. All transforms at $d+t$ are positive. Now $\beta_n\le\alpha/n$. The four central indices $0$ through $3$ cost at most $4\sigma^2$ in the square sum. The two tails cost at most $2\sigma^2\alpha^2\sum_{n\ge1}n^{-2}$.
+
+We need a quantitative lower bound on $a$ because the exposure time grows as $1/a$. Define
+$M(s,d)=\int_0^\infty r^s\ee^{-dr}\dd r=\Gamma(s+1)d^{-s-1}$,
+$s=\gamma_1+\gamma_2$, $z_0=m\alpha$ and $d=3z_0/2$.
+Since $(s+1)(s+2)k^2\le d^2$, the cosine inequality and $L_1=2/3$ give
+$O_1\ge M(s,d)/3$.
+At unit $z_0$, convexity in the exponent between adjacent integers yields
+\[
+ M(2\gamma_1,2)\le1/4,\qquad M(2\gamma_2,1)\le24 .
+\]
+Interpolate $3$ between $s$ and $s+1$. Since $0<3-s\le1/50$ and
+$M(s+1,3/2)\le(8/3)M(s,3/2)$, one obtains
+$M(s,3/2)\ge M(3,3/2)/(1+1/30)>11/10$.
+Restoring scale, these inequalities give
+\[
+ 12 M(2\gamma_1,2z_0) M(2\gamma_2,z_0)\le64 M(s,d)^2.
+\]
+Using $L_0=1$, $L_1=2/3$ and $1+\beta_n^2\le101/100$ now gives
+$Z_1Z_2\le36 O_1^2$. Hence $f_1\ge1/6$ and $\beta_1\ge\alpha/2$ gives \eqref{eq:strength}. Finally $\sigma^2\le m\sigma\alpha/10000\le3ma/2500$.
+\end{proof}
+
+\section{The atom, the ion and the receiver}\label{sec:labels}
+
+Fill the reference set $\mathcal R=\{j<0\}\cup\{2\}$. A matter configuration specifies finite sets $P_+$ of occupied sites outside $\mathcal R$ and $F$ of vacancies inside it. Write $h=|F|$ and $|P_+|=h+q$. The sector $q=0$ describes the ion, $q=1$ the atom. The electron charge relative to the reference is $-q\sqrt{4\pi\alpha}$. Let $p,u$ count forward and reverse photons, respectively. Both are nonnegative integers. The receiver bit $b=0,1$ is fixed at zero when absent. The Hilbert space is complex $\ell^2$ of these configurations. We subtract the energy of the occupied reference in every finite window.
+
+For label $i=(P_+,F,p,u,b)$ write
+\begin{equation}\label{eq:cost}
+ D_{0i}=\sum_{j\in P_+}\varepsilon_j-\sum_{j\in F}\varepsilon_j+kb,
+ \qquad D_i=D_{0i}+k(p+u),\qquad H=D+Y.
+\end{equation}
+Here $D$ acts by multiplication. The symmetric off-diagonal matrix $Y$ has the following links, together with their inverses of the same weight.
+\begin{align}
+ j\to j-1,\quad p\to p+1 &\qquad c_j\sqrt{p+1},\nonumber\\
+ j-1\to j,\quad u\to u+1 &\qquad c_j\sqrt{u+1},\label{eq:moves}\\
+ (p,0)\to(p-1,1)\quad\text{in }(p,b) &\qquad a\sqrt p .
+ \nonumber
+\end{align}
+Only the last line is switched. All unmentioned labels remain unchanged. A move requires an occupied source and a vacant destination, and all counts must remain valid. Moving to an adjacent orbital crosses no spectator in the alternating product. Thus no extra fermionic sign occurs. The receiver exchanges one excitation with the forward mode only. We assume a lossless, excitation-exchange (rotating-wave) coupling for the receiver. Its selectivity, gap, timing and matched strength are choices of apparatus. There is no tolerance asserted for detuning or loss. The matter interaction includes both directions of emission and absorption, including moves that raise both the matter energy and the photon count.
+
+Every link preserves $q$ and the axial reading
+\begin{equation}\label{eq:axial}
+ J_z=\sum_{j\in P_+}(j+\half)-\sum_{j\in F}(j+\half)+p-u+b .
+\end{equation}
+In particular two opposite photons can be added without changing $J_z$. No direct interaction among the mobile charges, recoil of the source or additional field mode is included.
+
+\subsection{Finite windows}
+
+For $N\ge3$ restrict the sites to $[-N-1,N+2]$ and both photon counts to $[0,N]$. Enlarging a window fills the newly exposed negative sites and leaves the new positive sites empty. Each smaller matrix $H_N$ is a compression of every larger one. We first work in any such window. All constants below are uniform in $N$.
+
+Put $G=qg$ and let $o$ denote the reference, with an extra electron at zero for the atom, no photons and $b=0$. It is the unique label of energy $G$ under $D$. We have
+\begin{equation}\label{eq:gap}
+ D_i\ge G+(m+g)h+k(p+u+b),\qquad D_i\ge G+k\quad (i\ne o).
+\end{equation}
+The second inequality uses the first positive excitation when $h=p=u=b=0$.
+
+\begin{lemma}[Interaction bounds]\label{lem:rows}
+Let $y_i=\sum_j Y_{ij}$ and let $\Pi_o$ project onto the bare configuration $o$. With or without receiver contact,
+\begin{align}
+ y_i&\le (D_i-G)/4+k/2,\label{eq:row}\\
+ H&\ge G+3(D-G)/4-k/2,\qquad D-G+k\le2(H-G+k),\label{eq:reserve}\\
+ H&\ge G+k/4-(3k/4)\Pi_o,\label{eq:isolate}\\
+ H&\ge G+(D-G)/8-\eta\Pi_o.\label{eq:price}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $R$ be the sum of $c_j$ over available directed matter replacements from the configuration, before photon factors. For each direction there are at most $2h+q+2$ replacements. There are $h+q$ positive sources, at most $h$ targets that are holes, and at most two crossings from the unmodified filling in that direction. Cauchy--Schwarz, allowing each coefficient in both lists, gives
+\[
+ R^2\le24(2h+q+2)\sigma^2\le72(h+1)\sigma^2 .
+\]
+Thus $(R+a)^2\le100(h+1)\sigma^2\le(D_{0i}-G+k)k/16$.
+For $x=p,u$ complete a square to obtain
+\[
+ \sqrt{x+1}(R+a)\le\frac{k(x+1)}8+\frac{2(R+a)^2}{k}
+       \le\frac{kx}8+\frac{D_{0i}-G}{8}+\frac k4 .
+\]
+Adding the two estimates covers all emission and absorption entries and gives \eqref{eq:row}. Bounding $2|v_i v_j|$ by $|v_i|^2+|v_j|^2$ gives \eqref{eq:reserve} and then \eqref{eq:isolate} by \eqref{eq:gap}.
+
+For a sharper price at $o$, bound each incident cross term by
+\[
+ 2Y_{oj}|v_o v_j|\le\frac{8Y_{oj}^2}{D_j-G}|v_o|^2+
+                   \frac{D_j-G}{8}|v_j|^2.
+\]
+The remaining links at $j\ne o$ cost at most $3(D_j-G)/4$ by \eqref{eq:row}. The only exit from $o$ that can cost less than $m$ above $G$ occurs for the atom. It is $1s\to2p$ with reverse emission, of strength $a$. Since $y_o\le20\sigma$, the total charge to $o$ is at most
+\[
+ 8(20\sigma)^2/m+8a^2/k\le180\alpha^3 k ,
+\]
+using $\sigma^2\le\alpha k^2/18$, $a\le\sigma\alpha$ and $k\le m\alpha^2$. This gives \eqref{eq:price}.
+\end{proof}
+
+\section{Removing the occupation caps}\label{sec:limit}
+
+A finite matrix always has a lowest eigenvalue. We need a limiting eigenvector and time evolution on the same space. The two estimates below control different potential failures. Mass in a minimizing sequence could move out of every window, or the optical motion could encounter a boundary before the receiver is read.
+
+\subsection{A distance from the boundary}
+
+Write the occupied sites in increasing order as $s_0,\ldots,s_{N+1+q}$, including the unchanged part of the filling inside the window. Set
+\[
+ S=\sum_{i=0}^{N+1+q}\big[s_i-(i-N-1)\big],
+ \qquad \rho=\max\{S+b+p,u\}.
+\]
+The summands are nonnegative and nondecreasing. Padding with one occupied site on the left preserves $S$. Each move preserves $S+b+p-u$ and changes $\rho$ by at most one. If a label in an enlarged window has $\rho\le N$, it belongs to the original one. Indeed its largest site is at most $q+S$ and its photon counts fit. Omitting the new leftmost site would displace every electron by at least one, contradicting $S\le N$. Repeat this argument down to the original window. Finally $\rho(o)\le2$.
+
+\subsection{Convergence of the minima}
+
+Let $E_N$ be the least eigenvalue. By \eqref{eq:price} and the trial $o$,
+$G-\eta\le E_N\le G$. By \eqref{eq:isolate} every minimizer has nonzero $o$ coordinate. Scale it to $v_N(o)=1$. Then $1\le\norm{v_N}^2\le3$. For any $w$ with $w(o)=1$, subtract $v_N$ in the quadratic form to obtain
+\begin{equation}\label{eq:anchor}
+ \br{w}{(H_N-E_N)w}\ge(k/4)\norm{w-v_N}^2 .
+\end{equation}
+Indeed the cross terms vanish and $w-v_N$ has zero $o$ coordinate.
+
+Let $L\ge N$ and $z_i=(N-\rho_i)_+$. The trial $zv_L$ fits in window $N$ and has norm at least $N-2$. Subtract the eigenvalue identity tested against $z^2v_L$ to get
+\begin{align*}
+ 2\br{zv_L}{(H_L-E_L)zv_L}
+ &=-\sum_{ij}Y_{ij}(z_i-z_j)^2
+        \operatorname{Re}(\overline{v_{L,i}}v_{L,j})\\
+ &\le\sum_i y_i|v_{L,i}|^2
+ \le\br{v_L}{(H_L-G+k)v_L}\le 3k.
+\end{align*}
+Here and below $y\le H-G+k$ as a form by \eqref{eq:row} and \eqref{eq:reserve}. Compression gives $E_L\le E_N$. Applying \eqref{eq:anchor} in window $L$ to $v_N$ gives $k\norm{v_N-v_L}^2\le12(E_N-E_L)$. Consequently the limits $E,v$ exist and
+\begin{equation}\label{eq:window}
+ 0\le E_N-E\le\frac{3k}{2(N-2)^2},\qquad
+ k\norm{v_N-v}^2\le12(E_N-E).
+\end{equation}
+
+\subsection{Evolution and its domain}
+
+For a vector $x$ in window $N$ put
+\[
+ R_x=\sum_i\rho_i|x_i|^2,\qquad C_x=\br{x}{(H_N-G+k)x},\qquad
+ U_N(t)=\ee^{-\ii tH_N}.
+\]
+Both constants agree under enlargement. For $L\ge N$,
+\begin{equation}\label{eq:motion}
+ N\norm{U_N(t)x-U_L(t)x}^2\le4(R_x+C_x|t|).
+\end{equation}
+Indeed let $v'=U_N(t)x$ and $w'=U_L(t)x$ in the common space. Differentiate $\operatorname{Re}\br{v'}{zw'}$. Because $z$ vanishes outside the smaller window, the only terms left are bounded by
+\[
+ \sum_{ij}|v'_i|Y_{ij}|z_i-z_j|\,|w'_j|
+ \le \tfrac12\sum_i y_i(|v'_i|^2+|w'_i|^2)\le C_x .
+\]
+For the smaller vector the final estimate uses the larger matrix form, whose mean agrees by compression. The initial overlap is at least $N\norm{x}^2-R_x$. For two equal-norm vectors the weighted squared difference with weight $z$ plus that with weight $N-z$ is bounded by $4(N\norm{x}^2-\operatorname{Re}\br{v'}{zw'})$, by Cauchy--Schwarz on the complementary weight. This proves \eqref{eq:motion}.
+
+Extend each finite evolution by the identity outside its window. By density the strong limit $U(t)$ exists uniformly on compact time intervals for each fixed input. Products and inverses pass to the limit, giving a strongly continuous unitary group. Write $H$ for its self-adjoint generator in the convention $U(t)=\exp(-\ii tH)$ \cite{rs}. On finite inputs the matrix action stabilizes because a link changes $\rho$ by at most one. Passing to the limit in the integrated evolution equation gives that action on the generator domain.
+
+We detail a useful approximation. For $x$ in the generator domain and $\tau>0$, average $U_N(s)x_N$ over $0\le s\le\tau$, taking $x_N$ to be the projection of $x$ into the window. The image under $H_N$ is
+$\ii(U_N(\tau)x_N-x_N)/\tau$. First let $N$ tend to infinity. The averages and their images converge to the corresponding average and difference quotient for $U$. Then let $\tau$ decrease to zero. The pair converges to $(x,Hx)$. Thus all inequalities continuous in this pair pass to the generator domain, including those with fixed finite coordinate penalties. Positive diagonal terms pass by taking finite subsums first. This argument does not assume that the finite matrices act as the full generator at a moving boundary.
+
+By strong convergence and \eqref{eq:window}, $U(t)v=\ee^{-\ii Et}v$. The lower bound $H\ge E$ follows by the same averaging argument. A second independent minimizer would give a nonzero linear combination vanishing at $o$, contrary to \eqref{eq:isolate}. We have a unique normalized ground state up to phase and exact conservation of mean energy on the generator domain. Charge and the spectral subspaces of \eqref{eq:axial} remain invariant. The estimates control the chosen exhaustion for fixed inputs and finite observation times. They give no uniform approximation for all times or for different families of orbitals.
+
+For example, the bare $2p$ input has $C_x=2k$. At the time $T$ the right side in \eqref{eq:motion} therefore includes $8kT$. This gives poor numerical control for small windows at the scales in Table~\ref{tab:scales}. Section~\ref{sec:transfer} proves the probability bounds uniformly in the window before taking its limit.
+
+\section{A spectral threshold across angular momenta}\label{sec:edge}
+
+The energy of a free electron alone would miss the dressing of the ion. We compare the bottom of the atomic spectrum with the accumulation of states consisting of a dressed ion and an increasingly remote electron.
+
+\begin{proposition}
+Without a receiver, the infimum of the essential spectrum of the atomic Hamiltonian over all $J_z$ is $I+m$.
+\end{proposition}
+
+\begin{proof}
+First take a normalized finite ion minimizer at window $N$ and occupy one additional site $j=N+3$ in a larger window. This is an isometry. Links preserving that occupied site have precisely the ion matrix elements. A move of that outer electron leaves the trial subspace and contributes zero to the mean. The mean is therefore $E_N^{\rm ion}+e_{N+4}\to I+m$. These unit vectors tend weakly to zero since they eventually miss every fixed finite set of labels. The added orbital itself has probability at most
+\[
+ R\av{1/r}=\frac{Rm\alpha}{n\gamma_n}\le \frac{2Rm\alpha}{n^2}
+\]
+inside radius $R$, with $n=N+4$. This statement concerns the extra orbital only.
+
+For the converse fix $\epsilon>0$ and choose $0<\delta\le\min(\epsilon/2,\epsilon k/(16m))$. Take $L\ge4$ so large that $\varepsilon_j\ge m-\delta$ for $j>L$ and $c_j\le\delta$ there. Group configurations by their rightmost occupied site $j$, pooling $j\le L$ into one group. We first estimate finite vectors. Within a fixed group $j>L$, removing $j$ leaves a compression of the ion Hamiltonian. Its contribution with that site restored is at least $I+m-\delta$ per squared norm.
+
+In the pooled group use \eqref{eq:reserve}. A hole contributes at least $m+g\ge19m/10$ to $D-g$. With a hole, or with $p+u\ge 2m/k$, the resulting lower bound exceeds $m$. In all other cases there are only finitely many labels, forming a set $\mathcal F$ with one bounded positive site, no holes and bounded photon counts. On the pooled group the diagonal lower bound in \eqref{eq:reserve} plus $2m\Pi_{\mathcal F}$ is at least $m$. Here $\Pi_{\mathcal F}$ is coordinate projection.
+
+Links between groups move only the last electron. Two possible neighboring sites and the two photon processes give lost row sum at most $4\delta(p+u+1)$. Thus the magnitude of the omitted cross terms on $v$ is bounded by
+\[
+ 4\delta\sum_i(p_i+u_i+1)|v_i|^2
+ \le\frac{8\delta}{k}\br{v}{(H-g+k)v}.
+\]
+For a unit vector of mean below $m$, this costs at most $\epsilon/2$, since $g>k$. For mean at least $m$ the desired conclusion follows directly from $I\le0$. We have proved
+\begin{equation}\label{eq:penalty}
+ H+2m\Pi_{\mathcal F}\ge I+m-\epsilon
+\end{equation}
+on every sufficiently large window and hence on the generator domain.
+
+For completeness, the spectral theorem turns these bounds into the stated threshold. Below $I+m-\epsilon$, the spectral subspace has dimension at most $|\mathcal F|$, since otherwise a unit vector there could avoid the penalty. Conversely if the spectral subspace below $I+m+\epsilon$ were finite dimensional, the weakly null trials would have vanishing projection onto it. The uniform lower bound on $H$ would force their limiting mean to be at least $I+m+\epsilon$. This contradicts their construction. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+The trial sequence changes angular momentum. The finite ion minimum has nonzero reference component and is unique by \eqref{eq:anchor}, hence has $J_z=0$. Adding site $N+3$ gives $J_z=N+7/2$. The isolated Hamiltonian preserves $J_z$. Neither the ground preparation at $1/2$ nor the excited preparation at $3/2$ can follow this sequence.
+
+Indeed, fix $J_z$ and bound the diagonal energy. Equation~\eqref{eq:gap} bounds both photon counts and the number of holes. In \eqref{eq:axial} the positive sites and the holes at negative indices all contribute positively. Only a hole at site $2$ and the reverse photon count can lower the total. Thus only finitely many labels occur below any fixed diagonal bound in this sector. By \eqref{eq:reserve}, a spectral subspace below a finite energy has finite dimension here. Otherwise it would contain a unit vector avoiding all labels up to an arbitrarily large diagonal bound. The spectral edge in the proposition compares different sectors. There is no continuum for detachment at fixed $J_z$, and $B$ is not the work of an ionization protocol.
+
+The two minima satisfy
+$-\eta\le I\le0$ and $-\eta\le A-g\le0$ by \eqref{eq:price}. Taking their difference gives an error of at most one $\eta$. Rationalizing $m-g$ and using $\eta\le k/5000$ and Lemma~\ref{lem:scale} proves \eqref{eq:binding}. The low-energy scales are therefore $m\alpha^2/2$ for binding and $3m\alpha^2/8$ for the prescribed bare spacing.
+
+\section{How much of the resonant transfer survives?}\label{sec:transfer}
+
+Connect the receiver. Within a finite window write configurations as (electron, forward count, reverse count, receiver bit) when there are no holes. Set
+\[
+ x=(2p,0,0,0),\qquad y=(1s,1,0,0),\qquad z=(1s,0,0,1).
+\]
+These labels have common diagonal energy $E_*=g+k$. Their two links have strengths $Y_{xy}=Y_{yz}=a$ and $Y_{xz}=0$. The first comes from the current and the second from detector design. Let $w=\ee^{-\ii tH_N}\ket{x}$ and let $Q$ project off the three labels. The exact equations on them, with $f=YQw$, are
+\begin{equation}\label{eq:three}
+ \ii\frac{\dd}{\dd t}
+ \begin{pmatrix}w_x\\w_y\\w_z\end{pmatrix}
+ =
+ \begin{pmatrix} E_*&a&0\\a&E_*&a\\0&a&E_* \end{pmatrix}
+ \begin{pmatrix}w_x\\w_y\\w_z\end{pmatrix}
+ +\begin{pmatrix} f_x\\f_y\\f_z \end{pmatrix}.
+\end{equation}
+
+\subsection{A comparison that one can solve exactly}
+
+Set only the three driving terms to zero. At $s=t/T$ remove the common phase $\exp(-\ii E_*t)$. The amplitudes in order are
+\[
+ \left(\frac{1+\cos(\pi s)}2,\ 
+       -\frac{\ii\sin(\pi s)}{\sqrt2},\
+       \frac{\cos(\pi s)-1}2\right).
+\]
+Thus the comparison probabilities are $\cos^4(\pi s/2)$, $\sin^2(\pi s)/2$ and $\sin^4(\pi s/2)$. At $s=1$ the comparison gives perfect transfer. The real question is whether the other entries of \eqref{eq:moves} can spoil it over a time as long as $T$.
+
+\begin{table}[htbp]
+\centering
+\caption{[Calculated] Probabilities in the resonant comparison.
+The last column gives [Model input / derived bound] probabilities for the same preparation in the full two-mode model.}
+\label{tab:transfer}
+\begin{tabular}{ccccc}
+\hline
+$t/T$ & $P_x$ & $P_y$ & $P_z$ & Full two-mode model \\
+\hline
+$0$ & $1$ & $0$ & $0$ & $P_x=1$ \\
+$1/2$ & $1/4$ & $1/2$ & $1/4$ & $P_y\ge 1/4$ \\
+$1$ & $0$ & $0$ & $1$ & $P_z\ge 1/4$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Costs of the exits}
+
+\begin{lemma}\label{lem:drive}
+In the full finite matrix with both modes and receiver, for all real $t$,
+\begin{equation}\label{eq:force}
+ |f_x|\le13a/500,\qquad |f_y|,\ |f_z|\le71a/1000 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We separate configurations with a hole from those reached by emitting into the other mode without a hole. Denote the full row sum at $i$ by $B_i$ to distinguish it from the configuration $y$. The matter sum $R$ of Lemma~\ref{lem:rows} is bounded by $11h\sigma$ when $h\ge1$, using $R^2\le24(2h+3)\sigma^2$. At $1s$ the available coefficients are $a,c_2,c_3$ and at $2p$ they are $a,c_0,c_3$. Thus $R\le 11\sigma/10$ and $R\le5\sigma/2$, respectively. Apart from the mutual $1s,2p$ link, any matter move from either configuration makes a hole. Sites $-1$ and $2$ are already occupied.
+
+At photon vacuum $B_i\le R+a$ since only emission is available. In general
+\[
+ B_i\le(\sqrt{p+1}+\sqrt{u+1})(R+a).
+\]
+In particular $B_x,B_y,B_z\le3\sigma$. Every directly adjacent outside configuration has $p+u\le2$, so the parenthesis is at most $3$ and each incident entry is at most $2\sigma$. For such a neighbor with a hole,
+\begin{equation}\label{eq:heavy}
+ D_i-E_*\ge9mh/5,\qquad B_i\le36h\sigma.
+\end{equation}
+
+The norm of $(H_N-E_*)w$ stays equal to that of $Y\ket{x}$, at most $3\sigma$. Hence for $D_i\ge E_*$,
+\begin{equation}\label{eq:residual}
+ (D_i-E_*)|w_i|\le3\sigma+|(Yw)_i|.
+\end{equation}
+In a directly adjacent row with a hole,
+$Y_{ij}|w_j|\le Y_{ij}/8+4\sigma|w_j|^2$ by $(4|w_j|-1)^2\ge0$.
+Thus $|(Yw)_i|\le B_i/8+4\sigma\le9h\sigma$.
+Using \eqref{eq:heavy} we get $|w_i|\le7\sigma/m$. The entire drive from such configurations into any of the three labels is bounded by
+\[
+ 3\sigma\cdot 7\sigma/m\le13a/500
+\]
+by \eqref{eq:small}. This conversion from $\sigma^2/m$ to a small multiple of $a$ is essential because we integrate for a time proportional to $1/a$.
+
+A second estimate works for \emph{every} row with a hole, even at large photon counts. By \eqref{eq:reserve} and conservation,
+\[
+ \sum_i (D_i-g+k)|w_i|^2\le4k .
+\]
+Thus $(9m/5)|w_i|^2\le 4k$ in those rows, giving $|w_i|\le1/60$.
+
+There are no further hole-free exits from $x$. The only extra hole-free neighbors of $y$ and $z$, respectively, are
+\[
+ \ell_y=(2p,1,1,0),\qquad \ell_z=(2p,0,1,1).
+\]
+Both links have strength $a$. In each case the electron rises while the reverse mode gains a photon. Angular momentum is conserved, and the diagonal cost is $E_*+2k$. For each of these rows $B_i\le27\sigma$ by the same count. The part leading to labels without holes is at most $6a$, since the only matter link of this kind is the one back to $1s$ and the receiver adds at most one further exchange. Applying the preceding $1/60$ estimate to the other neighbors in \eqref{eq:residual} gives
+\[
+ |w_{\ell_y}|,\ |w_{\ell_z}|\le
+ \frac{3\sigma+27\sigma/60+6a}{2k}\le9/200 .
+\]
+This adds at most $9a/200$ to each of the last two drives, proving \eqref{eq:force}.
+\end{proof}
+
+\subsection{A lower bound on each reading}
+
+Form $S_{r,s}=w_x+rw_y+sw_z$ for
+$(r,s)=(\sqrt2,1),(-\sqrt2,1),(0,-1)$, denoted by $S_+,S_-,S_0$. Since $r^2=1+s$ and $rs=r$, \eqref{eq:three} gives
+\[
+ \ii\dot S_{r,s}=(E_*+ra)S_{r,s}+f_x+rf_y+sf_z .
+\]
+The drive has modulus at most
+$[13/500+(5/2)(71/1000)]a\le2a/9$.
+Each combination starts at one. Integration after multiplication by the appropriate phase gives
+\[
+ \left|\ee^{\ii(E_*+ra)t}S_{r,s}(t)-1\right|\le2at/9
+ \qquad(t\ge0).
+\]
+Since $T\le9/(4a)$, this error is at most $1/4$ at $T/2$ and $1/2$ at $T$. At half time the two nonzero relative frequencies give opposite imaginary phases. At full time they both give $-1$. Reconstructing the two amplitudes,
+\begin{align*}
+ |w_y(T/2)|&=\frac{|S_+(T/2)-S_-(T/2)|}{2\sqrt2}
+       \ge\frac{1-1/4}{\sqrt2}\ge\frac12,\\
+ |w_z(T)|&=\frac{|S_+(T)+S_-(T)-2S_0(T)|}{4}
+       \ge 1-1/2=\frac12.
+\end{align*}
+Squaring gives the lower bounds in Table~\ref{tab:transfer}. The errors have been combined in the least favorable directions. There is no inference that three quarters of the signal is lost. The labels are unchanged as $N$ increases, so \eqref{eq:motion} passes both probabilities to the limit at the stated times.
+
+\section{A real click and the work that pays for it}\label{sec:work}
+
+\subsection{A test that separates the preparations}
+
+Let $\psi$ be the normalized atomic ground state without receiver. By uniqueness and the nonzero $o$ coordinate, it lies in the same axial subspace as $o$, namely $J_z=1/2$. Attaching the ready receiver leaves this number unchanged. Consider the joint event
+\[
+ h=0,\qquad u=0,\qquad p+b\ge1 .
+\]
+Without a hole there is one positive electron, contributing at least $1/2$ to \eqref{eq:axial}. The event therefore requires $J_z\ge3/2$ and has probability zero at all times from the dressed input. Both $y$ and $z$ pass this test. It separates the preparations exactly if the additional counters can be read. This larger event uses the omission of the other $1s$ spin state. The two narrower outcomes in Theorem~\ref{thm:main} explicitly require the $+1/2$ electron. These occupation tests identify a conserved difference between preparations. The energy test instead uses the receiver and the work meter.
+
+An inclusive detector need only resolve $b$. Even the event $p+u+b\ge1$ is rare for the ground preparation. Contact adds zero initial mean energy because the receiver starts ready. Applying \eqref{eq:price} during contact, with $c$ the amplitude at $o$, gives
+\[
+ g+k/8-(k/8+\eta)|c|^2\le A\le g,\qquad
+ 1-|c|^2\le8\eta/k=1440\alpha^3.
+\]
+Here we use conservation under the connected evolution. We justify the domain and switch statements below.
+
+\subsection{Why an inclusive detector can fire}
+
+In the isolated atom the ground state has a nonzero component on
+$i=(1s,1,1,0)$, where we append a ready bit for notation. To prove it, take a finite ground vector. Replacing its entries by their magnitudes times $(-1)^{p+u}$ minimizes each cross term at fixed magnitudes since every link changes photon number by one. The resulting vector is also a minimizer. Its equation implies, for neighbors $d,e$,
+\[
+ (D_d-E_N)|v_N(d)|\ge Y_{de}|v_N(e)|.
+\]
+This passes to fixed labels in the limit. Nonvanishing therefore propagates from $o$ through $(2p,0,1,0)$ to $i$. The first move creates a reverse photon while raising the electron. The second creates a forward photon as it returns. These are links in the ground-state equation, not a sequence of observed emissions.
+
+At attachment the amplitude of $j=(1s,0,1,1)$ vanishes. Only the ready component $i$ feeds this fired component at first order. Its coupling is $a$, so
+\begin{equation}\label{eq:click}
+ \lim_{t\to0}\frac{\Pr(j,t)}{t^2}=a^2|\psi(i)|^2>0 .
+\end{equation}
+One reverse photon remains, exactly the condition that the separating test excludes. The atom in isolation evolves only by a phase. A sudden change of Hamiltonian is essential to this experiment. Positivity alone gives no practical count rate. The ceiling in Theorem~\ref{thm:main} gives no estimate of the typical size of the signal.
+
+\subsection{Contact and disconnection}
+
+Write $H_0$ for the decoupled generator on the two receiver blocks and $H_1$ for the connected generator. In a finite window $V_{\rm c}=H_1-H_0$ acts on disjoint pairs $(p,0),(p-1,1)$ with entry $a\sqrt p$. For $s=0,1$ the reserve inequality gives
+\begin{equation}\label{eq:switch}
+ \norm{V_{\rm c}v}^2\le a^2\sum_i(p_i+1)|v_i|^2
+ \le\frac{2a^2}{k}\left[\br{v}{H_sv}-(g-k)\norm{v}^2\right].
+\end{equation}
+The square root in the vertex is unbounded as $p$ increases. We cannot simply appeal to a bounded change of Hamiltonian.
+
+Let $v\in\operatorname{Dom}(H_s)$ and $w\in\operatorname{Dom}(H_r)$ with $r=1-s$. Apply the finite estimate and Cauchy--Schwarz to time averages of the two evolutions in a common window as in Section~\ref{sec:limit}. Pass first to the limit of windows and then to zero averaging time. This yields
+\[
+ |\br{v}{H_rw}-\br{H_sv}{w}|^2
+ \le\frac{2a^2}{k}\left[\br{v}{H_sv}-(g-k)\norm{v}^2\right]\norm{w}^2 .
+\]
+The functional $w\mapsto\br{v}{H_rw}$ is bounded in the Hilbert norm. By self-adjointness $v\in\operatorname{Dom}(H_r)$. Interchanging $r,s$ proves domain equality, and taking the supremum over unit $w$ gives \eqref{eq:switch} there. On a ready vector the diagonal expectation of the difference vanishes, by testing its matrix elements on finite ready vectors and using density within that block.
+
+Let the ready input have unit norm and initial energy $e\le g+k$. Its mean is unchanged at connection and conserved up to disconnection. Let $w$ now denote the state just before disconnection. The work at both switches combined is
+\begin{equation}\label{eq:work}
+ W=\br{w}{H_0w}-e,\qquad
+ |W|\le\norm{(H_0-H_1)w}\le 2a\le k/2000 .
+\end{equation}
+The two blocks of $H_0$ are $H_{\rm atom}$ and $H_{\rm atom}+k$. Disconnection therefore preserves the reading probability through all subsequent free evolution and gives
+\[
+ e+W\ge A+kP.
+\]
+For $e=A$ this proves $kP\le W$ even in the presence of \eqref{eq:click}. Together with \eqref{eq:work} it gives $P\le 1/2000$ for every exposure time. This is a ceiling, not a prediction for the size of the short-time signal. As a control, a bare $1s$ start with empty modes has $e=g$, so the same inequality gives $kP-W\le g-A\le\eta$. For the bare $2p$ preparation at $T$, the event $z$ alone contributes at least $k/4$ to the mean. Hence
+\[
+ kP(T)-W(T)\ge \frac{k}{4}-\frac{k}{2000}=\frac{499}{2000}k .
+\]
+This completes the proof of Theorem~\ref{thm:main}. The lower bound is $24.95\%$ of one bare line quantum per preparation on average. It assigns no work value to an individual click.
+
+\section{What fails when more matter modes are admitted?}\label{sec:boundary}
+
+The proof uses a summable square of current coefficients in \eqref{eq:strength}. Sending the endpoints to infinity along the chosen orbitals does not exhaust a Dirac continuum. One might hope that a filled reference and a restriction to a single light frequency suffice by themselves. We give an explicit counterexample to that stronger assertion.
+
+\begin{proposition}\label{prop:uv}
+Fix $m,k,\lambda>0$. In the free axial model below, subtracting the filled free energy gives no lower bound uniform in the number of matter modes. Trial states with at most one pair and one photon suffice.
+\end{proposition}
+
+\begin{proof}
+Use plane waves of axial momenta $zk$, with integer $z\ge0$ and a mode of momentum $k$ and energy $k$. Put
+\[
+ E_z=\sqrt{m^2+k^2z^2},\qquad t_z=E_z+kz,\qquad
+ d_z'=\sqrt{m^2+t_z^2}.
+\]
+The free part of \eqref{eq:dirac} on this axis has unit spinors
+\[
+ v_z^-=\frac{(-m,0,t_z,0)^{\mathsf T}}{d_z'},
+ \qquad v_z^+=\frac{(0,-m,0,-t_z)^{\mathsf T}}{d_z'}
+\]
+of energies $-E_z,+E_z$, respectively, by direct multiplication. Fill the negative modes at $z=2(i+1)$ for $0\le i<N$, and add a positive spectator at rest. This reference with spectator and no light has energy $m$ after subtracting the free filled energy.
+
+For alternative $i$, move the negative electron at $z=2(i+1)$ to the positive mode at $z-1$ and emit one photon. Total charge and momentum agree with the initial values. The circular matrix $C$ above gives, up to a phase,
+\[
+ c'_i=\lambda\frac{m^2+t_z t_{z-1}}{d'_z d'_{z-1}}\ge\lambda/2,\qquad
+ D'_i=E_z+E_{z-1}+k\le(2m+4k)(i+1).
+\]
+Here $t_z\ge m$ and $d'_z\le\sqrt2\,t_z$. The alternatives have diagonal energy $m+D'_i$ and no couplings among themselves because the interaction changes photon count. For any $a_0>0$ take the reference amplitude one and alternative amplitudes $-c'_i/(D'_i+a_0)$ in the indicated phases. Directly,
+\[
+ \br{v}{Hv}-(m-a_0)\norm{v}^2
+   =a_0-\sum_{i=0}^{N-1}\frac{(c'_i)^2}{D'_i+a_0}.
+\]
+The sum dominates a positive multiple of the harmonic sum. Thus the mean per squared norm eventually falls below $m-a_0$, for every $a_0$. Adding more configurations while preserving this compression leaves the trial means unchanged.
+\end{proof}
+
+One can state the required change precisely in this one-pair compression. Replace the common $\lambda$ by positive strengths $\lambda_i$ and change the adjoint entries with them. A uniform lower bound then exists exactly when
+\[
+ \sum_{i\ge0}\frac{\lambda_i^2}{i+1}<\infty .
+\]
+Necessity follows from the trial. For sufficiency, $c'_i\le\lambda_i$ by Cauchy--Schwarz and $D'_i\ge k(i+1)$. Completing the squares in the alternative coordinates bounds the negative correction by $\sum_i(c'_i)^2/D'_i$ times the squared reference amplitude.
+
+This separate example has no external Coulomb source, additional two-body interaction or interacting vacuum subtraction. It rules out a general inference from the free subtraction and fixed light frequency. It does not show divergence of a difference of interacting atom and ion thresholds. A larger theory needs a physical choice of matter resolution or an account of the reference and current that controls those differences and the receiver together.
+
+\section{Scale and interpretation}
+
+\begin{table}[htbp]
+\centering
+\caption{[Calculated] An illustration to eight significant digits.
+[Assumed] The inputs are $m=511000\,\mathrm{eV}$ and $\alpha=1/137$.}
+\label{tab:scales}
+\begin{tabular}{lrl}
+\hline
+Quantity & Value & Unit \\
+\hline
+$g$ & $510986.39$ & $\mathrm{eV}$ \\
+$m-g$ & $13.613054$ & $\mathrm{eV}$ \\
+$k$ & $10.209824$ & $\mathrm{eV}$ \\
+$a$ & $0.00028307622$ & $\mathrm{eV}$ \\
+$T$ & $7847.5029$ & $\mathrm{eV}^{-1}$ \\
+$\eta$ & $0.00071470870$ & $\mathrm{eV}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The illustrative calibration in Table~\ref{tab:scales} uses rounded inputs \given. The displayed digits allow comparison of two calculations of the same integrals. They do not express physical accuracy. We evaluated the radial moments in a series for the cosine and separately integrated the radial and angular functions by quadrature. The allowance $\eta$ bounds a difference of binding energies within the model. It is neither a computed radiative shift nor a tolerance for agreement with experiment.
+
+For perspective, the NIST handbook lists an ionization energy of $13.598433\,\ev$ for neutral hydrogen and a vacuum wavelength of $1215.66824$~\AA\ for the $2p_{3/2}$ to $1s_{1/2}$ component \cite{nist}. The illustrative binding interval does not contain that ionization energy. Even the bare comparison uses rounded inputs and omits recoil. We cannot infer a radiative correction from the discrepancy. The energy $k$ is used to tune the apparatus before the calculation. We do not locate a dressed resonance by fitting or scanning a spectrum.
+
+The result concerns stability and delivery under one dynamics. A stationary ground state with photon components can respond to a change of contact. A receiver reading persists under the specified free evolution in both cases. An observer with access to the extra occupation counters can rule out the dressed preparation in a single successful joint test. An observer with only a receiver and a work meter can compare averages. The latter comparison needs no reconstruction of the intervening path.
+
+Extending the result to free space would require control of additional positive and negative orbitals, the source dynamics, and a radiation continuum. The single $1s$ spin state is essential to the bare nondegeneracy in \eqref{eq:gap}. In addition, the absence of a competing positive $3d$ channel enters the exit count in Lemma~\ref{lem:drive}. The bound cannot simply be transferred to an enlarged space. A next test is whether the binding difference and the work-subtracted signal remain controlled under the \emph{same} enlargement. The fixed-frequency example shows why control of photon number alone cannot settle that question.
+
+\subsection*{Reproducibility}
+
+The \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-stable-hydrogen-light}{numerical companion} contains the inputs, equations, separate integration routines and tests. It reproduces both tables. An independent quadrature uses the four spinor components and the plane phase directly. A finite calculation constructs the $N=3$ matrices of \eqref{eq:moves}, including the holes and both photon modes. We diagonalized the matrices and separately computed the evolution by a power series at short time followed by repeated doubling.
+
+How conservative is the bound? At the inputs of Table~\ref{tab:scales}, the finite calculation gives \calcd
+\[
+ P_y(T/2)\simeq 0.500000001,\qquad
+ 1-P_z(T)\simeq 3.76\times10^{-9},\qquad
+ W(T)/k\simeq 3.31\times10^{-9}.
+\]
+Each reading uses a fresh bare $2p$ preparation. The two methods agree on these quantities within $10^{-12}$. In the same window the difference of minima gives $I_3+m-A_3\simeq 13.613054\,\ev$ \calcd. That value rounds to the bare result. Subtracting before rounding gives \calcd
+\[
+ (I_3+m-A_3)-(m-g)\simeq -3.38\times10^{-8}\,\ev .
+\]
+A finite matrix has no essential spectrum. The shift and the transfer figures test the entries within the selected window. Numerical agreement gives no estimate of the change on removing the window. The proofs for unbounded occupations and the full range of $\alpha$ are analytic.
+
+\begin{thebibliography}{9}
+
+\bibitem{thaller}
+B. Thaller, \href{https://doi.org/10.1007/978-3-662-02753-0}{\emph{The Dirac Equation}}, Springer (1992).
+
+\bibitem{liebloss}
+E. H. Lieb and M. Loss, \href{https://arxiv.org/abs/math-ph/0109002}{Stability of a model of relativistic quantum electrodynamics}, arXiv math-ph/0109002 (2001).
+
+\bibitem{bdg}
+J.-M. Barbaroux, M. Dimassi and J.-C. Guillot, \href{https://arxiv.org/abs/math-ph/0312011}{Quantum electrodynamics of relativistic bound states with cutoffs}, arXiv math-ph/0312011 (2003).
+
+\bibitem{passivity}
+W. Pusz and S. L. Woronowicz, \href{https://doi.org/10.1007/BF01614224}{Passive states and KMS states for general quantum systems}, \emph{Communications in Mathematical Physics} \textbf{58}, 273--290 (1978).
+
+\bibitem{battery}
+G. M. Andolina, D. Farina, A. Mari, V. Pellegrini, V. Giovannetti and M. Polini, \href{https://doi.org/10.1103/PhysRevB.98.205423}{Charger-mediated energy transfer in exactly solvable models for quantum batteries}, \emph{Physical Review B} \textbf{98}, 205423 (2018).
+
+\bibitem{hhh}
+D. Hasler, I. Herbst and M. Huber, \href{https://arxiv.org/abs/0709.3856}{On the lifetime of quasi-stationary states in non-relativistic QED}, arXiv 0709.3856 (2007).
+
+\bibitem{rs}
+M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics I. Functional Analysis}, revised edition, Academic Press (1980).
+
+\bibitem{nist}
+National Institute of Standards and Technology, \emph{Handbook of Basic Atomic Spectroscopic Data},
+\href{https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable1.htm}{Atomic data for hydrogen} and
+\href{https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable3.htm}{Persistent lines of neutral hydrogen}.
+
+\end{thebibliography}
+
+\bigskip
+{\small \textcopyright\ 2026 Jonathan Washburn.
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\end{document}

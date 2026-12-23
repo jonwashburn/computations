@@ -1,0 +1,3 @@
+# Interpreter: CPython==3.10.12, standard library only.
+# No third-party dependencies, package downloads, RNG or BLAS.
+# reproduce.py uses one thread and PYTHONHASHSEED=0.
