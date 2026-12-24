@@ -1,0 +1,547 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\IfFileExists{recognitionphysics-paper.sty}{%
+  \usepackage{recognitionphysics-paper}
+}{%
+  % Portable text edition with standard TeX Live fonts.
+  \usepackage[a4paper,margin=24mm]{geometry}
+  \usepackage{amsmath,amsthm,fontspec,unicode-math,tikz,booktabs,microtype}
+  \usetikzlibrary{arrows.meta}
+  \usepackage[hidelinks]{hyperref}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.45em}
+  \setlength{\emergencystretch}{2em}
+}
+\providecommand{\RecognitionRunningHeads}[2]{}
+\providecommand{\RecognitionPaperTitle}[4]{%
+  \begin{center}{\LARGE\bfseries #1\par}\medskip #2\par{\small #3\par #4}\end{center}}
+\hypersetup{pdftitle={What the Second Step Reveals},pdfauthor={Jonathan Washburn},
+pdfsubject={Motion, spin and light in a six-direction quantum walk},
+pdfkeywords={quantum walk, cubic symmetry, interference, Pauli matrices, photon recoil}}
+\RecognitionRunningHeads{What the Second Step Reveals}{Jonathan Washburn}
+\newtheorem{proposition}{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ssm}[1]{\sigma\!\cdot\! #1}
+\newcommand{\dg}{^{\dagger}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\newcommand{\calc}{\textsf{\footnotesize [Calculated]}}
+\newcommand{\inputtag}{\textsf{\footnotesize [Assumed]}}
+\newcommand{\boundtag}{\textsf{\footnotesize [Model input / derived bound]}}
+\newcommand{\head}[1]{\par\smallskip\textbf{#1}\enspace}
+\definecolor{lake}{HTML}{00668A}
+\definecolor{rose}{HTML}{9E1956}
+\definecolor{dim}{HTML}{5A5C62}
+\definecolor{pale}{HTML}{D6D6D2}
+\newcommand{\lawA}{\textcolor{lake}{\textbf{A}}}
+\newcommand{\lawB}{\textcolor{rose}{\textbf{B}}}
+\newcommand{\nextpage}{\par\clearpage}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{What the Second Step Reveals}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\begin{center}\small Preprint \quad $\cdot$ \quad Version 1.0 \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Not peer reviewed\end{center}
+
+\begin{abstract}
+Can a first move, a speed and a conservation law determine how a charge moves? We construct a reversible quantum walk in which all six directions of a cubic grid advance on the same tick. Two rules agree on every prepared first step and give the same limiting evolution of spin and light. Yet one sends five times as much probability to a particular site on step two. The other sends eight times as much back to the origin on step four. For a fixed spin preparation and cube symmetry, a single phase describes the freedom in the local turn. Position readings at steps two and three recover that phase. A separate test with light, recoil and spin probes the assumed interaction. Which rule, if any, describes a physical charge remains open.
+\end{abstract}
+
+\section{A wager on a detector}
+Start a pulse at a single point. Give it six ways to leave, along the three axes in either direction. In one copy of the experiment use rule \lawA. In another use rule \lawB. Both rules preserve total probability, both are reversible, and both treat the three axes together. At the first tick every detector gives the same answer in the two copies.
+
+Put a detector two steps straight up. Now \lawB\ wins. Move the detector back to the starting point and wait until step four. Now \lawA\ wins. What did the first picture leave out?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small\sffamily]
+\foreach \o/\lab/\sub in {0/One step/Up,5.1/Two steps/Straight up,10.2/Four steps/Back home}{
+ \node[anchor=west,font=\bfseries\sffamily] at (\o,1.2) {\lab};
+ \node[anchor=west,text=dim] at (\o,.65) {\sub};
+}
+\foreach \o/\a/\b in {0/{1/3}/{1/3},5.1/{1/27}/{5/27},10.2/{64/729}/{8/729}}{
+ \node[anchor=west,text=lake,font=\bfseries\sffamily] at (\o,0){A};
+ \node[anchor=west,text=rose,font=\bfseries\sffamily] at (\o,-.57){B};
+ \fill[lake] (\o+.51,-.103) rectangle ++({7.20*\a},.206);
+ \fill[rose] (\o+.51,-.673) rectangle ++({7.20*\b},.206);
+ \node[anchor=west,text=lake] at (\o+3.03,0){$\a$};
+ \node[anchor=west,text=rose] at (\o+3.03,-.57){$\b$};
+}
+\end{tikzpicture}
+\end{center}
+\small \calc\ \textbf{Figure 1.} Probability of a click, on one scale throughout. Each column ends a fresh run. Observing the earlier steps in the same run could change the later results. The launch has spin up along the vertical axis.\normalsize
+
+\nextpage
+\section{What moves between ticks?}
+
+A quantum walk assigns a little arrow to each possible way to arrive. This arrow is a complex number, called an \emph{amplitude}. Its length squared gives a probability. Its angle, called the \emph{phase}, matters when alternatives meet. The arrow lives on a sheet of arithmetic. Its angle says nothing by itself about which way is north.
+
+If two paths end at exactly the same place in the same internal state, add their arrows tip to tail. Square the length of the result. Two equal arrows pointing opposite ways give zero. This is interference. If the final states are distinct perpendicular components, square each length first and add the probabilities instead.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,line width=1.05pt,font=\small\sffamily]
+\foreach \o/\txt in {0/Together,5.05/At right angles,10.1/Opposed}{
+ \node[anchor=west] at (\o,2.28) {\txt};
+ \draw[->,lake] (\o+.18,.25) -- ++(1.6,0);
+}
+\draw[->,rose] (1.78,.25) -- (3.38,.25);
+\draw[->] (.18,-.05) -- (3.38,-.05);
+\draw[->,rose] (6.83,.25) -- (6.83,1.85);
+\draw[->] (5.23,.25) -- (6.83,1.85);
+\draw[->,rose] (11.88,.45) -- (10.28,.45);
+\fill (10.28,-.05) circle (.055);
+\foreach \o/\txt in {0/Long sum,5.05/Shorter sum,10.1/Zero sum}
+ \node[anchor=west,text=dim] at (\o,-.58){\txt};
+\end{tikzpicture}
+\end{center}
+{\small\calc\ \textbf{Figure 2.} A black arrow or dot represents the sum. Parallel strokes are offset for visibility. The same two lengths can give different answers.}
+
+\head{Spin sets the launch.} Spin is an internal property. At launch we specify it by two amplitudes. Testing that prepared spin along a chosen axis gives one of two answers. A device translates these two numbers into a pattern of six outgoing amplitudes. A spin prepared as up along the vertical axis sends probability $1/3$ up, zero down and $1/6$ to each of the four sides. The probabilities add to one. Turning the preparation turns this bias with it for rotations of the cube.
+
+\head{Where the choice hides.} The device can make any mixture of two basic patterns. Six entries leave room for four more independent patterns perpendicular to both. Each rule leaves the two launch patterns alone. It turns the arithmetic arrows in the other four patterns by a common angle. Rule \lawA\ uses a half-turn, called a reflection here. Rule \lawB\ uses a quarter-turn.
+
+At the start none of the four other patterns is present. The first move separates the six entries. At the next site a single arriving entry generally contains parts of both kinds of pattern. Now the choice of angle affects which way the pulse can go. The first picture missed the choice because the launch never exercised it.
+
+\head{Why can one entry contain two kinds of pattern?} Try it with just two numbers. Suppose a source can only make equal pairs. A lone arrival $(1,0)$ can be written as $(1/2,1/2)+(1/2,-1/2)$. Leave the equal pair alone and reverse the other. The sum becomes $(0,1)$. A rule that had no effect on the source has now moved everything to the other entry.
+
+\nextpage
+\section{The straight path and the square}
+
+Here is the whole second-step calculation. Start with an isolated arrival pointing up. Use its arrow as one unit of length. Upon separating the launch patterns from the other patterns, the \emph{up entry} receives $1/3$ of that original arrow from the first part and $2/3$ from the second. Section~\ref{sec:split} derives this split.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,very thick,font=\sffamily]
+\node[anchor=west,text=lake] at (0,2.55){\textbf{A}\quad Half-turn};
+\node[anchor=west,text=rose] at (7.5,2.55){\textbf{B}\quad Quarter-turn};
+\foreach \o in {0,7.5}{
+ \draw[->,dim] (\o+1.5,.15) -- ++(.95,0) node[midway,below] {\small $1/3$};
+ \fill (\o+1.5,.15) circle (.05);
+}
+\draw[->,lake] (2.45,.4) -- ++(-1.90,0) node[midway,above]{\small $2/3$};
+\draw[->] (1.5,-.54) -- ++(-.95,0);
+\node[anchor=west] at (3.22,.66) {$(-1/3)^2$};
+\node[anchor=west] at (3.22,-.16) {$=1/9$};
+\draw[->,rose] (9.95,.15) -- ++(0,1.9) node[midway,right]{\small $2/3$};
+\draw[->] (9,.15) -- ++(.95,1.90);
+\node[anchor=west] at (11.05,.66) {$(1/3)^2+(2/3)^2$};
+\node[anchor=west] at (11.05,-.16) {$=5/9$};
+\end{tikzpicture}
+\end{center}
+{\small\calc\ \textbf{Figure 3.} Chance of continuing straight for one isolated incoming direction. Each black arrow is the sum for the outgoing up entry.}
+
+\head{The high detector.} Only the route up, up can reach the point two links above the source. Multiply the initial $1/3$ by the straight fraction. That gives $1/27$ under \lawA\ and $5/27$ under \lawB. This multiplication works here because the path is unique. We did not look halfway through.
+
+\head{The home detector.} Returning on step two would require reversing direction immediately. The amplitude for that is zero under either rule. On step four the pulse can go around a square. For instance, right, down, left and up brings it home. There are four possible starting directions perpendicular to each of six final directions. Add the four contributions for a given final direction before squaring. Section~\ref{sec:square} gives the sum and the resulting probabilities $64/729$ and $8/729$.
+
+\head{Why does the winner change?} Rule \lawA\ leaves $8/9$ of the probability for side turns, and \lawB\ leaves $4/9$. There are three corners between the four flights around a square. At each corner \lawA\ gives twice the squared amplitude for the specified side exit. Every square gets the same complex multiplier when we change the rule, so this comparison survives addition of the arrows. Three doublings give a factor of eight.
+
+\head{One more wager.} Replace the quarter-turn by a quarter-turn the other way. The straight and square tests above cannot tell them apart. Try two links right and one forward at step three. There are three ways to get there. Two finish going right and their arrows interfere. Now the two turns disagree. Section~\ref{sec:side} works out why.
+
+\nextpage
+\section{One clock and two scales}
+
+Exchange Physics asks how motion can arise from local encounters. The order in which a participant meets others may matter even when exchanges involving completely separate participants can trade places \cite{exchange}. If a moving charge has to deal with all three axes, which axis gets the first meeting? In the walk here all six entries move together. We assume that the required local mixing is available. We do not infer a unique schedule of underlying pair encounters.
+
+\head{Two meanings of speed.} Draw the grid with shorter links, making the tick shorter by the same factor. Each travelling component still advances one link per tick. Now follow a smooth wave of fixed wavelength for a fixed time, so it spans many links. The up preparation carries a net initial upward bias of one third. The calculation below shows that in this limit the free spin wave has speed $1/3$ in every direction, for either rule. The outer edge of a point pulse and a long wave answer different questions.
+
+\head{One clock.} Allow a charge to give up momentum to a packet of light, a photon. Count a photon of one specified kind and require the charge to lose that photon's momentum. The same tick sets the duration of motion, light oscillation and their interaction. Conservation fixes which recoil to seek. How strongly the charge produces the photon needs an additional rule. For the following comparison, the light samples only the charge's direction of travel along the polarization, the direction in which the electric field oscillates.
+
+\head{A second way to read the hidden angle.} Take the initial charge momentum along $x$ and the photon momentum of equal magnitude along $z$. Polarize the light along $x$. Prepare spin along $+y$, then in separate runs along $-y$. After two ticks require three things together. Did the photon appear? Did the charge recoil by the corresponding amount? Did the spin test recover the original spin? The chance shrinks rapidly with the tick. Dividing out the same small factor gives the following entries in the limit.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Turn & $+y$ spin & $-y$ spin\\
+\midrule
+Half-turn ($-1$) & 20 & 20\\
+Quarter-turn ($i$) & 58 & 106\\
+Opposite quarter-turn ($-i$) & 106 & 58\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\calc\ \textbf{Table 1.} Leading factors in the joint probability. The common multiplier is $m\gamma^2\kappa^2h^4/81$, defined in Section~\ref{sec:counts}. These are neither observed counts nor percentages.}
+
+In particular, the ratios tend to $1$, $58/106$ and $106/58$. It takes a measurement sensitive to phase to separate the last two cases. Halving the tick divides the leading probability by sixteen, which makes this test demanding.
+
+\head{How to read the rest.} Sections 5 to 9 derive the turn and position tests. Sections 10 to 13 explain the clock and photon test. Sections 14 to 16 ask whether the grid is visible, whether the pulse stays together and what would have to be measured.
+
+\nextpage
+\section{A reversible step with six directions}\label{sec:split}
+
+\inputtag\ Use a cubic grid with sites indexed by $\Z^3$. Choose units in which both the tick duration and link length equal $h>0$. With $e_x,e_y,e_z$ the three unit axis vectors, the six directions in order are
+\[
+ {\cal D}=(e_x,-e_x,e_y,-e_y,e_z,-e_z).
+\]
+At each site the state is a column in $\C^6$. We sum squared lengths over all sites, using a normalized state. A matrix $M\dg$ is the conjugate transpose of $M$. A matrix with $M\dg M=\id$ preserves lengths and inner products. When square it is unitary, with inverse $M\dg$.
+
+Prepare a two-entry spin column $\psi$ of length one by the following matrix $W$. For real $a=(a_x,a_y,a_z)$ define the Pauli matrix in direction $a$ by
+\begin{equation}\label{eq:W}
+ W=\frac{1}{\sqrt{6}}
+ \begin{pmatrix}
+ 1&1\\1&-1\\1&-i\\1&i\\1+i&0\\0&1+i
+ \end{pmatrix},
+ \qquad
+ \ssm a=\begin{pmatrix}
+ a_z&a_x-i a_y\\a_x+i a_y&-a_z
+ \end{pmatrix}.
+\end{equation}
+Here $i^2=-1$. Multiplication by $i$ turns an amplitude through a right angle. Spin up along a unit vector $a$ means an eigenvector of $\ssm a$ with eigenvalue $+1$. For $a=e_z$ take $(1,0)^T$. The row for direction $d$ satisfies
+\begin{equation}\label{eq:effects}
+ E_d=W_d\dg W_d=\frac{\id+\ssm d}{6},\qquad
+ \sum_{d\in{\cal D}}E_d=W\dg W=\id .
+\end{equation}
+These identities follow by multiplying the rows. Thus $P=WW\dg$ projects onto the two launch patterns and $Q=\id-P$ onto their perpendicular complement.
+
+\head{The rule.} Choose one complex number $z$ with $|z|=1$. Use it everywhere. At each tick mix the entries at every site, then shift them all simultaneously,
+\begin{equation}\label{eq:step}
+ C_z=P+zQ,\qquad
+ \Psi_{j+1}(x+d,d)=(C_z\Psi_j(x))_d .
+\end{equation}
+Positions $x$ in this formula count links. The turn preserves lengths because $P$ and $Q$ are perpendicular projections. Translation is a permutation. The inverse first undoes the shifts and then uses $C_{\bar z}$. No amplitude is discarded. Since $C_zW=W$, any prepared state, even a superposition over sites, has the same first step for every $z$.
+
+The diagonal entry $P_{dd}$ is the squared length of row $W_d$, hence $1/3$. The entry $Q_{dd}$ is $2/3$. These are the two arrows used in Figure 3. For example, the up row gives $|1+i|^2/6=(1^2+1^2)/6=1/3$. The same row applied to spin up happens to give the same squared length. In one use we are splitting an incoming amplitude and in the other we are calculating a launch probability.
+
+\nextpage
+\section{Which assumptions force the number six?}
+
+Quantum walks and the emergence of a Weyl equation from a lattice have a substantial history \cite{bb,dep}. In particular, two internal entries can suffice on a body-centered cubic construction with different neighbors and symmetry requirements. The following bounds specify the geometry and the spin action. They do not rule out those walks.
+
+\head{A two-entry obstruction.} Consider a homogeneous, finite-range, two-entry unitary walk on $\Z^3$ with Fourier matrix $U(k)$ and $U(0)=\id$. Suppose that on the two lines $k=t a$ for $a=e_z$ and $a=e_x+e_z$, $U(t a)$ commutes with the spin half-turn about $a$. If
+\[
+ U(t a)=\id-itv\,\ssm a+O(t^2)
+\]
+on both lines with the same $v$, then $v=0$.
+
+Indeed, each of the two spin eigenlines is preserved. Translation by an integer vector $u$ contributes a factor $e^{-it a\cdot u}$ on such a line. Both choices of $a$ give integer frequencies. On each eigenline the walk is a finite sum of these modes of modulus one in total. If the smallest and largest occupied modes differed, the outermost nonzero frequency in the squared modulus would have a single nonzero contribution, a contradiction. Thus there is one mode and its constant phase is one at $t=0$. Comparing derivatives forces $v$ and $\sqrt{2}v$ both to be integers. This is possible only at zero.
+
+\head{Allow more outputs.} Suppose an isometry from the two prepared inputs to $r$ outputs has the form
+\begin{equation}\label{eq:minimum}
+ D(\lambda)=H+\sum_{j=1}^{3}(\lambda_j L_j+\bar\lambda_j R_j),
+ \qquad D(\lambda)\dg D(\lambda)=\id
+\end{equation}
+for all independent unit phases $\lambda_j$. This permits a stay $H$ and the six nearest moves. Require some nonzero moving table. Put $S_j=L_j+R_j$. Suppose every $S_j\dg S_k$ is invariant under the spin half-turns about $x$ and $z$. For each interchange of axes require one spin unitary conjugating the whole family to the relabelled family. These comparisons follow, for example, from a simultaneous rotation of inputs and outputs carrying the opposite pairs into one another.
+
+\begin{proposition}
+Under these conditions $r\ge 6$. The preparation and shift in \eqref{eq:step} attain equality.
+\end{proposition}
+\begin{proof}
+At signs $\lambda_j=\pm1$, the coefficient of $\lambda_j\lambda_k$ for distinct indices gives $S_j\dg S_k+S_k\dg S_j=0$. Commutation with the two Pauli half-turns forces each matrix to be scalar. Interchange then makes opposite cross terms equal, so they vanish. The three self terms equal $c\id$. The coefficient of $\lambda_j^2$ gives $R_j\dg L_j=0$, so $S_j\dg S_j=L_j\dg L_j+R_j\dg R_j$. Motion implies $c>0$. The three images are mutually perpendicular planes. In \eqref{eq:effects} the two rows of each opposite pair occupy their own plane and their effects sum to $\id/3$.
+\end{proof}
+
+\nextpage
+\section{Which turns are possible?}
+
+Keep the six directions, the preparation $W$ and the shift fixed. We can now ask whether the phase in \eqref{eq:step} merely reflects a convenient choice of examples.
+
+\inputtag\ Let a proper rotation $R$ of the cube act on the two spin entries by a spin lift $S_R$, so that $S_R(\ssm a)S_R\dg=\sigma\!\cdot\!(Ra)$. On directions use a permutation $d\mapsto Rd$ with a phase on each entry, written $T_R$, satisfying $T_RW=WS_R$. Require the on-site unitary $C$ to fix $W$ pointwise and to commute with these actions. There are no further site variables in this question.
+
+These actions exist. For a rotation through $\theta$ about the unit vector $n$, take
+\[
+ S_R=\cos(\theta/2)\id-i\sin(\theta/2)\,\ssm n .
+\]
+The Pauli product $(\ssm a)(\ssm b)=(a\cdot b)\id+i\sigma\!\cdot\!(a\times b)$ verifies the rotation by direct multiplication. For a cube rotation, $W_{Rd}S_R$ and $W_d$ have the same outer product of conjugate row with row by \eqref{eq:effects}. Two such nonzero rows differ by a unit phase. Use it on the corresponding entry of $T_R$. In particular $T_RPT_R\dg=P$.
+
+\begin{proposition}
+The admissible turns are precisely $C=P+zQ$ with $|z|=1$.
+\end{proposition}
+\begin{proof}
+Take a quarter-turn about $e_z$. The entries labelled $e_z$ and $-e_z$ are individually fixed as directions. They acquire distinct phases $e^{-i\pi/4}$ and $e^{i\pi/4}$, as the last two rows of $W$ show. Write $\delta$ for the unit column at $e_z$. For any matrix $M$ commuting with the actions, $M\delta$ has the first of these phases under the quarter-turn. Its opposite entry is zero. The other four directions form one cycle. An eigenvalue fixes all four entries from any one of them, because the cycle acts by permutations and nonzero phases.
+
+The column space of possibilities for $M\delta$ therefore has dimension at most two. The columns $\delta$ and $P\delta$ both qualify and are independent, since $P\delta$ has a nonzero lateral entry. Subtract a linear combination of $\id$ and $P$ from $M$ to kill this column. Rotations carry the column to every direction, so the difference vanishes. For $M=C$, stationarity fixes the coefficient on the prepared plane to one, and unitarity gives a unit phase on its complement. Conversely every such turn has the required symmetries.
+\end{proof}
+
+This is a classification at a specified preparation. Changing the neighborhood, adding internal states or allowing a field-dependent turn changes the question.
+
+\nextpage
+\section{Where the pulse can return}\label{sec:square}
+
+For a normalized free point launch $W\psi$, count positions with no intermediate measurements. The row at $-d$ is perpendicular to the one at $d$. Thus $P_{-d,d}=0$. For a single incoming direction the reverse amplitude is zero and the straight amplitude is $(1+2z)/3$. Its squared length is
+\begin{equation}\label{eq:straight}
+ r(z)=\frac{5+4\operatorname{Re}z}{9}\ \ge\ \frac19 .
+\end{equation}
+Reversal would be essential to reach the origin in two moves. For spin up along $e_z$, the probability of reaching $2e_z$ is $r(z)/3$.
+
+\head{Four moves.} Any closed route of four nearest moves balances positive and negative steps on each axis. With no immediate reversal, it must go around a square. For a final direction $f$ it has the form $(d,-f,-d,f)$ with $d\perp f$. There are four choices for $d$. Individual contributions can vanish for a given spin.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small\sffamily]
+\foreach \u/\t in {0/{+x},3.55/{-x},7.1/{+y},10.65/{-y}}{
+ \begin{scope}[shift={(\u,0)}]
+  \draw[->,thick,lake] (.4,1.6)--(2.12,1.6);
+  \draw[->,thick] (2.12,1.6)--(2.12,0);
+  \draw[->,thick] (2.12,0)--(.4,0);
+  \draw[->,very thick,rose] (.4,0)--(.4,1.6);
+  \fill (.4,1.6) circle (.06);
+  \node[above] at (1.26,1.68) {$\t$};
+  \node[rotate=90] at (0,.8) {$+z$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+{\small\calc\ \textbf{Figure 4.} Four squares ending upward. Each drawing is flattened into its own plane with its first edge pointing right. The dot marks home.}
+
+Write $\sigma_d=\ssm d$. After the first flight all three changes of direction use the off-diagonal entries of $(1-z)P$. The four arrows ending at the same $f$ give
+\begin{align*}
+ \Psi_4(0,f)
+ &= (1-z)^3 W_f\Big(\sum_{d\perp f} E_{-d}E_{-f}E_d\Big)\psi\\
+ &= -\frac{(1-z)^3}{27}W_f\psi .
+\end{align*}
+Indeed, $\sigma_f\sigma_d=-\sigma_d\sigma_f$ for $d\perp f$, so
+$216 E_{-d}E_{-f}E_d=-2\sigma_f(\id+\sigma_d)$. The four $\sigma_d$ sum to zero and $W_f\sigma_f=W_f$. Sum squared lengths over the six distinct final directions. Since $W$ preserves length,
+\begin{equation}\label{eq:square}
+ \Pr(X_4=0)=\frac{|1-z|^6}{729}.
+\end{equation}
+This gives $64/729$ for $z=-1$ and $8/729$ for $z=i$ or $-i$. Neither of the two position readings so far distinguishes $z$ from $\bar z$.
+
+\nextpage
+\section{A third detector reads the direction of the turn}\label{sec:side}
+
+Where should we look if we want to tell the two quarter-turns apart? A straight route has no competitor. The returning squares all acquire a common factor. Try a site where two routes to the same slot take different numbers of corners.
+
+Keep the spin-up launch. Let $x$ denote one link right and $y$ one forward. Only three routes can reach $2e_x+e_y$ in three steps. Each begins with amplitude $1/\sqrt{6}$. The subsequent entries of the turn matrix are
+\[
+ a=\frac{1+2z}{3}, \qquad u=\frac{(1-z)(1+i)}{6},\qquad
+ v=\frac{(1-z)(1-i)}{6}.
+\]
+Here $a$ continues straight, $u$ changes from forward to right and $v$ from right to forward. For example $P_{x,y}=(1+i)/6$ by the first and third rows of $W$.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small\sffamily]
+\foreach \o/\route/\factor in {0/{xxy}/{av},5/{xyx}/{vu},10/{yxx}/{ua}}{
+ \begin{scope}[shift={(\o,0)}]
+ \draw[pale,thin] (0,0) grid[xstep=1.55,ystep=1.55] (3.1,1.55);
+ \fill (0,0) circle (.075);
+ \draw (3.1,1.55) circle (.12);
+ \node at (1.55,2.1){$\route$};
+ \node at (1.55,-.57){$\factor/\sqrt{6}$};
+ \end{scope}
+}
+\draw[->,very thick,dim] (0,0)--(1.55,0);
+\draw[->,very thick,dim] (1.55,0)--(3.1,0);
+\draw[->,very thick,dim] (3.1,0)--(3.1,1.43);
+\draw[->,very thick,lake] (5,0)--(6.55,0);
+\draw[->,very thick,lake] (6.55,0)--(6.55,1.55);
+\draw[->,very thick,lake] (6.55,1.55)--(7.98,1.55);
+\draw[->,very thick,lake] (10,0)--(10,1.55);
+\draw[->,very thick,lake] (10,1.55)--(11.55,1.55);
+\draw[->,very thick,lake] (11.55,1.55)--(12.98,1.55);
+\end{tikzpicture}
+\end{center}
+{\small\calc\ \textbf{Figure 5.} Seen from above, the two blue routes finish in the same rightward slot. The gray route ends in the forward slot. Colors here group routes within a single rule.}
+
+The two rightward amplitudes add to $u(v+a)/\sqrt{6}$. The probability at the site, summed over final directions, is therefore
+\begin{align*}
+ \Pr(X_3=2e_x+e_y)&=\frac{|u(a+v)|^2+|av|^2}{6}\\
+ &=\frac{(1-c)(10+8c-3s)}{486},\qquad
+ c=\operatorname{Re}z,\quad s=\operatorname{Im}z .
+\end{align*}
+To expand, use $|u|^2=|v|^2=(1-c)/9$ and
+$2\operatorname{Re}(\bar a v)=(c-1-3s)/9$.
+
+\calc\ The two quarter-turns give $7/486$ for $i$ and $13/486$ for $-i$. The straight detector on step two determines $c$. The side reading gives $s$ unless $c=1$, in which case $z=1$ already. Two exact position probabilities determine the turn without light. We can then test a proposed light response independently.
+
+\head{How small a difference?} For opposite angles $\pm\theta$ the gap here is $(1-\cos\theta)|\sin\theta|/81$. Near zero this is about $|\theta|^3/162$ in radians. Halving a small angle leaves about one eighth of the gap.
+
+\nextpage
+\section{Giving the charge a light field}\label{sec:light}
+
+\inputtag\ Retain a finite list of light modes. Mode $k$ has momentum $q_k$, real polarization $\varepsilon_k$, frequency $\omega_k$ and real coupling $\gamma_k$. Use units with $\hbar=1$. A mode describes one possible light wave. Its occupation $n_k$ counts photons in that wave. Retain a finite set of distinct occupation vectors $n$. A transition is included only if both ends are retained.
+
+Fix total momentum $K$. For each occupation vector use six travelling amplitudes, with charge momentum $p_n$ and light energy $\Omega_n$ given by
+\[
+ p_n=K-\sum_k n_kq_k,\qquad \Omega_n=\sum_k n_k\omega_k.
+\]
+Repeat $W,P,Q,C_z$ on every occupation. Put $V(a)=\diag_d(d\cdot a)$. For a response $J(q,\varepsilon)$ diagonal in the six directions, form the Hermitian rate matrix $A(K)$ by
+\begin{align}
+ A_{n,n}&=V(p_n)+\Omega_n\id,\nonumber\\
+ A_{n+e_k,n}&=\sqrt{n_k+1}\,\gamma_k J(q_k,\varepsilon_k),\qquad
+ A_{n,n+e_k}=A_{n+e_k,n}\dg .\label{eq:rate}
+\end{align}
+Here $e_k$ increases the occupation of mode $k$ by one. All other entries are zero. The factor $\sqrt{n_k+1}$ belongs to the chosen photon model. We omit a common scalar energy which would multiply the state by an overall phase.
+
+\head{One clock.} The step and its proposed long-wave rate are
+\begin{equation}\label{eq:joint}
+ U_h=e^{-ihA(K)}C_z,\qquad G=W\dg A(K)W .
+\end{equation}
+The exponential evolves charge, light and their coupling for the same duration $h$. Taking the adjoint entry for absorption makes that evolution unitary. An emission adds $q_k$ to the light and subtracts it from the charge. No entry joins different totals, so on a direct sum of sectors the probability in each sector is preserved, even for a coherent input.
+
+\head{Where locality enters.} Use the same occupations at each $K$. The difference $A(K)-A(0)$ is $V(K)$ repeated on every occupation. Since all entries preserve direction, this difference commutes with $A(0)$. Hence
+\[
+ U_h(K)_{n d,r f}=e^{-ihd\cdot K}\, U_h(0)_{n d,r f}.
+\]
+The rightmost operation mixes states at a site. The phase is exactly translation by $hd$ in the position conjugate to $K$. This proves locality in that position with relative light modes. It does not construct a separate electromagnetic field evolving locally at every site.
+
+\nextpage
+\section{Why the speed misses the turn}\label{sec:clock}
+
+Pairing opposite rows in \eqref{eq:effects} gives two identities,
+\begin{equation}\label{eq:speed}
+ W\dg V(a)W=\frac{\ssm a}{3},\qquad
+ W\dg V(a)^2W=\frac{|a|^2}{3}\id .
+\end{equation}
+In particular the free compressed rate has eigenvalues $\pm |p|/3$. Their gradients at $p\ne0$ have length $1/3$. This is the group speed, the speed of a narrow wave packet on one limiting branch. It is expressed in units of one link per tick. To justify using this rate over many steps, we must account for all the other amplitudes.
+
+\begin{proposition}\label{prop:clock}
+Fix the finite data, a momentum sector and a unit phase $z\ne1$. At fixed $t\ge0$ let $h=t/N$. In operator norm on prepared inputs,
+\begin{equation}\label{eq:limit}
+ (e^{-ihA}C_z)^N W\ \longrightarrow\ W e^{-itG}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $X=QAW/(1-z)$ and $B_h=W-ihX$. Then
+$AW+C_zX=X+WG$. Taylor expansion of the two finite matrix exponentials gives
+\[
+ U_h B_h-B_h e^{-ihG}=O(h^2).
+\]
+Insert $B_h$ in place of $W$, compare the two products one factor at a time and use unitarity on both sides. The norm of their difference with $W$ restored is at most $2h\norm X+N\,O(h^2)$, which tends to zero.
+\end{proof}
+
+No observer projected away the other four amplitudes between steps. The cancellation is a finite-dimensional example of the averaging produced by repeated unitary kicks \cite{flp}. If $z=1$ the full product is exactly $e^{-itA}$. The estimate is for fixed $z\ne1$, fixed finite tables and fixed momenta. It need not be uniform as $z$ approaches one or the momenta or number of modes increase.
+
+\head{A stronger demand can choose the turn.} For a unit spin input $v$ on a single occupation, 
+\begin{equation}\label{eq:missing}
+ QU_h^2Wv=-ih(1+z)QAWv+O(h^2),\qquad
+ \norm{QAWv}^2\ge\frac{2|p_n|^2}{9}.
+\end{equation}
+The expansion follows by multiplication. On the original occupation the squared length is the second quantity in \eqref{eq:speed} minus the square of the first. The light energy drops out and other occupations add nonnegative terms. For $p_n\ne0$ only $z=-1$ removes the order-$h^2$ probability outside the prepared spin space after two steps. This extra condition concerns a spin readout. The home detector is empty on step two for every free point launch.
+
+\nextpage
+\section{What determines the light response?}\label{sec:current}
+
+Conservation tells us where the charge goes in momentum space. To obtain an emission probability we need a matrix entry as well. We can separate the two requirements precisely.
+
+\inputtag\ Suppose $J$ preserves the travelling direction, transforms with the apparatus under proper cube rotations, is real-linear in $\varepsilon$ and real-affine in $q$, and has no other arguments. Impose, for all real vectors, the two tests
+\begin{equation}\label{eq:long}
+ J(-q,\varepsilon)=J(q,\varepsilon)\dg,\qquad
+ J(q,q)=V(p)-V(p-q)=V(q).
+\end{equation}
+The first compares opposite waves. It is extra to taking absorption adjoint to emission. The second extends the test to a field pointing along the wave vector. An ordinary transverse polarization alone would not supply this test.
+
+\begin{proposition}
+Exactly the following responses satisfy these conditions, with $b$ an arbitrary real constant,
+\begin{equation}\label{eq:curl}
+ J_b(q,\varepsilon)=V(\varepsilon)+ibV(q\times\varepsilon).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write the affine form as $L(\varepsilon)+B(q,\varepsilon)$ with $B$ real-bilinear. Use $q$ and $-q$ in the longitudinal test to obtain $L(q)=V(q)$ and $B(q,q)=0$. Expanding at a sum shows that $B$ is alternating. At the $+z$ entry a half-turn about the $z$ axis changes the signs of the $xz$ and $yz$ terms while fixing the entry. Their coefficients vanish. Only the signed $xy$ area remains. Reversal makes its coefficient imaginary. Rotations carry this formula to each other direction, with the same real $b$. Direct substitution proves the converse.
+\end{proof}
+
+\head{What a point sample adds.} If there is no wave-vector dependence, $b=0$. A more physical sufficient condition is to couple a field sample on each leg of a short path to that leg's displacement. Let the path have total length $\ell=\sum_j\norm{\Delta x_j}_1$, net displacement $hd$ and samples at offsets $x_j$ along it from the start. Factor out the initial phase. For leg displacements $\Delta x_j$,
+\[
+ \left|\frac1h\sum_j e^{-iq\cdot x_j}\varepsilon\cdot\Delta x_j-d\cdot\varepsilon\right|
+ \le \norm q_\infty\,\norm\varepsilon_\infty\,\frac{\ell^2}{h}.
+\]
+Here $\norm a_1$ adds the absolute values of the coordinates and $\norm a_\infty$ takes their maximum. Use $|e^{-iu}-1|\le |u|$, $\norm{x_j}_1\le\ell$ and $|q\cdot x_j|\le\norm q_\infty\norm{x_j}_1$. Thus a bounded $\ell/h$ gives the point response in the limit at fixed $q,\varepsilon$. The sampling rule is an additional physical premise.
+
+\nextpage
+\section{Two tests with a photon}\label{sec:counts}
+
+Retain an allowed emission with $q=\kappa e_z$, $\varepsilon=e_x$, $\kappa\gamma\ne0$, and final occupation $m\ge1$ in that mode. Start on the corresponding initial occupation. Count only the specified final occupation, recoil and spin. A spin test projects coherently onto $W$ applied to the target spin. It combines directions before squaring. All other outcomes count as misses.
+
+\head{Test the coupling.} First take the limit in Proposition~\ref{prop:clock}. By \eqref{eq:speed} the emission block of $G$ is $\sqrt m\,\gamma(\sigma_x+ib\kappa\sigma_y)/3$. For spins along $z$, the two flip probabilities divided by $t^2$ tend, as $t\downarrow0$, to
+\begin{equation}\label{eq:flip}
+ \frac{m\gamma^2}{9}(1-b\kappa)^2\quad
+   (\uparrow\ \text{to}\ \downarrow),\qquad
+ \frac{m\gamma^2}{9}(1+b\kappa)^2\quad
+   (\downarrow\ \text{to}\ \uparrow).
+\end{equation}
+These are the squared off-diagonal entries. Their ordered difference determines $b$ given the calibrated mode data. At $b\kappa=1$ the first leading term vanishes.
+
+\head{Test the turn.} Now fix $b=0$ exactly and initial charge momentum $\kappa e_x$. Use exactly two ticks of length $h$. Write $p_s(h,z)$ for the joint probability with initial and final spin $\chi_s=(1,is)^T/\sqrt2$, $s=\pm1$, along $\pm y$. Then
+\begin{equation}\label{eq:counts}
+ \lim_{h\downarrow0}\frac{81p_s(h,z)}{m\gamma^2\kappa^2 h^4}
+ =82+62\operatorname{Re}z-24s\operatorname{Im}z .
+\end{equation}
+
+To see this, put $X=V(e_x)$ and $Z=V(e_z)$ for this calculation. The first-order spin matrix element vanishes since $\chi_s\dg\sigma_x\chi_s=0$. At second order the negative of the amplitude coefficient is the indicated entry of
+\[
+ W\dg(A^2+AC_zA)W
+ =(1+z)W\dg A^2W+(1-z)G^2 .
+\]
+Two applications of $A$ can produce the specified change only by one emission and one diagonal term, in either order. Light energies multiply the vanishing first-order matrix element. Divide by $\sqrt m\,\gamma\kappa$. The first matrix gives $2/3$ from $(X-Z)X+X^2=2X^2$. The second gives $(2-is)/9$ from $((\sigma_x-\sigma_z)\sigma_x+\id)/9$. Thus the scaled square is
+\[
+ |6(1+z)+(2-is)(1-z)|^2,
+\]
+which expands to \eqref{eq:counts}. This calculation gives Table 1. The sum and difference of the two limits recover both coordinates of $z$.
+
+\head{One tick size suffices in principle.} The first turn fixes the launch. The two-step amplitude is therefore affine in $z$ at every $h$. Its squared length on the unit circle is affine in $\operatorname{Re}z,\operatorname{Im}z$. Evaluate at $1,-1,i$ to recover the coefficients of each scaled reading. By \eqref{eq:counts} their two slope rows tend to $(62,-24)$ and $(62,24)$. The limiting determinant is nonzero, so the same pair of settings separates all phases for every sufficiently small positive $h$ at fixed data.
+
+\head{Precision of the premise.} The sampling bound in Section~\ref{sec:current} allows a response error of order $h$. Acting for time $h$, this can change the amplitude at order $h^2$, exactly the order used here. A limiting point response alone is insufficient for Table 1.
+
+\nextpage
+\section{Can a detector find the axes?}\label{sec:rotation}
+
+\head{Fixed resolution.} Turn the source momentum, spin, light wave vectors, polarizations and detector together. Preserve frequencies, strengths and occupation labels. Under a proper cube rotation, $T_R$ carries $V(a)$ to $V(Ra)$ and likewise carries \eqref{eq:curl} to the rotated response, since a proper rotation preserves cross products. It commutes with $C_z$. The whole experiment therefore has exactly the same amplitudes in the transported bases after any number of ticks.
+
+\head{The limit.} In $G$ every occurrence of $V(a)$ in the diagonal and emission blocks becomes $(\ssm a)/3$. The spin action $S_R$ carries this to $(\sigma\cdot Ra)/3$ for \emph{every} proper rotation. Transport both the input and detector by $S_R$ on each occupation. It follows from \eqref{eq:limit} that all the resulting limiting amplitudes agree. This argument compares whole experiments. Rotating only a spin relative to a fixed light beam changes the experiment.
+
+\head{An axis test at short ticks.} Assume continuously adjustable total momenta. For a unit vector $n$, take $K=jn$ in fixed momentum units, $j=0,1,2,3,4$. Use the same definite occupation and spin up along $n$ at both ends. Let $f_j$ be the probability of this outcome after one tick. Then
+\begin{equation}\label{eq:screen}
+ \lim_{h\downarrow0}
+ \frac{f_4-4f_3+6f_2-4f_1+f_0}{h^4}
+ =\frac{6-2\sum_{\alpha=x,y,z}n_\alpha^4}{9}.
+\end{equation}
+
+Indeed the amplitude is a sum $\sum_d a_d(h)e^{-ihj\,d\cdot n}$. By locality the coefficients are independent of $j$. They tend to $w_d=(1+d\cdot n)/6$ by \eqref{eq:effects}. Squaring pairs $d$ and $e$. The five readings multiply each pair by
+$(e^{-ih(d-e)\cdot n}-1)^4$. Dividing by $h^4$ leaves the fourth moment of the difference of two independent draws of $Y=d\cdot n$ with weights $w_d$. This is an algebraic device for evaluating the coherent sum.
+
+Put $S=\sum_\alpha n_\alpha^4$. The first four moments are $1/3,1/3,S/3,S/3$. The moment of the difference is $2S/3-8S/9+6/9$, proving \eqref{eq:screen}. The result is smallest at the six axes, since $S\le1$ with equality only there. For an axis, a face diagonal and a body diagonal the values are $4/9$, $5/9$ and $16/27$.
+
+Every proper rotation outside the cube group takes some axis off this set. The corresponding limiting scaled differences disagree, so at least one finite reading differs for each sufficiently small positive tick. Exact cubic symmetry and rotational covariance of the smooth limit can coexist.
+
+For the identity turn $z=1$, the same test applies with $h$ replaced by a short total time $t$, even if we split that time into many ticks. This is one reason the exception in Proposition~\ref{prop:clock} matters. A finite box with only a discrete set of momenta may not admit these five settings.
+
+\nextpage
+\section{Would a return hold a body together?}
+
+A detector can see a return even while a second detector far away can still see the outward pulse. Suppose a free pulse starts at one site. Choose any direction $d$ populated on the first step. After $N$ equal positive steps, only a completely straight route can reach $Nd$. Every other route falls short when projected onto $d$. The outermost probability is therefore
+\begin{equation}\label{eq:edge}
+ \Pr(X_N=Nd)=\Pr(X_1=d)\,r(z)^{N-1}>0 .
+\end{equation}
+Here \eqref{eq:straight} gives a positive straight fraction at every turn. No interference can cancel a unique route. There is no fixed ball containing the entire pulse for all time.
+
+For rule \lawA\ each additional step divides that outer weight by nine. A positive tail this small says little about how much probability stays near home. The argument leaves open a localized component, bounds on the mean square distance and whether a fixed ball can contain all but an arbitrarily small prescribed fraction for all time.
+
+\head{A separate physical test.} Suppose we want to interpret a set of flights as the constituents of one massive body. Here is a condition that such an interpretation would have to meet if the flights carry conserved energy and momentum. It requires additional physical data beyond the amplitudes in this paper.
+
+\inputtag\ Assign to each directed edge $e$ of a finite network a four-momentum $F_e=(E_e,p_e)$ and spacetime endpoints $x_e,y_e$. Use the product $F\cdot x=Et-p\cdot r$ for $x=(t,r)$, in units where light speed is one. At internal events require total incoming four-momentum to equal total outgoing four-momentum. The total through the entrance and exit is the same $F$, with $F\cdot F=M^2>0$ and positive energy.
+
+\boundtag\ Expand the following sum. All internal endpoint terms cancel by conservation. With entrance positions measured from $0$ and exit positions from $TF$, it gives
+\begin{equation}\label{eq:balance}
+ \sum_e F_e\cdot(y_e-x_e)=TM^2+
+ \sum_{\rm exit}F_e\cdot(y_e-TF)-\sum_{\rm entrance}F_e\cdot x_e .
+\end{equation}
+In the center frame the reference time elapsed is $TM$. Follow a body of fixed mass $M>0$ for longer and longer times. If the combined endpoint correction stays bounded, the right side grows without bound as $T$ grows.
+
+On a lightlike flight parallel to its own four-momentum the product on the left is zero. A turn at a single event also contributes zero. Such edges alone cannot realize the stated endpoints for arbitrarily long times. A binding model must explain what supplies the missing contribution or which premise changes. Conservation of total momentum in \eqref{eq:rate} by itself gives no such network.
+
+\nextpage
+\section{What could choose a rule?}
+
+The same first step can belong to different laws of motion. The missing information is how a site treats arrivals outside the patterns a source can prepare. There is a whole circle of choices even after requiring reversibility, exact cube symmetry and a stationary launch. Every fixed choice except the identity gives the same smooth spin and light evolution for the same finite input data.
+
+The proposed measurements separate three questions.
+
+\begin{itemize}
+\item \textbf{Which turn?} The straight and side detectors determine the phase. The fourth step tests the predicted return. With the exact point response, the spin and photon readings give another way to recover the same phase.
+\item \textbf{Which response?} Two opposite spin flips determine the remaining response coefficient under the assumptions in Section~\ref{sec:current}. Measuring a limiting speed alone supplies neither that coefficient nor an absolute coupling strength.
+\item \textbf{Which scale?} Looking for the axes requires resolving small corrections to probabilities. A shrinking tick suppresses their signal. A macroscopic speed need not expose what happens in a single encounter.
+\end{itemize}
+
+To apply these tests to a physical charge one would have to identify the grid, the tick, the spin preparation, the available light modes and their strengths, and a detector that implements the specified coherent comparison. We have no observation here selecting those identifications. What the calculation supplies is a way to ask nature a more discriminating question than how fast the charge travels.
+
+\head{Reproducing the numbers.} The \href{https://recognitionphysics.org/papers/the-second-step/}{interactive experiment} lets a reader change the phase and move the detector. The \href{https://github.com/jonwashburn/computations/tree/2026-12-second-step-v1.0/papers/2026-12-second-step}{calculation package} enumerates the paths and evaluates the light and rotation examples. These are model calculations, with no measured data. The proofs and their physical assumptions are stated above.
+
+{\small\ttfamily github.com/jonwashburn/computations\\
+papers/2026-12-second-step \quad tag 2026-12-second-step-v1.0\par}
+
+{\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{exchange} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Version 1.0, Zenodo (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{bb} I. Białynicki-Birula. Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata. \emph{Phys. Rev. D} \textbf{49}, 6920 (1994). \doi{10.1103/PhysRevD.49.6920}.
+\bibitem{dep} G. M. D'Ariano, M. Erba and P. Perinotti. Isotropic quantum walks on lattices and the Weyl equation. \emph{Phys. Rev. A} \textbf{96}, 062101 (2017). \doi{10.1103/PhysRevA.96.062101}.
+\bibitem{flp} P. Facchi, D. A. Lidar and S. Pascazio. Unification of dynamical decoupling and the quantum Zeno effect. \emph{Phys. Rev. A} \textbf{69}, 032314 (2004). \doi{10.1103/PhysRevA.69.032314}.
+\end{thebibliography}}
+\end{document}
