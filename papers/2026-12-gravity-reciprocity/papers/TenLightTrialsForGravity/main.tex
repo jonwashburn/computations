@@ -1,0 +1,382 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \setlength{\emergencystretch}{1.5em}
+\fi
+\title{Ten Light Trials for the Linearized Einstein Equation}
+\author{Jonathan Washburn}
+\hypersetup{pdftitle={Ten Light Trials for the Linearized Einstein Equation},pdfauthor={Jonathan Washburn},pdfsubject={A test for an independent vacuum clock},pdfkeywords={Exchange Physics, field response, Einstein equation, spinors, characteristic cone}}
+\RecognitionRunningHeads{Ten Light Trials for Gravity}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifinstituteformat\renewcommand{\Box}{\mathord{\mdlgwhtsquare}}\else\renewcommand{\Box}{\square}\fi
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Ten Light Trials for the\\Linearized Einstein Equation}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\newcommand{\Ein}{\mathcal E}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Area}{\mathcal A}
+\begin{abstract}
+We derive the principal symbol of the linearized Einstein equation up to a real multiple (including sign) from ten assumed equal nonzero values of the field operator evaluated on prescribed off-shell light variations. Nine leave an alternative. Each test uses three light amplitudes with identical pair comparisons across preparations. We assume one symmetric field, a quadratic principal symbol, coordinate freedom and a conserved output. A coherent three-contact exchange together with three control measurements realizes the squared magnitude of the product of the pair comparisons as one probability ratio, though the controls alone already determine it when the gain is known. We also show in principle how to reconstruct the operator coefficients from three nonsingular tidal responses to a calibrated oscillating pressure source. A field with an extra clock preserves every sign and the reference calibration while shifting the wave speed; multimessenger speed bounds tightly constrain such a shift in nature, while excluding it structurally from internal exchange data remains open.
+\end{abstract}
+
+\section{Two preparations}
+Compare the following pairs of light amplitudes. In each case make a third amplitude by addition, $r=p+q$.
+\[
+ \begin{array}{c|ccc}
+  &p&q&r\\ \hline
+ \mathrm A&(1,0)&(0,1)&(1,1)\\
+ \mathrm B&(1,i)&(0,1)&(1,1+i)
+ \end{array}
+\]
+The complex area $[p,q]=p_1 q_2-p_2 q_1$ is one in both cases. The areas $[q,r]$ and $[r,p]$ are both $-1$. A clock at rest in the displayed frame could distinguish the two preparations immediately. It assigns to $p$ an energy proportional to $|p_1|^2+|p_2|^2$, which doubles. Does the vacuum make that distinction?
+\newpage
+\section{What is available inside the comparison?}
+The two columns can be used as inputs to further comparisons. Suppose the allowed preparations use arbitrary complex linear combinations, and their output is the oriented complex area of any two such combinations. All outcomes are given by
+\begin{equation}\label{area}
+ \Area_{p,q}(a,b,c,d)=[ap+bq,cp+dq]=(ad-bc)[p,q].
+\end{equation}
+This includes adaptive experiments made solely of these steps. The same past outcomes select the same coefficients at the next step. Induction gives the same entire transcript for any two inputs with the same determinant. In particular, preparations A and B agree throughout.
+
+A light vector $K(p)$ is read from the positive Hermitian matrix
+\[
+ pp^\dagger=\begin{pmatrix}
+ K^0+K^z&K^x-iK^y\\ K^x+iK^y&K^0-K^z
+ \end{pmatrix}.
+\]
+Use $\eta=\diag(1,-1,-1,-1)$ to pair vectors. Taking the determinant of $pp^\dagger$, then of $pp^\dagger+qq^\dagger$, gives
+\begin{equation}\label{light}
+ K(p)^2=0,\qquad K(p)\cdot K(q)=\tfrac12 |[p,q]|^2 .
+\end{equation}
+The data specify relative light products. The Hermitian pairing $p^\dagger q$ evaluated in a specified frame would be additional information.
+
+\textbf{[Assumed] Scope of the physical proposal.} We will ask whether a particular response of the gravitational field factors through $\Area_{p,q}$. This asks for more than an identity between areas. On full-rank pairs, equal nonzero determinants mean that a common transformation in $\mathrm{SL}(2,\mathbb C)$ relates the pairs. The proposal therefore requires invariance of this response under a common change of spin frame on those preparations. It does not follow from the determinant identity. Ten equalities of readings, specified below, suffice in place of the full invariance assumption.
+
+The motivation comes from Exchange Physics \cite{ep}. Its basic two-sided operation is a complex matrix. Preservation of the oriented area is precisely the determinant-one condition in two dimensions. We first ask which part of a gravitational response can be constructed from that area alone. Then we give a competing construction using an outside reference.
+\newpage
+
+\section{Where two light paths separate}
+Write $K=K(p)$, $U=K(q)$ and $V=K(r)$, with $r$ independent for now. A null direction $K$ supplies a phase reading $K\cdot X$ at an endpoint $X$. This is a reading of a wavefront. A null trajectory has no elapsed proper time to use as a clock.
+
+Choose two endpoints so that their readings agree,
+\[
+ A=(K\cdot V)\,U,\qquad B=(K\cdot U)\,V,\qquad
+ K\cdot A=K\cdot B .
+\]
+The construction also makes sense for arbitrary $U,V$. It avoids dividing by zero when one path is parallel to $K$. The gap $g=A-B$ has
+\begin{equation}\label{gap}
+ g^2=(K\cdot V)^2 U^2+(K\cdot U)^2 V^2
+      -2(K\cdot U)(K\cdot V)(U\cdot V).
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.05]
+\draw[gray!70,thin] (-4,2.2)--(3.7,2.2);
+\draw[gray!70,thin] (-4,1.1)--(3.7,1.1);
+\draw[gray!70,thin] (-4,0)--(3.7,0);
+\draw[->,line width=1.1pt] (0,0)--(-2.3,2.2) node[pos=.5,below left]{$U$};
+\draw[->,line width=1.1pt] (0,0)--(1.5,2.2) node[pos=.54,below right]{$V$};
+\draw[<->,line width=.8pt] (-2.23,2.2)--(1.43,2.2) node[midway,above]{$g$};
+\node[above left] at (-2.3,2.2){$A$};
+\node[above right] at (1.5,2.2){$B$};
+\fill (0,0) circle (1.5pt) node[below]{$0$};
+\node[anchor=west] at (3.72,2.2) {$K\cdot X=\alpha$};
+\node[anchor=west] at (3.72,1.1) {$K\cdot X=\alpha/2$};
+\node[anchor=west] at (3.72,0) {$K\cdot X=0$};
+\end{tikzpicture}
+\captionof{figure}{A schematic of equal phase readings. The vertical coordinate is $K\cdot X$. The horizontal coordinate distinguishes the paths. Their separation is computed with the spacetime metric.}
+\end{center}
+For three light vectors the first two terms of \eqref{gap} vanish. Use \eqref{light} three times and define the complex product $\tau$ around the triangle,
+\begin{equation}\label{return}
+ \tau=[p,q][q,r][r,p],\qquad g^2=-|\tau|^2/4 .
+\end{equation}
+All three factors matter. When two directions coincide the gap can be null even if the endpoints are distinct. Multiplying both endpoints by the same number rescales $g^2$ by its square. Equation \eqref{gap} uses the particular normalization displayed above.
+\newpage
+\section{A return built from pairs}
+The area detector can itself be characterized. A complex bilinear reading
+\[
+ L(u,v)=a u_1v_1+b u_1v_2+c u_2v_1+d u_2v_2
+\]
+that vanishes on $u=v$ has $a=d=0$ by the coordinate vectors and $c=-b$ by their sum. Thus $L(u,v)=b[u,v]$. The gain $b$ is free. Define the rank-one linear map $N_u(v)=[u,v]u$. Three such maps give
+\[
+ N_p N_q N_r(p)=\tau p .
+\]
+Each $N$ loses information. There is a way to make the same comparison in which every step is invertible.
+
+Let $x,y$ be the two complex entries to be compared, and $w,z$ two auxiliary entries with \emph{arbitrary} initial values. Each step is a shear $S(a)$ on a specified pair,
+\[
+ S(a)=\begin{pmatrix}1&a\\0&1\end{pmatrix},\qquad
+ S(-a)S(a)=I,\qquad
+ J_{\rm pair}(S(a))=\tfrac12\tr(S(a)^\dagger S(a))-1=\tfrac12|a|^2 .
+\]
+The price is the mean squared gain over two orthogonal unit inputs minus one \cite{ep}. Put $a=[r,p]$, $b=[q,r]$, $c=[p,q]$. Perform the four assignments from left to right,
+\[
+ w\gets w+ay,\quad z\gets z+bw,\quad w\gets w-ay,\quad z\gets z-bw .
+\]
+This restores $w$ and adds $ba y$ to $z$. Call that sequence $D$. Now do
+\[
+ D,\quad x\gets x+cz,\quad D^{-1},\quad x\gets x-cz .
+\]
+The final result is exactly
+\begin{equation}\label{comm}
+ (x,y,w,z)\longmapsto(x+\tau y,y,w,z).
+\end{equation}
+Both auxiliary entries return. With three different bilinear detectors the effective amplitude acquires the product of their three gains.
+
+The price of the final two-entry comparison is $|\tau|^2/2=-2g^2$. The sum of step prices would be a different quantity. Also, \eqref{comm} is generally nonunitary. The input $(0,1)$ gains $|\tau|^2$ in squared norm. No norm-preserving evolution could give that output and return the other entries unchanged for $\tau\ne0$.
+\newpage
+
+\section{A reading with three unitary contacts}
+One can measure the same number by using populations. For complex $a$ use the exchange turn \cite{opt}
+\[
+ R(a)=\frac{1}{\sqrt{1+|a|^2}}\begin{pmatrix}1&-\bar a\\a&1\end{pmatrix},
+ \qquad R(a)^\dagger R(a)=I.
+\]
+Start in entry one and apply $R(a),R(b),R(c)$ with no intermediate record. Let $P$ be the probability in entry two at the end. In separate experiments measure the probability of remaining in entry one for each turn alone. Their product $P_0$ is positive. Direct multiplication gives
+\begin{equation}\label{unit}
+ P_0=\frac{1}{(1+|a|^2)(1+|b|^2)(1+|c|^2)},\qquad
+ \frac{P}{P_0}=|a+b+c-c\bar b a|^2 .
+\end{equation}
+The first three amplitudes each switch entries once. The last switches at all three encounters. If $a+b+c=0$, then $P/P_0=|abc|^2$ exactly.
+
+Take $r=p+q$, $\omega=(-1+i\sqrt3)/2$ and a fixed gain $\beta\ne0$. Choose
+\[
+ a=\beta[p,q],\qquad b=-\omega\beta[q,r],\qquad c=-\bar\omega\beta[r,p].
+\]
+The three numbers are $a,\omega a,\bar\omega a$. They cancel. Thus
+\begin{equation}\label{counts}
+ \boxed{\displaystyle \frac{P}{P_0}=|\beta|^6|\tau|^2,\qquad
+ P=\left(\frac{|\beta[p,q]|^2}{1+|\beta[p,q]|^2}\right)^3 .}
+\end{equation}
+For the two preparations on the first page and $\beta=1$, each single-turn stay probability is $1/2$. Both $P$ and $P_0$ are $1/8$. The reported comparison price is $P/(2P_0)=1/2$, although each unitary turn has zero individual price.
+
+Cubing a probability by interference is familiar from fixed-point search \cite{grover}. Here each gain comes from a pair of incident columns. The complex output phase need not be that of $\tau$. This construction realizes $|\beta|^6|\tau|^2$ directly as a single probability ratio $P/P_0$; note that the three single-turn control stay probabilities $P_a=1/(1+|a|^2)$ alone already determine $|abc|^2=\prod (P_j^{-1}-1)$ (and for $r=p+q$ a single control suffices when $|\beta|$ is known), so the coherent run supplies no information absent from the controls.
+
+The relation $r=p+q$ requires a phase-coherent preparation. Adjusting the phase of just $p$ leaves $K(p)$ unchanged but generally changes $K(r)$. Adding spinors is a preparation rule. Adding the four-momenta of two incident photons would usually give a timelike vector.
+\newpage
+\section{Which field variation has this price?}
+Consider a real symmetric field variation $h$ in four dimensions. Write $B(k;h,s)$ for its leading two-derivative equation paired with a second symmetric tensor $s$. Use $\partial\mapsto k$ and no factor of $i$. The expression is homogeneous quadratic in the gradient covector $k$ and bilinear in $(h,s)$. Below we lower a vector with $\eta$ whenever a covector is needed, and write $UU=U\otimes U$.
+
+\textbf{[Assumed] Two identities.} Pure coordinate variations drop out of the first argument and the output is conserved. With $H(k,u,v)=B(k;uu,vv)$ these identities read
+\[
+ H(k,u+k,v)=H(k,u,v)=H(k,u,v+k).
+\]
+They imply the form derived in \cite{nine} (consistent with the general gauge-invariant two-derivative classification of Fierz--Pauli and Lorentz-violating linearized gravity \cite{fp,km16,km18}) from which we will infer the equation using a minimal finite set of field trials in place of continuous Lorentz invariance or wave speeds,
+\begin{equation}\label{normal}
+ H(k,u,v)=n^{\mathsf T} C n,\qquad n^a=\epsilon^{abcd}k_bu_cv_d,\quad \epsilon^{0123}=1,
+\end{equation}
+where $C$ is an arbitrary real symmetric four-by-four matrix. Briefly, the parallelogram identity at $k+u$ and $k-u$ exchanges the first two slots. The other shift exchanges the first and third. Adding one column to any other then preserves $H$, and changes of basis multiply it by the squared determinant. Thus it depends on the signed minors $n$. Any two three-planes in four dimensions share two independent columns, so the dependence is quadratic on every two-plane.
+
+Choose $k$ from $K=K(p)$ and let $h=UU-VV$ with $U=K(q)$ and $V=K(r)$. The trial is
+\begin{equation}\label{trial}
+ \mathcal D(p,q,r)=B(k;h,h)=-2n^{\mathsf T} C n .
+\end{equation}
+The repeated-column terms vanish and the two cross terms agree. The trial is a coefficient of the equation acting on a prescribed field. A freely propagating polarization would instead satisfy $B(k;h,s)=0$ for every $s$. The trial uses neither that requirement nor the inverse response to a prescribed stress.
+
+For $C=\eta$ write the resulting pairing as $\Ein$. Its value on dyads is minus the Gram determinant of $K,U,V$. Since $K^2=0$, this is exactly $g^2$ in \eqref{gap}, even for non-null $U,V$. For the three light vectors,
+\begin{equation}\label{match}
+ \Ein(k;h,h)=-2g^2=J_{\rm pair}(S(\tau))=\tfrac12|\tau|^2.
+\end{equation}
+\newpage
+
+\section{Ten equal trials select the equation}
+The converse to \eqref{match} takes only a finite number of comparisons. Let $t,x,y$ be real numbers, $z=x+iy$, and use
+\[
+ p=(1,z),\qquad q=(it,1+itz),\qquad r=p+q.
+\]
+Here $[p,q]=1$ and $\tau=1$. By \eqref{area} these preparations have the same entire table of determinant readings, and by \eqref{counts} the same ratio of unitary counts. The signed minors in \eqref{normal} give
+\[
+ 2n=\big(-t+y-t|z|^2,\ -2tx,\ 1-2ty,\ -t-y+t|z|^2\big).
+\]
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrrr@{\qquad}l@{}}
+\toprule
+$t$&$x$&$y$&$2n^0$&$2n^x$&$2n^y$&$2n^z$&Entries determined\\
+\midrule
+0&0&0&0&0&1&0&$yy$\\
+0&0&1&1&0&1&$-1$&\\
+0&0&$-1$&$-1$&0&1&1&\\
+1&0&0&$-1$&0&1&$-1$&\\
+$-1$&0&0&1&0&1&1&$0y,yz,0z$\\
+1&0&$-1$&$-3$&0&3&1&$00,zz$\\
+1&1&0&$-2$&$-2$&1&0&\\
+1&$-1$&0&$-2$&2&1&0&$xx$\\
+$-1$&1&0&2&2&1&0&$0x,xy$\\
+1&1&$-1$&$-4$&$-2$&3&2&$xz$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The right column shows what can be inferred cumulatively if every trial has the same value $d$. The first two rows are preparations A and B.}
+\end{center}
+
+\begin{theorem}\label{main}
+Let $B(k;h,s)$ be a real, bilinear, constant-coefficient quadratic principal symbol on symmetric two-tensors in four dimensions obeying both Ward identities of Section~6. If $\mathcal D=d$ on these ten preparations, then $B=2d\,\Ein$ on all covectors and all symmetric tensors.
+\end{theorem}
+\begin{proof}
+Set $W=C-2d\eta$. Each $m=2n$ in the table has $m^{\mathsf T}\eta m=-1$. Thus $m^{\mathsf T}Wm=0$. Row one gives $W_{yy}=0$. Taking sums and differences of rows two through five gives $W_{00}+W_{zz}=0$ and $W_{0y}=W_{yz}=W_{0z}=0$. Row six adds $9W_{00}+W_{zz}=0$. The sum of rows seven and eight eliminates $W_{0x},W_{xy}$ and fixes $W_{xx}=0$. Their difference and row nine force both mixed entries to vanish. Row ten gives $W_{xz}=0$. The dyads span the tensor space, completing the proof.
+\end{proof}
+A zero reading gives a zero operator. For a wave law we require $d\ne0$. Even nine prescribed absolute readings matching $\Ein$ leave a nonzero perturbation of the ten coefficients in their common kernel. That perturbation cannot be proportional to $\eta$ if one reading is nonzero.
+\newpage
+\section{What the field would have to read}
+Suppose the field trial at $r=p+q$ has access only to $P/P_0$ from \eqref{counts}, with the same fixed $\beta$ throughout. Write its response as an arbitrary function of that ratio. Theorem~\ref{main} applies immediately, since the ratios in the table coincide. It follows that the response on every such input must satisfy
+\begin{equation}\label{linear}
+ |\beta|^6\,\mathcal D(p,q,p+q)=d\,P/P_0.
+\end{equation}
+Linearity of the reading was not assumed. It follows on the accessible inputs from the field equation and the finite comparisons. The sign and normalization of $d$ remain free.
+
+\subsection*{Why cancel the one-switch amplitudes?}
+There is also a converse restriction on the three turns. Set $p=(1,0)$ and $q=(0,s)$ for $s$ real. Then $2n=(0,0,s^3,0)$, so \eqref{trial} scales as $s^6$ for \emph{any} $C$. Turn parameters from fixed bilinear detectors have the form $as,bs,cs$, with the orientation signs absorbed in $a,b,c$. Equation \eqref{unit} becomes
+\[
+ \frac P{P_0}=s^2\big|A-s^2 D\big|^2,\qquad A=a+b+c,\qquad D=c\bar b a.
+\]
+If a fixed nonzero multiple of this ratio agrees with the trial at $s=1,2,3$, then $|A-vD|^2$ agrees with a constant times $v^2$ at $v=1,4,9$. Both are quadratics. Their constant terms must agree, so $A=0$. The cancellation is necessary within this calibrated three-turn construction. It permits more than one set of phases and gains.
+
+\subsection*{Why a count does not yet determine an energy}
+Take a two-entry system initially in entry one, with energies $E_1,E_2$ diagonal in the readout basis. The mean energy change after the turns is $(E_2-E_1)P$. The sign reverses if the populations start in the higher entry instead of the lower. The control factor and the energy gap are separate physical data. A positive ratio by itself cannot settle which sign the gravitational work has.
+\newpage
+
+\section{Why the same matrix determines waves}
+\label{proofscreen}
+
+Here are details of the reduction, including its converse. For fixed $v$, suppress the third argument of $H$. By the first shift, $H(k,k)=0$ and $H(k\pm u,k)=H(k\pm u,u)$. Summing the two latter identities and using the parallelogram law in the first slot gives
+\[
+ 2H(u,k)=2H(k,u).
+\]
+The other shift does the same for slots one and three. We can now shift any column by another. Scaling a column and then undoing the scale gives every real multiple in the shift. Permutations, additions and scalings generate changes of column basis, with multiplier the determinant squared.
+
+A dependent triple gives zero. A nonzero $n$ determines its annihilating three-plane and fixes a volume there. Two triples with that $n$ differ by a determinant-one change of basis. All $n$ occur. For two independent normals choose two common columns spanning the intersection of their planes. Varying the third realizes every linear combination of the normals, with quadratic dependence of $H$. To see that the resulting function is a single quadratic polynomial, interpolate each coordinate at $-1,0,1$ successively. This gives a polynomial on the whole space because each coordinate restriction is quadratic. Radial scaling leaves only total degree two. Conversely every symmetric $C$ in \eqref{normal} satisfies both shifts and extends by polarization to a bilinear tensor pairing.
+
+For $k_0\ne0$ remove time components by adding multiples of $k$ to the dyad columns. This amounts to a unique temporal-gauge representative for the symmetric tensor. Write $k=(k_0,\mathbf k)$. The minors of the remaining columns have the form $n=(\mathbf k\cdot w,-k_0 w)$ for $w=\mathbf u\times\mathbf v$. Hence $H=w^{\mathsf T}D w$, where
+\begin{equation}\label{screen}
+ D_{ij}=k_0^2 C_{ij}-k_0(C_{0i} k_j+C_{0j}k_i)+C_{00}k_i k_j .
+\end{equation}
+Expanding the determinant gives $\det D=k_0^4 k^{\mathsf T}\adj(C) k$. This is the determinant of a restriction to the plane annihilated by $k$.
+\newpage
+\section{Reading the coefficients with a material source}
+\label{drive}
+
+How could a field trial be determined without building a detector that already implements the proposal? Suppose a known stress drives a harmonic with measured spatial metric amplitude $S$ in temporal gauge. From relative accelerations one can infer $S$, since $R_{0i0j}=k_0^2 S_{ij}/2$ for the real cosine in our curvature convention. Independent directions of separation give the six entries.
+
+Define $L_D(S)$ as the derivative of the three-by-three adjugate at $D$ along $S$. Its contraction between two spatial dyads gives precisely the cross-product formula on the previous page. With $M_D(T)=DTD-\frac12\tr(DT)D$, direct multiplication gives
+\[
+ L_D(S)=L_S(D),\quad M_D L_D=L_D M_D=-\det(D)\,I .
+\]
+Thus a free physical mode exists exactly when $\det D=0$. For the singular case diagonalize $D$ with its zero eigenvalue last. The symmetric $12$ entry of $S$ alone then gives a mode.
+
+Use the physical source equation $B(\partial)h=-T$ at linear order. Take the second-order law to be exact at the probed frequencies or isolate its principal part independently. For a cosine at $k$, the two derivatives supply a minus sign. Denoting the spatial stress amplitude by $T_s$, we find
+\begin{equation}\label{reconstruct}
+ L_D(S)=T_s,\qquad
+ \boxed{\displaystyle D=-\frac{M_S(T_s)}{\det S}\quad(\det S\ne0).}
+\end{equation}
+The division uses the observed response. It requires no assumption about the determinant of $D$. If $S$ is singular this particular reconstruction is inconclusive.
+
+Use the same constant coefficients, a calibrated matter coupling and three nonsingular responses. Take $k=k_0(1,v,0,0)$, successively setting $v=0,u,-u$ for $0<u<1$. Upon division by $k_0^2$ the first experiment gives $C_{ij}$. The $11,12,13$ entries of the other two have the form
+\[
+ C_{11}-2vC_{01}+v^2C_{00},\quad C_{12}-vC_{02},\quad C_{13}-vC_{03}.
+\]
+The odd parts give $C_{0i}$ and the even part gives $C_{00}$. Small $u$ amplifies errors through division by $u$ and $u^2$. This determines every trial in Table~1. Two velocities cannot suffice in general. The added quadratic $\lambda(X^0+vX^1)(X^0+wX^1)$ is invisible on both planes at $v,w$.
+\newpage
+\section{An oscillating pressure with no oscillating rest energy}
+Consider a canonically normalized real scalar of mass $m>0$. In its rest frame $\phi=A\cos mt'$ satisfies the free equation and has
+\[
+ \rho=\tfrac12(\dot\phi^2+m^2\phi^2)=\tfrac12m^2 A^2,\qquad
+ p=\tfrac12(\dot\phi^2-m^2\phi^2)=-\rho\cos(2mt').
+\]
+This use of an oscillating pressure has a precedent in scalar dark matter calculations \cite{scalar}. No assumption about the composition of dark matter is needed here.
+
+Let $t'=\gamma(t+vx^1)$ and $\gamma=(1-v^2)^{-1/2}$. In this frame the harmonic covector has $k_0=2m\gamma$. Transform the stress using $T^{ab}=(\rho+p)U^a U^b-p\eta^{ab}$, with $U=\gamma(1,-v,0,0)$. With $q_v=1-v^2$, the spatial cosine coefficient in \eqref{reconstruct} is
+\[
+ T_s/k_0^2=-\tfrac18 A^2\diag(1,q_v,q_v).
+\]
+The full harmonic is conserved. A second preparation in sine phase has the same background stress and opposite cosine component. Half their difference isolates the latter. Each field here is a test source on flat spacetime. An infinite static positive background still needs its own gravitational solution. Finite preparation, coherence and extraction of a driven harmonic are physical requirements.
+
+There is a particularly simple test. If the measured tide is isotropic in the rest frame then $S=a\diag(q_v,1,1)$ in lab temporal gauge. Indeed, the first rest-frame spatial basis vector has spatial part $(\gamma,0,0)$, whereas the other two directions are unchanged. The time components drop out in this gauge. For $A\ne0$, the source forces $a\ne0$. Direct substitution in \eqref{reconstruct} gives
+\[
+ D/k_0^2=-\frac{A^2}{16a}\diag(q_v,1,1).
+\]
+The common transverse entry fixes the same factor across all three experiments. The odd and even differences in \eqref{screen} therefore give $C=b\eta$. We did not impose agreement of the amplitudes.
+
+For $C=b\eta$, substitution gives $16ba=A^2$, so in gravitational units $a=A^2/(16b)=A^2/(32d)=\pi G A^2$. The sign is measurable in principle by phase relative to the pressure. The result needs an independently normalized source and a tidal measurement. No observation is reported here.
+\newpage
+\section{A clock that changes propagation}
+What happens if the field can compare the prepared signals to a timelike reference $e_0$? In its rest frame take
+\begin{equation}
+ C_\delta=\diag(1-\delta,-1,-1,-1),\qquad 0<\delta<1 .
+\end{equation}
+This still defines a bilinear two-derivative field law through \eqref{normal} and obeys both Ward identities. On any three light directions its price becomes
+\begin{equation}
+ \mathcal D_\delta=\tfrac12|\tau|^2+2\delta(n^0)^2 .
+\end{equation}
+Every value is nonnegative. The reference is unchanged. In the second preparation the extra clock makes a difference.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Preparation & $P/P_0$ at $|\beta|=1$ & $\mathcal D_0$ & $\mathcal D_\delta$\\
+\midrule
+A & 1 & $1/2$ & $1/2$\\
+B & 1 & $1/2$ & $(1+\delta)/2$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Only the field reading in the last column distinguishes the two inputs. No change of the common reference calibration removes the difference.}
+\end{center}
+
+For a nonzero frequency, a physical wave is possible when $k^{\mathsf T}\adj(C)k=0$ after removing coordinate freedom \cite{nine}. With $C=C_\delta$ the wave equation has characteristic cone
+\[
+ k_0^2=(1-\delta)|\mathbf k|^2 .
+\]
+For example $\delta=1/2$ gives a second reading of $3/4$ and wave speed $1/\sqrt2$ in light units. These are values in a counterexample. Observationally, multimessenger timing from GW170817 and GRB 170817A restricts fractional gravitational-wave speed departures along observed lines of sight to roughly $10^{-15}$ \cite{gw}, which tightly bounds an isotropic $\delta$. Note also that any invertible Lorentzian $C$ defines the linearized Einstein symbol of a second flat metric whose inverse is proportional to $\adj(C)$, so the extra clock here represents the mismatch between the gravitational and optical cones.
+
+The same construction shows precisely what an internal comparison would have to exclude. A common transformation of the two columns can change $n^0$ relative to a fixed outside clock without changing a single determinant. The assertion that no such information enters this trial is a physical hypothesis about the vacuum. A detector built to use only determinants cannot establish it by examining its own output.
+\newpage
+
+\section{From a calibrated trial to a force}
+With the curvature convention $R_{ab}=\partial_c\Gamma^c_{ab}-\partial_b\Gamma^c_{ac}+\cdots$, the operator $\Ein$ pairs the test field with $-2$ times the linearized Einstein tensor.
+
+\textbf{[Assumed] Second-order operator and minimal coupling.} Take the full constant-coefficient linear field operator to have order at most two (no higher-derivative terms), impose both Ward identities on the full operator, identify $h$ with the metric perturbation felt by matter, set $c=1$, and adopt minimal coupling $B(\partial)h:s=-T:s$ for all $s$. Under the two Ward identities, any zero-order term $B_0$ obeys $B_0(k\odot u,s)=0$ for all $k,u$ and therefore vanishes; any first-order term $B_1$ yields, for each fixed $s$, the trilinear form $T(k;u,v)=B_1(k;u\odot v,s)$, which is symmetric in $(u,v)$ and antisymmetric in $(k,u)$ by gauge invariance $T(k;k,v)=0$, hence vanishes identically. Thus the principal symbol is the entire operator. If $d\ne0$, Theorem~\ref{main} then gives
+\begin{equation}
+ G^{(1)}_{ab}(h)=\frac{1}{4d}\,T_{ab}.
+\end{equation}
+For pressureless static matter at this order let $h_{00}=2\Phi$ and $h_{ij}=2\Psi\delta_{ij}$. Substituting into $G^{(1)}_{00}=2\nabla^2\Psi$ and the spatial equation $G^{(1)}_{ij}=\delta_{ij}\nabla^2(\Phi-\Psi)-\partial_i\partial_j(\Phi-\Psi)$ in spherical symmetry yields $\Phi'=\Psi'$ and $2(r^2\Psi')'=r^2\rho/(4d)$ (see also \cite{nine,wald}). For a regular center and slow geodesic motion this yields
+\[
+ a_r=-\frac{1}{32\pi d}\frac{M(<r)}{r^2},
+ \qquad M(<r)=4\pi\int_0^r \rho(s)s^2\,\dd s.
+\]
+Positive $d$ gives attraction. In these field and source units $G=1/(32\pi d)$. The dimensionless value $1/2$ of a pair price does not by itself determine a dimensionful gravitational constant. Converting from normalized columns and detector gains to field gradients and matter work still needs a physical calibration.
+
+An equal-phase separation and a coherent return now provide a proposed dependence of the field coefficient on exchange data. The pressure experiment in \S\ref{drive} could determine the coefficient separately. It remains to explain why the field implements that comparison and which system supplies the work.
+
+\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-reciprocity}{Reproducible calculations, source manuscripts, and independent clean-room referee reports (no journal peer review).}}\par
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{opt} J. Washburn. \emph{The Inverse-Square Law from Ordered Exchanges}. Preprint (2026). \doi{10.5281/zenodo.25580615}.
+\bibitem{fp} M. Fierz and W. Pauli. On relativistic wave equations for particles of arbitrary spin in an electromagnetic field. \emph{Proc. R. Soc. Lond. A} \textbf{173}, 211--232 (1939). \doi{10.1098/rspa.1939.0140}.
+\bibitem{wald} R. M. Wald. \emph{General Relativity}. University of Chicago Press (1984).
+\bibitem{km16} V. A. Kostelecký and M. Mewes. Testing local Lorentz invariance with gravitational waves. \emph{Phys. Lett. B} \textbf{757}, 510--514 (2016). \ax{1602.04782}.
+\bibitem{km18} V. A. Kostelecký and M. Mewes. Lorentz and diffeomorphism violations in linearized gravity. \emph{Phys. Lett. B} \textbf{779}, 136--142 (2018). \ax{1712.10268}.
+\bibitem{gw} B. P. Abbott et al. Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A. \emph{Astrophys. J. Lett.} \textbf{848}, L13 (2017). \ax{1710.05834}.
+\bibitem{grover} L. K. Grover. Fixed-point quantum search. \emph{Phys. Rev. Lett.} \textbf{95}, 150501 (2005). \doi{10.1103/PhysRevLett.95.150501}.
+\bibitem{nine} J. Washburn. \emph{Nine Light Directions and the Gravitational Wave Equation}. Preprint (2026).
+\bibitem{scalar} A. Khmelnitsky and V. Rubakov. Pulsar timing signal from ultralight scalar dark matter. \emph{JCAP} \textbf{02}, 019 (2014). \doi{10.1088/1475-7516/2014/02/019}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,339 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \setlength{\emergencystretch}{1.5em}
+\fi
+\title{Nine Light Directions and the Gravitational Wave Equation}
+\author{Jonathan Washburn}
+\hypersetup{pdftitle={Nine Light Directions and the Gravitational Wave Equation},pdfauthor={Jonathan Washburn},pdfsubject={Identifying a two-derivative gravitational equation from its characteristics},pdfkeywords={Exchange Physics, linearized gravity, characteristic cone, Ward identities, light signals}}
+\RecognitionRunningHeads{Nine Light Directions}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifinstituteformat\renewcommand{\Box}{\mathord{\mdlgwhtsquare}}\else\renewcommand{\Box}{\square}\fi
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Nine Light Directions and the\\Gravitational Wave Equation}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\Ein}{\mathcal E}
+\begin{abstract}
+Can the phase speeds of gravitational waves along nine wave normals determine how a mass attracts another mass? We study a single symmetric field in four dimensions. Its leading equation contains two derivatives, ignores coordinate changes and has a conserved output. We derive the general form of that equation without imposing isotropy, Lorentz symmetry or reciprocity between its two tensor arguments. A physical mode on each of nine specified optical covectors and the absence of a mode in one other direction select the linearized Einstein operator up to scale. Any eight optical directions admit a different wave cone. Without a regular direction, even two modes at every nonzero frequency can give a false positive. With an added minimal matter-coupling assumption, we recover equal clock and spatial potential gradients in a weak spherical field. Both signs of gravity and the overall strength remain open.
+\end{abstract}
+
+\section{What a wave can tell us}
+Suppose a light pulse and a gravitational disturbance have equal phase speeds along each of the three spatial axes, in both directions. All six comparisons agree. Could the speeds still differ on a diagonal?
+
+Yes. A term proportional to $k_x k_y$ in the equation of the wave cone vanishes in all six tests. It even vanishes in two more experiments, one in the $xz$ plane and one in the $yz$ plane. A ninth experiment can expose it. The question is why a gravitational field, with ten components and coordinate freedom, should have a cone described by a quadratic equation in the first place.
+\newpage
+
+\section{The field and the nine signals}
+Use one tangent frame. A light signal in the exchange description \cite{ep} has a complex column $p=(a,b)^{\mathsf T}$. Define its direction by
+\[
+ pp^\dagger=\begin{pmatrix} t+z&x-iy\\x+iy&t-z\end{pmatrix},
+ \qquad K(p)=(t,x,y,z),\qquad k(p)=(t,-x,-y,-z).
+\]
+The determinant gives $t^2=x^2+y^2+z^2$. We use the optical metric $\eta=\diag(1,-1,-1,-1)$ to lower $K$ to the covector $k$. This fixes the reference for comparing propagation. It leaves the equation for gravity open.
+
+\textbf{[Assumed] Leading response.} Let $V$ be the real four-dimensional space of covectors and $\Sch=\operatorname{Sym}^2 V$. Write $uu=u\otimes u$. At a point let $B(k;h,s)$ be real, bilinear on $\Sch\times\Sch$ and homogeneous quadratic in $k$. It is the two-derivative part of the equation tested on $s$, with each derivative replaced by $k$ and no factor $i$. Define
+\[
+ H(k,u,v)=B(k;uu,vv).
+\]
+The two Ward identities are
+\begin{equation}\label{ward}
+ H(k,u+k,v)=H(k,u,v)=H(k,u,v+k).
+\end{equation}
+In the first identity a pure change of coordinates is invisible. The second expresses conservation of the output. Indeed, with $k\odot a=k\otimes a+a\otimes k$, setting $u=0$ and then expanding the first identity gives $B(k;k\odot a,s)=0$. The tensors $vv$ span $\Sch$. The other identity works on the test side.
+
+For $k\ne0$ a mode is a nonzero kernel vector on the quotient $\Sch/\{k\odot a\}$. A characteristic admits such a mode. A regular covector has none. These words refer to the leading equation.
+
+\begin{theorem}\label{nine}
+Suppose \eqref{ward} holds and one covector with $k_0\ne0$ is regular. Suppose $k(p)$ is characteristic for each of the following columns $p$.
+\[
+ (1,0),\ (0,1),\ (1,\pm1),\ (1,\pm i),\ (1,2),\ (1,2i),\ (1,1+i).
+\]
+Then $B$ is a nonzero multiple of the pairing with the linearized Einstein tensor on $\eta$. The conclusion applies to every covector, including static ones.
+\end{theorem}
+\newpage
+
+\section{A volume determines the response}
+Fix $v$ and abbreviate $H(k,u,v)$ to $F(k,u)$. This is a quadratic form in either argument when the other is fixed. By \eqref{ward}, $F(k,k)=0$. Also
+\[
+ F(k+u,k)=F(k+u,-u)=F(k+u,u),\qquad
+ F(k-u,k)=F(k-u,u).
+\]
+Add and use the parallelogram identity in the first slot on both sides. The diagonal terms vanish. What remains is $F(u,k)=F(k,u)$.
+
+The other Ward identity exchanges $k$ and $v$ in the same way. Thus $H$ is symmetric in all three slots. In particular the original equation is reciprocal, $B(k;h,s)=B(k;s,h)$, by polarization. A property that is often automatic for an action follows here from the two identities.
+
+Adding any multiple of one slot to another leaves $H$ fixed. For unit multiples this follows by permutation. For any real multiple, the quadratic polynomial in that multiple is periodic with period one and hence constant. Scaling a slot by $a$ multiplies $H$ by $a^2$. Elementary column operations now give, for $X=[k\ u\ v]$,
+\[
+ H(XA)=(\det A)^2 H(X),\qquad A\in\mathrm{GL}(3,\mathbb R).
+\]
+A dependent triple reduces to a zero column and gives zero.
+
+Choose a volume convention, $\epsilon^{0123}=1$, and form the signed minors
+\[
+ n^a=\epsilon^{abcd} k_b u_c v_d.
+\]
+No metric enters here. Nonzero $n$ fixes both the three-plane spanned by the columns and its volume element. Triples giving the same $n$ differ by a matrix of determinant one. Thus $H$ is a well-defined function of $n$.
+
+Every nonzero $n$ arises this way. Two independent such normals have annihilating three-planes sharing a two-plane. Choose two common columns spanning it and choose the third column for each normal. Varying just that column shows that the function is quadratic on the span of those normals. Hence it is a quadratic form globally. For instance, it is quadratic separately in each coordinate with the others fixed. Interpolating at $-1,0,1$ in each coordinate makes it a polynomial, and scaling shows that its total degree is two. There is a unique symmetric matrix $C$ such that
+\begin{equation}\label{volume}
+ H(k,u,v)=n^{\mathsf T}C n .
+\end{equation}
+\newpage
+\section{How to remove the coordinate modes}
+The determinant on all ten components vanishes identically. To see a genuine wave one must first remove the four coordinate directions. Take $k_0\ne0$. Every class has a unique representative with vanishing time row and column. To remove $h_{00}$ choose $a_0=h_{00}/(2k_0)$, then $a_i=(h_{0i}-k_i a_0)/k_0$, and subtract $k\odot a$. Six spatial components remain. The test argument has the same reduction.
+
+For spatial $u,v$ put $x=\mathbf u\times\mathbf v$. The signed minors become $(\mathbf k\cdot x,-k_0 x)$ with an ordinary three-dimensional dot product. Define
+\begin{align}
+ D_{ij}&=k_0^2 C_{ij}-k_0(k_i C_{0j}+C_{i0}k_j)+C_{00} k_i k_j ,
+ \label{screen}\\
+ L_D(S)&=\left.\frac{\dd}{\dd t}\adj(D+tS)\right|_{t=0}.
+\end{align}
+Here $\adj$ denotes the classical adjugate. Expanding the two-by-two minors gives
+\[
+ \tr\!\big(L_D(\mathbf u\mathbf u^{\mathsf T})\mathbf v\mathbf v^{\mathsf T}\big)
+ = x^{\mathsf T}D x.
+\]
+By \eqref{volume} and polarization, $L_D$ is precisely the operator on the six components, using the ordinary matrix trace pairing. For example, if $D=\diag(d_1,d_2,d_3)$,
+\[
+ (L_D S)_{11}=d_2 S_{33}+d_3 S_{22},\qquad
+ (L_D S)_{23}=-d_1 S_{23},
+\]
+and cyclic permutations give the other four entries. This also determines the ranks below by orthogonal diagonalization.
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rank of $D$ & 3 & 2 & 1 & 0\\
+\midrule
+Rank of $L_D$ & 6 & 4 & 3 & 0\\
+Number of independent modes & 0 & 2 & 3 & 6\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Losing the first rank in $D$ releases two field components; further rank drops release one and three. At $D=\diag(-1,-1,0)$ they are $S_{11}=-S_{22}$ and $S_{12}$, with the other entries zero.}
+\end{center}
+The chart condition $k_0\ne0$ belongs to the method of removing the coordinates. Equation \eqref{volume} has no chart restriction.
+\newpage
+
+\section{Why a single quadratic cone appears}
+There is a direct inverse calculation that avoids dividing by an eigenvalue near a singular direction. Let
+\begin{equation}
+ M_D(T)=D T D-\tfrac12\tr(D T)D .
+\end{equation}
+The diagonal formulas and orthogonal conjugation give the polynomial identities
+\[
+ L_D M_D=M_D L_D=-(\det D)\,I.
+\]
+If $D$ is singular and nonzero, take a unit eigenvector $x$ with nonzero eigenvalue. Contract $M_D(xx^{\mathsf T})$ with $xx^{\mathsf T}$. The result is half the squared eigenvalue. Its image therefore contains a mode. If $D=0$, every spatial tensor is a mode.
+
+Now let $N$ be the four-by-three matrix sending $x$ to $(\mathbf k\cdot x,-k_0 x)$. Equation \eqref{screen} gives $D=N^{\mathsf T} C N$. The four alternating maximal minors of $N$ are the entries of $k$ multiplied by a common factor $\pm k_0^2$. Expanding the determinant twice by minors gives
+\begin{equation}\label{cone}
+ \det D=k_0^4\, k^{\mathsf T}\adj(C)\,k .
+\end{equation}
+This identity includes singular $C$. In the time chart the entire characteristic test is therefore the vanishing of one quadratic form. We have used no optical wave speeds to get this result.
+
+Because \eqref{volume} is covariant under $\mathrm{GL}(4,\mathbb R)$, any invertible $C$ of Lorentzian signature produces the linearized Einstein operator of a flat metric whose inverse is proportional to $\adj(C)$. The ten entries of $C$ split into one overall scale and nine trace-free coefficients; Theorem~\ref{nine} shows that nine characteristic optical covectors match that gravitational metric to $\eta$ up to scale once degenerate $C$ are excluded.
+
+\subsection*{Relation to linearized gravity}
+The uniqueness of the Lorentz- and gauge-invariant two-derivative spin-two operator is standard from Fierz--Pauli theory \cite{fp,wald}, and the two alternating tensors implicit in \eqref{volume} are familiar. Kostelecký and Mewes write the gauge-invariant two-derivative sector in dual form in their analysis of Lorentz violation \cite{km16}, directly after their quadratic Lagrangian. They start from a quadratic action. Here the symmetry of the input and test arguments is a consequence of the two identities, singular matrices $C$ are treated exactly without inversion, and continuous Lorentz invariance is replaced by an explicit finite test with its sharpness. Their later classification treats higher derivatives and symmetry violations, and explains why one needs a dispersion test that accounts for gauge freedom \cite{km18}.
+
+Our question runs in the reverse direction. Start with an equation and the two identities, allowing different input and test slots. Recover the symmetric coefficient $C$, then ask what finite information about light fixes it. Equation \eqref{cone} gives an exact test at arbitrary coefficient size, including the cases in which every direction is characteristic.
+\newpage
+
+\section{Solving for the ten coefficients}
+Write $Q=\adj(C)$. A wave at $k(p)$ gives $k(p)^{\mathsf T} Q k(p)=0$. The nine directions were chosen to separate all entries except the common scale. The following table lists covectors up to multiplication by a positive number. The signs correspond to the ordered columns of the second section.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Column $p$ & Covector & Consequence in order\\
+\midrule
+$(1,0),(0,1)$ & $(1,0,0,\mp1)$ & $Q_{0z}=0$, $Q_{zz}=-Q_{00}$\\
+$(1,\pm1)$ & $(1,\mp1,0,0)$ & $Q_{0x}=0$, $Q_{xx}=-Q_{00}$\\
+$(1,\pm i)$ & $(1,0,\mp1,0)$ & $Q_{0y}=0$, $Q_{yy}=-Q_{00}$\\
+$(1,2)$ & $(5,-4,0,3)$ & $Q_{xz}=0$\\
+$(1,2i)$ & $(5,0,-4,3)$ & $Q_{yz}=0$\\
+$(1,1+i)$ & $(3,-2,-2,1)$ & $Q_{xy}=0$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Each opposite pair removes a time-space term and fixes a diagonal ratio. The three oblique directions then separate the spatial cross terms.}
+\end{center}
+
+The result is $Q=Q_{00}\eta$. Regularity somewhere in the time chart excludes $Q_{00}=0$ by \eqref{cone}. Thus $Q$ has rank four, so $C$ is invertible and $C Q=(\det C)I$ gives $C=b\eta$ for some $b\ne0$.
+
+\textbf{[Calculated] The operator.} Use $\eta$ to contract covectors and to raise tensor indices. Write $u^2=u\cdot u$ and $h:s=h_{ab}s^{ab}$. Equation \eqref{volume} is now $-b$ times the Gram determinant of $k,u,v$, namely
+\begin{align*}
+ H/b={}& k^2(u\cdot v)^2-2(k\cdot u)(k\cdot v)(u\cdot v)\\
+ &+u^2(k\cdot v)^2+v^2\big((k\cdot u)^2-k^2u^2\big).
+\end{align*}
+Put $\bar h=h-\eta\,\tr_\eta(h)/2$. Substitution on dyads gives, by bilinearity,
+\begin{equation}\label{operator}
+ B(k;h,s)=b\,\Ein(k;h,s)
+ = b\big[k^2\bar h:s-2(k\cdot\bar h)\cdot(k\cdot\bar s)\big].
+\end{equation}
+With $R_{ab}=\partial_c\Gamma^c_{ab}-\partial_b\Gamma^c_{ac}+\cdots$, the expression in brackets pairs $s$ with $-2G^{(1)}(h)$ after $\partial\mapsto k$. This proves Theorem~\ref{nine}. In particular $\adj(C)=-b^3\eta$, giving the optical cone in every direction of the chart.
+\newpage
+
+
+\section{Why eight directions always leave an alternative}
+The count of nine is sharp for tests that only ask if a physical mode exists.
+
+\begin{proposition}\label{least}
+Choose any eight optical covectors $k_i$ with nonzero time components and any $u$ with $u_0\ne0$ and $u^2\ne0$. There is an equation satisfying both Ward identities with a mode on each $k_i$ and no mode at $u$ that misses at least one optical direction.
+\end{proposition}
+
+\begin{proof}
+Fix the time-time entry of a symmetric quadric at one. There are nine independent variations $X$ with $X_{00}=0$. The eight homogeneous equations
+\[
+ k_i^{\mathsf T} X k_i=0
+\]
+have a nonzero common solution. For $Q_s=\eta+sX$ every test still gives zero. By continuity, for all sufficiently small $s>0$ both $\det Q_s$ and $u^{\mathsf T}Q_su$ are nonzero, just as at $s=0$.
+
+This freedom would have little significance if the new quadric could not occur in the field equation. To realize it, choose the coefficient matrix in \eqref{volume} to be $C_s=\adj(Q_s)$. Its characteristic form is
+\[
+ \adj(C_s)=(\det Q_s)^2 Q_s.
+\]
+This follows by applying $\adj(A)=(\det A) A^{-1}$ twice in dimension four. Polarizing \eqref{volume} produces a bilinear equation with both identities because adding $k$ to either other column leaves the minors unchanged. Thus \eqref{cone} makes $u$ regular and all eight tests characteristic.
+
+If all nine directions of Table 2 worked as well, $Q_s$ would be proportional to $\eta$. Its time-time entry fixes that factor at one, contradicting $sX\ne0$.
+\end{proof}
+
+This proof also explains why a precise measurement of one speed cannot substitute for angular coverage. The alternative agrees \emph{exactly} at every tested direction. Additional types of data, such as the response to specified tensor variations, pose a different identification problem.
+
+\newpage
+
+\section{Two ways to get the wrong answer}
+Both alternatives below satisfy the two identities by construction. First take
+\[
+ C=\begin{pmatrix}3&0&0&0\\0&-4&-2&0\\0&-2&-4&0\\0&0&0&-3\end{pmatrix}.
+\]
+This matrix is invertible. Its inverse gives the characteristic equation
+\[
+ k_0^2-k_x^2-k_y^2-k_z^2+k_x k_y=0 .
+\]
+The time axis is regular. Each of the first eight covectors gives zero. On the last covector $(3,-2,-2,1)$ the left side is $4$.
+\begin{center}
+\begin{tikzpicture}[scale=1.92,>=Latex]
+\draw[->,gray] (-1.52,0)--(1.54,0) node[right,black]{$k_x$};
+\draw[->,gray] (0,-1.34)--(0,1.39) node[above,black]{$k_y$};
+\draw[thick] (0,0) circle(1);
+\draw[thick,dashed,rotate=45] (0,0) ellipse (1.41421 and .8165);
+\foreach \ang in {0,90,180,270} {\fill (\ang:1) circle (1.45pt);}
+\draw[thin,gray] (0,0)--(1.12,1.12);
+\fill (.7071,.7071) circle (1.35pt);
+\draw[fill=white] (1,1) circle (1.45pt);
+\draw (1.25,.78)--(1.03,.98);
+\node[anchor=west,align=left] at (1.25,.78){\small alternative};
+\draw (1.22,.42)--(.73,.69);
+\node[anchor=west] at (1.22,.42){\small light};
+\end{tikzpicture}
+\captionof{figure}{The section $k_0=1,\ k_z=0$. The two curves meet at the four axial points. A diagonal comparison separates them. The ninth test in Table 2 also has a nonzero $k_z$.}
+\end{center}
+
+For the second alternative take $C=\diag(0,1,1,0)$. Then $D=k_0^2\diag(1,1,0)$. For \emph{every} $k_0\ne0$ the physical kernel consists of
+\[
+ S_{zz}=S_{yz}=S_{zx}=0,\qquad S_{xx}+S_{yy}=0,
+\]
+with $S_{xx}$ and $S_{xy}$ arbitrary. The count agrees with two polarizations even at $k=(1,0,0,0)$. Requiring a regular direction rules this out. Counting modes only on the nine rays could accept both the linearized Einstein equation and this degenerate alternative. The count here applies only for $k_0\ne0$.
+\newpage
+
+\section{How the same equation acts on matter}
+The leading operator alone does not prescribe a source. To connect it to a force, take constant coefficients on a flat background and use just this term in the weak field equation.
+
+\textbf{[Assumed] Minimal coupling.} In units with $c=1$ choose the perturbation of the physical metric as $h$, with matter work $\tfrac12 h:T$ paired against $\tfrac12 B(k;h,s)$. Adopt the convention
+\begin{equation}\label{eq}
+ B(k;h,s)=-T:s \quad\text{for every symmetric test }s .
+\end{equation}
+Here $k$ remains the derivative symbol $\partial$ of Section~2, with no factor of $i$. The Ward identities require $k\cdot T=0$. The coefficient $b$ now has physical meaning relative to matter. A second field, independent stress couplings or additional terms could change this inference.
+
+Consider a conserved receiver $U$ with $k\cdot U=0$. In four dimensions trace reversal is self-adjoint and squares to the identity. Take $s=\bar U$ in \eqref{eq}. The second term of \eqref{operator} vanishes. Consequently
+\begin{equation}\label{residue}
+ k^2 h:U=-2\kappa\left(T:U-\tfrac12\tr_\eta T\,\tr_\eta U\right),
+ \qquad \kappa=\frac{1}{2b}.
+\end{equation}
+For a real Fourier momentum $q$ with $\partial\mapsto iq$, $k^2$ is replaced by $-q^2$, giving $q^2 h:U=+2\kappa(T:U-\tfrac12\tr_\eta T\,\tr_\eta U)$; in the static limit of Section~10, $k^2=-\nabla^2$ matches this same sign convention. For $k^2\ne0$, $h=-\bar T/(b k^2)$ is a particular solution. A coordinate term does no work on $U$. On the cone, \eqref{residue} specifies the numerator of the pole. Dividing there would lose the homogeneous waves. Selecting a retarded solution requires boundary data.
+
+For example, choose $k=(1,0,0,1)$ and a conserved stress with transverse block
+\[
+ T_\perp=\begin{pmatrix} w+u&v\\v&w-u\end{pmatrix}.
+\]
+The longitudinal and time entries cancel in $T:T$ by conservation, and $\tr_\eta T=-2w$. Thus
+\[
+ T:T-\tfrac12(\tr_\eta T)^2=2(u^2+v^2).
+\]
+A change in the shape of the transverse stress couples to these modes. An equal compression in both directions has zero residue. The trace coefficient that enforces this fact will also set the relation between the clock and spatial potentials. The work test in \cite{work} supplies a separate way to address the sign of that residue.
+\newpage
+
+\section{Static spherical matter}
+Consider a weak, static source whose pressure is negligible at this order. In isotropic coordinates let
+\[
+ \dd s^2=(1+2\Phi)\dd t^2-(1-2\Psi)\dd\mathbf x^2.
+\]
+The coefficient of the coordinate time tells a stationary clock how fast to run. The spatial coefficient tells a ruler how much length a coordinate interval represents. At a point on the first spatial axis set
+\[
+ A=\Phi'',\qquad a=\Phi'/r,\qquad C_r=\Psi'',\qquad c_r=\Psi'/r .
+\]
+These are the radial and tangential entries of the two spatial Hessians. Substitute them in \eqref{operator}, once for each derivative direction. With the source $-\rho s^{00}$ this gives
+\begin{align*}
+ -\rho s^{00}={}&-4b(C_r+2c_r)s^{00}-4b(a-c_r)s^{11}\\
+ &-2b(A-C_r+a-c_r)(s^{22}+s^{33}).
+\end{align*}
+Independent tests imply $\Phi'=\Psi'$ for $r>0$ and
+\[
+ (r^2\Psi')'=\frac{\kappa}{2} r^2\rho .
+\]
+For continuous density and regular gradient at the center, integration fixes the constant. Using the slow geodesic acceleration $a_r=-\Phi'$,
+\begin{equation}\label{gravity}
+ \boxed{\displaystyle a_r=-\frac{G\,M(<r)}{r^2},\qquad
+ M(<r)=4\pi\int_0^r u^2\rho(u)\,\dd u,\qquad
+ G=\frac{1}{16\pi b}.}
+\end{equation}
+No condition at spatial infinity was needed to equate the gradients. A singular center would allow an additional integration constant.
+
+For a concrete profile take $\rho=6/(1+r)^4$ in fixed length and density units. Direct differentiation gives $M(<r)=8\pi r^3/(1+r)^3$ and $\Phi'=\Psi'=\kappa r/(1+r)^3$. The central force vanishes linearly. Far away, its magnitude falls as $r^{-2}$. Replacing $b$ by $-b$ reverses the acceleration at every positive radius and changes none of the nine characteristic tests.
+\newpage
+
+\section{Which observations would be enough?}
+The nine conditions in Theorem~\ref{nine} are exact statements about a local equation. In addition, Theorem~\ref{nine} requires a tenth condition: one regular covector carrying no free mode, such as evidence that some $(\omega,\mathbf k)$ with $\omega\ne 0$ admits no free physical wave (without it, Section~8 shows that $C=\diag(0,1,1,0)$ passes all nine tests with the same mode count, alongside the assumed Ward identities and single-field premise). A signal from a distant source arrives after propagation through many regions. Its emission time can differ from that of its optical counterpart. Even an accurate delay in one direction supplies less information than the hypotheses of the theorem.
+
+The joint observation of GW170817 and GRB 170817A constrains the difference in propagation speeds along one line of sight under assumptions on the emission delay \cite{gw}. It gives no direct determination of the nine exact zeros used here. An observational application would have to allow for uncertainties, source histories, dispersion, variation along the path, and the distinction between wave normals (covectors) and ray directions on a skewed cone.
+
+The distinction also matters within Exchange Physics. The map $p\mapsto pp^\dagger$ supplies the directions against which the gravitational equation can be tested. The existence of gravitational modes on them is a further physical statement. If the gravitational field responds to an extra clock, the two Ward identities alone allow a different cone.
+
+As an outlook, an alternative route around wave data is to vary a field built from two light directions while a third sets the gradient. Requiring that the resulting off-shell operator coefficient depend only on the relative spinor determinants among the three signals directly constrains $C$ in \eqref{volume} and exposes any extra clock reference. The physical question is which comparisons the vacuum actually uses.
+
+\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-reciprocity}{Reproducible calculations, source manuscripts, and independent clean-room referee reports (no journal peer review).}}\par
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{fp} M. Fierz and W. Pauli. On relativistic wave equations for particles of arbitrary spin in an electromagnetic field. \emph{Proc. R. Soc. Lond. A} \textbf{173}, 211--232 (1939). \doi{10.1098/rspa.1939.0140}.
+\bibitem{wald} R. M. Wald. \emph{General Relativity}. University of Chicago Press (1984).
+\bibitem{km16} V. A. Kostelecký and M. Mewes. Testing local Lorentz invariance with gravitational waves. \emph{Phys. Lett. B} \textbf{757}, 510--514 (2016). \ax{1602.04782}.
+\bibitem{km18} V. A. Kostelecký and M. Mewes. Lorentz and diffeomorphism violations in linearized gravity. \emph{Phys. Lett. B} \textbf{779}, 136--142 (2018). \ax{1712.10268}.
+\bibitem{work} J. Washburn. \emph{Two Pressure Tests for the Sign of Gravity}. Preprint (2026).
+\bibitem{gw} B. P. Abbott et al. Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A. \emph{Astrophys. J. Lett.} \textbf{848}, L13 (2017). \ax{1710.05834}.
+\end{thebibliography}
+\endgroup
+\end{document}

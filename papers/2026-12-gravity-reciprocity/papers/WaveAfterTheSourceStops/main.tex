@@ -1,0 +1,342 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \setlength{\emergencystretch}{1.5em}
+\fi
+\title{The Wave After the Source Stops}
+\author{Jonathan Washburn}
+\hypersetup{pdftitle={The Wave After the Source Stops},pdfauthor={Jonathan Washburn},pdfsubject={Free shear evolution from the work of a translated drive},pdfkeywords={Exchange Physics, gravity, waves, causality, passive response, Volterra equation, time evolution}}
+\RecognitionRunningHeads{The Wave After the Source Stops}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifinstituteformat\renewcommand{\Box}{\mathord{\mdlgwhtsquare}}\else\renewcommand{\Box}{\square}\fi
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{The Wave After the Source Stops}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cH}{\mathcal H}
+\begin{abstract}
+A shear source has stopped. Can its earlier response tell us how a gravitational mode evolves through the empty interval that follows? For a single spatial standing mode we give a conditional answer. Calibrate four rising exponential stresses whose responses match the single-resonance form $a+c/(1+s^2)$, which fixes the natural frequency while leaving the instantaneous offset $a$ arbitrary. Form a drive from them that costs zero work. Require nonnegative work on its superposition with an earlier drive, for every relative amplitude and every later switch time. If the two drives share the same causal power law, the continuous reading after switch-off is forced: it is a sinusoid at that frequency with both coefficients fixed. We give the general construction at higher switch orders. Under a joint work law with $c>0$, a baseline run and two separate probes confined to a prescribed later interval distinguish the stored states. The work law is a physical premise; a nonnegative price alone, even across every relative delay, still allows the state to remain frozen.
+\end{abstract}
+
+\section{A wave with a known past}
+Measure time in units of the inverse angular frequency being tested. Send the stress
+\[
+ f(x)=\e^x-\e^{2x}\quad(x\le0),\qquad f(x)=0\quad(x>0).
+\]
+Let $y$ denote the reading that enters the supplied work $\int f' y$. What value does the receiver report one quarter of a period after switch-off?
+\newpage
+Suppose four responses during the driven phase satisfy
+\begin{equation}\label{four}
+ \e^{s x}\longmapsto -m(s)\e^{s x},\qquad
+ m(s)=a+\frac{c}{1+s^2},\qquad s=1,2,3,4.
+\end{equation}
+They describe past exponentials. A constant $a$ is allowed. To ask what happens after zero we need information connecting experiments that stop at different times. We will impose a sign on the total work.
+
+Construct a second drive
+\begin{equation}\label{B}
+ g(x)=2\e^x-15\e^{2x}+30\e^{3x}-17\e^{4x}\quad(x\le0),
+\end{equation}
+and set it to zero later. It costs exactly zero work under \eqref{four}. Translate its switch to time $t>0$, writing $g_t(x)=g(x-t)$. On the combined drive $f+r g_t$ the entire work is
+\[
+ W(f)+r\,C(t)+r^2 W(g_t).
+\]
+If this is nonnegative for every $r$, then $C(t)=0$. The coefficient contains a known part involving the past and an unknown part
+\[
+ \int_0^t g'(x-t)y(x)\,\dd x .
+\]
+The translated probe therefore specifies an integral of the unknown signal at each $t$. For \eqref{B}, $g'(0^-)=-6$. The most recent part of the signal has a nonzero coefficient.
+
+\begin{theorem}\label{first}
+Under the work and preparation assumptions of Section~\ref{assume}, calibration \eqref{four} and nonnegative work on the indicated pair at every relative amplitude and every $t>0$ imply
+\[
+ \boxed{c\ge0,\qquad y(t)=-\frac{c}{10}(3\cos t+\sin t),\quad t>0.}
+\]
+\end{theorem}
+At a quarter period the reading is $-c/10$. At half a period it is $3c/10$. The four rates specify the drive shapes. The work inequality is an assumption about a continuum of comparisons.
+\newpage
+\section{The experiments and the work law}\label{assume}
+The comparison concerns one spatial amplitude. For a gravitational example take a signed transverse stress
+\[
+ T_{\mu\nu}=f(x)\cos z\,\mathrm{diag}(0,1,-1,0)_{\mu\nu}.
+\]
+Here $x$ is time and $z$ a spatial coordinate. The stress is conserved at linear order. A physical stress preparation needs a background with enough energy. Take $y$ to be half the difference of the two transverse metric amplitudes, including any stated instrumental response. Use a common energy unit and divide out the spatial integral of $\cos^2 z$.
+
+\textbf{[Assumed]} The receiver is causal and linear about a common preparation, and the experiment can be translated in time. While a drive $\e^{s(x-t)}$ is growing, the response is $-m(s)\e^{s(x-t)}$. We require this only on the rates in use. After the earlier drive stops, its reading for $x>0$ is continuous with a finite right limit at zero. Its value there need not agree with the left limit.
+
+\textbf{[Assumed]} The quadratic energy taken from a complete drive is the work $\int f' y$. In particular the power on each superposition includes the two cross terms. There is no additional payment at a switch. There is no unaccounted contribution from a controller, an incoming wave or the conversion between energy units at the two ends. Passivity on the stated family means that the total supplied work is nonnegative. This is a restriction on the actual apparatus. The general relation between supply and storage is developed by Willems \cite{willems}.
+
+There is a connection with classical singular positive-real (Nevanlinna--Pick) interpolation \cite{willems,pick}. Adding $(a+c)f$ to the reading changes the work only by an endpoint difference. At the four rates the adjusted reading divided by the drive derivative has ratio $cs/(1+s^2)$, whose Pick matrix has rank two for $c>0$. Under full passivity on all inputs, classical positive-real interpolation already gives a unique analytic transfer function from a singular Pick matrix. The distinction here is that we impose the work test on just two shapes and their relative delays, inferring the continuous response after one drive stops without assuming passivity on arbitrary inputs or an analytic transfer function.
+
+As an example of how the sign enters gravity, a particle with fixed spatial covector has variation $2E\,\delta E=p^\mu p^\nu\delta h_{\mu\nu}$ at flat metric. Summing over the source gives the matter power $f\dot y$ for metric shear alone. Integration by parts with zero endpoint stress gives $-\int f\dot y=\int \dot f y$. When an instrumental term is present one must justify its treatment in the complete apparatus as well.
+\newpage
+\section{Why this probe costs zero}
+Use the notation $A[v]=\sum_j a_j v(s_j)$ on finitely many positive rates. The drive $f_A(x)=A[\e^{s x}]$ is cut off at zero. Say it has order $n\ge1$ if
+\[
+ A[s^k]=0\quad(0\le k<n).
+\]
+The drive and its first $n-1$ derivatives vanish at the cut. The leading example has order one. Put
+\[
+ F(s)=\frac1{1+s^2},\qquad Z_A=A[F]+\ii A[sF].
+\]
+For two drives ending at zero, the earlier integral of $f_A' y_B$ is
+\[
+ W(A,B)=-\sum_{j,k}\frac{s_j a_j b_k m(r_k)}{s_j+r_k}.
+\]
+Write $W(A)=W(A,A)$. The identity
+\begin{equation}\label{ker}
+ -\frac{r F(s)+s F(r)}{r+s}
+ =(1+rs)F(r)F(s)-F(r)-F(s)
+\end{equation}
+gives $2 W(A)=c|Z_A|^2$ when $m=a+c F$. Indeed summing the symmetrized kernel against both coefficients kills the last two terms. A constant contributes $-a A[1]^2$ to twice the cost.
+
+For the earlier drive $f$ and the probe $g$ of \eqref{B}, with coefficient lists $A$ and $B$ respectively, direct evaluation gives
+\[
+ Z_A=\frac{3+\ii}{10},\quad W(A)=\frac{c}{20},\qquad
+ Z_B=0,\quad W(B)=0.
+\]
+The sign at $r=0$ in the combined work therefore gives $c\ge0$. Zero price makes the translated probe especially useful. Nonnegative supply forces its mixed term to vanish with no need to compare two almost equal positive work values in the proof. An experiment with errors would require a quantitative version of this statement.
+\newpage
+\section{Determining the future}
+Let $s$ label a component of the second drive. Its contribution to the mixed coefficient at switch time $t$ is
+\begin{align}
+ H_s&=-A_r\left[\frac{r m(s)+s m(r)}{r+s}\right],\label{initial}\\
+ R_s(t)&=\e^{-st}\left(H_s+\int_0^t s\e^{sx}y(x)\,\dd x\right).\label{cut}
+\end{align}
+Here $A_r$ acts on the variable $r$. Up to time zero both drives are growing. Their two cross terms give $\e^{-st}H_s$. Later only the translated stress is changing. Its derivative pairs with the surviving field of the earlier drive. This uses superposition throughout the interval. A device that resets when the first drive ends would invalidate the calculation.
+
+\textbf{[Calculated]} We now have a first-order equation for each component and an algebraic constraint among all four,
+\begin{equation}\label{evol}
+ R_s'+s R_s=s\,y,\qquad R_s(0)=H_s,\qquad B[R_s(t)]=0 .
+\end{equation}
+No time evolution law for $y$ has been imposed. To exhibit a solution write
+\[
+ X(t)+\ii Y(t)=c\,\e^{-\ii t} Z_A,\qquad
+ R_s^*(t)=(X(t)+sY(t))F(s)-X(t).
+\]
+Equation~\eqref{ker} and $A[1]=0$ give $R_s^*(0)=H_s$. The three equalities $B[1]=B[F]=B[sF]=0$ give $B[R_s^*]=0$. Finally $X'=Y$ and $Y'=-X$, so
+\[
+ {R_s^*}'+sR_s^*=-sX .
+\]
+Thus $y=-X$ works. It remains to exclude every other continuous answer.
+\newpage
+Put $E_s=R_s-R_s^*$ and $\delta=y+X$. For $t>0$,
+\[
+ E_s'=s(\delta-E_s),\qquad E_s(0)=0,\qquad B[E_s(t)]=0.
+\]
+Differentiating the last equality once gives
+\[
+ \delta=\frac{B[sE_s]}{B[s]}.
+\]
+The denominator is $-6$. Substitution gives a homogeneous linear differential equation with constant coefficients for the four errors. All four start at zero, so they stay zero. For instance, if $E'=M E$, then $\e^{-Mt} E(t)$ is constant for $t>0$ and tends to zero as $t$ decreases to zero. Consequently $\delta=0$. This proves Theorem~\ref{first}.
+
+\subsection{What the sign condition adds}
+The argument uses positivity twice. The first use fixes the sign of $c$. The second forces one cross term to vanish at every delay. The second use contains much more information.
+
+To see how much, assign to a pair of drives the price
+\[
+ \frac c2|Z_A+r Z_B|^2
+\]
+at every relative delay. This rule is nonnegative for $c\ge0$. It gives all the correct common-endpoint prices and preserves both coordinates without any rotation. It can be extended to finite lists by adding the $Z$ values of drives grouped by endpoint. Such a grouping is unambiguous. A zero combination on the last open time interval has all its last-cut coefficients zero by independence of distinct exponentials. Remove that group and repeat. Yet for two equal copies of $A$ with $r=1$ it gives $2c|Z_A|^2$ at half a period. The causal rule derived below gives zero. A sign condition on payment alone leaves this distinction open. The local work integral supplies the missing relation between the two experiments.
+
+The uniqueness step is an elementary instance of a convolution support argument. General theorems go far beyond the finite exponential kernels here \cite{titch,rans}. The useful feature of these drives is that they produce a zero of the work form and expose its first nonvanishing derivative explicitly.
+\newpage
+\section{More derivatives at the switch}\label{order}
+Consider $n\ge1$ vanishing moments and a finite instantaneous term
+\[
+ m(s)=P(s)+c F(s),\qquad
+ P(s)=p_0+p_1s^2+\cdots+p_Ds^{2D}.
+\]
+Each $s^k$ represents the $k$th time derivative while the source is growing. First take $2D\le n$.
+
+\begin{theorem}\label{general}
+Let $2D\le n$ and choose any $n+3$ distinct positive rates. There is one order-$n$ probe on those rates whose translations determine the entire future of every order-$n$ drive $A$ in the test. Calibrate $m$ on the rates of the probe and $A$. Under the assumptions of Section~\ref{assume}, nonnegative work for every real relative amplitude and every $t>0$ implies
+\[
+ y_A(t)=-c\,\Re(\e^{-\ii t} Z_A),\quad t>0.
+\]
+\end{theorem}
+To construct the probe, take the coefficients $b_j$ in
+\[
+ \sum_j\frac{b_j}{z+s_j}=\frac{1+z^2}{\prod_j(z+s_j)}.
+\]
+Expansion at infinity gives $B[s^k]=0$ for $k<n$ and $B[s^n]=(-1)^n$. Evaluation at $\ii$ gives $Z_B=0$. With $1,2,3,4$ the coefficients multiplied by six give \eqref{B}.
+
+For any function $Q$ of the rate, let $H_s(Q)$ be \eqref{initial} with $Q$ in place of $m$. Direct division gives
+\[
+ H_s(r^2 Q)=s^2H_s(Q)+s^2 A[Q]-s A[rQ].
+\]
+A constant contributes zero. Repeated application gives $H_s(P)=0$, since the highest required moment has order $2D-1$. Summing against the second drive at $t=0$ proves the same price formula as before, in particular $W(B)=0$.
+\newpage
+To finish the proof, again subtract $R^*$ and form $M_j=B[s^j E_s]$. Then $M_0=0$ and
+\[
+ M_j'= B[s^{j+1}]\delta-M_{j+1}.
+\]
+It follows successively that $M_1,\ldots,M_{n-1}$ vanish, and that $\delta=M_n/B[s^n]$. This gives a homogeneous linear system for $E$ as before. Each step differentiates a finite sum of $C^1$ functions. We never differentiate the unknown reading. \hfill$\Box$
+
+\subsection{How much switch regularity is necessary?}
+\begin{proposition}\label{edge}
+Let $D\ge1$ and $p_D\ne0$. If the complete work law with no payment at the cut holds on all order-$n$ pairs with the stated sign, then $2D\le n$. A single pair on $2D+3$ rates tests the excluded case.
+\end{proposition}
+Suppose $n<2D$. Use the preceding residue construction at order $2D$ to make $B$. Choose the earlier drive $A$ by differentiating $B$ before its cut, so $A[v]=B[sv]$. This drive has order $2D-1$. The two harmonic coordinates vanish for both drives since $s^2 F=1-F$. The later probe still has zero price.
+
+Write $b=B[s^{2D}]\ne0$. For $A$, the highest term in the division identity contributes $-s p_D b$, while every lower term vanishes. Thus $R_s(0)=-s p_D b$. Positivity forces $B[R_s]=0$ at every positive delay. The same differentiation argument now gives $B[s^{2D-1} R_s]=0$ throughout that interval. Its limit at zero is $-p_D b^2$, a contradiction. \hfill$\Box$
+
+For instance, the reading $-p_1 f''$ contributes $-p_1 f'(0^-)^2/2$ up to the cut. That term disappears for an order-two switch. The proposition tells us exactly when omitting switch work becomes inconsistent within this polynomial family. It permits other laws with impulses, extra storage or a restricted set of drives.
+\newpage
+\section{A common price on actual drives}\label{common}
+The same law can apply to many drives at once. Here we specify how. Take $c\ge0$, $2D\le n$ and the rate match for every positive $s$. For an actual drive $f$ put
+\begin{equation}\label{moment}
+ \mathcal Z(f)=\ii \int_{\mathbb R}\e^{\ii x}f(x)\,\dd x,\qquad
+ \mathcal W(f)=\frac c2|\mathcal Z(f)|^2 .
+\end{equation}
+Finite sums of the switched drives are integrable. For the cut of $A$ at $t$, denoted $A_t$ when used as a function, we have
+\[
+ \mathcal Z(A_t)=\e^{\ii t}Z_A
+\]
+because $\ii/(s+\ii)=(1+\ii s)F(s)$. In particular the price depends only on the supplied function.
+\begin{equation}\label{trial}
+ \boxed{\ \mathcal W(A_0+r B_t)
+   =\frac c2\big|\e^{-\ii t}Z_A+rZ_B\big|^2 .\ }
+\end{equation}
+
+\textbf{[Calculated]} To see why the causal law gives this same price, fix $A$. Apply Theorem~\ref{general} with a zero-work probe. This gives $y_A=-X$. Each $R_s$ for any subsequent test then solves \eqref{evol} with $R_s(0)=H_s$. The first-order equation with this right side and this initial value gives $R_s=R_s^*$. Pairing with an arbitrary order-$n$ test $B$ gives
+\[
+ B[R_s^*]=X(t)\Re Z_B+Y(t)\Im Z_B.
+\]
+This is exactly the mixed term of \eqref{trial}. When the work belongs to one quadratic form on the span of these drives, time translation and polarization give the answer on finite sums. Conversely, the explicit causal receiver
+\[
+ y(x)=-P(\partial_x)f(x)-c\int_{-\infty}^x \sin(x-u)f(u)\,\dd u
+\]
+matches $-m(s)\e^{sx}$ on every growing exponential and has exact local work $\int f'y=\mathcal W(f)=\tfrac c2|\mathcal Z(f)|^2$ on every finite sum of order-$n$ drives with $2D\le n$, proving consistency of all hypotheses (including $c=0$, when the comparisons carry no wave information): indeed, for each $1\le k\le D$, integrating by parts shows $\int f'f^{(2k)}=0$ because derivatives of $f$ through order $2k-1\le n-1$ are continuous (and the $k=0$ term is a vanishing endpoint difference), while the oscillator term integrates by parts to $\tfrac c2\iint \cos(x-u)f(x)f(u)\,\dd u\,\dd x=\tfrac c2|\int \e^{\ii x}f(x)\,\dd x|^2$.
+
+The surviving state of the drive in these work experiments consists of two real numbers. To establish their operational meaning we must ask which observations a person arriving later can make.
+\newpage
+\section{A probe that starts later}\label{later}
+The translated exponential tests extend all the way into the past. A later observer cannot send one of them. We require a probe that vanishes outside the open interval $(a,a+T)$ for any $a\ge0$, $T>0$.
+
+\begin{theorem}\label{observer}
+Let $a\ge0$ and $T>0$. Assume the common nonnegative quadratic price on the span of the drives in Section~\ref{common} with the pair prices \eqref{trial}. For every complex number $z$ there exists a real probe $p_z$ confined to $(a,a+T)$ such that, for all earlier $A$,
+\begin{equation}\label{subtract}
+ \mathcal W(A_0+p_z)=\frac c2|\e^{-\ii a}Z_A-z|^2 .
+\end{equation}
+The probe is a difference of two allowed drives. If $c>0$, the baseline and the two probes with $z=1,\ii$ distinguish precisely the states distinguishable by any further work test.
+\end{theorem}
+
+\subsection{Preparing both coordinates}
+First choose a real order-$n$ drive $C$ with $Z_C=z$. For this purpose take a train $L$ whose coefficients are the residues of $1/\prod_{j=1}^{n+2}(w+s_j)$. It has order $n+1$ by expansion at infinity. Its value at $\ii$ is nonzero, so $Z_L\ne0$. For the derivative train $L'[v]=L[sv]$ we have
+\[
+ Z_{L'}=L[sF]+\ii L[1-F]=-\ii Z_L.
+\]
+Thus real combinations of $L,L'$ supply any $z$. Both have the required order. This use of derivatives is simply a change of coefficients of a finite sum of exponentials.
+
+Now continue the exponential formula for $C$ beyond its cut. We will modify this continuation to make it silent at $T$, while preserving its two coordinates at zero. A silent continuation can be added to any comparison without changing its cost.
+\newpage
+\subsection{Removing the entire past}
+Use local time $u=x-a$. Form the uncut exponential sum $Q(u)$ by dividing each coefficient of $C$ by $1+s^2$. Write $D_u$ for differentiation. Then
+\[
+ (1+D_u^2)Q=C,\qquad Q(0)+\ii Q'(0)=z .
+\]
+Split $Q=U+V$ so that $U$ vanishes to order $n+2$ at zero and $V$ to that order at $T$. To do it set
+\[
+ L(u)=\frac{\e^u-1}{\e^T-1},\qquad R(u)=1-L(u).
+\]
+Expand $(L+R)^{2n+3}Q$. Each term contains at least $n+2$ factors of $L$ or at least $n+2$ factors of $R$. Group the first terms into $U$ and the second into $V$. These are still finite sums with positive rates, since multiplying by $\e^u$ increases a rate by one.
+
+Put $B=(1+D_u^2)V$. The difference $C-B$ vanishes to order $n$ at zero and has coordinates $U(0)+\ii U'(0)=0$. Thus $B$ has order $n$ at zero and $Z_B=z$. At $T$ the same sum vanishes to order $n$ and its endpoint coordinates are $V(T)+\ii V'(T)=0$. Use the actual pulse
+\[
+ p_z(x)=
+ \begin{cases}
+ B(x-a),& a<x<a+T,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+It equals the cut at $a+T$ minus the cut at $a$ of the same exponential sum. The two pasts cancel pointwise. The cut at $a+T$ costs zero. A vector of zero price is orthogonal to every vector for a nonnegative quadratic form, as follows by varying its signed coefficient. Dropping it in the work expression leaves precisely \eqref{subtract}.
+\newpage
+\subsection{Reading the result and returning the energy}
+Write $D=\mathcal W(A_0)$, $D_1=\mathcal W(A_0+p_1)$ and $D_{\ii}=\mathcal W(A_0+p_{\ii})$. Then
+\[
+ \boxed{\quad \e^{-\ii a} Z_A =
+   \frac{D+c/2-D_1}{c}+\ii\frac{D+c/2-D_{\ii}}{c} .\quad}
+\]
+This proves that the three work readings recover the two coordinates when $c>0$. These are separate runs with the same preparation. Conversely, if two histories give the same coordinates, their difference has zero price. It can be added to any continuation without affecting the work. This proves Theorem~\ref{observer}. \hfill$\Box$
+
+Taking $z=\e^{-\ii a}Z_A$ makes the total price zero. In this lossless channel the later drive returns the energy left by the first. We have assumed complete control of the signed source and no other energy losses.
+
+\subsection{The cost of a short reading}
+The shorter the available interval, the harder it can be to realize the probe. In fact any continuous pulse $p$ confined to $(a,a+T)$ with $\mathcal Z(p)=-\e^{\ii a}z$ satisfies
+\[
+ |\Re z|
+ =\left|\int_a^{a+T}\sin(x-a)\,p(x)\,\dd x\right|
+ \le T^2\,\sup_x |p(x)|.
+\]
+The bound follows from $|\sin(x-a)|\le T$ on the interval. For the unit real probe a peak of at least $1/T^2$ is necessary. This estimate is deliberately conservative. It makes no assertion that the explicit pulses attain this scale.
+
+The division by $c$ is also material. A small coupling makes the differences hard to detect. Exact distinguishability gives no guarantee of a usable signal at a specified precision.
+\newpage
+\section{Which part is gravity?}
+In Exchange Physics an exchange can leave evidence that changes a later comparison \cite{ep}. Here the two coordinates specify exactly that evidence for one family of interventions. The later probe can determine both from energy changes. The relation of those changes to gravity requires a physical calibration.
+
+\textbf{[Assumed]} Let one metric describe both the shear of Section~2 and a static source. In units with light speed one and signature $(+---)$ suppose its linearized equation and curvature convention are
+\[
+ G^{(1)}_{\mu\nu}=\frac{1}{2b}T_{\mu\nu},\quad b\ne0,\qquad
+ R_{\mu\nu}=\partial_\rho\Gamma^\rho_{\mu\nu}
+ -\partial_\nu\Gamma^\rho_{\mu\rho}+\cdots .
+\]
+Only the response on the growing exponentials is needed for calibration. The transverse trace-free projection of $-2G^{(1)}$ on this mode gives $(s^2+1)$ times the metric shear. Consequently $c=1/b$ if the measured field is the metric shear with an additive instantaneous reading as in \eqref{four}.
+
+\textbf{[Calculated]} Theorem~\ref{first} gives $b>0$. For a regular static pressureless source to leading order, write
+\[
+ \dd s^2=(1+2\Phi)\dd t^2-(1-2\Psi)\dd\mathbf x^2 .
+\]
+The time and radial equations give $2(r^2\Psi')'=r^2\rho/(2b)$ and $\Phi'=\Psi'$. Hence
+\[
+ a_r=-\frac{c}{16\pi}\frac{M(r)}{r^2},
+ \qquad M(r)=4\pi\int_0^r \rho(u)u^2\,\dd u.
+\]
+Positive mass attracts under these premises (matching the standard link between positive field energy and Newtonian attraction in linearized gravity \cite{deser,wald}). The applied stress leaves a freely oscillating standing mode. Both statements use the same $c$.
+
+If the metric equation is already known at every time, its vacuum part gives the oscillator equation directly. The separate inference from work is useful precisely when that time evolution is in question.
+\newpage
+\section{What remains to be explained}
+The beginning of the argument is an experimental question. How much work does it take to superpose a second drive on the first? For the four calibrated rates a particular drive has zero price. A real continuous change in the subsequent signal would then create a mixed work term at some delay. An appropriate signed multiple of the second drive would extract net energy from the reference preparation. That is the specific consequence excluded by the work premise.
+
+The result is exact for a single spatial mode. Choosing an inverse frequency as a unit does not derive the relation between frequency and physical wavelength. A theory of propagation from one place to another must also specify the spatial modes, their phases and their common clock. A calculation of outgoing energy must include the support, the emitter and any other mode that is excited.
+
+\textbf{[Open]} The price scale is free. Multiplying the field response and the supply by the same positive constant preserves the argument. The exchange mechanism must set that scale relative to independent mass, length and time measurements. It must also explain why the energy entering the field calculation is the amount the complete source loses. These are necessary tests before the construction can predict the numerical strength of gravity.
+
+\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-reciprocity}{Reproducible calculations, source manuscripts, and independent clean-room referee reports (no journal peer review).}}\par
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{willems} J. C. Willems. \href{https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/1972.1.pdf}{Dissipative dynamical systems, Part I. General theory}. \emph{Arch. Rational Mech. Anal.} \textbf{45}, 321--351 (1972).
+\bibitem{pick} V. Bolotnikov and A. Kheifets. \href{https://www.math.wm.edu/~vladi/ot165.pdf}{Boundary Nevanlinna--Pick interpolation problems for generalized Schur functions}, in \emph{Operator Theory: Advances and Applications} \textbf{165}, 67--119 (2006).
+\bibitem{titch} E. C. Titchmarsh. The zeros of certain integral functions. \emph{Proc. London Math. Soc.} (2) \textbf{25}, 283--302 (1926). \doi{10.1112/plms/s2-25.1.283}.
+\bibitem{rans} T. Ransford. A short complex-variable proof of the Titchmarsh convolution theorem (2020). \ax{2011.05420}.
+\bibitem{deser} S. Deser. How special relativity determines the signs of the nonrelativistic Coulomb and Newtonian forces. \emph{Am. J. Phys.} \textbf{73}, 652--655 (2005). \ax{gr-qc/0411026}.
+\bibitem{wald} R. M. Wald. \emph{General Relativity}. University of Chicago Press (1984).
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\end{thebibliography}
+\endgroup
+\end{document}

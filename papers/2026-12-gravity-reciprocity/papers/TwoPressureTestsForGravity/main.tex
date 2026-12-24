@@ -1,0 +1,315 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \setlength{\emergencystretch}{1.5em}
+\fi
+\title{Two Pressure Tests for the Sign of Gravity}
+\author{Jonathan Washburn}
+\hypersetup{pdftitle={Two Pressure Tests for the Sign of Gravity},pdfauthor={Jonathan Washburn},pdfsubject={The static force and the energy of a standing wave},pdfkeywords={Exchange Physics, radiation, attraction, light, stress, reciprocal response}}
+\RecognitionRunningHeads{Two Pressure Tests for the Sign of Gravity}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifinstituteformat\renewcommand{\Box}{\mathord{\mdlgwhtsquare}}\else\renewcommand{\Box}{\square}\fi
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Two Pressure Tests\\for the Sign of Gravity}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\begin{abstract}
+Two packets flying in opposite directions can change the pressure they exert without changing their total energy or momentum. Can the work lost in one standing wave mode driven by such a source tell us which way a body falls? We construct two conserved sources using free fields and compensating light beams. We derive the static force coefficient as a positive weighted sum of their wave responses, assuming the ordered exchange reading for light and one reciprocal massless interaction for waves and static fields. If the driven modes balance energy independently and absorb nonnegative energy, any nonzero response gives attraction. The second variation also tests whether clocks and spatial distances respond equally. A reversible model shows how energy conservation together with positive mode energy fixes the sign while leaving every positive strength possible. The exchange signal alone supplies neither the common propagation law nor Newton's constant.
+\end{abstract}
+\section{A change of direction with no change of energy}
+Let two unit masses travel at speed $3/5$. One goes east, the other west. Now turn both trajectories through a right angle. In units with $c=1$ the pair has energy $5/2$ and momentum zero in either case. Its momentum flux per unit volume along the east axis drops from $9/10$ to zero.
+\begin{center}
+\begin{tikzpicture}[>=Latex,line width=.8pt]
+\foreach \x/\a/\lbl in {0/0/{east and west},6/90/{north and south}}{
+ \begin{scope}[shift={(\x,0)}]
+  \draw[gray!55,thin] (-1.6,0)--(1.6,0) (0,-1.0)--(0,1.0);
+  \foreach \b in {0,180}{
+   \fill (\a+\b:.28) circle(2pt);
+   \draw[->,very thick] (\a+\b:.28) -- (\a+\b:.95);}
+  \node[below] at (0,-1.04){\small \lbl};
+ \end{scope}}
+\node at (3,0){or};
+\end{tikzpicture}
+\captionof{figure}{The two preparations have different pressures. A periodic change of their proportions can drive a wave without a modulation of the energy density.}
+\end{center}
+\newpage
+\section{What connects a wave to a static force?}
+A light probe can tell the two preparations apart. Now let the source do work on a field until its varying pressure returns to zero. The energy left in that field tests the orientation of the coupling. Deser showed how positive free energy fixes the Newtonian sign in linearized Einstein gravity \cite{deser}. Here we ask how far one can get starting with a particular exchange detector \cite{ep,opt}, before choosing Einstein's trace coefficient.
+
+Use the Minkowski product $P\cdot K=P^0 K^0-\mathbf P\cdot\mathbf K$, with $\eta=\diag(1,-1,-1,-1)$. A stress $T$ is a real symmetric tensor. Write $T:U=T^{ab}U_{ab}$, $\tr T=\eta_{ab}T^{ab}$ and $P P=P\otimes P$. The response $F(T,U)$ is a real number. It includes both the action of a source $T$ and the reading of a receiver $U$.
+
+\textbf{[Assumed] Common response.} In a linear regime let the long-range field $h$ obey, after a choice of coordinates,
+\begin{equation}\label{pole}
+ \Box h_{ab}=-2\,\mathcal F(T)_{ab},\qquad
+ \mathcal F(T)_{ab}U^{ab}=F(T,U),\qquad
+ \Box=\partial_t^2-\nabla^2 .
+\end{equation}
+Here $F$ is bilinear, symmetric, independent of frequency and wave vector, and extends to individual stress components before imposing conservation. Terms that vanish against conserved receivers may be removed. The minus sign sets the convention for $F$, which can have either sign. The receiver's first-order energy shift per volume is $h:U/2$. We use the same $F$ in the static limit and in the causal response to a drive. In Fourier variables this amounts to a common massless pole, the factor inverse to $\mathbf k^2-\omega^2$ with retarded boundary conditions.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick, every node/.style={font=\small}]
+\node (a) at (0,0) {source $T$};
+\node[draw,rounded corners=2pt,inner sep=6pt] (b) at (3.65,0) {coupling $\mathcal F$};
+\node (c) at (8,.74) {static Green function};
+\node (d) at (8,-.74) {retarded Green function};
+\node (e) at (12.1,0) {reading $U$};
+\draw[->] (a)--(b); \draw[->] (b.east)--(c.west); \draw[->] (b.east)--(d.west);
+\draw[->] (c.east)--(e.west); \draw[->] (d.east)--(e.west);
+\end{tikzpicture}
+\captionof{figure}{Reciprocity applies to the two couplings in $F(T,U)$. Interchanging the source and receiver in a retarded experiment would also interchange their times.}
+\end{center}
+To see what this excludes, give the static path alone a force proportional to the product of the two stress traces. A sufficiently strong repulsive contribution would send a body outward. Neither the light reading nor the energy in a free wave would change. Such a term would need an independent interaction, for instance an instantaneous potential in a preferred frame.
+\newpage
+\section{The light reading from an ordered pair of exchanges}
+Two exchange histories can give identical final weights and still give different weights at the next encounter. For a complex input $z$ use the reversible turn
+\[
+ L(z)=\frac{1}{\sqrt{1+|z|^2}}
+ \begin{pmatrix}1&-\bar z\\ z&1\end{pmatrix}.
+\]
+Apply $L(z)L(iz)$ and $L(iz)L(z)$ to $(1,0)^{\mathsf T}$. Their first entries are $a_\mp=(1\mp i|z|^2)/(1+|z|^2)$, their second entries both $(1+i)z/(1+|z|^2)$. With $z=1$, the next turn $L(-1)$ gives first weights $1/2$ and $1$. A comparison of the first entries with a shared phase reference gives
+\[
+ \operatorname{Im}\frac{a_+-a_-}{(a_++a_-)/2}=2|z|^2.
+\]
+Represent a ray by a complex two-vector $k$ and the future null vector $K=K(k)$ defined by
+\[
+ kk^\dagger=\begin{pmatrix}K^0+K^3&K^1-iK^2\\K^1+iK^2&K^0-K^3\end{pmatrix}.
+\]
+The determinant is zero. Every future nonzero null vector arises this way by factoring a positive rank-one matrix. For a stream with momentum $P=K(u)+K(v)$, take a complex alternating bilinear input (a model choice vanishing on the diagonal). Expanding on the basis and its sum gives $z=\beta\det[k,u]$ for the first constituent and the same rule for $v$. Since $|\det[k,u]|^2=2K\cdot K(u)$, the sum of the two comparisons is $4|\beta|^2 K\cdot P$.
+
+\textbf{[Calculated] Crossing rate.} Let $\mathbf e=\mathbf K/K^0$, $\mathbf w=\mathbf P/P^0$, with $nP^0$ labels per volume. A crossing at $\mathbf x$ on $t=\mathbf e\cdot\mathbf x$ comes from $\mathbf x-\mathbf w(\mathbf e\cdot\mathbf x)$ at $t=0$. The Jacobian $1-\mathbf e\cdot\mathbf w$ times $nP^0 K^0$ gives $nK\cdot P$ per transverse area and affine interval. This supplies a second factor.
+
+\textbf{[Assumed] Field identification and conversion to work.} Identify this local detector rate, converted with a real gain $o(k)$ at unit weight $n=1$, with the reduced long-range response $F(PP,KK)$ in \eqref{pole} (note that $-\tfrac12\Box h(K,K)$ equals pointwise null focusing $\Ric(K,K)$ in harmonic gauge $\lambda=B+A/2=0$, whereas for general $B$ the gauge piece $(K\cdot\partial)^2\chi$ drops out only upon integration along a complete ray with suitable decay). This supplies the premise
+\begin{equation}\label{opt}
+ F(PP,KK)=a(k)(P\cdot K)^2,\qquad a(k)=4|\beta|^2 o(k).
+\end{equation}
+The detector calculation leaves its absolute calibration and sign open. For instance, the mixed part of the comparison price $p(s)=s^2/2$ is $p(s+x)-p(s)-p(x)=sx$. Reversing the conversion of the reference $s$ reverses this work even though both detector histories remain intact.
+\newpage
+\section{What light cannot determine}
+\begin{theorem}\label{form}
+With reciprocal bilinear response and the light response \eqref{opt} on all streams of unit weight (including null ones) and all nonzero light probes, two constants $A,B$ suffice. For every pair of stresses,
+\begin{equation}\label{AB}
+ F(T,U)=A\,T:U+B\,\tr T\,\tr U .
+\end{equation}
+The gain on every ray is $A$. Every real $B$ gives the same light response \eqref{opt}.
+\end{theorem}
+\begin{proof}
+Use two photons $K,L$ as source and receiver. Reciprocity gives
+$(a(k)-a(l))(K\cdot L)^2=0$. Two nonparallel rays have nonzero product. For parallel rays, use a third ray in a different direction. This gives the single gain $A$, including for different spinor phases and normalizations.
+
+Fix $P$. The quadratic form
+\[
+ Q_P(V)=F(PP,VV)-A(P\cdot V)^2
+\]
+vanishes for $V=(1,\mathbf n)$ on the unit sphere. Writing $Q_P(1,\mathbf n)=c+2b\cdot\mathbf n+\mathbf n^{\mathsf T}D\mathbf n$ with $D$ symmetric, opposite directions give $b=0$. Coordinate directions then give $D_{ii}=-c$. Taking the normalized sums of each pair of axes gives $D_{ij}=0$ for $i\ne j$. Thus $Q_P(V)=c(P)V^2$ where $V^2=V\cdot V$.
+
+The rest vector $e_0=(1,0,0,0)$ is a stream, represented by the two basis spinors. Reciprocity with this stream gives
+\[
+ c(P)=Q_P(e_0)=Q_{e_0}(P)=c(e_0)P^2 .
+\]
+Set $B=c(e_0)$. The equality holds for all receivers $VV$. These span the space of symmetric tensors by polarization. The source dyads of light and rest also span it. Indeed, any linear functional vanishing on them gives a quadratic form vanishing on the light cone and at rest, hence zero by the calculation above. Bilinearity proves \eqref{AB}. Since $\tr(KK)=0$, changing $B$ leaves \eqref{opt} intact.
+\end{proof}
+
+This argument uses no prior invariant ansatz for the general functional $F$, though Lorentz structure enters through the premise \eqref{opt}. Its strength comes from asking for a single reciprocal extension to all stresses. A measurement restricted to freely propagating conserved plane waves would give less information.
+
+For a source at rest define the clock and spatial coefficients by
+\[
+ C=F(e_0e_0,e_0e_0)=A+B,\qquad
+ L=F(e_0e_0,e_1e_1)=-B .
+\]
+Light determines $C+L$. The difference $C-L$ needs a second test. Equivalently,
+\[
+ F=A\big(T:U-\tfrac12\tr T\,\tr U\big)+\lambda\,\tr T\,\tr U,
+ \qquad\lambda=B+A/2 .
+\]
+These are the standard massless tensor and scalar structures in conserved-source exchange \cite{np,will}, with $C=A/2+\lambda$ and $L=A/2-\lambda$. Here the two pressure patterns isolate $A$ and $\lambda$ separately; the idealized tests below are analytical thought experiments rather than experimental proposals.
+\newpage
+\section{Two pressure patterns suffice}
+For a wave along the third axis, write $q=(1,0,0,1)$. Conservation $q_a S^{ab}=0$ gives $S^{0b}=S^{3b}$. Substituting in \eqref{AB} cancels all the components involving either of those indices. With
+\[
+ u=(S^{11}-S^{22})/2,\quad v=S^{12},\quad w=(S^{11}+S^{22})/2,
+\]
+the result is
+\begin{equation}\label{screen}
+ F(S,S)=2A(u^2+v^2)+2(A+2B)w^2 .
+\end{equation}
+The first two entries change shape in the transverse plane. The last one changes area. It would be wrong to impose positivity on arbitrary stresses. Two nonparallel light dyads have zero self response and a nonzero mutual response when $A\ne0$. Their sum and difference then have opposite signs.
+
+To isolate the coefficients, set a reference mass and volume to one. Each particle contributes $PP/E$, where $E=P^0$. For the first pair use $(E,|\mathbf p|)=(5/4,3/4)$. For the second test compare eight groups of four of those particles with three groups at $(5/3,4/3)$ plus twenty at rest. Each group has one particle along each of $\pm x,\pm y$. All masses equal one.
+\begin{center}
+\captionof{table}{[Calculated] The two differences have vanishing energy and momentum components. Along each occupied axis a pair contributes $2|\mathbf p|^2/E$.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Preparation & Count & Energy & $T^{11}$ & $T^{22}$\\
+\midrule
+Pair on $x$ & 2 & $5/2$ & $9/10$ & 0\\
+Pair on $y$ & 2 & $5/2$ & 0 & $9/10$\\
+\midrule
+Eight slow groups & 32 & 40 & $36/5$ & $36/5$\\
+Three fast groups and twenty at rest & 32 & 40 & $32/5$ & $32/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mix the two populations of each test with proportions $(1\pm f)/2$, $|f|\le1$. The coefficient of $f$ is half the difference. Its only nonzero block, in the $xy$ plane, is
+\[
+ S_+=\tfrac9{20}\diag(1,-1),\qquad S_0=\tfrac25\diag(1,1).
+\]
+Both are divergence free for any modulation $f(t,z)$. A preparation by actual collisions would also need the stresses of the machinery driving those collisions. Table~1 gives kinematics. The dynamical test below applies to the $\cos z$ Fourier component of the total source; by spatial translation invariance its leading-order energy balance decouples from the uniform $k=0$ and static $k=2$ pieces, while the $k=0$ response is not treated here.
+\newpage
+\section{Free fields can drive the two patterns}
+A source built from waves avoids the question of who turns the particles. Work on a flat periodic domain. For $|b|\le1$ write
+\[
+ f=\tfrac b2\sin(t-z),\quad g=\tfrac b2\sin(t+z),\quad
+ U=1+f+g,\quad V=g-f .
+\]
+For the shape test take the source-free Maxwell field $B_x=U$, $E_y=V$ with all other components zero, in rationalized units. For the area test take a free massless matter scalar $\phi=t-b\cos t\cos z$ with canonical kinetic term. Its derivatives are $\phi_t=U$, $\phi_z=V$. The same equations $U_t=V_z$ and $V_t=U_z$ verify both solutions. The matter scalar supplies a source here. It is distinct from any additional gravitational degree of freedom.
+
+The Maxwell stress has spatial entries $\delta_{ij}(U^2+V^2)/2-E_iE_j-B_iB_j$. The scalar stress is $\partial^a\phi\,\partial^b\phi-\eta^{ab}(\partial\phi)^2/2$. For either field,
+\[
+ T^{00}=T^{33}=\tfrac12+f+g+f^2+g^2,\qquad
+ T^{03}=(1+f+g)(f-g).
+\]
+The transverse block is $\diag(\sigma,1)(1/2+f+g+2fg)$, with $\sigma=-1$ for light and $+1$ for the scalar.
+
+\textbf{[Calculated] Cancellation by two beams.} Add independent null streams along $+z,-z$ with laboratory energy densities
+\[
+ n_+=1-f-f^2,\qquad n_-=1-g-g^2 .
+\]
+Each density is constant along its own rays and is at least $1/4$. Their contributions to energy and longitudinal pressure are $n_++n_-$ and to momentum $n_+-n_-$. The complete source has $T^{00}=T^{33}=5/2$ and $T^{0i}=0$ everywhere. The beams leave the transverse block unchanged.
+
+The part odd under $z\mapsto z+\pi$ is exactly
+\[
+ \frac{T(t,z)-T(t,z+\pi)}2
+ =b\sin t\cos z\,\diag(\sigma,1)
+\]
+on the transverse plane, zero elsewhere. The product $fg$ cancels. Taking $b=-9/20$ for Maxwell and $b=2/5$ for the scalar gives precisely $S_+$ and $S_0$. Light crossing a magnetic background is a known way to source gravitational waves \cite{gert}. The additional streams isolate the pressure variation without omitting a compensating stress.
+
+These are exact solutions for free matter in flat spacetime. The calculation uses their leading stress as gravitational coupling tends to zero. The waves continue after the first cycle. Nothing has to switch them off.
+\newpage
+\section{The work in one cycle}
+\begin{theorem}\label{rule}
+Under the hypotheses of Theorem~\ref{form}, set $P=F(S_+,S_+)$ and $D=F(S_0,S_0)$. In the units of Table~1 the responses are
+\begin{equation}\label{sum}
+ \boxed{\quad C=\frac{100}{81}P+\frac{25}{16}D,\qquad
+ L=\frac{100}{81}P-\frac{25}{16}D .\quad}
+\end{equation}
+For the common response \eqref{pole}, suppose matter (including the source) couples to $h$ through the energy shift $\tfrac12 h:T$, and each of the two variations drives an independently balanced $\cos z$ mode from rest (meaning the energy lost by matter through that Fourier component equals the free energy gained by that mode), with no interaction energy left at the end and nonnegative free energy. Then $P,D\ge0$. If either is nonzero, $C>0$ and $|L|\le C$. Equality $L=C$ is equivalent to $D=0$.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{screen} gives $P=81A/200$ and $D=8(A+2B)/25$. Substitution gives \eqref{sum}, which is the standard tensor-plus-scalar decomposition $C=A/2+\lambda$, $L=A/2-\lambda$ rewritten in the normalization of Table~1. To see which sign a wave selects, take a periodic volume with one spatial period $2\pi$ along $z$. Drive $S\sin t\cos z$ for $0<t<2\pi$ in units where the wave number is one. Let $y$ be the $\cos z$ amplitude of $h:S$ and $R=F(S,S)$. With zero initial data,
+\begin{align*}
+ y''+y&=-2R\sin t, &
+ y(t)&=R(t\cos t-\sin t), & y'(t)&=-Rt\sin t .
+\end{align*}
+At the end, $y=2\pi R$ and $y'=0$. A standing field remains.
+
+To fix the work sign, vary $g^{ab}p_a p_b=m^2$ at fixed spatial covector with $g=\eta+h$. Then $2E\,\delta p_0=h_{ab}P^aP^b$. For minimal metric coupling of either the particles or the free Maxwell and scalar fields of Section~6, the first-order Hamiltonian variation $\delta H=-\delta L=\tfrac12 h:T$ yields the matter power $T:\dot h/2$. For this transverse contrast a coordinate shift integrates to zero by periodicity in $x,y$. Per squared spatial norm $\int\cos^2 z\,\dd^3x$, the net change of matter energy is
+\begin{equation}\label{work}
+ \Delta E_{\rm m}=\frac12\int_0^{2\pi}\sin t\,y'(t)\,\dd t
+ =-\frac{R}{2}\int_0^{2\pi}t\sin^2t\,\dd t=-\frac{\pi^2}{2}R .
+\end{equation}
+The mode gains the opposite amount. Positivity for the two tests proves the sign assertions by \eqref{sum}.
+\end{proof}
+This is the work in a single standing mode. At the endpoints the driving stress in this mode is zero. The strain need not return to its initial value. The premise concerns the free energy added to the mode, not merely the positivity of the initial and final total energies.
+
+There is a real restriction on the background. On a flat spatial torus the linear Einstein constraint has $2G^{(1)}_{00}=\nabla^2 h_{ii}-\partial_i\partial_j h_{ij}$ in our signature, with spatial indices summed. Its integral vanishes, whereas our total energy is positive. The nonzero mode allows zero initial data since its $T^{0a}$ vanish. A self-gravitating realization of the full source would need a consistent background.
+\newpage
+\section{An exchange that fixes the drive sign}
+There is an explicit reversible realization of positivity that avoids a prescribed cycle and shows directly where the positive mode-energy premise enters. Represent two coherent alternatives by a unit vector $(x,y,z)$ on the Bloch sphere. Here $z$ is a population difference, and we use $u$ for the spatial coordinate. A field splitting $h$ acts through the Hamiltonian $(\sigma_y+h\sigma_z)/2$ with Pauli matrices and $\hbar=1$. Thus
+\[
+ x'=z-hy,\qquad y'=hx,\qquad z'=-x,\qquad
+ \frac{\dd}{\dd t}\frac{y+hz}{2}=\frac{z h'}{2}.
+\]
+At zero coupling $(x,y,z)=(-\cos t\cos u,\sin u,\sin t\cos u)$ solves the evolution and realizes the modulation of the two populations. Finite feedback changes this solution. Only its unperturbed motion enters a leading response calculation.
+
+For a distributed spin use $\langle f\rangle=\pi^{-1}\int_0^{2\pi} f(u)\,\dd u$, and define $m=\langle z\cos u\rangle$. The free solution gives $m=\sin t$. Couple real modes $r_i$ with independent read and drive coefficients $s_i,d_i$,
+\begin{equation}\label{drive}
+ h(t,u)=H(t)\cos u,\qquad H=\sum_i s_i r_i,\qquad r_i''+r_i=d_i m .
+\end{equation}
+The integrated spin energy $\langle y+hz\rangle/2$ therefore changes at rate $mH'/2$.
+For the shear $N(r)=\left(\begin{smallmatrix}1&r\\0&1\end{smallmatrix}\right)$, the comparison cost is
+\[
+ p(N(r))=\tfrac12\tr(N^\dagger N)-1=r^2/2 .
+\]
+Indeed the eigenvalues of $N^\dagger N$ are $\lambda,\lambda^{-1}$, giving the reciprocal comparison $(\lambda+\lambda^{-1})/2-1$ of Exchange Physics \cite{ep}.
+
+\textbf{[Assumed] Physical energy.} Assign each mode the energy $Z_i[p(N(r_i))+p(N(r_i'))]$ with $Z_i>0$. Add the integrated spin energy. For an isolated system the derivative has to vanish.
+\[
+ 0=m\sum_i (s_i/2+Z_i d_i)\,r_i'.
+\]
+At an active state $m\ne0$, allow arbitrary independent incoming velocities. The coefficients must vanish one at a time. Applying $\partial_t^2+1$ to $H$ in \eqref{drive} and comparing with the response to $m$ gives
+\begin{equation}\label{square}
+ d_i=-s_i/(2Z_i),\qquad R=-\tfrac12\sum_i s_i d_i=\sum_i\frac{s_i^2}{4Z_i}.
+\end{equation}
+Reversing both couplings leaves $R$ unchanged. Reversing only one violates balance for some initial velocity whenever the channel couples. This is an independent model of a reciprocal mode coupling. Section~6 supplies the conserved stress histories.
+\newpage
+\section{Which way the body falls}
+\textbf{[Assumed] Metric reading.} Take $h$ as the physical metric perturbation read by clocks and slow test bodies, with weak static mass density $\rho$ at rest in three spatial dimensions, negligible pressure at this order, regularity at the center and decay at infinity. Use isotropic coordinates
+\[
+ \dd s^2=(1+2\Phi)\dd t^2-(1-2\Psi)\dd\mathbf x^2 .
+\]
+The static equations from \eqref{pole} are $\nabla^2\Phi=C\rho$ and $\nabla^2\Psi=L\rho$. For a spherical source, integrating each over a ball gives
+\begin{equation}\label{acc}
+ a_r=-\Phi'(r)=-\frac{C}{4\pi}\frac{M(<r)}{r^2},
+ \qquad \Psi'(r)=\frac{L}{4\pi}\frac{M(<r)}{r^2},
+\end{equation}
+where $M(<r)=4\pi\int_0^r \rho(s)s^2\,\dd s$. The first equality uses the slow test-body geodesic equation $\ddot x^i=-\Gamma^i_{00}$. By Theorem~\ref{rule}, the force points inward wherever $M(<r)>0$ if at least one mode responds and both are passive.
+
+For the special case $D=0$, $B=-A/2$ and $C=L=A/2$. This is also the branch selected by the spherical light equilibrium $\Ric(K,K)=A T(K,K)$ of \cite{opt}. To see the additional restriction it imposes, write $f=\Phi'$, $g=\Psi'$. The linearized spatial Ricci tensor is $\delta_{ij}\nabla^2\Psi+\partial_i\partial_j(\Psi-\Phi)$ and $\Ric_{00}=\nabla^2\Phi$. Subtract the pointwise null focusing readings $\Ric(K,K)$ of a radial and a tangential ray of equal frequency. Their matter couplings agree, so
+\[
+ (f-g)'=(f-g)/r,\qquad
+ (f-g)/r\longrightarrow0\ \text{at infinity}.
+\]
+Thus $f=g$. Either reading now gives $2(r^2 f)'=A r^2\rho$. Regularity removes the integration constant. A responsive shear mode then selects $G_{\rm N}=A/(8\pi)>0$.
+
+\subsection{A test using the spatial response}
+More generally, in the exterior with $C>0$ and both modes passive ($P,D\ge 0$), the parametrized post-Newtonian ratio of spatial to clock potential \cite{will} satisfies
+\[
+ \gamma=\frac{L}{C},\qquad -1\le\gamma\le1,\qquad
+ \frac{D}{P}=\frac{64}{81}\,\frac{1-\gamma}{1+\gamma}\quad(P>0).
+\]
+That a positive-energy massless scalar lowers $\gamma$ below one is standard in scalar--tensor gravity \cite{will}. Cassini radio tracking gave $\gamma-1=(2.1\pm2.3)\times10^{-5}$ \cite{cassini}. The result is consistent with the silent area channel. Applying it here assumes these potentials describe the solar field and radio propagation on that scale. It provides no evidence specific to the detector in Section~3.
+\newpage
+\section{What would undo the inference?}
+The sign follows from the connection between the force and the energy of a free wave. The following changes isolate three distinct issues.
+
+\textbf{Separate static interactions.} Start with $A>0$, $B=-A/2$ and $C=A/2$. Add a scalar response instantaneous in a preferred frame, with static numerator $-2C\,\tr T\,\tr U$ multiplying the same inverse spatial Laplacian. Its contraction with light vanishes. It stores no freely propagating wave and makes zero net reversible contribution over a closed drive. Yet it changes the rest coefficient to $-C$. This deliberately violates the common propagation hypothesis and relativistic causality. A detector comparison and a free wave test alone would miss the change.
+
+\textbf{A second radiating field.} Instead add a positive massless scalar contribution $\lambda\tr T\,\tr U$ to the original $F$, with $\lambda>0$. This preserves reciprocity, the light response \eqref{opt} and the propagation speed. It gives $C=A/2+\lambda$, $L=A/2-\lambda$ and $D=16\lambda/25$. Both tests remain passive. A principle excluding this additional degree of freedom is necessary to infer equal gradients from energy alone.
+
+\textbf{The size of the response.} With one coordinate, $s=1$ and $Z=1/(4R)$ realize any prescribed $R>0$ in \eqref{square}. The comparison function fixes a shape. Its conversion to physical energy and the coupling of a measured stress to a mode require a further relation. A determination of Newton's constant would have to fix this ratio in units defined independently of gravity.
+
+The pressure tests turn a choice of sign into a question about a physical process. Does the field that changes a clock receive energy through precisely the same exchange when it propagates freely? The calculation identifies the consequence of an affirmative answer and the extra mechanism needed to obtain it.
+\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-reciprocity}{Reproducible calculations, source manuscripts, and independent clean-room referee reports (no journal peer review).}}\par
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{deser} S. Deser. How special relativity determines the signs of the nonrelativistic Coulomb and Newtonian forces. \emph{Am. J. Phys.} \textbf{73}, 752--755 (2005). \ax{gr-qc/0411026}.
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{opt} J. Washburn. \emph{The Inverse-Square Law from Ordered Exchanges}. Preprint (2026). \doi{10.5281/zenodo.25580615}.
+\bibitem{np} F. Niedermann and A. Padilla. Gravitational mechanisms to self-tune the cosmological constant. Obstructions and ways forward. \emph{Phys. Rev. Lett.} \textbf{119}, 251306 (2017). \ax{1706.04778}.
+\bibitem{will} C. M. Will. The confrontation between general relativity and experiment. \emph{Living Rev. Relativ.} \textbf{17}, 4 (2014). \doi{10.12942/lrr-2014-4}.
+\bibitem{gert} M. E. Gertsenshtein. Wave resonance of light and gravitational waves. \emph{Sov. Phys. JETP} \textbf{14}, 84 (1962).
+\bibitem{cassini} B. Bertotti, L. Iess and P. Tortora. A test of general relativity using radio links with the Cassini spacecraft. \emph{Nature} \textbf{425}, 374--376 (2003). \doi{10.1038/nature01997}.
+\end{thebibliography}
+\endgroup
+\end{document}

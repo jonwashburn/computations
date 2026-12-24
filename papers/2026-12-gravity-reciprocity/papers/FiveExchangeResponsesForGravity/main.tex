@@ -1,0 +1,322 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \setlength{\emergencystretch}{1.5em}
+\fi
+\title{Five Exchange Responses and Four Tests for Gravity}
+\author{Jonathan Washburn}
+\hypersetup{pdftitle={Five Exchange Responses and Four Tests for Gravity},pdfauthor={Jonathan Washburn},pdfsubject={A sharp scale criterion and four tests of the linearized field equation},pdfkeywords={Exchange Physics, contact probabilities, spinors, Einstein tensor, scale identification}}
+\RecognitionRunningHeads{Five Exchange Responses}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifinstituteformat\renewcommand{\Box}{\mathord{\mdlgwhtsquare}}\else\renewcommand{\Box}{\square}\fi
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Five Exchange Responses\\and Four Tests for Gravity}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\newcommand{\Ein}{\mathcal E}
+\newcommand{\pair}[2]{(#1\mathbin{\cdot}#2)}
+\newcommand{\Fro}{\mathrm F}
+\begin{abstract}
+We derive the five possible Lorentz-invariant terms of an assumed second-order tensor response from a probability law of exchanges. A detector has access to every finite history of six participating rows, including every marked outcome and the writing state it leaves behind. We assume its reading depends only on the three pair totals and is a quadratic form in each. The probability table of the first contact for those six rows alone (without a reference preparation) is sufficient for every such reading if the types of contact distinguish all positive squared areas. If even two positive values give the same type distribution, that six-row table permits only the zero reading. We construct all five terms independently by matching groups of rows in three successive contacts against a reference preparation in the same frame, restricting the detector to those six matching ratios. Four vanishing field readings then select the principal part of the linearized Einstein equation up to a real multiple, possibly zero or negative. The exchange rule by itself leaves all four readings free.
+\end{abstract}
+\section{The information in a contact}
+Give two light signals complex amplitudes $p$ and $q$, each with two components. In the rule studied here a particular ordered pair is chosen with probability proportional to
+\[
+ a=|p_1q_2-p_2q_1|^2 .
+\]
+Double every amplitude in a collection. Every $a$ grows by a factor of sixteen. The probability of choosing any particular pair stays the same.
+\newpage
+There is another observation available. A selected pair can meet in different ways. Suppose two types of contact occur in the ratio $1:a$. The ratio reveals $a$ in the units used by this rule. A detector can now tell the two collections apart.
+
+Does it matter if a rule fails to distinguish just two values of $a$? We will show that one such failure eliminates every nonzero reading of the proposed field from the six-row first probability table alone, without a reference preparation. The key is a set of five experiments, each of which can be made with just one positive value of $a$.
+
+The question arises when using Exchange Physics \cite{ep} to recover a gravitational wave equation. The underlying data are probabilities. A field equation also requires a choice of physical quantity that those probabilities represent. We can ask what choices survive even when a detector has access to the entire history law. This separates the information supplied by the exchanges from the comparisons required of gravity.
+
+\subsection{The field under test}
+Use the Minkowski product with signature $(+---)$, identifying vectors and covectors with the background metric $\eta$. Let $B(k;h,s)$ pair the principal part of a linear field equation with a test field $s$. In this symbol each derivative has been replaced by $k$, without a factor of $i$.
+
+\textbf{[Assumed]} The field $h$ and the receiver $s$ are symmetric two-tensors. The expression $B$ is bilinear in them and a homogeneous quadratic form in $k$. No symmetry between $h$ and $s$ is imposed. In connecting the exchange data below to a field equation, three physical identifications are assumed: (i) the Minkowski inner product on $2\times 2$ Hermitian matrices is identified with the background spacetime metric $\eta$; (ii) one pair total is identified with the derivative covector $k$; and (iii) the other two pair totals are identified with the dyad factors $u,v$ of $h=uu$ and $s=vv$. Write $uu$ for $u\otimes u$ and put
+\begin{equation}\label{dyad}
+ H(k,u,v)=B(k;uu,vv).
+\end{equation}
+Then $H$ is a quadratic form in each argument with the other two fixed. This property includes the parallelogram identity. Homogeneity by itself would be insufficient. Conversely each such $H$ determines a unique $B$ by polarization in $u$ and $v$. The square tensors span the space of symmetric tensors.
+\newpage
+
+\section{The available observations}\label{rule}
+\textbf{[Model input]} We specify the part of the exchange model from \cite{ep} used in the proof. Regard the amplitudes as rows of a complex matrix $P$ with two columns. Write a row as a column $p$ when forming the Hermitian matrix
+\[
+ pp^\dagger=
+ \begin{pmatrix}
+  X^0+X^3 & X^1-iX^2\\
+  X^1+iX^2 & X^0-X^3
+ \end{pmatrix},\qquad X=L(p).
+\]
+Taking determinants gives $L(p)^2=0$ and
+\begin{equation}\label{area}
+ a_{ij}=|[p_i,p_j]|^2=2L(p_i)\cdot L(p_j),\quad
+ R=\sum_{i<j}a_{ij}=\det(P^\dagger P).
+\end{equation}
+Here $[p,q]=p_1q_2-p_2q_1$ and $R>0$. We use three groups of two rows, with respective totals $k,u,v$ formed by addition of their $L$ vectors. A zero row is allowed. Every future causal vector is a sum of this kind by diagonalization of its positive semidefinite matrix.
+
+\subsection{A step of the process}
+An instrument assigns a finite probability vector $w(a)$ to each squared area. It also specifies, for each type $\ell$, a unitary two-row transformation $U_\ell$ and a complex matrix $A_\ell$ of determinant one. The probability that $i,j$ meet in this order by a contact of type $\ell$ is
+\begin{equation}\label{table}
+ P_{ij\ell}=\frac{a_{ij}}{2R}\,w_\ell(a_{ij})\quad(i\ne j).
+\end{equation}
+Summing both orders over pairs and types gives total probability one. The unitary acts from the left on the two selected rows. It preserves $P^\dagger P$ and therefore $R$. Compute the next probabilities with the resulting rows.
+
+A second matrix $Z\ne0$ with the same row labels describes the writing state. Contact $\ell$ has two possible marks. On the two rows they act using the respective matrices
+\[
+ D_+=\frac{A_\ell}{c_\ell},\qquad
+ D_-=\frac{(A_\ell^\dagger)^{-1}}{c_\ell},\qquad
+ c_\ell^2=\tfrac12\tr(A_\ell^\dagger A_\ell).
+\]
+\newpage
+Write $Z_\pm$ for the resulting states, leaving other rows unchanged. The conditional chance of each mark is
+\[
+ \frac{\|Z_\pm\|_{\Fro}^2}{2\|Z\|_{\Fro}^2}.
+\]
+Indeed $D_+^\dagger D_++D_-^\dagger D_-=2I$, by the characteristic identity for $A_\ell^\dagger A_\ell$ of determinant one. Both updates are invertible. The marks change subsequent writing probabilities. They do not change which transformation acts on the light rows.
+
+\subsection{How much may the detector see?}
+The \emph{complete data} for a preparation consist of the probability of each finite sequence of ordered pairs, types and marks, and the resulting $Z$ on each branch. Include these for every choice of instrument and every finite number of columns and starting value of $Z$. Each setting is fixed throughout its run. The detector may combine data from different settings.
+
+\textbf{[Assumed]} One function of these data returns $H(k,u,v)$ on every preparation with $R>0$. In particular, splitting a total differently between its two rows cannot change the answer. Raw light amplitudes in an external frame are unavailable. No regularity, linearity or probability interpretation of the function is assumed.
+
+\begin{theorem}\label{main}
+Among separately quadratic forms $H$, the readings from the complete data form exactly the linear span of the five functions
+\begin{align}
+ I&=k^2u^2v^2,\qquad A=k^2\pair{u}{v}^2,\nonumber\\
+ C&=u^2\pair{k}{v}^2,\qquad D=v^2\pair{k}{u}^2,\label{basis}\\
+ W&=\pair{k}{u}\pair{k}{v}\pair{u}{v}.\nonumber
+\end{align}
+For any nonzero member of this span, the first table \eqref{table} at one fixed instrument suffices if and only if $a\mapsto w(a)$ is injective for $a>0$.
+\end{theorem}
+This theorem concerns exact probabilities. Estimating a conditional distribution for a rarely selected pair can require many repetitions.
+\newpage
+\section{Why only five coefficients survive}
+Change the two columns by a common invertible complex matrix $g$, so $P$ becomes $Pg$. Let $\delta=|\det g|^2$. Every $a_{ij}$ and $R$ is multiplied by $\delta$. The transformation on the columns commutes with every row update. Thus the same relation persists after each prescribed sequence, even one of zero probability.
+
+At $\delta=1$, all contact probabilities agree, including the odds of each type. The writing states along corresponding branches coincide since the same contacts and marks act on the same initial $Z$. Every finite marked history therefore has the same probability. This explains why allowing a detector to examine longer histories cannot reveal this common change of frame.
+
+Denote the induced action on totals by $x\mapsto x_g$. It is linear on the Hermitian matrices. By \eqref{area},
+\[
+ x_g\cdot y_g=\delta\,x\cdot y .
+\]
+For general $\delta>0$, apply the invariance just proved to $\delta^{-1/4}g$. Homogeneity of $H$ gives
+\begin{equation}\label{weight}
+ H(k_g,u_g,v_g)=\delta^3H(k,u,v).
+\end{equation}
+The only continuity used below is that of quadratic forms. A discontinuous decoder obeys \eqref{weight} as well.
+
+For a Lorentz scalar of this degree the five products in \eqref{basis} are familiar from orthogonal invariant theory \cite{brauer}. An orientation determinant requires four independent vectors. We give a self-contained direct argument working solely on real, attainable preparations with $R>0$.
+
+\subsection{One elementary fact}
+If a quadratic form $q$ vanishes on all future null vectors then
+\begin{equation}\label{cone}
+ q(x)=q(T)x^2,\qquad T=(1,0,0,0).
+\end{equation}
+Evaluate at $(1,\pm n)$ with $|n|=1$. Subtraction eliminates every mixed time and space coefficient. Addition gives a spatial quadratic form constant on the unit sphere. Scaling gives \eqref{cone}.
+\newpage
+\subsection{Three lightlike arguments}
+Let $N,M,J$ be the light vectors of $(1,0),(0,1),(1,1)$, respectively. Thus $N+M=T$ and all three pair products equal $1/2$. Define
+\[
+ F=H-8H(N,M,J)\,W .
+\]
+Then $F(N,M,J)=0$. Both terms obey \eqref{weight}. Choosing $g$ with independent rows $p,q$ now gives
+\begin{equation}\label{triangle}
+ F(L(p),L(q),L(p+q))=0.
+\end{equation}
+For three distinct complex lines with representatives $p,q,r$, use
+\[
+ [q,r]p-[p,r]q=-[p,q]r.
+\]
+All three coefficients are nonzero. Rescaling the three representatives in \eqref{triangle} scales their light vectors by positive real factors. Quadraticity therefore gives $F(L(p),L(q),L(r))=0$. Coincident lines follow by taking limits, and a zero argument gives zero. These conclusions concern the form itself. They do not assign probabilities to preparations with $R=0$.
+
+\subsection{Two lightlike arguments}
+Fix future null vectors $n,m$. Equation~\eqref{cone} gives
+\[
+ F(x,n,m)=F(T,n,m)x^2 .
+\]
+If the two light directions are independent, use their representatives as the rows of $g$. Then $\delta=2n\cdot m>0$. Apply \eqref{weight} at $(T,N,M)$ to find
+\[
+ F(T,n,m)\delta=F(n+m,n,m)=\delta^3 F(T,N,M).
+\]
+Hence $F(x,n,m)=4F(T,N,M)x^2\pair{n}{m}^2$, including the parallel case by continuity. Treating the other two positions in turn, subtract
+\begin{equation}\label{sub}
+ 4F(T,N,M)A+4F(M,T,N)C+4F(N,M,T)D
+\end{equation}
+from $F$. The remainder $S$ vanishes whenever at least two arguments are lightlike. Each subtraction vanishes on the other two pairs of null slots, so none spoils a previous zero.
+\newpage
+\subsection{One lightlike argument}
+For fixed future null $n$, two applications of \eqref{cone} yield
+\[
+ S(x,y,n)=S(T,T,n)x^2 y^2.
+\]
+Choose a second null direction $m$ as above. Apply \eqref{weight} at $(T,T,N)$ with $N_g=n$, $M_g=m$. The same value has two expressions,
+\[
+ S(n+m,n+m,n)=\delta^2 S(T,T,n)=\delta^3S(T,T,N).
+\]
+First take $n=N$ and $m=4M$. Then $\delta=4$, so $S(T,T,N)=0$. Now take arbitrary nonzero $n$ and any $m$ independent of it. This proves $S(T,T,n)=0$. The other placements of the lightlike argument follow by cycling the proof.
+
+Finally apply \eqref{cone} in all three arguments. The result is $S=S(T,T,T)I$. Together with \eqref{sub} and the first subtraction, this proves the upper bound in Theorem~\ref{main} on the whole vector space, including spacelike inputs.
+
+\section{What a single contact can reveal}\label{scale}
+For fixed $i,j$ let $p_{ij}=\sum_\ell P_{ij\ell}$. A zero value identifies $a_{ij}=0$. Otherwise the conditional law is
+\[
+ (P_{ij\ell}/p_{ij})_\ell=w(a_{ij}).
+\]
+When $w$ separates all positive values, inversion recovers each $a_{ij}$. For the rule $w=(1,a)/(1+a)$ the inverse is simply $P_{ij,2}/P_{ij,1}$ at positive marginal. Summing over the four choices of one row in group $X$ and one in group $Y$ gives
+\begin{equation}\label{fourpairs}
+ X\cdot Y=\tfrac12\sum_{i\in X}\sum_{j\in Y} a_{ij}.
+\end{equation}
+This also works for $X=Y$, setting $a_{ii}=0$. We have recovered every product in \eqref{basis}. Since summing the marks of a single step recovers \eqref{table}, all five terms are available from the complete data.
+\newpage
+\subsection{Why one failure matters}
+Suppose $w(a)=w(b)$ at two distinct positive values. In each of the following experiments use the two indicated rows for $T$ and pad a light vector with a zero row. Every squared area is zero or one. The table gives the five responses in the basis \eqref{basis}.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{c|ccccc}
+ & $I$&$A$&$C$&$D$&$W$\\ \hline
+ $T,T,T$ &1&1&1&1&1\\
+ $T,T,N$ &0&$1/4$&$1/4$&0&$1/4$\\
+ $T,N,T$ &0&$1/4$&0&$1/4$&$1/4$\\
+ $N,T,T$ &0&0&$1/4$&$1/4$&$1/4$\\
+ $N,M,J$ &0&0&0&0&$1/8$
+\end{tabular}
+\end{center}
+All five preparations have positive $R$. Rescale every amplitude by $a^{1/4}$ in one run and by $b^{1/4}$ in a second. The normalized pair probabilities agree. The type distribution for every live pair also agrees. Thus both runs have the same first probability table. If $H$ is readable from this table, then at each original triple
+\[
+ a^3 H=b^3 H.
+\]
+All five readings must vanish. The last row sets the coefficient of $W$ to zero. The middle rows then kill the three pairwise sums of the coefficients of $A,C,D$, hence all three coefficients. The first row kills the coefficient of $I$. This also proves the independence of the five terms and completes Theorem~\ref{main}.
+
+\subsection{What changes when an outside clock is supplied}
+An observer with a fixed unit time direction can also take the spatial triple product $d=\vec k\cdot(\vec u\times\vec v)$ in its own frame. The separately quadratic term $d^2$ vanishes in the first four trials by repetition. It vanishes in the fifth because $N$ and $M$ have opposite spatial parts. It is nonzero on three independent spatial directions. The five readings would miss it entirely. The restriction to data from the participating rows excludes this additional direction.
+
+Within the isolated preparation, the result is exact even if the detector uses the first mark and the resulting writing state. Given the pair and type, the initial $Z$ and writing matrices already determine that joint law. Later contacts under a fixed instrument can depend on new areas produced by mixing. The obstruction for a noninjective $w$ concerns the first step only.
+\newpage
+\section{A comparison that works for any type rule}\label{match}
+A different preparation provides a unit of comparison even if contact types give no information about area. We now allow more rows. Make two disjoint lists of three groups with the same respective totals
+\[
+ (X_1,X_2,X_3)=(k,u,v).
+\]
+Make two more lists in which all three totals are $T$. Two rows per group give 24 rows. Additional unused rows can be present.
+
+Fix a permutation $\pi$ of three objects. In the next three steps require an ordered contact from the first list to the second, proceeding from group $i$ to group $\pi(i)$ in order $i=1,2,3$. Sum over rows in each group, all contact types and both marks. This is an event in the full process. It requires three consecutive successes.
+
+Every selected pair uses untouched rows. Earlier steps preserve $R$ and leave the two new endpoints unchanged. The conditional marks and type probabilities sum to one. Equations~\eqref{table} and \eqref{fourpairs} therefore give
+\begin{equation}\label{matchings}
+ P_\pi=\frac{\prod_{i=1}^3 X_i\cdot X_{\pi(i)}}{R^3}.
+\end{equation}
+In the numerator each factor pairs a group with its partner in the other list. Even for $i=\pi(i)$ the groups are distinct. Reusing the same physical rows at a later step could change the numerator.
+
+Let $P_*$ be the probability of the identity assignment on the two lists of $T$ groups, evaluated from the \emph{same initial preparation}. It equals $R^{-3}$. The six ratios $r_\pi=P_\pi/P_*$ are
+\[
+\begin{array}{c|cccccc}
+ \pi & \mathrm{id}&(23)&(13)&(12)&(123)&(132)\\ \hline
+ r_\pi&I&A&C&D&W&W .
+\end{array}
+\]
+Every unused row contributes to both denominators through $R$. It cancels. This comparison uses an explicit reference preparation with total $T=(1,0,0,0)$ in the same column frame. Importantly, the full 24-row first-contact table also contains cross-contacts between $k,u,v$ and the reference $T$ groups, yielding $k\cdot T, u\cdot T, v\cdot T$ and hence the Gram determinant $\det G(T,k,u,v)=-d^2$ of Section~4.2. The upper bound of Theorem~\ref{main} therefore fails if the detector has unrestricted access to the full 24-row table: $\Ein+\lambda d^2$ would pass all four tests below with the same scale $b$ for every $\lambda$. Restricting the detector in Theorem~\ref{four} to the six matching ratios $r_\pi$ is thus an explicit stipulation excluding those cross-contacts.
+
+Three contacts are sufficient to realize each numerator as one event. They are unnecessary for reconstruction if multiplication of probabilities is allowed. For the first contact, the probability for two designated groups in order is $X\cdot Y/R$. The corresponding reference probability is $1/R$. Their ratio gives $X\cdot Y$ directly, even with one contact type.
+\newpage
+\section{Four field comparisons}\label{zeros}
+Write $G$ for the Gram matrix of $k,u,v$ in the Minkowski product. Subtract the two cycle ratios and the identity ratio from the sum of the three transposition ratios. Equation~\eqref{matchings} gives
+\begin{equation}\label{signed}
+ \Ein=A+C+D-I-2W=-\det G .
+\end{equation}
+The sign here is a choice of which result is subtracted. We will separate the choice of overall sign from the relative weights.
+
+\begin{theorem}\label{four}
+Suppose $H$ is a separately quadratic function of the totals obtainable from the complete six-row data or from the six ratios in \S\ref{match}. Then
+\begin{equation}\label{fourzeros}
+ H(T,T,T)=H(T,T,N)=H(T,N,T)=H(N,T,T)=0
+\end{equation}
+if and only if $H=b\Ein$ for some real $b$. In that case
+\begin{equation}\label{anchor}
+ b=-4H(N,M,J).
+\end{equation}
+The four conditions and the calibration in \eqref{anchor} are independent.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{main} applies in the first case. In the second, a detector of the six ratios can be implemented as a function of the six-row data by computing \eqref{fourpairs} and forming the six products. In both cases the space has dimension five. The table in \S\ref{scale} proves that the five displayed evaluations are independent. The first four vanish on $\Ein$ by repeated arguments in the determinant. The fifth gives $-1/4$. This proves the result.
+\end{proof}
+
+All five terms come from bilinear tensor operators. For example $A$ is the reading of $k^2 h:s$ and $C$ is the reading of $(\tr h)s(k,k)$. The term $W$ comes from $(h k)\cdot(s k)$, with indices moved by $\eta$. For $D$ interchange $h,s$ in $C$, and for $I$ use $k^2(\tr h)(\tr s)$. Each can be formed by an explicit function of the matching probabilities. Specifying only the fifth reading leaves four independent alternatives.
+\newpage
+\subsection{A shift in place of the fourth zero}
+The first three zeros together with
+\begin{equation}\label{shift}
+ H(T,T+N,N)=H(T,N,N)
+\end{equation}
+also suffice. For coefficients $(i,a,c,d,w)$ in the order of \eqref{basis}, the first three zeros say
+\[
+ i+a+c+d+w=0,\quad a+c+w=0,\quad a+d+w=0.
+\]
+For \eqref{shift} the differences of $A,C,W$ are $1/4$, $1/2$ and $3/8$, respectively. The other two differences vanish. Thus $2a+4c+3w=0$. Solving gives $a=c=d=-i$ and $w=2i$.
+
+Two identities together imply this version. Invariance under $u\mapsto u+k$ follows when coordinate changes have zero response. It gives the first two zeros by starting at $u=0$ and also gives \eqref{shift}. Invariance under $v\mapsto v+k$ follows from conservation of the output. It gives the third zero by starting at $v=0$. In the class \eqref{basis}, the $h_{00}$ part of the $00$ equation is $(i+a)k^2+(c+d+w)k_0^2$. The first zero $H(T,T,T)=0$ removes its $\partial_0^2$ term; given that, the fourth zero $H(N,T,T)=0$ removes its spatial second derivatives, so $h_{00}$ drops out of the $00$ equation. Each identity has a distinct job. The finite tests suffice without imposing either identity on all inputs.
+
+The five-term Lorentz-invariant list and the uniqueness of the linearized Einstein operator under gauge invariance and conservation are standard results in Fierz--Pauli spin-two theory \cite{fp,wald}; modern analyses of free spin-two fields often start from a Lorentz-invariant action and classify the modes allowed by its symmetries and constraints \cite{tdiff,naruko}. What is derived here is the six-row complete-history invariance, the sharp first-contact injectivity criterion, the 24-row matching construction, and the finite four-test selection without assuming reciprocity between field and receiver. For example, the coefficients of $C$ and $D$ need not agree before the tests. The tests select a reciprocal operator within the specified class. They supply no independent stability analysis of the rejected alternatives.
+
+\subsection{Why a scalar wave interpretation would fail}
+Fix independent future $u,v$ spanning a timelike plane. Write $k_\perp$ for the projection orthogonal to that plane. Orthogonal decomposition gives
+\[
+ \det G=\big(\pair{u}{v}^2-u^2v^2\big)(-k_\perp^2)\ge0 .
+\]
+As a function of $k$ alone this has rank two. Even a positive average of such determinants remains semidefinite. It cannot be the Lorentzian wave operator. In the field experiment $u$ and $v$ vary independently, so their readings determine the entire tensor operator by polarization. That distinction is essential for propagation.
+\newpage
+\section{The equation and the missing physical step}
+Use $R_{ab}=\partial_c\Gamma^c_{ab}-\partial_b\Gamma^c_{ac}+\cdots$. With $\partial_a$ replaced by $k_a$, twice the negative linearized Einstein tensor is
+\begin{align}
+ -2G^{(1)}_{ab}(k;h)
+ &= k^2h_{ab}-k_a(hk)_b-k_b(hk)_a+k_a k_b\tr h\nonumber\\
+ &\quad+\eta_{ab}\big(h(k,k)-k^2\tr h\big).
+\end{align}
+Put $h=uu$ and contract with $vv$. The first term gives $A$, the next two give $-2W$, and the last terms give $C+D-I$. This identifies exactly the tensor in Theorem~\ref{four}. With $b\ne0$ its vacuum equation has the usual linearized Einstein principal part. Neither lower derivatives nor nonlinear terms have entered this argument.
+
+\textbf{[Assumed]} Take this two-derivative term as the whole linearized equation on a flat background, $h$ as the metric perturbation felt by matter and $B(k;h,s)=-T_{\rm m}:s$ as the coupling to the physical stress $T_{\rm m}$. Then
+\begin{equation}
+ G^{(1)}_{ab}=\frac{1}{2b}(T_{\rm m})_{ab},
+ \qquad G_{\rm N}=\frac{1}{16\pi b}\quad(c=1).
+\end{equation}
+Positive $b$ gives attraction. The opposite sign gives the same four zeros and the same contact probabilities. The fifth reading would distinguish them if the field work could be obtained independently.
+
+The exchange rule gives more than enough information to implement the signed comparison. It also gives enough to implement alternatives. A physical explanation must say why the three pair totals act as a spacetime wave covector and symmetric tensor polarization factors on $\eta$, why a metric response is insensitive to how the three totals were split, why it is of this differential order and why the four readings vanish. A separate calibration must turn the area units and the detector output into the work of matter. Recovering an area from type odds answers only the first part of that calibration.
+
+\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-reciprocity}{Reproducible calculations, source manuscripts, and independent clean-room referee reports (no journal peer review).}}\par
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{fp} M. Fierz and W. Pauli. On relativistic wave equations for particles of arbitrary spin in an electromagnetic field. \emph{Proc. R. Soc. Lond. A} \textbf{173}, 211--232 (1939). \doi{10.1098/rspa.1939.0140}.
+\bibitem{wald} R. M. Wald. \emph{General Relativity}. University of Chicago Press (1984).
+\bibitem{brauer} G. I. Lehrer and R. B. Zhang. The Brauer category and invariant theory. \emph{J. Eur. Math. Soc.} \textbf{17}, 2311--2351 (2015). \ax{1207.5889}.
+\bibitem{tdiff} E. Álvarez, D. Blas, J. Garriga and E. Verdaguer. Transverse Fierz-Pauli symmetry. \emph{Nucl. Phys. B} \textbf{756}, 148--170 (2006). \doi{10.1016/j.nuclphysb.2006.08.003}.
+\bibitem{naruko} A. Naruko, R. Kimura and D. Yamauchi. On Lorentz-invariant spin-2 theories. \emph{Phys. Rev. D} \textbf{99}, 084018 (2019). \doi{10.1103/PhysRevD.99.084018}.
+\end{thebibliography}
+\endgroup
+\end{document}

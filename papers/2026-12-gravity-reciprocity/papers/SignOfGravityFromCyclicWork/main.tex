@@ -1,0 +1,396 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\newif\ifinstituteformat
+\IfFileExists{recognitionphysics-paper.sty}{\instituteformattrue}{\instituteformatfalse}
+\ifinstituteformat
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tikz,caption,needspace,hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\Large\bfseries #1}\par\medskip
+    #2\par{\small #3\par #4}\end{center}}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \setlength{\emergencystretch}{1.5em}
+\fi
+\title{The Sign of Gravity from Cyclic Work}
+\author{Jonathan Washburn}
+\hypersetup{pdftitle={The Sign of Gravity from Cyclic Work},pdfauthor={Jonathan Washburn},pdfsubject={Passivity, sharp identification of a shear response and its static sign},pdfkeywords={Exchange Physics, passivity, linear response, gravitation, interpolation, storage}}
+\RecognitionRunningHeads{The Sign of Gravity from Cyclic Work}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifinstituteformat\renewcommand{\Box}{\mathord{\mdlgwhtsquare}}\else\renewcommand{\Box}{\square}\fi
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{The Sign of Gravity from Cyclic Work}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RN}{G_{\mathrm N}}
+\begin{abstract}
+A source can return to its initial setting while leaving energy in a wave. We derive sharp rate counts and error bounds with optimal asymptotic growth orders for the response to such a drive. The main example uses the same metric coupling for a transverse shear and a static spherical field. We allow unknown even derivatives through order $2n-2$ in the shear reading. Provided the reading has the single-line form $c/(1+s^2)$ plus an allowed even polynomial with $c=1/b$, one cycle on $n+1$ exponential rates fixes the sign of gravity if its energy comes from matter. If every admissible cycle costs nonnegative work, agreement with that form on $n+3$ rates determines the reading at every positive real rate. Two polynomial interpolations on $n+3$ passive rates bound the effect of measurement errors at new rates, and a divided-difference identity on $n+1$ rates gives an explicit tolerance for the sign of $c$ under the single-line model. We exhibit a quadratic shear comparison that reproduces this cycle work for any positive coupling. The measurement can distinguish attraction from repulsion under the stated model assumptions, while a prediction of Newton's constant needs an independent calibration.
+\end{abstract}
+
+\section{The energy left behind}
+Take a shear stress that grows from zero, reaches its peak, and falls back to zero. A particularly simple drive is
+\[
+ f(t)=e^t-e^{2t}\quad(t\le0),\qquad f(t)=0\quad(t>0).
+\]
+It reaches a quarter of a unit at $t=-\log 2$. At switch-off the drive vanishes. The wave can continue.
+\newpage
+Measure time in units of the inverse angular frequency of a free wave. Let the metric shear $y$ obey
+\begin{equation}\label{forced}
+ b(\ddot y+y)=-f.
+\end{equation}
+Allow either sign of $b\ne0$. With no incoming wave, the past response and the energy transferred out of matter are
+\begin{align}
+ y(t)&=-\frac{1}{b}\left(\frac{e^t}{2}-\frac{e^{2t}}{5}\right),\qquad t\le0,\nonumber\\
+ -\Delta E_{\rm m}&=-\int_{-\infty}^0 f(t)\dot y(t)\,\dd t
+ =\int_{-\infty}^0\dot f(t)y(t)\,\dd t=\frac{1}{20b}.\label{toy}
+\end{align}
+The sign in this calculation matters. Reversing the response keeps the free frequency and reverses the energy flow. If $b<0$, the matter gains energy while launching the wave. A receiver initially at its lowest energy cannot pay for that gain.
+
+Why does the sign of a wave coupling determine whether things fall together? In relativistic field theory, it is a standard result that a positive-energy (non-ghost) massless spin-two field produces attraction between positive masses \cite{deser,wald}. Here we isolate a finite-rate, polynomial-blind cyclic work test: we first record the relation within a common linearized metric equation, then allow a receiver with unknown instantaneous even-derivative terms and prove sharp rate counts and error bounds for its complete work, and finally exhibit a quadratic comparison function reproducing the cycle work.
+
+\subsection{Where the sign of matter work enters}
+Use signature $(+---)$, light speed one and $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$. A free particle obeying $g^{\mu\nu}p_\mu p_\nu=m^2$ has energy $E=p_0>0$. At fixed spatial covector the variation at flat space gives
+\[
+ 2E\,\delta E=p^\mu p^\nu\delta h_{\mu\nu}.
+\]
+The inverse metric has variation $-h^{\mu\nu}$. This explains the plus sign on the right. Summing over particles gives the work term $\frac12 T^{\mu\nu}\partial_t h_{\mu\nu}$, since the stress contribution per particle is $p^\mu p^\nu/E$ per unit coordinate volume. We use that same work term for the complete source including any apparatus.
+\newpage
+\section{Two experiments on one metric}
+\textbf{[Assumed]} The entire leading field equation is
+\begin{equation}\label{metric}
+ G_{\mu\nu}^{(1)}(h)=\frac{1}{2b}\,T_{\mu\nu},
+ \qquad R_{\mu\nu}=\partial_\rho\Gamma^\rho_{\mu\nu}
+  -\partial_\nu\Gamma^\rho_{\mu\rho}+\cdots .
+\end{equation}
+We have left its scale and sign open. A result about this equation only selects gravity if matter uses its metric and there is no additional force in the experiment.
+
+\subsection{A conserved shear}
+Take $T=Qf(t)\cos z$ with $Q=\diag(0,1,-1,0)$. This signed change of stress has zero divergence for every $f$. A physical source also requires a background with enough energy. Normalize by the spatial integral of $\cos^2 z$ in a periodic cell. Write $y$ for half the contraction of $Q$ with the cosine coefficient of $h$. Since $Q:Q=2$, the matter power is $f\dot y$. Contraction with $Q$ kills all longitudinal and trace terms in $-2G^{(1)}$. Its remaining term is $(\partial_t^2-\partial_z^2)h$. This gives \eqref{forced} and the work in \eqref{toy}.
+
+\subsection{A static source}
+Write $\dd s^2=(1+2\Phi)\dd t^2-(1-2\Psi)\dd\mathbf x^2$ for a regular spherical weak field with negligible pressure. The time component and radial spatial component of \eqref{metric} give
+\[
+ 2(r^2\Psi')'=r^2\rho/(2b),\qquad 2(\Phi'-\Psi')/r=0.
+\]
+At this order the slow geodesic acceleration is $-\Phi'$. Regularity at the origin sets the integration constant to zero. For $M(r)=4\pi\int_0^r\rho(u)u^2\,\dd u$ we therefore get
+\begin{equation}\label{rad}
+ \boxed{\displaystyle a_r=-\frac{M(r)}{16\pi b r^2},\qquad
+ \RN=\frac{1}{16\pi b}.}
+\end{equation}
+Positive $b$ selects attraction when the enclosed mass is positive.
+\newpage
+\section{What a real receiver must measure}
+The equation predicts $y=-e^{st}/[b(1+s^2)]$ for a unit exponential of rate $s>0$. A material receiver may give this value plus a term proportional to the stress itself. More generally, differentiate the stress an even number of times. On an exponential this multiplies its amplitude by a power of $s^2$.
+
+\textbf{[Assumed]} Start in a common preparation in the remote past. A real, causal, linear, time-translation invariant receiver with subexponential kernel growth (so that its reading $m(s)$ is finite at every positive rate $s>0$) gives $-m(s)e^{st}$ for a drive $e^{st}$ prior to switch-off. The local polynomial terms in \eqref{model} belong to this shear receiver and are assumed absent from the static test of Section~2. For an integer $n\ge1$, take any finite list $A$ of distinct positive rates $s_j$ with real coefficients $a_j$ such that
+\begin{equation}\label{mom}
+ A[s^k]:=\sum_j a_j s_j^k=0\qquad (0\le k<n).
+\end{equation}
+Here $A[g]=\sum_j a_j g(s_j)$ for any function $g$. Drive and response for $t<0$ are
+\[
+ f_A(t)=A[e^{st}],\qquad y_A(t)=-A[m(s)e^{st}].
+\]
+The drive is zero after $t=0$. The conditions \eqref{mom} make it continuous through derivative $n-1$. Higher derivatives may jump.
+
+\textbf{[Assumed]} In the work units of the source the complete quadratic work supplied to the receiver is
+\begin{equation}\label{work}
+ W_m(A)=\int_{-\infty}^0\dot f_A y_A\,\dd t
+ =-\int_{-\infty}^0 f_A\dot y_A\,\dd t.
+\end{equation}
+Integration by parts is on the past half line, where there are only smooth functions. Both boundary terms vanish. A linear contribution from the unperturbed history can be removed by averaging drives of opposite sign. The identification in \eqref{work} requires that preparation, changing the drive at the edge and restoring the apparatus add no uncounted quadratic work. A singular impulse there would require separate analysis.
+
+Call a receiver \emph{passive on these cycles} if $W_m(A)\ge0$ for every $A$ satisfying \eqref{mom}. This asks whether energy can be drawn from the chosen preparation. A receiver may finish in a new state.
+\newpage
+\section{How many rates determine the response?}
+The proposed reading has the form
+\begin{equation}\label{model}
+ m_*(s)=P(s^2)+\frac{c}{1+s^2},\qquad \deg P<n.
+\end{equation}
+Only the sampled values of $m$ must agree with this formula. We make no assumption that $m$ is rational, analytic or a superposition of positive lines.
+\begin{theorem}\label{main}
+Let $S$ be a set of distinct positive rates at which $m=m_*$.
+\begin{enumerate}
+ \item For $n+1$ rates there is an explicit cycle on $S$ whose nonnegative work implies $c\ge0$. In the common metric experiment $c=1/b$, so this implies attraction.
+ \item For $n+3$ rates, passivity on the cycles of order $n$ implies $m=m_*$ at every positive real rate.
+ \item The first number cannot be reduced even with passivity on all the cycles. For $c>0$ the second number cannot be reduced either.
+\end{enumerate}
+\end{theorem}
+
+These are exact statements. Note an important limitation on part~1: the functions $\{1,x,\dots,x^{n-1},1/(1+x)\}$ are unisolvent on any $n+1$ distinct positive nodes $x_j=s_j^2$, because if $p(x)+c/(1+x)$ vanishes at $n+1$ points then $(1+x)p(x)+c$ has degree at most $n$ and $n+1$ zeros, hence vanishes identically. Consequently, any receiver agrees with some $m_*$ on $n+1$ rates; identifying the fitted coefficient $c$ with $1/b$ relies on the prior assumption that all non-gravitational contributions are an even polynomial of degree $<n$. At least $n+2$ rates are required before the data themselves can test the form. The second part uses passivity on additional drives, and no finite number of noisy measurements can be treated as exact zeros in the argument.
+
+The starting point is the relation between energy storage and supplied work studied by Willems \cite{will1,will2}. A singular positive Pick matrix can give a unique analytic interpolant \cite{pick}, and divided-difference positivity brackets relate closely to classical Pick--Löwner and Markov--Stieltjes theory; similarly Proposition~\ref{orbit} is a finite-difference cousin of the classical Schwarz symmetric-second-derivative convexity theorem. We do not claim priority for these general interpolation or convexity principles; the contribution here is the explicit finite-rate, polynomial-blind work construction and its sharp rate counts.
+
+\subsection{The work matrix}
+Let $B$ have rates $t_j$ and coefficients $b_j$. Direct integration gives the ordered pairing
+\begin{equation}\label{bilin}
+ \W_m(A,B)=\int_{-\infty}^0\dot f_A y_B\,\dd t
+  =-\sum_{i,j}\frac{a_i b_j s_i m(t_j)}{s_i+t_j}.
+\end{equation}
+Its diagonal is $W_m$. Symmetrizing and using $A[1]=0$ gives
+\[
+ 2W_m(A)=\sum_{i,j}a_i a_j
+ \frac{s_i m(s_i)+s_j m(s_j)}{s_i+s_j}.
+\]
+This is the positive-real Pick kernel for $s\,m(s)$ on real nodes, tested only on \eqref{mom}. Full matrix positivity would exclude even some costless constants, such as $m=-1$.
+\newpage
+\section{The sign test}
+For $r>0$ set $K_r(s)=1/(s^2+r)$. The elementary identity
+\begin{align*}
+ -\frac{sK_r(t)+tK_r(s)}{s+t}
+ &=(r+st)K_r(s)K_r(t)\\
+ &\quad-K_r(s)-K_r(t)
+\end{align*}
+shows, after summing and using $A[1]=0$, that
+\begin{equation}\label{squares}
+ 2W_{K_r}(A)=r A[K_r]^2+A[sK_r]^2.
+\end{equation}
+A constant response costs zero by \eqref{bilin}. For any $m$ the two sides of
+\[
+ W_{s^2m}(A)=-A[s]A[sm]-W_m(sA)
+\]
+agree by expanding \eqref{bilin}, with $(sA)[g]=A[sg]$. When $n\ge2$ the first term vanishes and $sA$ satisfies the switch conditions for $n-1$. Induction eliminates every $P$ in \eqref{model}. Thus for drives supported on the sampled rates,
+\begin{equation}\label{price}
+ 2W_m(A)=c\,|Z_A|^2,\qquad Z_A=A[K_1]+\ii A[sK_1].
+\end{equation}
+
+\subsection{Constructing a drive that leaves a wave}
+On $n+1$ rates put
+\[
+ D(z)=\prod_{j=1}^{n+1}(z+s_j),\qquad
+ a_i=\frac1{D'(-s_i)}=\frac1{\prod_{j\ne i}(s_j-s_i)}.
+\]
+Partial fractions give
+\begin{equation}\label{ra}
+ R_A(z):=\sum_i\frac{a_i}{s_i+z}=\frac1{D(z)}.
+\end{equation}
+The expansion at infinity starts at $z^{-n-1}$, so the first $n$ moments vanish. Also $R_A(\ii)=A[sK_1]-\ii A[K_1]=-\ii Z_A$ is nonzero. Equation~\eqref{price} now gives
+\begin{equation}\label{explicit}
+ \boxed{\displaystyle W_m(A)=\frac{c}{2\prod_j(1+s_j^2)}.}
+\end{equation}
+This proves the first assertion. At rates $1,2$ the coefficients are $1,-1$ and we recover \eqref{toy}.
+\newpage
+\section{A drive with no residual wave}
+On $n+3$ of the known rates use the new coefficients $a_i=(1+s_i^2)/D'(-s_i)$, where $D$ is now the product over these $n+3$ rates. Then
+\[
+ R_A(z)=\frac{1+z^2}{D(z)} .
+\]
+Again the first $n$ moments vanish. This time $R_A(\ii)=0$ so the receiver has zero work on this drive. The work of $A+tB$ is a quadratic polynomial in the real number $t$. Nonnegativity on either side of zero forces its linear term to vanish,
+\begin{equation}\label{cross}
+ \W_m(A,B)+\W_m(B,A)=0.
+\end{equation}
+The same holds for $m_*$ by \eqref{price} and $c\ge0$.
+
+Take any new rate $s>0$. Choose $B$ by \eqref{ra} on $s$ and any $n$ known rates. Its coefficient $b_s$ at $s$ is nonzero. Since $A[1]=0$ we can write \eqref{bilin} as
+\[
+ \W_m(A,B)=\sum_j b_j t_j R_A(t_j)m(t_j).
+\]
+Subtract \eqref{cross} for $m_*$ from \eqref{cross} for $m$. Both terms in which $A$ supplies the response cancel. The remaining difference is
+\[
+ b_s sR_A(s)\big(m(s)-m_*(s)\big)=0 .
+\]
+Every factor outside the parentheses is nonzero. This proves the second assertion.
+
+\subsection{Which experiments matter?}
+For the sign we needed one active drive. For determination at a new rate we used a drive that leaves no wave and coherent additions to it. Mixing the two experiments at random would give a weighted mean of their separate costs. It would miss the linear term in the cost of the combined drive. If only the known rates are accessible, the argument does not apply to an untested rate.
+
+When $c=0$, $n+1$ known rates already suffice for this conclusion. The cycle \eqref{ra} then costs zero and its transfer has no positive real zero.
+\newpage
+\section{How errors propagate}\label{errors}
+There is a stronger way to use positivity. Write $x=s^2$ and let $u_i=s_i^2$ be $n+3$ distinct squared rates. Denote interpolation of degree at most $n+2$ on those nodes by
+\[
+ I(H)(x)=\sum_i \ell_i(x)H(u_i),\qquad
+ \ell_i(x)=\prod_{j\ne i}\frac{x-u_j}{u_i-u_j}.
+\]
+We use $X$ for the identity function on squared rates.
+
+\begin{theorem}\label{noise}
+Suppose $m$ is passive on the cycles of order $n$. Set $Q(x)=(1+x)^2m(\sqrt{x})$. At each $x>0$, $Q(x)$ lies between
+\begin{equation}\label{ends}
+ I(Q)(x)\qquad\text{and}\qquad \frac{I(XQ)(x)}{x}.
+\end{equation}
+The same conclusion holds for $Q(x)=(1+x)^2(m-m_*)(\sqrt{x})$.
+\end{theorem}
+\begin{proof}
+At a node both endpoints equal the reading. Otherwise include $s=\sqrt{x}$ with the known rates. Index this larger list by $j$, write $x_j=s_j^2$, and set $D(z)=\prod_j(z+s_j)$. Use the residues at $-s_j$ of
+\[
+ R(z)=\frac{(1+z^2)(\alpha+\beta z)}{D(z)}
+\]
+as drive coefficients. The decay at infinity is at least $z^{-n-1}$. Hence the switch conditions hold. Substitution of the residues into $\sum_j a_j s_j R(s_j)m(s_j)$ gives
+\begin{equation}\label{divdiff}
+ W_m=\frac12\sum_j
+  \frac{(\alpha^2-\beta^2 x_j)Q(x_j)}
+       {\prod_{k\ne j}(x_k-x_j)} .
+\end{equation}
+For any function $H$ the same sum without the prefactor and with numerator $H(x_j)$ equals
+\[
+ \frac{H(x)-I(H)(x)}{\prod_i(u_i-x)} .
+\]
+This follows by expanding the interpolation weights.
+\newpage
+Use $(\alpha,\beta)=(1,0)$ and $(0,1)$. The two tests have the same denominator and opposite signs in front of the interpolation errors. Their nonnegative work puts $Q(x)$ between \eqref{ends}. For $m_*$, both $(1+x)^2m_*(\sqrt x)$ and its product by $x$ have degree at most $n+2$. Their interpolation errors vanish. Subtracting them from the two tests preserves the result.
+\end{proof}
+
+\subsection{An error bar for a new reading and for the sign coefficient}
+If $|m(s_i)-m_*(s_i)|\le\epsilon_i$, put $v_i(x)=|\ell_i(x)|(1+u_i)^2\epsilon_i$. We obtain the explicit bound
+\begin{equation}\label{errorbar}
+ |m(\sqrt x)-m_*(\sqrt x)|\le
+ \frac{\max\left\{\sum_i v_i(x),\ x^{-1}\sum_i u_i v_i(x)\right\}}{(1+x)^2}.
+\end{equation}
+For fixed distinct nodes this is linear in the error scale, uniformly on each compact interval in $0<x<\infty$. The bracket \eqref{ends} is not pointwise optimal for every passive target, though its endpoint growth orders below cannot be improved. For the sign test on $n+1$ rates $x_j=s_j^2$ under the model \eqref{model}, dividing out the polynomial gives
+\[
+ c=\prod_j(1+x_j)\sum_j\frac{m(s_j)}{\prod_{k\ne j}(x_k-x_j)},\qquad
+ |\delta c|\le\prod_j(1+x_j)\sum_j\frac{\epsilon_j}{\prod_{k\ne j}|x_k-x_j|},
+\]
+so noisy measurements resolve the sign of $c$ whenever the inferred $|c|$ exceeds this tolerance. Both bounds can be large when nodes nearly coincide. The interpolation bound \eqref{errorbar} assumes exact passivity even when the readings have errors and does not continue the data to imaginary rates; the $|\delta c|$ tolerance requires only the model form \eqref{model}.
+
+\subsection{Why the endpoints are different}
+The formula allows errors of order $x^{-1}$ near zero and $x^n$ near infinity. Neither order can be improved in this class. Add a small positive multiple of either of the following responses to a passive model,
+\[
+ m_{\rm low}(s)=1/s^2,\qquad m_{\rm high}(s)=(-s^2)^n.
+\]
+Their cycle costs are respectively
+\[
+ \frac12 A[1/s]^2,\qquad \frac12 A[s^n]^2 .
+\]
+The first follows from \eqref{squares} at $r=0$ by taking a limit on finitely many positive rates. For $n=1$ the second follows by symmetrizing \eqref{bilin}. The recurrence used for even terms gives the higher orders. These perturbations are arbitrarily small on the known finite list. They describe the limits of our past-work test. A physical model excluding high derivative impulses can impose more structure.
+\newpage
+\section{Examples at one fewer rate}
+We finish Theorem~\ref{main}. Write $x=s^2$ again, with $u_i$ the nodes at which the comparison is made. Set $Z(x)=\prod_i(u_i-x)$.
+
+\subsection{A wrong sign on the shorter list}
+Divide $Z(x)$ by $x+1$ to obtain
+\[
+ \frac{Z(x)}{x+1}=P_0(x)+\frac{Z(-1)}{x+1}.
+\]
+The quotient $P_0$ has degree $n-1$. Since $Z(-1)>0$, the pure polynomial $P_0/Z(-1)$ agrees with the negative unit line at every node. Its work is zero on every permitted cycle. Sign identification fails at this count.
+
+\subsection{Two other frequencies reproduce the shorter data}
+Now take $n+2$ nodes. The decomposition
+\begin{equation}\label{wrong}
+ \frac{Z(x)}{(x+1/4)(x+1)(x+4)}
+  =P_1(x)+\frac{A}{x+1/4}-\frac{B}{x+1}+\frac{C}{x+4}
+\end{equation}
+has $\deg P_1=n-1$ and $A,B,C>0$. Indeed $Z$ is positive at each pole. The signs of the residues are set by the two remaining denominator factors. At each node the passive reading
+\[
+ \frac{1}{B}\left(P_1(x)+\frac{A}{x+1/4}+\frac{C}{x+4}\right)
+\]
+agrees with $1/(x+1)$. At every other positive $x$ the left side of \eqref{wrong} is nonzero. The readings differ there. Adding the desired even correction and scaling the two-line example by a positive strength gives the obstruction for any positive $c$. Each line is a harmonic oscillator by \eqref{squares}. Both frequencies differ from that of the wave being fitted.
+\newpage
+\section{When is the energy bound enough?}
+The work may be measured on a receiver that already contains energy. It can return some of that energy on a particular trial. Compare two trials with inputs $h f_A$ and $-h f_A$ from the same history. A linear bias cancels. If the receiver starts at an attained energy minimum and the centered quadratic coefficient is $W_m(A)$, this coefficient is nonnegative. More generally it suffices to approach the energy floor to within $o(h^2)$ on preparations where the centered estimate still applies.
+
+\subsection{An alternative using repeated writes}
+There is a useful criterion when the floor cannot be prepared. Assume that successive writes of the same shape add their amplitudes. Let $F(x)$ be the stored energy after accumulated amplitude $x\in\mathbb R$ on one such orbit. Write
+\[
+ \Delta_h^2 F(x)=F(x+h)+F(x-h)-2F(x).
+\]
+\begin{proposition}\label{orbit}
+Let $F$ be continuous on $\mathbb R$ and bounded below. Suppose that at every $x$, for every $\epsilon>0$, there exist arbitrarily small $h>0$ satisfying
+\begin{equation}\label{pointwise}
+ \Delta_h^2 F(x)\le 2h^2(W+\epsilon)
+\end{equation}
+with a common $W$. Then $\Delta_R^2 F(0)\le2R^2W$ for every $R>0$, and $W\ge0$.
+\end{proposition}
+\begin{proof}
+If the finite bound fails, choose $\epsilon>0$ small enough that it still fails with $W+\epsilon$. Subtract $(W+\epsilon)x^2$ and a linear term from $F$ to make the adjusted values at $R$ and $-R$ equal. Both exceed the value at zero. An interior minimum exists. There, \eqref{pointwise} with tolerance $\epsilon/2$ gives an arbitrarily short centered difference of the adjusted function at most $-\epsilon h^2$, a contradiction. If $W<0$ the finite bound forces the sum of the two endpoint energies to go to minus infinity as $R$ grows.
+\end{proof}
+Applying the proposition to one active drive with $W=-\Delta E_{\rm m}$ is enough to select the sign. Addition and the energy comparison along a whole orbit are substantial physical requirements.
+\newpage
+\subsection{Why reversing each write is insufficient}
+A bounded example shows what fails without addition. Set $F(x)=1-x^2$ for $-1<x<1$. For $0<h<1/4$ use the increasing piecewise linear map joining
+\[
+ (-1,-1),\quad(-1+2h,-1+3h),\quad(1-2h,1-h),\quad(1,1).
+\]
+For the negative write use its inverse. At every fixed interior point and sufficiently small $h$, the two maps give $x+h$ and $x-h$. The centered energy change is exactly $-2h^2$. The coefficient is negative at every state even though energy has a lower bound. Near the ends the usable step shrinks and the maps cease to act as translations.
+
+\subsection{What a controller can pay}
+Consider two actuators with fixed time profiles, one applying the visible stress and one controlling its support. Give them amplitudes $u$ and $v$. For a linear response their separate quadratic costs have the form
+\begin{align*}
+ V(u,v)&=u(au+dv), & H(u,v)&=v(eu+kv).
+\end{align*}
+Write $J_{\rm tot}=V+H$. Even if $J_{\rm tot}\ge0$ for all drives, $V(1,1)$ could be negative. A useful identity is
+\begin{equation}
+ J_{\rm tot}(2,1)=4V(1,1)+k+2(e-d).
+\end{equation}
+If $|d-e|\le2\delta$, a negative visible cost $-z$ requires $z\le k/4+\delta$. For $k,\delta\ge0$ this is sharp. Set
+\[
+ a=k/4,\quad d=-k/2-\delta,\quad e=-k/2+\delta.
+\]
+The complete cost is $k(u/2-v)^2$. When the mixed costs are equal, the support acting alone must cost at least four times the apparent gain.
+
+The bound concerns the work of the waveforms. Even equal causal couplings in the two directions need not give equal mixed costs. Take the first drive of this paper and a second one $e^t-e^{3t}$ on the past half line. Let each actuator read $60z$ times the other's input. Their works at unit amplitudes are $-z$ and $z$, obtained directly from \eqref{bilin}. The complete work is zero.
+\newpage
+\subsection{A comparison that removes the mixed term}
+Reverse the entire support drive while preserving the visible drive and common preparation. Then
+\[
+ \tfrac12\big(V(1,1)+V(1,-1)\big)=J_{\rm tot}(1,0).
+\]
+If the right side is nonnegative and both visible readings match the same gravitational strength on the sampled rates, \eqref{price} selects attraction. The two readings may even have different allowed polynomials. This test requires independent control of the support and the same energy standard at both ends. A change of clock that rescales the final energy must enter the work account. If changing the support changes the source, the cancellation needs a new analysis.
+
+\section{A comparison function that reproduces this work}
+For the proposed response let $q$ solve $\ddot q+q=f_A$ with no incoming oscillation. On the past half line
+\[
+ q(t)=A\big[e^{st}/(1+s^2)\big],\qquad
+ Z_A=q(0)+\ii\dot q(0).
+\]
+The drive leaves exactly these two real numbers accessible by comparing the costs of superposed drives. In fact, for $c>0$, two admissible drives $A,B$ satisfy
+\[
+ W_{m_*}(A+C)=W_{m_*}(B+C)\quad\text{for every admissible }C
+\]
+if and only if $Z_A=Z_B$. One implication follows from \eqref{price}. For the other take $C=-A$. This comparison changes the drive during its preparation. A later observer would need a pulse that starts after switch-off.
+
+\textbf{[Model input]} In the two-channel comparison of Exchange Physics \cite{ep}, represent an update by the shear
+\[
+ U(z)=\begin{pmatrix}1&z\\0&1\end{pmatrix},\qquad
+ U(w)U(z)=U(z+w).
+\]
+The squared singular values are $\lambda$ and $\lambda^{-1}$ with sum $2+|z|^2$. The reciprocal comparison price of \cite{ep} is
+\[
+ J(\lambda)=\frac{\lambda+\lambda^{-1}}{2}-1=\frac{|z|^2}{2}.
+\]
+This is a comparison of histories, not yet a physical energy store constructed from causal exchanges. A nonzero shear is not a unitary transformation of a closed pair of matter amplitudes.
+\newpage
+\subsection{One free magnitude}
+\textbf{[Assumed]} Write $F(z)=|z|^2/2$, choose a complex gain $L$, and update by $z\mapsto z+hLZ_A$. Opposite writes undo one another. From any initial $z$,
+\[
+ F(z+hLZ_A)+F(z-hLZ_A)-2F(z)=h^2 |L|^2 |Z_A|^2.
+\]
+This reproduces the cycle work with $c=|L|^2$ for every $c\ge0$. Nothing in the addition rule or the price selects $|L|$. Moreover, a single continuous energy store bounded both below and above with the same exact quadratic comparison throughout a complete orbit could not have a nonzero coefficient. Applying Proposition~\ref{orbit} to $F$ and $-F$ forces it to vanish.
+
+\section{The physical question}
+\textbf{[Calculated]} In the common metric equation, a passive matched shear selects the sign of static gravity. The surviving coupling in our units is
+\[
+ \RN=\frac{c}{16\pi}
+     =\frac{W_m(A)}{8\pi}\prod_j(1+s_j^2)
+\]
+for the drive \eqref{ra}. This is a prescription for determining the strength from work in independently fixed units. It is not a numerical prediction.
+
+\textbf{[Open]} A derivation from the exchanges must produce the work-conjugate reading and its preparation. It must explain why a signed stress variation can be driven against a consistent background, which apparatus pays for it and how the comparison price converts to energy per spatial mode. There is no experimental determination of these inputs here. A free wave and a matched static field by themselves cannot answer those questions.
+
+\par\smallskip{\small\textit{Calculations.} \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-reciprocity}{Reproducible calculations, source manuscripts, and independent clean-room referee reports (no journal peer review).}}\par
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{deser} S. Deser. How special relativity determines the signs of the nonrelativistic Coulomb and Newtonian forces. \emph{Am. J. Phys.} \textbf{73}, 752--755 (2005). \ax{gr-qc/0411026}.
+\bibitem{wald} R. M. Wald. \emph{General Relativity}. University of Chicago Press (1984).
+\bibitem{will1} J. C. Willems. \href{https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/1972.1.pdf}{Dissipative dynamical systems, Part I. General theory}. \emph{Arch. Rational Mech. Anal.} \textbf{45}, 321--351 (1972).
+\bibitem{will2} J. C. Willems. \href{https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/1972.2.pdf}{Dissipative dynamical systems, Part II. Linear systems with quadratic supply rates}. \emph{Arch. Rational Mech. Anal.} \textbf{45}, 352--393 (1972).
+\bibitem{pick} V. Bolotnikov and A. Kheifets. \href{https://www.math.wm.edu/~vladi/ot165.pdf}{Boundary Nevanlinna--Pick interpolation problems for generalized Schur functions}, in \emph{Operator Theory: Advances and Applications} \textbf{165}, 67--119 (2006).
+\bibitem{ep} J. Washburn. \emph{Exchange Physics from Reversible Pairs to Causal Histories}. Preprint (2026). \doi{10.5281/zenodo.25574765}.
+\end{thebibliography}
+\endgroup
+\end{document}

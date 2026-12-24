@@ -1,0 +1,2 @@
+# Python 3.10 or newer (standard library only; no external packages required).
+# Reference runtime: CPython 3.10+ with single-threaded environment pinned by reproduce.py.
