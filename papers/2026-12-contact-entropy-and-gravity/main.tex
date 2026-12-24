@@ -1,0 +1,749 @@
+% !TEX program = lualatex
+\documentclass[11pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={Contact Entropy and Gravity When Light Changes Direction},pdfauthor={Jonathan Washburn},pdfsubject={Gravitational memory of redistributed light},pdfkeywords={gravitational memory, Shannon entropy, soft gravitons, zero-frequency limit, Lorentz invariance, Exchange Physics}}
+\RecognitionRunningHeads{Contact Entropy and Gravity When Light Changes Direction}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\sky}[1]{\left\langle #1\right\rangle}
+\newcommand{\vn}{\mathbf n}
+\newcommand{\va}{\mathbf a}
+\newcommand{\vb}{\mathbf b}
+\newcommand{\vp}{\mathbf p}
+\newcommand{\vq}{\mathbf q}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\vx}{\mathbf x}
+\newcommand{\GN}{G_{\mathrm N}}
+\newcommand{\Sh}{S}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\newcommand{\Calc}{\textbf{[Calculated]}}
+\newcommand{\Input}{\textbf{[Model input / derived bound]}}
+\newcommand{\Assumed}{\textbf{[Assumed]}}
+\definecolor{sea}{HTML}{00647C}
+\definecolor{wine}{HTML}{921644}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Contact Entropy and Gravity\\When Light Changes Direction}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas \quad ORCID 0009-0001-8868-7497}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 24 December 2026}
+
+\begin{abstract}
+When light changes direction, its energy may end up spread differently over the sky. In linear gravity such a change leaves a permanent mark in the signal far away. We take that response as given, remove the factors of distance and detector, square the mark and average it over every direction from which it can be viewed. Let several light rays enter an encounter and several leave, with the same total energy and momentum and a total rest energy $m>0$. Draw one ray from each of two groups with chance proportional to their energies and to one minus the cosine of the angle between them. The average is $2m^2$ times a difference of Shannon entropies, twice that of the draw between the groups less those of the draws inside each group. For two rays mixed by a unitary matrix whose off-diagonal entries have squared modulus $p$ it is $4m^2h(p)$, with $h$ the binary entropy in nats. The logarithm is established in the theory of soft gravitons. We add the entropy identity, an exact expansion in powers of the ray direction, and a uniqueness proof. Among comparisons that add up one continuous function of the angle over all pairs of rays, weighted by their energies, only this one, up to scale, looks the same to every observer of a balanced change. We then undo a change after a delay, by a reversal that repeats the same signal with the opposite sign. Under a quadratic law for outgoing energy, the exported energy is constant once the two pulses separate. If one spectrum also serves every delay and the averaged square of the change is not zero, the mean number of quanta sent out grows without bound, as the logarithm of the delay. In an ideal coherent record the chance of finding no quantum then falls as a power of the delay. The last part is conditional on a model of the source. Light is launched from a point and gathered again, with causal stresses inside and no incoming field. The launch is described by the signal it sends in the first instant. The energy radiated between launch and gathering, under the same law at every time scale, must be covered by the energy that escapes. The cost of starting and ending the signal is not counted. The energy that the launch signal assigns to exactly sharp beams then escapes along those beams, and only a launch with the signal of a uniform one can return in full. A history held together by tension returns the uniform launch. The strength of the coupling is an input throughout.
+\end{abstract}
+
+\section{What does the sky learn from a turn?}
+Send two equal pulses of light at each other along a line. Let them come out along another line, at an angle $\theta$ to the first. Energy and momentum are the same before and after, and the source has no more mass at the end than at the start. A distant observer can still tell that something happened. The arrangement of energy in space has changed, and gravity responds to that arrangement. After the pulses are gone the distances between freely floating test bodies have shifted for good. This is the linear memory effect \cite{bt,thorne,favata}.
+
+The size of the shift depends on where the observer stands. It also depends on the detector's shape and falls with distance. Remove those factors, square what is left and average it over all viewing directions. The result is a normalized memory strength that we call $\Gamma$. In general relativity the metric change $\Delta h_{jk}$ at distance $R$ obeys $\sky{\Delta h_{jk}\Delta h_{jk}}=8\GN^2\Gamma/(R^2c^8)$ at linear order (Section~\ref{sec:wait}). If each pulse has energy $e$,
+\begin{equation}\label{intro}
+ \Gamma=16\,e^2\,h(p),\qquad p=\tfrac12(1-\cos\theta),\qquad h(p)=-p\ln p-(1-p)\ln(1-p).
+\end{equation}
+A right angle gives $16e^2\ln2$. A full reversal gives zero, since the same energies leave along the same line.
+
+The function $h$ is Shannon's entropy \cite{shannon} of a yes or no question asked with chance $p$. The first purpose of this paper is to say which question. It concerns crossings. Two rays of light meet at a rate proportional to $1-\cos$ of the angle between them. Weight this rate by the two energies and draw one incoming ray and one outgoing ray at random. For the pulses above the entropy of that draw is $\ln2+h(p)$. Make the same draw with both rays taken from the incoming group, and again with both from the outgoing group. Each of those has entropy $\ln2$. Twice the first less the other two is $2h(p)$, and $\Gamma$ is $2m^2$ times this difference, where $m=2e$ is the total energy seen at rest. The same rule holds for any number of rays (Theorem~\ref{thm:entropy}).
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,scale=.93]
+ \begin{scope}
+  \draw[sea,line width=1.2pt,->] (-2.2,0) -- (-.12,0);
+  \draw[sea,line width=1.2pt,->] (2.2,0) -- (.12,0);
+  \draw[wine,line width=1.2pt,->] (.09,.09) -- (1.45,1.45);
+  \draw[wine,line width=1.2pt,->] (-.09,-.09) -- (-1.45,-1.45);
+  \draw (0,0) circle (.045);
+  \draw (.75,0) arc (0:45:.75); \node at (1.03,.38) {$\theta$};
+  \node[sea,above] at (-1.6,.02) {in 1}; \node[sea,below] at (1.75,-.02) {in 2};
+  \node[wine,right] at (1.48,1.42) {out 1}; \node[wine,left] at (-1.48,-1.42) {out 2};
+ \end{scope}
+ \begin{scope}[shift={(4.9,-1.1)}]
+  \foreach \x/\y/\t/\g in {0/1.1/{$\frac{p}{2}$}/18,1.7/1.1/{$\frac{1-p}{2}$}/5,0/0/{$\frac{1-p}{2}$}/5,1.7/0/{$\frac{p}{2}$}/18}{
+   \fill[black!\g] (\x,\y) rectangle ++(1.7,1.1); \draw (\x,\y) rectangle ++(1.7,1.1); \node at (\x+.85,\y+.55) {\t};}
+  \node[wine] at (.85,2.45) {out 1}; \node[wine] at (2.55,2.45) {out 2};
+  \node[sea,left] at (0,1.65) {in 1}; \node[sea,left] at (0,.55) {in 2};
+  \node at (1.7,-.42) {entropy $\ln2+h(p)$};
+ \end{scope}
+\end{tikzpicture}
+\captionof{figure}{\Calc\ Two rays turn. Each cell on the right is the chance of drawing that incoming ray together with that outgoing ray. A ray never crosses itself, so a turn by a small angle puts little chance on the pairs in 1 with out 1 and in 2 with out 2.}\label{fig:turn}
+\end{center}
+
+\textbf{What is standard.} The angular kernel behind \eqref{intro} is four times the Hellings and Downs correlation of pulsar timing \cite{hd,allen}. A sum of the form $\sum k_i\!\cdot\!k_j\ln|k_i\!\cdot\!k_j|$ gives the zero-frequency limit of gravitational radiation from massless collisions \cite{weinberg,smarr,gv,abv}. For two particles in and two out, equation (3.13) of \cite{adh} equals $4\GN m^2h(p)/\pi$ once its variables are written as $s=m^2$ and $Q^2=pm^2$. The logarithm is therefore known. We have not found the identity with entropies of crossing tables, the expansion of Theorem~\ref{thm:powers}, or the classification of Theorem~\ref{thm:shape} in that literature. Kehagias and Riotto obtained the Hellings and Downs curve from Lorentz symmetry by another route \cite{kr}, which we compare in Section~\ref{sec:observers}.
+
+\textbf{What is assumed.} Sections~\ref{sec:rays} to~\ref{sec:observers} are mathematics about a specified signal. Sections~\ref{sec:wait} and~\ref{sec:return} add an energy law for the outgoing signal with a gain $G$. We state each physical premise where it enters and mark it \Assumed. We do not derive $G$, and we do not derive the law that relates a source to its signal. In general relativity the signal of a weak source is linear in its energies, and the energy carried away is quadratic in the rate of that signal, with $G=\GN/c^5$. Section~\ref{sec:wait} records the comparison. Section~\ref{sec:return} uses the same energy law at arbitrarily short times after a launch from one point. That is a separate assumption, and general relativity at this order does not supply it. We set $c=1$ elsewhere.
+
+\section{Rays, packets and crossings}\label{sec:rays}
+A ray is a nonzero pair of complex numbers $(a,b)$. Its energy and direction are
+\begin{equation}\label{ray}
+ E=\tfrac12(|a|^2+|b|^2),\qquad E\va=\big(\Re a\bar b,\,-\Im a\bar b,\,\tfrac12(|a|^2-|b|^2)\big),\qquad |\va|=1 .
+\end{equation}
+Its momentum is the null vector $k=E(1,\va)$. We use $k\cdot k'=EE'(1-\va\cdot\va')$ for the Lorentz product. Expanding \eqref{ray} gives
+\begin{equation}\label{det}
+ |ab'-ba'|^2=2\,k\cdot k' .
+\end{equation}
+In Exchange Physics \cite{ep} the two numbers belong to the two participants of an exchange, and the reversible changes of the pair act on it as Lorentz transformations. Nothing below depends on that origin. A packet is a finite list of rays. A pair of zeros carries no energy and can be dropped from any list.
+
+Let $A$ and $B$ be packets with the same total momentum $P$, and let $m^2=P\cdot P>0$. We call the change from $A$ to $B$ balanced. If $U$ is a unitary matrix that mixes the rays of $A$, the packet $UA$ has the same total, because the total is read from $\sum_i(a_i,b_i)^{\dagger}(a_i,b_i)$ and this sum is unchanged.
+
+For two packets $X$ and $Y$ taken from $A$ and $B$, with rays $k_i$ and $k'_j$, define the crossing table
+\begin{equation}\label{table}
+ \pi^{XY}_{ij}=\frac{k_i\cdot k'_j}{m^2}=\frac{|a_ib'_j-b_ia'_j|^2}{2m^2}.
+\end{equation}
+\begin{lemma}\label{lem:table}
+The entries are nonnegative and sum to one. Row $i$ sums to $E_i^{\circ}/m$, where $E_i^{\circ}$ is the energy of ray $i$ seen by an observer at rest with the total $P$.
+\end{lemma}
+\begin{proof}
+Nonnegativity is \eqref{det}. Row $i$ sums to $k_i\cdot P/m^2$, and $k_i\cdot P=mE_i^{\circ}$ in the frame where $P=(m,0)$. Summing over $i$ gives $P\cdot P/m^2=1$.
+\end{proof}
+There is a direct reading. Two uniform streams of light with number densities $\rho,\rho'$ and directions $\va,\va'$ have relative flux $\rho\rho'(1-\va\cdot\va')$ \cite[\S12]{ll}. Multiplied by a cross section, this is the number of encounters per unit volume and time. Take one stream for each ray, with equal number densities, the same cross section for every pair and the same region of overlap. These common factors cancel in a normalized table. Weighting each encounter by both energies then gives $\pi^{XY}_{ij}$ as the chance of drawing the pair $(i,j)$. The theorems use only the numbers in \eqref{table}. That a particular detector draws pairs this way is \Assumed\ whenever the word chance is given a physical meaning.
+
+Write $\Sh(X,Y)=-\sum_{ij}\pi^{XY}_{ij}\ln\pi^{XY}_{ij}$ for the Shannon entropy, with $0\ln0=0$. We call it the contact entropy of the two packets.
+
+\section{The signal and its average}\label{sec:sky}
+Let $\vn$ be the unit vector from the source to an observer, and let $\vb,\mathbf e$ complete it to an orthonormal frame with $\vb\times\mathbf e=\vn$. A unit-energy ray along $\va\neq\vn$ contributes
+\begin{equation}\label{response}
+ \kappa(\vn,\va)=\frac{w(\va)^2}{1-\vn\cdot\va},\qquad w(\va)=\vb\cdot\va+\ii\,\mathbf e\cdot\va .
+\end{equation}
+Set $\kappa(\vn,\vn)=0$. Since $|w|^2=1-(\vn\cdot\va)^2$, the modulus for $\va\ne\vn$ is $1+\vn\cdot\va\le2$. The two real components are the two polarizations. Another frame of the same handedness multiplies every contribution at $\vn$ by the same phase, which no square below can see. The factor $1/(1-\vn\cdot\va)$ comes from light travel time. This is the linear memory formula for a massless body \cite[eq.~(11)]{favata}, \cite{tbgw}. Section~\ref{sec:wait} gives the factor that turns it into a metric change. Using it here as the reading of a ray is \Assumed.
+
+For a balanced change put
+\begin{equation}\label{gamma}
+ X(\vn)=\sum_{j\in B}E_j\kappa(\vn,\va_j)-\sum_{i\in A}E_i\kappa(\vn,\va_i),\qquad
+ \Gamma(A,B)=\sky{|X|^2}=\int|X(\vn)|^2\,\frac{\dd\Omega}{4\pi}.
+\end{equation}
+Contributions are added before squaring. It will help to list the rays of both packets together with signed energies $e_i$, positive for $B$ and negative for $A$. Balance reads
+\begin{equation}\label{balance}
+ \sum_ie_i=0,\qquad\sum_ie_i\va_i=0 .
+\end{equation}
+\begin{lemma}[One ring]\label{lem:ring}
+Fix unit vectors $\vp,\va$ and put $x=\vp\cdot\va$. On the ring of directions $\vn$ with $\vn\cdot\vp=z$, $-1<z<1$, choose the first frame axis along the projection of $\vp$. The mean of $\Re\kappa(\vn,\va)$ around the ring is
+\begin{equation}\label{ring}
+ \mathcal R(z,x)=\frac{4(x-z)_+}{1-z^2}-\frac{(1-z)\,[1+(2+z)x]}{1+z},\qquad (y)_+=\max(y,0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $y=\vn\cdot\va=zx+\sqrt{(1-z^2)(1-x^2)}\cos\phi$. The first axis is $\vb=(\vp-z\vn)/\sqrt{1-z^2}$, so $\vb\cdot\va=(x-zy)/\sqrt{1-z^2}$. With $\Re w^2=2(\vb\cdot\va)^2-(1-y^2)$,
+\[
+ \Re\kappa=\frac{2(x-zy)^2}{(1-z^2)(1-y)}-(1+y).
+\]
+Expand $x-zy=(x-z)+z(1-y)$. The mean of $y$ is $zx$. For $x\ne z$ the mean of $1/(1-y)$ is $1/\sqrt{(1-zx)^2-(1-z^2)(1-x^2)}=1/|x-z|$. For $x=z$ the term containing $1/(1-y)$ has coefficient zero. The mean of $\Re\kappa$ is therefore
+\[
+ \frac{2|x-z|+4z(x-z)+2z^2(1-zx)}{1-z^2}-(1+zx)=\frac{2|x-z|-1-z^2+zx(3-z^2)}{1-z^2}.
+\]
+Substitute $|x-z|=2(x-z)_+-(x-z)$ and factor $(1-z)^2$ from the remainder.
+\end{proof}
+\begin{proposition}[Two rays]\label{prop:kernel}
+For unit-energy rays along $\va,\va'$ with $x=\va\cdot\va'$,
+\begin{equation}\label{kernel}
+ \sky{\Re\,\overline{\kappa(\cdot,\va)}\,\kappa(\cdot,\va')}=\Lambda(x)=1+\frac x3+2(1-x)\ln\frac{1-x}2,\qquad\Lambda(1)=\tfrac43 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $\vp=\va$ in Lemma~\ref{lem:ring}. In that frame $\kappa(\vn,\va)=1+z$ is real. Averaging over rings with weight $\dd z/2$ gives
+\[
+ \Lambda(x)=\frac12\int_{-1}^1(1+z)\mathcal R(z,x)\,\dd z=2\int_{-1}^{x}\frac{x-z}{1-z}\,\dd z-\frac12\int_{-1}^1(1-z)(1+2x+zx)\,\dd z .
+\]
+The first integral is $(1+x)+(1-x)\ln\frac{1-x}2$. The second is $2+\frac{10}3x$.
+\end{proof}
+This is $4\mu_{\mathrm u}$ in the notation of \cite[eq.~(2.4)]{allen}. Table~\ref{tab:kernel} lists five values. The kernel is negative at right angles. Two perpendicular rays together produce less average signal than the sum of the two separately, by $2|\Lambda(0)|\approx0.773$ at unit energies.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{\Calc\ The average product of the signals of two unit-energy rays. The last column integrates the ring formula in the proof of Lemma~\ref{lem:ring} numerically before any simplification.}\label{tab:kernel}
+% table:kernel
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$\cos$ of the angle & $\Lambda$ exactly & decimal & by rings\\
+\midrule
+$1$ & $4/3$ & $1.33333$ & $1.33333$\\
+$0.5$ & $7/6-2\ln2$ & $-0.21963$ & $-0.21963$\\
+$0$ & $1-2\ln2$ & $-0.38629$ & $-0.38629$\\
+$-0.5$ & $5/6+3\ln(3/4)$ & $-0.02971$ & $-0.02971$\\
+$-1$ & $2/3$ & $0.66667$ & $0.66667$\\
+\bottomrule
+\end{tabular}
+% end:kernel
+\end{minipage}
+\end{center}
+
+\section{The change is an entropy difference}
+\begin{theorem}[Contact entropy]\label{thm:entropy}
+Let $A$ and $B$ be packets with the same total momentum and $m^2>0$. Then
+\begin{equation}\label{main}
+ \Gamma(A,B)=2m^2\big[\,2\Sh(A,B)-\Sh(A,A)-\Sh(B,B)\,\big].
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:kernel}, $\Gamma=\sum_{ij}e_ie_j\Lambda(x_{ij})$ over all ordered pairs, including $i=j$. The part $1+x/3$ contributes $(\sum e_i)^2+\frac13|\sum e_i\va_i|^2=0$. Let $\varepsilon_i=\pm1$ be the sign of $e_i$ and $k_i$ the momentum of ray $i$, so that $e_ie_j(1-x_{ij})=\varepsilon_i\varepsilon_j\,k_i\cdot k_j$. Then
+\[
+ \Gamma=2\sum_{ij}\varepsilon_i\varepsilon_j\,k_i\cdot k_j\,\ln\frac{1-x_{ij}}2 ,\qquad
+ \ln\frac{1-x_{ij}}{2}=\ln\frac{k_i\cdot k_j}{m^2}-\ln\frac{E_i}{m}-\ln\frac{E_j}m-\ln2 .
+\]
+Terms with $k_i\cdot k_j=0$ vanish. The last three logarithms depend on at most one index. They drop out because $\sum_j\varepsilon_jk_i\cdot k_j=k_i\cdot(P-P)=0$. What is left is $2m^2\sum\varepsilon_i\varepsilon_j\pi_{ij}\ln\pi_{ij}$. Pairs inside $A$ give $-2m^2\Sh(A,A)$, pairs inside $B$ give $-2m^2\Sh(B,B)$, and the two mixed blocks have sign $-1$ and give $+4m^2\Sh(A,B)$.
+\end{proof}
+Without the entropy reading, the intermediate formula $\Gamma=2\sum\varepsilon_i\varepsilon_j\,k_i\cdot k_j\ln(k_i\cdot k_j)$ is the massless zero-frequency sum, for example \cite[eq.~(2.6)]{abv}. Three features come with the reading. The normalization of the logarithm is no longer arbitrary, because the numbers in \eqref{table} are probabilities. Both sides use only Lorentz products. And since each table has the row sums of Lemma~\ref{lem:table}, the bracket in \eqref{main} equals $I(A,A)+I(B,B)-2I(A,B)$, where $I$ is the mutual information of the two ends of the draw. The sky average compares how much one end of a crossing says about the other within a packet and between packets.
+
+\begin{corollary}[Two rays]\label{cor:two}
+Let two rays with $m^2>0$ pass through $U=\begin{pmatrix}\alpha&\beta\\-\bar\beta&\bar\alpha\end{pmatrix}$, $|\alpha|^2+|\beta|^2=1$, and put $p=|\beta|^2$. Then
+\begin{equation}\label{two}
+ \Gamma=4m^2h(p).
+\end{equation}
+In the frame where the total is at rest, $p=\frac12(1-\cos\theta)$ for the angle $\theta$ between the first ray in and the first ray out.
+\end{corollary}
+\begin{proof}
+The determinant of the two incoming pairs has squared modulus $2k_1\cdot k_2=m^2$, and the same holds after $U$. So $\Sh(A,A)=\Sh(B,B)=\ln2$. The determinant of incoming ray 1 with outgoing ray 1 is $\beta$ times that of the incoming pair. The mixed table has entries $\frac p2,\frac{1-p}2,\frac{1-p}2,\frac p2$ and entropy $\ln2+h(p)$. For the angle, the total at rest makes the two incoming rays opposite with energy $m/2$, and the outgoing ones likewise. Then $k_1\cdot k_1'=\frac{m^2}4(1-\cos\theta)=\frac{m^2}2p$.
+\end{proof}
+A swap has $p=1$ and leaves $\Gamma=0$, although each labelled participant may now travel in the opposite direction. The value is largest at $p=\frac12$, a right angle in the rest frame, where $\Gamma=4m^2\ln2$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{\Calc\ $\Gamma/m^2$ by three routes. The entropy column evaluates \eqref{main}. The sky column integrates $|X|^2$ over 28\,800 viewing directions. The powers column sums the series \eqref{powers} through degree 400 and adds $4\Sigma/400$, the first term of \eqref{tail}. The three rays are $(1,0),(0,1),(1,\ii)$ mixed by the matrix with rows $\frac13(2,-1,2)$, $\frac13(2,2,-1)$, $\frac13(-1,2,2)$.}\label{tab:examples}
+% table:examples
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Change & entropy & sky & powers\\
+\midrule
+Two rays, $p=1/2$ & $2.7726$ & $2.7726$ & $2.7726$\\
+Two rays, $p=16/25$ & $2.6137$ & $2.6137$ & $2.6137$\\
+Two rays, $p=1$ & $0.0000$ & $0.0000$ & $0.0000$\\
+Each ray split into two parallel halves & $0.0000$ & $0.0000$ & $0.0000$\\
+Three rays, one unitary mixing & $1.1994$ & $1.1994$ & $1.1994$\\
+\bottomrule
+\end{tabular}
+% end:examples
+\end{minipage}
+\end{center}
+
+\section{What the signal retains}
+The fourth row of Table~\ref{tab:examples} changes the list of rays and leaves $\Gamma=0$. The entropies $\Sh(A,B)$ and $\Sh(B,B)$ both change when a ray is split, and the combination does not. We now find everything that $\Gamma$ misses.
+
+For a ray along $\va$ put $v=(1,\va)/\sqrt2$, a unit vector in $\mathbb R^4$. For $n\ge2$ let
+\begin{equation}\label{reading}
+ M_n(A)=\sum_{i\in A}E_i\,v_i^{\otimes n}
+\end{equation}
+be the array of $4^n$ energy-weighted products of the components of $v$.
+\begin{theorem}[Powers of the direction]\label{thm:powers}
+For every balanced change,
+\begin{equation}\label{powers}
+ \Gamma(A,B)=4\sum_{n=2}^{\infty}\frac{\|M_n(B)-M_n(A)\|^2}{n(n-1)} .
+\end{equation}
+$\Gamma$ vanishes exactly when $A$ and $B$ send the same total energy in every direction.
+\end{theorem}
+\begin{proof}
+Put $t=(1+x)/2=v\cdot v'$. Then $2(1-x)\ln\frac{1-x}2=4(1-t)\ln(1-t)$, and
+\[
+ (1-t)\ln(1-t)=-t+\sum_{n\ge2}\frac{t^n}{n(n-1)},\qquad 0\le t\le1 .
+\]
+At $t=1$ both sides are zero, since $\sum1/[n(n-1)]=1$. The term $-t$ is affine in $x$ and cancels by \eqref{balance}. The series converges uniformly, and $\sum_{ij}e_ie_j(v_i\cdot v_j)^n=\|\sum_ie_iv_i^{\otimes n}\|^2$. This is \eqref{powers}.
+
+If the energies agree in every direction, all arrays agree. Conversely let $\Gamma=0$. Then every $M_n(B)-M_n(A)$ with $n\ge2$ vanishes. Its components are the sums $\sum_ie_if(\va_i)$ for monomials $f$ of degree at most $n$ in $\va$, up to a constant. So $\sum_ie_if(\va_i)=0$ for every polynomial $f$. Choose $f$ equal to one at a chosen direction and zero at the finitely many others. The net energy in that direction is zero.
+\end{proof}
+Positivity of the entropy bracket in \eqref{main} is a consequence. Each term of \eqref{powers} is also a lower bound. The first gives $\Gamma\ge2\|M_2(B)-M_2(A)\|^2$, which vanishes only when the quadrupole of the energy distribution is unchanged. As $n$ grows, $\|M_n(B)-M_n(A)\|^2$ tends to $\Sigma=\sum_{\vq}\delta_{\vq}^2$, the sum over distinct directions of the squared net energy. With $t_{\vq\vq'}=\frac12(1+\vq\cdot\vq')$, the terms beyond degree $N$ add
+\begin{equation}\label{tail}
+ \frac{4\Sigma}{N}+\epsilon_N,\qquad |\epsilon_N|\le\frac4N\sum_{\vq\ne\vq'}|\delta_{\vq}\delta_{\vq'}|\,t_{\vq\vq'}^{\,N+1},
+\end{equation}
+because $\sum_{n>N}1/[n(n-1)]=1/N$. The convergence is slow for a definite reason. A finite list of rays has infinitely fine angular detail. The bound in \eqref{tail} says when its first term is enough. If two directions a small distance $1-t$ apart have net energies comparable with the rest, that takes a degree $N$ large compared with $1/(1-t)$.
+
+\begin{proposition}[A single visible direction]\label{prop:visible}
+Let a balanced change leave net energy $\delta$ along $\vp$, and let every other direction $\vq$ involved satisfy $\vp\cdot\vq\le1-g$ with $0<g\le1$. Then
+\begin{equation}\label{visible}
+ \Gamma\ge\frac{4\delta^2g}{2-g}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Average $\Re X$ over the ring $\vn\cdot\vp=z$. The second term of \eqref{ring} is affine in $x$ and cancels. For $1-g<z<1$ only $\vp$ itself has $x>z$, and the mean is $4\delta(1-z)/(1-z^2)=4\delta/(1+z)$. By the Cauchy--Schwarz inequality the mean of $|X|^2$ on that ring is at least its square. Hence $\Gamma\ge\frac12\int_{1-g}^1\frac{16\delta^2}{(1+z)^2}\dd z$, which is \eqref{visible}.
+\end{proof}
+The gap $g$ matters. Turn two opposite rays by a right angle in a plane, and at the same place perform the reverse turn with all directions rotated by a small angle. Each turn alone has $\Gamma=4m^2\ln2$. Together they leave, along each direction, energy that nearly cancels against a neighbour, and by continuity of $\Lambda$ the combined $\Gamma$ tends to zero with the angle. There is no fixed price per deflected ray. The signal registers the net change of the angular distribution of energy and nothing else. It says nothing about which participant went where, about phases, or about the order of events.
+
+\section{What every observer agrees on}\label{sec:observers}
+A moving observer sees other energies and other angles. The right side of \eqref{main} uses only Lorentz products, so $\Gamma$ is the same for all of them. Balance is essential. Table~\ref{tab:observers} removes a tenth of one outgoing ray and leaves the recoil unaccounted for. The average of $|X|^2$, still taken as in the definition of $\Gamma$, then depends on who is looking.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{\Calc\ $\Gamma$ for two unit-energy opposite rays turned with $p=16/25$, seen by observers moving along $(1,1,1)$ in axes where the incoming rays lie along $z$ and the first outgoing ray along $(0.96,0,-0.28)$. In the last column one tenth of the second outgoing ray is missing.}\label{tab:observers}
+% table:observers
+\begin{tabular}{@{}crr@{}}
+\toprule
+Observer speed & balanced & a tenth of one ray missing\\
+\midrule
+$0$ & $10.4547$ & $9.9453$\\
+$0.3$ & $10.4547$ & $9.8230$\\
+$0.6$ & $10.4547$ & $9.7191$\\
+$0.9$ & $10.4547$ & $9.7086$\\
+\bottomrule
+\end{tabular}
+% end:observers
+\end{minipage}
+\end{center}
+
+Is the logarithm special to gravity's response \eqref{response}? Suppose we did not know that response. We look for any way of comparing two arrangements of light that adds up one function of the angle, weighted by both signed energies, over all pairs of rays. The function is continuous and the same for every pair. The total should be the same number for every observer.
+\begin{theorem}[One shape]\label{thm:shape}
+Let $F:[0,1]\to\mathbb R$ be continuous. For signed energies $e_i$ along $\va_i$ put
+\begin{equation}\label{form}
+ Q_F(e)=\sum_{ij}e_ie_j\,F\!\left(\tfrac{1-\va_i\cdot\va_j}2\right).
+\end{equation}
+Suppose $Q_F$ is unchanged for every balanced change whose directions lie on one great circle, when the observer moves perpendicular to the plane of that circle at any speed below light. Then there are constants with
+\begin{equation}\label{family}
+ F(t)=a+bt+C\,t\ln t ,\qquad 0\le t\le1,
+\end{equation}
+and on all balanced changes $Q_F=\frac C4\Gamma$. Conversely every $F$ of this form gives a $Q_F$ that is the same for all observers on all balanced changes.
+\end{theorem}
+\begin{proof}
+\emph{The condition.} For motion perpendicular to the plane, every energy on the circle is multiplied by the same $\gamma\ge1$. Products $k_i\cdot k_j=2E_iE_jt_{ij}$ are invariant, so each $t_{ij}$ becomes $rt_{ij}$ with $r=\gamma^{-2}$. Every $r\in(0,1]$ occurs. Invariance says $\sum e_ie_j[rF(t_{ij})-F(rt_{ij})]=0$. Fix $r$ and put
+\[
+ \Delta(x)=rF\!\left(\tfrac{1-x}2\right)-F\!\left(r\,\tfrac{1-x}2\right),\qquad -1\le x\le1 .
+\]
+Then $\sum e_ie_j\Delta(\va_i\cdot\va_j)=0$ on balanced changes on the circle. Applying this to $e+f$, $e$ and $f$ gives $\sum e_if_j\Delta(\va_i\cdot\va'_j)=0$ for two such changes.
+
+\emph{Two families.} First let $e$ be $+1$ at $\pm\va$ and $-1$ at $\pm\va'$, with $\va\cdot\va'=x$. The condition reads
+\begin{equation}\label{first}
+ \Delta(x)+\Delta(-x)=\Delta(1)+\Delta(-1).
+\end{equation}
+Next, for $|x|<1$, let $e^{(x)}$ have $1+x$ at $\va$, $1-x$ at $-\va$, and $-1$ at each of the two directions on the circle whose cosine with $\va$ is $x$. It is balanced. Pairing $e^{(x)}$ with $e^{(y)}$, built on the same $\va$, gives
+\begin{multline}\label{second}
+ \Delta(u)+\Delta(u')=(1+x)\Delta(y)+(1-x)\Delta(-y)+(1+y)\Delta(x)+(1-y)\Delta(-x)\\-(1+xy)\Delta(1)-(1-xy)\Delta(-1),
+\end{multline}
+where $u,u'=xy\pm\sqrt{(1-x^2)(1-y^2)}$ are the cosines between the unit negative weights. Both sides are continuous, so \eqref{second} also holds for $x$ or $y$ equal to $\pm1$.
+
+\emph{$\Delta$ is affine.} An affine function satisfies both conditions, so subtract from $\Delta$ the affine function with the same values at $\pm1$. The remainder $H$ is continuous, vanishes at $\pm1$, is odd by \eqref{first}, and by \eqref{second}
+\begin{equation}\label{hodd}
+ H(u)+H(u')=2xH(y)+2yH(x).
+\end{equation}
+With $x=y$ we get $u=1$, $u'=2x^2-1$ and $H(2x^2-1)=4xH(x)$. At $x=\frac12$ this reads $-H(\frac12)=2H(\frac12)$, so $H(\frac12)=0$. Let $\mu=\max|H|$, attained at $x_0$, and suppose $\mu>0$. Then $4|x_0|\mu=|H(2x_0^2-1)|\le\mu$ gives $|x_0|\le\frac14$. Use \eqref{hodd} with $x=x_0$, $y=\frac12$. It gives $H(u)+H(u')=H(x_0)$ with $u,u'=\frac12x_0\pm\frac{\sqrt3}2\sqrt{1-x_0^2}$, so $|u|,|u'|\ge\frac{\sqrt3}2\cdot\frac{\sqrt{15}}4-\frac18>\frac35$. For $|s|\ge\frac35$ the diagonal identity gives $|H(s)|=|H(2s^2-1)|/(4|s|)\le\frac5{12}\mu$. Therefore $\mu=|H(x_0)|\le\frac56\mu$, a contradiction. So $H=0$.
+
+\emph{The logarithm.} Let $f(t)=F(t)-F(0)-[F(1)-F(0)]t$, which vanishes at $0$ and $1$. For each $r$ the function $rf(t)-f(rt)$ is affine in $t$, vanishes at $t=0$ and equals $-f(r)$ at $t=1$. So $f(rt)=rf(t)+tf(r)$, and $\ell(t)=f(t)/t$ satisfies $\ell(rt)=\ell(r)+\ell(t)$ on $(0,1]$. Put $\ell(\ee^{-y})=\varphi(y)$. This $\varphi$ is continuous and additive on $[0,\infty)$, hence linear, and $\ell(t)=C\ln t$.
+
+\emph{Conclusion.} The kernel \eqref{kernel} is $\Lambda=\frac43-\frac23t+4t\ln t$ with $t=\frac{1-x}2$. Affine terms vanish on balanced changes, which gives $Q_F=\frac C4\Gamma$. For the converse split $e$ by sign into two packets. Their common total is timelike unless all rays are parallel. In that case balance leaves no net energy in the one direction, and both sides are zero. Theorem~\ref{thm:entropy} writes $\Gamma$ in Lorentz products alone.
+\end{proof}
+If the comparison is required to be nonnegative, then $C\ge0$, and either $C=0$ or its null changes are those of Theorem~\ref{thm:powers}. The theorem fixes a shape and leaves the scale $C$ free. Its starting point \eqref{form} is a restriction. A rule that also uses labels, such as $\sum_ik_i\cdot k'_i$ for matched rays before and after, gives every observer the same number and contains no logarithm. It responds to a swap, which leaves every direction with the energy it had. The result of Kehagias and Riotto \cite{kr} starts from the transformation of timing residuals as fields on the celestial sphere and solves for their two-point correlation. Here the unknown is any continuous $F$, no field is assumed, and observers in one plane of directions suffice. For contrast, take the change of Table~\ref{tab:observers} and an observer moving perpendicular to its plane at speed $0.6$. The comparisons built from $t^2$, $\sqrt t$ and $t\ln^2t$ change by the factors
+% inline:shapes
+$0.6400$, $1.2500$ and $2.1590$.
+% end:shapes
+
+\section{Undoing a change after a delay}\label{sec:wait}
+Suppose the light is turned and, after a delay, turned back. The final arrangement equals the first. What did the excursion cost, and what can still reveal it?
+
+\subsection{An energy law for the outgoing signal}
+Let the signal at retarded time $u$ be $X_u$, a function on the sky with two real components and norm $\|X\|^2=\sky{|X|^2}$. It is absolutely continuous in $u$ with rate $f$, so that $X_{u_2}-X_{u_1}=\int_{u_1}^{u_2}f\,\dd u$. \Assumed\ The outgoing energy is
+\begin{equation}\label{law}
+ E_{\mathrm{out}}=G\int\|f(u)\|^2\,\dd u,\qquad G>0 ,
+\end{equation}
+where $f$ is the rate of the sum of all contributions, including whatever does the turning.
+
+\Input\ In general relativity at linear order the metric change at distance $R$ \cite[eq.~(11)]{favata}, written in the frame $(\vb,\mathbf e)$, is
+\[
+ \Delta h^{\mathrm{TT}}=\frac{2\GN}{Rc^4}\begin{pmatrix}\Re X&\Im X\\\Im X&-\Re X\end{pmatrix},
+\]
+because the traceless part of $\va\va$ across the line of sight is half of the same matrix with $w^2$ in place of $X$. So $\Delta h_{jk}\Delta h_{jk}=8\GN^2|X|^2/(R^2c^8)$. The energy flux is $\frac{c^3}{32\pi\GN}\dot h_{jk}\dot h_{jk}$. Isaacson obtained it as an average over many short waves \cite{isaacson}. For a whole burst seen from far away no such average is needed, and its integral over time is the energy loss found by Bondi, van der Burg and Metzner for axial symmetry \cite{bondi} and by Sachs in general \cite{sachs}. Integrated over the sphere of radius $R$ the flux becomes $\frac{\GN}{c^5}\sky{|\dot X|^2}$. So this theory has $G=\GN/c^5$, without the additional memory produced by the outgoing waves themselves. Let $f$ be integrable as well as square integrable, with $\int f\,\dd u=X$. By Parseval the energy per unit of angular frequency $\omega>0$ is $\frac G\pi\|\hat f(\omega)\|^2$, with $\hat f$ as in \eqref{spectrum}. It tends to $G\Gamma/\pi$ as $\omega\to0$. For two rays this is $4\GN m^2h(p)/\pi c^5$, in agreement with \cite[eq.~(3.13)]{adh}. The comparison calibrates conventions. It does not derive $G$ from exchanges.
+
+\begin{proposition}[Haste costs energy]\label{prop:haste}
+If the change $X=\int f\,\dd u$ with $\|X\|^2=\Gamma$ takes place within a time $T$, then $E_{\mathrm{out}}\ge G\Gamma/T$. Equality holds for a constant rate.
+\end{proposition}
+\begin{proof}
+$\Gamma=\|\int f\|^2\le T\int\|f\|^2$ by the Cauchy--Schwarz inequality.
+\end{proof}
+A balanced turn does not contain this energy. The rays leave with everything they brought. An apparatus or a change of the outgoing rays has to supply it, and the endpoints of the change must then include that supply.
+
+\Input\ For scale, turn two opposed pulses with total energy
+% inline:lab
+$2\times10^6$ J by a right angle in $10^{-9}$ s. With $G=\GN/c^5$ the bound of Proposition~\ref{prop:haste} is $3.06\times10^{-31}$ J to three digits.
+% end:lab
+It applies when the apparatus leaves no lasting signal of its own. We do not construct an apparatus that reaches it.
+
+
+\subsection{The energy levels off}
+Let $f:\mathbb R\to\mathcal H$ be continuous and vanish outside an interval of length $T$, where $\mathcal H$ is the real Hilbert space of square-integrable two-component functions on the sky. Put $X=\int f\,\dd u$ and $\Gamma=\|X\|^2$. \Assumed\ The reversal, whatever performs it, sends the same total signal as the change with the opposite sign, later by the same $s$ in every viewing direction. This is a condition on the experiment. It holds if the reversal takes place where the change did and repeats the course of its signal in time, with the sign reversed. The same place alone is not enough. A change run backwards ends with the same total, but its rate has the reflected shape. The combined rate is $f(u)-f(u-s)$ and the exported energy is
+\begin{equation}\label{work}
+ W(s)=G\int\|f(u)-f(u-s)\|^2\dd u=2G\,[C(0)-C(s)],\qquad C(s)=\int\langle f(u),f(u-s)\rangle\,\dd u .
+\end{equation}
+\begin{theorem}[Plateau and area]\label{thm:plateau}
+$W(s)=W_\infty=2G\int\|f\|^2\dd u$ for all $s\ge T$, and $W_\infty\ge2G\Gamma/T$. Moreover
+\begin{equation}\label{area}
+ \int_0^\infty[W_\infty-W(s)]\,\dd s=G\,\Gamma .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$C(s)=0$ for $|s|\ge T$, because the supports of $f(u)$ and $f(u-s)$ meet in at most a point. The bound is Proposition~\ref{prop:haste}. Since $C$ is even, the left side of \eqref{area} is $2G\int_0^\infty C=G\int C$, and $\int C(s)\,\dd s=\langle\int f,\int f\rangle=\Gamma$ by Fubini's theorem.
+\end{proof}
+So waiting longer than $T$ costs nothing more, and the area between the plateau and the curve is a direct reading of $G\Gamma$. For two rays it is $4Gm^2h(p)$. The area is signed. If the signal moves along one fixed direction of $\mathcal H$ and never backs up, then $C\ge0$ and an early reversal never costs more. In general it can. For $f(u)=[g(u)-\frac12g(u-L)]X_0$ with a pulse $g\ge0$ shorter than $L$, $C(L)=-\frac12\|X_0\|^2\int g^2<0$ and $W(L)>W_\infty$.
+
+A reversal at another place looks different from different sides. Let it happen at a displacement $s\mathbf d$ from the change, with $|\mathbf d|<1$, and otherwise repeat the signal. An observer along $\vn$ then sees the delay $s(1-\vn\cdot\mathbf d)$, and the calculation applies to each direction by itself. The energy is level once $s(1-|\mathbf d|)\ge T$, and the area in \eqref{area} becomes $G\sky{|X(\vn)|^2/(1-\vn\cdot\mathbf d)}$. Rays that part and are turned back at several places are not covered by either case.
+
+\subsection{The count grows without bound}
+We now count quanta. \Assumed\ For each delay the outgoing record of the completed trial has a positive measure $\mu_s$ on frequencies $\omega>0$, the mean number of quanta. Quanta at $\omega$ carry energy $\hbar\omega$, so $\hbar\int\omega\,\dd\mu_s=W(s)$. Also \Assumed, the change and its reversal write the same record up to translation and sign, so one positive measure $\nu$ with $\int\omega\,\dd\nu<\infty$ serves every delay,
+\begin{equation}\label{common}
+ \dd\mu_s(\omega)=2(1-\cos\omega s)\,\dd\nu(\omega).
+\end{equation}
+Let $N(s)=\mu_s\big((0,\infty)\big)$. \Assumed\ Let the record be an ideal coherent state of the field with mean number $N(s)$. Then $\ee^{-N(s)}$ is the probability of finding it in the vacuum \cite{glauber}, and $N$ is the squared distance between its amplitude and zero. For such a state $N(s)$ measures how well the completed trial can be distinguished from no trial at all. For other states the mean alone does not decide this, since a mixture with a large mean can be empty nearly always. A detector with a finite band, a finite observing time or noise registers something else.
+\begin{theorem}[Logarithmic growth]\label{thm:log}
+Under these assumptions the spectrum is fixed by $f$,
+\begin{equation}\label{spectrum}
+ \dd\nu(\omega)=\frac{G}{\pi\hbar}\,\frac{\|\hat f(\omega)\|^2}{\omega}\,\dd\omega,\qquad \hat f(\omega)=\int f(u)\,\ee^{\ii\omega u}\dd u .
+\end{equation}
+Let $c_2=\int s^2|C(s)|\,\dd s$. For $s_2>s_1>2T$,
+\begin{equation}\label{logbound}
+ \left|N(s_2)-N(s_1)-\frac{2G\Gamma}{\pi\hbar}\ln\frac{s_2}{s_1}\right|\le\frac{4Gc_2}{3\pi\hbar\,s_1^2}.
+\end{equation}
+Consequently $N(s)/\ln s\to2G\Gamma/\pi\hbar$ in any unit of time. $N$ is unbounded if and only if $\Gamma>0$.
+\end{theorem}
+\begin{proof}
+\emph{Spectrum.} The energy condition with \eqref{common} and \eqref{work} says that $\int\cos(\omega s)\,\hbar\omega\,\dd\nu-G\,C(s)$ is a constant $a$. By Plancherel's theorem $\|\hat f\|^2$ is integrable and even, and $C(s)=\frac1\pi\int_0^\infty\|\hat f(\omega)\|^2\cos\omega s\,\dd\omega$. So the finite signed measure $\hbar\omega\,\dd\nu-\frac G\pi\|\hat f\|^2\dd\omega$ on $(0,\infty)$, extended evenly to $\mathbb R$, has a constant Fourier transform. A finite measure is determined by its Fourier transform, and the constant is that of a point mass at zero. The extended measure has no point mass at zero. Hence it is zero, which is \eqref{spectrum}.
+
+\emph{Growth.} Now $N(s)=\frac{2G}{\pi\hbar}\int_0^\infty(1-\cos\omega s)\|\hat f\|^2\frac{\dd\omega}\omega$. Differentiation under the integral is justified by the integrable bound $\|\hat f\|^2$ and gives $N'(s)=\frac{2G}{\pi\hbar}\int_0^\infty\sin(\omega s)\|\hat f\|^2\dd\omega$. Insert $\ee^{-\epsilon\omega}$, use $\|\hat f(\omega)\|^2=\int C(v)\cos\omega v\,\dd v$ and exchange the integrals. For $s>T$ the inner integral converges boundedly on $|v|\le T$ to $\frac12[\frac1{s+v}+\frac1{s-v}]$ as $\epsilon\to0$. Since $C$ is even,
+\begin{equation}\label{hilbert}
+ N'(s)=\frac{2G}{\pi\hbar}\int\frac{C(v)}{s-v}\,\dd v=\frac{2G}{\pi\hbar}\left[\frac\Gamma s+\int C(v)\,\frac{v^2}{s(s^2-v^2)}\,\dd v\right].
+\end{equation}
+For $s>2T$ the last integral is at most $\frac43c_2/s^3$ in modulus. Integrate from $s_1$ to $s_2$. If $\Gamma=0$ the bound shows that $N$ stays bounded, and if $\Gamma>0$ it shows that $N\to\infty$.
+\end{proof}
+For $\Gamma>0$ the two readings part company. Once $s\ge T$ the energy is constant. By \eqref{logbound} the increment $N(2s)-N(s)$ equals $\frac{2G\Gamma}{\pi\hbar}\ln2$ up to an error of at most $4Gc_2/(3\pi\hbar s^2)$ for $s>2T$. The increment is therefore positive once $s$ is large enough for the given rate. For two rays the slope is $8Gm^2h(p)/\pi\hbar$ per unit of $\ln s$. In an ideal coherent record the chance $\ee^{-N(s)}$ of finding nothing falls in proportion to $s^{-2G\Gamma/\pi\hbar}$ for long delays.
+
+For $s\ge T$ and $\Gamma>0$ the difference $\mu_{2s}-\mu_s$ takes both signs and carries no net energy. Its net number comes from frequencies of order $1/s$ in the following sense. Put $x=\omega s$ and fix $K$. As $s\to\infty$ the part with $x<K$ tends to $\frac{2G\Gamma}{\pi\hbar}\int_0^K(\cos x-\cos2x)\frac{\dd x}x$, and this integral differs from $\ln2$ by at most $3/K$. For a displaced reversal, as described after Theorem~\ref{thm:plateau}, let \eqref{common} and \eqref{spectrum} hold in each direction with its own delay. Then \eqref{logbound} holds direction by direction once $s_1(1-|\mathbf d|)>2T$, and the coefficient of $\ln s$ is again $2G\Gamma/\pi\hbar$, because the factor $1-\vn\cdot\mathbf d$ only adds a constant to the logarithm.
+
+If $f$ is not identically zero and $C\ge0$, as for a change that moves along one fixed direction of $\mathcal H$ and never backs up, the middle expression in \eqref{hilbert} is positive and $N$ increases for all $s>T$. In general it can fall for a while. Take $f(u)=[g(u)-\frac9{10}g(u-2)]X_0$ with $\|X_0\|=1$ and $g$ the tent of unit area on $[0,1]$. Here $T=3$ and $\Gamma=\frac1{100}$. The count falls between $s=7$ and $s=14$ and rises later at the slope that $\Gamma$ dictates.
+
+The common spectrum \eqref{common} does the work here. The energy law alone would allow $\mu_s=\frac{W(s)}{\hbar\omega_0}\delta_{\omega_0}$ at one fixed frequency $\omega_0$, with the right energy at every delay and a number that levels off with it.
+
+For $\Gamma>0$ the measure $\nu$ itself has infinite mass near $\omega=0$. A single permanent change has no finite mean number of quanta. This is the infrared behaviour found by Bloch and Nordsieck for the electron \cite{bn} and by Weinberg for gravity \cite{weinberg}. A trial with a reversal has a finite count at every delay. One can start from those finite trials.
+\begin{proposition}[Two delays determine the spectrum]\label{prop:twodelays}
+Let $\mu_s$, $s>0$, be $\sigma$-finite positive measures on $(0,\infty)$ with $d_t\,\mu_s=d_s\,\mu_t$ for all $s,t$, where $d_s(\omega)=2(1-\cos\omega s)$. In any unit of time
+\begin{equation}\label{recover}
+ \nu=\frac{\mu_1+\mu_{\sqrt2}}{d_1+d_{\sqrt2}}
+\end{equation}
+is the only $\sigma$-finite positive measure on $(0,\infty)$ with $\mu_s=d_s\nu$ for all $s$. If $\int\omega\,\dd\mu_s\le K$ for all $s$, then $\int\omega\,\dd\nu\le K$.
+\end{proposition}
+\begin{proof}
+The denominator vanishes only if $\omega$ and $\sqrt2\,\omega$ are both multiples of $2\pi$, which is impossible for $\omega>0$. Now $d_s\nu=(d_s\mu_1+d_s\mu_{\sqrt2})/(d_1+d_{\sqrt2})=\mu_s$, and uniqueness follows by dividing. For the bound let $j$ run over $1,\dots,n$. The mean of $d_j(\omega)$ tends to $2$ unless $\omega\in2\pi\mathbb Z$, when it is zero, and likewise for $d_{\sqrt2j}(\omega)$ and $\sqrt2\,\omega$. The sum of the two limits is at least $2$. By Fatou's lemma $2\int\omega\,\dd\nu\le\liminf\frac1n\sum_j\int\omega\,(\dd\mu_j+\dd\mu_{\sqrt2j})\le2K$.
+\end{proof}
+The cross relation holds when a delay can be divided. If the reversal at an intermediate moment and its undoing cancel, the amplitude of each mode obeys $r(s+t)=r(s)+\ee^{\ii\omega s}r(t)$. Exchanging $s$ and $t$ gives $(1-\ee^{\ii\omega t})r(s)=(1-\ee^{\ii\omega s})r(t)$, and squaring gives the relation. Something exactly static can evade the count. A mode at $\omega=0$ whose amplitude grows as $\mathfrak vs$ satisfies the same relation, costs no energy, and has a number growing as $s^2$. The assumption that $\mu_s$ lives on $\omega>0$ excludes it.
+
+\subsection{A worked delay}
+Let $\Gamma>0$ and let the rate be a tent, $f(u)=X\,\tau(u)$ with $\tau$ rising linearly from $0$ to $2/T$ at $u=T/2$ and falling to $0$ at $T$. Then $C(s)/\Gamma$ is a cubic spline, $W_\infty=\frac83G\Gamma/T$, and
+\begin{equation}\label{tent}
+ N(s)=\frac{2G\Gamma}{\pi\hbar}\left[\ln\frac sT+\frac{25}{12}-\frac{\ln2}3+O\!\left(\frac{T^2}{s^2}\right)\right].
+\end{equation}
+The constant follows from
+\[
+ N(s)=\frac{2G}{\pi\hbar}\int C(v)\ln\left|\frac{s-v}v\right|\dd v\qquad\text{and}\qquad\int\frac{C(v)}\Gamma\ln\left|\frac vT\right|\dd v=\frac{\ln2}3-\frac{25}{12}.
+\]
+The second integral is the derivative at $q=0$ of $\int\frac{C(v)}\Gamma\left|\frac vT\right|^q\dd v=\frac{32\,(1-2^{-q-2})}{(q+1)(q+2)(q+3)(q+4)}$. For the first formula, insert $\ee^{-\epsilon\omega}$ in the integral for $N(s)$, write $\|\hat f\|^2=\int C(v)\cos\omega v\,\dd v$ and use $\int_0^\infty\ee^{-\epsilon\omega}(\cos a\omega-\cos b\omega)\frac{\dd\omega}\omega=\frac12\ln\frac{b^2+\epsilon^2}{a^2+\epsilon^2}$. The function $C$ is bounded and vanishes outside $[-T,T]$. For $0<\epsilon<1$ the logarithms lie below one integrable function of $v$, so the limit $\epsilon\to0$ can be taken under the integral, and $C$ is even.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{\Calc\ Energy and number for the tent profile. The unit of energy is $G\Gamma/T$ and the unit of number is $G\Gamma/\hbar$. The last column is \eqref{tent} without the error term.}\label{tab:delay}
+% table:delay
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Delay $s/T$ & exported energy & number $N$ & logarithm alone\\
+\midrule
+$0.25$ & $0.7500$ & $0.1954$ & $0.2967$\\
+$0.5$ & $2.0000$ & $0.5954$ & $0.7379$\\
+$1$ & $2.6667$ & $1.1486$ & $1.1792$\\
+$2$ & $2.6667$ & $1.6136$ & $1.6205$\\
+$10$ & $2.6667$ & $2.6448$ & $2.6451$\\
+$100$ & $2.6667$ & $4.1109$ & $4.1109$\\
+$10^4$ & $2.6667$ & $7.0427$ & $7.0427$\\
+$10^6$ & $2.6667$ & $9.9744$ & $9.9744$\\
+\bottomrule
+\end{tabular}
+% end:delay
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=.42cm,font=\small,>=Latex]
+ \draw[->] (-1.3,0) -- (6.6,0) node[right] {$s/T$};
+ \draw[->] (-1.3,0) -- (-1.3,11.2);
+ \foreach \e in {-1,0,...,6} \draw (\e,0) -- ++(0,-.2) node[below] {$10^{\e}$};
+ \foreach \y in {0,2,...,10} \draw (-1.3,\y) -- ++(-.08,0) node[left] {$\y$};
+% plot:work
+ \draw[sea,line width=1.3pt] plot[smooth] coordinates {(-1.25,0.048) (-1.20,0.060) (-1.15,0.075) (-1.10,0.093) (-1.05,0.116) (-1.00,0.144) (-0.95,0.179) (-0.90,0.222) (-0.85,0.274) (-0.80,0.338) (-0.75,0.416) (-0.70,0.510) (-0.65,0.622) (-0.60,0.756) (-0.55,0.913) (-0.50,1.094) (-0.45,1.300) (-0.40,1.526) (-0.35,1.766) (-0.30,2.005) (-0.25,2.220) (-0.20,2.399) (-0.15,2.534) (-0.10,2.620) (-0.05,2.660) (0.00,2.667) (0.05,2.667) (0.10,2.667) (0.15,2.667) (0.20,2.667) (0.25,2.667) (0.30,2.667) (0.35,2.667) (0.40,2.667) (0.45,2.667) (0.50,2.667) (0.55,2.667) (0.60,2.667) (0.65,2.667) (0.70,2.667) (0.75,2.667) (0.80,2.667) (0.85,2.667) (0.90,2.667) (0.95,2.667) (1.00,2.667) (1.05,2.667) (1.10,2.667) (1.15,2.667) (1.20,2.667) (1.25,2.667) (1.30,2.667) (1.35,2.667) (1.40,2.667) (1.45,2.667) (1.50,2.667) (1.75,2.667) (2.00,2.667) (2.25,2.667) (2.50,2.667) (2.75,2.667) (3.00,2.667) (3.25,2.667) (3.50,2.667) (3.75,2.667) (4.00,2.667) (4.25,2.667) (4.50,2.667) (4.75,2.667) (5.00,2.667) (5.25,2.667) (5.50,2.667) (5.75,2.667) (6.00,2.667)};
+% end:work
+% plot:distance
+ \draw[wine,line width=1.3pt] plot[smooth] coordinates {(-1.25,0.011) (-1.20,0.014) (-1.15,0.017) (-1.10,0.022) (-1.05,0.027) (-1.00,0.034) (-0.95,0.043) (-0.90,0.054) (-0.85,0.067) (-0.80,0.084) (-0.75,0.104) (-0.70,0.129) (-0.65,0.160) (-0.60,0.197) (-0.55,0.242) (-0.50,0.295) (-0.45,0.357) (-0.40,0.428) (-0.35,0.509) (-0.30,0.597) (-0.25,0.691) (-0.20,0.787) (-0.15,0.884) (-0.10,0.977) (-0.05,1.065) (0.00,1.149) (0.05,1.229) (0.10,1.308) (0.15,1.385) (0.20,1.461) (0.25,1.537) (0.30,1.612) (0.35,1.687) (0.40,1.761) (0.45,1.835) (0.50,1.909) (0.55,1.983) (0.60,2.057) (0.65,2.131) (0.70,2.204) (0.75,2.278) (0.80,2.351) (0.85,2.425) (0.90,2.498) (0.95,2.571) (1.00,2.645) (1.05,2.718) (1.10,2.791) (1.15,2.865) (1.20,2.938) (1.25,3.011) (1.30,3.085) (1.35,3.158) (1.40,3.231) (1.45,3.305) (1.50,3.378) (1.75,3.744) (2.00,4.111) (2.25,4.477) (2.50,4.844) (2.75,5.210) (3.00,5.577) (3.25,5.943) (3.50,6.310) (3.75,6.676) (4.00,7.043) (4.25,7.409) (4.50,7.776) (4.75,8.142) (5.00,8.509) (5.25,8.875) (5.50,9.241) (5.75,9.608) (6.00,9.974)};
+% end:distance
+ \node[wine] at (4.35,9.35) {number $N$};
+ \node[sea] at (4.6,3.45) {exported energy};
+\end{tikzpicture}
+\captionof{figure}{\Calc\ The energy and the number of Table~\ref{tab:delay} as curves. The horizontal scale is logarithmic.}\label{fig:delay}
+\end{minipage}
+\end{center}
+\Input\ With $G=\GN/c^5$ the slope for a right-angle turn is $\frac{8\ln2}\pi(m/E_{\mathrm P})^2$ quanta per unit of $\ln s$, where $E_{\mathrm P}=\sqrt{\hbar c^5/\GN}$ is
+% inline:planck
+$1.956\times10^9$ J and the numerical factor is $1.765$.
+% end:planck
+The effect reaches order one when the light carries the Planck energy, about two billion joules.
+
+\section{Can light sent out in beams come back?}\label{sec:return}
+A bound object made of light would have to send energy out and gather it again. The energy law \eqref{law} says that the gathering has a price, and Proposition~\ref{prop:haste} says that the price grows as the time shrinks. After a launch from a point there is no shortest time. We now show what this implies if \eqref{law} is taken at every time scale from the launch onward.
+
+\subsection{The setting}
+Energy $M$ leaves the origin of spacetime at rest in total. After a time $D$ whatever remains is gathered at a final event $x_{\mathrm f}=(D,\mathbf y)$, $|\mathbf y|<D$. Between the two, anything may happen inside the causal diamond $\mathcal J$ of points that lie in the future of the origin and the past of $x_{\mathrm f}$. The premises are the following. All are \Assumed.
+\begin{enumerate}[label=(R\arabic*),leftmargin=3.2em,itemsep=.25em]
+\item \emph{Conservation.} A finite symmetric tensor-valued measure $\Theta$ on $\mathcal J$ describes the energy, momentum and stress inside. A finite positive measure $\lambda$ on $\mathcal J\times S^2$ describes energy that is released at an event $x_*$ along a light ray of direction $\vv$ and never returns. From $x_*$ on it is counted in $\lambda$ and no longer in $\Theta$, even while the ray is still inside $\mathcal J$. For every constant covector $b$ and every $C^1$ function $\psi$,
+\begin{equation}\label{conserve}
+ \int \Theta(\dd\psi,b)=\psi(x_{\mathrm f})\,P'(b)+\int\psi(x_*)\,b(1,\vv)\,\dd\lambda-\psi(0)\,P(b),
+\end{equation}
+where $P=(M,0)$ and the final momentum $P'$ is future causal or zero.
+\item \emph{Causal flux.} For each unit $\vn$ put $k_{\vn}=\dd t-\vn\cdot\dd\vx$, and use $k_{\vn}=t-\vn\cdot\vx$ also for the coordinate. The vector measure $\Theta(k_{\vn},\cdot)$ is future causal. Its spatial part is bounded by its time part.
+\item \emph{Signal.} For almost every $\vn$ the measure $\Theta(w,w)$, with $w=\vb\cdot\dd\vx+\ii\,\mathbf e\cdot\dd\vx$, is carried by the function $k_{\vn}$ to a measure on the line of retarded times $u$, and that measure has a density $X_{\mathrm{in}}(u,\vn)$. The total signal is
+\begin{equation}\label{signal}
+ X(u,\vn)=X_{\mathrm{in}}(u,\vn)+\int\mathbf 1\{k_{\vn}(x_*)\le u\}\,\kappa(\vn,\vv)\,\dd\lambda .
+\end{equation}
+It has an absolutely continuous representative on $[0,k_{\vn}(x_{\mathrm f})]$, jointly measurable with its derivative. From here on $X(u,\vn)$ means this representative.
+\item \emph{Price after the launch, at every scale.} With $\ell=\int\dd\lambda$ the energy that leaves,
+\begin{equation}\label{price}
+ G\sky{\int_0^{k_{\vn}(x_{\mathrm f})}|\partial_uX|^2\,\dd u}\le\ell<\infty,\qquad G>0 .
+\end{equation}
+\item \emph{Launch.} The value $X(0,\vn)=\lim_{u\downarrow0}X(u,\vn)$ is that of light leaving the origin with angular energy measure $\mu$,
+\begin{equation}\label{launch}
+ X(0,\vn)=\int\kappa(\vn,\vv)\,\dd\mu(\vv),\qquad\int\dd\mu=M,\quad\int\vv\,\dd\mu=0 .
+\end{equation}
+\end{enumerate}
+(R5) describes the launch by its signal. We call $\mu$ the energy launched by direction, and we do not require separately that the flow of energy in $\Theta$ near the origin has this distribution. Taking $\psi=1$ in \eqref{conserve} gives the final energy $M-\ell$. The bound in (R4) lets the escaping energy pay the price, and the escaping energy need not consist of gravitational waves. No incoming field is present to cancel the signal.
+
+The bill in (R4) starts at the launch. The signal at $u=0$ is prescribed by (R5), and the cost of bringing it there is not counted. Suppose the signal was zero before the launch and reached $X(0,\cdot)$ within a time $\epsilon$. By Proposition~\ref{prop:haste} that step costs at least $G\sky{|X(0,\cdot)|^2}/\epsilon$, which has no bound as $\epsilon\to0$ unless $X(0,\cdot)=0$. The proof of Theorem~\ref{thm:complete} shows that only the uniform launch has $X(0,\cdot)=0$. So a sudden launch out of silence whose finite bill includes the launch itself would have to be uniform. The bill also ends at $x_{\mathrm f}$. Whatever it costs to bring the signal from its value there to a later one is not counted either. Counting more would only strengthen the premise, so the theorems below hold for the longer bill as well. They take the launch as given and say what can follow it.
+
+We say that $\mu$ has a beam along $\vp$ if $\mu(\{\vp\})>0$. A beam may sit inside a diffuse background, and there may be infinitely many.
+
+\begin{theorem}[Beams do not return]\label{thm:return}
+Under \emph{(R1)} to \emph{(R5)}, for every direction $\vp$,
+\begin{equation}\label{match}
+ \mu(\{\vp\})=\lambda\big\{(x_*,\vv):\ \vv=\vp,\ x_*=(t,t\vp)\text{ for some }t\ge0\big\}.
+\end{equation}
+The energy that escapes along the original light ray of a beam equals the energy launched in that beam.
+\end{theorem}
+The statement equates two energies. It does not follow individual quanta through whatever happens inside.
+
+The proof is in Appendix~\ref{app}. It compares the signal at $u=0$ with its average over the first instants, on a small cap of sightlines around $\vp$. Conservation limits how fast the interior can change the signal across the cap, and \eqref{price} limits how much the signal can change in time. Only escape along the ray itself fits both.
+\begin{corollary}\label{cor:beams}
+Let $a=\sum_{\vp}\mu(\{\vp\})$ be the energy launched in beams. The energy that remains at $x_{\mathrm f}$ is at most $M-a$. If the whole launch consists of beams, finitely or countably many, nothing remains.
+\end{corollary}
+\begin{proof}
+The sets in \eqref{match} are disjoint for different $\vp$, so $a\le\ell$. The final energy is $M-\ell\le M-a$. If $a=M$ the final energy is zero, and a future causal momentum with zero energy is zero.
+\end{proof}
+The conclusion does not depend on the value of $G$ or on the duration. Neither a weaker positive coupling nor a longer wait helps. Interior stress is limited only by (R2), which allows a tension up to the local energy density.
+
+\subsection{The bound is attained}
+\begin{proposition}\label{prop:sharp}
+For every $a>0$ and $d\ge0$ there is a history satisfying \emph{(R1)} to \emph{(R5)} with energy $a$ launched in two opposite beams, energy $d$ launched uniformly over all directions, and final energy exactly $d$.
+\end{proposition}
+\begin{proof}
+Take $x_{\mathrm f}=(D,0)$. Let the beams escape at once, so $\lambda$ has mass $a/2$ at $x_*=0$ along each of $\pm\vp$. Let the only component of $\Theta$ be $\Theta^{00}=d\,\dd t\,\delta_0(\dd\vx)$, a body of energy $d$ at rest. Conservation is immediate. The interior has no transverse stress, so $X(u,\vn)=\frac a2[\kappa(\vn,\vp)+\kappa(\vn,-\vp)]$ for all $u$ and \eqref{price} reads $0\le a$. The uniform part of the launch contributes nothing to \eqref{launch}, because a quarter turn of the source about $\vn$ reverses the sign of $w^2$. So \eqref{launch} holds.
+\end{proof}
+With $a=0$ everything can remain. This shows what the premises decide. They exclude the return of beams, and they do not exclude a silent, uniform launch. The body in this proof is at rest from the start, and only its signal is that of a uniform launch. Section~\ref{sec:tension} gives a history in which the light travels out and returns.
+
+The restriction to the original ray in \eqref{match} matters as well. In the same example take $d>0$ and let the body also release energy steadily, at rate $\beta/D$ in total with $0<\beta\le d$ and in equal halves along $\pm\vp$. The later rays are parallel to the beams and start from the centre at later times. Then $\partial_uX$ has modulus $\beta/D$ for almost every $\vn$, the price is $G\beta^2/D\le a+\beta$ for small $\beta$, and the energy leaving along $\vp$ from all events is $\frac12(a+\beta)$. The energy leaving on the original ray is $\frac a2$, as \eqref{match} requires.
+
+\subsection{Light turned around by tension}\label{sec:tension}
+A definite source shows how the price diverges and what removes it. Send energy $M/2$ along each of $\pm\vp$. Join the two fronts by a strip under constant tension $M/D$, whose energy per unit length is also $M/D$. The fronts lose energy to the strip as it stretches, reach zero at $t=D/2$, turn, and return at $t=D$ with all the energy. Nothing escapes. We will find that for a single axis the left side of \eqref{price} is infinite. This history therefore violates (R4), and Theorem~\ref{thm:return} does not apply to it.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[scale=.98]
+  \fill[sea!9] (0,0) -- (1.7,1.7) -- (0,3.4) -- (-1.7,1.7) -- cycle;
+  \draw[black!45] (0,1.7) circle (0) (-1.7,1.7) -- (1.7,1.7);
+  \draw[sea,line width=1.4pt] (0,0) -- (1.7,1.7); \draw[sea,line width=1.4pt] (0,0) -- (-1.7,1.7);
+  \draw[sea,line width=1.4pt,dashed] (1.7,1.7) -- (0,3.4); \draw[sea,line width=1.4pt,dashed] (-1.7,1.7) -- (0,3.4);
+  \draw[wine,line width=1.4pt,->] (1.7,1.7) -- (2.75,2.75); \draw[wine,line width=1.4pt,->] (-1.7,1.7) -- (-2.75,2.75);
+  \fill (0,0) circle (.055) (0,3.4) circle (.055);
+  \node[below] at (0,-.05) {launch}; \node[above] at (0,3.45) {return at $D$};
+  \node[sea] at (0,1.42) {strip under}; \node[sea] at (0,1.05) {tension};
+  \node[wine,below right] at (2.05,2.15) {escape};
+  \draw[->] (-3.1,.1) -- (-3.1,1.2) node[above] {$t$};
+ \end{scope}
+ \begin{scope}[shift={(5.2,.1)},x=.052cm,y=.085cm]
+  \draw[->] (0,0) -- (97,0) node[right] {half-angle}; \draw[->] (0,0) -- (0,42) node[above] {price};
+  \foreach \a in {0,30,60,90} \draw (\a,0) -- ++(0,-.9) node[below] {$\a^\circ$};
+  \foreach \b in {0,10,...,40} \draw (0,\b) -- ++(-1.4,0) node[left] {$\b$};
+% plot:price
+ \draw[wine,line width=1.3pt] plot[smooth] coordinates {(0.7,38.78) (0.85,37.23) (1,35.93) (1.25,34.14) (1.5,32.68) (1.75,31.44) (2,30.37) (2.5,28.57) (3,27.10) (3.5,25.86) (4,24.78) (5,22.96) (6,21.47) (7,20.20) (8,19.10) (10,17.23) (12,15.67) (14,14.34) (16,13.17) (18,12.13) (20,11.18) (23,9.91) (26,8.77) (30,7.44) (34,6.27) (38,5.24) (42,4.33) (46,3.53) (50,2.83) (55,2.09) (60,1.47) (65,0.98) (70,0.60) (75,0.32) (80,0.14) (85,0.03) (90,0.00)};
+% end:price
+ \end{scope}
+\end{tikzpicture}
+\captionof{figure}{\Calc\ Left, two histories that exclude each other. Horizontal distance is position along the axis. In the first, two beams leave one point, are turned back by tension and return, along the dashed lines. Its price is infinite, so it violates (R4). In every history that satisfies (R1) to (R5), an energy equal to that of each beam escapes along its original ray, along the arrows. Right, the price \eqref{cone} for a launch axis spread evenly over a cone, in units of $M^2/D$. It has no finite limit as the cone closes.}\label{fig:return}
+\end{minipage}
+\end{center}
+\begin{proposition}\label{prop:tension}
+For one axis and $z=|\vn\cdot\vp|<1$ the signal has modulus $|Y|$ with
+\begin{equation}\label{strip}
+ Y(u)=M-\frac{4M}{D(1-z^2)}\min\!\Big(u,\,D-u,\,\tfrac{D(1-z)}2\Big),\qquad0\le u\le D .
+\end{equation}
+Now spread the axis with a probability measure $\rho$ on directions and add the signals. Let $R_l=\iint P_l(\vp\cdot\vq)\,\dd\rho(\vp)\,\dd\rho(\vq)\ge0$ with $P_l$ the Legendre polynomial. Then
+\begin{equation}\label{multipoles}
+ \sky{\int_0^D|\partial_uX|^2\,\dd u}=\frac{8M^2}D\sum_{l=2,4,6,\dots}\frac{2l+1}{(l-1)(l+2)}\,R_l .
+\end{equation}
+The sum is infinite whenever some axis has positive probability. It is zero exactly when $\rho$, averaged with its mirror image, is uniform. If $\rho$ is uniform on a cone of half-angle $0<\alpha\le90^\circ$ and $c=\cos\alpha$, the value is
+\begin{equation}\label{cone}
+ \frac{M^2}D\left[(1+c)^2\ln\frac{1+c}{1-c}-2c\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{The source.} Put $r(t)=\min(t,D-t)$, $V=\dd r/\dd t=\pm1$ and $\kappa_0=M/D$. Let $\zeta$ be position along the axis and $e_0$ the unit vector of time. The source is
+\begin{equation}\label{source}
+ \Theta=\sum_{\sigma=\pm1}\Big(\frac M2-\kappa_0r\Big)(1,\sigma V\vp)^{\otimes2}\,\dd t\Big|_{\vx=\sigma r\vp}+\kappa_0\,(e_0\otimes e_0-\vp\otimes\vp)\,\dd t\,\dd\zeta\Big|_{\vx=\zeta\vp,\ |\zeta|<r}.
+\end{equation}
+Let $\psi_\sigma(t)$ be $\psi$ on front $\sigma$, $b_0=b(e_0)$ and $b_p=b(\vp)$. On a front, $\dd\psi(1,\sigma V\vp)=\dd\psi_\sigma/\dd t$. Integrate by parts on each half. At $t=D/2$ the front energy is zero and nothing is left over. Since $V^2=1$ the fronts give
+\[
+ M\psi(x_{\mathrm f})\,b_0-M\psi(0)\,b_0+\kappa_0\sum_\sigma\int_0^D(Vb_0+\sigma b_p)\,\psi_\sigma\,\dd t .
+\]
+The strip gives $\kappa_0\iint(b_0\,\partial_t\psi-b_p\,\partial_\zeta\psi)\,\dd\zeta\,\dd t=-\kappa_0\sum_\sigma\int(Vb_0+\sigma b_p)\psi_\sigma\,\dd t$, because its ends move at speed $V$. This is \eqref{conserve} with $\lambda=0$ and $P'=P$. On a front $\Theta(k_{\vn},\cdot)$ is a nonnegative multiple of a future null vector. On the strip it is $\kappa_0\,(1,(\vn\cdot\vp)\vp)$, which is causal. So (R1) and (R2) hold. The tension equals the energy density, the most that (R2) allows, and at $t=D/2$ the strip holds all the energy.
+
+\emph{One axis.} Let the front moving toward the observer be the right one. On the cut $t=u+z\zeta$, where $\zeta$ is position along the axis, the right front sits at $\zeta=u/(1-z)$ for $u\le D(1-z)/2$ and at $(D-u)/(1+z)$ afterwards. The left front sits at $-u/(1+z)$ for $u\le D(1+z)/2$ and at $-(D-u)/(1-z)$ afterwards. A front at distance $\xi$ from the centre has energy $\frac M2-\kappa_0\xi$ and contributes that energy divided by $1-z$ when it moves toward the observer and by $1+z$ when it moves away. The strip contributes $-\kappa_0$ times its length on the cut. For $u\le D(1-z)/2$ the sum is $\frac M{1-z^2}-\kappa_0u\big[\frac1{1-z}+\frac1{1+z}\big]^2$. In the middle interval it is the constant $-M/(1+z)^2$, and the last interval mirrors the first. The common factor $|w|^2=1-z^2$ gives \eqref{strip}.
+
+\emph{Many axes.} By \eqref{strip} the rate of one axis satisfies $\int_0^D|\partial_uX_{\vp}|\,\dd u=4M/(1+|\vn\cdot\vp|)\le4M$. So for almost every $\vn$ the averaged signal is absolutely continuous and its rate is the average of the rates, even when the integral of its square is infinite. Let $\chi_{\vp}(\vn)=w(\vp)^2/|w(\vp)|^2$. By \eqref{strip} the rate of one axis is $\mp\frac{4M}D\chi_{\vp}/(1-(\vn\cdot\vp)^2)$ where $|\vn\cdot\vp|<y$, and zero elsewhere, with $y=1-2\min(u,D-u)/D$. Integrating over $u$,
+\begin{equation}\label{radial}
+ \sky{\int_0^D|\partial_uX|^2\dd u}=\frac{16M^2}D\int_0^1\sky{|J_y|^2}\dd y,\qquad J_y(\vn)=\int_{|\vn\cdot\vp|<y}\frac{\chi_{\vp}(\vn)}{1-(\vn\cdot\vp)^2}\,\dd\rho(\vp).
+\end{equation}
+The functions $\vn\mapsto P_l''(\vn\cdot\vp)\,w(\vp)^2$, $l\ge2$, are the spin-two derivatives of $P_l(\vn\cdot\vp)$ in the oriented frame of \eqref{response}. They satisfy \cite{goldberg}
+\[
+ \sky{P_l''(\vn\cdot\vp)w(\vp)^2\;\overline{P_{l'}''(\vn\cdot\vq)w(\vq)^2}}=\delta_{ll'}\,\frac{(l+2)!}{(l-2)!}\,\frac{P_l(\vp\cdot\vq)}{2l+1},
+\]
+and the functions $(1-z^2)P_l''(z)$, which are the associated Legendre functions of order two, are complete in $L^2(-1,1)$. The coefficient of $\mathbf 1\{|z|<y\}/(1-z^2)$ on this system is
+\[
+ c_l(y)=\frac{2l+1}2\,\frac{(l-2)!}{(l+2)!}\int_{-y}^yP_l''(z)\,\dd z,
+\]
+which is $(2l+1)\frac{(l-2)!}{(l+2)!}P_l'(y)$ for even $l$ and zero for odd $l$. For $y<1$ this radial function is square integrable, so for one axis the expansion converges in the mean over the sky. By rotation the norm of the remainder after degree $L$ is the same number for every axis. Averaged over $\rho$, the remainder has at most that norm, which tends to zero. The orthogonality relation therefore gives $\sky{|J_y|^2}=\sum_{l\,\mathrm{even}}(2l+1)\frac{(l-2)!}{(l+2)!}P_l'(y)^2R_l$. The terms are nonnegative because each $R_l$ is the squared length of the $l$th multipole of $\rho$, so the integral over $y$ can be taken term by term. Use $\int_0^1P_l'^2=\frac12\int_{-1}^1P_l'^2=\frac12[P_lP_l']_{-1}^1=\frac12l(l+1)$, where the integral of $P_lP_l''$ vanishes by degree. This is \eqref{multipoles}.
+
+\emph{Beams and uniformity.} As $l\to\infty$ through even values, $P_l(x)\to0$ for $|x|<1$ and $P_l(\pm1)=1$. By bounded convergence $R_l$ tends to the sum over axes of the squared probability of each axis. If this is positive the series diverges like $\sum1/l$. The sum is zero only if every even multipole of $\rho$ with $l\ge2$ vanishes, which is uniformity of the symmetrized measure.
+
+\emph{A cone.} Here $R_l=a_l^2$ with $a_l=\frac1{1-c}\int_c^1P_l$. Let $g(x)$ be $\frac1{2(1-c)}$ for $|x|>c$ and zero for $|x|<c$, so that $\int_{-1}^1gP_l=a_l$ for even $l$ and $0$ for odd $l$. The operator $v\mapsto-((1-x^2)v')'-2v$ multiplies $P_l$ by $(l-1)(l+2)$. Let $v$ be the even function, bounded at $\pm1$, that it sends to $g-\frac12$. Then the sum in \eqref{multipoles} is $2\int_{-1}^1v\,(g-\frac12)=\frac2{1-c}\int_c^1v$, since $v$ has mean zero. With $Q(x)=\frac x2\ln\frac{1+x}{1-x}-1$, which the operator sends to zero, the solution is
+\[
+ v=\tfrac14\big[1+(1+c)\,Q(x)\big]\quad(|x|<c),\qquad v=\tfrac14\Big[(1+c)\,Q'(c)\,x-\frac c{1-c}\Big]\quad(x>c).
+\]
+Both $v$ and $v'$ match at $x=c$ because $cQ'(c)-Q(c)=1/(1-c^2)$. Integrating from $c$ to $1$ gives \eqref{cone}.
+\end{proof}
+Every history in this family returns all the energy, so $\ell=0$, and \eqref{price} admits it only if the price is zero. A single axis fails without limit. If viewing directions with $1-|\vn\cdot\vp|<\epsilon$ are left out, integration of \eqref{strip} gives
+\begin{equation}\label{cut}
+ \frac{4M^2}D\left[\ln\frac{2-\epsilon}\epsilon+\frac{2(1-\epsilon)}{2-\epsilon}\right],
+\end{equation}
+which grows without bound as $\epsilon\to0$. Here and in \eqref{cone} the price is given without the factor $G$ that it carries in \eqref{price}. Spreading the axis evenly over a cone makes the price finite. For small $\alpha$ it is close to $\frac{M^2}D[8\ln(2/\alpha)-2]$, so it rises only as a logarithm while the cone narrows. Even spreading matters. In general the price is finite exactly when $\sum R_l/l$ converges over even $l$, and the absence of beams gives only $R_l\to0$. Mix evenly filled cones about one axis with weights $2^{-j}$. The coefficients $a_l$ of one cone tend to zero as $l$ grows, and for each fixed $l$ they tend to one as the cone closes. The half-angles can therefore be chosen one after another so that $R_l\ge4^{-j}/16$ on a block of even degrees long enough to add at least one to the sum. The mixture has no beam, and its price is infinite.
+
+Spread the axis evenly over all directions. The averaged source still satisfies (R1) and (R2), because both are linear in $\Theta$ and causal vectors add to causal vectors. The averaged signal is zero at every time. So (R3) to (R5) hold with $\ell=0$ and a uniform launch. All of the light travels outward, is pulled back by tension, and returns with energy $M$.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{\Calc\ The sky price of returning all the light, in units of $M^2/D$, when the launch axis is spread evenly over a cone. The first row evaluates \eqref{cone}. The second sums \eqref{multipoles}. The infinite price of a single axis follows from Proposition~\ref{prop:tension} and is not a numerical sum. At $90^\circ$ every axis is equally likely.}\label{tab:cone}
+% table:cone
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Half-angle & $0^\circ$ & $1^\circ$ & $5^\circ$ & $15^\circ$ & $30^\circ$ & $60^\circ$ & $90^\circ$\\
+\midrule
+Closed form & $\infty$ & $35.93$ & $22.96$ & $13.74$ & $7.439$ & $1.472$ & $0$\\
+Multipoles & $\infty$ & $35.93$ & $22.96$ & $13.74$ & $7.439$ & $1.472$ & $0$\\
+\bottomrule
+\end{tabular}
+% end:cone
+\end{minipage}
+\end{center}
+
+\subsection{Only a uniform launch returns in full}
+The tension family is one way to bring light back. The premises settle the question for all of them.
+\begin{theorem}[Complete return]\label{thm:complete}
+Assume \emph{(R1)} to \emph{(R5)} and let nothing escape, $\ell=0$. Then the launch is uniform. The measure $\mu$ is $M$ times the uniform probability measure on directions, and the signal is zero at all times along almost every sightline.
+\end{theorem}
+\begin{proof}
+Now $\lambda=0$, and $\psi=1$ in \eqref{conserve} gives $P'=P$. Let $b$ be a spatial covector and let $\psi$ be linear in $\vx$ and independent of $t$. The boundary terms vanish, because $\psi(0)=0$ and $P'(b)=P(b)=0$. So $\int\Theta(\dd\psi,b)=0$, and by linearity $\int\Theta(w,w)=0$. By (R3) the integral of $X(u,\vn)$ over $0\le u\le k_{\vn}(x_{\mathrm f})$ vanishes for almost every $\vn$. By \eqref{price} with $\ell=0$, $\partial_uX=0$ almost everywhere, so $X$ does not depend on $u$. The interval has positive length. Hence $X=0$, and in particular $X(0,\cdot)=0$. By \eqref{launch} $\int\kappa(\vn,\vv)\,\dd\mu(\vv)=0$ for almost every $\vn$.
+
+Fix a direction $\vp$ and average the real part over the ring $\vn\cdot\vp=z$. By Lemma~\ref{lem:ring} and the two moments in \eqref{launch},
+\begin{equation}\label{even}
+ \int(\vp\cdot\vv-z)_+\,\dd\mu(\vv)=\frac M4(1-z)^2 .
+\end{equation}
+This holds for almost every $z$ in $(-1,1)$ and by continuity for all. Differentiate twice in $z$ on $(-1,1)$, in the sense of distributions. Under $\mu$ the variable $\vp\cdot\vv$ has the constant density $M/2$ there. This already accounts for the whole mass $M$, so nothing sits at $\pm1$. It holds for every $\vp$. The integrals of all powers $(\vp\cdot\vv)^n$ are then those of the uniform measure. Such powers span the polynomials on the sphere, so $\mu$ is uniform.
+\end{proof}
+So any launch that favours some directions, however gently, loses part of its energy under these premises. Beams lose all of theirs. How much a launch between the two extremes can bring back is open.
+
+\section{What remains open}
+\textbf{The gain.} Theorem~\ref{thm:shape} selects the form of the comparison and leaves its scale free. The energy law \eqref{law}, the count of quanta and the return theorem all hold for any $G>0$. An independent derivation of $G$ would turn \eqref{area} into a prediction. Until then \eqref{area} is a way to measure it. For a balanced change with $\Gamma>0$,
+\begin{equation}\label{gain}
+ G=\frac{\displaystyle\int_0^\infty[W_\infty-W(s)]\,\dd s}{2m^2\,[2\Sh(A,B)-\Sh(A,A)-\Sh(B,B)]} .
+\end{equation}
+The numerator is the signed area between the plateau and the exported energy. The integrand is zero beyond the delay $T$. The denominator is fixed by the directions and energies of the light before and after. This use of \eqref{area} needs one more condition. Whatever turns the light may add to the signal while it acts, but it must leave no lasting signal of its own. If it leaves $Y$ and the light leaves $X$, the numerator is $G\|X+Y\|^2$.
+
+\textbf{The source law.} We assumed the response \eqref{response} for light and the rule \eqref{signal} for a source in motion. Neither is derived from the exchanges that motivate the ray variables. A derivation must also say where the exported energy comes from, since a balanced exchange leaves none to spare.
+
+\textbf{The shortest times.} Theorem~\ref{thm:return} uses \eqref{price} arbitrarily close to the launch, and the launch itself is left out of the bill. We know of no derivation of (R4) for a launch that a physical source could perform. A real launch lasts some time $\epsilon$ and has a finite bill. How much of a beam can return as a function of $\epsilon$ is open. The low-frequency results of Section~\ref{sec:wait} do not use (R4). A response that weakens at high frequency, a launch region of finite size, or an incoming field would each remove a premise. Which of these nature uses is the question that a theory of bound light has to answer. With all of (R1) to (R5) in force, a bound object cannot be a sequence of point encounters whose launch signals are those of exactly sharp beams, and an encounter that loses nothing must have the launch signal of a uniform one.
+
+\textbf{Strong fields.} The signal is linear in the energies. The memory carried by the outgoing waves themselves is left out, and so is any curvature strong enough to bend the rays.
+
+\section*{Reproducing the numbers}
+The \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-contact-entropy-and-gravity}{calculation files} regenerate every table, the data in Figures~\ref{fig:delay} and~\ref{fig:return} and the numbers quoted in Sections~\ref{sec:observers} and~\ref{sec:wait}, using the Python standard library alone. They compare selected closed forms with a second calculation on examples. The kernel is compared with integrals over rings, the entropy formula with an integral over the sky, the overlap of two pulses with an integral over time, the number of quanta with its frequency integral, the signal of the tension history with a sum over its source, and the cone price with the multipole series and with an integral over viewing direction and time. These are numerical tests. The count in Figure~\ref{fig:delay} is evaluated beyond $s/T=2$ from an expansion in $T/s$. For $s/T\le1/4$ it is evaluated from an expansion in $s/T$. At each of the 74 plotted delays the count before rounding agrees with a calculation in 90 digits to better than $10^{-13}$. The general statements rest on the proofs above and in the appendix.
+
+\appendix
+\section{Proof of Theorem~\ref{thm:return}}\label{app}
+Fix $\vp$. Let $0<T<D-|\mathbf y|$. Then $k_{\vn}(x_{\mathrm f})\ge D-|\mathbf y|>T$ for every $\vn$. We write $t$ for time and $Z=\vn\cdot\vx$, use the same letters for the covectors $\dd t$ and $\vn\cdot\dd\vx$, and drop the index of $k=t-Z$.
+
+\textbf{Step 1. A conserved flux on a thin slab.} Let $q$ be a nonnegative nonincreasing $C^1$ function on $[0,\infty)$ with $q=0$ on $[T,\infty)$. Put
+\begin{equation}\label{flux}
+ \Phi_q=-q'(k)\,\Theta(k,\cdot)+q(k)\,(1,\vv)\,\lambda ,
+\end{equation}
+where the second term is transported to the escape events. It is a future causal vector measure on $\mathcal J$, supported where $k\le T$. Take $\psi=q(k)g$ in \eqref{conserve} with $g(0)=0$. The term at $x_{\mathrm f}$ vanishes, and
+\begin{equation}\label{slab}
+ \int q(k)\,\Theta(\dd g,b)=\int g\,\Phi_q(b).
+\end{equation}
+Taking $\psi=q(k)$ instead gives $\int\Phi_q(b)=q(0)P(b)$, so the time component of $\Phi_q$ has total mass $q(0)M$. Now use \eqref{slab} with $g=t$, $b=Z$ and with $g=Z$, $b=t$. Since $\Theta$ is symmetric,
+\[
+ \int t\,\Phi_q(Z)=\int Z\,\Phi_q(t),\qquad\text{and so}\qquad \int t\,\Phi_q(k)=\int k\,\Phi_q(t).
+\]
+Let $r$ be the distance of an event from the axis along $\vn$ through the origin. In the future cone $r^2\le t^2-Z^2\le2tk$. For a future causal vector the part transverse to the axis obeys $|\Phi_\perp|^2\le\Phi(t)^2-\Phi(Z)^2\le2\Phi(t)\Phi(k)$, where the inequality is between densities with respect to a common measure. Hence
+\begin{equation}\label{moment}
+ \int r\,|\Phi_{q\perp}|\le\int2\sqrt{t\,\Phi_q(k)}\sqrt{k\,\Phi_q(t)}\le\int\big[t\,\Phi_q(k)+k\,\Phi_q(t)\big]=2\!\int k\,\Phi_q(t)\le2T\,q(0)M .
+\end{equation}
+
+\textbf{Step 2. The interior changes slowly across sightlines.} Let $h(u)=4(1-u/T)_+^3$, so that $\frac1T\int_0^Th=1$, and $j=-h'$. Both are admissible for Step 1, with $h(0)=4$ and $j(0)=12/T$. Move $\vn$ along a meridian from $\vp$ at polar angle $\theta$ and bearing $\phi$. Let $\xi_1$ be the unit covector $\partial_\theta\vn\cdot\dd\vx$ and $\xi_2$ the unit covector normal to the meridian plane, which is constant along the meridian. We write $\xi_1,\xi_2$ also for the coordinates $\partial_\theta\vn\cdot\vx$ and so on, and note $r^2=\xi_1^2+\xi_2^2$, $\partial_\theta\xi_1=-Z$, $\partial_\theta k=-\xi_1$. In this frame, whose first axis lies along the projection of $\vp$ up to sign, the smoothed interior signal has real part
+\[
+ I(\theta,\phi)=\frac1T\int h(k)\,[\Theta(\xi_1,\xi_1)-\Theta(\xi_2,\xi_2)].
+\]
+Since $h$ is twice continuously differentiable on $[0,\infty)$ and $k\ge0$ on $\mathcal J$, the integrand has a bounded continuous derivative in $\theta$, and
+\[
+ T\,\partial_\theta I=\int j(k)\,\xi_1\,[\Theta(\xi_1,\xi_1)-\Theta(\xi_2,\xi_2)]-2\int h(k)\,\Theta(\xi_1,Z).
+\]
+In the last term use \eqref{slab} for $h$ with $g=\xi_1$, $b=Z$. In the first, use \eqref{slab} for $j$ twice, with $g=\frac12r^2$, $b=\xi_1$ and with $g=\xi_1\xi_2$, $b=\xi_2$, and subtract. The mixed terms $\xi_2\Theta(\xi_1,\xi_2)$ cancel because $\Theta$ is symmetric. So
+\begin{equation}\label{angular}
+ T\,\partial_\theta I=\int\Big[\tfrac12r^2\Phi_j(\xi_1)-\xi_1\xi_2\,\Phi_j(\xi_2)\Big]-2\int\xi_1\,\Phi_h(Z).
+\end{equation}
+The coefficients of the first integral form a vector of length at most $r^2$. On the slab $r\le\sqrt{2tk}\le\sqrt{2DT}$. By \eqref{moment} the first integral is at most $\sqrt{2DT}\cdot2T\,j(0)M=24\sqrt{2DT}\,M$. The second is at most $2\sqrt{2DT}\,h(0)M=8\sqrt{2DT}\,M$. Therefore $|\partial_\theta I|\le32M\sqrt{2D/T}$. At $\theta=0$ a quarter turn of the bearing exchanges $\xi_1$ and $\xi_2$ up to sign, so the mean of $I$ over $\phi$ is zero there. For $z=\cos\theta>\frac12$ we have $\theta\le2\sqrt{2(1-z)}$, and so
+\begin{equation}\label{core}
+ \Big|\frac1{2\pi}\int I\,\dd\phi\Big|\le128\,M\sqrt{\frac{D(1-z)}T}.
+\end{equation}
+
+\textbf{Step 3. The escaping light.} Let $X_T(\vn)=\frac1T\int_0^Th(u)X(u,\vn)\,\dd u$. The escaping part of $X_T$ is $\int\Omega_{\vn}(x_*)\,\kappa(\vn,\vv)\,\dd\lambda$ with $\Omega_{\vn}(x_*)=(1-k_{\vn}(x_*)/T)_+^4$. Where $\Omega_{\vn}>0$ its derivative along the meridian is at most $4r/T\le4\sqrt{2D/T}$. Replacing $\Omega_{\vn}$ by $\Omega_{\vp}$ changes the signal by at most $2\cdot4\sqrt{2D/T}\,\theta\,\ell\le32\,\ell\sqrt{D(1-z)/T}$.
+
+By Lemma~\ref{lem:ring} the ring mean of $\Re\kappa(\vn,\vv)$ is $\mathcal R(z,\vp\cdot\vv)$. It has modulus at most $2$, equals $1+z$ when $\vv=\vp$, and tends to $0$ as $z\to1$ for each $\vv\ne\vp$. By bounded convergence the ring mean of $\Re X(0,\cdot)=\Re\int\kappa\,\dd\mu$ tends to $2\mu(\{\vp\})$ as $z\to1$. In the same way the ring mean of the escaping part with the frozen weight $\Omega_{\vp}$ tends to $2\lambda\{\vv=\vp,\ k_{\vp}(x_*)=0\}$ as $z\to1$ and $T\to0$ jointly, since $\Omega_{\vp}(x_*)\to\mathbf 1\{k_{\vp}(x_*)=0\}$. In the future cone $k_{\vp}(x_*)=0$ means $x_*=(t,t\vp)$.
+
+\textbf{Step 4. The contradiction.} Let $\delta$ be the modulus of the difference between the two sides of \eqref{match}, and suppose $\delta>0$. Choose $\eta>0$ with $(128M+32\ell)\sqrt\eta<\delta/2$. For all sufficiently small $T$ and almost every ring with $0<1-z<\eta T/D$, Steps 2 and 3 show that the mean of $\Re[X(0,\cdot)-X_T]$ is at least $2\delta-\frac\delta2-\frac\delta2=\delta$ in modulus. The rings fill a fraction $\eta T/2D$ of the sky. Squares of moduli do not depend on the frame, so
+\begin{equation}\label{lower}
+ \sky{|X(0,\cdot)-X_T|^2}\ge\frac{\delta^2\eta}{2D}\,T .
+\end{equation}
+On the other hand $X_T$ is an average of $X(u,\cdot)$ over $0\le u\le T$ with a probability weight. By absolute continuity and the Cauchy--Schwarz inequality,
+\begin{equation}\label{upper}
+ \sky{|X(0,\cdot)-X_T|^2}\le T\,\sky{\int_0^T|\partial_uX|^2\,\dd u}.
+\end{equation}
+By \eqref{price} the average on the right is part of a finite integral, over a range that shrinks to nothing. It tends to zero, so the right side is $o(T)$. This contradicts \eqref{lower}. Hence $\delta=0$. \hfill\qedsymbol
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{shannon} C. E. Shannon, A mathematical theory of communication, \emph{Bell System Technical Journal} \textbf{27}, 379 (1948). \doi{10.1002/j.1538-7305.1948.tb01338.x}.
+\bibitem{bt} V. B. Braginsky and K. S. Thorne, Gravitational-wave bursts with memory and experimental prospects, \emph{Nature} \textbf{327}, 123 (1987). \doi{10.1038/327123a0}.
+\bibitem{thorne} K. S. Thorne, Gravitational-wave bursts with memory: The Christodoulou effect, \emph{Phys. Rev. D} \textbf{45}, 520 (1992). \doi{10.1103/PhysRevD.45.520}.
+\bibitem{favata} M. Favata, The gravitational-wave memory effect, \emph{Class. Quantum Grav.} \textbf{27}, 084036 (2010). \doi{10.1088/0264-9381/27/8/084036}.
+\bibitem{hd} R. W. Hellings and G. S. Downs, Upper limits on the isotropic gravitational radiation background from pulsar timing analysis, \emph{Astrophys. J.} \textbf{265}, L39 (1983). \doi{10.1086/183954}.
+\bibitem{allen} B. Allen, Variance of the Hellings-Downs correlation, \emph{Phys. Rev. D} \textbf{107}, 043018 (2023). \doi{10.1103/PhysRevD.107.043018}.
+\bibitem{weinberg} S. Weinberg, Infrared photons and gravitons, \emph{Phys. Rev.} \textbf{140}, B516 (1965). \doi{10.1103/PhysRev.140.B516}.
+\bibitem{smarr} L. Smarr, Gravitational radiation from distant encounters and from head-on collisions of black holes: The zero-frequency limit, \emph{Phys. Rev. D} \textbf{15}, 2069 (1977). \doi{10.1103/PhysRevD.15.2069}.
+\bibitem{gv} A. Gruzinov and G. Veneziano, Gravitational radiation from massless particle collisions, \emph{Class. Quantum Grav.} \textbf{33}, 125012 (2016). \doi{10.1088/0264-9381/33/12/125012}.
+\bibitem{abv} A. Addazi, M. Bianchi and G. Veneziano, Soft gravitational radiation from ultra-relativistic collisions at sub- and sub-sub-leading order, \emph{J. High Energy Phys.} \textbf{05} (2019) 050. \doi{10.1007/JHEP05(2019)050}.
+\bibitem{adh} F. Alessio, P. Di Vecchia and C. Heissenberg, Logarithmic soft theorems and soft spectra, \emph{J. High Energy Phys.} \textbf{11} (2024) 124. \doi{10.1007/JHEP11(2024)124}.
+\bibitem{kr} A. Kehagias and A. Riotto, The PTA Hellings and Downs correlation unmasked by symmetries (2024). \ax{2401.10680}.
+\bibitem{ll} L. D. Landau and E. M. Lifshitz, \emph{The Classical Theory of Fields}, 4th ed. (Pergamon, Oxford, 1975). \doi{10.1016/C2009-0-14608-1}.
+\bibitem{tbgw} A. Tolish, L. Bieri, D. Garfinkle and R. M. Wald, Examination of a simple example of gravitational wave memory, \emph{Phys. Rev. D} \textbf{90}, 044060 (2014). \doi{10.1103/PhysRevD.90.044060}.
+\bibitem{isaacson} R. A. Isaacson, Gravitational radiation in the limit of high frequency. II. Nonlinear terms and the effective stress tensor, \emph{Phys. Rev.} \textbf{166}, 1272 (1968). \doi{10.1103/PhysRev.166.1272}.
+\bibitem{bondi} H. Bondi, M. G. J. van der Burg and A. W. K. Metzner, Gravitational waves in general relativity. VII. Waves from axi-symmetric isolated system, \emph{Proc. R. Soc. Lond. A} \textbf{269}, 21 (1962). \doi{10.1098/rspa.1962.0161}.
+\bibitem{sachs} R. K. Sachs, Gravitational waves in general relativity. VIII. Waves in asymptotically flat space-time, \emph{Proc. R. Soc. Lond. A} \textbf{270}, 103 (1962). \doi{10.1098/rspa.1962.0206}.
+\bibitem{glauber} R. J. Glauber, Coherent and incoherent states of the radiation field, \emph{Phys. Rev.} \textbf{131}, 2766 (1963). \doi{10.1103/PhysRev.131.2766}.
+\bibitem{bn} F. Bloch and A. Nordsieck, Note on the radiation field of the electron, \emph{Phys. Rev.} \textbf{52}, 54 (1937). \doi{10.1103/PhysRev.52.54}.
+\bibitem{goldberg} J. N. Goldberg, A. J. Macfarlane, E. T. Newman, F. Rohrlich and E. C. G. Sudarshan, Spin-$s$ spherical harmonics and $\eth$, \emph{J. Math. Phys.} \textbf{8}, 2155 (1967). \doi{10.1063/1.1705135}.
+\end{thebibliography}
+\end{document}
