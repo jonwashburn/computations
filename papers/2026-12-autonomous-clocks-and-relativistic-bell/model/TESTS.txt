@@ -1,0 +1,27 @@
+test_model.test_algebraic_rotor_identity ... ok
+test_model.test_all_trials_chsh_table_matches_formula ... ok
+test_model.test_clock_launch_energy_and_exact_mse_identity ... ok
+test_model.test_commutator_strictly_positive_across_aperture ... ok
+test_model.test_coupled_autonomous_clock_expm_converges ... ok
+test_model.test_early_hiding_certified_bounds_and_bandwidth_propagation ... ok
+test_model.test_finite_page_probe_sign_and_rk4_phase ... ok
+test_model.test_five_turn_source_and_relay ... ok
+test_model.test_half_tick_leakage_and_integer_tick_localization ... ok
+test_model.test_householder_launch_marginal_and_boost_reversal ... ok
+test_model.test_massive_ward_and_offset_convergence ... ok
+test_model.test_optical_ring_single_mode_chebyshev_and_log_floors ... ok
+test_model.test_phase_corrected_normal_line_quadrature_convergence ... ok
+test_mutations.test_clean_manuscript_passes ... ok
+test_mutations.test_flipped_inequality_operator_rejected ... ok
+test_mutations.test_forbidden_em_dash_or_missing_tag_rejected ... ok
+test_mutations.test_full_clock_table_row_swap_rejected ... ok
+test_mutations.test_mutated_bell_score_rejected ... ok
+test_mutations.test_mutated_chebyshev_quotient_rejected ... ok
+test_mutations.test_mutated_exp_tail_table_rejected ... ok
+test_mutations.test_mutated_tiny_bandwidth_threshold_rejected ... ok
+test_mutations.test_mutated_ward_residual_rejected ... ok
+test_mutations.test_negative_coupling_and_voyage_schedule_mutation_rejected ... ok
+test_mutations.test_reversed_probe_sign_and_dropped_tail_hypothesis_rejected ... ok
+test_mutations.test_unphysical_engine_inputs_rejected ... ok
+
+25 tests passed
