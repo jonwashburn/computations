@@ -1,0 +1,2 @@
+# CPython == 3.10.12
+# Standard library only. No pip dependencies.

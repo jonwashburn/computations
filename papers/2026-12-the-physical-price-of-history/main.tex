@@ -1,0 +1,389 @@
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={The Physical Price of History},pdfauthor={Jonathan Washburn}}
+\RecognitionRunningHeads{The Physical Price of History}{Washburn}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tagline}[1]{{\small\sffamily [#1]}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{The Physical Price of History}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+
+\begin{abstract}
+Give a reader four identical preparations of an unknown physical state.
+It can write three successive contact labels and hand back one preparation untouched.
+Its entire action can be reversed. Why can't it hand back all four and leave the writing in place?
+
+We study the ordered contact law of a complex two-column preparation with at least three rows.
+The reader's only information about the preparation comes from copies of its normalized ordered-pair state.
+A fixed isometric apparatus producing the exact joint law on distinguishable words and returning
+$r$ independent copies has minimum input size $n+r$ for $n$ contacts.
+A controlled change of basis attains the bound. Two overlapping preparations exclude every smaller supply.
+For any one word of positive length, correctness on the full complex family fixes even the mutual inner products of the unseen outputs of a linear reader. After factoring out the word amplitude, these are precisely the inner products of the extra copies.
+\end{abstract}
+
+\section{What the reader receives}
+In the Exchange Physics model studied here, a contact names an ordered pair of sites. The pair changes what can happen next.
+For instance, in the example below, contact $12$ has zero chance at first.
+After $01$ its chance is one in eight. A history is the entire ordered list.
+Reporting the chance of each contact in isolation would miss this dependence.
+
+There is a difference between identifying a law and producing its output.
+One might infer the law from sufficiently many exact statistics. Here the reader gets no statistics,
+table of amplitudes or instructions specific to the source. Each run must produce a word with the
+right probability, including the probabilities of rare sequences. The same device must work even
+when two possible inputs are too similar to distinguish perfectly.
+
+\textbf{The unit of supply.} We count independently prepared copies of a particular state.
+A copy returned intact must be available for any further use, independently of the word.
+The price says nothing by itself about joules, elapsed time or the size of a memory.
+
+\newpage
+\section{How one contact changes the next}
+\tagline{Assumed} The physical input and contact rule are as follows.
+Let $H$ be a complex matrix of rank two with two columns and a finite set of $d$ rows,
+numbered from zero. For rows $h_i,h_j$ put
+\begin{equation}
+ A_{ij}(H)=\det\begin{pmatrix} h_i\\h_j\end{pmatrix},\qquad
+ D_H=\sum_{i<j}|A_{ij}(H)|^2,\qquad s=\frac1{\sqrt2}.
+\end{equation}
+Write $K=\C^d\otimes\C^d$. A single copy is the unit vector in $K$ with coordinates
+\begin{equation}
+ u_H(ij)=s\,d_{ij}(H),\qquad d_{ij}(H)=A_{ij}(H)/\sqrt{D_H}.
+\end{equation}
+The two orientations have opposite amplitudes. The factor $s$ divides the probability equally between them.
+The sum of all ordered probabilities is one, and $ii$ has zero probability.
+Expanding the determinant of the two-column Gram matrix gives $D_H=\det(H^\dagger H)>0$.
+In particular a unitary mixing of rows preserves $D_H$.
+
+For contact $c=ij$ with $i\ne j$, left multiply $H$ by $L_c$, the identity except for the block on rows $i,j$,
+\begin{equation}
+ L_c\big|_{i,j}=s\begin{pmatrix}1&\mathrm i\\\mathrm i&1\end{pmatrix}.
+\end{equation}
+Set $L_{ii}=I$ to define a gate even on unused basis vectors. The block is unitary with determinant one.
+Consequently $d_{ij}$ stays fixed, while for a third row $k$ we have
+$d_{ik}\mapsto s(d_{ik}+\mathrm i d_{jk})$ and
+$d_{jk}\mapsto s(d_{jk}+\mathrm i d_{ik})$.
+More generally, expanding both rows of each determinant gives, for unitary $U$,
+\begin{equation}
+ u_{UH}=(U\otimes U)u_H.
+ \label{eq:move}
+\end{equation}
+
+For a word $w=(c_1,\dots,c_n)$, start with $U_0=I$ and put $U_t=L_{c_t}U_{t-1}$.
+The required amplitude and joint probability are
+\begin{equation}
+ a_H(w)=\prod_{t=1}^n u_{U_{t-1}H}(c_t),\qquad P_H(w)=|a_H(w)|^2.
+ \label{eq:law}
+\end{equation}
+The empty product is one. Summing the last conditional probability gives one at each prefix,
+so the law is normalized. Fresh copies can produce correlated contacts because the prefix
+changes which basis the reader uses.
+
+\newpage
+\section{A reader that can give the copies back}
+\tagline{Assumed} All preparation-dependent input is $u_H^{\otimes m}$. Fixed auxiliary systems
+are allowed. Include the full environment and use a fixed complex-linear isometry $W$.
+Different words occupy orthogonal output sectors. Exact independent return means that on every allowed input
+\begin{equation}
+ W u_H^{\otimes m}
+ = u_H^{\otimes r}\otimes\sum_w |w\rangle\otimes y_H(w),
+ \qquad \|y_H(w)\|^2=P_H(w).
+ \label{eq:apparatus}
+\end{equation}
+Fixed initial auxiliaries are absorbed into $W$. A global phase may be absorbed into the vectors $y_H$.
+Any internal outcome multiplicities and every retained or discarded ancillary degree of freedom can travel in those vectors.
+This is the coherent description before the final word is observed, as in a pure measuring process \cite{ozawa}.
+
+\tagline{Model input / derived bound} Under the apparatus condition above, the copy count is sharp.
+\begin{theorem}[Copy price]
+For $d\ge 3$ and nonnegative integers $n,r$, the smallest $m$ admitting \eqref{eq:apparatus}
+for all rank-two complex preparations is
+\begin{equation}
+ m_{\min}=n+r.
+ \label{eq:price}
+\end{equation}
+The construction is reversible on the full coherent output.
+\end{theorem}
+
+\begin{proof}[Construction]
+Set $r$ copies aside. Give each of the $n$ working copies a blank register of the same dimension.
+For step $t$ use the preceding output labels as coherent controls.
+Apply $U_{t-1}\otimes U_{t-1}$ to copy $t$ and swap that copy with its blank register.
+A controlled block of unitaries is unitary because different control values belong to orthogonal subspaces.
+The swap is its own inverse. No operation depends on knowing $H$.
+
+After $t$ steps, the used input slots are blank, the remaining inputs are untouched and
+the amplitude at each length-$t$ prefix is its product in \eqref{eq:law}.
+Indeed this is true at $t=0$. In each prefix sector \eqref{eq:move} supplies the next factor,
+and the swap puts it in the next output slot. This proves the induction and the upper bound.
+\end{proof}
+
+Undo the last swap, then the corresponding controlled gate by its adjoint, while the earlier labels
+are still available as controls. Repeat in reverse order. Each step clears one output slot and
+restores one copy. At the end even the first slot is blank. This is an inverse on the entire superposition.
+An observed word alone does not supply that superposition. If a separate system has copied the labels,
+its interaction must also be reversed for this argument to apply.
+
+\newpage
+\section{Two inputs rule out the shortcut}
+Use inner products conjugate-linear in the first argument. Compare these preparations, appending
+zero rows if necessary,
+\begin{equation}
+ H=\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix},\qquad
+ G=\begin{pmatrix}s&0\\0&1\\0&1\end{pmatrix}.
+ \label{eq:pair}
+\end{equation}
+\tagline{Calculated} Both have $D=1$. On the unordered pairs $01,02,12$ the normalized minors
+are $(1,0,0)$ and $(s,s,0)$ respectively. The ordered vectors have overlap
+$c=\ip{u_H}{u_G}=s$, strictly between zero and one.
+
+\begin{proof}[Lower bound for Theorem 1]
+For $H$ the only possible letters are $01$ and $10$.
+Either gate fixes the corresponding minor. Thus these remain the only possibilities forever.
+Along any such prefix the same minor also stays fixed for $G$.
+The $2^n$ common words each have probabilities $2^{-n}$ under $H$ and $4^{-n}$ under $G$.
+Other words contribute nothing to the sum of square roots
+\begin{equation}
+ B_n=\sum_w\sqrt{P_H(w)P_G(w)}
+ =2^n\sqrt{2^{-n}4^{-n}}=c^n.
+ \label{eq:common}
+\end{equation}
+
+An isometry preserves the input inner product. Different words cannot contribute cross terms.
+Taking absolute values in the inner product of the two outputs of \eqref{eq:apparatus} gives
+\begin{equation}
+ c^m=c^r\left|\sum_w\ip{y_H(w)}{y_G(w)}\right|
+ \le c^r\sum_w\|y_H(w)\|\|y_G(w)\|
+ =c^{r+n}.
+ \label{eq:bound}
+\end{equation}
+The inequality is the triangle inequality followed by Cauchy--Schwarz.
+Since $0<c<1$, powers strictly decrease, so $m\ge n+r$. This completes the proof.
+\end{proof}
+
+\tagline{Calculated} For $n=100$ and $r=10$ the minimum is $110$.
+With $109$ copies the input overlap would exceed the largest permitted output overlap
+by a factor $c^{-1}=\sqrt2$. The argument uses relative size even though both overlaps are small.
+Returning every copy sets $r=m$ and forces $n=0$.
+This excludes a retained perfect history even for an apparatus built quite differently from the reversible reader.
+
+The two inputs suffice for the obstruction. Nothing in this proof requires the apparatus to read
+one contact at a time. It can act collectively on all its inputs.
+
+\newpage
+\section{The path through four copies}
+The overlapping input $G$ also illustrates how the reader uses its supply.
+Ask for three contacts and one copy back. Label $01$ means the ordered pair $(0,1)$.
+Follow one possible word, $01,12,21$. Before the first turn $d_{12}=0$.
+After $01$ it is $s(0+\mathrm i s)=\mathrm i/2$.
+The next turn preserves this value, and reversing the orientation negates it.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contact & Pulse & Conditional probability & Prefix probability\\
+\midrule
+$01$ & $1/2$ & $1/4$ & $1/4$\\
+$12$ & $\mathrm i s/2$ & $1/8$ & $1/32$\\
+$21$ & $-\mathrm i s/2$ & $1/8$ & $1/256$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tagline{Calculated} Each pulse is read before its turn. Multiplication gives
+$a_G(01,12,21)=1/16$ and $P_G(01,12,21)=1/256$.
+The sign of the last pulse matters for the amplitude even though it drops out of the last probability.
+
+In the drawing, a circle is a copy still in its input state, a box is an occupied output slot
+and a dot is a blank slot. The labels pick out just one term of the coherent state.
+\begin{center}
+\begin{tikzpicture}[x=1.46cm,y=1.02cm,every node/.style={font=\small}]
+\foreach \k/\y in {0/3,1/2,2/1,3/0}{
+ \foreach \x in {1,2,3,4}{
+ \ifnum\x>\k
+   \draw[thick] (\x,\y) circle[radius=2.9mm];
+   \fill (\x,\y) circle[radius=0.6mm];
+ \else
+   \fill (\x,\y) circle[radius=0.6mm];
+ \fi}
+ \foreach \x/\word in {1/01,2/12,3/21}{
+ \ifnum\x>\k
+   \fill (\x+4.4,\y) circle[radius=0.6mm];
+ \else
+   \node[draw,thick,minimum size=7mm] at (\x+4.4,\y) {\texttt{\word}};
+ \fi}}
+\node at (2.5,3.75) {Input slots};
+\node at (6.4,3.75) {Word register};
+\draw[thick,-{Stealth}] (.36,3)--(.36,0) node[midway,left,rotate=90,anchor=south]{Write};
+\draw[thick,-{Stealth}] (8.12,0)--(8.12,3) node[midway,rotate=90,anchor=north]{Undo};
+\draw[dashed] (3.5,-.41)--(3.5,3.41);
+\end{tikzpicture}
+\end{center}
+\tagline{Calculated} Reading downward leaves the fourth copy untouched.
+Reading upward restores the three used inputs by clearing the register from right to left.
+The drawing specifies the order of the inverse. It cannot supply the missing branches after measurement.
+
+\newpage
+\section{What can remain behind one word?}
+A collective reader might hide information in a large auxiliary system.
+For this question we can drop the requirement to hand back any copies.
+Now $r$ simply counts inputs beyond the $n$ needed for the word.
+
+\begin{theorem}[The unseen output for one word]
+Fix $n>0$, $r\ge0$, and one word $w$ of length $n$.
+Let $T:K^{\otimes(n+r)}\to E$ be any complex-linear map to a complex inner product space.
+Write $y_H=T u_H^{\otimes(n+r)}$.
+Suppose $\|y_H\|^2=P_H(w)$ for every complex rank-two preparation $H$.
+Then for any two such preparations,
+\begin{equation}
+ \ip{y_H}{y_G}
+ =\overline{a_H(w)}\,a_G(w)\,\ip{u_H}{u_G}^{r}.
+ \label{eq:gram}
+\end{equation}
+\end{theorem}
+
+For a physical reader project its entire output onto the sector of $w$, including every unobserved
+system in $E$. The theorem requires neither a sequential circuit nor an isometry for $T$.
+It uses no probabilities for other words. It does require a single linear map, with no
+preparation-dependent choice of phase.
+
+\begin{proof}
+Let $b_H(ij)=sA_{ij}(H)$ even when $H$ is singular. Put
+\[
+ q_H=\prod_{t=1}^n b_{U_{t-1}H}(c_t),\qquad
+ Y_H=T b_H^{\otimes(n+r)},\qquad Z_H=q_H b_H^{\otimes r}.
+\]
+The prefix matrices are fixed once $w$ is fixed. All three expressions are polynomials in the
+entries of $H$, without conjugates. Vector coefficients lie in finite-dimensional spans even if $E$ is infinite-dimensional.
+For rank two, $q_H=D_H^{n/2}a_H(w)$ and $\|b_H\|^2=D_H$.
+Multiplying the hypothesis by $D_H^{n+r}$ gives $\|Y_H\|^2=\|Z_H\|^2$.
+At smaller rank both vanish, since every minor is zero and $n>0$. We use the convention $v^{\otimes 0}=1$.
+
+To recover two different inputs from this diagonal equality, let $A=(H+G)/2$ and $B=\mathrm i(H-G)/2$.
+Consider the polynomial in one complex variable
+\[
+ f(z)=\ip{Y_{A+\bar z B}}{Y_{A+zB}}-\ip{Z_{A+\bar z B}}{Z_{A+zB}} .
+\]
+Conjugate linearity in the first slot turns its $\bar z$ into $z$. For real $z$ the two matrix arguments
+coincide, so $f$ vanishes on the real line. Hence it vanishes everywhere.
+At $z=\mathrm i$ the first argument is $H$ and the second is $G$.
+Division by $(D_H D_G)^{(n+r)/2}$ gives \eqref{eq:gram}.
+\end{proof}
+
+\newpage
+\section{What the identity determines}
+For preparations where $a_H(w)\ne0$, divide $y_H$ by the \emph{complex amplitude}.
+The resulting family has the same Gram matrix, meaning all pairwise inner products,
+as $u_H^{\otimes r}$. For every finite list of such inputs and coefficients $\lambda_j$,
+\begin{equation}
+ \left\|\sum_j\lambda_j\,y_{H_j}/a_{H_j}(w)\right\|^2
+ =\left\|\sum_j\lambda_j\,u_{H_j}^{\otimes r}\right\|^2.
+\end{equation}
+Expand both sides and apply \eqref{eq:gram}. Thus every linear relation on either side
+also holds on the other. There is a single isometry $J_w$ between these two spans taking
+the copy vectors to the divided outputs. In particular,
+\[
+ y_H=a_H(w)\,J_w u_H^{\otimes r}
+ \qquad\text{whenever }P_H(w)>0.
+\]
+The normalized branch divides by $|a_H(w)|$ and retains the phase
+$a_H(w)/|a_H(w)|$. It gives the same ray. The phase matters when comparing the complex vectors of a fixed linear realization.
+
+At zero probability the vector itself is zero. There is no conditional state to normalize.
+If the word is possible somewhere and $r=0$, the copy space in this argument is the scalar line.
+There is a fixed unit vector $e_w$ with $y_H=a_H(w)e_w$ for every $H$.
+If the word is impossible everywhere, all outputs vanish and we may take $e_w=0$.
+
+This describes the full sector before discarding any part of it.
+A reader need not expose a convenient physical port for the extra copies.
+An observer with only a subsystem may have less information.
+The labelled sectors are orthogonal. The identity leaves their relative phases and auxiliary bases
+undetermined, as well as the reader's action outside the tested span. A fixed phase for each word
+leaves every probability unchanged.
+
+\section{When the input changes}
+A reader supplied with the law can partition a unit interval into pieces of lengths $P_H(w)$
+and use a uniform point to choose a word. This mathematical construction assumes access to the probabilities
+and the random point. Exact finite discrete samplers for supplied integer weights use fair random bits
+\cite{saad}. Neither construction gets the unknown probabilities for free from finitely many copies.
+
+For a finite menu of preparations, orthogonal tags identifying the entry would likewise let the
+device select a prearranged operation. This changes the overlap that drives \eqref{eq:bound}.
+An approximate distribution, a success flag that permits discarded trials, or a promise covering
+only selected preparations also changes the problem. With only two rows every preparation
+gives the same ray up to global phase. The two orientations are then fair at every step.
+A third row makes the two-source obstruction possible.
+
+\newpage
+\section{Relation to earlier results}
+Koashi and Imoto \cite{ki} classify operations that leave a given family of states intact
+and the structure needed for faithful transfer. Their question is especially close to the demand
+that all copies come back. The present task specifies the joint law that must coexist with
+a partial return. The two-input argument quantifies this trade.
+
+The fidelity argument has a direct precedent. Rastegin \cite{rast} asks for two independent
+outcomes of one measurement from a single input. With root fidelity $F$ and classical root
+affinity $B$, his necessary condition is $F\le B^2$. Equality of each marginal law alone
+would be weaker. Our contacts generally depend on earlier contacts. The step specific to
+the present law is the common set of paths in \eqref{eq:common}. Its exact affinity supplies
+the exponent $n$, and independent return supplies the other $r$ factors.
+
+The instrument criterion of Chefles, Jozsa and Winter \cite{cjw} compares Gram matrices for
+finite families by summing contributions from the outcomes. Here one outcome's diagonal data on
+a continuous complex family suffice to determine that outcome's entire Gram matrix.
+The polynomial argument uses the familiar recovery of coefficient inner products from squared
+norms of holomorphic maps \cite{dl}. At $r=0$ the effect on the tested span has rank at most
+one, since $T$ maps that span into a line. The resulting fixed conditional state agrees with
+the rank-one measurement theory of Pellonpää \cite{pell}. Establishing that restriction from
+the contact probabilities is the work of Theorem 2.
+
+Unambiguous discrimination \cite{cb} asks which input was given and allows an inconclusive
+result to avoid an error. Tomography \cite{haah} estimates the state within a tolerance.
+Quantum randomness processing \cite{dale} can use successive copies to generate a coin with a new bias.
+The fixed-supply reader need never decide which input it received. It has to produce the correct
+history on each run and meet its return obligation.
+
+\section{What reversibility buys}
+There are two possible uses of the output of this reader. Read the word, or preserve the full
+coherent state so the interaction can be undone. In the second case the source can be used again,
+but the register has become blank. The price is the number of preparations needed for the history
+and the returned copies to be available together. The model does not specify how nature supplies
+the preparations, what an observer experiences or what energy a physical implementation dissipates.
+
+\newpage
+\begin{thebibliography}{10}
+\bibitem{ozawa} M. Ozawa.
+\emph{Universal uncertainty principle in the measurement operator formalism}.
+Theorem 1 and Eqs. (27)--(29). \arx{quant-ph/0510083}.
+\bibitem{saad} F. A. Saad, C. E. Freer, M. C. Rinard and V. K. Mansinghka.
+\href{https://proceedings.mlr.press/v108/saad20a.html}{The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions}.
+AISTATS (2020), Algorithm 5.
+\bibitem{ki} M. Koashi and N. Imoto.
+\emph{What is possible without disturbing partially known quantum states?}
+Theorems 3 and 5. \arx{quant-ph/0101144}.
+\bibitem{rast} A. E. Rastegin.
+\href{https://www.rintonpress.com/xxqic10/qic-10-1112/0971-0980.pdf}{No-cloning theorem for a single POVM}.
+Quantum Information and Computation \textbf{10} (2010), 971--980,
+Theorem 1 and Eq. (10).
+\bibitem{cjw} A. Chefles, R. Jozsa and A. Winter.
+\emph{On the existence of physical transformations between sets of quantum states}.
+Theorem 3. \arx{quant-ph/0307227}.
+\bibitem{dl} J. P. D'Angelo and J. Lebl.
+\emph{On the complexity of proper holomorphic mappings between balls}.
+Eqs. (1)--(2). \arx{0802.1739}.
+\bibitem{pell} J.-P. Pellonpää.
+\emph{Completely positive maps on modules, instruments, extremality problems, and applications to physics}.
+Theorem 5. \arx{1202.5905}.
+\bibitem{cb} A. Chefles and S. M. Barnett.
+\emph{Quantum state separation, unambiguous discrimination and exact cloning}.
+Eqs. (18)--(19). \arx{quant-ph/9808018}.
+\bibitem{haah} J. Haah, A. W. Harrow, Z. Ji, X. Wu and N. Yu.
+\emph{Sample-optimal tomography of quantum states}.
+Theorem 3. \arx{1508.01797}.
+\bibitem{dale} H. Dale, D. Jennings and T. Rudolph.
+\emph{Provable quantum advantage in randomness processing}.
+Theorem 1. \arx{1509.06183}.
+\end{thebibliography}
+\end{document}
