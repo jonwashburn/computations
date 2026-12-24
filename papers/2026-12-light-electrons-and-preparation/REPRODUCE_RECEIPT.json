@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "from_scratch": true,
+  "output_dir": "/tmp/lep_repro_check",
+  "environment": {
+    "python_version": "3.10.12",
+    "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64"
+  },
+  "source_sha256": {
+    "model/engine.py": "c64598a7e725c178e88e45bd03ab5059869bdbaf3866f585c71dea166577b573",
+    "check_paper.py": "35f7c381f111470b58b9ca7daf5db8fced104c7b4d14ac213207f95fb396e2a3",
+    "tests/test_adversarial.py": "6ecfa6afbaf492ba3050f56e96808ccd6b5718e550a9a05767028c810312f7b2",
+    "reproduce.py": "8adfea39e244b77fdc1b1f3766205f1f1a243404e9d845b79c74b123a259ca5f",
+    "main.tex": "cf5c37f461a9b977a7b340822aab0999db83295006fbae60044aae7c77343fd7"
+  },
+  "fixtures_sha256": "c1046af876c498837bd967b63e7b3d20dbd6b281597e03927aa1908094e66494",
+  "packaged_fixtures_sha256": "c1046af876c498837bd967b63e7b3d20dbd6b281597e03927aa1908094e66494",
+  "exact_byte_match_with_packaged": true,
+  "tests_txt_sha256": "253eff549e58e0f34cc4ba65e545f63e327670c0531b44b4a6d5a65b816a9c76",
+  "check_paper_output": "check_paper.py PASS: {\"tables_checked\": 8, \"assertions_passed\": 303}",
+  "adversarial_summary": "ALL 15 ADVERSARIAL MUTATION TESTS PASSED."
+}

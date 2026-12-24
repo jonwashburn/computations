@@ -1,0 +1,2 @@
+# Hermetic pure-Python standard-library verification package.
+# Requires Python >= 3.10. Zero third-party packages are needed or imported.

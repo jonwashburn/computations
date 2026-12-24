@@ -1,0 +1,15 @@
+TESTS SUMMARY: Light Modes, Identical Electrons, and Finite Preparation
+========================================================================
+[Calculated] Part I pushforward exact=78.95683521, C^2=78.95683539, cone=78.95683516
+[Calculated] Part I pulse max Simpson-vs-series diff = 3.710e-12
+[Calculated] Part I Lienard max quadrature-vs-exact diff = 4.996e-16
+[Calculated] Part II 24-page commutators: rho=0.00e+00, mirror=0.00e+00
+[Calculated] Part II 24-page short-time (t=1e-3, asserted before rounding, displayed to 8 decimals): P_+/t^2=0.99999933, P_opp/t^2=0.49999967, emit_+/t^2=0.99999920, emit_-/t^2=0.99999966
+[Calculated] Part II vacancy n=4 counterexample: 2-mode excess=0.00e+00, with-vacant excess=1.000000
+[Calculated] Part II two-photon Frobenius check (t=0.002): rank-1 bright=32.0, full-rank dark=2.0 (t=1: P2=0.432878, drift=1.055912), complex M exact=1.289753 vs num=1.289658, 21-state closed noncollision counterexample=0.249950 (exact 0.25)
+[Calculated] Part III single-channel recoil rate=0.0000152588 (exact gamma^2=0.0000152588), transverse wraparound discrepancy=1.168764 (interior=0.000110), interacting 3D Lemma 3 block (N=12..48, s=0/1, l=(1,1,0), max err/h<0.85): N=48 s=0 div=0.003051, ord=0.005397, N=48 s=1 div=0.000628, ord=0.006616, Dyson K=0 vs n<=2 diff=4.24e-07
+[Calculated] Part III original bounds: 2*gamma*T=0.01227185 < 1/64=0.01562500, hit_floor=0.00711914 > 1/144=0.00694444
+[Calculated] Part III coupled 4-mode axial (N=4, K=0): orig=0.999975, ord=0.00e+00, div=0.000000
+[Calculated] Part III open-box Floquet sample (21^3 grid): max|grad alpha_ord|=0.393045 < 0.68, vol=0.00006299 > 1/136^2=0.00005407, scores 0.1293 < 0.2081 < 0.2099 < 0.2644
+[Calculated] Part III 6300-launch tree (k=21): orig_err<=0.005908, low_err<=0.000091 < (4/5)^21=0.009223
+ALL ENGINE ASSERTIONS PASSED.
