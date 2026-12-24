@@ -1,0 +1,2 @@
+# Pure Python 3.10+ standard library only. Zero third-party packages required.
+# Verified with CPython 3.10, 3.11, and 3.12 (no network access required).

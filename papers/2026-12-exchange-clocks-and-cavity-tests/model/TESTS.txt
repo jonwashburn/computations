@@ -1,0 +1,26 @@
+test_model.test_brandl_unrounded_conversion_calcium_budget_and_window ... ok
+test_model.test_chou_dataset_exact_counts_and_exact_rational_chernoff ... ok
+test_model.test_exported_curve_equations_consistent ... ok
+test_model.test_history_aware_feedback_exceeds_reduced_coherence ... ok
+test_model.test_legal_definition1_adaptive_tree_intertwining_and_mixture ... ok
+test_model.test_material_certificate_floor_and_counterexample ... ok
+test_model.test_quadrature_boost_complex_boundary_and_spacelike ... ok
+test_model.test_schug_49pt_ols_normal_equations_and_l1_sensitivity ... ok
+test_model.test_swap_vs_deflect_countermodel ... ok
+test_model.test_threshold_removal_below_hyperbola ... ok
+test_model.test_two_disk_inequalities_interior_boundary_and_zero ... ok
+test_mutations.test_altered_displayed_equation_coefficient_and_inequality_rejected ... ok
+test_mutations.test_clean_manuscript_passes ... ok
+test_mutations.test_engine_rejects_invalid_boost_and_floor_inputs ... ok
+test_mutations.test_flipped_calcium_mass_inequality_rejected ... ok
+test_mutations.test_flipped_chernoff_inequality_rejected ... ok
+test_mutations.test_full_row_swap_in_schug_table_rejected ... ok
+test_mutations.test_mutated_or_deleted_tikz_plot_point_rejected ... ok
+test_mutations.test_mutated_schug_figure_bar_rejected ... ok
+test_mutations.test_mutated_sign_in_chou_table_rejected ... ok
+test_mutations.test_rounding_drift_in_calcium_table_rejected ... ok
+test_mutations.test_swapped_material_rows_rejected ... ok
+test_mutations.test_swapped_rows_in_chou_table_rejected ... ok
+test_mutations.test_wrong_direction_bound_rounding_and_false_biconditional_rejected ... ok
+
+24 tests passed

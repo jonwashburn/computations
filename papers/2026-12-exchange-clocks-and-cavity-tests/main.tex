@@ -1,0 +1,1001 @@
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\usepackage{array}
+
+\hypersetup{
+  pdftitle={Real-Data Tests of Exchange Physics Clocks and Path Information},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Exchange Physics, Quantum Clocks, Superconducting Cavities, Trapped Ion Interferometry}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\definecolor{sea}{HTML}{0E5A7A}
+\definecolor{wine}{HTML}{9E2A2B}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{moss}{HTML}{2F6B3C}
+
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{arg}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\RecognitionRunningHeads{Real-Data Tests of Exchange Physics Clocks and Path Information}{Jonathan Washburn}
+
+\begin{document}
+
+\RecognitionPaperTitle
+  {Real-Data Tests of Exchange Physics\\Clocks and Path Information}
+  {Jonathan Washburn}
+  {Recognition Physics Research Institute, Austin, Texas \quad ORCID: \href{https://orcid.org/0009-0001-8868-7497}{0009-0001-8868-7497}}
+  {jon@recognitionphysics.org}
+
+\centerline{\small Preprint \quad 23 December 2026}
+\vspace{2mm}
+
+\begin{abstract}
+In a finite exchange apparatus where elementary contacts act on pairs of two-component rows with exclusive classical labels, two questions govern physical clocks: what fixes the energy dependence of clock phase, and how much contrast survives when contacts distinguish energy levels? We answer both with conditional theorems, two published clock tests, and a path-observable reanalysis.
+
+First, for universal continuous row phases $\chi_t(E)$ with $\chi_t(0)=1$, composing over real shifts with $\chi_t(1)=e^{i\kappa t}$ ($\forall t\in\mathbb{R}$), resolved-map covariance of one deflecting active collision across all $\mathrm{SL}(2,\mathbb{C})$ frames forces $\chi_t(E)=e^{i\kappa t E}$, giving relative phase $\exp\{i\kappa(T-R)\Delta E_{\mathrm{clock}}\}$ at equal total four-momentum. Swaps alone also admit $\exp(i\kappa t E^2)$. Any nonzero fixed-cut transfer along an active configuration edge is strictly spacelike.
+
+Second, for two microwave modes on fixed row groups with common qualifying preparation, background $\le \epsilon/2$, gap $\epsilon\le 10^{-3}$ in rest-frame energy units, and phase-only input variation (or a microscopically covariant second pulse), every finite adaptive readout tree with exclusive histories and a diagonal score obeys unconditional half-range $\le 250/333\approx 75.08\%$. Against the $20\,\mu\mathrm{s}$ scan of Chou et al.\ (Nature Physics 2024, Zenodo 11099521; $75{,}000$ attempts), the half-range is $3961/5000 = 79.22\%$ (exploratory Chernoff upper bound $p \le 2.354\times 10^{-7} < 10^{-6}$ under mutual independence of all $10{,}000$ scores per two-setting comparison). A constant spectator offset preserves $75.08\%$; a collective mode with background $B$ obeys a pricing-certificate floor $1-1/(2B+1)^2$ crossing $79.22\%$ at $B_{\mathrm{cross}}\approx 0.597$ quanta (deficit $\le 2.527\times 10^{-28}$ at $1\,\mathrm{u}$); separately, a three-row model at $B=498.5$ quanta ($\epsilon=10^{-3}$) reaches $99.6\%$ visibility with permanent records.
+
+Third, for trapped $^{40}\mathrm{Ca}^+$ ($729\,\mathrm{nm}$, $\ge 400\,\mathrm{THz}$), multiplicative internal-contact evolution with zero exterior phase in the chosen reference frame, full turns in ensemble overlap angles, and a history-blind balanced Ramsey analyzer requires carrier mass $\ge 4.1549\times 10^{27}\,\mathrm{Hz}$ ($\ge 18{,}447.2\,\mathrm{u}$) for $50\%$ contrast at $9\,\mathrm{ms}$ (Brandl et al., 2016, Fig.~18), vs.\ $\approx 40\,\mathrm{u}$ for the ion; at $\le 10^{25}\,\mathrm{Hz}$, full turns leave contrast $<10^{-64}$ and $50\%$ contrast limits internal angles to $<1/400$ of the cycle budget. Separately, Schug et al.\ (2014, Fig.~10) separates total-depletion modulation ($3.84$ vs.\ $0.16$ pp). No observation here distinguishes Exchange Physics as a whole from standard quantum mechanics; the physical law selecting clock degrees of freedom, relative phase, and distinguishable records remains open.
+\end{abstract}
+
+\section{Introduction and Summary of Results}
+
+An interferometric clock compares two alternatives that carry the same total energy and momentum in a closed apparatus while partitioning that energy differently between a clock subsystem and its reference. In the reversible-pair and causal-history formulation of Exchange Physics~\cite{Washburn2026}, configurations are finite collections of two-component complex rows, elementary contacts act unitarily on pairs of rows with probabilities set by squared two-by-two determinants, and distinct contact labels represent exclusive alternatives within which microscopic amplitudes interfere.
+
+That structure raises two sharp physical questions. First, why must a relative time displacement $T-R$ couple linearly to energy as $\exp\{i\kappa(T-R)\Delta E_{\mathrm{clock}}\}$, rather than through a nonlinear function of energy such as $\exp\{i\kappa(T-R)\Delta(E^2)\}$? Second, if elementary contacts produce permanent classical labels whose probabilities depend on the row energies, does the resulting which-way information cap the interferometric contrast below what real microwave-cavity and trapped-ion clocks routinely achieve?
+
+Building on standard Lorentz-spinor kinematics~\cite{PenroseRindler1984}, quantum instruments~\cite{DaviesLewis1970,NielsenChuang2010}, interferometric distinguishability~\cite{Englert1996}, and bounded-variable concentration inequalities~\cite{Hoeffding1963}, this paper contributes three specialized conditional derivations: (i) the single-deflection $\mathrm{SL}(2,\mathbb{C})$ phase-selection theorem (Theorem~\ref{thm:boost}), (ii) the adaptive first-access pricing induction and collective-mode certificate floor (Theorems~\ref{thm:cavity} and~\ref{thm:material}), and (iii) the two-disk phase-contrast and winding-free delay-window inequalities (Theorems~\ref{thm:calcium} and~\ref{thm:window}). We confront these conditional bounds directly with two published clock datasets: the superconducting dual-rail microwave cavity scan of Chou et al.~\cite{Chou2024,Chou2024Data} and the $^{40}\mathrm{Ca}^+$ optical Ramsey contrast measurement of Brandl et al.~\cite{Brandl2016} (with a short-time cross-check from Chwalla et al.~\cite{Chwalla2009}). As a separate operational illustration of which-path observables, we also reanalyze the $49$-point total-depletion data of Schug et al.~\cite{Schug2014} (Fig.~10) and contrast total population interference with the later mode-selected photon interference reported in that study.
+
+A self-contained pure-Python-standard-library companion package accompanies this manuscript. Offline from bundled inputs, it parses the unmodified CC~BY~4.0 Zenodo CSV archive of Chou et al.\ directly to compute all counts, half-ranges, Hoeffding intervals, and exact rational Chernoff block certificates; converts the Brandl Fig.~18 diamond box geometry into unrounded coordinates using the supplied PDF axis-calibration parameters and computes the Schug Fig.~10 $49$-point ordinary least-squares fits and $L^1$ sensitivity radii from bundled digitized figure coordinates (copyrighted arXiv PDFs are not redistributed, though their SHA-256 digests are recorded); evaluates the boost-collision witnesses, large-background counterexample, two-disk interior/boundary sweeps, and legal adaptive-tree simulations; and checks explicitly marked tables, directed numerical inequalities, marked displayed-equation inequalities/coefficients, and marked TikZ plot blocks in this manuscript via \texttt{check\_paper.py}. Algebraic theorem proofs and unmarked prose are checked by human and independent referee inspection rather than automated computation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of results, empirical comparisons, and epistemic provenance. Quantitative entries are classified as \texttt{[Calculated]} (evaluated directly from stated equations, raw CC~BY~4.0 counts, or bundled digitized coordinates), \texttt{[Model input / derived bound]} (external constant or digitized graphical readout), or \texttt{[Assumed]} (unproved physical identification or sampling premise).}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+% table:summary
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Result / test & Conditional bound or law & Real-data comparison & Provenance \\
+\midrule
+Boost phase law (Thm.~\ref{thm:boost}) & $\chi_t(E)=e^{i\kappa t E}$ from one deflecting contact + $\mathrm{SL}(2,\mathbb{C})$ covariance & Matches standard QM; swaps alone allow $e^{i\kappa t E^2}$ & Proved; symmetry \texttt{[Assumed]} \\
+Dual-rail cavity bound (Thms.~\ref{thm:cavity}--\ref{thm:chernoff}) & Unconditional half-range $\le 250/333 \approx 75.08\%$ (small background) & Chou et al.\ $20\,\mu\mathrm{s}$ ($75{,}000$ shots): $3961/5000 = 79.22\%$, $p \le 2.354\times 10^{-7}$ & \texttt{[Calculated]} from Zenodo; encoding, common prep., pulse covariance, mutual indep.\ \texttt{[Assumed]} \\
+Collective-mode floor (Thm.~\ref{thm:material}, Prop.~\ref{prop:counterexample}) & Certificate floor $1-1/(2B+1)^2$; $3$-row model hits $1-4\epsilon = 99.6\%$ at $B=498.5$ & Floor crosses $79.22\%$ at $B_{\mathrm{cross}} \approx 0.597$ quanta; $1\,\mathrm{u}$ deficit $\le 2.527\times 10^{-28}$ & \texttt{[Calculated]}; mode mass \texttt{[Assumed]} \\
+$^{40}\mathrm{Ca}^+$ optical Ramsey (Thm.~\ref{thm:calcium}, Cor.~\ref{cor:calcium}) & $F \ge 2f^2 t/(-\ln V)$; at $F\le 10^{25}\,\mathrm{Hz}$, full turns give $V<10^{-64}$ & Brandl Fig.~18 ($\ge 50\%$ at $\ge 9\,\mathrm{ms}$): requires $\ge 18{,}447.2\,\mathrm{u}$ vs.\ $39.96\,\mathrm{u}$ & \texttt{[Model input / derived bound]} + \texttt{[Calculated]}; mass-gap, history-blind winding \texttt{[Assumed]} \\
+Uniform delay window (Thm.~\ref{thm:window}) & Demodulated amplitude $\le 6/(\delta\omega T) \approx 0.00597 \le 1/160$ at $10\,\mathrm{ms}$ & Unperformed protocol; coherent comparator gives $q$ & Proved + \texttt{[Calculated]} \\
+$^{40}\mathrm{Ca}^+$ path separation (Sec.~\ref{sec:schug}) & Total depletion vs.\ post-selected photon recombination & Schug Fig.~10: $3.84$ pp ($[3.05,4.62]$) vs.\ $0.16$ pp ($[0.00,0.81]$) & \texttt{[Model input / derived bound]} + \texttt{[Calculated]} \\
+\bottomrule
+\end{tabular}
+% end:summary
+\end{table}
+
+We state the scientific verdict at the outset. \textbf{No observation analyzed in this paper distinguishes Exchange Physics as a whole from ordinary quantum mechanics.} What the measurements do is rule out or place quantitative pressure on specific microscopic identifications:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item The strongest negative verdict is the optical calcium test: under stationary levels, scalar updates per exclusive contact label, zero exterior phase contribution in the chosen reference frame, a history-blind balanced Ramsey analyzer, and full resolution of the optical carrier in the ensemble step-overlap principal angles $\Arg z_j$, an ion of mass $\approx 40\,\mathrm{u}$ can supply less than $1/400$ of the optical phase turns required at $9\,\mathrm{ms}$ while retaining $50\%$ contrast. Generating all turns through those internal overlap angles would require an effective carrier mass $\ge 18{,}447.2\,\mathrm{u}$.
+\item The superconducting dual-rail cavity result ($79.22\%$ vs.\ $75.08\%$ ceiling) challenges the conjunction of four concrete assumptions that together supply the per-trial expectation ceiling and tail bound: a small-background fixed-group mode encoding ($x\le \epsilon/2$, $\epsilon\le 10^{-3}$), common qualifying preparation across settings (or a bounded departure via Proposition~\ref{prop:pulse-mix}), microscopic phase covariance of the second beam-splitter pulse, and mutual independence of all $10{,}000$ shot scores within each two-setting comparison. Relaxing the small-background premise changes the bound in two distinct steps: beyond the relaxed-floor crossing $B_{\mathrm{cross}}\approx 0.597$ quanta, the pricing-certificate family of Theorem~\ref{thm:cavity} loses the ability to exclude the $79.22\%$ point estimate (though values just above the crossing, such as $B=0.6$ at $\epsilon=10^{-3}$, still admit a Theorem~\ref{thm:cavity} ceiling near $79.5\%$, far below unity), while at genuinely large background ($B=498.5$ quanta at $\epsilon=10^{-3}$) Proposition~\ref{prop:counterexample} gives an explicit three-row existence construction achieving $99.6\%$ visibility with permanent contact records.
+\item The boost-invariance theorem establishes the energy dependence $\exp\{i\kappa(T-R)\Delta E_{\mathrm{clock}}\}$ cleanly from a single deflecting collision, while leaving the physical identification of the clock's degrees of freedom, the scale $\kappa$, and the origin of elapsed relative displacement $T-R$ as open physical laws.
+\end{enumerate}
+
+\section{Finite Exchange Apparatus and Contact Dynamics}
+\label{sec:apparatus}
+
+We work in units where the speed of light is $c=1$ throughout the mathematical derivations and restore SI constants explicitly in physical comparisons. Following standard two-component spinor kinematics for null four-vectors~\cite{PenroseRindler1984} and the operational theory of quantum instruments~\cite{DaviesLewis1970,NielsenChuang2010}, we formalize the finite apparatus as follows.
+
+\begin{definition}[Finite Exchange Apparatus]
+Let $V$, $N$, and $I$ be finite sets indexing rows (constituents), contact kinds, and orthogonal configurations, respectively, with $|V|\ge 2$ and $|N|\ge 1$. A \emph{finite exchange apparatus} consists of:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item A configuration assignment $i\mapsto H_i \in \mathbb{C}^{|V|\times 2}$, whose $v$-th row is $u_{iv}\in\mathbb{C}^2$. The two-by-two Hermitian \emph{four-momentum credit matrix} of row $v$ is $Q(u_{iv}) = u_{iv}^\dagger u_{iv}$ (treating $u_{iv}$ as a $1\times 2$ row vector), with energy $E(u_{iv})=\frac{1}{2}\Tr Q(u_{iv})=\frac{1}{2}\|u_{iv}\|^2 \ge 0$. For any subset $S\subseteq V$, let $Q_S(i)=\sum_{v\in S} Q(u_{iv})$, $E_S(i)=\frac{1}{2}\Tr Q_S(i)$, and total credit $Q(i)=H_i^\dagger H_i = Q_V(i)$, required to satisfy $\det Q(i)>0$ (strictly positive total invariant mass squared $M^2(i)=\det Q(i)$). Distinct indices $i\neq j$ in $I$ may share the same matrix $H_i=H_j$.
+\item The complete set of \emph{contact labels} $\mathcal{K} = \{(v_1,v_2,n) : v_1,v_2\in V,\; v_1\neq v_2,\; n\in N\}$. Write $B_{k,i}\in\mathbb{C}^{2\times 2}$ for the two-row matrix with rows $u_{i,v_1}, u_{i,v_2}$ in order, and let $f_n:[0,\infty)\to[0,1]$ be kind weights satisfying $\sum_{n\in N} f_n(a)=1$ for every $a\ge 0$. In configuration $i$, the contact probability per opportunity is
+\begin{equation}
+  p_k(i) = \frac{|\det B_{k,i}|^2\, f_n(|\det B_{k,i}|^2)}{2\det Q(i)}.
+  \label{eq:contact-prob}
+\end{equation}
+\item For each contact label $k\in\mathcal{K}$, a unitary matrix $U_k\in \mathrm{U}(I)$ obeying the \emph{two-row support rule}: whenever $U_k(j,i)\neq 0$, all spectator rows $v\notin\{v_1,v_2\}$ are unchanged ($u_{j,v}=u_{i,v}$), and there exists $L\in \mathrm{U}(2)$ (which may depend on $(k,j,i)$) such that $B_{k,j}=L B_{k,i}$.
+\end{enumerate}
+The resolved Kraus operator for contact $k\in\mathcal{K}$ acting on state vectors $\psi\in\mathbb{C}^I$ has entries
+\begin{equation}
+  K_k(j,i) = U_k(j,i)\sqrt{p_k(i)}.
+  \label{eq:kraus}
+\end{equation}
+An edge $(j,i)$ of label $k$ is called \emph{active} if $K_k(j,i)\neq 0$, equivalently $p_k(i)>0$ and $U_k(j,i)\neq 0$.
+\end{definition}
+
+By the Cauchy--Binet identity applied to $Q(i)=H_i^\dagger H_i$, summing $|\det B_{(v_1,v_2),i}|^2$ over all unordered pairs $\{v_1,v_2\}\subset V$ yields $\det Q(i)$. Because $\mathcal{K}$ contains both ordered pairs $(v_1,v_2)$ and $(v_2,v_1)$ for every distinct pair and every kind $n\in N$, summing~\eqref{eq:contact-prob} over all $k\in\mathcal{K}$ multiplies by $2$ and sums $\sum_n f_n = 1$, giving $\sum_{k\in\mathcal{K}} p_k(i)=1$. Because $U_k^\dagger U_k = I$, the operators satisfy exact trace preservation $\sum_{k\in\mathcal{K}} K_k^\dagger K_k = I$. Along every edge with $U_k(j,i)\neq 0$, the identity $B_{k,j}^\dagger B_{k,j}=B_{k,i}^\dagger L^\dagger L B_{k,i}=B_{k,i}^\dagger B_{k,i}$ preserves the total four-momentum $Q(j)=Q(i)$ and the squared area $|\det B_{k,j}|^2 = |\det L|^2 |\det B_{k,i}|^2 = |\det B_{k,i}|^2$, hence $p_k(j)=p_k(i)$. Within a fixed label $k$, amplitudes add coherently; distinct labels $k\neq k'$ add as exclusive classical alternatives even when unread.
+
+Before examining clocks, we note a direct kinematic consequence of the two-row support rule that already restricts how energy can enter a fixed group of rows.
+
+\begin{proposition}[Spacelike Single-Contact Transfer and Causal-Line Excursion]
+\label{prop:spacelike}
+Let $S\subseteq V$ be a fixed subset of rows and let $(j,i)$ be an active edge of contact $k=(v_1,v_2,n)\in\mathcal{K}$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item If $v_1,v_2\in S$ or $v_1,v_2\notin S$, then $\Delta Q_S := Q_S(j)-Q_S(i)=0$.
+\item If $v_1\in S$ and $v_2\notin S$, and $L\in\mathrm{U}(2)$ has first row $l=(\alpha,\beta)$, then
+\begin{equation}
+  \det(\Delta Q_S) = -|\beta|^2 |\det B_{k,i}|^2 \le 0,
+  \label{eq:spacelike-det}
+\end{equation}
+with strict inequality whenever $\Delta Q_S\neq 0$. The same determinant holds if $v_1\notin S$ and $v_2\in S$. Consequently, no single positive contact can transfer a null (free photon) or timelike four-momentum increment to a fixed row group $S$, and no initially zero row can become nonzero (nor vice versa) along any active edge.
+\item Let $\mathcal{A}$ be the subspace of configurations with a fixed group credit $Q_S = P$, let $\mathcal{B}$ be configurations with $Q_S \neq P$ separated from $P$ by null or timelike increments ($\det(Q_S-P)\ge 0$), and let $\mathcal{C}$ be all remaining configurations. With orthogonal projectors $\Pi_{\mathcal{A}},\Pi_{\mathcal{B}},\Pi_{\mathcal{C}}$, any $n$-step unmeasured evolution satisfies
+\begin{equation}
+  p_{\mathcal{B}}(n) - p_{\mathcal{B}}(0) \le \sum_{r=0}^{n-1} p_{\mathcal{C}}(r),
+  \label{eq:excursion}
+\end{equation}
+where $p_{\mathcal{X}}(r)$ is the total probability in subspace $\mathcal{X}$ after $r$ steps.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~1 follows immediately from $B_{k,j}^\dagger B_{k,j}=B_{k,i}^\dagger B_{k,i}$ when both rows lie in $S$, and from spectator invariance when both lie outside $S$. For Part~2, when $v_1\in S$ and $v_2\notin S$, only row $v_1$ changes inside $S$, from $(1,0)B$ to $l B$ (writing $B=B_{k,i}$). Hence
+\[\Delta Q_S = B^\dagger \bigl(l^\dagger l - \operatorname{diag}(1,0)\bigr) B.\]
+Because $|\alpha|^2+|\beta|^2=1$, the inner $2\times 2$ matrix is
+\[l^\dagger l - \operatorname{diag}(1,0) = \begin{pmatrix} -|\beta|^2 & \bar\alpha\beta \\ \alpha\bar\beta & |\beta|^2 \end{pmatrix},\]
+whose determinant is $-|\beta|^4 - |\alpha|^2|\beta|^2 = -|\beta|^2(|\alpha|^2+|\beta|^2) = -|\beta|^2$. Taking determinants yields $\det(\Delta Q_S) = -|\beta|^2|\det B|^2$. Since the edge is active, $p_k(i)>0$ implies $\det B\neq 0$. If $\beta=0$, then $|\alpha|=1$ and $\Delta Q_S=0$; if $\beta\neq 0$, then $\det(\Delta Q_S)<0$, which is strictly spacelike. Selecting instead the complementary member of the same conserved pair ($v_1\notin S, v_2\in S$) negates $\Delta Q_S$ by pair conservation $B_{k,j}^\dagger B_{k,j}=B_{k,i}^\dagger B_{k,i}$, leaving the $2\times 2$ determinant invariant. Moreover, if either row of $B$ is zero then $\det B=0$, so $p_k(i)=0$ and the edge cannot be active; since $B_{k,j}=L B_{k,i}$ preserves invertibility, a nonzero row cannot be emptied either.
+
+For Part~3, Part~2 shows $\Pi_{\mathcal{B}} K_k \Pi_{\mathcal{A}} = 0$ for every contact $k\in\mathcal{K}$. Thus for any pure state $\psi$ at step $r$,
+\[\sum_k \|\Pi_{\mathcal{B}} K_k \psi\|^2 = \sum_k \|\Pi_{\mathcal{B}} K_k (\Pi_{\mathcal{B}}+\Pi_{\mathcal{C}})\psi\|^2 \le \sum_k \|K_k(\Pi_{\mathcal{B}}+\Pi_{\mathcal{C}})\psi\|^2 = \|\Pi_{\mathcal{B}}\psi\|^2 + \|\Pi_{\mathcal{C}}\psi\|^2,\]
+using $\sum_k K_k^\dagger K_k = I$ and orthogonality of $\Pi_{\mathcal{B}},\Pi_{\mathcal{C}}$. Averaging over the classical history distribution at step $r$ gives $p_{\mathcal{B}}(r+1) - p_{\mathcal{B}}(r) \le p_{\mathcal{C}}(r)$, and telescoping over $r=0,\dots,n-1$ yields~\eqref{eq:excursion}.
+\end{proof}
+
+\section{Phase Law from One Deflecting Collision and Boost Covariance}
+\label{sec:boost}
+
+We now determine which energy-dependent phase functions can represent time-origin translations in a finite exchange apparatus. Consider the right-multiplication Lorentz frame action~\cite{PenroseRindler1984}: for any matrix $g\in\mathrm{SL}(2,\mathbb{C})$ ($\det g = 1$), define the transformed apparatus $\mathcal{W}^{(g)}$ by replacing every configuration matrix $H_i$ with $H_i^{(g)} := H_i g$, keeping the same kind weights $f_n$ and the same unitary turn tables $U_k$. Since $(H_i g)^\dagger(H_i g)=g^\dagger Q(i) g$ has determinant $|\det g|^2 \det Q(i)=\det Q(i)$, and $\det(B_{k,i}g)=\det(B_{k,i})\det g=\det B_{k,i}$, every contact probability $p_k(i)$ and every left-unitary relation $B_{k,j}g = L(B_{k,i}g)$ is preserved identically. Thus $\mathcal{W}^{(g)}$ is a valid finite exchange apparatus with the exact same Kraus operators $K_k$.
+
+\begin{theorem}[Boost-Covariant Linear Phase Selection]
+\label{thm:boost}
+Let $\mathcal{W}$ be a finite exchange apparatus, let $k=(v_1,v_2,n)\in\mathcal{K}$ be a contact label, and let $\chi:\mathbb{R}\times [0,\infty)\to\mathbb{T}$ (written $\chi_t(E)$ with $|\chi_t(E)|=1$) define the diagonal configuration phase matrix $D^{(g)}(t) = \operatorname{diag}_i \prod_{v\in V} \chi_t\bigl(E(u_{iv} g)\bigr)$ in frame $g\in\mathrm{SL}(2,\mathbb{C})$. Assume:
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.4em,itemsep=2pt]
+\item \emph{Regularity and time composition:} For every $t\in\mathbb{R}$, $E\mapsto\chi_t(E)$ is continuous on $[0,\infty)$ with $\chi_t(0)=1$; for every $E\ge 0$ and $s,t\in\mathbb{R}$, $\chi_0(E)=1$ and $\chi_{s+t}(E)=\chi_s(E)\chi_t(E)$. (Continuity in $t$ is not assumed.)
+\item \emph{All-frame resolved-map covariance:} For every $g\in\mathrm{SL}(2,\mathbb{C})$, every $t\in\mathbb{R}$, and every input matrix $\rho\in\mathbb{C}^{|I|\times|I|}$,
+\begin{equation}
+  K_k\, D^{(g)}(t)\, \rho\, D^{(g)}(t)^\dagger K_k^\dagger = D^{(g)}(t)\, K_k\, \rho\, K_k^\dagger D^{(g)}(t)^\dagger.
+  \label{eq:covariance}
+\end{equation}
+\item \emph{One deflecting active edge:} There exists at least one active edge $(j_0,i_0)$ of contact $k$ whose row unitary $L\in\mathrm{U}(2)$ has first row $(\alpha,\beta)$ satisfying $\alpha\beta\neq 0$ (equivalently, $\det[u_{j_0,v_1}; u_{i_0,v_r}]\neq 0$ for both $r=1,2$).
+\item \emph{Reference calibration:} There exists $\kappa\in\mathbb{R}$ such that $\chi_t(1) = e^{i\kappa t}$ for all $t\in\mathbb{R}$.
+\end{enumerate}
+Then for all $t\in\mathbb{R}$ and all $E\ge 0$,
+\begin{equation}
+  \chi_t(E) = \exp(i\kappa t E).
+  \label{eq:linear-phase}
+\end{equation}
+Consequently, for any two configurations $H,G\in\mathbb{C}^{|M|\times 2}$ of equal total four-momentum ($H^\dagger H = G^\dagger G$) and any subset $S\subseteq M$ shifted by $T\in\mathbb{R}$ while its complement $S^c$ is shifted by $R\in\mathbb{R}$, the relative phase between $H$ and $G$ is
+\begin{equation}
+  \frac{\prod_{v\in S}\chi_T(E(H_v))\prod_{v\notin S}\chi_R(E(H_v))}{\prod_{v\in S}\chi_T(E(G_v))\prod_{v\notin S}\chi_R(E(G_v))}
+  = \exp\bigl\{i\kappa (T-R)\bigl[E_S(H)-E_S(G)\bigr]\bigr\}.
+  \label{eq:relative-clock}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We proceed in five elementary steps.
+
+\emph{Step 1 (Active-edge invariance via finite cycles).}
+Fix $g\in\mathrm{SL}(2,\mathbb{C})$ and write $D_i(t) = D^{(g)}_{ii}(t)$. Evaluating the $(j,j')$ matrix entry of~\eqref{eq:covariance} on the matrix unit $\rho = |i\rangle\langle i'|$ gives
+\[K_k(j,i)\,\overline{K_k(j',i')}\, D_i(t)\overline{D_{i'}(t)} = D_j(t)\overline{D_{j'}(t)}\, K_k(j,i)\,\overline{K_k(j',i')}.\]
+Whenever $(j,i)$ and $(j',i')$ are both active edges of $k$, dividing by the nonzero product $K_k(j,i)\overline{K_k(j',i')}$ yields $D_j(t)/D_i(t) = D_{j'}(t)/D_{i'}(t) =: u(t)$, a scalar independent of the active edge. By (H1), $u(s+t)=u(s)u(t)$ for all $s,t\in\mathbb{R}$. Because $U_k$ is unitary and preserves $p_k$ along nonzero entries, every active column $i$ ($p_k(i)>0$) has at least one active successor $j$ with $p_k(j)=p_k(i)>0$. Starting from $i_0$ and iteratively picking an active successor inside the finite set $I$ must repeat an index, producing a directed cycle $i_1\to i_2\to\dots\to i_m\to i_1$ of length $m\ge 1$. Multiplying $D_{i_{r+1}}(t)/D_{i_r}(t) = u(t)$ around the cycle cancels all $D_{i_r}(t)$ and yields $u(t)^m = 1$ for every $t\in\mathbb{R}$. Applying this at $t/m$ and using time composition gives
+\[u(t) = u(t/m)^m = 1.\]
+Hence $D_j(t)=D_i(t)$ on every active edge $(j,i)$, without assuming continuity in $t$. Cancelling all unchanged spectator rows $v\notin\{v_1,v_2\}$ along the deflecting edge $(j_0,i_0)$ gives
+\begin{equation}
+  \chi_t(a)\,\chi_t(b) = \chi_t(c)\,\chi_t(a+b-c),
+  \label{eq:pair-eq}
+\end{equation}
+where $(a,b)$ and $(c,a+b-c)$ are the incoming and outgoing energies of the contacting pair in frame $g$ (their sums match because $B_{k,j_0}^{(g)} = L B_{k,i_0}^{(g)}$ with $L\in\mathrm{U}(2)$).
+
+\emph{Step 2 ($\mathrm{SL}(2,\mathbb{C})$ quadrature boost above the hyperbola).}
+Let $B=B_{k,i_0}$. Since $(j_0,i_0)$ is active, $D:=\det B\neq 0$; set $d := |D|^2/4 > 0$. Take any $0 < a < b$ satisfying $ab \ge d$. Set $r := \sqrt{2a} > 0$ and $w := D/r$. Then $|w|^2 = |D|^2/(2a) \le 2b$, so $z := 2b - |w|^2 \ge 0$. Because $\alpha\beta\neq 0$, define
+\[y := \frac{\alpha}{\beta}\cdot i\sqrt{\frac{|\beta|^2 z}{|\alpha|^2}}, \qquad F := \begin{pmatrix} r & 0 \\ y & w \end{pmatrix}, \qquad g := B^{-1} F.\]
+Direct calculation shows $\det F = r w = D$, so $\det g = 1$, and $|y|^2 = z$. Hence $E(F_0) = r^2/2 = a$ and $E(F_1) = (|y|^2 + |w|^2)/2 = b$. Moreover, in the first outgoing row $(LF)_0 = (\alpha r + \beta y,\; \beta w)$, the choice of $y$ gives $\alpha r + \beta y = \alpha\bigl(r + i\sqrt{|\beta|^2 z / |\alpha|^2}\bigr)$, so the cross term vanishes in quadrature:
+\[|\alpha r + \beta y|^2 = |\alpha|^2 r^2 + |\beta|^2 z.\]
+Adding $|\beta w|^2 = |\beta|^2(2b - z)$ and dividing by $2$ gives the exact first outgoing energy
+\begin{equation}
+  c = E\bigl((LF)_0\bigr) = |\alpha|^2 a + |\beta|^2 b.
+  \label{eq:quad-energy}
+\end{equation}
+Because $|\alpha|^2+|\beta|^2=1$ with $\alpha\beta\neq 0$, we have $a < c < b$. By Step~1 in frame $g$, equation~\eqref{eq:pair-eq} holds for this $c$ at every $t\in\mathbb{R}$.
+
+\emph{Step 3 (Contraction above threshold).}
+Fix $t\in\mathbb{R}$ and midpoint $m>0$. For $0\le r < m$ with $m^2-r^2\ge d$, define $J(r) := \chi_t(m-r)\chi_t(m+r)$. By (H1), $J$ is continuous on $[0,r]$. Let $r_* := \min\{x\in[0,r] : J(x)=J(r)\}$, which exists by compactness. Suppose $r_* > 0$. Then $0 < m-r_* < m+r_*$ and $(m-r_*)(m+r_*) = m^2-r_*^2 \ge m^2-r^2 \ge d$. Applying Step~2 yields $c = |\alpha|^2(m-r_*) + |\beta|^2(m+r_*) = m + (|\beta|^2-|\alpha|^2)r_*$, so the outgoing split radius is
+\[r' := |c - m| = \bigl||\alpha|^2 - |\beta|^2\bigr|\, r_* < r_*.\]
+Since $J(r')=J(r_*)=J(r)$ by~\eqref{eq:pair-eq}, this contradicts the minimality of $r_*$. Therefore $r_*=0$, giving
+\begin{equation}
+  \chi_t(a)\,\chi_t(b) = \chi_t\!\left(\frac{a+b}{2}\right)^2 \qquad \forall\, a,b>0 \text{ with } ab\ge d.
+  \label{eq:above-mid}
+\end{equation}
+
+\emph{Step 4 (Eliminating the threshold without a physical reservoir).}
+Let $0 < a < b$ be arbitrary (possibly with $ab < d$). Set $m=(a+b)/2$, $s=(b-a)/2>0$, and choose $h := \max(d/a, 1) > 0$. Then $a(h+s) > ah \ge d$, $mh > ah \ge d$, $bh > ah \ge d$, and $m(h+s) > mh \ge d$. Since $a+(h+s)=m+h$ and $b+h=m+(h+s)$, applying~\eqref{eq:above-mid} twice to each equal-sum pair gives
+\[\chi_t(a)\,\chi_t(h+s) = \chi_t(m)\,\chi_t(h), \qquad \chi_t(b)\,\chi_t(h) = \chi_t(m)\,\chi_t(h+s).\]
+Multiplying these two equations and cancelling the nonzero unit-modulus factor $\chi_t(h)\chi_t(h+s)$ yields $\chi_t(a)\chi_t(b) = \chi_t(m)^2$ for \emph{all} $a,b>0$, and by symmetry for $a=b$ as well. Fixing any $x,y\ge 0$ and letting $\delta\downarrow 0$ in $\chi_t(\delta)\chi_t(x+y+\delta) = \chi_t((x+y)/2 + \delta)^2$, continuity and $\chi_t(0)=1$ yield $\chi_t(x+y) = \chi_t((x+y)/2)^2 = \chi_t(x)\chi_t(y)$ for all $x,y\ge 0$.
+
+\emph{Step 5 (Rational transfer and relative clock phase).}
+By induction from energy additivity, $\chi_t(n E) = \chi_t(E)^n$ for every integer $n\ge 0$, while time composition gives $\chi_{nt}(E) = \chi_t(E)^n$. Hence for any nonnegative rational $p/q$ ($p\ge 0, q\ge 1$),
+\[\chi_t(p/q) = \chi_{t/q}(p/q)^q = \chi_{t/q}(p) = \chi_{t/q}(1)^p = e^{i\kappa (t/q) p} = e^{i\kappa t(p/q)},\]
+using (H4). Continuity in $E\ge 0$ extends~\eqref{eq:linear-phase} to all $E\ge 0$. Finally, for $H,G$ with $H^\dagger H = G^\dagger G$, we have $E_S(H)+E_{S^c}(H) = E_S(G)+E_{S^c}(G)$, so $E_{S^c}(H)-E_{S^c}(G) = -(E_S(H)-E_S(G))$, and multiplying the row phases yields~\eqref{eq:relative-clock}.
+\end{proof}
+
+\begin{proposition}[Existence Witness and Swap-Only Quadratic Countermodel]
+\label{prop:swap-counter}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Existence:} For every $\kappa\in\mathbb{R}$, take the two-row ($|V|=2$), two-configuration ($|I|=2$), single-kind ($|N|=1$, $f_0\equiv 1$) apparatus with $H_0 = \operatorname{diag}(\sqrt{2}, 2)$ (incoming energies $a=1, b=2$, $|\det H_0|^2=8$), $H_1 = L_{45} H_0$ for the $45^\circ$ rotation $L_{45} = \tfrac{1}{\sqrt{2}}\bigl(\begin{smallmatrix}1 & 1 \\ -1 & 1\end{smallmatrix}\bigr)$, and swap turns $U_{(0,1,0)} = U_{(1,0,0)} = \bigl(\begin{smallmatrix}0 & 1 \\ 1 & 0\end{smallmatrix}\bigr)$. It satisfies \textup{(H1)--(H4)} for $\chi_t(E)=e^{i\kappa t E}$.
+\item \emph{Necessity of deflection:} Consider any finite apparatus with $|V|\ge 2$ whose every active contact acts on rows solely by permutations (exchanging whole rows $u_{i,v_1}\leftrightarrow u_{i,v_2}$, possibly with individual phases). Then for every $\kappa\in\mathbb{R}$, the curved phase law $\chi_t^{\mathrm{quad}}(E) := \exp(i\kappa t E^2)$ satisfies \textup{(H1)}, \textup{(H2)} across all $g\in\mathrm{SL}(2,\mathbb{C})$, and \textup{(H4)} at $E=1$, yet disagrees with $\exp(i\kappa t E)$ at $E=2$ whenever $\kappa t \notin \pi\mathbb{Z}$ (their ratio is $e^{2i\kappa t}$): for instance, at $\kappa=\pi/2$ and $t=1$, $\chi_1^{\mathrm{quad}}(2)=+1$ whereas $e^{i(\pi/2)(2)}=-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In Part~1, $\det H_0 = 2\sqrt{2}\neq 0$, $L_{45}\in\mathrm{U}(2)$ has $\alpha=\beta=1/\sqrt{2}\neq 0$, both ordered labels $(0,1,0),(1,0,0)\in\mathcal{K}$ have probability $1/2$ and obey the two-row support rule (for label $(1,0,0)$, swapping row order conjugates $L_{45}$ to $L_{45}^T\in\mathrm{U}(2)$), and $D^{(g)}_0(t)=D^{(g)}_1(t)$ for $\chi_t(E)=e^{i\kappa t E}$ because $E(u_{1,0}g)+E(u_{1,1}g)=E(u_{0,0}g)+E(u_{0,1}g)$ in every frame $g\in\mathrm{SL}(2,\mathbb{C})$. In Part~2, permuting rows preserves the multiset of row energies $\{E(u_{iv}g) : v\in V\}$ in every frame $g$, so $\prod_{v\in V}\chi_t(E(u_{iv}g))$ is invariant across every active edge for \emph{any} function $\chi_t(E)$, including $\chi_t^{\mathrm{quad}}(E)=\exp(i\kappa t E^2)$. At $E=1$, $E^2=E=1$ matches (H4); at $E=2$, $\chi_t^{\mathrm{quad}}(2)/e^{i\kappa t\cdot 2} = e^{2i\kappa t} \neq 1$ whenever $\kappa t \notin \pi\mathbb{Z}$, and $\kappa=\pi/2, t=1$ gives $e^{i 2\pi}=+1 \neq -1 = e^{i\pi}$.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:boost}]
+Three premises carry substantial physical weight: (i) the lift from one apparatus to its full $\mathrm{SL}(2,\mathbb{C})$ orbit (for instance, at $B=I$ in a single frame, incoming and outgoing energies are all $1/2$, imposing no constraint on $\chi_t$ at all); (ii) resolved covariance on off-diagonal input matrices $\rho$, which goes strictly beyond label probabilities; and (iii) complete time calibration $\chi_t(1)=e^{i\kappa t}$ for all real $t$, rather than at one isolated instant. Theorem~\ref{thm:boost} fixes only the functional energy dependence of a specified relative shift $T-R$; it does not generate elapsed time from a collision count, predict a physical spectrum, or fix the value of $\kappa$.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.51\textwidth}
+\centering
+{\small\bfseries (a) Boost contraction and threshold lift}\\[4pt]
+\begin{tikzpicture}[scale=0.88, font=\small]
+  \draw[->,thick] (0,0) -- (6.0,0) node[right] {$a$};
+  \draw[->,thick] (0,0) -- (0,5.2) node[above] {$b$};
+  \fill[sea!10] plot[domain=0.45:5.5,samples=60] (\x, {min(4.9, 2.0/(1.2*\x))}) -- (5.5,4.9) -- (0.45,4.9) -- cycle;
+  \draw[sea,thick] plot[domain=0.35:5.5,samples=80] (\x, {min(4.9, 2.0/(1.2*\x))});
+  \node[sea,anchor=west] at (2.8,0.85) {\scriptsize $ab = |\det B|^2/4$};
+  \draw[slate,dashed] (0,0) -- (5.3, {5.3/1.2}) node[above left] {\scriptsize $a=b$};
+% plot:boost_fig
+  \coordinate (P0) at (1.0, {3.0/1.2});
+  \coordinate (P1) at (1.4, {2.6/1.2});
+  \coordinate (Pm) at (2.0, {2.0/1.2});
+  \draw[wine,thick,-{Stealth[length=5pt]}] (P0) -- (P1);
+  \draw[wine,thick,dotted,-{Stealth[length=5pt]}] (P1) -- (Pm);
+  \fill[wine] (P0) circle (2.2pt) node[above right,xshift=1pt,yshift=2pt] {\scriptsize $(1,3)$};
+  \fill[wine] (P1) circle (2.2pt) node[above right] {\scriptsize $(1.4,2.6)$};
+  \fill[ink] (Pm) circle (2.0pt) node[below right] {\scriptsize $(2,2)$};
+  \coordinate (Q0) at (0.4, {1.2/1.2});
+  \fill[moss] (Q0) circle (2.2pt) node[below right,yshift=-1pt] {\scriptsize $(0.4,1.2)$};
+  \coordinate (Qh1) at (0.4, {5.4/1.2});
+  \coordinate (Qh2) at (0.8, {5.0/1.2});
+  \coordinate (Qh3) at (1.2, {5.0/1.2});
+  \coordinate (Qh4) at (0.8, {5.4/1.2});
+% end:boost_fig
+  \draw[moss,densely dashed] (Q0) -- (Qh1);
+  \draw[moss,thick] (Qh1) -- (Qh2) -- (Qh3) -- (Qh4) -- cycle;
+  \fill[moss] (Qh1) circle (1.8pt) (Qh2) circle (1.8pt) (Qh3) circle (1.8pt) (Qh4) circle (1.8pt);
+  \node[moss,anchor=west] at (1.35, 4.35) {\scriptsize 4-pair midpoint lift ($h=5$)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+{\small\bfseries (b) Calibration ($E=1$) vs.\ $E=2$}\\[4pt]
+\begin{tikzpicture}[scale=0.88, font=\small]
+  \draw[hair] (-2.0,0) -- (2.0,0);
+  \draw[hair] (0,-2.0) -- (0,2.0);
+  \draw[thick,slate] (0,0) circle (1.45);
+  \node[right,font=\scriptsize] at (2.0,0) {$\RePart\chi$};
+  \node[above,font=\scriptsize] at (0,2.0) {$\ImPart\chi$};
+% plot:boost_circle
+  \fill[slate] (1.45,0) circle (2.2pt);
+  \node[below right,font=\scriptsize] at (1.45,-0.08) {$E=0$ ($+1$)};
+  \fill[moss] (0,1.45) circle (3.0pt);
+  \node[above right,font=\scriptsize,moss] at (0.08,1.48) {$E=1$: both $+i$};
+  \fill[sea] (-1.45,0) circle (3.0pt);
+  \node[above left,font=\scriptsize,sea] at (-1.30,0.16) {$e^{i\kappa t E}$ ($-1$)};
+  \draw[wine,thick] (1.45,0) circle (4.5pt);
+  \node[above right,font=\scriptsize,wine] at (1.40,0.45) {$e^{i\kappa t E^2}$ ($+1$)};
+% end:boost_circle
+  \draw[sea,thick,-{Stealth[length=5pt]}] (0,1.45) arc[start angle=90,end angle=175,radius=1.45];
+  \draw[wine,thick,dashed,-{Stealth[length=5pt]}] (0,1.18) arc[start angle=90,end angle=355,radius=1.18];
+  \node[below,align=center,font=\scriptsize] at (0,-2.15) {At $\kappa=\pi/2, t=1$: swaps allow both;\\one deflection excludes $e^{i\kappa t E^2}$};
+\end{tikzpicture}
+\end{minipage}
+\caption{Geometric mechanism of Theorem~\ref{thm:boost} and Proposition~\ref{prop:swap-counter}. (a) For a deflecting collision with $|\det B|^2/4=2$ and $|\alpha|^2=0.8, |\beta|^2=0.2$, $\mathrm{SL}(2,\mathbb{C})$ quadrature boosts contract every split $(a,b)$ in the shaded region $ab\ge 2$ toward the diagonal $a=b$ (here $(1,3)\to(1.4,2.6)$ with contraction factor $0.6$). Below the hyperbola, the four-pair midpoint lift (green) eliminates the threshold without adding physical energy. (b) Without deflection, row swaps respect both $e^{i\kappa t E}$ and $e^{i\kappa t E^2}$ at the same $E=1$ calibration while diverging maximally at $E=2$.}
+\label{fig:boost}
+\end{figure}
+
+\section{First-Access Contrast Ceiling and Dual-Rail Microwave Cavity Test}
+\label{sec:cavity}
+
+We now turn from phase selection to interferometric visibility when contact labels act as permanent exclusive histories, extending the standard visibility--distinguishability tradeoff~\cite{Englert1996} to adaptive multi-step contact readout. Consider a dual-rail clock stored across two microwave cavities: on branch $a$, rail $S$ is in its low state and rail $T$ is in its high state; on branch $b$, the occupations are reversed. In standard quantum mechanics, a balanced recombiner yields signed population difference $\cos(\delta+\phi)$ when all residual path markers return to the same state, and $0$ when an inaccessible marker distinguishes the two rails orthogonally. We ask how much contrast survives in a finite exchange apparatus when first contact with either rail produces an exclusive label.
+
+\subsection{First-Access Adaptive Contrast Bound}
+
+Work in the total rest frame where every occupied configuration satisfies $Q(i)=I$ (so total energy is $E_V(i)=\frac{1}{2}\Tr I = 1$ and $\det Q(i)=1$). For a subset of rows $S\subseteq V$, a contact label $k=(v_1,v_2,n)\in\mathcal{K}$ is called \emph{outside} $S$ if $v_1\notin S$ and $v_2\notin S$; otherwise it \emph{touches} $S$. Let $p_{\mathrm{hit}}(S\mid i) = \sum_{k\text{ touches }S} p_k(i)$ be the total probability of touching $S$ on one step from configuration $i$.
+
+\begin{lemma}[Group Hit-Rate Bounds and Conditional Preservation]
+\label{lem:hit-rate}
+Let $S\subseteq V$ and suppose a state $\psi\in\mathbb{C}^I$ is supported exclusively on configurations $i$ with $Q(i)=I$ and sharp group energy $E_S(i)=e$ (we say $\psi$ lies in the \emph{sharp sector} $(S,e)$). Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item For every configuration $i$ in the support of $\psi$,
+\begin{equation}
+  p_{\mathrm{hit}}(S\mid i) = 1 - \det(I - Q_S(i)) = 2e - \det Q_S(i), \qquad 2e - e^2 \le p_{\mathrm{hit}}(S\mid i) \le 2e.
+  \label{eq:hit-bounds}
+\end{equation}
+\item The unnormalized hit weight $H_S(\psi) := \sum_{k\text{ touches }S} \|K_k \psi\|^2$ satisfies
+\begin{equation}
+  (2e - e^2)\|\psi\|^2 \le H_S(\psi) \le 2e\|\psi\|^2.
+  \label{eq:hit-state}
+\end{equation}
+\item For every contact label $k$ outside $S$, the post-contact vector $K_k \psi$ remains in the exact same sharp sector $(S,e)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $Q(i)=I$, the complement $S^c$ has credit $Q_{S^c}(i) = I - Q_S(i)$. By Cauchy--Binet, the total probability of all contacts wholly inside $S^c$ is $\det(Q_{S^c}(i))/\det Q(i) = \det(I - Q_S(i))$. For any $2\times 2$ matrix $M$, $\det(I-M) = 1 - \Tr M + \det M$; setting $M=Q_S(i)$ with $\Tr M = 2e$ gives $p_{\mathrm{hit}}(S\mid i) = 2e - \det Q_S(i)$. Because $Q_S(i)$ is Hermitian positive semidefinite, its eigenvalues $\lambda_1,\lambda_2\ge 0$ satisfy $\lambda_1+\lambda_2=2e$, hence $0 \le \det Q_S(i) = \lambda_1\lambda_2 \le e^2$, proving~\eqref{eq:hit-bounds}. Because $K_k^\dagger K_k = \operatorname{diag}_i p_k(i)$, summing over $k$ touching $S$ gives $H_S(\psi) = \sum_i p_{\mathrm{hit}}(S\mid i)|\psi_i|^2$, yielding~\eqref{eq:hit-state}. Finally, if $k$ is outside $S$, every active edge $(j,i)$ leaves all rows in $S$ unchanged and preserves $Q(j)=Q(i)=I$, so $K_k\psi$ stays supported on configurations with $Q(j)=I$ and $E_S(j)=e$.
+\end{proof}
+
+A \emph{finite adaptive readout tree} $\mathcal{M}$ over fixed row holdings $i\mapsto H_i$ is defined inductively: either $\mathcal{M}$ stops immediately and returns a diagonal expectation $\sum_i f_i |\psi_i|^2$ for a score $f:I\to[-1,1]$, or $\mathcal{M}$ applies an allowed contact step (whose unitary tables $U_k$ and kind weights $f_n$ may depend arbitrarily on the entire preceding label history, while keeping $H_i$ fixed), observes the resulting classical contact label $k\in\mathcal{K}$, and branches to a subtree $\mathcal{M}_k$. Write $\mathcal{M}(\psi)\in\mathbb{R}$ for the resulting expected score summed over all leaves of $\mathcal{M}$.
+
+\begin{theorem}[First-Access Adaptive Contrast Ceiling]
+\label{thm:cavity}
+Let $S,T\subseteq V$ be fixed row subsets, and let $a,b\in\mathbb{C}^I$ be unnormalized branch vectors such that:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item $a$ lies in sharp sector $(S, x)$ and sharp sector $(T, x'+\epsilon')$;
+\item $b$ lies in sharp sector $(S, x+\epsilon)$ and sharp sector $(T, x')$;
+\end{itemize}
+where $0\le x\le \epsilon/2$, $0<\epsilon\le 10^{-3}$, and likewise $0\le x'\le \epsilon'/2$, $0<\epsilon'\le 10^{-3}$. More generally, let $0\le d < 1$ and $c\ge d$ satisfy $2cx \le d[2(x+\epsilon)-(x+\epsilon)^2]$ and $2cx' \le d[2(x'+\epsilon')-(x'+\epsilon')^2]$. Then for every finite adaptive readout tree $\mathcal{M}$ and all unit complex phases $|z|=|z'|=1$,
+\begin{equation}
+  \frac{\bigl|\mathcal{M}(a + z b) - \mathcal{M}(a + z' b)\bigr|}{2}
+  \le \frac{1}{(1+c)(1-d)}\bigl(\|a\|^2 + \|b\|^2\bigr).
+  \label{eq:general-ceiling}
+\end{equation}
+In particular, under the small-background premises $x\le\epsilon/2$, $\epsilon\le 10^{-3}$ (and likewise for $x',\epsilon'$), the choice $c=1$, $d=167/500$ is valid and yields the unconditional half-range ceiling
+% eq:cavity_ceiling
+\begin{equation}
+  \frac{\bigl|\mathcal{M}(a + z b) - \mathcal{M}(a + z' b)\bigr|}{2}
+  \le \frac{250}{333}\bigl(\|a\|^2 + \|b\|^2\bigr) \approx 0.750751\bigl(\|a\|^2 + \|b\|^2\bigr).
+  \label{eq:cavity-ceiling}
+\end{equation}
+% end:cavity_ceiling
+The same ceiling holds for pointwise limits of convergent sequences of finite trees.
+\end{theorem}
+
+\begin{proof}
+Set $R := \sqrt{(1+c)(1-d)} > 0$. For any indicator booleans $\alpha,\beta\in\{0,1\}$ marking whether $S$ or $T$ is touched for the first time at a given step, define the nonnegative pricing weights
+\[w_a(\alpha,\beta) := 1 + c\alpha - d\beta, \qquad w_b(\alpha,\beta) := 1 + c\beta - d\alpha.\]
+We verify $w_a(\alpha,\beta)\,w_b(\alpha,\beta) \ge R^{2(\alpha+\beta)}$ in all four cases:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item $\alpha=\beta=0$: $w_a w_b = 1 = R^0$.
+\item $\alpha+\beta=1$: $w_a w_b = (1+c)(1-d) = R^2$.
+\item $\alpha=\beta=1$ (simultaneous first contact with both rails): $w_a = w_b = 1+c-d \ge (1+c)(1-d) = R^2$ because $(1+c-d) - (1+c)(1-d) = c d \ge 0$, so $w_a w_b = (1+c-d)^2 \ge R^4$.
+\end{itemize}
+Now let $i_S, i_T\in\{0,1\}$ indicate whether modes $S, T$ remain untouched at the current node, with $a,b$ still sharp on whichever modes have $i_S=1$ or $i_T=1$. We prove by structural induction on $\mathcal{M}$ that
+\begin{equation}
+  R^{i_S + i_T}\,\bigl|\mathcal{M}(a+zb) - \mathcal{M}(a+z'b)\bigr| \le 4\|a\|\|b\|.
+  \label{eq:tree-ind}
+\end{equation}
+
+\emph{Base case (terminal diagonal score $f:I\to[-1,1]$).}
+If $i_S=1$, then $a$ and $b$ have strictly different sharp energies $x < x+\epsilon$ on $S$, so their supports on $I$ are disjoint ($a_i=0$ or $b_i=0$ for every $i$). Hence $|a_i + z b_i|^2 = |a_i|^2 + |b_i|^2$ is independent of $z$, and the left side of~\eqref{eq:tree-ind} vanishes. The same holds if $i_T=1$. If $i_S=i_T=0$, then for every $i\in I$ and $|z|=|z'|=1$,
+\[\bigl||a_i + z b_i|^2 - |a_i + z' b_i|^2\bigr| = 2\bigl|\RePart\bigl(\bar a_i (z-z') b_i\bigr)\bigr| \le 4|a_i||b_i|.\]
+Multiplying by $|f_i|\le 1$, summing over $i\in I$, and applying Cauchy--Schwarz gives $|\mathcal{M}(a+zb)-\mathcal{M}(a+z'b)| \le 4\|a\|\|b\|$.
+
+\emph{Inductive step.}
+Suppose $\mathcal{M}$ takes a contact step with Kraus operators $K_k$ and branches to $\mathcal{M}_k$. If $\|a\|=0$ or $\|b\|=0$, then $\mathcal{M}(a+zb)=\mathcal{M}(a+z'b)$ directly because $|z|=|z'|=1$ acts as a global phase. Assume $\|a\|>0$ and $\|b\|>0$. For each label $k$, let $\alpha_k=1$ if $i_S=1$ and $k$ touches $S$ (else $0$), and $\beta_k=1$ if $i_T=1$ and $k$ touches $T$ (else $0$). The remaining untouched flags after $k$ are $i'_S = i_S - \alpha_k$ and $i'_T = i_T - \beta_k$. By Lemma~\ref{lem:hit-rate}(3), $K_k a$ and $K_k b$ remain sharp on every mode with $i'_S=1$ or $i'_T=1$. Applying the induction hypothesis to each $\mathcal{M}_k$ and using the triangle inequality gives
+\[R^{i_S+i_T}\bigl|\mathcal{M}(a+zb)-\mathcal{M}(a+z'b)\bigr|
+  \le 4\sum_k R^{\alpha_k+\beta_k}\,\|K_k a\|\,\|K_k b\|.\]
+By $w_a(\alpha_k,\beta_k)w_b(\alpha_k,\beta_k)\ge R^{2(\alpha_k+\beta_k)}$ and the AM--GM inequality applied to $\sqrt{w_a}\|b\|\|K_k a\|$ and $\sqrt{w_b}\|a\|\|K_k b\|$,
+\[2\|a\|\|b\|\,R^{\alpha_k+\beta_k}\|K_k a\|\|K_k b\|
+  \le w_a(\alpha_k,\beta_k)\|b\|^2\|K_k a\|^2 + w_b(\alpha_k,\beta_k)\|a\|^2\|K_k b\|^2.\]
+Summing over $k$ and using $\sum_k \|K_k a\|^2 = \|a\|^2$, $\sum_k \|K_k b\|^2 = \|b\|^2$, and the definitions of $w_a, w_b$:
+\begin{align*}
+  2\|a\|\|b\|\sum_k R^{\alpha_k+\beta_k}\|K_k a\|\|K_k b\|
+  &\le 2\|a\|^2\|b\|^2
+  + i_S\bigl(c H_S(a)\|b\|^2 - d H_S(b)\|a\|^2\bigr) \\
+  &\quad + i_T\bigl(c H_T(b)\|a\|^2 - d H_T(a)\|b\|^2\bigr).
+\end{align*}
+By Lemma~\ref{lem:hit-rate}(2) and the ratio hypothesis $2cx \le d[2(x+\epsilon)-(x+\epsilon)^2]$, we have $c H_S(a)\|b\|^2 \le 2cx\|a\|^2\|b\|^2 \le d[2(x+\epsilon)-(x+\epsilon)^2]\|a\|^2\|b\|^2 \le d H_S(b)\|a\|^2$, so the $i_S$ term is $\le 0$, and symmetrically the $i_T$ term is $\le 0$. Dividing by $2\|a\|\|b\|>0$ proves $\sum_k R^{\alpha_k+\beta_k}\|K_k a\|\|K_k b\|\le \|a\|\|b\|$, closing the induction~\eqref{eq:tree-ind}.
+
+At the root ($i_S=i_T=1$),~\eqref{eq:tree-ind} gives $R^2|\mathcal{M}(a+zb)-\mathcal{M}(a+z'b)|/2 \le 2\|a\|\|b\| \le \|a\|^2+\|b\|^2$, which is~\eqref{eq:general-ceiling}. Finally, when $0\le x\le\epsilon/2$ and $0<\epsilon\le 10^{-3}$, we have $x+\epsilon \le \frac{3}{2}\epsilon \le \frac{3}{2000}$, so
+% inline:ratio
+\[\frac{2x}{2(x+\epsilon)-(x+\epsilon)^2} \le \frac{2(\epsilon/2)}{(3\epsilon/2)(2 - 3/2000)} = \frac{4000}{11991} \approx 0.3335835 < \frac{167}{500} = 0.334.\]
+% end:ratio
+Thus $c=1, d=167/500$ satisfies the ratio condition and yields $1/((1+1)(1-167/500)) = 250/333$. Taking limits preserves the inequality.
+\end{proof}
+
+\subsection{Late-Pulse Covariance and Common-Mixture Sensitivity}
+
+In the experiment of Chou et al.~\cite{Chou2024}, the phase scan varies the phase of the \emph{second} beam-splitter pulse rather than shifting the input state directly. The following proposition states a sufficient microscopic condition under which a second-pulse scan reduces to Theorem~\ref{thm:cavity} (up to immaterial label-dependent global phases), and quantifies how much exceptional weight or per-setting error is required to exceed the ceiling.
+
+\begin{proposition}[Late-Pulse Intertwining and Common-Mixture Sensitivity]
+\label{prop:pulse-mix}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Sufficient microscopic covariance:} Write $D_i(t) := \exp(it E_S(i))$ in calibrated units. Suppose varying the second-pulse setting from $0$ to $t$ replaces each reader step unitary $U_0$ by $U_t$ with unchanged label probabilities $p_k(i)$, unchanged terminal score $f$, and the local intertwining identity
+\begin{equation}
+  D_j(t)\, U_t(k,j,i) = U_0(k,j,i)\, D_i(t)
+  \label{eq:intertwine}
+\end{equation}
+at every node of the readout tree. Then $\mathcal{M}_t(a+b) = \mathcal{M}_0\bigl(D(t)(a+b)\bigr) = \mathcal{M}_0(a + e^{it\epsilon}b)$, so the ceiling~\eqref{eq:cavity-ceiling} governs the second-pulse scan $|\mathcal{M}_t(a+b)-\mathcal{M}_s(a+b)|/2$.
+\item \emph{Common-mixture sensitivity:} Suppose that across all compared settings, the prepared state is a \emph{common} incoherent mixture whose qualifying small-background components have setting-independent masses summing to at most $1-\eta$, each obeying~\eqref{eq:cavity-ceiling}, while the remaining exceptional weight $\eta\ge 0$ and any setting-dependent signed-mean error $\delta\ge 0$ contribute at most $\eta+\delta$ to every pairwise half-difference. Then the unconditional half-range $V$ obeys
+\begin{equation}
+  V \le \frac{250}{333} + \frac{83}{333}\eta + \delta.
+  \label{eq:mixture}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For Part~1,~\eqref{eq:intertwine} gives $D(t) K_{t,k} \psi = K_{0,k} D(t)\psi$ at every step because $p_k(i)$ is diagonal and unchanged. At every leaf, $|D_i(t)\psi_i|^2 = |\psi_i|^2$ cancels the output phase. Induction from leaves to root gives $\mathcal{M}_t(a+b)=\mathcal{M}_0(D(t)(a+b))$. On sharp sectors $(S,x)$ and $(S,x+\epsilon)$, $D(t)(a+b) = e^{itx}(a+e^{it\epsilon}b)$, and the global phase $e^{itx}$ drops out of every norm.
+
+For Part~2, let $a_r, b_r$ denote the expected scores of qualifying component $r$ (mass $m_r$, $\sum_r m_r \le 1-\eta$) at two settings, so $|a_r-b_r|/2 \le \frac{250}{333}m_r$. If the full expectations $u,v$ satisfy $|(u-v)-\sum_r(a_r-b_r)|/2 \le \eta+\delta$, then by the triangle inequality,
+\[\frac{|u-v|}{2} \le \frac{250}{333}\sum_r m_r + \eta + \delta \le \frac{250}{333}(1-\eta) + \eta + \delta = \frac{250}{333} + \frac{83}{333}\eta + \delta.\]
+\end{proof}
+
+Two caveats are essential. First, an effective two-mode beam-splitter Hamiltonian $g(e^{i\phi}\hat a^\dagger \hat b + e^{-i\phi}\hat b^\dagger \hat a)$~\cite{Chapman2023} motivates~\eqref{eq:intertwine}, because number-operator conjugation generates the phase and final number readout is diagonal, but it does not certify microscopic covariance across every label or exclude setting-dependent side effects. Moreover, because duplicate configuration indices $i\neq j$ with identical holdings $H_i=H_j$ are allowed, an unconstrained setting-dependent rotation on duplicate indices could synthesize an arbitrary fringe without extracting the stored rail phase. Second, the quantifier in~\eqref{eq:mixture} must be a \emph{common} mixture across settings: a fraction $\eta$ merely pooled across settings is insufficient, because two entirely exceptional settings scoring $+1$ and $-1$ alongside thirteen zero-score settings have pooled fraction $2/15$ yet unit half-range ($1.0 > 0.784$).
+% inline:mixture
+Under~\eqref{eq:mixture}, exceeding $V = 0.762$ requires $\eta > \frac{1873}{41500} \approx 4.5133\%$ (hence $\eta > 4.513\%$) at $\delta=0$, or $\delta > \frac{1873}{166500} \approx 1.1249$ percentage points (hence $\delta > 1.1249$ pp) at $\eta=0$; reaching the point estimate $3961/5000 = 0.7922$ requires $\eta \ge \frac{69013}{415000} \approx 16.6296\%$ (hence $\eta \ge 16.629\%$) at $\delta=0$, or $\delta \ge \frac{69013}{1665000} \approx 4.1449$ percentage points (hence $\delta \ge 4.1449$ pp) at $\eta=0$.
+% end:mixture
+
+\subsection{Direct Test Against Chou et al.\ (2024)}
+\label{sec:chou}
+
+We test Theorem~\ref{thm:cavity} against the public short-time Ramsey dataset of Chou et al.~\cite{Chou2024,Chou2024Data} (Zenodo \texttt{11099521}, CC~BY~4.0). We select the longest delay in \nolinkurl{ExtendedDataFig3_ramsey_short_time.csv}, namely $20\,\mu\mathrm{s}$ (out of $11$ delays), and score every single attempted shot unconditionally: outcome $01$ scores $+1$, outcome $10$ scores $-1$, and every other outcome ($00$, $11$, ambiguous \texttt{A}, and failed state preparation \texttt{FSP}) scores $0$. Each of the $15$ second-pulse phase settings has exactly $5{,}000$ attempts ($75{,}000$ total attempts; $72{,}766$ initialized; $2{,}234$ failed preparations).
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{[Calculated]} Exact outcome counts and signed means at delay $20\,\mu\mathrm{s}$ from Chou et al.\ (Zenodo \texttt{11099521}, CC~BY~4.0). Every row satisfies $00+01+10+11+\mathrm{A}=\mathrm{Init}$ and $\mathrm{Init}+\mathrm{FSP}=5000$. Extreme settings are indices $12$ ($+0.7776$) and $7$ ($-0.8068$).}
+\label{tab:chou}
+\footnotesize
+% table:chou
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+Idx & $\phi$ (rad) & $00$ & $01$ & $10$ & $11$ & A & FSP & Init & $(01-10)/\mathrm{Init}$ & $(01-10)/5000$ \\
+\midrule
+$0$ & $-4.7100$ & $721$ & $2041$ & $1896$ & $30$ & $157$ & $155$ & $4845$ & $0.0299$ & $0.0290$ \\
+$1$ & $-4.0371$ & $661$ & $3290$ & $679$ & $58$ & $159$ & $153$ & $4847$ & $0.5387$ & $0.5222$ \\
+$2$ & $-3.3643$ & $599$ & $3956$ & $70$ & $67$ & $165$ & $143$ & $4857$ & $0.8001$ & $0.7772$ \\
+$3$ & $-2.6914$ & $570$ & $3835$ & $201$ & $55$ & $172$ & $167$ & $4833$ & $0.7519$ & $0.7268$ \\
+$4$ & $-2.0186$ & $636$ & $2855$ & $1166$ & $28$ & $180$ & $135$ & $4865$ & $0.3472$ & $0.3378$ \\
+$5$ & $-1.3457$ & $626$ & $1514$ & $2526$ & $20$ & $155$ & $159$ & $4841$ & $-0.2090$ & $-0.2024$ \\
+$6$ & $-0.6729$ & $655$ & $446$ & $3583$ & $22$ & $147$ & $147$ & $4853$ & $-0.6464$ & $-0.6274$ \\
+$7$ & $0.0000$ & $588$ & $31$ & $4065$ & $33$ & $142$ & $141$ & $4859$ & $-0.8302$ & $-0.8068$ \\
+$8$ & $0.6729$ & $653$ & $455$ & $3560$ & $46$ & $142$ & $144$ & $4856$ & $-0.6394$ & $-0.6210$ \\
+$9$ & $1.3457$ & $693$ & $1599$ & $2334$ & $45$ & $185$ & $144$ & $4856$ & $-0.1514$ & $-0.1470$ \\
+$10$ & $2.0186$ & $700$ & $2804$ & $1145$ & $49$ & $169$ & $133$ & $4867$ & $0.3409$ & $0.3318$ \\
+$11$ & $2.6914$ & $617$ & $3813$ & $201$ & $74$ & $158$ & $137$ & $4863$ & $0.7428$ & $0.7224$ \\
+$12$ & $3.3643$ & $597$ & $3969$ & $81$ & $62$ & $146$ & $145$ & $4855$ & $0.8008$ & $0.7776$ \\
+$13$ & $4.0371$ & $603$ & $3285$ & $747$ & $40$ & $157$ & $168$ & $4832$ & $0.5252$ & $0.5076$ \\
+$14$ & $4.7100$ & $633$ & $1966$ & $2046$ & $14$ & $178$ & $163$ & $4837$ & $-0.0165$ & $-0.0160$ \\
+\bottomrule
+\end{tabular}
+% end:chou
+\end{table}
+
+From Table~\ref{tab:chou}, the extreme unconditional signed counts are $+3888$ at setting $12$ ($+0.7776$) and $-4034$ at setting $7$ ($-0.8068$), giving exact unconditional half-range
+% inline:chou_hr
+\[V_{\mathrm{obs}} = \frac{3888 + 4034}{2\times 5000} = \frac{3961}{5000} = 0.7922 \quad (79.22\%).\]
+% end:chou_hr
+Dividing instead by the initialized counts per setting gives the distinct conditional statistic $19{,}238{,}431/23{,}590{,}445 \approx 81.55\%$; for these opposite-sign extreme settings, scoring every attempted shot unconditionally (treating failed preparations as $0$) yields the smaller all-attempts half-range $79.22\%$ used in our statistical test.
+
+\begin{theorem}[Ordered-Pair Chernoff Tail Bound]
+\label{thm:chernoff}
+Consider $m=15$ settings with $n=5{,}000$ attempts per setting and scores $X_{i,k}\in\{-1,0,1\}$. Assume that for every ordered pair of distinct settings $(i,j)$, all $2n=10{,}000$ random variables $\{X_{i,k}, X_{j,k}\}_{k=1}^n$ are mutually independent, and that every paired trial obeys the null difference ceiling $(\mathbb{E}X_{i,k}-\mathbb{E}X_{j,k})/2 \le U$. Define the nonnegative integer pair statistic
+\[B_{ij} := \sum_{k=1}^n \bigl[(1+X_{i,k}) + (1-X_{j,k})\bigr].\]
+Then for every threshold $b\ge 0$ and tilt $t = 11/10$,
+\begin{equation}
+  \Pr\Bigl\{\max_{i\neq j} B_{ij} \ge b\Bigr\}
+  \le m(m-1)\,\frac{\bigl[1 + \frac{21}{200}(1+U)\bigr]^{2n}}{(11/10)^b}.
+  \label{eq:chernoff}
+\end{equation}
+At the observed value $b = 17{,}922$ (settings $12$ and $7$ in Table~\ref{tab:chou}):
+% inline:chernoff
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item For $U = 250/333 \approx 0.750751$, the right side of~\eqref{eq:chernoff} is $\approx 2.3531\times 10^{-7} \le 2.354\times 10^{-7} < 10^{-6}$.
+\item For $U = 0.762$, the right side of~\eqref{eq:chernoff} is $\approx 5.0428\times 10^{-3} \le 5.043\times 10^{-3} < 10^{-2}$.
+\end{itemize}
+% end:chernoff
+\end{theorem}
+
+\begin{proof}
+For any $X\in\{-1,0,1\}$ and $t=11/10$, the convex function $u\mapsto t^u$ on $u\in\{0,1,2\}$ lies on or below the chord joining $(0,1)$ and $(2,t^2)=(2,121/100)$:
+\[t^{1+X} \le 1 + \frac{t^2-1}{2}(1+X) = 1 + \frac{21}{200}(1+X).\]
+Indeed, equality holds at $X=\pm 1$, while at $X=0$ we have $11/10 = 1.1 < 1.105 = 1 + 21/200$. Taking expectations gives $\mathbb{E}[t^{1+X_{i,k}}] \le 1 + \frac{21}{200}(1+\mathbb{E}X_{i,k})$ and identically $\mathbb{E}[t^{1-X_{j,k}}] \le 1 + \frac{21}{200}(1-\mathbb{E}X_{j,k})$. By the AM--GM inequality and $(\mathbb{E}X_{i,k}-\mathbb{E}X_{j,k})/2\le U$,
+\[\mathbb{E}[t^{1+X_{i,k}}]\,\mathbb{E}[t^{1-X_{j,k}}]
+  \le \Bigl[1 + \frac{21}{200}\Bigl(1 + \frac{\mathbb{E}X_{i,k}-\mathbb{E}X_{j,k}}{2}\Bigr)\Bigr]^2
+  \le \Bigl[1 + \frac{21}{200}(1+U)\Bigr]^2.\]
+Multiplying over $k=1,\dots,n$ using the mutual independence of all $2n$ scores $\{X_{i,k}, X_{j,k}\}_{k=1}^n$ gives $\mathbb{E}[t^{B_{ij}}] \le [1+\frac{21}{200}(1+U)]^{2n}$. Markov's inequality and a union bound over all $m(m-1)=210$ ordered pairs $(i,j)$ yield~\eqref{eq:chernoff}. For settings $12$ and $7$, $B_{12,7} = [2(3969) + (5000-3969-81)] + [2(4065) + (5000-4065-31)] = 8888 + 9034 = 17{,}922$. Evaluating~\eqref{eq:chernoff} yields $2.353064\times 10^{-7}$ at $U=250/333$ and $5.042763\times 10^{-3}$ at $U=0.762$. (Both bounds also follow from exact rational $80$-block arithmetic: $\bigl(1+\frac{21}{200}(1+250/333)\bigr)^{125} \le \frac{78}{100}(11/10)^{224}$ gives $210(78/100)^{80} < 10^{-6}$, and $\frac{88}{100}$ at $U=0.762$ gives $210(88/100)^{80} < 10^{-2}$.)
+\end{proof}
+
+\begin{remark}[Exploratory Status, Preparation Bridge, and Sampling Caveats]
+An earlier conservative calculation using separate $99\%$ simultaneous Hoeffding intervals~\cite{Hoeffding1963} across all $15$ settings and both denominators ($\sqrt{2\ln(6000)/5000}\approx 0.05899$) yields a lower endpoint of $0.7332$ per attempt ($0.7557$ per initialized shot, whose confidence interpretation additionally assumes conditional sampling independence among retained initialized shots); this is inconclusive per attempt because it treats the two extreme settings separately. Theorem~\ref{thm:chernoff} analyzes the \emph{same} $20\,\mu\mathrm{s}$ row via the sharper pair-difference statistic; its $210$-pair union bound adjusts only for ordered pairs inside this selected scan and provides no adjustment for selection across delays or external publications, so the comparison is strictly exploratory.
+
+Three additional modeling premises bridge Theorem~\ref{thm:cavity} to Theorem~\ref{thm:chernoff}: (i) Theorem~\ref{thm:chernoff} assumes the per-trial expectation ceiling for every paired attempt, which follows from Theorem~\ref{thm:cavity} only under setting-independent common preparation and microscopically covariant second-pulse readout (setting-dependent preparation failures or drift can violate that bridge); (ii) the moment-generating factorization requires \emph{mutual} independence of all $2n=10{,}000$ scores within each two-setting comparison, whereas mere pairwise independence of individual scores is strictly weaker and insufficient (for instance, $5{,}000$ pairwise-independent Walsh-sign scores drawn from $13$ shared random bits all equal $+1$ with probability $2^{-13}$; paired with a second setting whose mutually independent scores have mean $-0.8$, the true half-range is $0.4$ yet the tail probability exceeds $6\times 10^{-5}$); and (iii) the Zenodo archive supplies aggregate counts without shot order or timestamps, so it cannot certify mutual independence or rule out drift correlated with phase. For example, if each setting received one independent fair random sign shared by all $5{,}000$ shots at that setting, every single marginal expectation would be zero, yet the observed half-range would equal $1$ with probability $1-2^{-14} > 0.9999$. Thus Theorem~\ref{thm:chernoff} challenges the \emph{conjunction} of the small-background encoding, microscopic second-pulse covariance, common preparation, and mutual independence within each two-setting comparison.
+\end{remark}
+
+\section{Material Background, Certificate Floor, and Counterexample}
+\label{sec:material}
+
+A constant energy offset cancels out of the relative phase $\exp(it(x+\epsilon))\overline{\exp(itx)}=\exp(it\epsilon)$, yet it enters the absolute contact probabilities $p_S = 2E_S - \det Q_S$ directly. We now separate two physically distinct situations: passive spectator material attached to an otherwise sharp small-background mode, versus a genuinely collective mode distributed over a massive background.
+
+\begin{theorem}[Spectator Invariance vs.\ Collective-Mode Certificate Floor]
+\label{thm:material}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Passive spectator cut:} Let $S,T,U\subseteq V$ and suppose that on every configuration $i$ in the support of the prepared state $a+b$, $E_U(i) = b_0 + E_S(i)$ for a constant $b_0\in\mathbb{R}$. Then for every finite adaptive readout tree $\mathcal{M}$ and every $t\in\mathbb{R}$, shifting $U$ by $t$ produces the exact same expectation as shifting $S$ by $t$. Consequently, if $(S,T)$ still satisfies the small-background hypotheses of Theorem~\ref{thm:cavity}, attaching passive material to form $U$ leaves the $250/333$ ceiling completely unchanged.
+\item \emph{Collective-mode certificate floor:} Suppose instead that a mode carries low-state energy $x = B\epsilon$ and high-state energy $y = (B+1)\epsilon$ with background $B > 0$ quanta ($\epsilon>0$). Then every valid pricing pair $(c,d)$ ($0\le d<1$, $c\ge d$) satisfying either the Theorem~\ref{thm:cavity} inequality $2cx \le d(2y-y^2)$ or the Lemma~\ref{lem:hit-rate} lower-bound / group-at-rest hit-rate inequality $cx(2-x) \le dy(2-y)$ (attained when $Q_S=xI$, with $B\epsilon < 2$) must obey $cB \le d(B+1)$, and therefore its certified contrast ceiling $U(c,d) := 1/[(1+c)(1-d)]$ satisfies
+\begin{equation}
+  U(c,d) \ge 1 - \frac{1}{(2B+1)^2}.
+  \label{eq:cert-floor}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, on every configuration $i$ with $(a+b)_i\neq 0$, $\exp(it E_U(i)) = e^{itb_0}\exp(it E_S(i))$. Since every readout expectation $\mathcal{M}(\psi)$ is invariant under a global unit phase $e^{itb_0}$, the dial on $U$ equals the dial on $S$, and Theorem~\ref{thm:cavity} applies directly to $(S,T)$.
+
+For Part~2, from $2c(B\epsilon) \le d[2(B+1)\epsilon - (B+1)^2\epsilon^2] \le 2d(B+1)\epsilon$ and $\epsilon>0$ we immediately get $cB \le d(B+1)$. For the group-at-rest hit-rate inequality, rewriting $c B\epsilon(2-B\epsilon) \le d(B+1)\epsilon(2-B\epsilon-\epsilon)$ gives $c B(2-B\epsilon) \le d(B+1)(2-B\epsilon) - d(B+1)\epsilon \le d(B+1)(2-B\epsilon)$, and dividing by $2-B\epsilon>0$ again yields $cB\le d(B+1)$. Now set $X := B(1+c) \ge 0$ and $Y := (B+1)(1-d) > 0$. Then
+\[X + Y = 2B + 1 + cB - d(B+1) \le 2B + 1.\]
+By AM--GM, $B(B+1)(1+c)(1-d) = XY \le (X+Y)^2/4 \le (2B+1)^2/4$. Rearranging gives
+\[U(c,d) = \frac{1}{(1+c)(1-d)} \ge \frac{4B(B+1)}{(2B+1)^2} = 1 - \frac{1}{(2B+1)^2}.\]
+\end{proof}
+
+Equation~\eqref{eq:cert-floor} is strictly a \emph{lower bound on the ceiling that the first-access pricing family can prove}; it is neither a lower bound on physical visibility nor a measurement of mode mass. Setting $1-1/(2B+1)^2 = 3961/5000$ identifies the exact \emph{relaxed-floor crossing}
+% inline:b_cross
+\[B_{\mathrm{cross}} = \frac{1}{2}\left(\frac{1}{\sqrt{1-3961/5000}} - 1\right) \approx 0.59685\;\text{quanta}.\]
+% end:b_cross
+Beyond this relaxed-floor crossing $B_{\mathrm{cross}}\approx 0.597$ quanta of low-state background, the pricing-certificate family of Theorem~\ref{thm:cavity} loses the ability to exclude the $79.22\%$ point estimate; note, however, that crossing $B_{\mathrm{cross}}$ does not restore near-unit visibility (for instance, at $B=0.6$ and $\epsilon=10^{-3}$, setting $c=0.8$ and $d=0.301$ satisfies $2cx=0.00096 < d(2y-y^2)\approx 0.00096243$ and still proves a Theorem~\ref{thm:cavity} ceiling $V \le 1/(1.8\times 0.699)\approx 0.7948$, far below unity). To illustrate the physical scale when a mode genuinely carries macroscopic rest energy, Table~\ref{tab:material} expresses a single atomic mass unit ($1\,\mathrm{u}$, CODATA~2022~\cite{CODATA2022}: $m_u c^2/h = 2.25234\times 10^{23}\,\mathrm{Hz}$) in microwave quanta of the two Chou et al.\ cavities (supplementary Table~I of~\cite{Chou2024Arxiv}). Attributing even $1\,\mathrm{u}$ of collective mass to the low-state background drives the maximum provable deficit $1-U$ to $\le 2.527\times 10^{-28}$ for Alice and $\le 2.252\times 10^{-28}$ for Bob (both well below the loose analytic benchmark $4\times 10^{-28}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Illustrative scale of $1\,\mathrm{u}$ rest energy in quanta of the Alice and Bob microwave cavities. Cavity frequencies are \texttt{[Model input / derived bound]} (from~\cite{Chou2024Arxiv} Table~I, with CODATA~2022 constants~\cite{CODATA2022}); $B$ and the upward-rounded certified upper bounds on $1-U$ are \texttt{[Calculated]}. This table assigns no measured mass to either cavity mode.}
+\label{tab:material}
+\small
+% table:material
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cavity mode & Frequency (GHz) & $1\,\mathrm{u}$ in quanta ($B$) & Certified upper bound on $1-U$ \\
+\midrule
+Alice & $7.16$ & $3.1457\times 10^{13}$ & $2.527\times 10^{-28}$ \\
+Bob & $6.76$ & $3.3319\times 10^{13}$ & $2.252\times 10^{-28}$ \\
+\bottomrule
+\end{tabular}
+% end:material
+\end{table}
+
+One might ask whether the rise of the certificate floor~\eqref{eq:cert-floor} toward unity is merely an artifact of the proof method, or whether permanent exclusive contact records can genuinely coexist with near-unit visibility when the small-background premise is dropped. The following explicit three-row existence construction settles that question completely.
+
+\begin{proposition}[Large-Background Counterexample to Visibility Loss]
+\label{prop:counterexample}
+Fix any $0 < \epsilon < 1/4$. Consider a three-row ($|V|=3$), two-configuration ($|I|=2$, single kind $|N|=1$, unit weight $f_0\equiv 1$) finite exchange apparatus defined by $\theta_0=\pi/3$ and $\theta_1=\pi/6$, where configuration $i\in\{0,1\}$ has rows $0,1$ given by
+\[B_{\theta_i} = \begin{pmatrix}\cos\theta_i & -\sin\theta_i \\ \sin\theta_i & \cos\theta_i\end{pmatrix}\begin{pmatrix}1 & 0 \\ 0 & \sqrt{1-4\epsilon}\end{pmatrix},\]
+and row $2$ given by $(0,\; 2\sqrt{\epsilon})$. Take a single-step readout whose unitary turn on configuration indices is the Hadamard matrix $\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ for both orders of the mutual contact $\{0,1\}$, and the identity matrix $I_2$ for all other contact pairs, followed by the diagonal configuration-difference score $f = (+1, -1)$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item Both configurations satisfy $Q(i) = H_i^\dagger H_i = I$, with rows $0$ and $1$ swapping exact energies $x = (1-3\epsilon)/2$ and $x+\epsilon = (1-\epsilon)/2$.
+\item Every nonzero turn satisfies the exact two-row support rule: $B_{\theta_1} = O(-\pi/6)B_{\theta_0}$ with $O(-\pi/6)\in\mathrm{U}(2)$ while row $2$ is identical in both configurations.
+\item For the balanced phase-encoded input $\psi(z) = \frac{1}{\sqrt{2}}(1, z)^T$ ($|z|=1$), the exact unconditional signed expectation is
+\begin{equation}
+  s(z) = (1 - 4\epsilon)\RePart z.
+  \label{eq:counter-vis}
+\end{equation}
+\end{enumerate}
+% inline:counter
+In particular, at $\epsilon = 10^{-3}$ (background $B = 498.5$ quanta), the unconditional half-range is $1-4\epsilon = 0.996$ ($99.6\%$), exceeding both $75.08\%$ and the $79.22\%$ cavity data while preserving permanent exclusive contact records.
+% end:counter
+\end{proposition}
+
+\begin{proof}
+Because $O(\theta)$ is orthogonal, $B_\theta^\dagger B_\theta = \operatorname{diag}(1, 1-4\epsilon)$, and adding $u_2^\dagger u_2 = \operatorname{diag}(0, 4\epsilon)$ gives $Q(i)=I$. Computing squared row norms directly:
+\[E(u_{0,0}) = \frac{1}{2}\Bigl(\cos^2\frac{\pi}{3} + (1-4\epsilon)\sin^2\frac{\pi}{3}\Bigr) = \frac{1}{2}\Bigl(\frac{1}{4} + \frac{3}{4}(1-4\epsilon)\Bigr) = \frac{1-3\epsilon}{2},\]
+and $E(u_{0,1}) = \frac{1}{2}(\frac{3}{4}+\frac{1}{4}(1-4\epsilon)) = \frac{1-\epsilon}{2}$, while at $\theta_1=\pi/6$ the cosines and sines interchange, swapping $x$ and $x+\epsilon$. For both configurations, $|\det B_{\theta_i}|^2 = 1-4\epsilon$, so each ordered mutual contact $(0,1,0)$ and $(1,0,0)$ has probability $p_{(0,1,0)}(i)=p_{(1,0,0)}(i)=(1-4\epsilon)/2$ (combined probability $1-4\epsilon$). Since $B_{\theta_1}=O(\pi/6-\pi/3)B_{\theta_0}=O(-\pi/6)B_{\theta_0}$ and $u_{1,2}=u_{0,2}$, the Hadamard turn on labels $(0,1,0),(1,0,0)$ obeys the two-row support rule, and the identity turn on all other labels changes no rows at all. Under the Hadamard turn, label $(0,1,0)$ maps $\psi(z)$ to $\sqrt{(1-4\epsilon)/2}\cdot\frac{1}{2}(1+z,\, 1-z)^T$, whose diagonal score contribution is $\frac{1-4\epsilon}{2}\cdot\frac{|1+z|^2-|1-z|^2}{4} = \frac{1-4\epsilon}{2}\RePart z$. Label $(1,0,0)$ contributes an identical $\frac{1-4\epsilon}{2}\RePart z$. For every remaining label $k$, the identity turn gives contribution $\frac{1}{2}(p_k(0) - p_k(1))$, which sums across the four pairs involving row $2$ to $\frac{1}{2}[(1-(1-4\epsilon)) - (1-(1-4\epsilon))]=0$ (in fact, $p_{(0,2,0)}(0)+p_{(2,0,0)}(0) = 4\epsilon\cos^2(\pi/3)=\epsilon$ cancels against $p_{(1,2,0)}(0)+p_{(2,1,0)}(0)=3\epsilon$ when summed with the swapped probabilities of configuration $1$). Adding all labels yields $s(z)=(1-4\epsilon)\RePart z$.
+\end{proof}
+
+Proposition~\ref{prop:counterexample} is not a counterexample to Theorem~\ref{thm:cavity}, because its low-state background is $x\approx 1/2 \gg \epsilon/2$, nor does it purport to model a physical superconducting resonator. Rather, it proves that transition frequency alone cannot yield a strong, background-independent visibility ceiling near $75\%$ (nor any fixed visibility deficit uniform as the normalized gap $\epsilon\to 0$; at fixed normalized gap $\epsilon$, coarse-graining the first ordered endpoint yields only the weak universal bound $V \le \sqrt{1-\epsilon^2}$) without an independent physical identification of the mode's absolute background energy and total rest-frame energy.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+{\small\bfseries (a) Chou et al.\ $20\,\mu\mathrm{s}$ scan ($79.22\%$ half-range)}\\[4pt]
+\begin{tikzpicture}[scale=0.86, font=\small]
+  \draw[->,thick] (0,2.2) -- (6.4,2.2) node[right] {$\phi$};
+  \draw[->,thick] (3.2,0.0) -- (3.2,4.55) node[above] {Signed mean};
+  \foreach \ph in {-4,-2,2,4} {
+    \draw ({3.2+0.6*\ph}, 2.13) -- ({3.2+0.6*\ph}, 2.27);
+    \node[below,font=\scriptsize] at ({3.2+0.6*\ph}, 2.08) {$\ph$};
+  }
+  \foreach \yv/\yl in {-0.8/-0.8,-0.4/-0.4,0.4/0.4,0.8/0.8} {
+    \draw (3.13, {2.2+2.0*\yv}) -- (3.27, {2.2+2.0*\yv});
+    \node[left,font=\scriptsize] at (3.10, {2.2+2.0*\yv}) {$\yl$};
+  }
+  \draw[wine,dashed,thick] (0.2, {2.2+2.0*0.7508}) -- (6.2, {2.2+2.0*0.7508});
+  \draw[wine,dashed,thick] (0.2, {2.2-2.0*0.7508}) -- (6.2, {2.2-2.0*0.7508});
+  \node[wine,anchor=west,font=\scriptsize] at (0.15, 0.36) {Max span $2\times 75.08\%$};
+  \begin{scope}[xshift=3.2cm, yshift=2.2cm, xscale=0.6, yscale=2.0]
+% plot:chou
+    \draw[sea,thick,mark=*,mark size=1.8pt] plot coordinates {(-4.710,0.0290) (-4.037,0.5222) (-3.364,0.7772) (-2.691,0.7268) (-2.019,0.3378) (-1.346,-0.2024) (-0.673,-0.6274) (0.000,-0.8068) (0.673,-0.6210) (1.346,-0.1470) (2.019,0.3318) (2.691,0.7224) (3.364,0.7776) (4.037,0.5076) (4.710,-0.0160)};
+% end:chou
+    \foreach \px/\py in {-4.710/0.0290, -4.037/0.5222, -3.364/0.7772, -2.691/0.7268, -2.019/0.3378, -1.346/-0.2024, -0.673/-0.6274, 0.000/-0.8068, 0.673/-0.6210, 1.346/-0.1470, 2.019/0.3318, 2.691/0.7224, 3.364/0.7776, 4.037/0.5076, 4.710/-0.0160} {
+      \fill[sea] (\px,\py) circle [x radius=0.10, y radius=0.03];
+    }
+    \draw[ink,thick] (3.364,0.7776) circle [x radius=0.18, y radius=0.055];
+    \draw[ink,thick] (0.000,-0.8068) circle [x radius=0.18, y radius=0.055];
+  \end{scope}
+  \node[sea,anchor=west,font=\scriptsize] at (3.55,0.36) {Idx 7: $-0.8068$};
+  \node[sea,anchor=center,font=\scriptsize] at (5.15,4.16) {Idx 12: $+0.7776$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+{\small\bfseries (b) Certificate floor $1-1/(2B+1)^2$}\\[4pt]
+\begin{tikzpicture}[scale=0.86, font=\small]
+  \draw[->,thick] (0,0.4) -- (6.3,0.4) node[right] {$B$};
+  \draw[->,thick] (0,0.4) -- (0,4.55) node[above] {Ceiling / floor};
+  \foreach \bv in {0.5,1.0,1.5,2.0,2.5,3.0} {
+    \draw ({2.0*\bv}, 0.33) -- ({2.0*\bv}, 0.47);
+    \node[below,font=\scriptsize] at ({2.0*\bv}, 0.30) {$\bv$};
+  }
+  \node[below,font=\scriptsize] at (3.2, -0.10) {Low-state background $B$ (quanta)};
+  \foreach \yv/\yl in {0.25/0.25,0.50/0.50,0.75/0.75,1.00/1.00} {
+    \draw (-0.07, {0.4+3.8*\yv}) -- (0.07, {0.4+3.8*\yv});
+    \node[left,font=\scriptsize] at (-0.09, {0.4+3.8*\yv}) {$\yl$};
+  }
+  \draw[sea,dashed,thick] (0, {0.4+3.8*0.7922}) -- (6.0, {0.4+3.8*0.7922});
+  \node[sea,anchor=west,font=\scriptsize] at (2.85, {0.4+3.8*0.7922-0.28}) {Observed $79.22\%$};
+  \begin{scope}[xshift=0cm, yshift=0.4cm, xscale=2.0, yscale=3.8]
+% plot:floor
+    \draw[wine,thick] plot[smooth] coordinates {(0.00,0.0000) (0.05,0.1736) (0.10,0.3056) (0.15,0.4083) (0.20,0.4898) (0.25,0.5556) (0.30,0.6094) (0.35,0.6540) (0.40,0.6914) (0.45,0.7230) (0.50,0.7500) (0.55,0.7732) (0.60,0.7934) (0.70,0.8264) (0.80,0.8521) (0.90,0.8724) (1.00,0.8889) (1.20,0.9135) (1.40,0.9307) (1.60,0.9433) (1.80,0.9527) (2.00,0.9600) (2.50,0.9722) (3.00,0.9796)};
+% end:floor
+  \end{scope}
+  \fill[ink] ({2.0*0.5}, {0.4+3.8*0.7500}) circle (2.2pt);
+  \draw[slate,dotted] ({2.0*0.5}, 0.4) -- ({2.0*0.5}, {0.4+3.8*0.7500});
+  \node[anchor=west,font=\scriptsize] at (1.35, 2.48) {$B=\tfrac{1}{2}$ ($0.75$)};
+  \draw[slate,thin] (1.34, 2.55) -- ({2.0*0.5+0.05}, {0.4+3.8*0.7500-0.04});
+  \fill[moss] ({2.0*0.59685}, {0.4+3.8*0.7922}) circle (2.4pt);
+  \draw[moss,dotted] ({2.0*0.59685}, 0.4) -- ({2.0*0.59685}, {0.4+3.8*0.7922});
+  \node[moss,anchor=west,font=\scriptsize] at (0.88, 4.18) {$B_{\mathrm{cross}}\approx 0.597$};
+  \draw[moss,thin] (1.35, 4.02) -- ({2.0*0.59685+0.02}, {0.4+3.8*0.7922+0.06});
+\end{tikzpicture}
+\end{minipage}
+\caption{\texttt{[Calculated]} Dual-rail cavity comparison. (a) Unconditional signed means across all $15$ phase settings at $20\,\mu\mathrm{s}$ from Chou et al.~\cite{Chou2024Data} ($5{,}000$ attempts per setting). Theorem~\ref{thm:cavity} bounds the peak-to-trough half-range rather than individual signed means (a constant offset is allowed); the extreme pair (indices $12$ and $7$, circled) spans $1.5844$, giving half-range $79.22\%$ above the centered maximum-span reference $2\times 75.08\%$ (dashed). (b) Collective-mode certificate floor~\eqref{eq:cert-floor} versus low-state background $B$ in quanta: at $B=1/2$ the floor equals exactly $0.75$ (Theorem~\ref{thm:cavity} achieves $250/333\approx 0.7508$); the floor crosses $79.22\%$ at $B_{\mathrm{cross}}\approx 0.597$ quanta.}
+\label{fig:cavity}
+\end{figure}
+
+\section{Optical Ramsey Contrast and Path Information in Trapped \texorpdfstring{$^{40}\mathrm{Ca}^+$}{40Ca+}}
+\label{sec:calcium}
+
+We next test a distinct clock proposal on a single trapped $^{40}\mathrm{Ca}^+$ ion: could the optical phase of the $729\,\mathrm{nm}$ $4s\,^2S_{1/2}\leftrightarrow 3d\,^2D_{5/2}$ transition ($\approx 411\,\mathrm{THz}$) be generated entirely by exclusive \emph{internal} contacts whose endpoints both lie inside the ion? Because the union of all internal contacts carries total probability $x^2$ or $y^2$ (the squared mass fraction of the ion in the total apparatus), accumulating phase through internal contacts forces a quantitative visibility loss governed strictly by the fractional mass gap $(y-x)/y$.
+
+\subsection{Two-Disk Phase-Contrast Tradeoff}
+
+Consider a single contact opportunity in a finite exchange apparatus where the lower and upper stationary levels $a,b\in\mathbb{C}^I$ ($\|a\|=\|b\|=1$) satisfy:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Sharp internal mass shares:} On every configuration $i$ supporting $a$, $\det Q_S(i)/\det Q(i) = x^2$; on every configuration supporting $b$, $\det Q_S(i)/\det Q(i) = y^2$, with $0 < x \le y \le 1$. By Cauchy--Binet applied to pairs $(v_1,v_2)\in S\times S$, the total probability of the union of all \emph{internal} contacts (both endpoints in $S$) is exactly $x^2$ on $a$ and $y^2$ on $b$, while the complementary probability (at least one endpoint outside $S$) is $1-x^2$ on $a$ and $1-y^2$ on $b$.
+\item \emph{Stationary scalar updates:} Each exclusive contact label $k\in\mathcal{K}$ preserves each level up to a complex scalar multiplier: $K_k a = u_k a$ and $K_k b = v_k b$, with $\sum_k |u_k|^2 = \sum_k |v_k|^2 = 1$, $\sum_{k\text{ int}}|u_k|^2 = x^2$, and $\sum_{k\text{ int}}|v_k|^2 = y^2$.
+\end{enumerate}
+Summing the off-diagonal dyad $|K_k b\rangle\langle K_k a|$ over all unread exclusive labels $k\in\mathcal{K}$ multiplies the reduced coherence between $a$ and $b$ by the ensemble step overlap $z := \sum_k \bar u_k v_k$~\cite{NielsenChuang2010,Englert1996}. Split $z = z_{\mathrm{int}} + z_{\mathrm{ext}}$ into internal and complementary labels, and rotate out the phase of $z_{\mathrm{ext}}$ by choosing a unit scalar $w$ ($|w|=1$) so that $b_{\mathrm{ext}} := w z_{\mathrm{ext}} = |z_{\mathrm{ext}}| \ge 0$. By Cauchy--Schwarz, the rotated coherence factor $\tilde z := w z$ satisfies the two-disk conditions
+\begin{equation}
+  0 \le b_{\mathrm{ext}}^2 \le (1-x^2)(1-y^2), \qquad (\RePart\tilde z - b_{\mathrm{ext}})^2 + (\ImPart\tilde z)^2 = |z_{\mathrm{int}}|^2 \le x^2 y^2.
+  \label{eq:two-disks}
+\end{equation}
+Note that $\Arg z$ is the principal argument of the \emph{ensemble sum} $z = \sum_k \bar u_k v_k$, not an unwrapped microscopic angle along a single exclusive history. Setting $w=1$ ($\tilde z = z$) corresponds physically to working in a specified phase reference frame in which exterior contacts contribute zero net relative phase ($\arg z_{\mathrm{ext}} = 0$).
+
+\begin{theorem}[Internal-Contact Phase-Contrast Tradeoff and Mass Budget]
+\label{thm:calcium}
+Suppose $0 < x \le y \le 1$ and $z\in\mathbb{C}$ satisfies the two-disk conditions~\eqref{eq:two-disks} (with $b = b_{\mathrm{ext}} \ge 0$). Adopt the convention $\Arg 0 := 0$ when $z=0$ and $\Arg z \in (-\pi, \pi]$ for $z\neq 0$. Then $|z|\le 1$ and:
+\begin{align}
+  (y^2 - x^2)\,|\ImPart z| &\le xy\,(1 - |z|^2), \label{eq:disk-ineq}\\
+  (y - x)\,|\Arg z| &\le y\pi\,(1 - |z|), \label{eq:angle-ineq}\\
+  (y - x)\,|1 - z| &\le 3y\,(1 - |z|). \label{eq:chord-ineq}
+\end{align}
+Now consider a finite dark evolution of steps $j\in J$ satisfying~\eqref{eq:two-disks} (in a fixed phase reference with $w_j=1$) with possibly varying mass fractions $0<x_j\le y_j\le 1$ obeying a uniform fractional gap $(y_j-x_j) \ge \delta y_j$ ($\delta > 0$), acting as one multiplicative coherence map $\rho_{ba} \mapsto \rho_{ba}\prod_{j\in J} z_j$ on the reduced two-level state, followed by a \emph{history-blind} fixed balanced Ramsey analyzer whose scan varies only the analyzer phase $\phi$ without access to the dark contact labels. Then the full-trial Ramsey contrast $V$ obeys
+\begin{equation}
+  V \le \Bigl|\prod_{j\in J} z_j\Bigr| \le \exp\Bigl(-\frac{\delta}{\pi}\sum_{j\in J} |\Arg z_j|\Bigr).
+  \label{eq:prod-exp}
+\end{equation}
+In particular, under the invariant mass-gap identification $(y_j-x_j)F = f y_j$ (where $F = M_{\mathrm{high}} c^2/h$ is the upper-state carrier mass equivalent in Hz and $f>0$ is the transition frequency), if the ensemble overlap principal angles resolve all optical turns during duration $t>0$ ($\sum_{j\in J} |\Arg z_j| \ge 2\pi f t$), then for $0 < V < 1$ (which forces $z_j\neq 0$ for all $j$),
+% eq:mass_budget
+\begin{equation}
+  V \le \exp\!\left(-\frac{2 f^2 t}{F}\right), \qquad F \ge \frac{2 f^2 t}{-\ln V}.
+  \label{eq:mass-budget}
+\end{equation}
+% end:mass_budget
+\end{theorem}
+
+\begin{proof}
+Set $u := \RePart z - b$, $v := |\ImPart z|$, $a := xy > 0$, $D := y^2 - x^2 \ge 0$, and $L := x^2 + y^2 - 2a^2 \ge 0$ (since $x^2, y^2 \le 1$ implies $x^2(1-y^2)+y^2(1-x^2) = L \ge 0$). Direct algebraic expansion gives
+\[(2ab)^2 + D^2 = L^2 - 4a^2\bigl[(1-x^2)(1-y^2) - b^2\bigr] \le L^2.\]
+Since $u^2 + v^2 \le a^2$, Cauchy--Schwarz in $\mathbb{R}^2$ applied to $(2ab, D)$ and $(u, v)$ yields $2abu + Dv \le aL$, i.e., $Dv \le a(L - 2bu)$. Expanding $|z|^2 = (b+u)^2 + v^2 = b^2 + 2bu + u^2 + v^2 \le (1-x^2)(1-y^2) + a^2 + 2bu = 1 - L + 2bu$ gives $L - 2bu \le 1 - |z|^2$, proving~\eqref{eq:disk-ineq}. In particular $0 \le Dv \le a(1-|z|^2)$ forces $|z|\le 1$.
+
+Next, since $2x(y-x) = y^2-x^2 - (y-x)^2 \le y^2-x^2$ and $1-|z|^2 = 2(1-|z|) - (1-|z|)^2 \le 2(1-|z|)$, inequality~\eqref{eq:disk-ineq} simplifies immediately to
+\begin{equation}
+  (y-x)\,|\ImPart z| \le y\,(1 - |z|).
+  \label{eq:im-ineq}
+\end{equation}
+Also, whenever $\RePart z \le 0$, since $b\ge 0$ we have $|z|^2 = (\RePart z)^2 + (\ImPart z)^2 \le (\RePart z - b)^2 + (\ImPart z)^2 \le (xy)^2$, so $|z| \le xy \le x$ (as $y\le 1$).
+
+To prove~\eqref{eq:angle-ineq}, if $z=0$ then $|\Arg z|=0 \le y\pi(1-0)$ holds trivially. For $z\neq 0$, consider two cases. If $|\Arg z| \le \pi/2$: when $|z| \le 1/2$, we have $(y-x)|\Arg z| \le y(\pi/2) \le y\pi(1-|z|)$; when $|z| > 1/2$, using $(2/\pi)|\Arg z| \le \sin|\Arg z| = |\ImPart z|/|z| \le 2|\ImPart z|$ gives $|\Arg z| \le \pi|\ImPart z|$, and~\eqref{eq:im-ineq} yields~\eqref{eq:angle-ineq}. If $|\Arg z| > \pi/2$, then $\RePart z \le 0$, so $|z|\le x$ and $y|z|\le x$, hence $(y-x)|\Arg z| \le (y-x)\pi \le y(1-|z|)\pi$.
+
+To prove~\eqref{eq:chord-ineq}: if $\RePart z \ge 0$, then $|1-z| \le (1-\RePart z) + |\ImPart z| \le (1-|z|) + 2|\ImPart z|$ (since $|z|\le \RePart z + |\ImPart z|$), so multiplying by $(y-x)$ and applying~\eqref{eq:im-ineq} gives $(y-x)|1-z| \le (y-x)(1-|z|) + 2y(1-|z|) \le 3y(1-|z|)$. If $\RePart z < 0$, then $|z|\le x$, $|1-z|\le 2$, and $y|z|\le x$ implies $(y-x)|1-z| \le 2(y-x) \le 2y(1-|z|) \le 3y(1-|z|)$.
+
+For accumulation across steps $j\in J$: if any $z_j=0$, then $\prod_{j\in J} z_j = 0$ and the second inequality in~\eqref{eq:prod-exp} holds trivially; otherwise~\eqref{eq:angle-ineq} and $\delta y_j \le y_j-x_j$ imply $|z_j| \le 1 - \frac{\delta}{\pi}|\Arg z_j| \le \exp(-\frac{\delta}{\pi}|\Arg z_j|)$, and multiplying over $j\in J$ yields the second inequality of~\eqref{eq:prod-exp}. For the reduced two-level density matrix $\rho$ after tracing over all unread dark contact labels, the off-diagonal element is $\rho_{ba} = \rho_{ba}(0)\prod_{j\in J} z_j$ with $|\rho_{ba}(0)|\le 1/2$ by positivity. A history-blind fixed balanced Ramsey analyzer scanned only in phase $\phi$ maps the reduced state to signed population difference $2\RePart(e^{-i\phi}\rho_{ba})$, whose peak-to-trough half-range contrast is $V = 2|\rho_{ba}| \le \bigl|\prod_{j\in J} z_j\bigr|$. Substituting $\delta = f/F$ and $\sum_{j\in J}|\Arg z_j| \ge 2\pi f t$ into~\eqref{eq:prod-exp} gives~\eqref{eq:mass-budget}.
+\end{proof}
+
+\begin{remark}[Necessity of the History-Blind Analyzer Premise]
+The history-blind restriction in Theorem~\ref{thm:calcium} is essential: counting every trial without post-selection does not by itself forbid a reader from using dark contact labels adaptively. For example, in the three-row apparatus of Proposition~\ref{prop:counterexample} ($\epsilon=10^{-3}$, $r=1-4\epsilon$) with ion-like group $S=\{0,2\}$ (internal probabilities $\epsilon$ and $3\epsilon$), applying two dark steps with turn $\operatorname{diag}(1,-1)$ on internal labels and identity otherwise gives scalar stationary updates with step overlap $z=r$, hence reduced dark coherence $r^2$. A history-aware reader that flips the sign parity whenever an odd number of internal contacts occurred before executing the mutual-contact Hadamard turn achieves unconditional signed half-range $r(r+2\sqrt{3}\epsilon)^2 > r^2$ without discarding any trials. (This feedback construction does not generate optical winding, and does not affect the two-disk inequalities~\eqref{eq:disk-ineq}--\eqref{eq:chord-ineq}.)
+\end{remark}
+
+\subsection{Comparison with Brandl et al.\ (2016) and Chwalla et al.\ (2009)}
+\label{sec:brandl}
+
+For $^{40}\mathrm{Ca}^+$, the BIPM~2025 recommended optical clock frequency is $411.042\,\mathrm{THz}$~\cite{BIPM2025} and the NIST neutral $^{40}\mathrm{Ca}$ isotope mass is $39.9626\,\mathrm{u}$~\cite{NISTCa} (the single-electron ionization deficit $\approx 5.5\times 10^{-4}\,\mathrm{u}$ is negligible at this scale). Taking a conservative upper bound $M_{\mathrm{high}} \le 41\,\mathrm{u}$ gives $F = M_{\mathrm{high}}c^2/h \le 9.235\times 10^{24}\,\mathrm{Hz} < 10^{25}\,\mathrm{Hz}$ (accommodating ionization, optical excitation, and Zeeman shifts with ample margin). Together with the conservative frequency floor $f \ge 400\,\mathrm{THz}$, this fixes $\delta = f/F \ge 4\times 10^{-11}$.
+
+Brandl et al.~\cite{Brandl2016} (Fig.~18, p.~11, $m_j=-1/2$ transition) report a Gaussian optical Ramsey contrast decay time of $18.2\pm 0.8\,\mathrm{ms}$. Direct vector-geometry readout of the unmodified arXiv PDF (\texttt{arXiv:1607.04980}; SHA-256 and supplied PDF axis-calibration parameters bundled in the companion package, imported maximum tick residual $0.006\,\mathrm{pt}$)
+% inline:brandl_geom
+converts the interior data diamond to center $\approx (9.99975\,\mathrm{ms},\; 0.523565)$ (the glyph-center mass bounds below use the full-precision converted coordinates $(9.99975081\,\mathrm{ms},\; 0.52356531)$), with downward-rounded whole-glyph plus $0.2\,\mathrm{pt}$ margin lower bounds $(9.68764\,\mathrm{ms},\; 0.502892)$.
+% end:brandl_geom
+Because Fig.~18 prints no pointwise vertical error bars and does not separately document trial-level normalization or fluorescence discrimination for every plotted point, we treat $t = 9.0\,\mathrm{ms}$ and $V = 0.50$ strictly as conservative graphical inputs identified with the full-trial contrast $V$ of Theorem~\ref{thm:calcium}, without assigning statistical coverage.
+
+\begin{corollary}[Calcium-40 Mass Floor and Reverse Cycle-Share Bound]
+\label{cor:calcium}
+Under the hypotheses of Theorem~\ref{thm:calcium} with $f\ge 400\,\mathrm{THz}$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Required participating carrier mass:} Maintaining $V\ge 0.50$ at $t\ge 9.0\,\mathrm{ms}$ while resolving all optical turns in the ensemble step-overlap principal angles $\Arg z_j$ implies (each bound rounded downward separately from~\eqref{eq:mass-budget})
+% inline:ca_mass
+\[F \ge 4.1549\times 10^{27}\,\mathrm{Hz}, \qquad M_{\mathrm{high}} \ge 18{,}447.2\,\mathrm{u}\]
+(and from the full-precision converted glyph center: $F \ge 4.9450\times 10^{27}\,\mathrm{Hz}$ and $M_{\mathrm{high}} \ge 21{,}955.2\,\mathrm{u}$),
+% end:ca_mass
+exceeding the $\approx 40\,\mathrm{u}$ calcium ion mass by a factor greater than $460$.
+\item \emph{Full-turn ceiling and winding-free converse at $F\le 10^{25}\,\mathrm{Hz}$:} At $F\le 10^{25}\,\mathrm{Hz}$ ($\delta \ge 4\times 10^{-11}$), resolving all optical turns leaves $V \le e^{-160} \approx 3.26\times 10^{-70} < 10^{-64}$ already at $t = 5\,\mathrm{ms}$ (and $V \le e^{-32} \approx 1.27\times 10^{-14}$ at $t = 1\,\mathrm{ms}$, against Chwalla et al.~\cite{Chwalla2009} who report $\ge 86\%$ contrast at $1\,\mathrm{ms}$ with $>99\%$ fluorescence discrimination). Conversely, \emph{without assuming optical winding}, observing $V\ge 0.50$ at $9.0\,\mathrm{ms}$ forces
+% inline:ca_share
+\[\frac{\sum_j |\Arg z_j|}{2\pi f t} \le \frac{10^{25}\ln 2}{2(4\times 10^{14})^2(9\times 10^{-3})} = \frac{10^{25}\ln 2}{2.88\times 10^{27}} \approx 0.0024068 \le 0.002407 < \frac{1}{400}.\]
+% end:ca_share
+\end{enumerate}
+\end{corollary}
+
+\begin{table}[htbp]
+\centering
+\caption{Nearest-rounded evaluations of the required participating mass equivalent $M_{\min} = 2f^2 t / (m_u c^2 (-\ln V)/h)$ under Theorem~\ref{thm:calcium} at $f=400\,\mathrm{THz}$ (downward-rounded certified lower bounds appear in Corollary~\ref{cor:calcium}), compared with neutral $^{40}\mathrm{Ca}$ ($39.96\,\mathrm{u}$). Delay and contrast inputs are \texttt{[Model input / derived bound]} (digitized Brandl et al.\ graphical readouts without pointwise error bars, plus Chwalla et al.\ 1\,ms floor); $F_{\min}$ and $M_{\min}$ are \texttt{[Calculated]}.}
+\label{tab:calcium}
+\small
+% table:calcium
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Optical input & Delay $t$ (ms) & Contrast $V$ & Min.\ carrier $F_{\min}$ (Hz) & Min.\ mass ($\mathrm{u}$) \\
+\midrule
+Brandl Fig.~18 (conservative) & $9.000$ & $0.5000$ & $4.155\times 10^{27}$ & $18447.3$ \\
+Brandl Fig.~18 (lower edge) & $9.688$ & $0.5029$ & $4.510\times 10^{27}$ & $20023.4$ \\
+Brandl Fig.~18 (glyph center) & $10.000$ & $0.5236$ & $4.945\times 10^{27}$ & $21955.2$ \\
+Chwalla et al.\ (1 ms floor) & $1.000$ & $0.8600$ & $2.122\times 10^{27}$ & $9419.9$ \\
+\bottomrule
+\end{tabular}
+% end:calcium
+\end{table}
+
+\subsection{Winding-Free Uniform Delay-Window Protocol}
+
+An optical Ramsey fringe measured against a continuous laser at discrete detunings or fixed delays does not by itself unwrap the total number of internal phase turns. The chord inequality~\eqref{eq:chord-ineq} eliminates any angle-lifting assumption entirely when the readout delay is sampled uniformly across a continuous window $[0,T]$ against a free-running reference laser of angular frequency $\omega = 2\pi f$.
+
+\begin{theorem}[Winding-Free Uniform Delay-Window Bound]
+\label{thm:window}
+Fix window duration $T>0$ and reference angular frequency $\omega>0$. Suppose a dark coherence sequence $A_0, A_1, \dots, A_n\in\mathbb{C}$ satisfies $|A_0|\le 1$ and $A_{j+1}=A_j z_j$ at arbitrary contact times $0 = t_0 \le t_1 \le \dots \le t_n = T$, where each actual step multiplier $z_j$ obeys the real-centered two-disk constraint~\eqref{eq:two-disks} in one common fixed phase reference ($0 \le b_j^2 \le (1-x_j^2)(1-y_j^2)$ with real $b_j\ge 0$ and $|z_j - b_j| \le x_j y_j$, i.e., $w_j = 1$) with uniform fractional gap $\delta y_j \le y_j - x_j$ ($0 < \delta \le 1$). Let $A(t) = A_j$ for $t\in[t_j, t_{j+1})$. Then the demodulated complex amplitude averaged over $[0,T]$ obeys
+% eq:window_bound
+\begin{equation}
+  \left|\frac{1}{T}\int_0^T e^{-i\omega t} A(t)\,\dd t\right| \le \frac{6}{\delta\,\omega\,T}.
+  \label{eq:window-bound}
+\end{equation}
+% end:window_bound
+The bound is preserved under arbitrary measurable classical mixtures of whole coherence trajectories independent of the sampled readout time. At $\delta = 4\times 10^{-11}$, $f = 400\,\mathrm{THz}$, and $T = 10\,\mathrm{ms}$,
+% inline:window
+\[\frac{6}{\delta\,\omega\,T} \approx 0.005968 \le \frac{1}{160} = 0.00625,\]
+% end:window
+whereas matched coherent propagation $A(t)=q e^{i\omega t}$ returns $\frac{1}{T}\int_0^T e^{-i\omega t} q e^{i\omega t}\,\dd t = q$.
+\end{theorem}
+
+\begin{proof}
+Define the cumulative normalized reference primitive $F(t) := \frac{1}{T}\int_0^t e^{-i\omega s}\,\dd s = \frac{e^{-i\omega t}-1}{-i\omega T}$, which satisfies $F(0)=0$ and $|F(t)| \le \frac{2}{\omega T} =: \varepsilon$ for all $t\in\mathbb{R}$. By~\eqref{eq:chord-ineq}, each step satisfies $\delta|A_j - A_{j+1}| = \delta|A_j||1-z_j| \le 3|A_j|(1-|z_j|) = 3(|A_j|-|A_{j+1}|)$, so telescoping gives
+\[\delta\sum_{j=0}^{n-1} |A_j - A_{j+1}| \le 3(|A_0| - |A_n|).\]
+Writing the integral as $\sum_{j=0}^{n-1} (F(t_{j+1})-F(t_j)) A_j$ and summing by parts using $F(0)=0$,
+\[\frac{1}{T}\int_0^T e^{-i\omega t} A(t)\,\dd t = F(T) A_n + \sum_{j=0}^{n-1} F(t_{j+1})(A_j - A_{j+1}).\]
+Taking moduli, multiplying by $\delta$, and using $|F(t)|\le \varepsilon$, $\delta\le 1 < 3$, and $|A_0|\le 1$,
+\[\delta\left|\frac{1}{T}\int_0^T e^{-i\omega t} A(t)\,\dd t\right|
+  \le \varepsilon\bigl(\delta|A_n| + 3(|A_0|-|A_n|)\bigr)
+  \le 3\varepsilon|A_0| \le \frac{6}{\omega T}.\]
+Dividing by $\delta$ yields~\eqref{eq:window-bound}. By convexity of the modulus, averaging over any measurable classical mixture of independent schedules preserves the bound. Note that existing published Ramsey scans are fixed-delay protocols rather than this randomized uniform-window test; any finite-grid implementation would replace $2/(\omega T)$ by the calibrated maximum partial-sum norm of the actual timing distribution.
+\end{proof}
+
+\subsection{Path-Information Observables in Schug et al.\ (2014)}
+\label{sec:schug}
+
+A distinct single-ion experiment by Schug et al.~\cite{Schug2014} (Fig.~10, p.~8) probes two magnetic sublevels of the metastable $^{40}\mathrm{Ca}^+$ state after a $12.5\,\mathrm{ns}$ interrupted optical excitation, comparing a $\Lambda$ configuration (both paths couple to a common excited level) against a $V$ configuration (paths couple to orthogonal excited levels). Both preparations can exhibit interference in a later mode-selected scattered photon. Total depletion of the metastable population, however, depends directly on whether the paths have already met without post-selection.
+
+Vector readout of all $49$ plotted settings per scheme in Fig.~10 of~\cite{Schug2014} (imported PDF extraction tick residual $0.0178\,\mathrm{pt}$; all $49$ phase, ordinate, and error-bar half-width triples per scheme are bundled in the companion package) followed by ordinary least-squares fits to $c_0 + c_1\cos(\pi\varphi) + s_1\sin(\pi\varphi)$ yields the first-harmonic depletion amplitudes in Table~\ref{tab:schug}. To assess deterministic robustness without imputing an unstated probability distribution to the printed error bars, we perturb every ordinate simultaneously by at most its printed half-bar plus $0.01$ percentage points (at fixed plotted phases) and bound the harmonic shift via the $L^1$ operator norm of the linear pseudoinverse rows. The resulting sensitivity intervals $[3.0511, 4.6243]$ pp ($\Lambda$) and $[0.0000, 0.8078]$ pp ($V$) are cleanly disjoint. This demonstrates experimentally why total population depletion and a later post-selected photon fringe answer different operational questions: the former tests whether paths have already recombined, while the latter selects a joint marker mode after the fact. It certifies neither exact zero modulation in the $V$ scheme nor an indelible microscopic history.
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{[Model input / derived bound]} + \texttt{[Calculated]} First-harmonic total-depletion amplitudes (in percentage points) recomputed by $3\times 3$ OLS across all $49$ digitized phase settings per scheme from Fig.~10 of Schug et al.~\cite{Schug2014} after $12.5\,\mathrm{ns}$ excitation, with deterministic worst-case $L^1$ ordinate sensitivity intervals.}
+\label{tab:schug}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+% table:schug
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Scheme & Constant & Cosine & Sine & Amp.\ (pp) & Radius (pp) & Interval (pp) \\
+\midrule
+$\Lambda$ (common excited) & $5.1951$ & $2.5607$ & $-2.8584$ & $3.8377$ & $0.7866$ & $[3.0511,\; 4.6243]$ \\
+$V$ (orthogonal excited) & $3.0904$ & $-0.0312$ & $0.1564$ & $0.1595$ & $0.6483$ & $[0.0000,\; 0.8078]$ \\
+\bottomrule
+\end{tabular}
+% end:schug
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+{\small\bfseries (a) Required carrier mass equivalent}\\[4pt]
+\begin{tikzpicture}[scale=0.82, font=\small]
+  \draw[->,thick] (0,0.4) -- (6.3,0.4) node[right] {$t$ (ms)};
+  \draw[->,thick] (0,0.4) -- (0,4.55) node[above] {$M_{\min}\;(\mathrm{u},\;\text{log scale})$};
+  \foreach \tv in {5,10,15,20} {
+    \draw ({0.3*\tv}, 0.33) -- ({0.3*\tv}, 0.47);
+    \node[below,font=\scriptsize] at ({0.3*\tv}, 0.30) {$\tv$};
+  }
+  \foreach \lv/\ll in {1/10^1,2/10^2,3/10^3,4/10^4,5/10^5} {
+    \draw (-0.07, {0.4+0.88*(\lv-1.0)}) -- (0.07, {0.4+0.88*(\lv-1.0)});
+    \node[left,font=\scriptsize] at (-0.09, {0.4+0.88*(\lv-1.0)}) {$\ll$};
+  }
+  \draw[moss,dashed,thick] (0, {0.4+0.88*(1.602-1.0)}) -- (6.0, {0.4+0.88*(1.602-1.0)});
+  \node[moss,anchor=south east,font=\scriptsize] at (5.95, {0.4+0.88*(1.602-1.0)+0.05}) {$^{40}\mathrm{Ca}$ mass ($39.96\,\mathrm{u}$)};
+  \begin{scope}[xshift=0cm, yshift=-0.48cm, xscale=0.3, yscale=0.88]
+% plot:ca_v50
+    \draw[wine,thick] plot[smooth] coordinates {(0.5,3.011) (1.0,3.312) (2.0,3.613) (3.0,3.789) (4.0,3.914) (5.0,4.011) (6.0,4.090) (7.0,4.157) (8.0,4.215) (9.0,4.266) (10.0,4.312) (12.0,4.391) (15.0,4.488) (18.0,4.567) (20.0,4.613)};
+% end:ca_v50
+% plot:ca_v86
+    \draw[sea,thick,densely dashed] plot[smooth] coordinates {(0.5,3.673) (1.0,3.974) (2.0,4.275) (3.0,4.451) (4.0,4.576) (5.0,4.673) (6.0,4.752) (7.0,4.819) (8.0,4.877) (9.0,4.928) (10.0,4.974) (12.0,5.053) (15.0,5.150) (18.0,5.229) (20.0,5.275)};
+% end:ca_v86
+  \end{scope}
+  \fill[wine] ({0.3*9.0}, {0.4+0.88*(4.266-1.0)}) circle (2.4pt);
+  \fill[ink] ({0.3*10.0}, {0.4+0.88*(4.342-1.0)}) circle (2.2pt);
+  \fill[sea] ({0.3*1.0}, {0.4+0.88*(3.974-1.0)}) circle (2.4pt);
+  \draw[<->,thick,slate] ({0.3*9.0}, {0.4+0.88*(1.602-1.0)+0.08}) -- ({0.3*9.0}, {0.4+0.88*(4.266-1.0)-0.08});
+  \node[slate,anchor=west,font=\scriptsize] at ({0.3*9.0+0.12}, 2.15) {$>460\times$ mass gap};
+  \node[wine,anchor=north west,font=\scriptsize] at (2.82,3.12) {$V=0.50$ ($18{,}447\,\mathrm{u}$ at $9\,\mathrm{ms}$)};
+  \node[sea,anchor=south west,font=\scriptsize] at (0.35,4.08) {$V=0.86$ (Chwalla $1\,\mathrm{ms}$)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+{\small\bfseries (b) Schug et al.\ Fig.~10 depletion}\\[4pt]
+\begin{tikzpicture}[scale=0.86, font=\small]
+  \draw[->,thick] (0,0.4) -- (5.5,0.4);
+  \draw[->,thick] (0,0.4) -- (0,4.55) node[above] {Depletion harmonic (pp)};
+  \foreach \pv in {0,1,2,3,4,5} {
+    \draw (-0.07, {0.4+0.72*\pv}) -- (0.07, {0.4+0.72*\pv});
+    \node[left,font=\scriptsize] at (-0.09, {0.4+0.72*\pv}) {$\pv$};
+  }
+% plot:schug_bars
+  \fill[sea!25] (0.90,0.4) rectangle (1.95,{0.4+0.72*3.8377});
+  \draw[sea,thick] (0.90,0.4) rectangle (1.95,{0.4+0.72*3.8377});
+  \draw[ink,thick] (1.425,{0.4+0.72*3.0511}) -- (1.425,{0.4+0.72*4.6243});
+  \draw[ink,thick] (1.18,{0.4+0.72*3.0511}) -- (1.67,{0.4+0.72*3.0511});
+  \draw[ink,thick] (1.18,{0.4+0.72*4.6243}) -- (1.67,{0.4+0.72*4.6243});
+  \node[below,align=center,font=\scriptsize] at (1.425,0.32) {$\Lambda$ scheme\\(common level)};
+  \node[sea,above,font=\scriptsize] at (1.425,{0.4+0.72*4.6243+0.08}) {$3.84$ pp};
+
+  \fill[wine!25] (3.45,0.4) rectangle (4.50,{0.4+0.72*0.1595});
+  \draw[wine,thick] (3.45,0.4) rectangle (4.50,{0.4+0.72*0.1595});
+  \draw[ink,thick] (3.975,{0.4+0.72*0.0000}) -- (3.975,{0.4+0.72*0.8078});
+  \draw[ink,thick] (3.73,{0.4+0.72*0.8078}) -- (4.22,{0.4+0.72*0.8078});
+  \node[below,align=center,font=\scriptsize] at (3.975,0.32) {$V$ scheme\\(orthogonal levels)};
+  \node[wine,above,font=\scriptsize] at (3.975,{0.4+0.72*0.8078+0.08}) {$0.16$ pp};
+% end:schug_bars
+
+  \draw[slate,dotted] (0.2,{0.4+0.72*0.8078}) -- (5.2,{0.4+0.72*0.8078});
+  \draw[slate,dotted] (0.2,{0.4+0.72*3.0511}) -- (5.2,{0.4+0.72*3.0511});
+  \node[slate,font=\scriptsize,align=center] at (3.90,{0.4+0.72*2.22}) {Disjoint deterministic\\sensitivity intervals};
+\end{tikzpicture}
+\end{minipage}
+\caption{\texttt{[Calculated]} Trapped $^{40}\mathrm{Ca}^+$ comparisons. (a) Minimum carrier mass equivalent $M_{\min}(t,V)$ required by Theorem~\ref{thm:calcium} if exclusive internal contacts resolve every optical turn in ensemble overlap principal angles at $400\,\mathrm{THz}$, showing the $>460\times$ gap between neutral $^{40}\mathrm{Ca}$ ($39.96\,\mathrm{u}$) and Brandl et al.\ Fig.~18 ($18{,}447\,\mathrm{u}$ conservative at $9\,\mathrm{ms}$, $21{,}955\,\mathrm{u}$ glyph center at $10\,\mathrm{ms}$). (b) Total-depletion first-harmonic amplitudes and deterministic bar-perturbation intervals from Schug et al.\ Fig.~10~\cite{Schug2014}.}
+\label{fig:calcium}
+\end{figure}
+
+\section{Experimental Discriminators, Perspective Equivalence, and Open Laws}
+\label{sec:discussion}
+
+\subsection{A Cleaner Microwave Cavity Discriminator}
+
+Because Chou et al.~\cite{Chou2024} varied only the second-pulse phase and archived aggregate counts without shot order, the present comparison cannot separate a failure of the small-background encoding from a failure of microscopic second-pulse covariance, common preparation, or mutual independence within two-setting comparisons. A decisive confirmatory laboratory test would pre-register the delay and statistic, record every shot with timestamps and failed preparations, and randomly interleave two routes to the same relative phase:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item Vary the final beam-splitter pump phase as in~\cite{Chou2024}.
+\item Hold the final beam splitter fixed, apply a calibrated frequency shift to one stored cavity during the dark interval, stop the shift prior to recombination, and reverse which rail receives the shift across interleaved blocks.
+\end{enumerate}
+Running definite $|01\rangle$ and $|10\rangle$ inputs, deliberately dephased mixtures, and both open and deliberately marked path configurations through the identical fixed detector would sharply narrow the test toward the mode-energy identification and the permanent-record law (while leaving preparation drift and hardware systematics to be controlled experimentally).
+
+\subsection{Returning-Clock Descriptions and Operational Equivalence}
+
+In an exchange apparatus, the same returning-clock experiment can be described from three starting points: starting with named participating sites and pair interactions, starting with a joint global state restricted to local access, or writing an ordinary quantum instrument $K_k = U_k\sqrt{P_k}$~\cite{DaviesLewis1970} acting on the same Hilbert space. Once the prepared state, available operations, and readout access are stipulated to match, all three descriptions generate identical probabilities for every finite recorded history as a direct operational identity. Identifying a returning body therefore requires repeatable operational interventions (or invariant dynamical relations) that break initial row symmetries; starting with named sites assumes that continuity. Bounded local access accounts for why two partial views of a single history can differ without introducing new observable predictions beyond the matched instrument.
+
+\subsection{Disposition and What Remains Open}
+
+Table~\ref{tab:disposition} collects the scientific disposition, epistemic provenance, and open obligations for all four parts of this investigation. The mathematical theorems are conditional and sound within their hypotheses; the empirical comparisons establish no departure from standard quantum mechanics and expose the precise physical laws that an exchange-based theory of clocks must still supply.
+
+\begin{table}[htbp]
+\centering
+\caption{Scientific disposition and provenance of the four investigations in this paper.}
+\label{tab:disposition}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+% table:disposition
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Component & Disposition & Provenance & Open physical obligation \\
+\midrule
+Boost phase law (Thm.~\ref{thm:boost}) & \textbf{Retain conditionally.} Linear energy phase follows from one deflecting contact + $\mathrm{SL}(2,\mathbb{C})$ resolved-map covariance. & Proved; symmetry and calibration \texttt{[Assumed]} & Derive which physical subsystems carry relative shift $T-R$, fix the scale $\kappa$, and establish resolved covariance from dynamics. \\
+Dual-rail cavity bound (Thms.~\ref{thm:cavity}--\ref{thm:material}) & \textbf{Conjunction challenged (exploratory).} $79.22\%$ exceeds $75.08\%$ ($p\le 2.354\times 10^{-7}$); above the relaxed-floor crossing $B_{\mathrm{cross}}\approx 0.597$ quanta the Thm.~\ref{thm:cavity} pricing family no longer excludes $79.22\%$ (while $B=0.6$ still caps at $\approx 79.5\%$); separately, Prop.~\ref{prop:counterexample} exhibits $99.6\%$ visibility at $B=498.5$ quanta. & \texttt{[Calculated]} from Zenodo; encoding, common prep., pulse covariance, mutual indep.\ \texttt{[Assumed]} & Identify which rows carry a microwave normal mode, certify absolute background energy, and test with fixed final pulse and shot timestamps. \\
+$^{40}\mathrm{Ca}^+$ optical contrast (Thms.~\ref{thm:calcium}--\ref{thm:window}) & \textbf{Incompatible with complete ion-only internal-contact model} under the adopted graphical contrast input: requires $\ge 18{,}447.2\,\mathrm{u}$ vs.\ $40\,\mathrm{u}$; ion supplies $<1/400$ of optical turns at $50\%$ contrast. & \texttt{[Model input / derived bound]} + \texttt{[Calculated]}; mass-gap, history-blind winding, contrast map \texttt{[Assumed]} & Determine whether optical phase arises from exterior/field couplings, collective carriers, or non-exclusive coherent histories; perform uniform-window test. \\
+Path-information separation (Sec.~\ref{sec:schug}) & \textbf{Confirmed observable distinction.} Total depletion separates $\Lambda$ ($3.84$ pp) from $V$ ($0.16$ pp); later photon selection answers a different question. & \texttt{[Model input / derived bound]} + \texttt{[Calculated]} & Specify independently which physical interactions leave irreversible records versus coherently erasable markers. \\
+\bottomrule
+\end{tabular}
+% end:disposition
+\end{table}
+
+\section*{Data Availability and Reproducibility}
+
+The pure-Python-standard-library companion package, unmodified CC~BY~4.0 count tables from Chou et al.\ (Zenodo \texttt{11099521}), digitized figure coordinate tables for Brandl et al.\ Fig.~18 and Schug et al.\ Fig.~10 (original arXiv PDFs are not redistributed; their SHA-256 digests are recorded in the JSON metadata), manuscript consistency checker, unit and adversarial mutation tests, and peer-review reports are archived at \url{https://github.com/jonwashburn/computations} under \texttt{papers/2026-12-exchange-clocks-and-cavity-tests/}. Running \texttt{python3 reproduce.py} \nolinkurl{--from-scratch} \texttt{<out-dir>} exhaustively verifies SHA-256 digests of all distributed files, recomputes numerical outputs offline from the bundled data, checks explicitly marked tables, directed numerical inequalities, marked displayed-equation inequalities/coefficients, and marked TikZ plot blocks in this manuscript via \texttt{check\_paper.py}, and runs the verification and mutation test suite. Unmarked prose and algebraic proofs in the text are checked by human and independent referee inspection rather than automated computation.
+
+\begin{thebibliography}{99}
+
+\bibitem{Washburn2026}
+J.~Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, Preprint v1.0, Zenodo (2026), \doi{10.5281/zenodo.25574765}.
+
+\bibitem{PenroseRindler1984}
+R.~Penrose and W.~Rindler, \emph{Spinors and Space-Time, Vol.~1: Two-Spinor Calculus and Relativistic Fields} (Cambridge University Press, Cambridge, 1984).
+
+\bibitem{DaviesLewis1970}
+E.~B.~Davies and J.~T.~Lewis, \emph{An operational approach to quantum probability}, Communications in Mathematical Physics \textbf{17}, 239--260 (1970), \doi{10.1007/BF01647093}.
+
+\bibitem{NielsenChuang2010}
+M.~A.~Nielsen and I.~L.~Chuang, \emph{Quantum Computation and Quantum Information}, 10th Anniversary Ed.\ (Cambridge University Press, Cambridge, 2010).
+
+\bibitem{Englert1996}
+B.-G.~Englert, \emph{Fringe Visibility and Which-Way Information: An Inequality}, Physical Review Letters \textbf{77}, 2154--2157 (1996), \doi{10.1103/PhysRevLett.77.2154}.
+
+\bibitem{Hoeffding1963}
+W.~Hoeffding, \emph{Probability Inequalities for Sums of Bounded Random Variables}, Journal of the American Statistical Association \textbf{58}, 13--30 (1963), \doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{Chou2024}
+K.~S.~Chou et al., \emph{A superconducting dual-rail cavity qubit with erasure-detected logical measurements}, Nature Physics \textbf{20}, 1454--1460 (2024), \doi{10.1038/s41567-024-02539-4}.
+
+\bibitem{Chou2024Arxiv}
+K.~S.~Chou et al., \emph{Demonstrating a superconducting dual-rail cavity qubit with erasure-detected logical measurements}, arXiv:2307.03169 (2023), supplementary Table~I (cavity frequencies $7.16\,\mathrm{GHz}$ and $6.76\,\mathrm{GHz}$).
+
+\bibitem{Chou2024Data}
+K.~S.~Chou et al., \emph{Data for ``Demonstrating a superconducting dual-rail cavity qubit with erasure-detected logical measurements''}, Zenodo (2024), CC~BY~4.0, \doi{10.5281/zenodo.11099521}.
+
+\bibitem{Chapman2023}
+B.~J.~Chapman et al., \emph{High-On-Off-Ratio Beam-Splitter Interaction for Gates on Bosonically Encoded Qubits}, PRX Quantum \textbf{4}, 020355 (2023), \doi{10.1103/PRXQuantum.4.020355}.
+
+\bibitem{Brandl2016}
+M.~F.~Brandl et al., \emph{Cryogenic setup for trapped ion quantum computing}, arXiv:1607.04980 (2016), Fig.~18 (p.~11).
+
+\bibitem{Chwalla2009}
+M.~Chwalla et al., \emph{Absolute Frequency Measurement of the $^{40}\mathrm{Ca}^+$ $4s\,^2S_{1/2}$--$3d\,^2D_{5/2}$ Clock Transition}, Physical Review Letters \textbf{102}, 023002 (2009), arXiv:0806.1414.
+
+\bibitem{Schug2014}
+M.~Schug et al., \emph{Quantum interference in the absorption and emission of single photons by a single ion}, Physical Review A \textbf{90}, 023829 (2014), arXiv:1406.4049, Fig.~10 (p.~8).
+
+\bibitem{BIPM2025}
+Bureau International des Poids et Mesures (BIPM), \emph{Recommended values of standard frequencies: $^{40}\mathrm{Ca}^+$ ($411\,\mathrm{THz}$)}, \url{https://www.bipm.org/documents/20126/288515003/40Ca%2B_411THz_2025/fb0a8014-32b2-e2ab-639f-f3313ded1edc} (2025).
+
+\bibitem{CODATA2022}
+National Institute of Standards and Technology (NIST), \emph{2022 CODATA Recommended Values of the Fundamental Physical Constants}, \url{https://physics.nist.gov/cuu/pdf/all.pdf} (2024).
+
+\bibitem{NISTCa}
+National Institute of Standards and Technology (NIST), \emph{Atomic Weights and Isotopic Compositions for Calcium}, \url{https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Ca} (2024).
+
+\end{thebibliography}
+
+\end{document}

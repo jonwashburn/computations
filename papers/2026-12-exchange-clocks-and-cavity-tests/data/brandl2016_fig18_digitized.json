@@ -1,0 +1,26 @@
+{
+  "source": "M. F. Brandl et al., arXiv:1607.04980 (2016), Fig. 18 (p. 11, m_j = -1/2 optical Ramsey contrast)",
+  "pdf_sha256": "6573c7bfeda95db95de9df93eaf4baac9d50a5034fb77a7833a40bceeb59f13c",
+  "axis_calibration_pdf_pt": {
+    "x_origin_pt": 87.96,
+    "x_pt_per_ms": 8.026,
+    "y_at_v010_pt": 632.85,
+    "y_pt_per_unit_contrast": 148.29,
+    "max_tick_residual_pt": 0.006,
+    "max_text_residual_pt": 0.72
+  },
+  "diamond_rect_pdf_pt": {
+    "left": 165.913,
+    "top": 567.174,
+    "right": 170.523,
+    "bottom": 572.905
+  },
+  "glyph_margin_pt": 0.2,
+  "conservative_inputs": {
+    "delay_ms": 9.0,
+    "contrast": 0.5
+  },
+  "reported_gaussian_decay_ms": 18.2,
+  "reported_gaussian_decay_err_ms": 0.8,
+  "note": "No pointwise error bars appear in Brandl Fig. 18; lower bounds are graphical geometry bounds only."
+}
