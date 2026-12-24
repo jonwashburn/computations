@@ -1,0 +1,534 @@
+\documentclass[12pt]{article}
+\newif\ifHouse
+\IfFileExists{recognitionphysics-paper.sty}{\Housetrue}{\Housefalse}
+\ifHouse
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,caption,tikz,hyperref}
+  \usetikzlibrary{arrows.meta}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}
+    {\LARGE\bfseries #1\par}\bigskip #2\par #3\par #4\end{center}}
+  \setlength{\emergencystretch}{2em}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+\fi
+\hypersetup{pdftitle={When Does Clock Order Change Detector Predictions?},
+  pdfauthor={Jonathan Washburn},pdfsubject={Chronological order, coherent detector sequences and unread radiation}}
+\RecognitionRunningHeads{When Does Clock Order Change Detector Predictions?}{Jonathan Washburn}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\brak}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\assumed}{\textsf{\footnotesize [Assumed]}}
+\newcommand{\given}{\textsf{\footnotesize [Control]}}
+\newcommand{\calc}{\textsf{\footnotesize [Calculated]}}
+\DeclareMathOperator{\arcosh}{arcosh}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{When Does Clock Order\\Change Detector Predictions?}{Jonathan Washburn}
+{Recognition Physics Institute, Austin, Texas}{jon@recognitionphysics.org}
+
+\begin{abstract}
+Each of two detectors finishes a pulse before light from the other can arrive. Moving clocks can reverse the order of these pulses. Update the same experiment in each order. Do the two calculations give the same odds when the records meet?
+
+On a ring, two detectors trade a single excitation with $n+1$ light modes. We assume exchange-only coupling and lossless storage. For unit response at arrival and a speed ceiling $0<S<1$, the least possible peak transfer amplitude at reversible delays is the Dolph--Chebyshev ripple $R=1/T_n(1/\sin(\pi S/2))$. With pulse areas bounded by $\pi$ and no bound on peak strength, one can retune the detectors for uniform agreement over sequences of up to $N$ separated pulse pairs exactly when $NR\to0$ as $n$ grows. The sequence exposing failure reverses the order only within pairs. Light returns between pairs. Both the pulses and the writing take positive time. The necessity proof and our example of a large discrepancy use the exchange rule. Even unanimous clocks below the ceiling can predict an early response.
+
+Separately, we prescribe charge paths, their amplitudes, a light law and a common final measurement. We fix the incoming field on one laboratory surface. For opposite complete orders the differences of all joint probabilities vanish as we remove the same laboratory damping in both calculations. The joint overlap contains a multiplier with a positive real limit. Both predictions can vary together. Neither individual limiting probabilities nor a visible correction follow. Connecting the two models requires a dynamical detector.
+\end{abstract}
+
+\section{What two people can compare}
+
+A technician at A and a technician at B each press a mark into a strip. They later lay the strips side by side, lining up the trial numbers. It matters whether the two marks in a row match. Two identical histograms, one sent from each station, lose that information.
+
+There is a second way to lose information. Suppose a calculation updates the state of the experiment first at A, then at B. Another calculation puts B first. If the first update changes what the second can do, the two calculations may predict different fractions of matching rows. A physical trial supplies just one pair of marks. The disagreement would be between rules for predicting that pair. To decide whether either rule works we need to specify the operations.
+
+We use $c=\hbar=1$. A frame here is a system of coordinates with synchronized clocks. The time assigned to a distant event differs from the time a photograph of it arrives. For a boost of speed $v$ along the line of stations write
+\begin{equation}\label{eq:clock}
+ s=b^0+\gamma(t-vx),\qquad x'=b^1+\gamma(x-vt),\qquad
+ \gamma=(1-v^2)^{-1/2}.
+\end{equation}
+Transverse coordinates change only by translation. If both stations work throughout $[0,d]$ at $x=0,L$ with $0<d<L$, every cross pair has spacelike separation. The time available is shorter than the light travel time. At $vL<-d$ the entire A interval comes first. At $vL>d$ it comes last.
+
+% BEGIN clocks
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Speed $v$ & A window & B window & First to finish\\
+\midrule
+$-3/5$ & $[0,5/2]$ & $[15/4,25/4]$ & A before B begins\\
+$0$ & $[0,2]$ & $[0,2]$ & Tie\\
+$+3/5$ & $[0,5/2]$ & $[-15/4,-5/4]$ & B before A begins\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\calc\ Windows from (\ref{eq:clock}) for $L=5$, $d=2$, $b^0=0$.
+\end{center}
+% END clocks
+
+By Exchange Physics here we mean an account of a measurement in terms of the participants and the exchanges that produce a readable memory. We follow the preparation, the transfers of momentum and light, and the writing of the result. We study two questions about that description. First, how often can two detectors reuse the same field before a change of clock order can affect the predicted readings? Second, what does a comparison of two complete time orders give if we specify the charged trajectories themselves? We supply the physical inputs separately in each case. We do not assume that the first model converges to the second.
+
+\subsection{What is already known}
+
+The Tomonaga--Schwinger integrability condition asks whether the evolution is independent of how a spacelike surface advances \cite{tomonaga,schwinger}. Commutation of interaction densities at spacelike separation is the familiar local test. Fewster and Verch obtain order independence for causally disjoint probe couplings under causal factorization \cite{fewster}. Here the issue is how to test a proposed realization in which that property is in question. Time ordering can matter for spatially extended detector models \cite{broken}. A finite set of cavity modes can produce signals outside the intended causal region \cite{cavity}. Restricting the interaction itself can also violate causality, as in analyses of the rotating-wave approximation \cite{rwa,causality}. Our exchange rule is a premise. We make no accuracy claim for it as an approximation to a full coupling.
+
+The minimax polynomial is classical \cite{lynch}, as is the geometry of amplifying an amplitude by reflections \cite{brassard}. Our ring result connects the two at the level of a probability for a completed experiment. It includes overlapping drives in the upper bound and realizes the converse with the same controls in opposite clock orders. For the separate path calculation, work on charged interferometers has analyzed both phases and loss of contrast from the photon field \cite{sugiyama}. Vanishing of the field commutator at spacelike separation is familiar \cite{causality}. We give a finite-damping bound for the order change with shared input, and track its effect all the way to the joint probabilities.
+
+\section{The test at the meeting}
+
+Fix the physical preparation, events, settings, durations, causal constraints, transport and available tests. Include recoil, memory and unobserved fields in the state until the last operation that can use them. An event list is an ordering of a finite set respecting a given partial order. For each event $e$ use its specified update $V_e$. A branch with a recorded result can be represented by an unnormalized vector, or the possible results can be written into orthogonal registers. We use the latter convention. For a list $w$ let $V_w$ denote its product with the first event acting first, hence on the right. A final outcome $o$ has weight
+\begin{equation}\label{eq:read}
+                   p_w(o)=\norm{M_o V_w \psi}^2.
+\end{equation}
+Here $\psi$ is a unit input, the updates preserve norm and $\sum_o M_o^\dagger M_o=I$. The outcome can include both local readings and a later comparison. Subscripts always follow station identity.
+
+A passive change of coordinates on the state spaces changes each update to $W_{\rm out} V_e W_{\rm in}^\dagger$ for unitary identifications $W$. Carry the input and the last test as well. The intermediate factors cancel. Where two charts propose different chronological products we must also test those products.
+
+\begin{proposition}[Accessible comparisons]\label{prop:compare}
+All admissible lists have the same law for all the specified inputs and tests if and only if every admissible adjacent exchange passes the following test. After its actual prefix $p$, for the same suffix $q$ and each available outcome, require
+\[
+ \norm{M_o V_q V_f V_e V_p\psi}^2
+ =
+ \norm{M_o V_q V_e V_f V_p\psi}^2 .
+\]
+The quantifiers include every such context.
+\end{proposition}
+\begin{proof}
+The two lists in the test are admissible, which proves necessity. To transform one ordering into another, move the first event of the target list left until first. Every event it passes must be incomparable with it, since both lists are allowed. Repeat on the remaining list. Applying the test along this chain proves sufficiency.
+\end{proof}
+
+This criterion allows a phase that no permitted continuation detects. If extra scheduling rules remove intermediate lists, the proof applies within connected components of the allowed exchange graph. A simultaneous drive needs its own evolution. The criterion cannot turn a simultaneous drive into an ordered product by declaration.
+
+\subsection{Two finite failures}
+
+Call the two states of a detector its hand positions, up for excited and down for empty. In a model with two separate emission channels, let each excited hand exchange its excitation with a photon in its own empty channel. An exchange pulse of area $\pi/2$ transfers the excitation completely. Start with both hands up. Retain the initial state and both single emissions but impose a single photon allowance across both channels. Either first exchange now disables the second. The ordered products give opposite single emissions with certainty. With the double emission restored, the two exchanges act on separate factors. A common background acting as a scalar on the prepared sector is counted once. Both orders then give the double emission. Conservation of total momentum in every exchange cannot supply a missing final state.
+
+A stronger failure uses one shared mode. In the one-excitation basis $A,B,F$ the letters denote the excited hand or the photon. Assume that the only generators during the trades, in the chosen interaction picture, are
+\[
+ H_A=\ket{F}\bra{A}+\ket{A}\bra{F},\qquad
+ H_B=\ket{F}\bra{B}+\ket{B}\bra{F}.
+\]
+Recoil can be included in each basis vector as in Section~\ref{sec:ring} with one mode, absorbing its constant relative phase into $B$. Start in $A$. Each pulse of area $\pi/2$ exchanges its two labels with factor $-\ii$. A first gives final $B$, whereas B first gives final $F$.
+
+Give both memories the same fair bit in advance, for example the state $(\ket{00}+\ket{11})/\sqrt2$. Each station flips its own bit if its hand is up. The reports mask the hands but preserve equality. No trials are discarded.
+
+% BEGIN masks
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Order & $00$ & $01$ & $10$ & $11$ & Match\\
+\midrule
+A first & $0$ & $1/2$ & $1/2$ & $0$ & $0$\\
+B first & $1/2$ & $0$ & $0$ & $1/2$ & $1$\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\calc\ Joint probabilities for the masked bits, listed A then B.
+\end{center}
+% END masks
+
+Either bit alone is fair in both rows. Under the simultaneous generator $H_A+H_B$, only $(A+B)/\sqrt2$ couples to $F$, with strength $\sqrt2$. The match probability is the photon weight $\sin^2(\sqrt2\,t)/2$. The shared mode is an explicit coupling. There is no justification here for treating the two products as equivalent spacelike implementations.
+
+\section{A charged ring with a physical readout}\label{sec:ring}
+
+\assumed\ The apparatus has circumference $2\pi$. Its stationary detectors lie half a turn apart, at $x_A=0$ and $x_B=\pi$ in a chosen cut of the ring. Light travels in one direction. Keep $m=n+1$ modes with integer frequencies and momenta $j=1,\ldots,m$. Supply externally timed controls, a stationary support without kinetic dispersion, and the spectrum and clock rule below. Momentum is counted modulo $D=2(m+1)$. The drives conserve the number of excitations. Lowering a hand creates one photon, and raising a hand removes one. Simultaneously raising a hand and creating a photon is excluded by assumption. For the sequence experiment, store the full state without loss between drives.
+
+These are model choices. A mode cutoff alone imposes no such exchange rule. If a pulse can excite a hand while creating a photon, it can leave our one-excitation space. The reflection sequence and the necessity proof below rely on staying in that space. The rule is especially consequential here because the hands have equal free energy. We do not infer it by neglecting a rapidly oscillating term. The clock rule uses a specified cut, with no assertion of a global Lorentz symmetry of a periodic space.
+
+\subsection{Preparation and recoil}
+
+In the driven sector there is one excitation. The label $h$ is $A$, $B$ or $F_j$ for the two excited hands or one photon with both hands down. Put $r(A)=r(B)=0$ and $r(F_j)=j$. A basis state $(p,h)$ has momenta
+\[
+                (-p-r(h),\ p,\ r(h))
+\]
+for A, B and light. Begin with $p=0$ and hand A excited. The relative position measurement has projectors onto the packets
+\begin{equation}\label{eq:packet}
+    (\Psi_b a)(p,h)= D^{-1/2}\chi(pb)a_h,\qquad
+    \chi(z)=\exp(2\pi\ii z/D),\qquad b\in\mathbb Z/D\mathbb Z .
+\end{equation}
+Indeed $\sum_p\chi(p(b-b'))=D\,\mathbf1_{b=b'}$. This measurement is joint and occurs in the common past. Each answer has probability $1/D$. Multiply B's momentum component by $\chi(p(b_*-b))$ after answer $b$, where $b_*=-(m+1)$. This local diagonal control prepares the same relative packet on every branch. Sum over all the initial answers. No selection of favorable runs is needed.
+
+Take a reciprocal momentum transfer with matrix element $K(p-q)$ from $q$ to $p$ at fixed $h$, for a real even $K$. It gives opposite kicks to the two charges. On (\ref{eq:packet}) it has the real eigenvalue $V(b)=\sum_q K(q)\chi(-qb)$. A scalar offset $-V(b_*)$ removes its common energy on the prepared packet. We retain the free energy $H F_j=jF_j$ and $HA=HB=0$.
+
+A local emission lowers one hand and takes $j$ from that charge. In an A emission $p$ is unchanged. In a B emission the input momentum of B was $p+j$ for output $p$. Its additional factor is $\chi(jb_*)=\ee^{-\ii j\pi}$. Absorption is the adjoint. A shift of the uniform packet in momentum multiplies every component by this same phase. In particular a completed transfer at a specified frequency leaves no independent momentum label for that frequency once the photon has been absorbed. Thus the sector is invariant and the map $a\mapsto\Psi_{b_*}a$ is an isometry onto the packet used throughout the drives. This reduction accounts for recoil even when it is unread. Enlarging the list of states outside the sector has no effect if the same entries and conservation rules are used.
+
+\subsection{What a pulse does}
+
+Let $f,g\in\CC^m$ be unit mode profiles. Remove free propagation by the interaction picture. The two field vectors, parametrized by the stations' own laboratory times, are
+\[
+        a_j(t)=f_j\ee^{\ii jt},\qquad
+        b_j(u)=g_j\ee^{\ii j(u-\pi)} .
+\]
+Write $C_A(t)=\ket{a(t)}\bra A+\ket A\bra{a(t)}$ and define $C_B(u)$ with $B,b(u)$. A pulse at A starting at $t$ with duration $s>0$ and real area $\alpha$ multiplies $C_A$ by $\alpha/s$ throughout the pulse. At B use start $u$, the same width and area $\beta$. An area is strength integrated over time. With a fixed vector, area $\pi/2$ exchanges the hand with the vector up to factor $-\ii$, and $\pi$ changes the sign of both. The exact finite pulse uses the changing vector.
+
+For each clock divide elapsed chart time in (\ref{eq:clock}) by $\gamma$ after subtracting the offset. In these units the A and B intervals start at $t$ and $u-v\pi$. The free rate per chart time is $j/\gamma$ and at station $x$ the mode setting includes $\ee^{\ii jvx}$. Multiplying this by the free interaction-picture phase $\ee^{\ii j(t-vx)}$ restores $\ee^{\ii jt}$. The drive strength per chart time is divided by $\gamma$ as well. Thus the local vector and the integrated strength at every physical event are identified before ordering. During overlap add the two interactions, counting the free generator once in the original picture. This is a proposed rule for evolving in each clock. A passive relabeling of an already specified evolution could never change its probabilities.
+
+A slot comprises one such pulse pair, possibly with one or both areas zero. Retain the entire output for the next slot. To implement any finite list of start phases without inter-slot ambiguity, enclose each pair between laboratory times $\min(t,u)-\pi-1$ and $\max(t,u)+s+\pi$ at A. These cuts leave room for the two intervals for every $|v|<1$. Starting with the last pair and working backwards, translate each earlier pair sufficiently far back by whole periods $2\pi$ to separate these slots. All integer mode phases are preserved and all physical waits go forward.
+
+\subsection{Writing and bringing the records together}\label{sec:write}
+
+At its last switch-off each station writes into a blank bit. Let $X$ exchange the two bit values. A local term with time integral $(\pi/2)(I-X)$ conditional on the excited hand implements $X$, since the eigenvalues of $X$ are $\pm1$. It acts for a positive duration chosen by the apparatus. The drive at the other station never changes this hand label. The writer therefore commutes with the remaining interactions and with the other writer. Reading each memory at completion gives the two hand probabilities, even if a write overlaps the other drive.
+
+For clarity we give a possible transport. Enlarge the travel sector to allow both orientations of B's hand at each fixed A label and light occupation. Switch off emission. For two neighboring relative positions $b_0,b_1$, let orientation $c$ select $b_c$, with the present position assigned to the known B reading. At each subsequent step the assignment follows the new orientation, determined by the stored reading and the step count. On B use diagonal energy $\lambda-V(b_c)$ in a convention without the previous scalar offset. Use off-diagonal matrix element $-\lambda\chi(p(b_c-b_{c'}))$ from $c'$ to $c$ at momentum $p$. On the two packets (\ref{eq:packet}) the character translates $b_{c'}$ into $b_c$. The mutual interaction contributes $V(b_c)$. The resulting generator is $\lambda(I-X)$ on the orientation packets, plus free light. With step duration $\tau$ and $\lambda=\pi/(2\tau)$ the packet moves by one cell, its hand flips and both memories remain intact. During a step it can occupy both neighbors.
+
+With cell spacing $\Delta=\pi/(m+1)$, wait $\pi$ from a cut at A after the writes, then go from B to A in $m+1$ steps of laboratory duration $2\Delta$. The chart wait and step durations are $\gamma(1-v)\pi$ and $\gamma(2+v)\Delta$, respectively, both positive. Calibrate each turn to the same area. The final location measurement gives coincidence. These controls are supplied and can grow with resolution.
+
+Let $U_v$ be the product of all interaction-picture slots, $\Pi_o$ the mask for hand pattern $o$, $o'$ the later bit pair and $z$ the later relative position. Orthogonality of the first readings and preservation of each bit give
+\begin{equation}\label{eq:meeting}
+ \Pr_v(o,z,o')=\mathbf1_{z=0}\,\mathbf1_{o'=o}\,\norm{\Pi_o U_v\ket A}^2 .
+\end{equation}
+Both down includes the entire photon subspace. The event used below is $o=o'=(0,1)$ and $z=0$, with $1$ denoting up. In either description the participants find the marks they wrote. With one excitation, B alone can count this row. The example of two fair bits in Section~2.1 needs both records.
+
+\section{How long can all the allowed clocks agree?}\label{sec:theorem}
+
+The complex transfer amplitude at physical delay $y=u-t$ is
+\begin{equation}\label{eq:transfer}
+ h(y)=b(u)^\dagger a(t)
+ =\sum_{j=1}^m\overline{g_j} f_j\,\ee^{\ii j(\pi-y)}
+ =zP(z),\qquad z=\ee^{\ii(\pi-y)} .
+\end{equation}
+Its modulus at arrival $y=\pi$ is required to be one. This calibrates the response of the mode profiles. Equality in Cauchy--Schwarz then makes the two profiles equal up to a global phase. For $|v|\le S<1$ the sign of $y-v\pi$ can change between clocks only in $|y|\le S\pi$. We call the maximum of $|h|$ there the ripple. The endpoint values matter by continuity even when only strict reversals are tested.
+
+\begin{theorem}[Sharp length criterion]\label{thm:length}
+In the one-excitation exchange model of Section~\ref{sec:ring}, for each $n$ take $m=n+1$, a ceiling $0<S_n<1$ and a nonnegative integer $N_n$. Define
+\begin{equation}\label{eq:limit}
+ \rho_n=\sin(\pi S_n/2),\quad \zeta_n=1/\rho_n,\quad
+ R_n=\frac{1}{T_n(\zeta_n)}=\frac{1}{\cosh(n\arcosh \zeta_n)} ,
+\end{equation}
+where $T_n(\cos x)=\cos(nx)$. The minimum ripple is $R_n$. Compare the two clock-order rules of Section~3.2 on the same laboratory apparatus. A minimizing profile gives the finite bound (\ref{eq:upper}) for every meeting event.
+Fix any finite $M_0\ge\pi$. There is a choice of calibrated profiles for which every probability difference in (\ref{eq:meeting}) tends to zero uniformly over both clock speeds, lists of at most $N_n$ slots, positive widths and areas $|\alpha|,|\beta|\le M_0$, if and only if
+\begin{equation}\label{eq:criterion}
+                           N_n R_n\longrightarrow 0 .
+\end{equation}
+The sufficient direction works for any finite area bound with the same choice of profiles. In the converse it suffices to test the single event specified after (\ref{eq:meeting}), areas bounded by $\pi$, with strict order reversal in each slot including the two complete final drive-and-write intervals. Widths can be required to lie below any prescribed positive cap at each $n$. The writes may be made arbitrarily short. No bound on peak drive strength or total elapsed time is imposed.
+\end{theorem}
+
+Sharpness concerns the threshold for agreement. We have no matching upper and lower estimates for the size of the error. The pulses within a slot may overlap. Distinct slots have fixed relative order. A list packed so that different slots can trade places is outside the theorem. In particular the criterion controls neither the response for $S\pi<|y|<\pi$ nor the error relative to a causal theory.
+
+Uniformity here means a supremum over the allowed experiments at each $n$. Increasing the number of modes generally requires retuning both detectors. Both clocks in each comparison use exactly the same instrument. Only the last pair of marks is written. An empty list makes no contribution to the discrepancy.
+
+\subsection{The least possible ripple}
+
+Suppress subscripts on $\rho,\zeta,R$. Write $\theta=(\pi-y)/2$, so $z=\ee^{2\ii\theta}$ and $\cos\theta=\sin(y/2)$. Divide $P$ by $P(1)$ and write the resulting coefficients as $c_k$, $0\le k\le n$. For each $\theta$ average the real parts of the centered expression
+$\ee^{-\ii n\theta}\sum_k c_k\ee^{2\ii k\theta}$ at $\theta$ and $-\theta$. The result is
+\[
+               Q(\cos\theta)=\sum_k \Re(c_k)\,T_{|2k-n|}(\cos\theta).
+\]
+The two arguments on the circle come from $y$ and $-y$. The centering at $\pi-\theta$ may introduce a sign $(-1)^n$, which leaves the modulus bound unchanged. Thus $Q(1)=1$ and the magnitude of $Q(\rho x)$ for $-1\le x\le 1$ is bounded by the ripple. If the ripple were below $1/T_n(\zeta)$, then $T_n(x)-T_n(\zeta)Q(\rho x)$ would alternate strictly in sign at the $n+1$ extrema of $T_n$ on that interval. Its $n$ intervening roots and the root at $\zeta>1$ exceed its degree. The case $n=0$ is constant.
+
+The extremal profile must also be physically admissible as a list of powers. Put $\nu=\sqrt{\zeta^2-1}$ and take
+\begin{equation}\label{eq:trace}
+ M(z)=\begin{pmatrix}z\zeta&z\nu\\ \nu&\zeta\end{pmatrix},\qquad
+ P(z)=\frac{\operatorname{tr}(M(z)^n)}{\operatorname{tr}(M(1)^n)} .
+\end{equation}
+All coefficients are nonnegative and sum to one. The trace of the powers starts at $2,\zeta(1+z)$ and satisfies the recurrence with multipliers $\zeta(1+z),-z$ by the characteristic equation. Consequently
+\[
+           P(\ee^{2\ii\theta})=\ee^{\ii n\theta}
+                           \frac{T_n(\zeta\cos\theta)}{T_n(\zeta)} .
+\]
+Choose $f_j=g_j$ equal to the square root of the coefficient of $z^{j-1}$. Since $|\zeta\cos\theta|\le1$ throughout the band and equality occurs at its ends, this attains the bound. This is a positive-power realization of the Dolph--Chebyshev construction.
+
+\subsection{Sufficiency, including overlaps}
+
+For two clocks with $|v|,|v'|\le S$, these profiles give the finite bound
+\begin{equation}\label{eq:upper}
+ \abs{\Pr_v(E)-\Pr_{v'}(E)}\le
+           4R\sum_{\ell}|\alpha_\ell\beta_\ell|
+           \le 4R N M_0^2
+\end{equation}
+for any meeting event $E$, when $M_0$ bounds the absolute areas and $N$ the slot count.
+
+Indeed $C_B(u)C_A(t)=h(u-t)\ket B\bra A$ and the opposite product is its adjoint. Bounding the two products separately gives the conservative commutator bound $2|h|$. For Hermitian $C,D$ the norm cost of exchanging $\ee^{-\ii a C}$ and $\ee^{-\ii b D}$ is at most $|ab|\norm{[C,D]}$. Integrate the derivative of the conjugation by the first exponential, then that for the second. All remaining factors are unitary.
+
+To see which pairs of times are exchanged, divide each pulse into $K$ equal pieces and use its midpoint generator with area $\alpha/K$ or $\beta/K$. Merge the two lists by each clock's times, breaking ties consistently. We justify this limit at each fixed setting before taking a supremum. First, each pulse can be replaced by its piecewise constant midpoint generator with integrated norm error tending to zero by uniform continuity. Split on the union of the two time grids. Over any overlap the error in replacing the exponential of the sum by the product is bounded by a constant times the squared subinterval length, by the same commutator integral. Regrouping fragments into midpoint order only exchanges fragments of intersecting pieces. Since the two pieces have equal duration, each A piece meets at most two B pieces in positive time. There are $O(K)$ such piece pairs with area products $O(K^{-2})$ at fixed settings, so this error also vanishes.
+
+Two merged lists differ only in the relative order of some A and B pieces. Exchange each inverted pair once, using adjacent swaps. For such a pair the physical delay is between $v\pi$ and $v'\pi$. Thus the cost of the entire slot is at most $K^2(2R)|\alpha\beta|/K^2$. Take the limit. Telescoping the slots adds their norm bounds, and for any contraction $M$ on unit states,
+\[
+  \abs{\norm{M\psi}^2-\norm{M\phi}^2}\le 2\norm{\psi-\phi}.
+\]
+This proves (\ref{eq:upper}). The same estimate works with a retained finite reference and common lossless continuation. It proves sufficiency with one choice of profiles independent of the area bound.
+
+\subsection{Necessity from one event}
+
+Suppose $N R\ge\delta>0$. Even for the best profiles there is a delay $|y|<S\pi$ with $w=|h(y)|>R/2$, by the minimax bound and continuity. Use speeds $-S$ and $+S$, and keep this delay at every return. A sufficiently short positive width leaves strict room for both complete orders. We first compute the zero-width rotations and then control their error.
+
+Put $a_*=\min(\delta/32,1/16)$. If $w\ge a_*$, a single pair of areas $\pi/2,\pi/2$ gives receiver probabilities $w^2$ for A first and zero for B first. Otherwise set $\vartheta=\arcsin w$. Use the following sequence, with no readings or replacements between slots.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Areas at A and B, in slot order & Slots\\
+\midrule
+Release & $(\pi/2,0)$ & $1$\\
+One round, repeated $k$ times & $(\pi,\pi),\ (0,\pi),\ (\pi,0)$ & $3k$\\
+Read out & $(\pi/2,\pi/2)$ & $1$\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\given\ Control sequence used in the proof. Each ordered pair lists A first by name.
+\end{center}
+
+Rephase the B coordinate to make the overlap real and positive. This conjugates its exchange by a diagonal unitary that preserves the prepared state and the final probabilities. Within the field plane take the A direction to be $a=(1,0)$ and the B direction $b=(\sin\vartheta,\cos\vartheta)$. The release puts the excitation into $a$ up to phase. A $\pi$ pulse on direction $c$ reflects the field by $D_c=I-2cc^\dagger$, leaving both hands empty at its end.
+
+When A goes first the round gives $D_aD_bD_bD_a=I$. The final A pulse takes the light back, leaving none for B. When B goes first the round gives $(D_aD_b)^2$. Direct multiplication makes this a rotation by $4\vartheta$ in the chosen plane. The final B pulse sees the projection of $(\cos(4k\vartheta),\sin(4k\vartheta))$ onto $b$. Thus the respective B probabilities are
+\begin{equation}\label{eq:echo}
+                    0,\qquad \sin^2((4k+1)\vartheta).
+\end{equation}
+The order able to give a nonzero probability has changed from the single-pair trial. The release and the two individual reflections in each round are essential to this comparison.
+
+Choose $k=\lfloor 2a_*/\vartheta\rfloor$. Since $w\le\vartheta<2a_*$ and $N\vartheta\ge\delta/2$, we have
+\[
+ (3k+2)\vartheta\le6a_*+2\vartheta<10a_*<\delta/2,\qquad
+ 2a_*<(4k+1)\vartheta<10a_* .
+\]
+The first inequality fits the sequence into the allowance. The second puts the angle below $\pi/2$ and gives sine greater than $a_*$ by the chord bound $\sin x\ge2x/\pi$. The ideal discrepancy exceeds $a_*^2$ in this case.
+
+For a pulse starting at time $t$ with fixed Schrödinger-picture coupling $C$ the exact interaction-picture operation is
+\[
+ \ee^{\ii(t+s)H}\ee^{-\ii(sH+\alpha C)}\ee^{-\ii tH}.
+\]
+Its distance from the instantaneous operation at $t$ is at most $2s\norm H=2sm$. Indeed the extra outer free factor costs at most $s\norm H$, and interpolation in the middle exponential gives the same bound by unitarity. This holds also for the carried clock in its rescaled time. In $J$ strictly ordered slots of common width $s$ the error in either probability is therefore at most
+\begin{equation}\label{eq:width}
+                                  8smJ .
+\end{equation}
+Choose $s$ below the prescribed cap with $8smJ<a_*^2/4$, and choose a positive write duration $r$ such that $s+r<S\pi-|y|$. Both final operations fit, with their full order reversed. For either construction the gap at the meeting is greater than $a_*^2/2$. Failure of (\ref{eq:criterion}) supplies such a $\delta$ on a subsequence, even if the calibrated profiles are chosen anew for each accuracy request. This completes the proof of Theorem~\ref{thm:length}.
+
+\subsection{A three-mode example}\label{sec:example}
+
+% BEGIN example
+\calc\ Set $S=1/3$ and $n=2$. Then $\zeta=2$, $T_2(\zeta)=7$ and the mode powers are $(2,3,2)/7$. At arrival their amplitudes in (\ref{eq:transfer}) add to $1$. At $y=0$ the alternating sum is $(-2+3-2)/7=-1/7$. Use speeds $-1/3$ and $+1/3$ and start phases equal to zero. The ideal probabilities for B up are
+\begin{center}
+\small
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Protocol & Slots & A first & B first\\
+\midrule
+One pair & $1$ & $1/49$ & $0$\\
+Release, read out & $2$ & $0$ & $0.020408$\\
+Release, one round, read out & $5$ & $0$ & $0.431555$\\
+Release, two rounds, read out & $8$ & $0$ & $0.923272$\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\calc\ Decimals rounded to six places from (\ref{eq:echo}).
+\end{center}
+\assumed\ Set $s=10^{-5}$ and $r=1/2$. Then $s+r<\pi/3$.
+\calc\ At eight slots (\ref{eq:width}) gives error at most $0.00192$ per probability, so the positive-width gap exceeds $0.919$.
+
+\paragraph{Agreement can be misleading.}
+\calc\ Keep the three powers and change the delay to $y=2\pi/3$. Every admitted clock puts A first since $y>S\pi$. Remove the common middle phase in (\ref{eq:transfer}). The two outer terms each have projection $\cos(\pi/3)=1/2$ times their length, with opposite imaginary parts. Hence $|h|=(3+2)/7=5/7$. One ideal exchange pair gives B probability $25/49$, compared with zero if A stays off. The model responds before the light travel time $\pi$ even though the clocks agree.
+% END example
+
+The theorem concerns the worst allowed sequence. Rotating farther can reduce the count. The sum bound can exceed one in this example. The comparison to the zero-width protocol supplies the useful error estimate. At fixed $S$, $R_n$ decays exponentially and any polynomial slot allowance suffices. With a moving ceiling the exact product in (\ref{eq:criterion}) matters. The lower bound needs phase storage, returning light, enough elapsed time and peak strength growing as the pulses narrow. It gives no lower bound under independently fixed constraints on those resources.
+
+\section{A different model with given charge paths}\label{sec:roads}
+
+Return to the two windows of Section 1 in ordinary space. We now prescribe the motion of each charge and sum over the light it can leave unread. The light law below sums all frequencies with damping and couples to prescribed currents. It uses a different interaction as well as a different set of modes. This calculation answers a different physical question, since it takes the possible motions and how to recombine them as inputs.
+
+\assumed\ Use Gaussian charge units with the normalization below. Take finitely many complete alternatives $i$ for a fixed finite set of charges $q_a$. A path $x_{ia}(t)$ has laboratory time coordinate $t$, fixed axial coordinate $0$ or $L$, and continuously differentiable sublight transverse motion. At a given charge the alternatives coincide in position and velocity outside the interval $[0,d]$ and at its ends, where $0<d<L$. Different charges can be at different transverse positions. Include the whole interval for each station in each chart.
+
+We state the light law explicitly to separate what is specified from what follows. Use the signed four-product $x\cdot y=x^0y^0-\mathbf x\cdot\mathbf y$ and its complex version $[a,b]=a\cdot\overline b$, linear in the first entry. Label the apparatus modes by $u\in\CC^2$, with $\kappa=u^\dagger u$. A convenient choice of phase is
+\[
+ \phi_u(x)=u^\dagger
+ \begin{pmatrix}
+ x^0+x^3&x^1-\ii x^2\\
+ x^1+\ii x^2&x^0-x^3
+ \end{pmatrix}u=K_u x .
+\]
+Here $K_u$ is a covector. Its time component is $\kappa$ and the spatial components have squared length $\kappa^2$ by expansion. Thus a nonzero mode is future lightlike. Use the measure
+\begin{equation}\label{eq:measure}
+       \dd\mu_\epsilon=\pi^{-3}\ee^{-\epsilon\kappa}\dd^4u,\qquad \epsilon>0 ,
+\end{equation}
+where $\dd^4u$ is real Lebesgue measure. This prescription already integrates both directions. Averaging the integrand with its value at the opposite direction $(-\bar u_2,\bar u_1)$ gives the same integral by a real orthogonal substitution.
+
+For each mode and history form the source and total current
+\[
+ J_{ia}(t)=q_a\dot x_{ia}(t)\ee^{\ii\phi_u(x_{ia}(t))},
+ \qquad J_i=\sum_a J_{ia},\qquad Y_i=\int_0^d J_i(t)\dd t .
+\]
+The ordered action $D_i$ integrates $[J_{ia}(t),J_{ib}(s)]$ over all pairs for which the first event is earlier than the second in the chosen clock, summing over $a,b$. Use the same physical events and their actual ordering. Equal times have area zero. In the laboratory this is $\int_{0<t<s<d}[J_i(t),J_i(s)]\dd t\dd s$. Take the common initial vector
+\[
+     X(u)=(-\ii J_i^0(0)/\kappa,0,0,0)
+\]
+in laboratory coordinates. The value at $u=0$ is immaterial. Treat $X$ as boundary data on the same laboratory start surface in both charts. We do not interleave the currents that prepared it with the events in the windows. The law has the coherent-state form for light from prescribed currents. For any common assignment of real phases $c_i(\epsilon)$, the input overlap law is
+\begin{align}
+ F_{ij}&=\exp\left\{\ii(c_i-c_j)+
+             \int B_{ij}(u)\dd\mu_\epsilon(u)\right\},\label{eq:F}\\
+ B_{ij}&=D_i+\overline{D_j}-[Y_i,Y_j]
+       +[X,Y_i-Y_j]-[Y_i-Y_j,X].\label{eq:bulk}
+\end{align}
+The last two terms describe the preparation. All integrals converge absolutely at positive damping. The sources are bounded uniformly in $u$ on finite intervals. The extra singularity at zero is at worst $1/\norm u^2$ in four real dimensions. We take (\ref{eq:measure})--(\ref{eq:bulk}) as the prescribed-current model. Its derivation from controlled finite detectors is precisely the question left open below.
+
+\subsection{Why these are joint probabilities}
+
+\assumed\ Fix the splitting amplitudes and the device for recombining the alternatives independently of the clock order. Even when the charges rejoin, each path label $i$ occupies a distinct orthogonal input of this device. The device can mix those inputs coherently. The labels contribute no extra current to the light law. Use a unit amplitude vector $x=(x_i)$ and an analyzer $U$ with $U^\dagger U=I$. A row specifies the observed result $o$ and an unread orthogonal channel $r$. Write $z_{ori}=U_{(o,r),i}x_i$. The probability law is
+\begin{equation}\label{eq:joint}
+        p_\epsilon(o)=\sum_{r,i,j} z_{ori}\overline{z_{orj}} F_{ij}
+           =\sum_{r,f}\abs{\sum_i z_{ori} V_{if}}^2 .
+\end{equation}
+In the last expression the vectors $V_i$ represent the unread light. Alternatives ending in the same channel interfere. Distinct final recoil states add after squaring. If a later device recombines recoil paths, put that operation in the analyzer before assigning final channels.
+
+\begin{proposition}
+For each $\epsilon>0$ the full matrix $F$ is a matrix of overlaps of unit vectors. Equation (\ref{eq:joint}) is nonnegative and sums to one.
+\end{proposition}
+\begin{proof}
+Partitioning the full time square gives $D_i+\overline{D_i}=[Y_i,Y_i]$, so $B_{ii}=0$. Choose reference $h$. Subtraction gives
+\begin{equation}\label{eq:center}
+ B_{ij}-B_{ih}-B_{hj}=-[Y_i-Y_h,Y_j-Y_h] .
+\end{equation}
+Contraction of $Y_i$ by the covector $K_u$ gives
+$\sum_a q_a(\ee^{\ii\phi_u(x_{ia}(d))}-\ee^{\ii\phi_u(x_{ia}(0))})/\ii$ by differentiation. This depends only on endpoints. Every complex linear combination $Z$ of current differences therefore obeys $K_u Z=0$. Away from $u=0$ this fixes its time component to a signed spatial projection on a unit direction. Hence $-[Z,Z]\ge0$. The matrix on the right of (\ref{eq:center}) is positive semidefinite, as is its integral.
+
+The entrywise exponential preserves this positivity. Each nonnegative integer entrywise power is a Gram matrix of tensor powers, with the zeroth power the all-ones matrix. Sum the exponential series and take the limit. Restoring the two subtracted terms and the phases multiplies rows and columns by conjugate factors, preserving positivity. Since $F_{ii}=1$, factor the finite matrix as $F_{ij}=\sum_f V_{if}\overline{V_{jf}}$ with unit rows. Expansion gives (\ref{eq:joint}), and summing over $o$ uses orthonormality of the columns of $U$ to leave $\sum_i |x_i|^2=1$.
+\end{proof}
+
+This argument supplies vectors for the specified tests. The index $f$ need not be a physical photon counter. Accessibility of a given analyzer, and the identification of the correct recoil alternatives, require additional apparatus information.
+
+\subsection{Carrying a single apparatus through the reversal}
+
+\begin{theorem}[Two complete orders]\label{thm:paths}
+Under the path and light law above, take $v_-L<-d$ and $v_+L>d$. Compare two clock orders for one laboratory experiment. Fix $X$ on the common laboratory start surface. Transport it, the mode measure including its damping, the phases, input and analyzer into each chart. Order the currents inside the windows only. Then for every observed result,
+\begin{equation}\label{eq:agree}
+ \lim_{\epsilon\downarrow0}
+       \big(p_{\epsilon,v_-}(o)-p_{\epsilon,v_+}(o)\big)=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write the spacetime change as $x'=b+\Lambda x$. Use $K_u\Lambda^{-1}$ on $x'-b$ and the same labels and weight (\ref{eq:measure}). The mode phase is unchanged. The covector remains future lightlike because $\Lambda$ preserves the signed product and $|v|<1$. At station $X_0$ equation (\ref{eq:clock}) gives
+\[
+      t=(s-b^0)/\gamma+vX_0,\qquad
+      \frac{\dd x'}{\dd s}=\frac{\Lambda\dot x}{\gamma}.
+\]
+The factor in the velocity cancels the clock Jacobian. Each integrated current transforms by $\Lambda$ and each signed product is preserved. Carry $X$ by $\Lambda$ as well, including its resulting spatial components. The two events at laboratory zero generally have different chart times.
+
+The two orders preserve every within-station term, the whole $Y_i$, both preparation terms and the across-history product. Only the cross-station part of $D_i$ can change. This order-sensitive difference is the field commutator contribution in the prescribed law. For an A element at $x$ and a B element at $y$ set $\Delta=y-x$, $Q=\Delta\cdot\Delta$ and $W=q_a q_b\,\dot x\cdot\dot y$. A before B contributes the integral of $W\ee^{-\ii\phi_u(\Delta)}$. B before A contributes its conjugate.
+
+To integrate over the modes diagonalize the Hermitian phase matrix of $\Delta$. Its eigenvalues are $\Delta^0\pm|\boldsymbol\Delta|$. A unitary substitution preserves the measure. Each complex integral of $\exp(-(\epsilon+\ii\lambda)|z|^2)$ is $\pi/(\epsilon+\ii\lambda)$ by polar coordinates. Consequently
+\begin{equation}\label{eq:prop}
+ \int\ee^{-\ii\phi_u(\Delta)}\dd\mu_\epsilon
+  =-\frac{1}{\pi}\,G_\epsilon(\Delta),\qquad
+ G_\epsilon(\Delta)=\frac{1}{Q-\epsilon^2-2\ii\epsilon\Delta^0}.
+\end{equation}
+This identity uses the original laboratory label measure, even in a moving chart. Absolute integrability permits integration in either order.
+
+Here $Q\le-\eta$, where $\eta=L^2-d^2>0$, and $|\Delta^0|\le d$. Both denominator moduli in $G_\epsilon-1/Q$ are at least $\eta$. Therefore
+\begin{equation}\label{eq:gap}
+    \abs{G_\epsilon-1/Q}\le
+                \frac{\epsilon^2+2\epsilon d}{\eta^2}.
+\end{equation}
+Let $M_i$ be the sum over cross-station charge pairs of the time integrals of $|W|$ over $[0,d]^2$, each pair counted once. The integrated change $\xi_i$ in $D_i$ is purely imaginary and satisfies
+\[
+     \abs{\xi_i}\le \frac{2M_i}{\pi}
+                   \frac{\epsilon^2+2\epsilon d}{\eta^2}.
+\]
+Indeed the real $1/Q$ term cancels against its conjugate. This uses the entire cross rectangle because the complete orders are opposite. Relative to laboratory ordering only the reversed triangles contribute.
+
+The overlap changes by the factor $\exp(\xi_i-\xi_j)$, taking the difference of actions in the same direction. It approaches one, and $|F_{ij}|\le1$ even when its phase fails to settle. Substitution in the fixed finite sum (\ref{eq:joint}) proves (\ref{eq:agree}).
+\end{proof}
+
+For a single such change with $|\xi_i|\le D_*$, the sum of absolute probability changes is at most $4D_*$. Indeed the same unit vectors can be used with $x_i$ multiplied by $\ee^{\xi_i}$. The norm difference before the isometric analyzer is bounded by $\max_i|\ee^{\xi_i}-1|\le 2D_*$. Apply Cauchy--Schwarz to the differences of squared output magnitudes and sum over grouped outcomes. For a sequence of eligible exchanges these bounds add. A vanishing sum suffices. The proof needs control of separations and currents if the geometry or the number of changes varies.
+
+Theorem~\ref{thm:paths} compares predictions at each common $\epsilon$. It does not assign either port a probability at zero damping. Pairs of nearby points on the \emph{same} path have no spacelike margin. Their contribution to $D_i$ cancels in the change of order, but its phase can differ between histories. Setting $c_i=0$ does nothing to subtract it. A relative phase winding without bound as $\epsilon$ decreases could make a port with persistent contrast oscillate in both accounts. The estimate places no bound on such winding. In particular, the example in the companion calculations uses different excursions in the two histories and leaves this phase uncompensated. We use the probabilities at positive damping only. The example gives no prescription for a limiting individual reading.
+
+The separation estimate loses its force at contact or on the light cone. A new isotropic cutoff in each observer's coordinates would assign different weights to the same waves. That changes the experiment being compared.
+
+\subsection{What survives in the shared light}
+
+Suppose $P$ and $Q'$ are two alternatives and a third attainable history $H$ differs from $P$ only at A and from $Q'$ only at B. Use the same backgrounds and the same phase of each history in all three tests. Let $\mathcal A=P-H$ and $\mathcal B=Q'-H$ denote signed lists of current elements. By (\ref{eq:center}) and (\ref{eq:prop}),
+\begin{align}
+ F_{P Q'}&=F_{P H}F_{H Q'}\exp(C_\epsilon/\pi),\label{eq:corner}\\
+ C_\epsilon&=\sum_{\mathcal A,\mathcal B}\iint
+ q_a q_b\,\dot x\cdot\dot y\,G_\epsilon(y-x)\dd t\dd s .\nonumber
+\end{align}
+The charges in this sum include the signs of the differences. All single-history actions cancel in the subtraction. No division by an overlap is needed. The bound (\ref{eq:gap}) makes $C_\epsilon$ tend to the same real integral in the two charts. Its limiting multiplier is positive. If the real integral is positive the factor exceeds one, and if negative it is below one. Hence a nonzero integral and persistent edge contrast would make the joint contrast differ from the product of the edge contrasts. Neither condition follows just from station separation. In particular we have made no regularity estimate guaranteeing nonzero visibility as damping is removed. The companion evaluates the multiplier for two smooth detours at positive damping. This numerical example establishes neither a nonzero limiting correction nor a limiting observation. Dropping the correction solely on the basis of order independence would be unjustified.
+
+To read a complex overlap $F$ one can use a balanced two-arm analyzer with a relative delay $\varphi$. Its constructive port has probability
+\begin{equation}\label{eq:quadrature}
+        \tfrac12\big(1+\Re(\ee^{-\ii\varphi} F)\big)
+\end{equation}
+by squaring the sum of the two unit arm vectors divided by two. Delays $0$ and $\pi/2$ give both components. If for every pair both such readings on each edge of (\ref{eq:corner}) agree in the limit of their differences, so do the joint answers with the same coefficients. This argument even permits different rates of damping removal for the two comparisons, since the edge overlaps are bounded and the correction has a common limit. It requires accessible reference arms in the same environment. The common-start proof of Theorem~\ref{thm:paths} needs no such measurements.
+
+\section{Can one detect where the calculation began?}
+
+Move the start through a prefix $p$ in (\ref{eq:read}). Use the full state $V_p\psi$ and every later probability is unchanged. A list of basis probabilities can be inadequate. For example, use the exchange $H_A$ above for area $\pi/4$. At the cut consider $(z\ket A-\ii\ket F)/\sqrt2$ with $|z|=1$. The two alternatives have disjoint hand and light labels, so even complete momentum and occupation probabilities cannot detect $z$. A second $\pi/4$ pulse gives photon probability $|1+z|^2/4$. This is one for $z=1$ and zero for $z=-1$. Leaving an orthogonal memory of the two arms instead makes this probability $1/2$. Physically undoing the write before recombination restores the coherent answer if no other copy remains.
+
+The same issue appears in (\ref{eq:bulk}). Split off a common earlier interval with integrated current $Y_0$. The action of two consecutive pieces equals the sum of their actions plus the signed product of the earlier current with the later one. Expanding (\ref{eq:bulk}) cancels the common action against its diagonal product and replaces $X$ by $X+Y_0$ for the remaining interval. A new initial field inferred only from the charges at the cut can omit the radiation accumulated earlier. For a replacement differing by $Z$, the change of the exponent is the integral of
+\[
+                 [Z,Y_i-Y_j]-[Y_i-Y_j,Z]
+\]
+with the remaining currents. This is a relative phase. Its observability at the two ports of (\ref{eq:quadrature}) depends on both the phase and the surviving contrast. After histories separate one must also retain their distinct currents and accumulated interference. A fresh state at each observer's zero need not be the same preparation.
+
+\section{The remaining physical question}
+
+At the meeting, compare probabilities of the same accessible rows after identifying the preparation, operations and readout. This criterion rejects a false equivalence even when separate counts look perfect. For a single excitation on the ring with exchange-only drives and ideal storage, it gives the threshold for uniform agreement over separated slots. Other couplings at the same cutoff require separate analysis. On prescribed separated paths it isolates the vanishing order contribution while retaining a joint term from unread light. Neither calculation establishes a detectable preferred slicing of nature.
+
+To connect them one would have to start with a single switched dynamical detector and derive the path alternatives, their amplitudes and phases, incoming field, recoil channels and final effects from its state evolution. The refining descriptions would have to identify the same spacetime supports and clocks, with a vanishing error for the joint and later tests. A vector representation for overlaps on prescribed paths cannot do that work. The next decisive comparison is to obtain both predictions for one such instrument with a controlled error.
+
+\paragraph{Reproduction.}
+The examples are calculations, with no experimental data or fitted parameters.
+The \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-detector-records}{companion calculations and independent reports} include the numerical inputs, a second evaluation of the rotations, finite-duration evolutions including overlap, and quadrature checks of the two orders at positive damping. The quadratures test fixed settings only. Model inputs and analytic bounds are identified separately from evaluated numbers.
+
+\begin{thebibliography}{99}
+\bibitem{tomonaga}
+S. Tomonaga,
+\href{https://doi.org/10.1143/PTP.1.27}{On a relativistically invariant formulation of the quantum theory of wave fields},
+Prog. Theor. Phys. \textbf{1}, 27--42 (1946).
+
+\bibitem{schwinger}
+J. Schwinger,
+\href{https://doi.org/10.1103/PhysRev.74.1439}{Quantum electrodynamics. I. A covariant formulation},
+Phys. Rev. \textbf{74}, 1439 (1948).
+
+\bibitem{fewster}
+C.~J. Fewster and R. Verch,
+\href{https://arxiv.org/abs/1810.06512}{Quantum fields and local measurements},
+arXiv:1810.06512 (2018, revised 2020).
+
+\bibitem{broken}
+E. Martín-Martínez, T.~R. Perche and B. de S.~L. Torres,
+\href{https://doi.org/10.1103/PhysRevD.103.025007}{Broken covariance of particle detector models in relativistic quantum information},
+Phys. Rev. D \textbf{103}, 025007 (2021).
+
+\bibitem{cavity}
+R.~H. Jonsson, E. Martín-Martínez and A. Kempf,
+\href{https://doi.org/10.1103/PhysRevA.89.022330}{Quantum signalling in cavity QED},
+Phys. Rev. A \textbf{89}, 022330 (2014).
+
+\bibitem{rwa}
+N. Funai and E. Martín-Martínez,
+\href{https://doi.org/10.1103/PhysRevD.100.065021}{Faster-than-light signaling in the rotating-wave approximation},
+Phys. Rev. D \textbf{100}, 065021 (2019).
+
+\bibitem{causality}
+E. Martín-Martínez,
+\href{https://arxiv.org/abs/1509.07864}{Causality issues of particle detector models in QFT and Quantum Optics},
+arXiv:1509.07864 (2015).
+
+\bibitem{lynch}
+P. Lynch,
+\href{https://maths.ucd.ie/~plynch/Publications/Dolph.pdf}{The Dolph--Chebyshev window: A simple optimal filter},
+Monthly Weather Review \textbf{125}, 655--660 (1997).
+
+\bibitem{brassard}
+G. Brassard, P. Høyer, M. Mosca and A. Tapp,
+\href{https://arxiv.org/abs/quant-ph/0005055}{Quantum amplitude amplification and estimation},
+Contemporary Mathematics \textbf{305}, 53--74 (2002).
+
+\bibitem{sugiyama}
+Y. Sugiyama, A. Matsumura and K. Yamamoto,
+\href{https://doi.org/10.1103/PhysRevD.106.045009}{Effects of photon field on entanglement generation in charged particles},
+Phys. Rev. D \textbf{106}, 045009 (2022).
+\end{thebibliography}
+\end{document}
