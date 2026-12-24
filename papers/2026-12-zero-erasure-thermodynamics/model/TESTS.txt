@@ -1,0 +1,609 @@
+Verification Test Transcript: Zero-Erasure Thermodynamics Reference Model
+Provenance: [Calculated] from model/engine.py
+Rule: Expected value is stated before every assertion.
+==============================================================================
+
+[T01_list_position_schedules_differ]
+  Expected: False
+  Computed: False
+  Status:   PASS
+
+[T02_list_position_trace_equiv]
+  Expected: True
+  Computed: True
+  Status:   PASS
+
+[T03_list_position_local_histories]
+  Expected: True
+  Computed: True
+  Status:   PASS
+
+[T04_list_position_unitary_match]
+  Expected: <= 1e-14 (exact global unitary match)
+  Computed: 0
+  Status:   PASS
+
+[T05_trace_equiv_pqr_qpr]
+  Expected: True
+  Computed: True
+  Status:   PASS
+
+[T06_trace_inequiv_pqr_prq]
+  Expected: False
+  Computed: False
+  Status:   PASS
+
+[T07_cyclic_orders_unrealizable]
+  Expected: False
+  Computed: False
+  Status:   PASS
+
+[T08_acyclic_orders_realizable]
+  Expected: True
+  Computed: True
+  Status:   PASS
+
+[T09_whole_containment_vs_coarse_merge]
+  Expected: [True, False, 4]
+  Computed: [True, False, 4]
+  Status:   PASS
+
+[T10_double_entry_global_sum_zero]
+  Expected: 0
+  Computed: 0
+  Status:   PASS
+
+[T11_whole_activity_twice_length]
+  Expected: 14
+  Computed: 14
+  Status:   PASS
+
+[T12_round_trip_k1_flux_blind_activity_sees]
+  Expected: [0, 0, 0, 2, 4]
+  Computed: [0, 0, 0, 2, 4]
+  Status:   PASS
+
+[T13_round_trip_k5_counts]
+  Expected: [0, 10, 20]
+  Computed: [0, 10, 20]
+  Status:   PASS
+
+[T14_balance_only_ledger_countermodel]
+  Expected: [True, True, 0, True, True]
+  Computed: [True, True, 0, True, True]
+  Status:   PASS
+
+[T15_self_loop_zero_flux_two_ends]
+  Expected: [0, 0, 0, 0, 2]
+  Computed: [0, 0, 0, 0, 2]
+  Status:   PASS
+
+[T16_internal_crossing_2I_plus_X]
+  Expected: [2, 3, 7, -1, True, True]
+  Computed: [2, 3, 7, -1, True, True]
+  Status:   PASS
+
+[T17_disjoint_additivity_O_and_Phi]
+  Expected: [12, 0]
+  Computed: [12, 0]
+  Status:   PASS
+
+[T18_coarse_graining_functor_and_laws]
+  Expected: [7, 7, -1, -1, 2, True, True]
+  Computed: [7, 7, -1, -1, 2, True, True]
+  Status:   PASS
+
+[T19_merged_pair_preserved_loop]
+  Expected: [True, 2, 0]
+  Computed: [True, 2, 0]
+  Status:   PASS
+
+[T20_inactive_epoch_invariance]
+  Expected: [3, 3, -1, -1, True]
+  Computed: [3, 3, -1, -1, True]
+  Status:   PASS
+
+[T21_trace_invariance_subsystem_ends]
+  Expected: [3, 3, -1, -1]
+  Computed: [3, 3, -1, -1]
+  Status:   PASS
+
+[T22_coarse_graining_breaks_trace_equiv]
+  Expected: [True, False, ['e1', 'e2'], ['e2', 'e1']]
+  Computed: [True, False, ['e1', 'e2'], ['e2', 'e1']]
+  Status:   PASS
+
+[T23_coarse_graining_non_injective]
+  Expected: [True, True]
+  Computed: [True, True]
+  Status:   PASS
+
+[T24_pair_left_inverse]
+  Expected: <= 1e-14 (unitary exact left inverse)
+  Computed: 3.20795469574371e-16
+  Status:   PASS
+
+[T25_pair_norm_preserved]
+  Expected: <= 1e-14 (unitary norm preservation)
+  Computed: 1.11022302462516e-16
+  Status:   PASS
+
+[T26_pair_state_recovery]
+  Expected: <= 1e-14 (exact state recovery)
+  Computed: 1.35973995551052e-16
+  Status:   PASS
+
+[T27_global_4acct_unitary]
+  Expected: <= 1e-14 (4-account unitarity)
+  Computed: 2.03200895369757e-16
+  Status:   PASS
+
+[T28_global_4acct_det_modulus]
+  Expected: 1 (tol=1e-14)
+  Computed: 1
+  Status:   PASS
+
+[T28b_ledger_operator_reversal_err]
+  Expected: <= 1e-14 (P U^dagger P inverse error)
+  Computed: 2.03200895369757e-16
+  Status:   PASS
+
+[T28c_ledger_reversal_cancels_balances]
+  Expected: [True, True, True]
+  Computed: [True, True, True]
+  Status:   PASS
+
+[T29_swap_reset_bijective_projection]
+  Expected: [True, True, True, [0, 0], [0, 1], True, True]
+  Computed: [True, True, True, [0, 0], [0, 1], True, True]
+  Status:   PASS
+
+[T30_shannon_invariance]
+  Expected: <= 1e-14 (bijection preserves Shannon entropy)
+  Computed: 2.22044604925031e-16
+  Status:   PASS
+
+[T31_von_neumann_invariance]
+  Expected: <= 1e-14 (unitary preserves von Neumann entropy)
+  Computed: 0
+  Status:   PASS
+
+[T32_zero_excitation_binary]
+  Expected: [1, 0.0]
+  Computed: [1, 0.0]
+  Status:   PASS
+
+[T33_zero_excitation_einstein]
+  Expected: [1, 0.0]
+  Computed: [1, 0.0]
+  Status:   PASS
+
+[T34_strict_positivity_binary_E1]
+  Expected: 50
+  Computed: 50
+  Status:   PASS
+
+[T35_strict_positivity_einstein_E1]
+  Expected: 40
+  Computed: 40
+  Status:   PASS
+
+[T36_binary_growth_ratio_N50_E10]
+  Expected: [40, 11]
+  Computed: [40, 11]
+  Status:   PASS
+
+[T37_binary_strict_inversion_E35]
+  Expected: [5, 12, True]
+  Computed: [5, 12, True]
+  Status:   PASS
+
+[T37b_inversion_odd_even_boundary_and_partner_cex]
+  Expected: [90, 0.0, False, False, True, False, 8, 6, 3, 4]
+  Computed: [90, 0.0, False, False, True, False, 8, 6, 3, 4]
+  Status:   PASS
+
+[T38_binary_ratio_40_10]
+  Expected: [1600, 121, True]
+  Computed: [1600, 121, True]
+  Status:   PASS
+
+[T39_binary_ratio_10_40_rejected]
+  Expected: [100, 1681, False]
+  Computed: [100, 1681, False]
+  Status:   PASS
+
+[T40_binary_mode_N50_U50]
+  Expected: [[25], False, 625, 676]
+  Computed: [[25], False, 625, 676]
+  Status:   PASS
+
+[T41_binary_tied_mode_N10_U9]
+  Expected: [[4, 5], True, 1, 1]
+  Computed: [[4, 5], True, 1, 1]
+  Status:   PASS
+
+[T42_einstein_ratio_50_10]
+  Expected: [2500, 759, True]
+  Computed: [2500, 759, True]
+  Status:   PASS
+
+[T43_einstein_mode_shift_20_40]
+  Expected: [1600, 1599, True]
+  Computed: [1600, 1599, True]
+  Status:   PASS
+
+[T44_einstein_exact_mode_mean_min]
+  Expected: [[19], False, 20.0, 60, 27, 28]
+  Computed: [[19], False, 20.0, 60, 27, 28]
+  Status:   PASS
+
+[T45_independent_count_quotients_grid]
+  Expected: [75, 76]
+  Computed: [75, 76]
+  Status:   PASS
+
+[T46_einstein_fixed_N2_beta22_limit]
+  Expected: 0.432 (tol=1e-12)
+  Computed: 0.432
+  Status:   PASS
+
+[T47_einstein_fixed_N2_U1000_no_decay]
+  Expected: 0.432 (tol=0.005)
+  Computed: 0.434264644615628
+  Status:   PASS
+
+[T47b_einstein_symmetric_variance_cases]
+  Expected: 4
+  Computed: 4
+  Status:   PASS
+
+[T47c_einstein_asym_beta24_var_exact]
+  Expected: [2, 63]
+  Computed: [2, 63]
+  Status:   PASS
+
+[T47d_einstein_asym_beta24_U1000]
+  Expected: 0.283547654320987 (tol=0.005)
+  Computed: 0.285342996856546
+  Status:   PASS
+
+[T48_scaling_p_start_bound_N4]
+  Expected: <= 0.03515625 ((2N+1)*4^-N)
+  Computed: 0.0142857142857143
+  Status:   PASS
+
+[T49_scaling_tail_bound_N4]
+  Expected: <= 2.90459614829476 (N*exp(-0.08*N))
+  Computed: 0.485714285714286
+  Status:   PASS
+
+[T50_scaling_hoeffding_bound_N4]
+  Expected: <= 1.45229807414738 (2*exp(-0.08*N))
+  Computed: 0.485714285714286
+  Status:   PASS
+
+[T51_pointwise_gaussian_bound_N4]
+  Expected: <= 1e-13 (all k<=N/2 <= exp(-2k^2/N))
+  Computed: -0.310930216216329
+  Status:   PASS
+
+[T48_scaling_p_start_bound_N10]
+  Expected: <= 2.00271606445312e-05 ((2N+1)*4^-N)
+  Computed: 5.41254411223451e-06
+  Status:   PASS
+
+[T49_scaling_tail_bound_N10]
+  Expected: <= 4.49328964117222 (N*exp(-0.08*N))
+  Computed: 0.178895407997575
+  Status:   PASS
+
+[T50_scaling_hoeffding_bound_N10]
+  Expected: <= 0.898657928234444 (2*exp(-0.08*N))
+  Computed: 0.178895407997575
+  Status:   PASS
+
+[T51_pointwise_gaussian_bound_N10]
+  Expected: <= 1e-13 (all k<=N/2 <= exp(-2k^2/N))
+  Computed: -0.16464311358791
+  Status:   PASS
+
+[T48_scaling_p_start_bound_N20]
+  Expected: <= 3.72892827726901e-11 ((2N+1)*4^-N)
+  Computed: 7.25444455192484e-12
+  Status:   PASS
+
+[T49_scaling_tail_bound_N20]
+  Expected: <= 4.03793035989311 (N*exp(-0.08*N))
+  Computed: 0.0256447769433212
+  Status:   PASS
+
+[T50_scaling_hoeffding_bound_N20]
+  Expected: <= 0.403793035989312 (2*exp(-0.08*N))
+  Computed: 0.0256447769433212
+  Status:   PASS
+
+[T51_pointwise_gaussian_bound_N20]
+  Expected: <= 1e-13 (all k<=N/2 <= exp(-2k^2/N))
+  Computed: -0.0906203596086513
+  Status:   PASS
+
+[T48_scaling_p_start_bound_N50]
+  Expected: <= 7.96749514273222e-29 ((2N+1)*4^-N)
+  Computed: 9.91165302141834e-30
+  Status:   PASS
+
+[T49_scaling_tail_bound_N50]
+  Expected: <= 0.91578194443671 (N*exp(-0.08*N))
+  Computed: 0.000120683484570796
+  Status:   PASS
+
+[T50_scaling_hoeffding_bound_N50]
+  Expected: <= 0.0366312777774694 (2*exp(-0.08*N))
+  Computed: 0.000120683484570796
+  Status:   PASS
+
+[T51_pointwise_gaussian_bound_N50]
+  Expected: <= 1e-13 (all k<=N/2 <= exp(-2k^2/N))
+  Computed: -0.0384414263065685
+  Status:   PASS
+
+[T48_scaling_p_start_bound_N100]
+  Expected: <= 1.25082607085009e-58 ((2N+1)*4^-N)
+  Computed: 1.10438034659975e-59
+  Status:   PASS
+
+[T49_scaling_tail_bound_N100]
+  Expected: <= 0.0335462627902522 (N*exp(-0.08*N))
+  Computed: 2.31032642989753e-08
+  Status:   PASS
+
+[T50_scaling_hoeffding_bound_N100]
+  Expected: <= 0.000670925255806024 (2*exp(-0.08*N))
+  Computed: 2.31032642989753e-08
+  Status:   PASS
+
+[T51_pointwise_gaussian_bound_N100]
+  Expected: <= 1e-13 (all k<=N/2 <= exp(-2k^2/N))
+  Computed: -0.0196052545923737
+  Status:   PASS
+
+[T48_scaling_p_start_bound_N200]
+  Expected: <= 1.55290935785458e-118 ((2N+1)*4^-N)
+  Computed: 9.71321724761118e-120
+  Status:   PASS
+
+[T49_scaling_tail_bound_N200]
+  Expected: <= 2.25070349448518e-05 (N*exp(-0.08*N))
+  Computed: 1.17327486505084e-15
+  Status:   PASS
+
+[T50_scaling_hoeffding_bound_N200]
+  Expected: <= 2.25070350438518e-07 (2*exp(-0.08*N))
+  Computed: 1.17327486505084e-15
+  Status:   PASS
+
+[T51_pointwise_gaussian_bound_N200]
+  Expected: <= 1e-13 (all k<=N/2 <= exp(-2k^2/N))
+  Computed: -0.00990066170634464
+  Status:   PASS
+
+[T52_landau_g100_exact]
+  Expected: 232792560
+  Computed: 232792560
+  Status:   PASS
+
+[T53_exact_chain_N50_mean_match]
+  Expected: 25.0071212441574 (tol=1e-11)
+  Computed: 25.0071212441574
+  Status:   PASS
+
+[T54_exact_chain_N50_y2_match]
+  Expected: 6.31318142771354 (tol=1e-10)
+  Computed: 6.31318142771353
+  Status:   PASS
+
+[T55_exact_chain_N50_chebyshev]
+  Expected: <= 0.0631318142771454 (exact_tail <= Chebyshev)
+  Computed: 0.000120690980979507
+  Status:   PASS
+
+[T56_exact_chain_N50_entropy_tv_bound]
+  Expected: <= 0.129882226023248 (|E[S] - S_eq| <= 0.002 * S*)
+  Computed: 3.96880793118726e-06
+  Status:   PASS
+
+[T57_exact_chain_N50_d_tv_small]
+  Expected: <= 0.002 (d_TV(nu_400, pi_macro) < 0.002)
+  Computed: 0.00111693291455806
+  Status:   PASS
+
+[T57b_typicality_chebyshev_fraction_N50]
+  Expected: >= 0.936 (1 - E[y^2]/(0.2N)^2 >= 0.936)
+  Computed: 0.936868185722865
+  Status:   PASS
+
+[T57c_direct_chebyshev_entropy_lower_bound]
+  Expected: >= 53.2 (E[S(400)] >= (1-Cheb)*S(15) >= 53.2)
+  Computed: 53.2934094053029
+  Status:   PASS
+
+[T57d_direct_chebyshev_entropy_formula]
+  Expected: 53.2934094053029 (tol=1e-10)
+  Computed: 53.2934094053029
+  Status:   PASS
+
+[T58_exact_chain_start40_entropy_tv_bound]
+  Expected: <= 0.064941113011624 (|E[S] - S_eq| <= 0.001 * S*)
+  Computed: 1.40285212069102e-06
+  Status:   PASS
+
+[T58b_pos_temp_N50_U20_mean]
+  Expected: 10.0022787981304 (tol=1e-11)
+  Computed: 10.0022787981305
+  Status:   PASS
+
+[T58c_pos_temp_N50_U20_z2]
+  Expected: 4.04040889722298 (tol=1e-10)
+  Computed: 4.04040889722302
+  Status:   PASS
+
+[T58d_pos_temp_both_positive_coldness]
+  Expected: >= 0.5 (min(beta_+^A, beta_+^B, beta_+^eq) > 0.5)
+  Computed: 0.521296923633286
+  Status:   PASS
+
+[T58e_pos_temp_d_tv_small]
+  Expected: <= 0.001 (d_TV < 0.001)
+  Computed: 0.000444204559926718
+  Status:   PASS
+
+[T58f_pos_temp_entropy_gain]
+  Expected: >= 7.5 (mean entropy gain >= 7.5)
+  Computed: 7.9785618914477
+  Status:   PASS
+
+[T58g_unequal_30_50_U20_mean]
+  Expected: 7.50342098703282 (tol=1e-11)
+  Computed: 7.50342098703278
+  Status:   PASS
+
+[T58h_unequal_exact_second_none_and_ratio]
+  Expected: [True, 11, 20]
+  Computed: [True, 11, 20]
+  Status:   PASS
+
+[T58i_unequal_2_20_mode_vs_mean_drift]
+  Expected: <= -0.008 (mean drift at E_A=1 < -0.008)
+  Computed: -0.00865800865800866
+  Status:   PASS
+
+[T58j_pos_temp_bound_checks]
+  Expected: [True, False, False]
+  Computed: [True, False, False]
+  Status:   PASS
+
+[T58k_asym_boundary_200_100_opposite_sign]
+  Expected: [67, 68, -2, 897, 503, 906]
+  Computed: [67, 68, -2, 897, 503, 906]
+  Status:   PASS
+
+[T59a_counterexample_N10_S6_above_Seq]
+  Expected: >= 0.1 (S(6) - S_eq > 0.1)
+  Computed: 0.1233755620206
+  Status:   PASS
+
+[T59_counterexample_N10_above_eq_positive]
+  Expected: >= 0.3 (single-swap/bij drift > 0.3)
+  Computed: 0.36464311358791
+  Status:   PASS
+
+[T60a_counterexample_N4_S3_below_Seq]
+  Expected: >= 0.3 (S_eq - S(3) > 0.3)
+  Computed: 0.337833004847261
+  Status:   PASS
+
+[T60_counterexample_N4_below_eq_negative]
+  Expected: <= -0.3 (70-state bij drift < -0.3)
+  Computed: -0.346573590279973
+  Status:   PASS
+
+[T60b_counterexample_N4_single_swap_negative]
+  Expected: <= -2.7 (single swap 3->4 drift < -2.7)
+  Computed: -2.77258872223978
+  Status:   PASS
+
+[T60c_fixed_bijection_point_mass_tv_floor]
+  Expected: >= 0.84 (1 - pi_macro(25) >= 0.84)
+  Computed: 0.84161533883867
+  Status:   PASS
+
+[T60d_centered_cell_perm_var_40_10]
+  Expected: 4.08163265306122 (tol=1e-11)
+  Computed: 4.08163265306122
+  Status:   PASS
+
+[T61_reversible_trajectory_zero_bit_errors]
+  Expected: 0
+  Computed: 0
+  Status:   PASS
+
+[T62_reversible_trajectory_min_start_gain]
+  Expected: >= 55 (delta_S >= 55)
+  Computed: 64.6271055140047
+  Status:   PASS
+
+[T63_reversible_trajectory_intermediate_40_10_gain]
+  Expected: >= 15 (mean delta_S >= 15)
+  Computed: 18.3273834848499
+  Status:   PASS
+
+[T64_mode_control_non_increase]
+  Expected: <= 1e-12 (max delta_S <= 0)
+  Computed: 0
+  Status:   PASS
+
+[T65_uniform_control_drift_near_zero]
+  Expected: <= 0.3 (|mean delta_S| <= 0.3)
+  Computed: 0.13246761516851
+  Status:   PASS
+
+[T66_random_swap_mean_t50]
+  Expected: <= 0.6 (|emp - analytical| <= 0.6)
+  Computed: 0.0141244405556336
+  Status:   PASS
+
+[T66_random_swap_mean_t100]
+  Expected: <= 0.6 (|emp - analytical| <= 0.6)
+  Computed: 0.077164866088328
+  Status:   PASS
+
+[T66_random_swap_mean_t200]
+  Expected: <= 0.6 (|emp - analytical| <= 0.6)
+  Computed: 0.0880626777171614
+  Status:   PASS
+
+[T66_random_swap_mean_t400]
+  Expected: <= 0.6 (|emp - analytical| <= 0.6)
+  Computed: 0.0478787558425928
+  Status:   PASS
+
+[T67_exhaustive_N4_bijective_70]
+  Expected: [70, True]
+  Computed: [70, True]
+  Status:   PASS
+
+[T68_exhaustive_N4_exact_zero_uniform_drift]
+  Expected: 0 (tol=1e-14)
+  Computed: 0
+  Status:   PASS
+
+[T69_exhaustive_N4_mode_non_increase]
+  Expected: <= 1e-14 (peak_max_delta_s <= 0)
+  Computed: 0
+  Status:   PASS
+
+[T70_exhaustive_N4_non_mode_count_34]
+  Expected: 34
+  Computed: 34
+  Status:   PASS
+
+[T71_exhaustive_N4_corollary1_34_state_sum]
+  Expected: >= 20 (34-state non-mode sum > 20)
+  Computed: 20.1419213363735
+  Status:   PASS
+
+[T72_exhaustive_N4_schedule_32_inter_mean]
+  Expected: >= 0.4 (32-state schedule mean > 0.4)
+  Computed: 0.405465108108165
+  Status:   PASS
+
+==============================================================================
+TOTAL ASSERTIONS PASSED: 119 / 119
+
+==============================================================================
+CANONICAL END-TO-END VERIFICATION SUMMARY
+==============================================================================
+[Calculated] Manuscript consistency verification PASSED: 286 numerical checks (Table 1: 42, Table 2: 138, Table 3: 48, Figure Captions: 18, Sentence-Anchored Prose: 40) + 26 LaTeX text-presence checks = 312 total.
+Regression and manuscript-corruption test suite (tests/test_adversarial.py): Ran 8 tests / OK
+==============================================================================

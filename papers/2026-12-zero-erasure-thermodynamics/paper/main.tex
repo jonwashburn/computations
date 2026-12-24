@@ -1,0 +1,899 @@
+% !TEX program = lualatex
+\documentclass[11pt]{article}
+\usepackage{array}
+\usepackage{recognitionphysics-paper}
+\hypersetup{
+  pdftitle={Thermodynamics and the Arrow of Time Alongside Zero-Erasure Causal Histories},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Exchange Physics, causal histories, double-entry conservation, zero-erasure reversibility, discrete statistical mechanics, mixing, arrow of time},
+  pdfkeywords={Exchange Physics, causal histories, Mazurkiewicz trace, coarse-graining, zero-erasure reversibility, discrete coldness, lazy Bernoulli-Laplace chain, Past Hypothesis}
+}
+\RecognitionRunningHeads{Thermodynamics and the Arrow of Time Alongside Zero-Erasure Causal Histories}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\End}{\mathcal E}
+\newcommand{\Act}{O}
+\newcommand{\Flux}{\Phi}
+\newcommand{\bal}{\mathrm{bal}}
+\newcommand{\src}{\mathrm{src}}
+\newcommand{\dst}{\mathrm{dst}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\definecolor{deep}{HTML}{00647C}
+\definecolor{berry}{HTML}{94184D}
+\definecolor{amber}{HTML}{B86B14}
+\definecolor{slate}{HTML}{2B3A42}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Thermodynamics and the Arrow of Time\\Alongside Zero-Erasure Causal Histories}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\begin{center}
+\small
+ORCID \href{https://orcid.org/0009-0001-8868-7497}{0009-0001-8868-7497} \quad $\cdot$ \quad Preprint \quad $\cdot$ \quad Version 1.0 \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Not peer reviewed
+\end{center}
+
+\begin{abstract}
+How can macroscopic thermodynamic irreversibility sit consistently alongside strictly invertible microscopic interactions that erase no information? We pair two logically independent finite layers, combining a clockless causal-history accounting layer (Sections~\ref{sec:histories}--\ref{sec:reversibility}) with standard finite statistical-mechanical tools (exact shell modes, moment recursions, and bijective invariance; Sections~\ref{sec:thermo}--\ref{sec:irreversibility}) whose low-entropy initial state is an explicit boundary assumption rather than a consequence of the dynamics. First, directed two-sided exchanges form clockless Mazurkiewicz traces whose total length and individual proper histories are invariant under swapping disjoint events; list index is not invariant. Second, global double-entry balance vanishes identically while history length grows at every step, whereas net boundary flux misses internal activity, closed pairs, and self-loops; tracking incident event-ends yields exact flux, exact internal and crossing counts, disjoint additivity, and an activity-, flux-, and crossing-preserving coarse-graining functor on schedules (which is non-injective and does not descend to causal traces). Third, unitary pair exchanges compose to bijective, norm-preserving maps with exact reverse-inverse recovery (which also cancels directed ledger balances) and constant fine-grained entropy, while a bijective swap with a prepared environment realizes a many-to-one logical reset without global bit erasure. Fourth, introducing two discrete reservoir models (binary occupation cells, Model I, and Einstein-solid oscillators, Model II) with equal microstate weighting, we prove exact discrete coldness identities, multiplicity-favored one-quantum directions, strict log-concavity, exact discrete modes, and general fixed-size $\mathrm{Beta}(N_A, N_B)$ non-concentration for Model II (with no exchange dynamics prescribed for Model II). Fifth, specializing to symmetric half-filled Model I shells ($N_A = N_B = U = N$ even), we prove uniform-measure exponential concentration, show that any fixed bijection leaves microstate total-variation distance strictly invariant (and leaves a single-microstate start a point mass forever), prove exact first- and second-moment contraction, a direct monotone-band entropy lower bound, finite Markov chain convergence to equilibrium, and an individual-schedule typicality bound for independent uniformly random distinct-pair swaps, extend mean relaxation and Markov convergence to general binary reservoirs ($N_A + N_B \ge 3$, including ordinary positive-temperature pairs), and prove exact equilibrium-invariance and drift bounds separating equilibrium ensembles (zero mean drift) from low-entropy initial states.
+\end{abstract}
+
+\section{Irreversible Heat in a Reversible World}
+Every elementary interaction in unitary mechanics preserves information. Reverse the sequence of interactions, invert each elementary step, and the initial state returns without losing a single bit. Yet macroscopic matter behaves asymmetrically: heat flows from hotter bodies to colder bodies, isolated gradients flatten, and mixed reservoirs do not spontaneously unmix.
+
+Two conceptual distinctions clarify this tension. First, macroscopic irreversibility does not require microscopic erasure: unitarity and Landauer and Bennett's analysis separate logical erasure on an open subsystem from bijective evolution on the closed joint system \cite{landauer,bennett73,bennett82}. Second, archiving interactions in a permanent, append-only record does not by itself generate an arrow of time. As we prove by an explicit countermodel, a permanent record whose observable future depends only on net scalar balance is dynamically indistinguishable from an empty record whenever its net balance is zero; moreover, even on a genuinely reversible multi-particle shell, neither empty histories, nor internal-only swaps, nor equilibrium initial ensembles produce systematic entropy growth.
+
+This paper pairs two logically independent finite modules inside the Exchange Physics causal-history setting of Washburn \cite{paper1}: a causal-history accounting and reversibility module (Sections~\ref{sec:histories}--\ref{sec:reversibility}) and a discrete combinatorial thermodynamics module (Sections~\ref{sec:thermo}--\ref{sec:irreversibility}) built on the classical Boltzmann, Ehrenfest, Kac, and Bernoulli-Laplace tradition \cite{boltzmann,ehrenfest,kac,diaconis_bl,lebowitz,albert}. Several building blocks proved here for self-containedness are standard textbook results (directed graph handshaking, unitary composition, exact hypergeometric and negative-hypergeometric modes, bijective total-variation invariance, linear moment recursions for urn chains, and the total-variation oscillation bound). What is specific to this paper is: (a) unifying directed-exchange accounting, incident event-ends, and an explicit schedule coarse-graining functor (with its exact trace non-compatibility counterexample) inside the clockless framework of \cite{paper1}; (b) assembling exact, Stirling-free finite concentration bounds for Model I binary reservoirs alongside exact one-quantum ratios, discrete modes, and fixed-size non-concentration limits for Model II oscillator reservoirs, direct second-moment typicality for ordered reversible swap schedules (weighting each causal trace by its number of linear orderings), and exact equilibrium-invariance controls; and (c) packaging all tabulated and reported finite calculations, numerical $(N+1)$-state Markov chain evaluations, and control checks into a self-contained from-scratch executable companion suite checked directly against the manuscript source. Rather than blending combinatorics with unstated ergodicity postulates, we state each model input, equal-weighting assumption, boundary condition, and schedule-independence hypothesis explicitly across five components:
+\begin{enumerate}[leftmargin=2em,itemsep=.3em]
+\item \textbf{Clockless causal traces.} Elementary two-sided exchanges commute across disjoint account pairs. Reordering causally independent exchanges changes neither total history length nor any participant's proper sequence of interactions; global list position is not invariant, although longest-chain causal depth remains an invariant partial layering (Section~\ref{sec:histories}).
+\item \textbf{Conservation alongside growth, net-flux blindness, and coarse-graining.} Global double-entry balance equals zero identically while history length increases strictly at every event. Net boundary flux misses internal exchanges, closed pairs, and self-loops. Tracking the finite set of incident event-ends determines boundary flux, internal and crossing counts, and disjoint additivity, and yields a purely kinematic coarse-graining functor on schedules preserving activity, flux, internal, and crossing counts on preimages without descending to causal traces (Section~\ref{sec:conservation}).
+\item \textbf{Zero-erasure microscopic reversibility.} Composing unitary $2\times 2$ exchange matrices on distinct accounts yields a strictly unitary global map preserving squared amplitude, fine-grained Gibbs-Shannon entropy, and von Neumann entropy, with exact reverse-inverse recovery. A bijective swap with a prepared environment produces a genuinely many-to-one coarse subsystem reset with zero global bit erasure (Section~\ref{sec:reversibility}).
+\item \textbf{Discrete combinatorial reservoirs and multiplicity-favored direction.} Introducing two discrete reservoir models (bounded binary occupation cells and unbounded Einstein-solid oscillators) together with equal microstate weighting as explicit model inputs, we prove exact discrete coldness ratios, multiplicity-favored one-quantum transfer conditions, strict log-concavity, and exact discrete modes (Section~\ref{sec:thermo}).
+\item \textbf{Concentration, random-swap convergence, typicality, and equilibrium invariance.} On symmetric half-filled Model I shells ($N_A = N_B = U = N$ even), we prove uniform-measure exponential concentration (compared against Hoeffding's sharper bound), prove that microstate total-variation distance is strictly invariant under any fixed bijection, prove exact first- and second-moment contraction, a direct monotone-band entropy lower bound, finite Markov chain convergence to equilibrium, and individual-schedule typicality for independent uniformly random distinct-pair swaps, extend mean relaxation and Markov convergence to general binary reservoirs including positive-temperature pairs, and prove exact equilibrium-invariance and drift-sign bounds showing when low-entropy starts drift upward (Section~\ref{sec:irreversibility}).
+\end{enumerate}
+
+Throughout, we separate proved finite theorems, cited literature results (Section~\ref{sec:scope}), numerical instance checks, explicit model inputs, and open dynamical frontiers.
+
+\section{Clockless Directed Causal Histories}\label{sec:histories}
+Fix a finite nonempty set $A$ of \emph{accounts}. As in \cite{paper1}, an account is an identifiable locus that participates in elementary pairwise encounters and preserves its identity from one encounter to the next; it carries no presupposed spatial coordinate or metric distance.
+
+\begin{definition}[Directed two-sided exchange event]\label{def:event}
+A \emph{general directed exchange event} on $A$ is a tuple
+\[
+ e = (\src(e),\, \dst(e),\, U_e,\, \ell_e),
+\]
+where $\src(e) \in A$ is the outgoing (debit) account, $\dst(e) \in A$ is the incoming (credit) account, $U_e \in \mathrm{U}(2)$ is a $2\times 2$ complex unitary matrix ($U_e\adj U_e = U_e U_e\adj = I_2$), and $\ell_e$ is an occurrence label distinguishing repeated operations. We write $S_e := \{\src(e), \dst(e)\}$ for its set of participating accounts. An event is called \emph{microscopic} (or \emph{non-degenerate}) when $\src(e) \neq \dst(e)$, and an \emph{internal self-loop} when $\src(e) = \dst(e)$.
+\end{definition}
+
+Microscopic exchanges join two distinct accounts and act on their complex amplitude pair in $\C^2$ \cite{paper1}. Allowing $\src(e) = \dst(e)$ in Definition~\ref{def:event} ensures that the set of schedules is closed under account coarse-graining (Section~\ref{sec:conservation}), where merging two interacting accounts converts their mutual contact into an internal loop rather than discarding it.
+
+\begin{definition}[Disjoint ends, causal trace equivalence, and local proper history]\label{def:trace}
+Let $\mathcal{H}(A)$ denote the set of finite lists (schedules) $h = [e_1, \dots, e_L]$ of exchange events on $A$, of length $|h| = L$. Two events $e_1, e_2$ have \emph{disjoint ends}, written $e_1 \perp e_2$, if $S_{e_1} \cap S_{e_2} = \varnothing$, that is,
+\[
+ \src(e_1) \neq \src(e_2),\quad \src(e_1) \neq \dst(e_2),\quad \dst(e_1) \neq \src(e_2),\quad \dst(e_1) \neq \dst(e_2).
+\]
+\emph{Causal trace equivalence} $\sim$ on $\mathcal{H}(A)$ (Mazurkiewicz equivalence \cite{maz}) is the smallest equivalence relation closed under prepending any event ($h_1 \sim h_2 \implies e :: h_1 \sim e :: h_2$) and under swapping adjacent disjoint events:
+\begin{equation}\label{eq:swap_rule}
+ e_1 :: e_2 :: h \;\sim\; e_2 :: e_1 :: h \qquad \text{whenever } e_1 \perp e_2.
+\end{equation}
+For each account $a \in A$, the \emph{local proper history} $h|_a$ is the ordered sublist of $h$ obtained by keeping precisely those events $e$ with $a \in S_e$.
+\end{definition}
+
+By induction on prefix length, closure under prepending and \eqref{eq:swap_rule} yields $u \, e_1 \, e_2 \, v \sim u \, e_2 \, e_1 \, v$ for any prefix $u$ and suffix $v$ whenever $e_1 \perp e_2$.
+
+\begin{theorem}[Invariance of total event count and local proper histories]\label{thm:trace_inv}
+If $h_1, h_2 \in \mathcal{H}(A)$ satisfy $h_1 \sim h_2$, then:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item $|h_1| = |h_2|$;
+\item $h_1|_a = h_2|_a$ for every account $a \in A$;
+\item for every subset $B \subseteq A$, the number of events touching $B$ is equal in $h_1$ and $h_2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We proceed by structural induction on the derivation of $h_1 \sim h_2$. Reflexivity, symmetry, and transitivity are immediate for all three claims, and prepending a common event $e$ increases length by $1$ on both sides, either prepends $e$ to both local histories (if $a \in S_e$) or leaves both unchanged (if $a \notin S_e$), and adds the same indicator $\mathbf{1}_{S_e \cap B \neq \varnothing}$ to both subsystem counts.
+
+It remains to verify \eqref{eq:swap_rule} for $e_1 \perp e_2$. For (i), $|e_1 :: e_2 :: h| = |h| + 2 = |e_2 :: e_1 :: h|$. For (ii), fix $a \in A$. If both $a \in S_{e_1}$ and $a \in S_{e_2}$, then $a \in S_{e_1} \cap S_{e_2}$, contradicting $e_1 \perp e_2$. Therefore at most one of $e_1, e_2$ touches $a$: if neither does, both $(e_1 :: e_2 :: h)|_a$ and $(e_2 :: e_1 :: h)|_a$ equal $h|_a$; if only $e_1$ does, both equal $e_1 :: (h|_a)$; if only $e_2$ does, both equal $e_2 :: (h|_a)$. For (iii), $\mathbf{1}_{S_{e_1}\cap B \neq \varnothing} + \mathbf{1}_{S_{e_2}\cap B \neq \varnothing}$ is symmetric in $e_1$ and $e_2$.
+\end{proof}
+
+By the cited projection theorem of Mazurkiewicz trace theory \cite{maz,diekert} (\textbf{[Cited]}; reproved in the present notation in \cite[Theorem~3]{paper1}), the converse also holds for uniquely labelled events: $h_1 \sim h_2$ iff $h_1|_a = h_2|_a$ for every $a \in A$. Likewise, a collection of local lists $\{w_a\}_{a \in A}$ arises from a global schedule iff it satisfies the consistency condition (each labelled event $e$ appears once on $w_a$ for every $a \in S_e$ with matching data, and on no other list) and the induced local-succession precedence graph is acyclic (so the cyclic reports $A: g \to e$, $B: e \to f$, $C: f \to g$ admit no schedule).
+
+\begin{proposition}[Non-invariance of global list position]\label{prop:no_clock}
+On $A = \{0, 1, 2, 3\}$, let $e_1 = (0, 1, U_1, \ell_1)$ and $e_2 = (2, 3, U_2, \ell_2)$ with arbitrary $U_1, U_2 \in \mathrm{U}(2)$, and set $h_1 = [e_1, e_2]$ and $h_2 = [e_2, e_1]$. Then $h_1 \neq h_2$, $h_1 \sim h_2$, and $h_1|_a = h_2|_a$ for every $a \in \{0, 1, 2, 3\}$.
+\end{proposition}
+\begin{proof}
+Comparing first elements gives $\src(e_1) = 0 \neq 2 = \src(e_2)$, so $h_1 \neq h_2$. Because $\{0, 1\} \cap \{2, 3\} = \varnothing$, we have $e_1 \perp e_2$, whence $h_1 \sim h_2$ by \eqref{eq:swap_rule}. Equality of local proper histories follows from Theorem~\ref{thm:trace_inv}(ii): $h_1|_0 = h_2|_0 = h_1|_1 = h_2|_1 = [e_1]$ and $h_1|_2 = h_2|_2 = h_1|_3 = h_2|_3 = [e_2]$.
+\end{proof}
+
+Proposition~\ref{prop:no_clock} proves that total list position is a representational choice rather than a trace invariant. By contrast, the length of the longest directed causal chain ending at each event (Foata normal-form depth, \textbf{[Cited]} \cite{diekert}) is a trace-invariant partial layering: in Proposition~\ref{prop:no_clock}, both $e_1$ and $e_2$ lie at depth $1$, with no intrinsic ordering between them. Notice also that undirected relational adjacency $a \leftrightarrow_h b$ (defined by $\exists e \in h$ with $S_e = \{a, b\}$) is empty at $|h|=0$, symmetric, monotone under appending, and invariant under $\sim$, generating an account graph directly from the history without a prior lattice.
+
+\section{Conservation Alongside Growth, Net-Flux Blindness, and Coarse-Graining}\label{sec:conservation}
+Every directed exchange debits one end and credits one end. The resulting global identities (zero-sum balance and total endpoint count $2|h|$) are the classical directed handshaking identities of finite graph theory \cite{bondy_murty}, applied here to contrast conserved arrow balances with strictly monotone history growth.
+
+For an account $a \in A$ and a schedule $h = [e_1, \dots, e_L] \in \mathcal{H}(A)$, define incoming count, outgoing count, and signed net balance by
+\[
+ \mathrm{in}_a(h) := \bigl|\{i : \dst(e_i) = a\}\bigr|,\quad
+ \mathrm{out}_a(h) := \bigl|\{i : \src(e_i) = a\}\bigr|,\quad
+ \bal_a(h) := \mathrm{in}_a(h) - \mathrm{out}_a(h) \in \Z.
+\]
+For any subsystem $B \subseteq A$, define its \emph{signed boundary flux} by
+\begin{equation}\label{eq:netflux}
+ \Flux_B(h) := \sum_{a \in B} \bal_a(h) \in \Z.
+\end{equation}
+
+\begin{theorem}[Double-entry conservation alongside strict history growth]\label{thm:conservation}
+For every finite set $A$, every schedule $h \in \mathcal{H}(A)$, and every exchange event $e$ on $A$:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item $\bal_a(h)$ is invariant under causal trace equivalence $\sim$;
+\item $\sum_{a \in A} \bal_a(h) = 0$ identically;
+\item appending $e$ satisfies $|h \mathbin{\Vert} [e]| = |h| + 1$ while $\sum_{a \in A} \bal_a(h \mathbin{\Vert} [e]) = 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Appending or prepending $e$ changes $\bal_a$ by $\delta_{\dst(e),a} - \delta_{\src(e),a}$ for each $a \in A$, where $\delta_{x,y} = 1$ if $x=y$ and $0$ otherwise. Because integer addition commutes, swapping adjacent events leaves $\bal_a$ unchanged, proving (i) by induction on $\sim$. For (ii), induct on $|h|$. When $h = []$, every $\bal_a([]) = 0$. For $h' = h \mathbin{\Vert} [e]$,
+\[
+ \sum_{a \in A} \bal_a(h')
+ = \sum_{a \in A} \bal_a(h) + \sum_{a \in A} \delta_{\dst(e),a} - \sum_{a \in A} \delta_{\src(e),a}
+ = 0 + 1 - 1 = 0,
+\]
+which holds equally when $\src(e) = \dst(e)$. Part (iii) combines $|h \mathbin{\Vert} [e]| = |h| + 1$ with (ii).
+\end{proof}
+
+Conservation of total net balance therefore never prevents history length from growing. At the same time, Theorem~\ref{thm:conservation} exposes four exact blindness failures of signed boundary flux and collapsed scalar balances.
+
+\begin{theorem}[Internal blindness and the balance-only ledger countermodel]\label{thm:blindness}
+Signed boundary flux $\Flux_B$ and scalar net balance satisfy:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item \textbf{Whole-system blindness.} $\Flux_A(h) = 0$ for every schedule $h \in \mathcal{H}(A)$.
+\item \textbf{Internal-exchange, closed-pair, and self-loop blindness.} For any subsystem $B \subseteq A$ and any internal event $e$ with $\src(e), \dst(e) \in B$, $\Flux_B(h \mathbin{\Vert} [e]) = \Flux_B(h)$. Hence any history confined to a closed pair $B = \{a, b\}$ satisfies $\Flux_{\{a,b\}}(h) = 0$ for all $|h|$, and a single self-loop $e = (a, a, U, \ell)$ satisfies $\Flux_B([e]) = 0$ for every subset $B \subseteq A$.
+\item \textbf{Balanced round-trip counterexample.} On $A = \{0, 1\}$, let $h_0 = []$ and for any integer $k \ge 1$ let $h_{2k}$ alternate $k$ exchanges $(0 \to 1)$ with $k$ exchanges $(1 \to 0)$. Then $\bal_a(h_0) = \bal_a(h_{2k}) = 0$ for every $a \in A$ and $\Flux_B(h_0) = \Flux_B(h_{2k}) = 0$ for every $B \subseteq A$, even though $|h_0| = 0$ whereas $|h_{2k}| = 2k$ and $|h_{2k}|_0| = 2k$.
+\item \textbf{Balance-only append-only ledger countermodel.} Call a pair $L = (b, \tau) \in \Z \times \Z^*$ a \emph{balance-only ledger} whenever $b = \sum \tau$, with transaction posting $\mathrm{post}(L, x) := (b + x, x :: \tau)$ and any balance-determined rule $f : \Z \to \Z$ acting as $L \mapsto f(b)$. Then $L_1 = (0, [])$ and $L_2 = \mathrm{post}(\mathrm{post}(L_1, 50), -50) = (0, [-50, 50])$ have distinct retained histories ($\tau_1 \neq \tau_2$) yet identical zero balance ($b_1 = b_2 = 0$) and identical future outputs $f(b_1) = f(b_2)$ for every $f : \Z \to \Z$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (i) is Theorem~\ref{thm:conservation}(ii). For (ii), when $\src(e), \dst(e) \in B$, summing $\delta_{\dst(e),a} - \delta_{\src(e),a}$ over $a \in B$ yields $1 - 1 = 0$; for a self-loop $(a, a)$, the sum is $1 - 1 = 0$ if $a \in B$ and $0 - 0 = 0$ if $a \notin B$. For (iii), each cycle $(0 \to 1), (1 \to 0)$ adds $(-1 + 1) = 0$ to $\bal_0$ and $(+1 - 1) = 0$ to $\bal_1$, so all balances and subsystem fluxes vanish while $|h_{2k}| = 2k$. For (iv), $50 + (-50) = 0 = b_1$ while $[-50, 50] \neq []$, and $f$ depends solely on $b$.
+\end{proof}
+
+\subsection{Subsystem Incident Event-Ends and Account Coarse-Graining}
+To capture both conservation and internal activity in one structure, pass from scalar net balances to the finite set of incident event-ends. Let $\Sigma := \{\mathrm{out}, \mathrm{in}\}$ with signs $\sigma(\mathrm{out}) = -1$ and $\sigma(\mathrm{in}) = +1$. For any schedule $h = [e_1, \dots, e_L] \in \mathcal{H}(A)$, define $\mathrm{acct}_h : \{1, \dots, L\} \times \Sigma \to A$ by $\mathrm{acct}_h(i, \mathrm{out}) := \src(e_i)$ and $\mathrm{acct}_h(i, \mathrm{in}) := \dst(e_i)$. For any subsystem $B \subseteq A$, define its set of \emph{incident event-ends}:
+\begin{equation}\label{eq:event_ends}
+ \End_B(h) := \bigl\{ (i, s) \in \{1, \dots, L\} \times \Sigma \;:\; \mathrm{acct}_h(i, s) \in B \bigr\}.
+\end{equation}
+From this single set $\End_B(h)$ we read the unsigned activity count, signed boundary flux, internal event count, and crossing count directly:
+\begin{equation}\label{eq:dual_proj}
+\begin{aligned}
+ \Act_B(h) &:= |\End_B(h)| \in \N, &
+ \Flux_B(h) &= \sum_{(i, s) \in \End_B(h)} \sigma(s) \in \Z, \\
+ I_B(h) &:= \bigl|\{i : (i, \mathrm{out}) \in \End_B(h) \text{ and } (i, \mathrm{in}) \in \End_B(h)\}\bigr|, &
+ X_B(h) &:= \Act_B(h) - 2 I_B(h).
+\end{aligned}
+\end{equation}
+Notice that the scalar pair $(\Act_B, \Flux_B)$ alone does not determine $I_B$ (for instance, two opposing crossings and one internal event both yield $\Act_B = 2, \Flux_B = 0$), whereas the event-end set $\End_B(h)$ itself determines $I_B$, $X_B$, $\Act_B$, and $\Flux_B$ uniquely, satisfying the incidence relations \cite[eq.~(7)]{paper1}:
+\begin{equation}\label{eq:inc_rel}
+ \Act_B(h) = 2 I_B(h) + X_B(h), \qquad |\Flux_B(h)| \le X_B(h).
+\end{equation}
+Here the first relation is the definition of $X_B(h)$, and the second follows in one line from \eqref{eq:dual_proj}: every internal event contributes both $(i, \mathrm{out})$ and $(i, \mathrm{in})$ to $\End_B(h)$ with canceling signs $-1 + 1 = 0$, leaving exactly $X_B(h)$ crossing ends of sign $\pm 1$, so $|\Flux_B(h)| \le X_B(h)$ by the triangle inequality.
+
+Given any account coarse-graining map $g : A \to A'$, define the pushed-forward event $g_* e := (g(\src(e)), g(\dst(e)), U_e, \ell_e)$ and pushed-forward schedule $g_*(h) := [g_* e_1, \dots, g_* e_L] \in \mathcal{H}(A')$.
+
+\begin{theorem}[Unified subsystem accounting and activity-/flux-preserving coarse-graining functor]\label{thm:functor}
+Let $A, A', A''$ be finite account sets and $h = [e_1, \dots, e_L] \in \mathcal{H}(A)$.
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item \textbf{Dual accounting on the whole and on self-loops.} $\Flux_A(h) = 0$ and $\Act_A(h) = 2|h|$ (the directed handshaking identity \cite{bondy_murty}). For any self-loop $e = (a, a, U, \ell)$, $\Flux_B([e]) = 0$ for all $B \subseteq A$, whereas $\Act_{\{a\}}([e]) = 2$. Moreover, $|\Flux_B(h)| \le X_B(h)$ for every $B \subseteq A$.
+\item \textbf{Disjoint additivity and nested coexistence.} For any $B_1, B_2 \subseteq A$, $\End_{B_1 \cup B_2}(h) = \End_{B_1}(h) \cup \End_{B_2}(h)$. Whenever $B_1 \cap B_2 = \varnothing$, $\End_{B_1}(h) \cap \End_{B_2}(h) = \varnothing$, so
+\[
+ \Act_{B_1 \cup B_2}(h) = \Act_{B_1}(h) + \Act_{B_2}(h), \qquad \Flux_{B_1 \cup B_2}(h) = \Flux_{B_1}(h) + \Flux_{B_2}(h).
+\]
+Furthermore, $B_1 \subseteq B_2 \implies \End_{B_1}(h) \subseteq \End_{B_2}(h)$ (whereas an \emph{exclusive event-assignment}, meaning a relation $R(B, e)$ assigning each event $e$ to at most one subset $B \subseteq A$, i.e., $R(B_1, e) \land R(B_2, e) \implies B_1 = B_2$, that assigns every event to $A$ forces every proper subsystem $B \subsetneq A$ to receive zero events).
+\item \textbf{Non-erasing append and inactive-epoch invariance.} Appending an event $e_{\mathrm{new}}$ leaves every earlier end unchanged: for $1 \le i \le L$ and $s \in \Sigma$, $\mathrm{acct}_{h \mathbin{\Vert} [e_{\mathrm{new}}]}(i, s) = \mathrm{acct}_h(i, s)$ and $(i, s) \in \End_B(h \mathbin{\Vert} [e_{\mathrm{new}}]) \iff (i, s) \in \End_B(h)$. If a later epoch $h_{\mathrm{after}}$ has no event touching $B$, then $\Act_B(h \mathbin{\Vert} h_{\mathrm{after}}) = \Act_B(h)$ and $\Flux_B(h \mathbin{\Vert} h_{\mathrm{after}}) = \Flux_B(h)$.
+\item \textbf{Activity- and flux-preserving coarse-graining functor on schedules.} The assignment $A \mapsto \mathcal{H}(A)$, $g \mapsto g_*$ is a functor from finite sets (with arbitrary functions) to sets (of finite schedules): $(\mathrm{id}_A)_*(h) = h$, and $(g_2 \circ g_1)_*(h) = (g_2)_*((g_1)_*(h))$ for all $g_1 : A \to A'$ and $g_2 : A' \to A''$. For every $g : A \to A'$ and coarse subsystem $B' \subseteq A'$, letting $g^{-1}(B') := \{a \in A : g(a) \in B'\}$, the identity on index-side pairs restricts to a sign-preserving bijection $\End_{g^{-1}(B')}(h) \xrightarrow{\,\sim\,} \End_{B'}(g_*(h))$, giving
+\begin{equation}\label{eq:functor}
+\begin{aligned}
+ \Act_{B'}(g_*(h)) &= \Act_{g^{-1}(B')}(h), & \Flux_{B'}(g_*(h)) &= \Flux_{g^{-1}(B')}(h), \\
+ I_{B'}(g_*(h)) &= I_{g^{-1}(B')}(h), & X_{B'}(g_*(h)) &= X_{g^{-1}(B')}(h).
+\end{aligned}
+\end{equation}
+In particular, merging two interacting accounts $a_1, a_2$ into one coarse account $b = g(a_1) = g(a_2)$ converts every microscopic contact $(a_1, a_2)$ into a preserved internal self-loop $(b, b)$ contributing $0$ to $\Flux_{\{b\}}$ and $+2$ to $\Act_{\{b\}}$. The functor $g_*$ is purely kinematic on schedules: it carries the matrix label $U_e$ syntactically without defining a dynamical homomorphism between fine and coarse lifted operators (for either self-loops or distinct-end coarse events).
+\item \textbf{Trace invariance of counts.} If $h_1 \sim h_2$, then $\Act_B(h_1) = \Act_B(h_2)$ and $\Flux_B(h_1) = \Flux_B(h_2)$ for every $B \subseteq A$.
+\item \textbf{Whole-system accounting on disconnected components.} On $A = \{0, 1, 2, 3\}$ with $h = [(0,1,I_2,\ell_1), (2,3,I_2,\ell_2)]$, the whole system retains all four ends ($\Act_A(h) = 4$) while splitting into two causally disconnected components ($0$ and $1$ are linked in the record graph, while $0$ and $2$ are not).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) For $B = A$, $\End_A(h) = \{1, \dots, L\} \times \Sigma$, so $|\End_A(h)| = 2L$ and $\sum_{i=1}^L (-1 + 1) = 0$. For $h = [(a, a, U, \ell)]$, $\End_{\{a\}}(h) = \{(1, \mathrm{out}), (1, \mathrm{in})\}$ has cardinality $2$ and signed sum $0$. For any $B \subseteq A$, internal pairs contribute $-1 + 1 = 0$ to $\Flux_B(h)$, leaving $X_B(h)$ crossing ends of sign $\pm 1$, so $|\Flux_B(h)| \le X_B(h)$.
+
+(ii) Membership $\mathrm{acct}_h(p) \in B_1 \cup B_2$ holds iff $\mathrm{acct}_h(p) \in B_1$ or $\mathrm{acct}_h(p) \in B_2$; disjointness of $B_1, B_2$ makes the end sets disjoint, so cardinalities and signed sums add. Inclusion $B_1 \subseteq B_2 \implies \End_{B_1}(h) \subseteq \End_{B_2}(h)$ is immediate. Under any exclusive assignment $R(B, e)$ with $R(A, e)$ for all $e$, $R(B, e)$ forces $B = A$, leaving every $B \subsetneq A$ empty.
+
+(iii) For $1 \le i \le L$, the $i$-th entry of $h \mathbin{\Vert} [e_{\mathrm{new}}]$ equals $e_i$, preserving $\mathrm{acct}$ and $\End_B$. If $\src(e_{\mathrm{new}}), \dst(e_{\mathrm{new}}) \notin B$, neither end of $e_{\mathrm{new}}$ lies in $\End_B$; induction over $h_{\mathrm{after}}$ completes (iii).
+
+(iv) On each event $e = (\src(e), \dst(e), U_e, \ell_e)$, $\mathrm{id}_* e = e$ and
+\[
+ (g_2 \circ g_1)_* e = \bigl(g_2(g_1(\src(e))),\, g_2(g_1(\dst(e))),\, U_e,\, \ell_e\bigr) = (g_2)_*\bigl((g_1)_* e\bigr),
+\]
+establishing both functor laws entrywise. Since $|g_*(h)| = |h| = L$ and $\mathrm{acct}_{g_*(h)}(i, s) = g(\mathrm{acct}_h(i, s))$,
+\[
+\begin{aligned}
+ (i, s) \in \End_{B'}(g_*(h)) &\iff g(\mathrm{acct}_h(i, s)) \in B' \\
+ &\iff \mathrm{acct}_h(i, s) \in g^{-1}(B') \iff (i, s) \in \End_{g^{-1}(B')}(h).
+\end{aligned}
+\]
+Thus $\End_{B'}(g_*(h)) = \End_{g^{-1}(B')}(h)$ as identical subsets of $\{1,\dots,L\}\times\Sigma$, preserving cardinality, signed sum, internal index set $\{i : (i,\mathrm{out}),(i,\mathrm{in}) \in \End\}$, and crossing count \eqref{eq:functor}. Applying \eqref{eq:functor} to $g : \{a_1, a_2\} \to \{b\}$ on $[(a_1, a_2, U, \ell)]$ gives $[(b, b, U, \ell)]$ with $\Act_{\{b\}} = 2$ and $\Flux_{\{b\}} = 0$.
+
+(v) Under $e_1 :: e_2 :: h' \sim e_2 :: e_1 :: h'$, both $\Act_B$ and $\Flux_B$ are symmetric sums over event indices, hence invariant; induction on $\sim$ gives (v).
+
+(vi) For $h = [(0,1), (2,3)]$, $\Act_A(h) = 4$, $(0,1)$ links $0$ and $1$, and the set $\{0, 1\}$ is closed under every undirected edge of $h$, so no path connects $0$ to $2$.
+\end{proof}
+
+Theorem~\ref{thm:functor}(iv) preserves activity, flux, internal, and crossing counts on unions of merged classes $g^{-1}(B')$, but coarse-graining is \emph{not} lossless in general and does \emph{not} descend to quotiented causal traces:
+
+\begin{proposition}[Non-injectivity and trace non-compatibility of account coarse-graining]\label{prop:cg_breaks_trace}
+Account coarse-graining $g_*$ is neither injective on events nor compatible with Mazurkiewicz trace equivalence $\sim$:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item Merging $0, 1 \mapsto 0'$ and $2 \mapsto 1'$ maps the distinct events $(0, 2, U, \ell)$ and $(1, 2, U, \ell)$ to the identical coarse event $(0', 1', U, \ell)$.
+\item On the Proposition~\ref{prop:no_clock} witness $h_1 = [e_1, e_2] \sim [e_2, e_1] = h_2$ ($e_1 = (0,1,U_1,\ell_1)$, $e_2 = (2,3,U_2,\ell_2)$), let $g : \{0,1,2,3\} \to \{0', 1', 3'\}$ merge $g(0) = g(2) = 0'$ while $g(1) = 1'$ and $g(3) = 3'$. Then $h_1 \sim h_2$ yet $g_*(h_1) \not\sim g_*(h_2)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part (i) is immediate from $g(0) = g(1) = 0'$. For (ii), $g_*(h_1) = [g_* e_1, g_* e_2]$ and $g_*(h_2) = [g_* e_2, g_* e_1]$ both touch $0'$ at every event, giving distinct local proper histories $g_*(h_1)|_{0'} = [g_* e_1, g_* e_2] \neq [g_* e_2, g_* e_1] = g_*(h_2)|_{0'}$ (since $\dst(g_* e_1) = 1' \neq 3' = \dst(g_* e_2)$). By Theorem~\ref{thm:trace_inv}(ii), $g_*(h_1) \not\sim g_*(h_2)$.
+\end{proof}
+
+Merging unrelated accounts can therefore introduce a spurious ordering at the merged coarse account that did not exist in the fine causal trace; activity, flux, internal, crossing, and total event counts on preimages \eqref{eq:functor} survive arbitrary mergers (Table~\ref{tab:flux_vs_ends}), whereas causal trace equivalence does not. Figure~\ref{fig:causal_ends} and Table~\ref{tab:flux_vs_ends} summarize these incidence properties.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.95cm,scale=0.91,transform shape,font=\footnotesize]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,anchor=west] at (-0.15,2.78) {A. Clockless trace ($e_1 \perp e_2$)};
+\foreach \name/\yy in {0/2.0,1/1.35,2/0.7,3/0.05}{
+  \node[anchor=east] at (-0.05,\yy) {$a_{\name}$};
+  \draw[black!40] (0,\yy)--(3.75,\yy);
+}
+\draw[line width=1.15pt,deep] (0.70,1.35)--(0.70,2.0);
+\fill[deep] (0.70,1.35) circle (2pt) (0.70,2.0) circle (2pt);
+\node[right,text=deep] at (0.74,1.67) {$e_1$};
+\draw[line width=1.15pt,berry] (1.60,0.05)--(1.60,0.7);
+\fill[berry] (1.60,0.05) circle (2pt) (1.60,0.7) circle (2pt);
+\node[right,text=berry] at (1.64,0.37) {$e_2$};
+\node at (2.18,1.02) {$\sim$};
+\draw[line width=1.15pt,berry] (2.60,0.05)--(2.60,0.7);
+\fill[berry] (2.60,0.05) circle (2pt) (2.60,0.7) circle (2pt);
+\node[right,text=berry] at (2.64,0.37) {$e_2$};
+\draw[line width=1.15pt,deep] (3.38,1.35)--(3.38,2.0);
+\fill[deep] (3.38,1.35) circle (2pt) (3.38,2.0) circle (2pt);
+\node[right,text=deep] at (3.42,1.67) {$e_1$};
+\node[align=center,text=slate] at (1.88,-0.52) {$h_1 \neq h_2$, same local lists};
+\end{scope}
+
+\begin{scope}[xshift=4.65cm]
+\node[font=\small\bfseries,anchor=west] at (-0.05,2.78) {B. Balanced round-trip};
+\draw[rounded corners=3pt,draw=black!25,fill=black!2] (0.0,1.28) rectangle (4.25,2.35);
+\node[anchor=west,text=slate] at (0.14,2.05) {$h_0 = []$ (empty):};
+\node[anchor=west,text=deep] at (0.14,1.58) {$\Flux_{\{0\}} = 0,\quad \Act_{\{0\}} = 0$};
+
+\draw[rounded corners=3pt,draw=deep!45,fill=deep!5] (0.0,-0.08) rectangle (4.25,1.10);
+\node[anchor=west,text=slate] at (0.14,0.85) {$h_2 = [0\!\to\!1,\; 1\!\to\!0]$:};
+\draw[->,>=Stealth,line width=0.9pt,deep] (0.50,0.44) to[bend left=20] (1.42,0.44);
+\draw[->,>=Stealth,line width=0.9pt,berry] (1.42,0.28) to[bend left=20] (0.50,0.28);
+\node[circle,fill=slate,inner sep=1.4pt,label=left:$0$] at (0.46,0.36) {};
+\node[circle,fill=slate,inner sep=1.4pt,label=right:$1$] at (1.46,0.36) {};
+\node[anchor=west,text=berry] at (2.25,0.47) {$\Flux_{\{0\}} = 0$};
+\node[anchor=west,text=deep,font=\footnotesize\bfseries] at (2.25,0.12) {$\Act_{\{0\}} = 2$};
+\node[align=center,text=slate] at (2.12,-0.52) {Net flux blind; ends separate};
+\end{scope}
+
+\begin{scope}[xshift=9.80cm]
+\node[font=\small\bfseries,anchor=west] at (-0.05,2.78) {C. Coarse-graining $g : \{0,1\}\!\mapsto\! 0'$};
+\draw[dashed,deep!70,rounded corners=6pt,fill=deep!4] (0.0,0.35) rectangle (1.75,2.25);
+\node[circle,fill=deep,inner sep=2pt,label=above:$0$] (n0) at (0.46,1.42) {};
+\node[circle,fill=deep,inner sep=2pt,label=above:$1$] (n1) at (1.30,1.42) {};
+\draw[->,>=Stealth,line width=1pt,berry] (n0) -- (n1);
+\node[text=slate] at (0.88,0.68) {$\Act_{\{0,1\}} = 2$};
+
+\draw[->,>=Stealth,line width=1.1pt,slate] (1.92,1.35) -- node[above] {$g_*$} (2.68,1.35);
+
+\draw[solid,deep,rounded corners=6pt,fill=deep!7] (2.85,0.35) rectangle (5.20,2.25);
+\node[circle,fill=deep,inner sep=2.3pt,label={[label distance=1pt]right:$0'$}] (np) at (3.92,1.28) {};
+\draw[->,>=Stealth,line width=1.05pt,berry] (3.80,1.40) .. controls (3.32,2.16) and (4.52,2.16) .. (4.04,1.40);
+\node[text=slate] at (4.02,0.68) {$\Act_{\{0'\}} = 2,\ \Flux = 0$};
+\node[align=center,text=slate] at (2.60,-0.52) {Internal contact $\to$ preserved loop};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic illustration of three properties of directed causal histories. \textbf{A:} Reordering disjoint exchanges $e_1 \perp e_2$ yields distinct schedules $h_1 \neq h_2$ with identical local lists. \textbf{B:} The balanced round-trip counterexample ($h_0$ vs.\ $h_2$) has identical net flux $\Flux_{\{0\}} = 0$ while event-end count $\Act_{\{0\}}$ separates $0$ from $2$. \textbf{C:} Coarse-graining $g_*$ converts an internal contact between merged accounts into a preserved self-loop with unchanged activity and flux.}
+\label{fig:causal_ends}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.14}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Diagnostic history & Subsystem $B$ & Events $L$ & $I_B$ & $X_B$ & Activity $\Act_B$ & Flux $\Flux_B$ \\
+\midrule
+Empty history & $\{0, 1\}$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+Balanced round-trip ($k = 1$) & $\{0\}$ & $2$ & $0$ & $2$ & $2$ & $0$ \\
+Balanced round-trip ($k = 5$) & $\{0\}$ & $10$ & $0$ & $10$ & $10$ & $0$ \\
+Closed pair ($6$ swaps) & $\{0, 1\}$ & $6$ & $6$ & $0$ & $12$ & $0$ \\
+Internal + boundary mix & $\{0, 1\}$ & $6$ & $2$ & $3$ & $7$ & $-1$ \\
+Coarse-grained merge & $\{0'\}$ & $6$ & $2$ & $3$ & $7$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{[Calculated]} Signed boundary flux $\Flux_B$ versus event-end activity $\Act_B = 2I_B + X_B$ across six finite histories (from \texttt{model/engine.py}). In the final two rows, merging $\{0,1\}\mapsto 0'$ and $\{2,3\}\mapsto 1'$ converts the $2$ internal exchanges into $2$ self-loops at $0'$, preserving $I = 2$, $X = 3$, $\Act = 7$, and $\Flux = -1$.}
+\label{tab:flux_vs_ends}
+\end{table}
+
+\section{Strictly Reversible Microscopic Evolution with Zero Erasure}\label{sec:reversibility}
+We now turn from incidence bookkeeping to microscopic state evolution. Let $A = \{0, 1, \dots, n-1\}$ be a finite array of $n \ge 2$ accounts with complex amplitude space $\C^n$ equipped with the standard inner product $\langle \phi, \psi \rangle = \sum_{a=0}^{n-1} \overline{\phi_a}\psi_a$ and squared norm $\|\psi\|_2^2 = \langle \psi, \psi \rangle$.
+
+Unitarity $U_e \in \mathrm{U}(2)$ is a premise built into each elementary exchange by Definition~\ref{def:event} (not derived from trace combinatorics). For each \emph{microscopic} (distinct-account) exchange $e = (a, b, U_e, \ell_e)$ with $a \neq b$, define its \emph{lifted global operator} $\widehat{U}_e \in \mathrm{U}(n)$ as the linear map acting as $U_e$ on $\mathrm{span}\{\mathbf{e}_a, \mathbf{e}_b\}$ (in the ordered basis $(\mathbf{e}_a, \mathbf{e}_b)$) and as the identity on every $\mathbf{e}_c$ with $c \notin \{a, b\}$. Lifted $2\times 2$ pair operators are defined only on fine distinct-account exchanges; the coarse-graining functor $g_*$ of Section~\ref{sec:conservation} is purely kinematic on schedules and induces no dynamical relation between fine and coarse lifted operators, whether a pushed-forward event becomes a self-loop $(a', a')$ or retains distinct coarse ends $(a', b')$. Given a finite schedule $h = [e_1, \dots, e_L]$ of distinct-account exchanges applied left to right, let $P := \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ denote the $2\times 2$ coordinate swap ($P = P\adj = P^{-1}$), define the \emph{reversed event} $e^{\mathrm{rev}} := (\dst(e), \src(e), P U_e\adj P, \ell_e^{\mathrm{rev}})$ (with a fresh paired label $\ell_e^{\mathrm{rev}}$ satisfying $(\ell_e^{\mathrm{rev}})^{\mathrm{rev}} = \ell_e$ so labels remain unique in $h \mathbin{\Vert} h^{\mathrm{rev}}$) and \emph{reversed schedule} $h^{\mathrm{rev}} := [e_L^{\mathrm{rev}}, \dots, e_1^{\mathrm{rev}}]$, and set
+\begin{equation}\label{eq:compose_rev}
+ \widehat{U}(h) := \widehat{U}_{e_L} \cdots \widehat{U}_{e_2} \widehat{U}_{e_1}, \qquad
+ \widehat{U}_{\mathrm{rev}}(h) := \widehat{U}(h^{\mathrm{rev}}) = \widehat{U}_{e_1}\adj \widehat{U}_{e_2}\adj \cdots \widehat{U}_{e_L}\adj.
+\end{equation}
+Because $e^{\mathrm{rev}}$ lifts $P U_e\adj P$ on the swapped ordered basis $(\mathbf{e}_{\dst(e)}, \mathbf{e}_{\src(e)})$, in the original ordered basis $(\mathbf{e}_{\src(e)}, \mathbf{e}_{\dst(e)})$ it acts as $P(P U_e\adj P)P = U_e\adj$, giving $\widehat{U}_{e^{\mathrm{rev}}} = \widehat{U}_e\adj$ identically. Simultaneously, swapping $\src$ and $\dst$ negates every directed account balance and subsystem flux: $\bal_a(h^{\mathrm{rev}}) = -\bal_a(h)$ and $\Flux_B(h^{\mathrm{rev}}) = -\Flux_B(h)$, so $h \mathbin{\Vert} h^{\mathrm{rev}}$ returns both the state operator to $I_n$ and every directed balance and flux to $0$ (while doubling activity $\Act_B(h \mathbin{\Vert} h^{\mathrm{rev}}) = 2\Act_B(h)$), with $(h^{\mathrm{rev}})^{\mathrm{rev}} = h$. On a single fixed pair, the same formulas hold in $\mathrm{U}(2)$: $U(h) = U_{e_L} \cdots U_{e_1}$ and $U_{\mathrm{rev}}(h) = U_{e_1}\adj \cdots U_{e_L}\adj$.
+
+An explicit modelling step connects this unitary layer to the discrete binary shells of Section~\ref{sec:irreversibility} (\textbf{[Model input]}): generic matrices $U_e \in \mathrm{U}(2)$ create complex superpositions in $\C^n$, whereas restricting to coordinate-swap matrices $\mathrm{SWAP}_{a,b} = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr) \in \mathrm{U}(2)$ acts bijectively on the subset $\{0, 1\}^n \subset \C^n$ of $0/1$ coordinate vectors and preserves Hamming weight. Reading those $0/1$ coordinate entries as classical binary cell occupations is an explicit \textbf{[Model input]}: Section~\ref{sec:irreversibility} operates directly on the $2^{2N}$-element classical occupation space (restricted to its fixed-$U$ shell $\mathcal{X}_N$), whereas an occupation-level quantum swap on two qubits would act on $\C^2 \otimes \C^2$ rather than via a $\mathrm{U}(2)$ matrix on $\C^2$.
+
+\begin{theorem}[Unitary composition, norm preservation, and zero bit erasure]\label{thm:unitary}
+For every finite schedule $h = [e_1, \dots, e_L]$ of distinct-account unitary exchanges on $A$ (standard unitary linear algebra):
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item $\widehat{U}_{\mathrm{rev}}(h) = \widehat{U}(h)\adj$, and $\widehat{U}_{\mathrm{rev}}(h)\widehat{U}(h) = \widehat{U}(h)\widehat{U}_{\mathrm{rev}}(h) = I_n$ (so $\widehat{U}(h)$ is a bijection on $\C^n$ with $|\det \widehat{U}(h)| = 1$);
+\item $\|\widehat{U}(h)\psi\|_2^2 = \|\psi\|_2^2$ for every $\psi \in \C^n$;
+\item if $h_1 \sim h_2$, then $\widehat{U}(h_1) = \widehat{U}(h_2)$;
+\item fine-grained von Neumann entropy $S_{\mathrm{vN}}(\rho) = -\tr(\rho \ln \rho)$ is invariant under $\rho \mapsto \widehat{U}(h)\rho\widehat{U}(h)\adj$, and on any finite discrete microstate space $\mathcal{X}$, every bijection $F : \mathcal{X} \to \mathcal{X}$ preserves fine-grained Gibbs-Shannon entropy $S_{\mathrm{GS}}(p) = -\sum_{x\in\mathcal{X}} p(x)\ln p(x)$ identically.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each lifted block matrix $\widehat{U}_e$ satisfies $\widehat{U}_e\adj \widehat{U}_e = \widehat{U}_e \widehat{U}_e\adj = I_n$ because $U_e \in \mathrm{U}(2)$ on $\mathrm{span}\{\mathbf{e}_a, \mathbf{e}_b\}$ and $I_{n-2}$ on its orthogonal complement. By induction on $L$ using $(XY)\adj = Y\adj X\adj$, $\widehat{U}(h)\adj = \widehat{U}_{\mathrm{rev}}(h)$, and telescoping $\widehat{U}_{e_k}\adj \widehat{U}_{e_k} = I_n$ from the center outward gives $\widehat{U}_{\mathrm{rev}}(h)\widehat{U}(h) = \widehat{U}(h)\widehat{U}_{\mathrm{rev}}(h) = I_n$; taking determinants gives $|\det \widehat{U}(h)|^2 = 1$, proving (i).
+
+For (ii), $\|\widehat{U}(h)\psi\|_2^2 = \langle \psi, \widehat{U}(h)\adj \widehat{U}(h)\psi \rangle = \|\psi\|_2^2$. For (iii), whenever $e_1 \perp e_2$, the active subspaces of $\widehat{U}_{e_1}$ and $\widehat{U}_{e_2}$ are orthogonal, so $\widehat{U}_{e_1}\widehat{U}_{e_2} = \widehat{U}_{e_2}\widehat{U}_{e_1}$; induction on $\sim$ gives $\widehat{U}(h_1) = \widehat{U}(h_2)$. For (iv), unitary conjugation preserves the spectrum of any density matrix $\rho$, leaving $-\tr(\rho\ln\rho)$ unchanged, and any bijection $F$ on a finite set $\mathcal{X}$ merely permutes the entries of $p$, leaving $-\sum_x p(x)\ln p(x)$ unchanged.
+\end{proof}
+
+Why can an observer tracking only a subsystem $S$ witness an apparently irreversible logical reset even while the closed joint system $S \times E$ evolves bijectively? The following elementary swap exhibits genuine many-to-one coarse collapse without erasing a single global bit.
+
+\begin{proposition}[Logical reset on a subsystem without global bit erasure]\label{prop:swap_reset}
+On the joint state space $\mathcal{X}_S \times \mathcal{X}_E = \{0, 1\} \times \{0, 1\}$, define the exchange swap $F_{\mathrm{swap}}(s, e) := (e, s)$, with coarse subsystem readout $\pi_S(s, e) := s$ and environment readout $\pi_E(s, e) := e$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=.2em,label=\textnormal{(\roman*)}]
+\item $F_{\mathrm{swap}}$ is a strictly bijective involution ($F_{\mathrm{swap}} \circ F_{\mathrm{swap}} = \mathrm{id}$, zero global erasure);
+\item with the environment prepared in the reference state $e = 0$, the two distinct initial system states $x_0 = (0, 0)$ and $x_1 = (1, 0)$ ($\pi_S(x_0) = 0 \neq 1 = \pi_S(x_1)$) map to $F_{\mathrm{swap}}(x_0) = (0, 0)$ and $F_{\mathrm{swap}}(x_1) = (0, 1)$, so the induced map on $S$ is the genuinely many-to-one logical reset $s \mapsto 0$, while the initial bit remains fully recoverable in the environment ($\pi_E(F_{\mathrm{swap}}(x_0)) = 0 \neq 1 = \pi_E(F_{\mathrm{swap}}(x_1))$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For every $(s, e) \in \{0, 1\}^2$, $F_{\mathrm{swap}}(F_{\mathrm{swap}}(s, e)) = F_{\mathrm{swap}}(e, s) = (s, e)$, proving (i). Direct evaluation gives $F_{\mathrm{swap}}(0, 0) = (0, 0)$ and $F_{\mathrm{swap}}(1, 0) = (0, 1)$, so $\pi_S(F_{\mathrm{swap}}(x_0)) = \pi_S(F_{\mathrm{swap}}(x_1)) = 0$ while $\pi_E(F_{\mathrm{swap}}(x_0)) = 0 \neq 1 = \pi_E(F_{\mathrm{swap}}(x_1))$, proving (ii).
+\end{proof}
+
+Proposition~\ref{prop:swap_reset} models only the four-state bijection and specifies no thermal bath or energy spectrum. For an equiprobable input bit $s$, the environment bit is already uniformly random immediately after $F_{\mathrm{swap}}$; by the cited Landauer-Bennett bound (\textbf{[Cited]} \cite{landauer,bennett73,bennett82}), the minimum heat dissipation of $k_B T \ln 2$ attaches to \emph{restoring} that environment bit back to its standard prepared state $e = 0$ in contact with a thermal bath at temperature $T$, while the closed joint update $F_{\mathrm{swap}}$ on $S \times E$ erases no microscopic bit.
+
+\section{Discrete Exchange Reservoirs and Multiplicity-Favored Direction}\label{sec:thermo}
+We now turn to finite combinatorial thermodynamics \cite{boltzmann,callen,schroeder}, working in natural entropy units $k_B = 1$. To avoid notation collisions with Sections~\ref{sec:histories}--\ref{sec:reversibility}, from this point onward $E$ (and $E_A, E_B$) denotes integer reservoir excitation, $U = E_A + E_B$ denotes conserved total excitation (distinct from the elementary unitary $U_e$ and environment label $E$ of Section~\ref{sec:reversibility}), and $A, B$ denote coupled reservoirs of sizes $N_A, N_B$. It is essential to state the logical boundary plainly: the discrete reservoir counting and statistical theorems of Sections~\ref{sec:thermo} and~\ref{sec:irreversibility} (Theorems~\ref{thm:coldness}--\ref{thm:eq_invariance}, Propositions~\ref{prop:ein_beta}--\ref{prop:gen_binary}, and Corollary~\ref{cor:non_mode}) rely only on finite sets, bijections, combinatorial counts, and random swaps; they do \emph{not} follow from the Mazurkiewicz trace combinatorics or arrow-count conservation of Sections~\ref{sec:histories}--\ref{sec:conservation}. Specifically:
+\begin{itemize}[leftmargin=2em,itemsep=.25em]
+\item \textbf{[Model input]} The reservoir state spaces (Model I binary occupation cells and Model II Einstein-solid oscillators) and the identification of conserved excitation $E$ with subsystem energy are explicit statistical-mechanical model inputs, distinct from the directed arrow-count balance $\Flux_B(h)$ of Section~\ref{sec:conservation}.
+\item \textbf{[Assumed]} Reading microstate multiplicity ratios as statistical weights relies on equal a priori weighting of microstates on the fixed-$U$ shell (the microcanonical uniform measure $\pi$).
+\item \textbf{Scope of dynamics:} For Model I, coordinate swaps on classical occupation strings $\{0, 1\}^{N_A + N_B}$ furnish the bijective dynamics analyzed in Section~\ref{sec:irreversibility}. For Model II, we establish exact static combinatorial multiplicity and mode theorems without specifying an explicit oscillator exchange dynamics, and prove below that Model II does not concentrate at fixed $N_A, N_B$ as $U \to \infty$. Accordingly, throughout this section we speak of the \emph{multiplicity-favored transfer direction} rather than claiming dynamical heat flow from counts alone.
+\end{itemize}
+
+\subsection{Time-Reversal Closure, Low-Entropy Boundary Conditions, and Schedule Independence}\label{sec:past_hyp}
+Because the class of finite unitary schedules is closed under reversal ($h \mapsto h^{\mathrm{rev}}$ with $\widehat{U}(h^{\mathrm{rev}}) = \widehat{U}(h)\adj$, Theorem~\ref{thm:unitary}(i)), the microscopic exchange laws themselves treat forward and backward time directions symmetrically \cite{loschmidt}. For state-independent reversible schedules, an asymmetric macroscopic arrow requires an asymmetric initial boundary condition (\textbf{[Argued]} \cite{lebowitz,albert}):
+
+\medskip
+\noindent\textbf{Boundary Premise (Low-Entropy / Single-Microstate Start) [Assumed].} \emph{The coupled system starts in a macrostate whose Boltzmann entropy lies far below typical equilibrium entropy on its conserved-$U$ shell; in the extreme Model I case ($U \in \{N_A, N_B\}$), a single-microstate boundary configuration achieves $\Omega_0 = 1$ and $S_0 = \ln 1 = 0$ (for $N_A = N_B = U$, both $(N, 0)$ and $(0, N)$ have $\Omega_0 = 1$).}
+\medskip
+
+Two scope clarifications prevent overstatement. First, Theorems~\ref{thm:coldness}--\ref{thm:eq_invariance}, Propositions~\ref{prop:ein_beta}--\ref{prop:gen_binary}, and Corollary~\ref{cor:non_mode} below are \emph{independent} of this boundary premise: they hold for all admissible macrostates. Second, a single-microstate macrostate $\Omega_0 = 1$ exists on a coupled Model I shell precisely when $U \in \{0, N_A, N_B, N_A + N_B\}$; at $U = 0$ (zero excitation everywhere) and at $U = N_A + N_B$ (maximal excitation everywhere), the conserved shell itself has cardinality $1$ and admits no nontrivial exchange. On a coupled Model II shell with $N_A, N_B \ge 2$ and $U \ge 1$, Theorem~\ref{thm:coldness}(ii) implies $\Omega_{\mathrm{joint}}^{\mathrm{Ein}}(E_A, U - E_A) \ge 2$ for \emph{every} macrostate; for example, at $N_A = 20, N_B = 40, U = 60$, the minimum-multiplicity macrostate is $(60, 0)$ with $\Omega = \binom{79}{60} = 8.84 \times 10^{17}$ and $S = 41.323$ (well below the mode $S^* = 77.296$, though not zero). Thus $\Omega_0 = 1$ is an extreme Model I specialization of a general low-entropy start.
+
+In addition, when random swaps are introduced in Theorem~\ref{thm:mixing}(ii) and Proposition~\ref{prop:gen_binary}, the time asymmetry of the expected upward drift rests jointly on \emph{two} asymmetric ingredients, not one: (i) a non-uniform, low-entropy initial law (such as a low-entropy state $x_0$), and (ii) drawing the random swap schedule independently of the \emph{initial} microstate $x_0$ (which correlates the final microstate $x_t$ with the schedule whenever the initial law of $x_0$ is not uniform; if $x_0 \sim \pi$ is uniform, $x_t$ remains uniform and independent of the schedule). If independent random swaps were applied symmetrically forward and backward from a low-entropy state at $t = 0$, expected entropy would rise in both time directions, just as in the classical Ehrenfest urn and Kac ring models \cite{ehrenfest,kac}.
+
+\subsection{Two Canonical Discrete Reservoir Models}
+\begin{enumerate}[leftmargin=2em,itemsep=.25em]
+\item \textbf{Model I (Binary Occupation-Cell Reservoir, bounded capacity) [Model input].} A subsystem consists of $N \ge 1$ distinguishable finite sites (binary occupation cells), each carrying occupancy $0$ or $1$. At conserved excitation $E \in \{0, 1, \dots, N\}$,
+\begin{equation}\label{eq:omega_bin}
+ \Omega_{\mathrm{bin}}(N, E) := \binom{N}{E}, \qquad S_{\mathrm{bin}}(N, E) := \ln \binom{N}{E}.
+\end{equation}
+\item \textbf{Model II (Unbounded Einstein-Solid Oscillator Reservoir) [Model input].} A subsystem has $N \ge 1$ distinguishable oscillators holding nonnegative integer quanta. At conserved excitation $E \in \N$,
+\begin{equation}\label{eq:omega_ein}
+ \Omega_{\mathrm{Ein}}(N, E) := \binom{E + N - 1}{E}, \qquad S_{\mathrm{Ein}}(N, E) := \ln \binom{E + N - 1}{E}.
+\end{equation}
+\end{enumerate}
+
+Whenever $\Omega(N, E)$ and $\Omega(N, E \pm 1)$ are positive, define the \emph{forward} and \emph{backward discrete coldnesses} (finite-difference inverse temperatures) by
+\begin{equation}\label{eq:coldness}
+\begin{aligned}
+ \beta_+(N, E) &:= S(N, E + 1) - S(N, E) = \ln \frac{\Omega(N, E+1)}{\Omega(N, E)}, \\
+ \beta_-(N, E) &:= S(N, E) - S(N, E - 1) = \ln \frac{\Omega(N, E)}{\Omega(N, E-1)}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Zero-excitation multiplicity, strict positivity, and exact discrete coldness]\label{thm:coldness}
+Let $N \ge 1$ be an integer.
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item \textbf{Zero-excitation state.} In both models, $\Omega_{\mathrm{bin}}(N, 0) = \Omega_{\mathrm{Ein}}(N, 0) = 1$ and $S_{\mathrm{bin}}(N, 0) = S_{\mathrm{Ein}}(N, 0) = 0$.
+\item \textbf{Strict positivity.} For Model I, every $0 < E < N$ satisfies $\Omega_{\mathrm{bin}}(N, E) \ge N > 1$ and $S_{\mathrm{bin}}(N, E) > 0$. For Model II, every $N \ge 2$ and $E \ge 1$ satisfies $\Omega_{\mathrm{Ein}}(N, E) \ge N > 1$ and $S_{\mathrm{Ein}}(N, E) > 0$.
+\item \textbf{Exact one-quantum growth ratios and coldness sign regimes.} For Model I with $0 \le E < N$, and Model II with $E \ge 0$:
+\begin{equation}\label{eq:growth_ratios}
+ \frac{\Omega_{\mathrm{bin}}(N, E+1)}{\Omega_{\mathrm{bin}}(N, E)} = \frac{N - E}{E + 1}, \qquad
+ \frac{\Omega_{\mathrm{Ein}}(N, E+1)}{\Omega_{\mathrm{Ein}}(N, E)} = \frac{E + N}{E + 1}.
+\end{equation}
+Hence $\beta_+^{\mathrm{Ein}}(N, E) = \ln\frac{E+N}{E+1} > 0$ for all $N \ge 2, E \ge 0$. For Model I:
+\begin{itemize}[leftmargin=1.5em,itemsep=.15em]
+\item $\beta_+^{\mathrm{bin}}(N, E) = \ln\frac{N-E}{E+1}$ (defined for $0 \le E \le N - 1$, undefined at $E = N$) is strictly positive iff $0 \le E < (N-1)/2$, zero iff $E = (N-1)/2$ (odd $N$), and strictly negative iff $(N-1)/2 < E \le N - 1$;
+\item $\beta_-^{\mathrm{bin}}(N, E) = \ln\frac{N-E+1}{E}$ (defined for $1 \le E \le N$, undefined at $E = 0$) is strictly positive iff $1 \le E < (N+1)/2$, zero iff $E = (N+1)/2$ (odd $N$), and strictly negative iff $(N+1)/2 < E \le N$.
+\end{itemize}
+Consequently, \emph{strict population inversion} (both $\beta_+^{\mathrm{bin}}$ and $\beta_-^{\mathrm{bin}}$ defined and strictly negative) holds iff $(N + 1)/2 < E \le N - 1$. At the boundary $E = N$ ($N \ge 2$), $\beta_-^{\mathrm{bin}}(N, N) = -\ln N < 0$ while $\beta_+^{\mathrm{bin}}(N, N)$ is undefined; at $E = (N+1)/2$ for every odd $N$ (e.g.\ $N = 3, E = 2$), $\beta_-^{\mathrm{bin}} = 0$; and at exact half filling $E = N/2$ for even $N$, $\beta_+^{\mathrm{bin}} < 0 < \beta_-^{\mathrm{bin}}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (i) follows from $\binom{N}{0} = \binom{N-1}{0} = 1$ and $\ln 1 = 0$. For (ii) in Model I, induct on $N$ to show $\binom{N}{E} \ge N$ for $0 < E < N$: at $N=2$, $E=1$ gives $\binom{2}{1} = 2$; at $N = m+1$, $E \in \{1, m\}$ gives $m+1$, and for $1 < E < m$ Pascal's identity yields $\binom{m+1}{E} = \binom{m}{E-1} + \binom{m}{E} \ge 1 + m = m+1$. Since $0 < E < N$ forces $N \ge 2$, $\Omega_{\mathrm{bin}}(N, E) \ge 2 > 1$. For Model II with $N \ge 2, E \ge 1$, $\binom{E+N-1}{N-1} \ge \binom{N}{N-1} = N \ge 2 > 1$. For (iii), direct factorial cancellation yields both quotients in \eqref{eq:growth_ratios} and $\Omega_{\mathrm{bin}}(N, E)/\Omega_{\mathrm{bin}}(N, E-1) = (N - E + 1)/E$ for $1 \le E \le N$. Since $\ln r > 0 \iff r > 1$, we have $(N - E)/(E + 1) > 1 \iff 2E < N - 1$ (with equality at $2E = N - 1$) and $(N - E + 1)/E > 1 \iff 2E < N + 1$ (with equality at $2E = N + 1$). Intersecting the two strictly negative domains gives $(N + 1)/2 < E \le N - 1$, and checking $E = N$ gives $\beta_-^{\mathrm{bin}}(N, N) = \ln(1/N) = -\ln N$.
+\end{proof}
+
+As in finite-capacity spin systems \cite{callen,schroeder}, moving one quantum out of a Model I reservoir $A$ with negative backward coldness ($(N_A + 1)/2 < E_A \le N_A$) increases $A$'s individual multiplicity, and increases partner $B$'s individual multiplicity as well iff $B$ has strictly positive forward coldness ($\beta_+^{\mathrm{bin}}(N_B, E_B) > 0$, i.e., $0 \le E_B < (N_B - 1)/2$). When $(N_B - 1)/2 \le E_B < N_B$, partner $B$'s multiplicity does not increase and joint multiplicity increases iff $\beta_+^{\mathrm{bin}}(N_B, E_B) > \beta_-^{\mathrm{bin}}(N_A, E_A)$ (for example, at $N_A = 4, E_A = 3$ and $N_B = 2, E_B = 1$, $B$ sits at exact half filling with $\beta_+^{\mathrm{bin}}(2, 1) = -\ln 2 < 0$, so transferring a quantum drops $B$'s multiplicity from $2$ to $1$ and joint multiplicity from $8$ to $6$, matching Theorem~\ref{thm:heat_flow}(i), \textbf{[Calculated]}).
+
+\subsection{Exact Multiplicity-Favored Direction and Strict Log-Concavity}
+Consider two reservoirs $A$ (size $N_A$, excitation $E_A$) and $B$ (size $N_B$, excitation $E_B$) at conserved total excitation $U = E_A + E_B$, with joint multiplicity $\Omega_{\mathrm{joint}}(E_A, E_B) := \Omega(N_A, E_A)\,\Omega(N_B, E_B)$ and joint entropy $S_{\mathrm{joint}}(E_A, E_B) := \ln \Omega_{\mathrm{joint}}(E_A, E_B)$. Under the microcanonical uniform measure $\pi$ on the fixed-$U$ shell, $E_A$ follows the classical \emph{hypergeometric distribution} in Model I and the \emph{negative-hypergeometric (beta-binomial) distribution} in Model II \cite{feller}; Theorem~\ref{thm:heat_flow} gives self-contained proofs of their standard exact discrete modes and one-quantum multiplicity comparisons. For symmetric Model II ($N_A = N_B = n$), the standard beta-binomial variance (\textbf{[Cited]} \cite{feller}, verified on $4$ finite cases, \textbf{[Calculated]}) is $\mathrm{Var}_\pi(E_A / U) = \frac{2n + U}{4 U (2n + 1)}$, which vanishes whenever both $n$ and $U$ grow without bound in any ratio (for example, at $U = n^2$ with $n = 100$, Chebyshev gives $P_\pi(|E_A - U/2| \ge 0.2 U) \le 0.0318$, \textbf{[Calculated]}). By contrast, Proposition~\ref{prop:ein_beta} below proves that Model II does not concentrate at any fixed $N_A, N_B \ge 2$ as $U \to \infty$.
+
+\begin{theorem}[Multiplicity-favored transfer direction and strict log-concavity]\label{thm:heat_flow}
+At conserved total excitation $U = E_A + E_B$, compare $(E_A - 1, E_B + 1)$ against $(E_A, E_B)$.
+\begin{enumerate}[leftmargin=2em,itemsep=.3em,label=\textnormal{(\roman*)}]
+\item \textbf{Model I (Hypergeometric shell).} For $1 \le E_A \le N_A$ and $0 \le E_B < N_B$,
+\begin{equation}\label{eq:hf_bin}
+\begin{aligned}
+ \Omega_{\mathrm{joint}}^{\mathrm{bin}}(E_A - 1, E_B + 1) > \Omega_{\mathrm{joint}}^{\mathrm{bin}}(E_A, E_B)
+ &\;\iff\; \beta_+^{\mathrm{bin}}(N_B, E_B) > \beta_-^{\mathrm{bin}}(N_A, E_A) \\
+ &\;\iff\; E_A(N_B - E_B) > (N_A - E_A + 1)(E_B + 1) \\
+ &\;\iff\; E_A > \frac{(N_A + 1)(U + 1)}{N_A + N_B + 2}.
+\end{aligned}
+\end{equation}
+The shell total satisfies Vandermonde's identity $\Omega_{\mathrm{tot}}^{\mathrm{bin}}(N_A, N_B; U) = \binom{N_A + N_B}{U}$, and $E_A \mapsto \Omega_{\mathrm{joint}}^{\mathrm{bin}}(E_A, U - E_A)$ is strictly log-concave with unique mode $E_A^* = \lfloor \frac{(N_A+1)(U+1)}{N_A+N_B+2}\rfloor$ (or a two-point tie $\{E_A^* - 1, E_A^*\}$ iff $(N_A+N_B+2)$ divides $(N_A+1)(U+1)$).
+\item \textbf{Model II (Negative-hypergeometric shell).} For $N_A, N_B \ge 2$, $E_A \ge 1$, and $E_B \ge 0$,
+\begin{equation}\label{eq:hf_ein}
+\begin{aligned}
+ \Omega_{\mathrm{joint}}^{\mathrm{Ein}}(E_A - 1, E_B + 1) > \Omega_{\mathrm{joint}}^{\mathrm{Ein}}(E_A, E_B)
+ &\;\iff\; \beta_+^{\mathrm{Ein}}(N_B, E_B) > \beta_-^{\mathrm{Ein}}(N_A, E_A) \\
+ &\;\iff\; E_A(E_B + N_B) > (E_A + N_A - 1)(E_B + 1) \\
+ &\;\iff\; E_A > \frac{(N_A - 1)(U + 1)}{N_A + N_B - 2}.
+\end{aligned}
+\end{equation}
+The shell total equals $\Omega_{\mathrm{tot}}^{\mathrm{Ein}}(N_A, N_B; U) = \binom{U + N_A + N_B - 1}{U}$, and $E_A \mapsto \Omega_{\mathrm{joint}}^{\mathrm{Ein}}(E_A, U - E_A)$ is strictly log-concave with unique mode $E_A^* = \lfloor \frac{(N_A-1)(U+1)}{N_A+N_B-2}\rfloor$ (or a two-point tie iff $(N_A+N_B-2)$ divides $(N_A-1)(U+1)$).
+\item \textbf{General concave differentiable entropies.} Let $S_A, S_B$ be differentiable concave functions with $\beta_A = S_A'$ and $\beta_B = S_B'$. For any finite transfer $\Delta E > 0$ within their domains,
+\[
+ \Delta S_{\mathrm{tot}} := S_A(E_A - \Delta E) - S_A(E_A) + S_B(E_B + \Delta E) - S_B(E_B)
+ \ge \bigl(\beta_B(E_B + \Delta E) - \beta_A(E_A - \Delta E)\bigr)\Delta E.
+\]
+As $\Delta E \to 0^+$, $\Delta S_{\mathrm{tot}} = (\beta_B(E_B) - \beta_A(E_A))\Delta E + o(\Delta E)$, which is strictly positive for all sufficiently small $\Delta E > 0$ whenever $\beta_A(E_A) < \beta_B(E_B)$. If additionally $S_A, S_B \in C^2$ (or have Lipschitz derivatives) on a neighborhood of $(E_A, E_B)$, the remainder sharpens to $O((\Delta E)^2)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i), Theorem~\ref{thm:coldness}(iii) gives the exact one-quantum quotient
+\begin{equation}\label{eq:ratio_bin}
+ R_{\mathrm{bin}}(E_A) := \frac{\Omega_{\mathrm{bin}}(N_A, E_A - 1)\,\Omega_{\mathrm{bin}}(N_B, E_B + 1)}{\Omega_{\mathrm{bin}}(N_A, E_A)\,\Omega_{\mathrm{bin}}(N_B, E_B)}
+ = \frac{E_A}{N_A - E_A + 1}\cdot\frac{N_B - E_B}{E_B + 1}.
+\end{equation}
+Taking logarithms gives $\ln R_{\mathrm{bin}}(E_A) = \beta_+^{\mathrm{bin}}(N_B, E_B) - \beta_-^{\mathrm{bin}}(N_A, E_A)$. Clearing positive denominators gives $E_A(N_B - E_B) > (N_A - E_A + 1)(E_B + 1)$; substituting $E_B = U - E_A$ cancels the $E_A^2$ terms identically, leaving $E_A(N_A + N_B + 2) > (N_A + 1)(U + 1)$. Both factors in \eqref{eq:ratio_bin} strictly increase with $E_A$, proving strict log-concavity; checking endpoints confirms $E_A^* \in [\max(0, U-N_B), \min(N_A, U)]$. Equating $x^U$ coefficients in $(1+x)^{N_A}(1+x)^{N_B} = (1+x)^{N_A+N_B}$ gives Vandermonde's identity.
+
+For (ii), Theorem~\ref{thm:coldness}(iii) gives
+\begin{equation}\label{eq:ratio_ein}
+ R_{\mathrm{Ein}}(E_A) := \frac{\Omega_{\mathrm{Ein}}(N_A, E_A - 1)\,\Omega_{\mathrm{Ein}}(N_B, E_B + 1)}{\Omega_{\mathrm{Ein}}(N_A, E_A)\,\Omega_{\mathrm{Ein}}(N_B, E_B)}
+ = \frac{E_A}{E_A + N_A - 1}\cdot\frac{E_B + N_B}{E_B + 1}.
+\end{equation}
+Taking logarithms gives $\ln R_{\mathrm{Ein}}(E_A) = \beta_+^{\mathrm{Ein}}(N_B, E_B) - \beta_-^{\mathrm{Ein}}(N_A, E_A)$. Substituting $E_B = U - E_A$ into $E_A(E_B + N_B) > (E_A + N_A - 1)(E_B + 1)$ cancels $E_A E_B$ identically, leaving $E_A(N_A + N_B - 2) > (N_A - 1)(U + 1)$. Because $N_A, N_B \ge 2$, both factors in \eqref{eq:ratio_ein} strictly increase with $E_A$, proving strict log-concavity and pinning the mode in $[0, U]$. Equating $x^U$ coefficients in $(1-x)^{-N_A}(1-x)^{-N_B} = (1-x)^{-(N_A+N_B)}$ gives the shell total.
+
+For (iii), concavity makes $\beta_A, \beta_B$ nonincreasing, so $S_A(E_A) - S_A(E_A - \Delta E) \le \beta_A(E_A - \Delta E)\Delta E$ and $S_B(E_B + \Delta E) - S_B(E_B) \ge \beta_B(E_B + \Delta E)\Delta E$, giving the finite-step lower bound. By the definition of derivative, $\Delta S_{\mathrm{tot}} = (\beta_B(E_B) - \beta_A(E_A))\Delta E + o(\Delta E)$, which is positive for sufficiently small $\Delta E > 0$ when $\beta_A(E_A) < \beta_B(E_B)$. If $\beta_A, \beta_B$ are locally Lipschitz (in particular if $S_A, S_B \in C^2$), integrating the Lipschitz bound sharpens $o(\Delta E)$ to $O((\Delta E)^2)$.
+\end{proof}
+
+\begin{proposition}[Fixed-size $\mathrm{Beta}(N_A, N_B)$ non-concentration for Model II]\label{prop:ein_beta}
+For coupled Model II reservoirs with any fixed sizes $N_A, N_B \ge 2$ under the microcanonical uniform measure $\pi$ on the fixed-$U$ shell, as $U \to \infty$ the excitation fraction $E_A / U$ converges weakly to the $\mathrm{Beta}(N_A, N_B)$ distribution with density $\frac{(N_A + N_B - 1)!}{(N_A - 1)!\,(N_B - 1)!}\,u^{N_A - 1}(1 - u)^{N_B - 1}$ on $[0, 1]$ and strictly positive limiting variance $\frac{N_A N_B}{(N_A + N_B)^2(N_A + N_B + 1)} > 0$. In particular, Model II does not concentrate at fixed $N_A, N_B \ge 2$ as $U \to \infty$.
+\end{proposition}
+\begin{proof}
+Set $a := N_A - 1 \ge 1$, $b := N_B - 1 \ge 1$, $u := k/U \in [0, 1]$, and let $p_{N_A, N_B}(u) := \frac{(N_A + N_B - 1)!}{(N_A - 1)!\,(N_B - 1)!}\, u^{N_A - 1}(1 - u)^{N_B - 1}$. Expanding the fixed-degree polynomials $\binom{k+a}{a} = \frac{U^a}{a!}(u^a + O(U^{-1}))$, $\binom{U-k+b}{b} = \frac{U^b}{b!}((1-u)^b + O(U^{-1}))$, and $\Omega_{\mathrm{tot}}^{\mathrm{Ein}} = \binom{U+a+b+1}{a+b+1} = \frac{U^{a+b+1}}{(a+b+1)!}(1 + O(U^{-1}))$ (Theorem~\ref{thm:heat_flow}(ii)) yields, uniformly in $u \in [0, 1]$,
+\[
+ P_\pi(E_A = k)
+ = \frac{\binom{k+a}{a}\binom{U-k+b}{b}}{\binom{U+a+b+1}{a+b+1}}
+ = p_{N_A, N_B}(u)\,\frac{1}{U} + O(U^{-2}).
+\]
+For every bounded continuous $f : [0, 1] \to \R$, Riemann summation yields $\mathbb{E}_\pi[f(E_A/U)] \to \int_0^1 f(u)\,p_{N_A, N_B}(u)\,du$, so $E_A/U$ converges weakly to $\mathrm{Beta}(N_A, N_B)$ with variance $\frac{N_A N_B}{(N_A + N_B)^2(N_A + N_B + 1)} > 0$.
+\end{proof}
+
+Specializing Proposition~\ref{prop:ein_beta} to symmetric $N_A = N_B = 2$ gives density $6u(1-u)\,du$ and limiting tail $\lim_{U \to \infty} P_\pi(|E_A - U/2| \ge 0.2 U) = 2\int_0^{0.3} 6u(1-u)\,du = 0.432$ (\textbf{[Proved]}; exact finite value $0.4343$ at $U = 1000$, \textbf{[Calculated]}). For asymmetric $N_A = 2, N_B = 4$, the limit has density $20u(1-u)^3\,du$, CDF $F(x) = 1 - (1-x)^4(1+4x)$, mean $1/3$, limiting variance $2/63 \approx 0.0317$, and limiting tail $\lim_{U \to \infty} P_\pi(|E_A/U - 1/3| \ge 0.2) = 0.2835$ (\textbf{[Proved]}; exact finite tail $0.2853$ and variance $0.0319$ at $U = 1000$, \textbf{[Calculated]}).
+
+\begin{table}[t!]
+\centering
+\renewcommand{\arraystretch}{1.13}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{A. Model I: Binary Occupation Cells} ($N_A = N_B = 50$, $U = 50$, exact mode $E_A^* = 25$)} \\
+\midrule
+$E_A$ & $E_B$ & $S_{\mathrm{joint}}$ & $\beta_-^A$ & $\beta_+^B$ & Exact ratio $R_{\mathrm{bin}}$ & $\Delta S_{A\to B}$ & Multiplicity rises? \\
+\midrule
+$50$ & $0$ & $0.000$ & $-3.912$ & $+3.912$ & $2500/1$ & $+7.824$ & Yes \\
+$45$ & $5$ & $29.133$ & $-2.015$ & $+2.015$ & $225/4$ & $+4.030$ & Yes \\
+$40$ & $10$ & $46.105$ & $-1.291$ & $+1.291$ & $1600/121$ & $+2.582$ & Yes \\
+$35$ & $15$ & $56.885$ & $-0.783$ & $+0.783$ & $1225/256$ & $+1.566$ & Yes \\
+$30$ & $20$ & $62.968$ & $-0.357$ & $+0.357$ & $100/49$ & $+0.713$ & Yes \\
+$26$ & $24$ & $64.863$ & $-0.039$ & $+0.039$ & $676/625$ & $+0.078$ & Yes \\
+$25$ & $25$ & $64.941$ & $+0.039$ & $-0.039$ & $625/676$ & $-0.078$ & No \\
+$20$ & $30$ & $62.968$ & $+0.438$ & $-0.438$ & $400/961$ & $-0.877$ & No \\
+$10$ & $40$ & $46.105$ & $+1.411$ & $-1.411$ & $100/1681$ & $-2.822$ & No \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{B. Model II: Einstein-Solid Oscillators} ($N_A = 20$, $N_B = 40$, $U = 60$, mode $E_A^* = 19$, mean $20$)} \\
+\midrule
+$E_A$ & $E_B$ & $S_{\mathrm{joint}}$ & $\beta_-^A$ & $\beta_+^B$ & Exact ratio $R_{\mathrm{Ein}}$ & $\Delta S_{A\to B}$ & Multiplicity rises? \\
+\midrule
+$50$ & $10$ & $61.202$ & $0.3221$ & $1.5141$ & $2500/759$ & $+1.1920$ & Yes \\
+$40$ & $20$ & $70.440$ & $0.3887$ & $1.0498$ & $800/413$ & $+0.6612$ & Yes \\
+$30$ & $30$ & $75.468$ & $0.4906$ & $0.8145$ & $300/217$ & $+0.3239$ & Yes \\
+$21$ & $39$ & $77.259$ & $0.6444$ & $0.6806$ & $1659/1600$ & $+0.0362$ & Yes \\
+$20$ & $40$ & $77.295$ & $0.6678$ & $0.6685$ & $1600/1599$ & $+0.0006$ & Yes \\
+$19$ & $41$ & $77.296$ & $0.6931$ & $0.6568$ & $27/28$ & $-0.0364$ & No \\
+$15$ & $45$ & $76.910$ & $0.8183$ & $0.6140$ & $75/92$ & $-0.2043$ & No \\
+$10$ & $50$ & $75.356$ & $1.0647$ & $0.5680$ & $300/493$ & $-0.4967$ & No \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{[Calculated]} Exact discrete coldness and one-quantum multiplicity ratios for Model I and Model II ($k_B = 1$). In Panel B, under the uniform measure the exact mean is $\mathbb{E}[E_A] = \frac{20}{60}\cdot 60 = 20$, yet shifting one more quantum from $(20, 40)$ to $(19, 41)$ multiplies joint multiplicity by the exact ratio $1600/1599 > 1$, shifting the discrete mode to $E_A^* = 19$.}
+\label{tab:heat_flow}
+\end{table}
+
+Table~\ref{tab:heat_flow} and Figure~\ref{fig:reservoirs} display exact counts for both models. In Model I at $(40, 10)$, reservoir $A$ sits in the population-inverted regime ($\beta_-^A = -1.291$) while $B$ has positive coldness ($\beta_+^B = +1.291$), so moving one quantum $A \to B$ multiplies joint multiplicity by $1600/121 \approx 13.22$ ($\Delta S = +2.582$). In the asymmetric Model II system ($N_A = 20, N_B = 40, U = 60$), the exact uniform-measure mean equals $\mathbb{E}[E_A] = \frac{N_A}{N_A+N_B}U = 20$, yet Theorem~\ref{thm:heat_flow}(ii) evaluates $R_{\mathrm{Ein}}(20) = \frac{20 \times 80}{39 \times 41} = \frac{1600}{1599} > 1$, shifting the discrete mode by $1$ quantum to $E_A^* = 19$.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_reservoir_entropy.pdf}
+\caption{\textbf{[Calculated]} Joint Boltzmann entropy $S_{\mathrm{joint}}(E_A)$ for coupled discrete reservoirs ($k_B = 1$). \textbf{A:} Model I binary occupation cells ($N_A = N_B = 50, U = 50$), showing the single-microstate start $(50, 0)$ ($\Omega_0 = 1, S_0 = 0$), intermediate start $(40, 10)$ ($S_0 = 46.11$), and mode $(25, 25)$ ($S^* = 64.94$, ratio $\Omega_{\mathrm{peak}}/\Omega_{\mathrm{start}} \approx 1.60 \times 10^{28}$). \textbf{B:} Model II Einstein-solid oscillators ($N_A = 20, N_B = 40, U = 60$), contrasting the exact mean $\mathbb{E}[E_A] = 20$ with the shifted discrete mode $E_A^* = 19$ ($S^* = 77.30$, step $20 \to 19$ ratio $1600/1599$).}
+\label{fig:reservoirs}
+\end{figure}
+
+\section{Concentration, Random-Swap Convergence, and Equilibrium Invariance}\label{sec:irreversibility}
+We first specialize to equal coupled binary-cell reservoirs (Model I) on the symmetric half-filled shell $N_A = N_B = U = N = 2m$ ($m \ge 1$). Note the thermal regime of this symmetric shell: every off-equilibrium macrostate pairs one reservoir above half filling with one below, and the equilibrium mode $(N/2, N/2)$ sits at essentially zero coldness (infinite temperature). Proposition~\ref{prop:gen_binary} below extends the random-swap contraction and Markov convergence to arbitrary $(N_A, N_B, U)$, including pairs of ordinary positive-temperature reservoirs. The fixed-$U$ microstate shell $\mathcal{X}_N \subset \{0, 1\}^{2N}$ consists of all $2N$-bit occupation strings of Hamming weight $N$, of cardinality $\Omega_{\mathrm{tot}}(N) = \binom{2N}{N}$, partitioned by the coarse macrostate map $M(x) := E_A(x) = \sum_{i=0}^{N-1} x_i \in \{0, \dots, N\}$. Denote by $\pi$ the uniform measure on $\mathcal{X}_N$ and by $\pi_{\mathrm{macro}}(k) := \Omega_{\mathrm{joint}}(k, N - k) / \Omega_{\mathrm{tot}}(N)$ the induced equilibrium macrostate law on $\{0, \dots, N\}$. The separated state $x_0 = (1,\dots,1 \mid 0,\dots,0)$ satisfies $M(x_0) = N$, $\Omega_{\mathrm{start}}(N) = 1$, and $S(N) = 0$.
+
+\begin{theorem}[Static uniform-measure concentration on symmetric binary shells]\label{thm:concentration}
+Let $\pi$ denote the uniform (microcanonical) probability measure on $\mathcal{X}_N$ for Model I with $N_A = N_B = U = N = 2m$ ($m \ge 1$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item \textbf{Minimal-macrostate fraction.}
+\begin{equation}\label{eq:p_start_bound}
+ p_{\mathrm{start}}(N) := \frac{\Omega_{\mathrm{start}}(N)}{\Omega_{\mathrm{tot}}(N)} = \frac{1}{\binom{2N}{N}} \le (2N + 1)\, 4^{-N}.
+\end{equation}
+\item \textbf{Mode-to-start amplification.}
+\begin{equation}\label{eq:peak_ratio_bound}
+\begin{aligned}
+ \frac{\Omega_{\mathrm{peak}}(N)}{\Omega_{\mathrm{start}}(N)} &= \binom{2m}{m}^2 \ge \frac{4^N}{(N + 1)^2}, \\
+ \Delta S^*(N) &:= S^*(N) - S_{\mathrm{start}}(N) \ge 2N\ln 2 - 2\ln(N + 1).
+\end{aligned}
+\end{equation}
+\item \textbf{Pointwise Gaussian decay and tail bounds.} For every $1 \le k \le m$,
+\begin{equation}\label{eq:gauss_decay}
+ \frac{\Omega_{\mathrm{joint}}(m \pm k)}{\Omega_{\mathrm{joint}}(m)} \le \exp\!\left(-\frac{2k^2}{N}\right),
+\end{equation}
+and consequently for every $\delta \in (0, 1/2)$,
+\begin{equation}\label{eq:tail_bound}
+ P_{\pi}\bigl(|E_A - N/2| \ge \delta N\bigr) \le N \exp\!\left(-2\delta^2 N\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i), $4^N = \sum_{j=0}^{2N} \binom{2N}{j} \le (2N + 1)\binom{2N}{N}$ since $\binom{2N}{N}$ is the largest term. Similarly $2^N \le (N+1)\binom{2m}{m}$, and squaring gives \eqref{eq:peak_ratio_bound}. For (iii), for $1 \le k \le m$,
+\[
+ \frac{\binom{2m}{m+k}}{\binom{2m}{m}}
+ = \prod_{j=1}^k \frac{m - j + 1}{m + j}
+ = \prod_{j=1}^k \left(1 - \frac{2j - 1}{m + j}\right)
+ \le \exp\!\left(-\frac{1}{N}\sum_{j=1}^k (2j - 1)\right)
+ = \exp\!\left(-\frac{k^2}{N}\right),
+\]
+using $1 - u \le e^{-u}$ and $m + j \le 2m = N$. Squaring gives \eqref{eq:gauss_decay}. Since $\Omega_{\mathrm{tot}}(N) \ge \Omega_{\mathrm{joint}}(m)$ and at most $2m = N$ indices satisfy $\delta N \le |k| \le m$, summing \eqref{eq:gauss_decay} yields \eqref{eq:tail_bound}.
+\end{proof}
+
+Because $E_A$ under $\pi$ is hypergeometric (sampling $N$ cells without replacement from $2N$), Hoeffding's inequality (\textbf{[Cited]} \cite{hoeffding}) sharpens the prefactor in \eqref{eq:tail_bound} from $N$ to $2$ for all $N > 2$: $P_\pi(|E_A - N/2| \ge \delta N) \le 2\exp(-2\delta^2 N)$. Table~\ref{tab:scaling} lists both bounds alongside exact counts for a fluctuation of $20\%$ of $N$ ($40\%$ of the equilibrium mean $N/2$). At $N = 100$, $p_{\mathrm{start}} = 1.10 \times 10^{-59}$ and $P_\pi(|E_A - 50| \ge 20) = 2.31 \times 10^{-8}$; at $N = 200$, $p_{\mathrm{start}} = 9.71 \times 10^{-120}$ and the tail drops to $1.17 \times 10^{-15}$.
+
+\begin{table}[t!]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$N$ & $\Omega_{\mathrm{peak}}$ & $\Omega_{\mathrm{tot}}$ & $\Delta S^*$ & $p_{\mathrm{start}}$ & $P_\pi(|E_A{-}N/2| \ge 0.2N)$ & Hoeffding $2e^{-0.08N}$ & Elem.\ $Ne^{-0.08N}$ \\
+\midrule
+$4$   & $36$                  & $70$                   & $3.584$   & $1.43 \times 10^{-2}$   & $4.86 \times 10^{-1}$  & $1.45 \times 10^{0}$  & $2.90 \times 10^{0}$ \\
+$10$  & $6.35 \times 10^{4}$  & $1.85 \times 10^{5}$   & $11.059$  & $5.41 \times 10^{-6}$   & $1.79 \times 10^{-1}$  & $8.99 \times 10^{-1}$ & $4.49 \times 10^{0}$ \\
+$20$  & $3.41 \times 10^{10}$ & $1.38 \times 10^{11}$  & $24.254$  & $7.25 \times 10^{-12}$  & $2.56 \times 10^{-2}$  & $4.04 \times 10^{-1}$ & $4.04 \times 10^{0}$ \\
+$50$  & $1.60 \times 10^{28}$ & $1.01 \times 10^{29}$  & $64.941$  & $9.91 \times 10^{-30}$  & $1.21 \times 10^{-4}$  & $3.66 \times 10^{-2}$ & $9.16 \times 10^{-1}$ \\
+$100$ & $1.02 \times 10^{58}$ & $9.05 \times 10^{58}$  & $133.568$ & $1.10 \times 10^{-59}$  & $2.31 \times 10^{-8}$  & $6.71 \times 10^{-4}$ & $3.35 \times 10^{-2}$ \\
+$200$ & $8.20 \times 10^{117}$ & $1.03 \times 10^{119}$ & $271.506$ & $9.71 \times 10^{-120}$ & $1.17 \times 10^{-15}$ & $2.25 \times 10^{-7}$ & $2.25 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{[Calculated]} Uniform-measure concentration scaling for Model I ($N_A = N_B = U = N$, $\Omega_{\mathrm{start}} = 1$, $S_{\mathrm{start}} = 0$, mode entropy gain $\Delta S^* = S^* - S_{\mathrm{start}}$). Exact integer strings and pointwise checks of \eqref{eq:gauss_decay} for every $1 \le k \le N/2$ at the six sizes $N \in \{4, 10, 20, 50, 100, 200\}$ are recorded in \texttt{model/fixtures.json}.}
+\label{tab:scaling}
+\end{table}
+
+\subsection{Why Fixed Bijections Preserve Microstate Distance, Schedule-Averaged Mixing, and Typicality}\label{sec:mixing}
+Theorem~\ref{thm:concentration} is a \emph{static} statement about the uniform measure $\pi$. On its own, zero-erasure reversible evolution from $\Omega_0 = 1$ does \emph{not} imply entropy growth: (1) the empty history $h = []$ keeps $S = 0$ forever; (2) any schedule of swaps restricted inside $A$ or inside $B$ keeps $E_A = N$ and $S = 0$ forever; and (3) for any schedule $h$, the concatenated history $h \mathbin{\Vert} h^{\mathrm{rev}}$ starts and ends at $S = 0$. Separately, finite recurrence \cite{poincare} limits any repeated deterministic permutation: iterating a fixed permutation $F_h$ of $2N = 100$ cells generates a cyclic subgroup of $S_{100}$ of order at most Landau's function $g(100) = 232{,}792{,}560$ (\textbf{[Calculated]} \cite{landau1903}), so the start $(50, 0)$ recurs with time frequency at least $g(100)^{-1} \approx 4.30 \times 10^{-9}$, more than twenty orders of magnitude above $p_{\mathrm{start}}(50) = 9.91 \times 10^{-30}$.
+
+More fundamentally, no single deterministic reversible bijection can drive the \emph{microstate} distribution closer to $\pi$ in total-variation distance (a standard invariance property of uniform measure):
+
+\begin{proposition}[Invariance of microstate total-variation distance under fixed bijections]\label{prop:tv_inv}
+For any bijection $F : \mathcal{X}_N \to \mathcal{X}_N$ and any probability law $\mu$ on $\mathcal{X}_N$, let $(F_*\mu)(W) := \mu(F^{-1}(W))$ denote the pushed-forward law. Then
+\[
+ d_{\mathrm{TV}}(F_*\mu, \pi) := \sup_{W \subseteq \mathcal{X}_N} \bigl|(F_*\mu)(W) - \pi(W)\bigr| = d_{\mathrm{TV}}(\mu, \pi).
+\]
+\end{proposition}
+\begin{proof}
+Because $F$ is a bijection on $\mathcal{X}_N$, $\pi(F^{-1}(W)) = \pi(W)$ for every $W \subseteq \mathcal{X}_N$, and $W \mapsto F^{-1}(W)$ permutes the subsets of $\mathcal{X}_N$. Therefore $\sup_W |\mu(F^{-1}(W)) - \pi(F^{-1}(W))| = \sup_{W'} |\mu(W') - \pi(W')| = d_{\mathrm{TV}}(\mu, \pi)$.
+\end{proof}
+
+From the single microstate $(N, 0)$, any fixed bijection $F$ maps $\delta_{x_0}$ to another point mass $\delta_{F(x_0)}$: microstate $d_{\mathrm{TV}}(F_*\delta_{x_0}, \pi) = 1 - \binom{2N}{N}^{-1}$ stays constant, and even the \emph{macrostate} law remains a point mass at all times, bounded away from $\pi_{\mathrm{macro}}$ by at least $1 - \pi_{\mathrm{macro}}(N/2)$ ($0.8416$ at $N = 50$, \textbf{[Calculated]}). Even starting from the uniform ensemble on a separated macrostate $(k, N-k)$ with $p = k/N \neq \frac{1}{2}$, any fixed cell permutation moving $c$ cells each way yields exact variance $2 c\, p(1-p)(N-c)/(N-1)$; when centered at $c = N/2$, the ratio to the stationary variance $v = N^2/[4(2N-1)]$ is exactly $4p(1-p)\frac{2N-1}{2N-2}$, which is strictly below $1$ whenever $|k - N/2| > \sqrt{v}$ (at $N = 50$ from $(40, 10)$, centered cell-permutation variance is $4.0816$ vs.\ stationary $6.3131$, and for this $c = 25$ centered cell permutation the macrostate distance is $d_{\mathrm{TV}} = 0.1042$, \textbf{[Calculated]}; this evaluates one $N$ and crossing count $c = N/2$ rather than minimizing over all $c$ or proving an asymptotic lower bound). In quantum mechanics, the trace distance $\frac{1}{2}\|\rho - I_d/d\|_1$ to the maximally mixed state is likewise strictly invariant under unitary conjugation $\rho \mapsto \widehat{U}\rho\widehat{U}\adj$.
+
+Accordingly, the small $d_{\mathrm{TV}}$ values reported in Section~\ref{sec:controls} ($1.12 \times 10^{-3}$ and $6.70 \times 10^{-4}$) are for the \emph{schedule-averaged law} over uniform random swaps (whose averaged microstate law gains fine-grained Gibbs-Shannon entropy from external schedule randomness). For individual deterministic reversible histories, Theorem~\ref{thm:mixing}(ii) provides a \emph{typicality bound} showing that at large $N$ and $t \gg N$, almost all individual fixed swap schedules of length $t$ carry a separated initial microstate into the equilibrium band, together with direct convergence of the macrostate law and a direct lower bound on expected entropy.
+
+\begin{theorem}[Schedule-averaged macrostate bounds, direct second-moment typicality, and Markov convergence]\label{thm:mixing}
+Fix Model I with $N_A = N_B = U = N = 2m$ ($m \ge 1$).
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item \textbf{Macrostate total-variation bridge (\textbf{[Assumed]} macrostate mixing premise).} If a macrostate distribution $\nu$ on $\{0, \dots, N\}$ satisfies $d_{\mathrm{TV}}(\nu, \pi_{\mathrm{macro}}) \le \varepsilon$, then for every $\delta \in (0, 1/2)$,
+\begin{equation}\label{eq:tv_bound}
+ P_{\nu}\bigl(|E_A - N/2| \ge \delta N\bigr) \le N \exp\!\left(-2\delta^2 N\right) + \varepsilon,
+\end{equation}
+and by Hoeffding's inequality (\textbf{[Cited]} \cite{hoeffding}), $P_{\nu}(|E_A - N/2| \ge \delta N) \le 2\exp(-2\delta^2 N) + \varepsilon$.
+\item \textbf{Direct moments, typicality, monotone-band entropy bound, and Markov convergence (\textbf{[Assumed]} random distinct-pair swaps).} Suppose at each step $t = 1, 2, \dots$, one unordered pair $\{i, j\}$ is chosen uniformly, independently of the initial state and of all other steps, from all $\binom{2N}{2} = N(2N - 1)$ distinct pairs of cells and swapped (a lazy, time-changed Bernoulli-Laplace urn with cross-reservoir swap probability $N/(2N-1)$). Writing $y_t := E_A(t) - N/2$, stationary variance $v := \frac{N^2}{4(2N-1)}$, and adopting the convention $0^0 := 1$ at $N = 2, t = 0$, every initial state with $y_0 = E_A(0) - N/2$ and every $t \ge 0$ satisfy:
+\begin{equation}\label{eq:bl_exact}
+ \mathbb{E}[y_t] = y_0\left(1 - \frac{2}{2N - 1}\right)^t, \qquad
+ \mathbb{E}[y_t^2] = v + (y_0^2 - v)\left(1 - \frac{2}{N}\right)^t,
+\end{equation}
+and consequently, for every $\delta > 0$,
+\begin{equation}\label{eq:chebyshev_conc}
+ P\bigl(|E_A(t) - N/2| \ge \delta N\bigr) \le \frac{\mathbb{E}[y_t^2]}{\delta^2 N^2}
+ = \frac{1}{4\delta^2(2N - 1)} + \left(\frac{y_0^2}{\delta^2 N^2} - \frac{1}{4\delta^2(2N - 1)}\right)\left(1 - \frac{2}{N}\right)^t.
+\end{equation}
+Equivalently, among all $\binom{2N}{2}^t$ individual deterministic length-$t$ swap schedules, at least a fraction $1 - \mathbb{E}[y_t^2]/(\delta^2 N^2)$ carry any fixed initial microstate $x_0$ into the equilibrium band $|E_A - N/2| < \delta N$. (This uniform count is over ordered schedules rather than unweighted causal traces, weighting each trace by its number of linear orderings; by Theorem~\ref{thm:unitary}(iii), the final state depends only on the trace.) Moreover, for every $\delta \in (0, 1/2)$ with boundary index $k_\delta := \lceil N/2 - \delta N \rceil \in \{1, \dots, m\}$, expected macrostate entropy satisfies the direct lower bound
+\begin{equation}\label{eq:cheb_entropy_lb}
+ \mathbb{E}\bigl[S(E_A(t))\bigr]
+ \ge P\bigl(|E_A(t) - N/2| < \delta N\bigr)\, S(k_\delta)
+ \ge \left(1 - \frac{\mathbb{E}[y_t^2]}{\delta^2 N^2}\right) S(k_\delta),
+\end{equation}
+and the schedule-averaged macrostate law $\nu_t$ satisfies $\lim_{t \to \infty} d_{\mathrm{TV}}(\nu_t, \pi_{\mathrm{macro}}) = 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i), set $B_\delta := \{k \in \{0,\dots,N\} : |k - N/2| \ge \delta N\}$. By definition of $d_{\mathrm{TV}}$, $\nu(B_\delta) \le \pi_{\mathrm{macro}}(B_\delta) + |\nu(B_\delta) - \pi_{\mathrm{macro}}(B_\delta)| \le \pi_{\mathrm{macro}}(B_\delta) + \varepsilon$; substituting Theorem~\ref{thm:concentration}(iii) (or Hoeffding's bound) yields \eqref{eq:tv_bound}.
+
+For (ii), condition on $E_A(t) = k = N/2 + y_t$, so $A$ holds $k$ ones and $N-k$ zeros while $B$ holds $N-k$ ones and $k$ zeros. Among all $N(2N-1)$ equally likely distinct pairs, $y_t \mapsto y_t - 1$ with probability $p_-(k) = k^2/[N(2N-1)] = (N/2 + y_t)^2/[N(2N-1)]$, $y_t \mapsto y_t + 1$ with probability $p_+(k) = (N-k)^2/[N(2N-1)] = (N/2 - y_t)^2/[N(2N-1)]$, and $y_t$ is unchanged with holding probability $p_{\mathrm{stay}}(k) = 1 - p_+(k) - p_-(k)$. Therefore
+\[
+ \mathbb{E}[y_{t+1} - y_t \mid y_t] = p_+ - p_- = \frac{(N/2 - y_t)^2 - (N/2 + y_t)^2}{N(2N-1)} = -\frac{2}{2N - 1} y_t,
+\]
+and
+\[
+ \mathbb{E}[(y_{t+1} - y_t)^2 \mid y_t] = p_+ + p_- = \frac{(N/2 - y_t)^2 + (N/2 + y_t)^2}{N(2N-1)} = \frac{N}{2(2N-1)} + \frac{2}{N(2N-1)} y_t^2.
+\]
+Using $y_{t+1}^2 - y_t^2 = 2 y_t (y_{t+1} - y_t) + (y_{t+1} - y_t)^2$ gives
+\[
+ \mathbb{E}[y_{t+1}^2 - y_t^2 \mid y_t]
+ = \frac{N}{2(2N-1)} + \frac{2 - 4N}{N(2N-1)} y_t^2
+ = \frac{N}{2(2N-1)} - \frac{2}{N} y_t^2.
+\]
+Since $\frac{2}{N}v = \frac{N}{2(2N-1)}$, taking expectations yields $\mathbb{E}[y_{t+1}] = (1 - \frac{2}{2N-1})\mathbb{E}[y_t]$ and $\mathbb{E}[y_{t+1}^2] - v = (1 - \frac{2}{N})(\mathbb{E}[y_t^2] - v)$. Induction on $t$ (with $0^0 := 1$ at $N = 2, t = 0$) proves \eqref{eq:bl_exact}, Markov's inequality on $y_t^2 \ge \delta^2 N^2$ proves \eqref{eq:chebyshev_conc}, and interpreting the uniform probability over length-$t$ schedules as a counting fraction gives the typicality statement.
+
+For \eqref{eq:cheb_entropy_lb}, $S(k) = 2\ln\binom{N}{k} \ge 0$ is symmetric and strictly increasing on $\{0, \dots, m\}$ (Theorem~\ref{thm:heat_flow}(i)); any integer $k$ with $|k - m| < \delta N$ satisfies $\min(k, N - k) > m - \delta N$, hence $\min(k, N - k) \ge \lceil m - \delta N \rceil = k_\delta \ge 1$ and $S(k) \ge S(k_\delta)$. Multiplying by $\mathbf{1}_{|E_A(t) - N/2| < \delta N}$, taking expectations, and applying \eqref{eq:chebyshev_conc} proves \eqref{eq:cheb_entropy_lb}. Finally, the $(N+1)$-state macrostate chain is finite, irreducible ($p_+(k) > 0$ for $k < N$, $p_-(k) > 0$ for $k > 0$), aperiodic ($p_{\mathrm{stay}}(k) = [N(N-1) + 2k(N-k)]/[N(2N-1)] \ge \frac{N-1}{2N-1} \ge \frac{1}{3} > 0$), and satisfies detailed balance $\pi_{\mathrm{macro}}(k)\,p_+(k) = \pi_{\mathrm{macro}}(k+1)\,p_-(k+1)$ since $\binom{N}{k}^2(N-k)^2 = \binom{N}{k+1}^2(k+1)^2$. By the finite Markov chain convergence theorem (\textbf{[Cited]} \cite{feller}), $\lim_{t \to \infty} d_{\mathrm{TV}}(\nu_t, \pi_{\mathrm{macro}}) = 0$.
+\end{proof}
+
+Notice that \eqref{eq:bl_exact}--\eqref{eq:cheb_entropy_lb} prove concentration, and prove positive mean entropy drift whenever the right-hand side of \eqref{eq:cheb_entropy_lb} exceeds $S_0$ (which fails from a mode start by Theorem~\ref{thm:eq_invariance}(ii)), directly from first principles without finite-$t$ mixing-time theorems, relying on swaps drawn independently across steps and of $x_0$ (Section~\ref{sec:past_hyp}). Two technical remarks clarify the connection to the classical Bernoulli-Laplace, random-transposition, and symmetric-exclusion literature:
+\begin{enumerate}[leftmargin=2em,itemsep=.2em]
+\item \emph{Symmetric exclusion, laziness, and parity:} On $0/1$ occupation strings, independent uniformly random distinct-pair swaps constitute the \emph{symmetric exclusion} process on the complete graph $K_{2N}$ (\textbf{[Cited]} \cite{liggett}) (the unlabelled projection of the \emph{interchange} process on labelled particles), whose mixing and cutoff behavior is governed by the classical Bernoulli-Laplace and random-transposition analyses (\textbf{[Cited]} \cite{diaconis_shahshahani,diaconis_bl}). The standard Bernoulli-Laplace urn \cite{diaconis_bl} swaps one ball from each reservoir at every step (mean factor $1 - 2/N$); our distinct-pair swap crosses the boundary with probability $N/(2N-1)$ (mean factor $1 - 2/(2N-1)$). Similarly, the random-transposition walk on $S_{2N}$ \cite{diaconis_shahshahani} includes identity steps, whereas our distinct-pair walk alternates permutation parity on $S_{2N}$ and mixes after projection to $\mathcal{X}_N$.
+\item \emph{Mixing-time rates and cutoff constant:} From $(N, 0)$, the first equation of \eqref{eq:bl_exact} forces the lower bound $d_{\mathrm{TV}}(\nu_t, \pi_{\mathrm{macro}}) \ge \frac{1}{2}(1 - \frac{2}{2N-1})^t$. At $t = C N \ln N$ this decay is polynomial ($O(N^{-C})$), not exponential in $N$. For the standard Bernoulli-Laplace chain (\textbf{[Cited]} \cite{diaconis_bl}, which crosses the boundary at every step), cutoff occurs at $\frac{1}{4} N \ln N + c N$; by a time-change scaling (\textbf{[Argued]} from \cite{diaconis_bl}), because our lazy distinct-pair walk crosses with probability $N/(2N-1) \approx \frac{1}{2}$, it relaxes roughly twice as slowly, placing cutoff near $t = \frac{1}{2} N \ln N + c N$ (decay $O(e^{-c})$ in fixed offset $c$), whereas driving $\varepsilon$ exponentially small in $N$ requires $t = \Theta(N^2)$. By symmetry within each macrostate, the schedule-averaged macrostate law $\nu_t$ from any single macrostate evolves as an $(N+1)$-state tridiagonal Markov chain, allowing direct numerical evaluation of $d_{\mathrm{TV}}(\nu_t, \pi_{\mathrm{macro}})$ (Section~\ref{sec:controls}).
+\end{enumerate}
+
+The same random distinct-pair swap dynamics extend immediately beyond the symmetric infinite-temperature shell to general binary reservoirs ($N_{\mathrm{tot}} \ge 3$), including pairs of ordinary positive-temperature reservoirs:
+
+\begin{proposition}[General binary reservoirs, including positive-temperature pairs]\label{prop:gen_binary}
+Let $N_A, N_B \ge 1$ with $N_{\mathrm{tot}} := N_A + N_B \ge 3$, $0 \le U \le N_{\mathrm{tot}}$, and equilibrium mean $\mu_A := \frac{N_A U}{N_{\mathrm{tot}}}$. Under distinct-pair swaps on the $N_{\mathrm{tot}}$ cells chosen uniformly and independently across steps and of the initial state (\textbf{[Assumed]}):
+\begin{enumerate}[leftmargin=2em,itemsep=.2em,label=\textnormal{(\roman*)}]
+\item For every initial state $E_A(0)$ and every $t \ge 0$ (adopting $0^0 := 1$ at $N_{\mathrm{tot}} = 3, t = 0$),
+\begin{equation}\label{eq:gen_mean}
+ \mathbb{E}[E_A(t) - \mu_A] = \bigl(E_A(0) - \mu_A\bigr)\left(1 - \frac{2}{N_{\mathrm{tot}} - 1}\right)^t.
+\end{equation}
+\item Whenever $0 < U < N_{\mathrm{tot}}$, the macrostate chain on $[\max(0, U - N_B), \min(N_A, U)]$ is irreducible, aperiodic ($p_{\mathrm{stay}}(k) \ge \binom{N_{\mathrm{tot}}}{2}^{-1} > 0$), and reversible with respect to the hypergeometric equilibrium law $\pi_{\mathrm{macro}}(k) = \binom{N_A}{k}\binom{N_B}{U-k}/\binom{N_{\mathrm{tot}}}{U}$, whence $\lim_{t \to \infty} d_{\mathrm{TV}}(\nu_t, \pi_{\mathrm{macro}}) = 0$ (\textbf{[Cited]} \cite{feller}).
+\item For equal-size reservoirs $N_A = N_B = N \ge 2$ and arbitrary $0 \le U \le 2N$, writing $z_t := E_A(t) - U/2$ and hypergeometric variance $v_U := \frac{U(2N - U)}{4(2N - 1)}$ (with $0^0 := 1$ at $N = 2, t = 0$),
+\begin{equation}\label{eq:gen_second}
+ \mathbb{E}[z_t^2] = v_U + (z_0^2 - v_U)\left(1 - \frac{2}{N}\right)^t.
+\end{equation}
+In particular, choosing $0 < U < (N - 1)/2$ guarantees $0 \le E_A, E_B \le U < (N - 1)/2$ for every macrostate on the shell, placing both reservoirs and the equilibrium mode strictly in the ordinary positive-temperature regime ($\beta_+^{\mathrm{bin}} > 0$ everywhere on the shell). For the equilibrium mode alone, the exact condition is $\lceil U/2 \rceil < (N - 1)/2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At $E_A = k$, $A$ holds $k$ ones and $N_A - k$ zeros while $B$ holds $U - k$ ones and $N_B - U + k$ zeros. Among $D := \binom{N_{\mathrm{tot}}}{2} = N_{\mathrm{tot}}(N_{\mathrm{tot}}-1)/2$ distinct pairs, $p_-(k) = k(N_B - U + k)/D$ and $p_+(k) = (N_A - k)(U - k)/D$. Subtracting cancels $k^2$ and $Uk$ identically:
+\[
+ \mathbb{E}[E_A(t+1) - E_A(t) \mid E_A(t) = k]
+ = \frac{N_A U - (N_A + N_B)k}{N_{\mathrm{tot}}(N_{\mathrm{tot}}-1)/2}
+ = -\frac{2}{N_{\mathrm{tot}} - 1}(k - \mu_A),
+\]
+giving \eqref{eq:gen_mean} by induction (with $0^0 := 1$ at $N_{\mathrm{tot}} = 3, t = 0$). For (ii), $p_+(k) > 0$ for $k < \min(N_A, U)$ and $p_-(k) > 0$ for $k > \max(0, U - N_B)$ give irreducibility. Because $N_{\mathrm{tot}} \ge 3$, the pigeonhole principle guarantees at least one pair of cells carrying the same bit value, so $p_{\mathrm{stay}}(k) \ge [\binom{U}{2} + \binom{N_{\mathrm{tot}}-U}{2}]/D \ge 1/D > 0$, proving aperiodicity. Direct factorial identities $(N_A - k)\binom{N_A}{k} = (k+1)\binom{N_A}{k+1}$ and $(U - k)\binom{N_B}{U-k} = (N_B - U + k + 1)\binom{N_B}{U-k-1}$ yield exact detailed balance $\pi_{\mathrm{macro}}(k)\,p_+(k) = \pi_{\mathrm{macro}}(k+1)\,p_-(k+1)$, so finite Markov convergence (\textbf{[Cited]} \cite{feller}) gives $d_{\mathrm{TV}}(\nu_t, \pi_{\mathrm{macro}}) \to 0$. For (iii), setting $N_A = N_B = N$ and $k = U/2 + z$ cancels the linear $z$ term in $p_+ + p_- = [2(N - U/2)(U/2) + 2z^2]/[N(2N-1)]$; combining with $2z\,\mathbb{E}[\Delta z \mid z] = -\frac{4}{2N-1}z^2$ yields $\mathbb{E}[\Delta(z^2) \mid z] = \frac{U(2N-U)}{2N(2N-1)} - \frac{2}{N}z^2 = \frac{2}{N}(v_U - z^2)$, proving \eqref{eq:gen_second}. Finally, if $0 < U < (N-1)/2$, then every admissible macrostate satisfies $0 \le E_A \le U < (N-1)/2$ and $0 \le E_B \le U < (N-1)/2$, so Theorem~\ref{thm:coldness}(iii) gives $\beta_+^{\mathrm{bin}}(N, E_A) > 0$ and $\beta_+^{\mathrm{bin}}(N, E_B) > 0$ at every macrostate (and at the mode where $\max(E_A, E_B) = \lceil U/2 \rceil$, $\beta_+^{\mathrm{bin}} > 0$ iff $\lceil U/2 \rceil < (N-1)/2$).
+\end{proof}
+
+Notice how Theorem~\ref{thm:heat_flow}(i)'s one-quantum multiplicity threshold $\theta_A := \frac{(N_A+1)(U+1)}{N_{\mathrm{tot}}+2}$ relates to Proposition~\ref{prop:gen_binary}'s dynamical mean fixed point $\mu_A = \frac{N_A U}{N_{\mathrm{tot}}}$. Direct algebra yields the exact gap
+\[
+ \theta_A - \mu_A = \frac{N_{\mathrm{tot}}(N_A + 1) + U(N_B - N_A)}{N_{\mathrm{tot}}(N_{\mathrm{tot}} + 2)} \in (0, 1)
+\]
+for all $N_A, N_B \ge 1$ and $0 \le U \le N_{\mathrm{tot}}$ (equaling $\frac{1}{2}$ identically whenever $N_A = N_B$, e.g.\ $25.5$ vs.\ $25$ at $N_A = N_B = U = 50$). For symmetric reservoirs ($N_A = N_B$) with even $U$, the discrete \emph{mode} $E_A^* = \lfloor \theta_A \rfloor$ equals the mean $\mu_A$. In general, mode and mean lie within one quantum of each other, so their normalized densities $E_A^*/N_{\mathrm{tot}}$ and $\mu_A/N_{\mathrm{tot}}$ coincide asymptotically, whereas single-quantum steps at an integer in $(\mu_A, \theta_A)$ can still exhibit opposite signs between mean drift and one-step multiplicity ratio at arbitrarily large sizes: taking $N_A = 2n, N_B = U = n$ ($n \equiv 1 \pmod 3$) at $E_A = (2n+1)/3$ gives $\mu_A = 2n/3 < E_A < \theta_A$, so at $n = 100$ ($N_A = 200, N_B = U = 100, E_A = 67$), mean one-step drift is $-2/897 < 0$ ($A \to B$) while the one-step multiplicity ratio is $67/68 < 1$, just as at $(N_A, N_B, U) = (2, 20, 10)$ and $E_A = 1$, where $\mu_A = 10/11 < 1$ gives mean drift $-2/231 < 0$ while stepping $1 \to 0$ decreases multiplicity by the exact ratio $11/20 < 1$ (\textbf{[Calculated]}).
+
+\subsection{Equilibrium Invariance and Exact Drift Bounds}\label{sec:eq_invariance}
+For any finite shell $\mathcal{X}_U$ with surjective macrostate partition $M : \mathcal{X}_U \to \mathcal{M}$ (every macrostate $m \in \mathcal{M}$ nonempty, $|M^{-1}(m)| \ge 1$) and Boltzmann entropy $S(m) = \ln |M^{-1}(m)|$, define the \emph{equilibrium mean entropy}, \emph{mode entropy}, and \emph{minimum macrostate entropy} by
+\begin{equation}\label{eq:s_eq_def}
+ S_{\mathrm{eq}} := \mathbb{E}_{x \sim \pi}[S(M(x))], \qquad
+ S^* := \max_{m \in \mathcal{M}} S(m), \qquad
+ S_{\min} := \min_{m \in \mathcal{M}} S(m).
+\end{equation}
+
+\begin{theorem}[Equilibrium invariance and exact drift bounds]\label{thm:eq_invariance}
+Let $M : \mathcal{X}_U \to \mathcal{M}$ be a macrostate partition on a finite shell $\mathcal{X}_U$ into nonempty macrostates, with uniform measure $\pi$ and induced macrostate law $\pi_{\mathrm{macro}}$.
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item \textbf{Zero mean drift from equilibrium (invariance of uniform measure).} For every bijection $F : \mathcal{X}_U \to \mathcal{X}_U$, $\mathbb{E}_{x \sim \pi}[S(M(F(x))) - S(M(x))] = 0$ identically, and $S(M(F(x)))$ has the same distribution as $S(M(x))$.
+\item \textbf{Non-increase from the mode.} For every map $F : \mathcal{X}_U \to \mathcal{X}_U$ (bijective or not) and every $x \in M^{-1}(m^*)$ where $S(m^*) = S^*$, $S(M(F(x))) \le S^* = S(M(x))$, with strict decrease whenever $S(M(F(x))) < S^*$.
+\item \textbf{Exact Loschmidt reversal symmetry \cite{loschmidt}.} If a sequence of bijections $F = F_T \circ \cdots \circ F_1$ maps $x_0$ to $x_T$ with $S(M(x_0)) < S(M(x_T))$, then $F^{-1} = F_1^{-1} \circ \cdots \circ F_T^{-1}$ maps $x_T$ back to $x_0$ with $S(M(x_T)) > S(M(x_0))$.
+\item \textbf{Necessary condition for large upward drift.} For every initial state $x_0$ with $S_0 = S(M(x_0))$ and every map $F$, $\Delta S := S(M(F(x_0))) - S_0 \le S^* - S_0$. Hence achieving $\Delta S > S^* - S_{\mathrm{eq}}$ requires $S_0 < S_{\mathrm{eq}}$.
+\item \textbf{Drift sign under macrostate mixing (standard total-variation oscillation bound).} If the final macrostate law $\nu$ satisfies $d_{\mathrm{TV}}(\nu, \pi_{\mathrm{macro}}) \le \varepsilon$, then
+\begin{equation}\label{eq:drift_tv}
+ \bigl|\mathbb{E}_{\nu}[S] - S_{\mathrm{eq}}\bigr| \le \varepsilon\,(S^* - S_{\min}).
+\end{equation}
+In particular, when $S_{\min} = 0$, the mean drift $\mathbb{E}_\nu[S] - S_0$ differs from $S_{\mathrm{eq}} - S_0$ by at most $\varepsilon S^*$, so its sign matches $S_{\mathrm{eq}} - S_0$ whenever $|S_{\mathrm{eq}} - S_0| > \varepsilon S^*$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i), re-indexing the finite sum by $y = F(x)$ gives
+\[
+ \sum_{x \in \mathcal{X}_U} \phi\bigl(S(M(F(x)))\bigr) = \sum_{y \in \mathcal{X}_U} \phi\bigl(S(M(y))\bigr)
+\]
+for every real function $\phi$, proving identical distribution and zero mean drift. For (ii) and (iv), maximality of $S^*$ gives $S(M(F(x))) \le S^*$, so $\Delta S \le S^* - S_0$; thus $\Delta S > S^* - S_{\mathrm{eq}}$ implies $S_0 < S_{\mathrm{eq}}$. Part (iii) follows from $F^{-1}(F(x_0)) = x_0$. For (v), set $c := \frac{1}{2}(S^* + S_{\min})$ so $|S(m) - c| \le \frac{1}{2}(S^* - S_{\min})$ for all $m \in \mathcal{M}$. Since $\sum_m (\nu(m) - \pi_{\mathrm{macro}}(m)) = 0$ and $\sum_m |\nu(m) - \pi_{\mathrm{macro}}(m)| = 2 d_{\mathrm{TV}}(\nu, \pi_{\mathrm{macro}}) \le 2\varepsilon$,
+\[
+ \bigl|\mathbb{E}_{\nu}[S] - S_{\mathrm{eq}}\bigr|
+ = \left|\sum_{m \in \mathcal{M}} (S(m) - c)\bigl(\nu(m) - \pi_{\mathrm{macro}}(m)\bigr)\right|
+ \le \frac{S^* - S_{\min}}{2}\cdot 2\varepsilon
+ = \varepsilon\,(S^* - S_{\min}). \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Nonnegative total drift on all non-mode starts]\label{cor:non_mode}
+Under any bijection $F : \mathcal{X}_U \to \mathcal{X}_U$, let $\mathcal{P}^* := \{x \in \mathcal{X}_U : S(M(x)) = S^*\}$ be the union of mode macrostates. Then $\sum_{x \notin \mathcal{P}^*} (S(M(F(x))) - S(M(x))) \ge 0$, with strict inequality whenever at least one $x \in \mathcal{P}^*$ satisfies $F(x) \notin \mathcal{P}^*$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:eq_invariance}(i), the sum of $\Delta S$ over $\mathcal{X}_U$ is $0$; by Theorem~\ref{thm:eq_invariance}(ii), every term on $\mathcal{P}^*$ is $\le 0$, and strictly negative whenever $F(x) \notin \mathcal{P}^*$. Subtracting gives the claim.
+\end{proof}
+
+Without mixing, single microstates and arbitrary shell bijections need not move toward $S_{\mathrm{eq}}$. Inside Model I swap dynamics, a single cross-reservoir cell swap already produces positive drift above $S_{\mathrm{eq}}$ (at $N = 10$, $S_{\mathrm{eq}} = 10.571 < 10.694 = S(E_A = 6)$, yet swapping one $1$ in $A$ with one $0$ in $B$ moves $E_A : 6 \to 5$ for single-state drift $+0.365$, \textbf{[Calculated]}) and negative drift below $S_{\mathrm{eq}}$ (at $N = 4$, $S(E_A = 3) = \ln 16 = 2.773 < 3.110 = S_{\mathrm{eq}}$, yet swapping one $0$ in $A$ with one $1$ in $B$ moves $E_A : 3 \to 4$ for single-state drift $-2.773$, \textbf{[Calculated]}). For macrostate class averages, cell permutations preserve the sign of $S_{\mathrm{eq}} - S_0$ in both cases (at $N = 4, E_A = 3$, crossing counts $c = 0, \dots, 4$ give class-mean drifts $0.000, +0.283, +0.405, +0.283, 0.000$, and at $N = 10, E_A = 6$ every nontrivial crossing $0 < c < 10$ gives negative class-mean drift, \textbf{[Calculated]}), whereas arbitrary bijections on $\mathcal{X}_N$ outside the cell-swap subgroup can violate the class-mean sign as well (mapping all $44{,}100$ states of $E_A = 6$ injectively into the $63{,}504$ mode states gives class-mean drift $+0.365$, while a concrete $70$-state bijection on $\mathcal{X}_4$ swapping two states of $E_A = 3$ with $(4, 0)$ and $(0, 4)$ gives class-mean drift $-0.347$, \textbf{[Calculated]}). Once macrostate mixing holds ($d_{\mathrm{TV}} \le \varepsilon$), however, \eqref{eq:drift_tv} pins the sign of the mean entropy drift squarely to $S_{\mathrm{eq}} - S_0$ up to $\varepsilon(S^* - S_{\min})$.
+
+\subsection{Numerical Chain Evaluation, Reversible Trajectories, and Equilibrium Controls}\label{sec:controls}
+We evaluate the numerical macrostate Markov chains (in double-precision floating point) for Theorem~\ref{thm:mixing} and Proposition~\ref{prop:gen_binary} together with concrete reversible swap trajectories on $N_A = N_B = U = 50$ ($S^* = 64.941$, $S_{\mathrm{eq}} = 64.444$) using deterministic RNG seeds (\texttt{20261223} for the fixed $400$-swap schedule $h$, \texttt{20261224} for the $200$-draw initial ensembles, \texttt{20261225} for the exhaustive $N = 4$ bijection, and \texttt{20261230} for the $200$ independent random-swap schedules) (\textbf{[Calculated]}):
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_equilibrium_scaling.pdf}
+\caption{\textbf{[Calculated]} Reversible swap controls and uniform-measure exponential concentration on Model I. \textbf{A:} One deterministic $400$-swap history $h$ on $N_A = N_B = U = 50$. The single-microstate start $(50, 0)$ climbs from $S = 0.00$ to $S(400) = 64.63$ ($E_A = 27$), and reversing $h$ recovers all $100$ initial bits with $0$ bit errors. The horizontal axis indexes steps along the ordered schedule $h$; only the final state is trace-invariant. Under the exact same bijection $h$, $200$ intermediate starts $(40, 10)$ ($S_0 = 46.11$) climb strongly to $64.43$ (mean $\Delta S = +18.33$), whereas $200$ mode starts $(25, 25)$ satisfy $\max\Delta S = 0.00$ (mean $\Delta S = -0.48$) and $200$ uniform starts show no systematic drift (mean $\Delta S = +0.13 \pm 0.07$). \textbf{B:} Exact $\log_{10} p_{\mathrm{start}}(N)$ and $\log_{10} P_\pi(|E_A - N/2| \ge 0.2N)$ versus the elementary bounds of Theorem~\ref{thm:concentration} and Hoeffding's bound $2e^{-0.08N}$ across $N \in [4, 200]$.}
+\label{fig:equilibrium_scaling}
+\end{figure}
+
+\begin{itemize}[leftmargin=2em,itemsep=.25em]
+\item \textbf{Numerical $(N+1)$-state Markov chain, typicality, and direct entropy lower bound ($N = 50, T = 400$):} Starting from $(50, 0)$, the schedule-averaged lazy Bernoulli-Laplace macrostate law $\nu_{400}$ has numerical $d_{\mathrm{TV}}(\nu_{400}, \pi_{\mathrm{macro}}) = 1.12 \times 10^{-3}$, exact mean $\mathbb{E}[E_A(400)] = 25.007$, exact second moment $\mathbb{E}[y_{400}^2] = 6.3132$ (vs.\ stationary $v = 6.3131$), direct Chebyshev bound $P(|E_A(400) - 25| \ge 10) \le 0.0632$ (numerical tail $1.21 \times 10^{-4}$), meaning at least $93.68\%$ (numerical $99.988\%$) of all individual length-$400$ reversible swap schedules carry $(50, 0)$ into $|E_A - 25| < 10$; the direct monotone-band entropy bound \eqref{eq:cheb_entropy_lb} (with $k_{0.2} = 15, S(15) = 56.885$) yields $\mathbb{E}[S(E_A(400))] \ge 53.293$ (proving positive mean drift from both $S_0 = 0$ and $(40, 10)$'s $S_0 = 46.105$ without finite-$t$ $d_{\mathrm{TV}}$ bounds), while the numerical mean entropy gap satisfies $|\mathbb{E}_{\nu_{400}}[S] - S_{\mathrm{eq}}| = 3.97 \times 10^{-6} \le d_{\mathrm{TV}} S^* = 0.0725$. Starting from $(40, 10)$ gives numerical $d_{\mathrm{TV}}(\nu_{400}, \pi_{\mathrm{macro}}) = 6.70 \times 10^{-4}$ and entropy gap $1.40 \times 10^{-6} \le 0.0435$.
+\item \textbf{Positive-temperature and unequal binary pairs (Proposition~\ref{prop:gen_binary}):} On $N_A = N_B = 50, U = 20$ ($U < (50 - 1)/2 = 24.5$, so every macrostate on the shell has strictly positive $\beta_+^{\mathrm{bin}}$), starting at $(18, 2)$ ($\beta_+^A = +0.521 > 0$, $\beta_+^B = +2.773 > 0$, equilibrium $\mu_A = 10$ with $\beta_+^{\mathrm{eq}} = +1.291 > 0$) at $T = 400$ yields $\mathbb{E}[E_A(400)] = 10.002$, $\mathbb{E}[z_{400}^2] = 4.0404$ (vs.\ stationary $v_{20} = 4.0404$), numerical $d_{\mathrm{TV}}(\nu_{400}, \pi_{\mathrm{macro}}) = 4.44 \times 10^{-4}$, and mean entropy rising from $S(18) = 37.635$ to $45.614$ (gain $+7.979$, matching $S_{\mathrm{eq}} = 45.614$). Unequal sizes $(N_A, N_B, U) = (30, 50, 20)$ from $(15, 5)$ at $T = 300$ likewise match \eqref{eq:gen_mean} ($\mathbb{E}[E_A(300)] = 7.503$ vs.\ $\mu_A = 7.5$, numerical $d_{\mathrm{TV}} = 7.34 \times 10^{-4}$).
+\item \textbf{Single-microstate start $(50, 0)$ and exact reversal under fixed $h$:} $S(0) = 0.000$ rises to $S(400) = 64.627$ ($E_A(400) = 27$, $\Delta S = +64.627$). Applying $h^{\mathrm{rev}}$ recovers all $100$ initial bits with exactly $0$ bit errors.
+\item \textbf{Intermediate start $(40, 10)$ ($200$ draws under fixed $h$):} Starting at $S(0) = 46.105$ ($\Omega = 1.06 \times 10^{20} \gg 1$), the ensemble rises to $\bar{S}(400) = 64.433$ (mean $\Delta S = +18.327 \pm 0.050$).
+\item \textbf{Equilibrium controls ($200$ draws each under fixed $h$):} Mode starts $(25, 25)$ begin at $S(0) = 64.941$, end at $\bar{S}(400) = 64.457$ (mean $\Delta S = -0.484$), and satisfy $\max \Delta S = 0.000$ (an implementation consistency check guaranteed mathematically by Theorem~\ref{thm:eq_invariance}(ii)). Uniform starts begin at $\bar{S}(0) = 64.377$ and end at $\bar{S}(400) = 64.509$ (mean $\Delta S = +0.132 \pm 0.068$, within $2$ standard errors of exact $0$).
+\item \textbf{Multi-schedule random-swap check ($200$ independent schedules from $(50, 0)$):} Empirical $\bar{E}_A(t)$ agrees with \eqref{eq:bl_exact} at every checkpoint ($t = 50$: $34.025 \pm 0.168$ vs.\ exact $34.011$; $t = 100$: $28.325 \pm 0.166$ vs.\ $28.248$; $t = 200$: $25.510 \pm 0.167$ vs.\ $25.422$; $t = 400$: $25.055 \pm 0.190$ vs.\ $25.007$), with mean final entropy $64.374 \pm 0.067$ and minimum $56.885$ across all $200$ schedules (this minimum equals $S(15) = S(35)$, reflecting at least one schedule landing at or outside $|E_A - 25| = 10$; the single-draw tail probability of $|E_A - 25| \ge 10$ is $1.21 \times 10^{-4}$, giving a $2.4\%$ chance of occurring at least once in $200$ independent draws).
+\item \textbf{Exhaustive zero-noise $N = 4$ enumeration ($\Omega_{\mathrm{tot}} = 70$):} Applying a $20$-swap bijection to all $70$ microstates confirms exact bijectivity, exact zero uniform drift ($\mathbb{E}[\Delta S] = 0.000000$), non-increase on all $36$ mode states ($\max \Delta S = 0.000000$ as an implementation check, $18$ strict decreases), positive total drift $+20.142$ (mean $+0.592$) across all $34$ non-mode states (direct verification of Corollary~\ref{cor:non_mode}), and $\Delta S = +3.584$ from $(4, 0)$; for this particular schedule, the $32$ intermediate states ($E_A \in \{1, 3\}$) also average $+0.405$.
+\end{itemize}
+
+\section{Scope, Epistemic Accounting, and Open Frontiers}\label{sec:scope}
+Table~\ref{tab:epistemic} separates proved finite theorems, external cited theorems, argued heuristic scalings, computed checks, model inputs, and explicit assumptions.
+
+\begin{table}[tbp]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{7.7cm}@{}}
+\toprule
+Component & Epistemic tag & Exact scope, provenance, and attribution \\
+\midrule
+Trace invariance, list-order witness, handshaking conservation, flux blindness & \textbf{[Proved]} & Theorems~\ref{thm:trace_inv}--\ref{thm:blindness}, Prop.~\ref{prop:no_clock}: finite schedules; directed handshaking identities \cite{bondy_murty}. \\
+Event-end accounting, $|\Flux_B| \le X_B$, kinematic coarse-graining functor, trace failure & \textbf{[Proved]} & Theorem~\ref{thm:functor}, Prop.~\ref{prop:cg_breaks_trace}: preserves $(\Act, \Flux, I, X)$ on preimages; purely kinematic; non-injective and does not descend to traces. \\
+Unitary composition, ledger/operator reversal, constant fine-grained entropy, swap-reset map & \textbf{[Proved]} & Theorem~\ref{thm:unitary}, Prop.~\ref{prop:swap_reset}: standard linear algebra / bijections given unitary events (Def.~\ref{def:event}); $e^{\mathrm{rev}}$ cancels both $\widehat{U}$ and $\bal$. \\
+Discrete coldness, modes, general $\mathrm{Beta}(N_A, N_B)$ limit, Model I concentration, random-swap moments, band entropy bound, general binary contraction, equilibrium invariance & \textbf{[Proved]} & Theorems~\ref{thm:coldness}--\ref{thm:eq_invariance}, Props.~\ref{prop:ein_beta}--\ref{prop:gen_binary}, Cor.~\ref{cor:non_mode}: explicit proofs independent of causal traces (reproving textbook modes, bijective TV invariance, urn moments, and TV oscillation); Thms.~\ref{thm:concentration}--\ref{thm:mixing} use $N_A = N_B = U = N$ even, while Prop.~\ref{prop:gen_binary} covers binary $(N_A, N_B, U)$ with $N_A + N_B \ge 3$. \\
+Mazurkiewicz converse, Foata depth, Landauer bound, beta-binomial variance, finite Markov convergence, Hoeffding bound, exclusion/cutoff, canonical typicality/ETH & \textbf{[Cited]} & External results not proved here: \cite{maz,diekert}, \cite{landauer,bennett82}, \cite{feller}, \cite{hoeffding}, \cite{diaconis_shahshahani,diaconis_bl,liggett}, \cite{deutsch,srednicki,goldstein,popescu}; classical precedents \cite{ehrenfest,kac}. \\
+Lazy distinct-pair cutoff scaling ($\frac{1}{2}N\ln N + cN$) & \textbf{[Argued]} & Time-change scaling of the cited standard Bernoulli-Laplace cutoff theorem \cite{diaconis_bl} (not proved here). \\
+Tables~\ref{tab:flux_vs_ends}--\ref{tab:scaling}, Figs.~\ref{fig:reservoirs}--\ref{fig:equilibrium_scaling}, numerical chains, Landau $g(100)$ & \textbf{[Calculated]} & Evaluated deterministically by \texttt{model/engine.py}, including independent count-quotient, inversion-boundary, fixed-size $\mathrm{Beta}(N_A, N_B)$, and pointwise Gaussian checks at $N \in \{4, 10, 20, 50, 100, 200\}$. \\
+Pair premises, reservoir models, occupation and energy identifications & \textbf{[Model input]} & Exchange Physics pair kinematics \cite{paper1}; Model I and Model II state spaces; reading $0/1$ coordinates as cell occupations; excitation $E$ distinct from arrow flux $\Flux_B$. \\
+Equal microstate weighting ($\pi$), low-entropy start, independent random swaps / mixing & \textbf{[Assumed]} & Microcanonical uniform weighting; Past Hypothesis boundary premise and initial-state schedule independence (Sec.~\ref{sec:past_hyp}); macrostate mixing or random swaps (Thm.~\ref{thm:mixing}, Prop.~\ref{prop:gen_binary}). \\
+\bottomrule
+\end{tabular}
+\caption{Epistemic ledger separating proved finite theorems, cited literature results, argued scalings, computed checks, model inputs, and explicit assumptions.}
+\label{tab:epistemic}
+\end{table}
+
+Three major physical questions lie strictly outside what is proved here and remain open frontiers:
+\begin{enumerate}[leftmargin=2em,itemsep=.35em]
+\item \textbf{Origin of a low-entropy initial boundary condition.} Theorem~\ref{thm:mixing}(ii), Proposition~\ref{prop:gen_binary}, and Theorem~\ref{thm:eq_invariance}(v) show that starting far below $S_{\mathrm{eq}}$ together with independent random pair swaps yields exponential mean relaxation and asymptotic convergence to $\pi_{\mathrm{macro}}$ for general binary pairs (including ordinary positive-temperature pairs, Proposition~\ref{prop:gen_binary}), and on symmetric equal-size shells yields individual-schedule typicality and a direct positive mean entropy bound via \eqref{eq:cheb_entropy_lb} (Theorem~\ref{thm:mixing}(ii)), while equilibrium ensembles exhibit zero mean drift. We did \emph{not} explain why the physical universe began in a low-entropy boundary state. Whether cosmological boundary laws or a global selection principle over causal histories can account for that start remains open.
+\item \textbf{Autonomous equilibration under many-body interacting dynamics.} Proposition~\ref{prop:tv_inv} shows that deterministic closed dynamics preserve microstate total-variation distance (and quantum trace distance to $I_d/d$), and from a single classical microstate any fixed bijection leaves even the macrostate law a point mass forever. While canonical typicality and the eigenstate thermalization hypothesis (\textbf{[Cited]} \cite{deutsch,srednicki,goldstein,popescu}) explain how typical pure states and chaotic many-body Hamiltonians produce thermal reduced density matrices, proving that autonomous, local, time-independent many-body interacting pair gates on $(\C^2)^{\otimes n}$ (rather than single-particle $\mathrm{U}(2)$ lifts on $\C^n$ or externally randomized swaps) drive local reduced density matrices and coarse observables of typical low-entropy initial states to thermal values on physical timescales remains an open dynamical problem here.
+\item \textbf{Relativistic horizon entropy and area proportionality.} Theorem~\ref{thm:functor} tracks every boundary-crossing event-end $X_B(h)$ crossing the boundary of a subsystem $B$ in either direction; for a binary-valued boundary model with $k$ independent two-state links, the maximum logarithmic state count is $k \ln 2$. Establishing whether dynamical $(3+1)$-dimensional exchange networks yield an emergent geometric area functional $\mathrm{Area}(B)$ for which causal-horizon entropy scales strictly as $S_{\mathrm{horizon}} = \eta \cdot \mathrm{Area}(B)$ remains an open frontier.
+\end{enumerate}
+
+\section*{Reproducing the Calculations}
+Tables~\ref{tab:flux_vs_ends}--\ref{tab:scaling} and Figures~\ref{fig:reservoirs}--\ref{fig:equilibrium_scaling} are generated deterministically by the MIT-licensed companion package (\texttt{companion/}); full file manifests, package pins (\texttt{requirements.txt}, pinned without runtime version enforcement), and the test-suite inventory are documented in \texttt{companion/README.md}. Running \texttt{python3 reproduce.py -\kern0pt-from-scratch <new-empty-dir>} copies only source scripts and bundled \texttt{paper/main.tex}, refuses cached intermediates, regenerates \texttt{fixtures.json} ($58$ deterministic regression fixtures produced by \texttt{model/engine.py}, incorporating $151$ direct count-quotient checks and $90$ inversion-boundary checks), \texttt{TESTS.txt} ($119$ pre-stated assertions), CSV tables, and Figures~\ref{fig:reservoirs}--\ref{fig:equilibrium_scaling}, checks structured regression agreement against shipped \texttt{model/fixtures.json}, and runs the regression and manuscript-corruption test suite \texttt{tests/test\_adversarial.py} ($8$ tests) together with \texttt{check\_paper.py} ($286$ structured table, caption, and prose checks on Tables~\ref{tab:flux_vs_ends}--\ref{tab:scaling}, panel headings, figure captions, and sentence-anchored prose values, plus $26$ LaTeX text-presence checks). All distributed files are checksummed in \texttt{SHA256SUMS}. The companion code provides deterministic regression checks for finite instances, numerical Markov chains, and manuscript consistency; it does not substitute for the mathematical proofs in Sections~\ref{sec:histories}--\ref{sec:irreversibility} or settle the open frontiers of Section~\ref{sec:scope}.
+
+\begin{thebibliography}{26}
+\small
+\setlength{\itemsep}{1.2pt}
+\bibitem{paper1}
+J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (23 December 2026). \doi{10.5281/zenodo.25574765}; \doi{10.67347/pith.preprint.2026.000142}.
+
+\bibitem{boltzmann}
+L. Boltzmann, \"Uber die Beziehung zwischen dem zweiten Hauptsatze der mechanischen W\"armetheorie und der Wahrscheinlichkeitsrechnung respektive den S\"atzen \"uber das W\"armegleichgewicht, \emph{Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe} \textbf{76}, 373--435 (1877).
+
+\bibitem{ehrenfest}
+P. Ehrenfest and T. Ehrenfest, \"Uber zwei bekannte Einw\"ande gegen das Boltzmannsche H-Theorem, \emph{Physikalische Zeitschrift} \textbf{8}, 311--314 (1907).
+
+\bibitem{kac}
+M. Kac, Some remarks on the use of probability in classical statistical mechanics, \emph{Bulletin de l'Acad\'emie Royale de Belgique (Classe des Sciences)} \textbf{42}, 356--361 (1956).
+
+\bibitem{loschmidt}
+J. Loschmidt, \"Uber den Zustand des W\"armegleichgewichtes eines Systems von K\"orpern mit R\"ucksicht auf die Schwerkraft, \emph{Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe} \textbf{73}, 128--142 (1876).
+
+\bibitem{poincare}
+H. Poincar\'e, Sur le probl\`eme des trois corps et les \'equations de la dynamique, \emph{Acta Mathematica} \textbf{13}, 1--270 (1890).
+
+\bibitem{landau1903}
+E. Landau, \"Uber die Maximalordnung der Permutationen gegebenen Grades, \emph{Archiv der Mathematik und Physik} \textbf{5}, 92--103 (1903).
+
+\bibitem{landauer}
+R. Landauer, Irreversibility and heat generation in the computing process, \emph{IBM Journal of Research and Development} \textbf{5}, 183--191 (1961). \doi{10.1147/rd.53.0183}.
+
+\bibitem{bennett73}
+C. H. Bennett, Logical reversibility of computation, \emph{IBM Journal of Research and Development} \textbf{17}, 525--532 (1973). \doi{10.1147/rd.176.0525}.
+
+\bibitem{bennett82}
+C. H. Bennett, The thermodynamics of computation: A review, \emph{International Journal of Theoretical Physics} \textbf{21}, 905--940 (1982). \doi{10.1007/BF02084158}.
+
+\bibitem{maz}
+A. Mazurkiewicz, Concurrent program schemes and their interpretations, \emph{DAIMI Report Series} \textbf{6}, no.~78 (1977). \doi{10.7146/dpb.v6i78.7691}.
+
+\bibitem{diekert}
+V. Diekert and G. Rozenberg, eds., \emph{The Book of Traces} (World Scientific, Singapore, 1995).
+
+\bibitem{bondy_murty}
+J. A. Bondy and U. S. R. Murty, \emph{Graph Theory}, Graduate Texts in Mathematics \textbf{244} (Springer, New York, 2008).
+
+\bibitem{feller}
+W. Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~1, 3rd ed. (John Wiley \& Sons, New York, 1968).
+
+\bibitem{hoeffding}
+W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{Journal of the American Statistical Association} \textbf{58}, 13--30 (1963). \doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{diaconis_shahshahani}
+P. Diaconis and M. Shahshahani, Generating a random permutation with random transpositions, \emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und verwandte Gebiete} \textbf{57}, 159--179 (1981). \doi{10.1007/BF00535487}.
+
+\bibitem{diaconis_bl}
+P. Diaconis and M. Shahshahani, Time to reach stationarity in the Bernoulli-Laplace diffusion model, \emph{SIAM Journal on Mathematical Analysis} \textbf{18}, 208--218 (1987). \doi{10.1137/0518016}.
+
+\bibitem{liggett}
+T. M. Liggett, \emph{Interacting Particle Systems} (Springer, New York, 1985).
+
+\bibitem{deutsch}
+J. M. Deutsch, Quantum statistical mechanics in a closed system, \emph{Physical Review A} \textbf{43}, 2046--2049 (1991). \doi{10.1103/PhysRevA.43.2046}.
+
+\bibitem{srednicki}
+M. Srednicki, Chaos and quantum thermalization, \emph{Physical Review E} \textbf{50}, 888--901 (1994). \doi{10.1103/PhysRevE.50.888}.
+
+\bibitem{goldstein}
+S. Goldstein, J. L. Lebowitz, R. Tumulka, and N. Zangh\`i, Canonical typicality, \emph{Physical Review Letters} \textbf{96}, 050403 (2006). \doi{10.1103/PhysRevLett.96.050403}.
+
+\bibitem{popescu}
+S. Popescu, A. J. Short, and A. Winter, Entanglement and the foundations of statistical mechanics, \emph{Nature Physics} \textbf{2}, 754--758 (2006). \doi{10.1038/nphys444}.
+
+\bibitem{callen}
+H. B. Callen, \emph{Thermodynamics and an Introduction to Thermostatistics}, 2nd ed. (John Wiley \& Sons, New York, 1985).
+
+\bibitem{lebowitz}
+J. L. Lebowitz, Boltzmann's entropy and time's arrow, \emph{Physics Today} \textbf{46}(9), 32--38 (1993). \doi{10.1063/1.881363}.
+
+\bibitem{albert}
+D. Z. Albert, \emph{Time and Chance} (Harvard University Press, Cambridge, MA, 2000).
+
+\bibitem{schroeder}
+D. V. Schroeder, \emph{An Introduction to Thermal Physics} (Addison Wesley Longman, San Francisco, 2000).
+\end{thebibliography}
+\end{document}

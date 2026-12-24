@@ -1,0 +1,1410 @@
+[
+  {
+    "id": "F01_list_position_non_invariance",
+    "category": "causal_history",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 4,
+      "h1": [
+        "0->1(H)",
+        "2->3(R30)"
+      ],
+      "h2": [
+        "2->3(R30)",
+        "0->1(H)"
+      ]
+    },
+    "outputs": {
+      "schedules_equal": false,
+      "trace_equivalent": true,
+      "lengths": [
+        2,
+        2
+      ],
+      "all_local_histories_equal": true,
+      "global_unitary_diff_norm": 0.0
+    }
+  },
+  {
+    "id": "F02_trace_equiv_pqr_vs_qpr",
+    "category": "causal_history",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "h1": [
+        "p(0->1)",
+        "q(2->3)",
+        "r(1->2)"
+      ],
+      "h2": [
+        "q(2->3)",
+        "p(0->1)",
+        "r(1->2)"
+      ]
+    },
+    "outputs": {
+      "trace_equivalent": true,
+      "local_order_acct2_h1": [
+        "q",
+        "r"
+      ],
+      "local_order_acct2_h2": [
+        "q",
+        "r"
+      ]
+    }
+  },
+  {
+    "id": "F03_trace_inequiv_pqr_vs_prq",
+    "category": "causal_history",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "h1": [
+        "p(0->1)",
+        "q(2->3)",
+        "r(1->2)"
+      ],
+      "h2": [
+        "p(0->1)",
+        "r(1->2)",
+        "q(2->3)"
+      ]
+    },
+    "outputs": {
+      "trace_equivalent": false,
+      "local_order_acct2_h1": [
+        "q",
+        "r"
+      ],
+      "local_order_acct2_h2": [
+        "r",
+        "q"
+      ]
+    }
+  },
+  {
+    "id": "F04_cyclic_local_lists_unrealizable",
+    "category": "causal_history",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "local_orders": {
+        "0": [
+          "g",
+          "e"
+        ],
+        "1": [
+          "e",
+          "f"
+        ],
+        "2": [
+          "f",
+          "g"
+        ]
+      }
+    },
+    "outputs": {
+      "realizable": false
+    }
+  },
+  {
+    "id": "F05_acyclic_local_lists_realizable",
+    "category": "causal_history",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "local_orders": {
+        "0": [
+          "p"
+        ],
+        "1": [
+          "p",
+          "r"
+        ],
+        "2": [
+          "q",
+          "r"
+        ],
+        "3": [
+          "q"
+        ]
+      }
+    },
+    "outputs": {
+      "realizable": true
+    }
+  },
+  {
+    "id": "F06_record_adjacency_and_disconnected_whole",
+    "category": "causal_history",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 4,
+      "history": [
+        "0->1",
+        "2->3"
+      ]
+    },
+    "outputs": {
+      "empty_adjacent_01": false,
+      "grown_adjacent_01": true,
+      "linked_01": true,
+      "linked_02": false,
+      "whole_activity_count": 4
+    }
+  },
+  {
+    "id": "F07_double_entry_conservation_5_accounts",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 5,
+      "n_events": 7
+    },
+    "outputs": {
+      "balances": [
+        -1,
+        1,
+        -1,
+        1,
+        0
+      ],
+      "global_sum": 0,
+      "whole_net_flux": 0,
+      "whole_activity_count": 14,
+      "two_times_length": 14
+    }
+  },
+  {
+    "id": "F08_balanced_round_trip_k1",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 2,
+      "cycles_k": 1
+    },
+    "outputs": {
+      "empty_balances": [
+        0,
+        0
+      ],
+      "active_balances": [
+        0,
+        0
+      ],
+      "empty_flux_acct0": 0,
+      "active_flux_acct0": 0,
+      "empty_activity_acct0": 0,
+      "active_activity_acct0": 2,
+      "active_activity_whole": 4
+    }
+  },
+  {
+    "id": "F09_balanced_round_trip_k5",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 2,
+      "cycles_k": 5
+    },
+    "outputs": {
+      "active_balances": [
+        0,
+        0
+      ],
+      "active_flux_whole": 0,
+      "active_activity_acct0": 10,
+      "active_activity_whole": 20
+    }
+  },
+  {
+    "id": "F10_balance_only_ledger_countermodel",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "L1": [],
+      "L2": [
+        50,
+        -50
+      ]
+    },
+    "outputs": {
+      "histories_distinct": true,
+      "balances_equal": true,
+      "balance_value": 0,
+      "linear_step_equal": true,
+      "quadratic_step_equal": true
+    }
+  },
+  {
+    "id": "F11_self_loop_blindness",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 2,
+      "history": [
+        "0->0"
+      ]
+    },
+    "outputs": {
+      "flux_empty": 0,
+      "flux_acct0": 0,
+      "flux_acct1": 0,
+      "flux_whole": 0,
+      "activity_acct0": 2,
+      "activity_whole": 2
+    }
+  },
+  {
+    "id": "F12_internal_and_crossing_identity",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "subsystem_B": [
+        0,
+        1
+      ],
+      "n_events": 6
+    },
+    "outputs": {
+      "I_B": 2,
+      "X_B": 3,
+      "O_B": 7,
+      "identity_2I_plus_X_eq_O": true,
+      "Phi_B": -1,
+      "flux_matches_sum_balances": true,
+      "abs_Phi_le_X": true
+    }
+  },
+  {
+    "id": "F13_disjoint_additivity",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "B1": [
+        0,
+        1
+      ],
+      "B2": [
+        2,
+        3
+      ],
+      "n_events": 6
+    },
+    "outputs": {
+      "O_B1": 7,
+      "O_B2": 5,
+      "O_union": 12,
+      "Phi_B1": -1,
+      "Phi_B2": 1,
+      "Phi_union": 0
+    }
+  },
+  {
+    "id": "F14_coarse_graining_functor_and_laws",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "merge_map": {
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "3": 1
+      },
+      "coarse_B": [
+        0
+      ]
+    },
+    "outputs": {
+      "fine_O_preimage": 7,
+      "coarse_O_B": 7,
+      "fine_Phi_preimage": -1,
+      "coarse_Phi_B": -1,
+      "coarse_self_loops_in_0": 2,
+      "identity_law_holds": true,
+      "composition_law_holds": true
+    }
+  },
+  {
+    "id": "F15_merged_pair_becomes_preserved_loop",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "event": "0->1",
+      "merge_map": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "outputs": {
+      "is_self_loop": true,
+      "coarse_activity": 2,
+      "coarse_flux": 0
+    }
+  },
+  {
+    "id": "F16_non_erasing_append_and_inactive_epoch",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "B": [
+        0,
+        1
+      ],
+      "before_len": 2,
+      "inactive_len": 2
+    },
+    "outputs": {
+      "O_before": 3,
+      "O_after": 3,
+      "Phi_before": -1,
+      "Phi_after": -1,
+      "prior_ends_preserved": true
+    }
+  },
+  {
+    "id": "F17_trace_invariance_of_subsystem_ends",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "B": [
+        0,
+        1
+      ],
+      "h1": "pqr",
+      "h2": "qpr"
+    },
+    "outputs": {
+      "O_h1": 3,
+      "O_h2": 3,
+      "Phi_h1": -1,
+      "Phi_h2": -1
+    }
+  },
+  {
+    "id": "F18_coarse_graining_breaks_trace_equivalence",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "merge_map": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 3
+      },
+      "h1": "e1 e2",
+      "h2": "e2 e1"
+    },
+    "outputs": {
+      "fine_trace_equivalent": true,
+      "coarse_trace_equivalent": false,
+      "coarse_local_0_h1": [
+        "e1",
+        "e2"
+      ],
+      "coarse_local_0_h2": [
+        "e2",
+        "e1"
+      ]
+    }
+  },
+  {
+    "id": "F19_coarse_graining_non_injective_on_events",
+    "category": "conservation_and_ends",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "ev_a": "0->2",
+      "ev_b": "1->2",
+      "merge_map": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+      }
+    },
+    "outputs": {
+      "fine_events_distinct": true,
+      "coarse_images_equal": true
+    }
+  },
+  {
+    "id": "F20_pair_unitary_composition_and_reverse_inverse",
+    "category": "zero_erasure",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "op_sequence": [
+        "H",
+        "S",
+        "R30",
+        "X",
+        "Ugen"
+      ]
+    },
+    "outputs": {
+      "left_inverse_err": 3.2079546957437097e-16,
+      "right_inverse_err": 3.2692726769943756e-16,
+      "norm_sq_before": 0.9799999999999999,
+      "norm_sq_after": 0.9799999999999998,
+      "norm_sq_diff": 1.1102230246251565e-16,
+      "state_recovery_err": 1.3597399555105182e-16
+    }
+  },
+  {
+    "id": "F21_global_unitary_4_accounts",
+    "category": "zero_erasure",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "accounts": 4,
+      "n_events": 5
+    },
+    "outputs": {
+      "unitarity_err": 2.032008953697567e-16,
+      "det_modulus": 0.9999999999999999,
+      "norm_sq_before": 5.5625,
+      "norm_sq_after": 5.562499999999998,
+      "norm_sq_diff": 1.7763568394002505e-15,
+      "reversed_operator_err": 2.032008953697567e-16,
+      "combined_all_balances_zero": true,
+      "combined_sub_flux_zero": true,
+      "combined_sub_activity_doubled": true
+    }
+  },
+  {
+    "id": "F22_swap_reset_projection_no_erasure",
+    "category": "zero_erasure",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "domain": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "x0": [
+        0,
+        0
+      ],
+      "x1": [
+        1,
+        0
+      ]
+    },
+    "outputs": {
+      "is_bijection": true,
+      "is_involution": true,
+      "initial_system_distinct": true,
+      "image_x0": [
+        0,
+        0
+      ],
+      "image_x1": [
+        0,
+        1
+      ],
+      "final_system_reset_to_zero": true,
+      "final_environment_distinct": true
+    }
+  },
+  {
+    "id": "F23_fine_grained_shannon_invariance",
+    "category": "zero_erasure",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "n_microstates": 8
+    },
+    "outputs": {
+      "S_before": 1.5723869036601592,
+      "S_after": 1.5723869036601594,
+      "abs_diff": 2.220446049250313e-16
+    }
+  },
+  {
+    "id": "F24_von_neumann_entropy_invariance",
+    "category": "zero_erasure",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "eigenvalues": [
+        0.5,
+        0.3,
+        0.15,
+        0.05
+      ]
+    },
+    "outputs": {
+      "S_vN_before": 1.1421200429883351,
+      "S_vN_after": 1.1421200429883351,
+      "abs_diff": 0.0
+    }
+  },
+  {
+    "id": "F25_zero_excitation_binary_N50",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "N": 50,
+      "E": 0
+    },
+    "outputs": {
+      "omega": 1,
+      "entropy": 0.0
+    }
+  },
+  {
+    "id": "F26_zero_excitation_einstein_N40",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "einstein",
+      "N": 40,
+      "E": 0
+    },
+    "outputs": {
+      "omega": 1,
+      "entropy": 0.0
+    }
+  },
+  {
+    "id": "F27_strict_positivity_binary_N50_E1",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "N": 50,
+      "E": 1
+    },
+    "outputs": {
+      "omega": 50,
+      "entropy": 3.912023005428146
+    }
+  },
+  {
+    "id": "F28_strict_positivity_einstein_N40_E1",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "einstein",
+      "N": 40,
+      "E": 1
+    },
+    "outputs": {
+      "omega": 40,
+      "entropy": 3.6888794541139363
+    }
+  },
+  {
+    "id": "F29_growth_ratio_binary_N50_E10",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "N": 50,
+      "E": 10
+    },
+    "outputs": {
+      "ratio_num": 40,
+      "ratio_den": 11,
+      "beta_plus": 1.2909841813155656
+    }
+  },
+  {
+    "id": "F30_negative_coldness_binary_N50_E35",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "N": 50,
+      "E": 35
+    },
+    "outputs": {
+      "ratio_num": 5,
+      "ratio_den": 12,
+      "beta_plus": -0.8754687373539001,
+      "beta_minus": -0.7827593392496324,
+      "is_strictly_inverted": true
+    }
+  },
+  {
+    "id": "F30b_binary_inversion_boundaries_and_partner_cex",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N_range": [
+        1,
+        12
+      ],
+      "partner_cex": {
+        "NA": 4,
+        "EA": 3,
+        "NB": 2,
+        "EB": 1
+      }
+    },
+    "outputs": {
+      "pairs_checked_N1_to_12": 90,
+      "odd_N3_E2_beta_minus": 0.0,
+      "odd_N3_E2_strictly_inverted": false,
+      "even_N4_E2_beta_minus": 0.4054651081081645,
+      "even_N4_E2_strictly_inverted": false,
+      "even_N4_E3_strictly_inverted": true,
+      "boundary_N4_E4_beta_minus": -1.3862943611198906,
+      "boundary_N4_E4_strictly_inverted": false,
+      "partner_cex_omega_before": 8,
+      "partner_cex_omega_after": 6,
+      "partner_cex_ratio_num": 3,
+      "partner_cex_ratio_den": 4
+    }
+  },
+  {
+    "id": "F31_multiplicity_ratio_binary_40_10",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "NA": 50,
+      "NB": 50,
+      "EA": 40,
+      "EB": 10
+    },
+    "outputs": {
+      "ratio_num": 1600,
+      "ratio_den": 121,
+      "beta_minus_A": -1.2909841813155656,
+      "beta_plus_B": 1.2909841813155656,
+      "delta_S": 2.581968362631131,
+      "increases_multiplicity": true
+    }
+  },
+  {
+    "id": "F32_multiplicity_ratio_binary_30_20",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "NA": 50,
+      "NB": 50,
+      "EA": 30,
+      "EB": 20
+    },
+    "outputs": {
+      "ratio_num": 100,
+      "ratio_den": 49,
+      "beta_minus_A": -0.35667494393873245,
+      "beta_plus_B": 0.35667494393873267,
+      "delta_S": 0.7133498878774653,
+      "increases_multiplicity": true
+    }
+  },
+  {
+    "id": "F33_multiplicity_ratio_binary_10_40_rejected",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "NA": 50,
+      "NB": 50,
+      "EA": 10,
+      "EB": 40
+    },
+    "outputs": {
+      "ratio_num": 100,
+      "ratio_den": 1681,
+      "delta_S": -2.821973947420524,
+      "increases_multiplicity": false
+    }
+  },
+  {
+    "id": "F34_binary_exact_mode_and_vandermonde_N50",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "NA": 50,
+      "NB": 50,
+      "U": 50
+    },
+    "outputs": {
+      "peaks": [
+        25
+      ],
+      "is_tie": false,
+      "peak_omega_str": "15979641419960227387050813504",
+      "total_omega_str": "100891344545564193334812497256",
+      "peak_entropy": 64.94111301162398,
+      "step_away_ratio_num": 625,
+      "step_away_ratio_den": 676
+    }
+  },
+  {
+    "id": "F35_binary_exact_tied_mode_N10_U9",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "binary",
+      "NA": 10,
+      "NB": 10,
+      "U": 9
+    },
+    "outputs": {
+      "peaks": [
+        4,
+        5
+      ],
+      "is_tie": true,
+      "ratio_5_to_4_num": 1,
+      "ratio_5_to_4_den": 1
+    }
+  },
+  {
+    "id": "F36_multiplicity_ratio_einstein_50_10",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "einstein",
+      "NA": 20,
+      "NB": 40,
+      "EA": 50,
+      "EB": 10
+    },
+    "outputs": {
+      "ratio_num": 2500,
+      "ratio_den": 759,
+      "beta_minus_A": 0.3220834991691137,
+      "beta_plus_B": 1.5141277326297753,
+      "delta_S": 1.1920442334606616,
+      "increases_multiplicity": true
+    }
+  },
+  {
+    "id": "F37_einstein_mode_shift_at_mean_20_40",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "einstein",
+      "NA": 20,
+      "NB": 40,
+      "EA": 20,
+      "EB": 40
+    },
+    "outputs": {
+      "ratio_num": 1600,
+      "ratio_den": 1599,
+      "beta_minus_A": 0.6678293725756554,
+      "beta_plus_B": 0.6684545679695733,
+      "delta_S": 0.0006251953939182542,
+      "increases_multiplicity": true
+    }
+  },
+  {
+    "id": "F38_einstein_exact_mode_mean_and_min_20_40_60",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "model": "einstein",
+      "NA": 20,
+      "NB": 40,
+      "U": 60
+    },
+    "outputs": {
+      "peaks": [
+        19
+      ],
+      "is_tie": false,
+      "exact_mean_float": 20.0,
+      "min_ea": 60,
+      "min_omega_str": "883829035553043580",
+      "min_entropy": 41.32304004014874,
+      "peak_omega_str": "3707190881055054644994448268640000",
+      "total_omega_str": "48307454420181661301946569760686328",
+      "peak_entropy": 77.29558248370337,
+      "step_19_to_18_num": 27,
+      "step_19_to_18_den": 28
+    }
+  },
+  {
+    "id": "F39_independent_count_quotients_grid",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "binary_cases": 4,
+      "einstein_cases": 3
+    },
+    "outputs": {
+      "binary_quotients_checked": 75,
+      "einstein_quotients_checked": 76
+    }
+  },
+  {
+    "id": "F40_einstein_fixed_N2_nonconcentration_U1000",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N_A": 2,
+      "N_B": 2,
+      "U": 1000,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N_A": 2,
+      "N_B": 2,
+      "U": 1000,
+      "delta": 0.2,
+      "exact_tail_prob": 0.4342646446156276,
+      "beta22_limit": 0.43200000000000016,
+      "cases_checked": 4,
+      "var_n2_u1000": 0.0502,
+      "cheb_n100_u10000_delta02": 0.031716417910447756
+    }
+  },
+  {
+    "id": "F40b_einstein_asymmetric_beta24_U1000",
+    "category": "discrete_thermo",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N_A": 2,
+      "N_B": 4,
+      "U": 1000,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N_A": 2,
+      "N_B": 4,
+      "U": 1000,
+      "delta": 0.2,
+      "exact_mean": 0.3333333333333333,
+      "exact_tail_prob": 0.28534299685654646,
+      "beta24_limit_tail": 0.28354765432098766,
+      "exact_var": 0.03193650793650793,
+      "beta24_limit_var_num": 2,
+      "beta24_limit_var_den": 63,
+      "beta24_limit_var": 0.031746031746031744
+    }
+  },
+  {
+    "id": "F41_scaling_N4",
+    "category": "irreversibility_scaling",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 4,
+      "U": 4,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 4,
+      "U": 4,
+      "delta": 0.2,
+      "omega_start": 1,
+      "omega_peak_str": "36",
+      "omega_tot_str": "70",
+      "log10_omega_peak": 1.5563025007672873,
+      "log10_omega_tot": 1.845098040014257,
+      "delta_s_star": 3.58351893845611,
+      "delta_s_lower_bound": 2.3263016196113617,
+      "s_eq_mean": 3.110421727087042,
+      "p_start": 0.014285714285714285,
+      "p_start_bound": 0.03515625,
+      "tail_count_str": "34",
+      "tail_prob": 0.4857142857142857,
+      "tail_bound": 2.9045961482947633,
+      "hoeffding_bound": 1.4522980741473817,
+      "pointwise_k_checked": 2,
+      "pointwise_max_log_excess": -0.31093021621632877
+    }
+  },
+  {
+    "id": "F42_scaling_N10",
+    "category": "irreversibility_scaling",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 10,
+      "U": 10,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 10,
+      "U": 10,
+      "delta": 0.2,
+      "omega_start": 1,
+      "omega_peak_str": "63504",
+      "omega_tot_str": "184756",
+      "log10_omega_peak": 4.802801081563088,
+      "log10_omega_tot": 5.266598551124127,
+      "delta_s_star": 11.058858175022847,
+      "delta_s_lower_bound": 9.067153065602165,
+      "s_eq_mean": 10.570839499414337,
+      "p_start": 5.412544112234515e-06,
+      "p_start_bound": 2.002716064453125e-05,
+      "tail_count_str": "33052",
+      "tail_prob": 0.17889540799757517,
+      "tail_bound": 4.493289641172215,
+      "hoeffding_bound": 0.898657928234443,
+      "pointwise_k_checked": 5,
+      "pointwise_max_log_excess": -0.16464311358790978
+    }
+  },
+  {
+    "id": "F43_scaling_N20",
+    "category": "irreversibility_scaling",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 20,
+      "U": 20,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 20,
+      "U": 20,
+      "delta": 0.2,
+      "omega_start": 1,
+      "omega_peak_str": "34134779536",
+      "omega_tot_str": "137846528820",
+      "log10_omega_peak": 10.533197102248254,
+      "log10_omega_tot": 11.13939583440044,
+      "delta_s_star": 24.25358262920491,
+      "delta_s_lower_bound": 21.636842346950967,
+      "s_eq_mean": 23.759715901123336,
+      "p_start": 7.254444551924844e-12,
+      "p_start_bound": 3.728928277269006e-11,
+      "tail_count_str": "3535043484",
+      "tail_prob": 0.02564477694332122,
+      "tail_bound": 4.037930359893107,
+      "hoeffding_bound": 0.4037930359893107,
+      "pointwise_k_checked": 10,
+      "pointwise_max_log_excess": -0.09062035960865131
+    }
+  },
+  {
+    "id": "F44_scaling_N50",
+    "category": "irreversibility_scaling",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 50,
+      "U": 50,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 50,
+      "U": 50,
+      "delta": 0.2,
+      "omega_start": 1,
+      "omega_peak_str": "15979641419960227387050813504",
+      "omega_tot_str": "100891344545564193334812497256",
+      "log10_omega_peak": 28.203567029603764,
+      "log10_omega_tot": 29.003853909771717,
+      "delta_s_star": 64.94111301162398,
+      "delta_s_lower_bound": 61.45106679054588,
+      "s_eq_mean": 64.44359554824638,
+      "p_start": 9.911653021418339e-30,
+      "p_start_bound": 7.967495142732219e-29,
+      "tail_count_str": "12175919022791441625833052",
+      "tail_prob": 0.00012068348457079583,
+      "tail_bound": 0.9157819444367082,
+      "hoeffding_bound": 0.03663127777746833,
+      "pointwise_k_checked": 25,
+      "pointwise_max_log_excess": -0.03844142630656847
+    }
+  },
+  {
+    "id": "F45_scaling_N100",
+    "category": "irreversibility_scaling",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 100,
+      "U": 100,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 100,
+      "U": 100,
+      "delta": 0.2,
+      "omega_start": 1,
+      "omega_peak_str": "10179063404211745705290438721372972983668117134799007529536",
+      "omega_tot_str": "90548514656103281165404177077484163874504589675413336841320",
+      "log10_omega_peak": 58.007707819543434,
+      "log10_omega_tot": 58.956881330608674,
+      "delta_s_star": 133.56768330403486,
+      "delta_s_lower_bound": 129.39919507830655,
+      "s_eq_mean": 133.06892903809094,
+      "p_start": 1.1043803465997514e-59,
+      "p_start_bound": 1.2508260708500895e-58,
+      "tail_count_str": "2091966265979589939172225427727247954847872117643484",
+      "tail_prob": 2.310326429897527e-08,
+      "tail_bound": 0.03354626279025113,
+      "hoeffding_bound": 0.0006709252558050225,
+      "pointwise_k_checked": 50,
+      "pointwise_max_log_excess": -0.01960525459237374
+    }
+  },
+  {
+    "id": "F46_scaling_N200",
+    "category": "irreversibility_scaling",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 200,
+      "U": 200,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 200,
+      "U": 200,
+      "delta": 0.2,
+      "omega_start": 1,
+      "omega_peak_str": "8199033506426550710574588443527515365380990244464844763115711789756419078038593919016534565577385218086392394859342400",
+      "omega_tot_str": "102952500135414432972975880320401986757210925381077648234849059575923332372651958598336595518976492951564048597506774120",
+      "log10_omega_peak": 117.91376266121735,
+      "log10_omega_tot": 119.01263689764497,
+      "delta_s_star": 271.506472162557,
+      "delta_s_lower_bound": 266.65226240786,
+      "s_eq_mean": 271.00709610850055,
+      "p_start": 9.713217247611181e-120,
+      "p_start_bound": 1.5529093578545766e-118,
+      "tail_count_str": "120791580703024776565856141889938492899635956437976007082034440372659921592549141090810674199314691017948",
+      "tail_prob": 1.1732748650508383e-15,
+      "tail_bound": 2.2507034943851743e-05,
+      "hoeffding_bound": 2.2507034943851744e-07,
+      "pointwise_k_checked": 100,
+      "pointwise_max_log_excess": -0.009900661706344635
+    }
+  },
+  {
+    "id": "F47_landau_permutation_order_g100",
+    "category": "mixing_and_recurrence",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "n_cells_total": 100
+    },
+    "outputs": {
+      "landau_g_100": 232792560,
+      "min_recurrence_freq": 4.295669930344853e-09
+    }
+  },
+  {
+    "id": "F48_exact_macrostate_chain_N50_T400",
+    "category": "mixing_and_recurrence",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 50,
+      "steps": 400,
+      "start_ea": 50,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 50,
+      "steps": 400,
+      "start_ea": 50,
+      "delta": 0.2,
+      "d_tv_macro": 0.0011169329145580597,
+      "mean_ea": 25.00712124415737,
+      "exact_mean_ea": 25.007121244157407,
+      "second_moment_y2": 6.313181427713531,
+      "exact_second_moment_y2": 6.313181427713539,
+      "stationary_variance_v": 6.313131313131313,
+      "min_p_stay": 0.4949494949494949,
+      "exact_tail_prob": 0.00012069098097950673,
+      "chebyshev_bound": 0.06313181427713539,
+      "typicality_chebyshev_fraction": 0.9368681857228646,
+      "typicality_exact_fraction": 0.9998793090190204,
+      "band_k_boundary": 15,
+      "band_min_entropy": 56.884639928490095,
+      "chebyshev_entropy_lower_bound": 53.29340940530294,
+      "tv_elem_bound": 0.9168988773512663,
+      "tv_hoeffding_bound": 0.03774821069202639,
+      "mean_entropy": 64.44359157943845,
+      "s_eq": 64.44359554824638,
+      "s_star": 64.94111301162398,
+      "entropy_gap": 3.968807931187257e-06,
+      "entropy_gap_bound": 0.07253486663071751
+    }
+  },
+  {
+    "id": "F49_exact_macrostate_chain_N50_T400_start40",
+    "category": "mixing_and_recurrence",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 50,
+      "steps": 400,
+      "start_ea": 40,
+      "delta": 0.2
+    },
+    "outputs": {
+      "N": 50,
+      "steps": 400,
+      "start_ea": 40,
+      "delta": 0.2,
+      "d_tv_macro": 0.0006700820516450322,
+      "mean_ea": 25.004272746494426,
+      "exact_mean_ea": 25.004272746494443,
+      "second_moment_y2": 6.313149027102007,
+      "exact_second_moment_y2": 6.3131490271020105,
+      "stationary_variance_v": 6.313131313131313,
+      "min_p_stay": 0.4949494949494949,
+      "exact_tail_prob": 0.00012068613430785499,
+      "chebyshev_bound": 0.06313149027102011,
+      "typicality_chebyshev_fraction": 0.93686850972898,
+      "typicality_exact_fraction": 0.9998793138656922,
+      "band_k_boundary": 15,
+      "band_min_entropy": 56.884639928490095,
+      "chebyshev_entropy_lower_bound": 53.29342783627414,
+      "tv_elem_bound": 0.9164520264883532,
+      "tv_hoeffding_bound": 0.03730135982911336,
+      "mean_entropy": 64.44359414539426,
+      "s_eq": 64.44359554824638,
+      "s_star": 64.94111301162398,
+      "entropy_gap": 1.4028521206910227e-06,
+      "entropy_gap_bound": 0.0435158742429409
+    }
+  },
+  {
+    "id": "F49b_positive_temperature_binary_chain_N50_U20_T400",
+    "category": "mixing_and_recurrence",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N_A": 50,
+      "N_B": 50,
+      "U": 20,
+      "steps": 400,
+      "start_ea": 18
+    },
+    "outputs": {
+      "N_A": 50,
+      "N_B": 50,
+      "U": 20,
+      "steps": 400,
+      "start_ea": 18,
+      "start_eb": 2,
+      "mu_A": 10.0,
+      "mean_ea": 10.002278798130462,
+      "exact_mean_ea": 10.002278798130371,
+      "second_moment_z2": 4.040408897223018,
+      "exact_second_moment_z2": 4.040408897222981,
+      "stationary_variance_v": 4.040404040404041,
+      "min_p_stay": 0.797979797979798,
+      "d_tv_macro": 0.000444204559926718,
+      "s_start": 37.63505841060377,
+      "mean_entropy": 45.613620302051466,
+      "s_eq": 45.61362090258788,
+      "s_star": 46.105429327880245,
+      "mean_entropy_gain": 7.978561891447697,
+      "beta_plus_A_start": 0.5212969236332863,
+      "beta_plus_B_start": 2.772588722239781,
+      "beta_plus_A_eq": 1.2909841813155656,
+      "all_macrostates_positive_beta_plus": true
+    }
+  },
+  {
+    "id": "F49c_unequal_binary_chains_and_pos_temp_checks",
+    "category": "mixing_and_recurrence",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "unequal_cases": [
+        [
+          30,
+          50,
+          20
+        ],
+        [
+          2,
+          20,
+          10
+        ]
+      ],
+      "pos_temp_checks": [
+        [
+          50,
+          20
+        ],
+        [
+          50,
+          40
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "outputs": {
+      "unequal_30_50_U20_mu_A": 7.5,
+      "unequal_30_50_U20_mean_T300": 7.503420987032785,
+      "unequal_30_50_U20_d_tv_T300": 0.0007338692385786561,
+      "unequal_30_50_U20_exact_second_is_none": true,
+      "unequal_2_20_U10_mu_A": 0.9090909090909091,
+      "unequal_2_20_U10_mean_T200": 0.909090909275178,
+      "unequal_2_20_U10_ratio_1_to_0_num": 11,
+      "unequal_2_20_U10_ratio_1_to_0_den": 20,
+      "unequal_2_20_U10_mean_drift_at_1": -0.00865800865800866,
+      "asym_boundary_200_100_ratio_num": 67,
+      "asym_boundary_200_100_ratio_den": 68,
+      "asym_boundary_200_100_drift_num": -2,
+      "asym_boundary_200_100_drift_den": 897,
+      "asym_boundary_200_100_gap_num": 503,
+      "asym_boundary_200_100_gap_den": 906,
+      "pos_temp_N50_U20_all_states_positive": true,
+      "pos_temp_N50_U40_all_states_positive": false,
+      "pos_temp_N3_U1_all_states_positive": false
+    }
+  },
+  {
+    "id": "F50_drift_direction_counterexamples_N10_and_N4",
+    "category": "equilibrium_invariance",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N_above_eq": 10,
+      "N_below_eq": 4,
+      "N_floor": 50
+    },
+    "outputs": {
+      "N10_s_eq": 10.570839499414337,
+      "N10_s_ea6": 10.694215061434937,
+      "N10_s_mode": 11.058858175022847,
+      "N10_above_eq_positive_drift": 0.3646431135879098,
+      "N10_single_swap_6_to_5_drift": 0.3646431135879098,
+      "N10_cell_perm_max_nontrivial_drift": -0.04780553124768794,
+      "N4_s_eq": 3.110421727087042,
+      "N4_s_ea3": 2.772588722239781,
+      "N4_below_eq_negative_2swap_drift": -0.34657359027997264,
+      "N4_single_swap_3_to_4_drift": -2.772588722239781,
+      "N4_cell_perm_drifts_c0_to_c4": [
+        0.0,
+        0.2828614514816987,
+        0.40546510810816416,
+        0.2828614514816987,
+        0.0
+      ],
+      "floor_N": 50.0,
+      "floor_start_k": 40.0,
+      "floor_point_mass_tv_floor": 0.8416153388386696,
+      "floor_centered_cell_perm_var": 4.081632653061224,
+      "floor_stationary_var_v": 6.313131313131313,
+      "floor_centered_cell_perm_tv": 0.10422264542454605
+    }
+  },
+  {
+    "id": "F51_reversible_trajectory_min_and_inter_N50",
+    "category": "equilibrium_invariance",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 50,
+      "steps": 400,
+      "schedule_seed": 20261223,
+      "ensemble_seed": 20261224
+    },
+    "outputs": {
+      "min_s_start": 0.0,
+      "min_s_final": 64.62710551400465,
+      "min_ea_final": 27,
+      "min_delta_s": 64.62710551400465,
+      "s_peak_exact": 64.94111301162398,
+      "reverse_bit_errors": 0,
+      "inter_s_start": 46.105429327880195,
+      "inter_s_final": 64.4328128127301,
+      "inter_mean_delta_s": 18.327383484849907,
+      "inter_se_delta_s": 0.05007187575387709
+    }
+  },
+  {
+    "id": "F52_equilibrium_controls_N50",
+    "category": "equilibrium_invariance",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 50,
+      "steps": 400,
+      "n_ensemble": 200,
+      "ensemble_seed": 20261224
+    },
+    "outputs": {
+      "peak_s_start": 64.94111301162408,
+      "peak_s_final": 64.4574159453935,
+      "peak_mean_delta_s": -0.48369706623057596,
+      "peak_max_delta_s": 0.0,
+      "unif_s_start": 64.37703099863178,
+      "unif_s_final": 64.50949861380035,
+      "unif_mean_delta_s": 0.13246761516851005,
+      "unif_se_delta_s": 0.06786866400460043
+    }
+  },
+  {
+    "id": "F53_random_swap_ensemble_N50",
+    "category": "mixing_and_recurrence",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 50,
+      "steps": 400,
+      "n_schedules": 200,
+      "base_seed": 20261230
+    },
+    "outputs": {
+      "n_each": 50,
+      "n_steps": 400,
+      "n_schedules": 200,
+      "base_seed": 20261230,
+      "exact_means": {
+        "0": 50.0,
+        "50": 34.010875559444365,
+        "100": 28.24783513391167,
+        "200": 25.42193732228284,
+        "400": 25.007121244157407
+      },
+      "exact_second_moments": {
+        "0": 625.0,
+        "50": 86.67176619419041,
+        "100": 16.750576371005426,
+        "200": 6.489214344548095,
+        "400": 6.313181427713539
+      },
+      "empirical_means": {
+        "0": 50.0,
+        "50": 34.025,
+        "100": 28.325,
+        "200": 25.51,
+        "400": 25.055
+      },
+      "empirical_ses": {
+        "0": 0.0,
+        "50": 0.16796707921045856,
+        "100": 0.16608672130840224,
+        "200": 0.166547863855331,
+        "400": 0.18984223812651496
+      },
+      "mean_final_entropy": 64.37446725688545,
+      "se_final_entropy": 0.06680782779459628,
+      "min_final_entropy": 56.884639928490095
+    }
+  },
+  {
+    "id": "F54_exhaustive_equilibrium_check_N4",
+    "category": "equilibrium_invariance",
+    "provenance": "[Calculated]",
+    "inputs": {
+      "N": 4,
+      "steps": 20,
+      "seed": 20261225
+    },
+    "outputs": {
+      "n_each": 4,
+      "n_steps": 20,
+      "seed": 20261225,
+      "omega_tot": 70,
+      "bijective": true,
+      "s_eq": 3.1104217270870422,
+      "exact_uniform_mean_delta_s": 0.0,
+      "peak_microstate_count": 36,
+      "peak_max_delta_s": 0.0,
+      "peak_strict_drops": 18,
+      "non_mode_count": 34,
+      "non_mode_total_delta_s": 20.141921336373485,
+      "non_mode_mean_delta_s": 0.5924094510698084,
+      "intermediate_microstate_count": 32,
+      "intermediate_mean_delta_s": 0.40546510810816455,
+      "min_start_delta_s": 3.58351893845611
+    }
+  }
+]
