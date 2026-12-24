@@ -1,0 +1,820 @@
+\documentclass[11pt]{article}
+\usepackage{recognitionphysics-paper}
+
+% Subtle semantic accent palette (print-clean, accessible)
+\definecolor{epblue}{HTML}{0B5D7A}
+\definecolor{epmagenta}{HTML}{9E1B4F}
+\definecolor{epgold}{HTML}{9A6200}
+\definecolor{epslate}{HTML}{4A5568}
+\definecolor{epfill}{HTML}{EEF5F8}
+\definecolor{epwarn}{HTML}{FDF2F5}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\CalC}{\mathcal{C}_+}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+
+\RecognitionRunningHeads{Why Ordinary Flat Exchange Webs Cannot Confine Light}{Jonathan Washburn}
+
+\begin{document}
+
+\RecognitionPaperTitle
+  {Why Ordinary Flat Exchange Webs Cannot Confine Light}
+  {Jonathan Washburn}
+  {Recognition Physics Research Institute, Austin, Texas \quad $\cdot$ \quad ORCID 0009-0001-8868-7497}
+  {jon@recognitionphysics.org}
+
+\begin{center}
+{\small Preprint, Version 1.0 \quad $\cdot$ \quad 23 December 2026}
+\end{center}
+\vspace{2mm}
+
+\begin{abstract}
+Two lightlike signals with opposite spatial momenta carry positive joint invariant mass, yet free light rays separate forever. Confining them inside a spatial ball of radius $R$ requires inward momentum transfer at every reversal. We prove two families of sharp conditional obstructions for light confinement in flat Minkowski spacetime. First, in any finite four-momentum-conserving exchange web between simultaneous future-causal constant-time cuts (net incoming flow $-b_v \in \mathcal{C}_+$ at $x^0 = 0$ and net outgoing flow $b_v \in \mathcal{C}_+$ at $x^0 = t$) inside spatial radius $R$, with total center-frame energy $M$ including every recoil carrier crossing the cuts, discrete conservation yields exact identities $L + C = M t$ and $L + A = B$ with $|B| \le 2 R M$, where $L$ is the designated lightlike energy-time sum (accumulated light energy-time when light edges are future-causal), $C$ is the auxiliary energy-time sum, and $A = \sum_{\mathrm{aux}} \vp \cdot \Delta\vx$ is the signed auxiliary spatial moment. Under aggregate nonnegative auxiliary moment ($A \ge 0$, in particular under edgewise ordinary transport), or in an individually causal web whenever edges grouped into displacement bundles obey local momentum-velocity compatibility, $L \le 2 R M$ independently of $t$, excluding a persistent positive lower bound on $L/t$ at fixed $(M, R)$. Under separate future-causal cones ($A \ge -C$), confinement requires $2 L \le M t + 2 R M$, equivalently $C \ge M t/2 - R M$, and accumulated negative spatial moment $N \ge -A \ge L - 2 R M$; repeating an explicit eight-edge counterflow diamond shows that separate causality and conservation alone \emph{do} admit a fixed-energy confined family with $L = C = M t/2$ at fixed radius, violating bundle compatibility. Second, we analyze two mutually consistent conditional descriptions of a localized $(1+1)$-dimensional axial tension strip between moving null endpoints. Conditional on a finite connected positive-area tiling of a prescribed diamond of area $D^2/2$, zero transverse stress, exact integrated strip budgets $\sum w_i e_i = m D/2$ and $\sum w_i p_i = -m D/2$, pointwise axial null inequalities $e + p \ge 2|j|$, and source-free interface flux matching, the strip rigidifies uniquely to uniform tension $e = -p = f = m/D$ and $j = 0$. Separately, granting a constant positive traction $f > 0$, center-cut energy and impulse balances, symmetric launch $E(0) = P(0) = m/2$, and the null-tip condition $E = |P|$ determines a kick-free yo-yo orbit on $[0, D]$ of half-width $X_{\max} = m/(2f)$ and duration $D = m/f$ whose stored energy and inward force moment each supply $m D/2$, summing to $m D = T m^2$. At every zero-width center pinch, however, conservation and an additive zero-junction reduced action $\mathcal{A}(m, D) = m D$ leave the next tension $f_n > 0$ free: the same first launch admits both periodic first-dark returns at $a = \pi/(2 m^2)$ and the escaping dark sequence $a, 3a, 7a, \dots$; uniformly bounded excursion radii across any family of fixed-mass initialized trains are equivalent to a uniform positive tension floor $f_n \ge c > 0$ (extending through arbitrarily long physical time additionally requires $\sum_n 1/f_n = \infty$); and time-reversible multiplicative drift escapes under arbitrarily small bias. Finally, closed row-unitary finite holdings preserve total energy and cannot fund an external strip; no fixed globally real-analytic readout nonnegative on unitary evolutions of a finite Hermitian generator can reproduce an open affine ramp; and smooth finite-channel amplitudes cannot produce linear onset from empty occupation or cross the turnaround crease differentiably. We also establish the exact multi-account cross-cut contact formula, passive-controller impossibility under mass-blind joint event-bit transition kernels, and the equivalence between bounded dark schedules and uniform two-arm perturbation margin.
+\end{abstract}
+
+\section{Introduction and scope}
+\label{sec:intro}
+
+In Exchange Physics \cite{washburn2026ep,washburn2026mm}, physical histories are assembled from reversible pairwise comparisons whose local symmetry preserves the light cone in $3+1$ dimensions. Taking as imported model inputs (\texttt{[Model input / derived bound]}) the two-signal calibration of \cite{washburn2026mm}, on the imported nonnegative calibration domain $W \ge 0$ and $\Delta \ge 0$ (where $W$ and $\Delta$ are the imported exposure and incompatibility-deficit variables of \cite{washburn2026mm}, not re-derived operationally here) two individually lightlike signals carry positive joint invariant mass squared $m^2 = \Delta(2W + \Delta)/4 > 0$ precisely when $\Delta > 0$, and the bare two-contact standing probe yields the response
+\begin{equation}\label{eq:native-response}
+  R(q, r) = \frac{1 + \cos(2 q r)}{8}, \qquad q = m^2 > 0,
+\end{equation}
+whose first dark zero occurs at $r = a := \pi/(2m^2)$, corresponding in the center frame to reference cycle duration $D_{\mathrm{ref}} := 2 m a = \pi/m$ and half-width $X_{\max} = D_{\mathrm{ref}}/2 = \pi/(2m)$ \cite{washburn2026mm}. (Those two physical identifications are imported from \cite{washburn2026ep,washburn2026mm} and are not re-derived here; independent measurements of invariant mass and standing-probe intensity versus calibrated flight parameter would test them directly.)
+
+A positive invariant mass alone does not localize light. Free light rays move apart at speed $c = 1$. As shown in \cite{washburn2026mm}, maintaining a localized pair over center-frame duration $t = T m$ leaves a growing virial deficit $T m^2$ unless an inward turning impulse is supplied, and exact darkness $R(q, r_n) = 0$ is satisfied equally well by the periodic orbit $r_n = a$ and by the unbounded escaping schedule $r_n = (2^n - 1)a = a, 3a, 7a, 15a, \dots$ ($n \ge 1$). In classical relativistic continuum mechanics, the necessity of negative internal stress to balance positive electromagnetic or radiative stress goes back to Poincar\'e \cite{poincare1906} and von Laue \cite{laue1911}, while a constant-tension $(1+1)$-dimensional strip connecting massless endpoints is the classical relativistic yo-yo string of Artru and Mennessier \cite{artru1974}.
+
+This paper settles two concrete questions in flat Minkowski spacetime without assuming an external wall, cavity, or hand-coded return trigger:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Kinematic and contact obstructions (Sections~\ref{sec:webs}--\ref{sec:contacts}).} What must \emph{any} completely accounted, locally four-momentum-conserving finite exchange web supply between simultaneous cuts inside radius $R$ over duration $t$? When is persistent light confinement excluded, and when is it permitted? What do the determinant-weighted contact law, mass-blind passive two-account histories, and perturbed two-arm optical probes force?
+  \item \textbf{Dynamical tension-strip realization and microscopic obstructions (Sections~\ref{sec:strip}--\ref{sec:micro}).} If one grants the strongest localized negative-stress candidate (an axial tension strip saturating the integrated stress budget $m D/2$), does conservation or an additive zero-junction reduced action determine the return scale across repeated pinches? And can closed row-unitary holdings, finite time-independent Hermitian generators with fixed real-analytic nonnegative readouts, or smooth finite-channel amplitudes produce the required piecewise-linear energy ramp $S(t) = 2 f \min(t, D - t)$?
+\end{enumerate}
+
+The outcome is a sharp, conditional obstruction within each stated class. Under simultaneous future-causal cuts inside radius $R$, aggregate nonnegative auxiliary moment ($A \ge 0$, including edgewise ordinary transport), as well as individually causal webs whose displacement bundles satisfy local momentum-velocity compatibility, forbid sustaining a positive lower bound on time-averaged light energy $L/t$ at fixed $(M, R)$ (where $L$ measures accumulated light energy-time for future-causal light edges), whereas separate future-causal cones alone \emph{do} permit a confined counterflow family saturating $L = C = M t/2$. Even when local axial tension and endpoint balances are granted, pinch conservation and an additive reduced action leave the scale free, and smooth/analytic finite microscopic readouts cannot trace the triangular ramp. No self-confined Exchange body is constructed here, and no universal impossibility theorem against all forms of local binding is claimed. Table~\ref{tab:scope} summarizes the principal premises, proved statements, sharpness witnesses, and open physical scope.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Summary of results, principal premises, sharpness witnesses, and open physical scope.}
+\label{tab:scope}
+\begin{tabular}{@{}p{2.7cm}p{4.0cm}p{3.6cm}p{3.5cm}@{}}
+\toprule
+Result & Principal premises & Proved statement & Sharp witness / open boundary \\
+\midrule
+Web virial bounds (Thms.~\ref{thm:ledger}--\ref{thm:sharp}) & Finite flat conserved web; simultaneous future-causal cuts in ball $R$; total cut energy $M$. & $L + C = Mt$, $|L + A| \le 2RM$; $L \le 2RM$ if $A \ge 0$ or individually causal compatible bundles; $2L \le Mt + 2RM$ if separate cones. & Crossing rays ($L = 2RM$); repeated counterflow diamonds ($L = C = Mt/2$ inside $R$); growing-$M$ sequence; continuum $p = -u$ gives $\kappa = 3$. \\
+Cross-cut contacts \& passive wall (Thms.~\ref{thm:cut}--\ref{thm:passive}) & Rank-2 holding $H \in \mathbb{C}^{V \times 2}$; occupied rows on both sides of $S \sqcup S^c$; center frame for displayed $P_\times$; mass-blind joint kernel $K(e,b\mid h)$. & $P_\times = (2E_1 E_2 + |\vp_1|^2 + |\vp_2|^2)/M^2 > 0$; passive decision rule cannot output $a(m) = \pi/(2m^2)$. & Balanced 4-row spectator attains $P_\times = 1/2$; unoccupied side gives $0$; correlated bit $b = d \oplus \mathbf{1}_{\{m^2>100\}}$ breaks symmetry-only law. \\
+Optical dark margin (Thm.~\ref{thm:margin}) & Nominally dark schedule ($R(q, r_n) = 0$) under two-arm diagnostic $I(q, r, b, h)$. & Uniform fractional timing and phase margin ($I < 1/8$) holds iff $(r_n)$ is bounded. & Escaping $a, 3a, 7a, \dots$ hits $I = 1/4$ at $\delta = 1/(2^n - 1)$; diagnostic supplies no restoring force. \\
+Axial strip rigidity \& yo-yo (Thms.~\ref{thm:rigid}--\ref{thm:yoyo}) & Separate conditional hypotheses: Thm.~\ref{thm:rigid} assumes connected tiling of area $D^2/2$, $e + p \ge 2|j|$, exact budgets $\pm mD/2$, flux matching; Thm.~\ref{thm:yoyo} separately assumes traction $f > 0$, center-cut balances, launch $E(0)=P(0)=m/2$, and $E = |P|$. & Thm.~\ref{thm:rigid}: unique $e = -p = f = m/D, j = 0$. Thm.~\ref{thm:yoyo}: $X(t) = \min(t, D-t)$ on $[0, D]$, $\int(S + 2Xf)\dd t = mD = Tm^2$. & Neither theorem derives traction from microphysics; dropping budgets or null bounds allows nonuniform cells; dropping $E = |P|$ allows slower $X(t)$. \\
+Pinch scale freedom \& floor (Thms.~\ref{thm:pinch}--\ref{thm:trains}) & Fixed-mass initialized yo-yo trains ($E_n(0)=P_n(0)=m/2$); additive zero-junction action $\mathcal{A}(m,D) = mD$. & Zero-width pinch leaves $f_{\mathrm{new}} > 0$ free; $\dd\mathcal{A}/\dd u = 0$; bounded radii iff $f_n \ge c > 0$. & Same first launch gives periodic $a$ and escaping $a, 3a, 7a, \dots$; reversible $(r,\lambda) \mapsto (r\lambda, \lambda)$ drifts; $\sum 1/f_n = \infty$ needed for infinite time. \\
+Microscopic ramp walls (Thms.~\ref{thm:holdings}--\ref{thm:onset}) & Closed row-unitary finite holdings; finite Hermitian $U(t) = e^{-itA}$ with fixed analytic readout $\Phi \ge 0$; smooth empty channels. & Closed holdings cannot fund external $S > 0$; $\Phi(U(t))$ cannot match an open affine ramp; $O(t^2)$ onset and no crease at $D/2$. & Enlarged internal redistribution, fixed non-smooth $\Phi$, infinite-mode step shifts, discrete-tick cyclic shifts, moving readouts, and curved geometry remain open. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conventions and notation.}
+We work in natural units ($c = \hbar = 1$, making $m X_{\max} = m^2 r$ dimensionless) with Minkowski signature $(+,-,-,-)$. For four-vectors $p = (p^0, \vp)$ and $x = (x^0, \vx)$ in $\mathbb{R}^4$, we write $\vp \cdot \vx = p_1 x_1 + p_2 x_2 + p_3 x_3$, $|\vx|^2 = \vx \cdot \vx$, and Minkowski pairing $p \cdot_{\mathrm{M}} x = p^0 x^0 - \vp \cdot \vx$. A vector $v = (v^0, \mathbf{v})$ lies in the closed future causal cone $\CalC$ if $v^0 \ge 0$ and $|\mathbf{v}|^2 \le (v^0)^2$. To keep physical lengths distinct from rescaled parameters, we write $R$ for the confining ball radius in Section~\ref{sec:webs}, $D$ for the center-frame physical duration of one full return cycle ($X_{\max} = D/2$ for the maximum physical tip radius), $T = D/m$ for the full-cycle affine flow parameter (so $m D = T m^2$), and $r = X_{\max}/m = D/(2m) = T/2$ for the half-cycle optical flight parameter appearing in \eqref{eq:native-response}. For the first dark return $a = \pi/(2m^2)$, we write the fixed reference scales as $f_{\mathrm{ref}} := m^2/\pi$ and $D_{\mathrm{ref}} := \pi/m$, reserving $D_n$ ($n \ge 1$) for the indexed duration of excursion $n$.
+
+\section{Finite conserved flat exchange webs}
+\label{sec:webs}
+
+We first isolate the exact momentum-transport balance satisfied by any finite four-momentum-conserving network of events and edges in a single flat inertial frame.
+
+\begin{definition}[Finite conserved flat web with simultaneous cuts]
+\label{def:web}
+A \emph{finite conserved flat web} $\mathcal{W} = (V, E, s, \tau, x, p, V_{\mathrm{in}}, V_{\mathrm{out}})$ consists of finite sets of events $V$ and directed edges $E$, endpoint maps $s, \tau : E \to V$, event coordinates $x_v = (x_v^0, \vx_v) \in \mathbb{R}^4$, edge four-flows $p_e = (p_e^0, \vp_e) \in \mathbb{R}^4$, and disjoint boundary subsets $V_{\mathrm{in}}, V_{\mathrm{out}} \subseteq V$. Writing the edge displacement $\Delta x_e := x_{\tau(e)} - x_{s(e)}$ and the signed net vertex flow
+\begin{equation}\label{eq:net-flow}
+  b_v := \sum_{\substack{e \in E \\ \tau(e) = v}} p_e - \sum_{\substack{e \in E \\ s(e) = v}} p_e,
+\end{equation}
+interior conservation requires $b_v = 0$ for all $v \notin V_{\mathrm{in}} \cup V_{\mathrm{out}}$. For $t \in \mathbb{R}$ and $R \ge 0$, $\mathcal{W}$ has \emph{simultaneous causal cuts at $(t, R)$} if:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item for every $v \in V_{\mathrm{in}}$, $x_v^0 = 0$, $-b_v \in \CalC$, and $|\vx_v|^2 \le R^2$;
+  \item for every $v \in V_{\mathrm{out}}$, $x_v^0 = t$, $b_v \in \CalC$, and $|\vx_v|^2 \le R^2$.
+\end{enumerate}
+The total four-flow crossing the web is $P_{\mathrm{tot}} := \sum_{v \in V_{\mathrm{out}}} b_v$, with total energy $M := P_{\mathrm{tot}}^0$.
+\end{definition}
+
+Summing \eqref{eq:net-flow} over all $v \in V$ cancels every edge identically ($\sum_{v \in V} b_v = 0$), so interior conservation and disjointness of $V_{\mathrm{in}}, V_{\mathrm{out}}$ give $\sum_{v \in V_{\mathrm{in}}} (-b_v) = P_{\mathrm{tot}}$. In particular, $M$ includes every carrier crossing the boundary cuts, including all recoil carriers. Note that Definition~\ref{def:web} restricts spatial positions only on the boundary cuts $V_{\mathrm{in}} \cup V_{\mathrm{out}}$; interior event positions are unconstrained by the cut hypothesis alone, so spatial localization of interior events is a separate property verified explicitly for our witnesses.
+
+\begin{definition}[Light edges, integrated energies, and transport classes]
+\label{def:transport}
+Let $U \subseteq E$ be a designated subset of \emph{light edges}: for every $e \in U$, $\Delta x_e$ is null ($(\Delta x_e^0)^2 = |\Delta\vx_e|^2$) and $p_e = c_e \Delta x_e$ for some $c_e \in \mathbb{R}$. Define the algebraic sums
+\begin{equation}\label{eq:LCA}
+  L := \sum_{e \in U} p_e^0 \Delta x_e^0, \qquad
+  C := \sum_{e \notin U} p_e^0 \Delta x_e^0, \qquad
+  A := \sum_{e \notin U} \vp_e \cdot \Delta\vx_e, \qquad
+  B := \sum_{v \in V_{\mathrm{in}} \cup V_{\mathrm{out}}} \vb_v \cdot \vx_v,
+\end{equation}
+and the accumulated negative auxiliary spatial moment $N := \sum_{e \notin U} (-\vp_e \cdot \Delta\vx_e)_+ \ge 0$ (which satisfies $N \ge -A$, with equality only when every auxiliary term has $\vp_e \cdot \Delta\vx_e \le 0$). We call $\mathcal{W}$ \emph{ordinary} (relative to $U$) if $\vp_e \cdot \Delta\vx_e \ge 0$ for all $e \notin U$, and \emph{individually causal} if $p_e \in \CalC$ and $\Delta x_e \in \CalC$ for every $e \in E$. Without individual causality, $c_e \in \mathbb{R}$ is unrestricted and $L, C$ are signed algebraic quantities; under individual causality, $L \ge 0$ and $C \ge 0$.
+\end{definition}
+
+\begin{lemma}[Discrete summation by parts and causal Cauchy--Schwarz]
+\label{lem:byparts}
+For any bilinear form $\beta : \mathbb{R}^4 \times \mathbb{R}^4 \to \mathbb{R}$ on a finite conserved flat web,
+\begin{equation}\label{eq:byparts}
+  \sum_{e \in E} \beta(p_e, \Delta x_e)
+  = \sum_{v \in V_{\mathrm{in}}} \beta(b_v, x_v) + \sum_{v \in V_{\mathrm{out}}} \beta(b_v, x_v).
+\end{equation}
+Moreover, if $p \in \CalC$, $R \ge 0$, and $|\vx|^2 \le R^2$, then $|\vp \cdot \vx| \le p^0 R$.
+\end{lemma}
+
+\begin{proof}
+Expanding $\beta(p_e, x_{\tau(e)} - x_{s(e)}) = \beta(p_e, x_{\tau(e)}) - \beta(p_e, x_{s(e)})$ and regrouping by vertex yields $\sum_{v \in V} \beta(b_v, x_v)$. Every interior vertex has $b_v = 0$, leaving the disjoint sum over $V_{\mathrm{in}}$ and $V_{\mathrm{out}}$. For the spatial bound, Lagrange's identity in $\mathbb{R}^3$ gives
+$|\vp|^2 |\vx|^2 - (\vp \cdot \vx)^2 = (p_1 x_2 - p_2 x_1)^2 + (p_1 x_3 - p_3 x_1)^2 + (p_2 x_3 - p_3 x_2)^2 \ge 0$,
+so $(\vp \cdot \vx)^2 \le |\vp|^2 |\vx|^2 \le (p^0)^2 R^2$. Taking square roots with $p^0 R \ge 0$ gives $|\vp \cdot \vx| \le p^0 R$.
+\end{proof}
+
+\begin{theorem}[Exact web ledger and momentum-transport obstructions]
+\label{thm:ledger}
+Let $\mathcal{W}$ be a finite conserved flat web with simultaneous causal cuts at $(t, R)$ and light subset $U \subseteq E$. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact partition identities and negative-moment floor:}
+  \begin{equation}\label{eq:ledger}
+    L + C = M t, \qquad L + A = B, \qquad |B| \le 2 R M, \qquad N \ge -A \ge L - 2 R M.
+  \end{equation}
+  \item \textbf{General stress-ratio bound:} For any real constant $\kappa$ satisfying $A \ge -\kappa C$,
+  \begin{equation}\label{eq:kappa-bound}
+    (1 + \kappa) L \le \kappa M t + 2 R M.
+  \end{equation}
+  When $1 + \kappa > 0$, $M t > 0$, and $C \ge 0$, this yields $L / (M t) \le \min\!\bigl(1, (\kappa + 2 R / t)/(1 + \kappa)\bigr)$.
+  \item \textbf{Ordinary transport ($\kappa = 0$):} If $A \ge 0$ (in particular, if $\mathcal{W}$ is ordinary), then
+  \begin{equation}\label{eq:ordinary-bound}
+    L \le 2 R M.
+  \end{equation}
+  Consequently, for fixed $(M, R)$ (or any family with $M(t) = o(t)$ at fixed $R$), no family of ordinary webs can sustain a positive lower bound on time-averaged light energy $L/t \ge E_0 > 0$ as $t \to \infty$; at fixed $(M, R)$, sustaining $L/t \ge E_0$ is incompatible with \eqref{eq:ordinary-bound} once $t > 2 R M / E_0$.
+  \item \textbf{Separate future-causal cones ($\kappa = 1$):} If $\mathcal{W}$ is individually causal, then $A \ge -C$, so
+  \begin{equation}\label{eq:cone-bound}
+    2 L \le M t + 2 R M, \qquad
+    C \ge \frac{M t}{2} - R M.
+  \end{equation}
+  For $M > 0$ and $t > 0$, the light energy-time fraction obeys $L / (M t) \le \frac{1}{2} + \frac{R}{t}$.
+  \item \textbf{Calibrated center-frame pair:} Under the individual-causality hypotheses of part~(4), if additionally $\mathbf{P}_{\mathrm{tot}} = \mathbf{0}$, $t = T M$, and $M^2 = \Delta(2W + \Delta)/4$ (\texttt{[Model input / derived bound]} from \cite{washburn2026mm}), then \eqref{eq:cone-bound} becomes
+  \begin{equation}\label{eq:calibrated-bound}
+    2 L \le T \frac{\Delta(2W + \Delta)}{4} + 2 R M.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For every $e \in U$, $p_e = c_e \Delta x_e$ and $|\Delta\vx_e|^2 = (\Delta x_e^0)^2$ give $\vp_e \cdot \Delta\vx_e = c_e |\Delta\vx_e|^2 = c_e (\Delta x_e^0)^2 = p_e^0 \Delta x_e^0$, so $\sum_{e \in U} \vp_e \cdot \Delta\vx_e = L$. Applying Lemma~\ref{lem:byparts} to $\beta_{\mathrm{clock}}(p, x) = p^0 x^0$ gives
+$L + C = \sum_{v \in V_{\mathrm{in}}} b_v^0 \cdot 0 + \sum_{v \in V_{\mathrm{out}}} b_v^0 \cdot t = M t$.
+Applying Lemma~\ref{lem:byparts} to $\beta_{\mathrm{sp}}(p, x) = \vp \cdot \vx$ gives $L + A = B$. For $|B|$, Lemma~\ref{lem:byparts} yields $|\vb_v \cdot \vx_v| = |(-\vb_v) \cdot \vx_v| \le (-b_v)^0 R$ on $V_{\mathrm{in}}$ and $|\vb_v \cdot \vx_v| \le b_v^0 R$ on $V_{\mathrm{out}}$. By the triangle inequality,
+\[
+  |B| \le \sum_{v \in V_{\mathrm{in}}} (-b_v)^0 R + \sum_{v \in V_{\mathrm{out}}} b_v^0 R = M R + M R = 2 R M.
+\]
+Moreover $N \ge -A = L - B \ge L - 2RM$, proving \eqref{eq:ledger}. Substituting $C = Mt - L$ and $A = B - L \le 2RM - L$ into $A \ge -\kappa C$ yields $2RM - L \ge -\kappa(Mt - L)$, which rearranges to \eqref{eq:kappa-bound}; dividing by $(1 + \kappa) M t > 0$ and combining with $L = Mt - C \le Mt$ gives the fraction ceiling. Setting $\kappa = 0$ yields \eqref{eq:ordinary-bound}. If $\mathcal{W}$ is individually causal, then for every $e \notin U$ Lemma~\ref{lem:byparts} with $R_e = \Delta x_e^0 \ge 0$ and $|\Delta\vx_e|^2 \le (\Delta x_e^0)^2$ gives $|\vp_e \cdot \Delta\vx_e| \le p_e^0 \Delta x_e^0$, so $\vp_e \cdot \Delta\vx_e \ge -p_e^0 \Delta x_e^0$; summing over $e \notin U$ gives $A \ge -C$ ($\kappa = 1$), yielding \eqref{eq:cone-bound}. Finally, under part~(4) with $\mathbf{P}_{\mathrm{tot}} = \mathbf{0}$, $M^2 = P_{\mathrm{tot}} \cdot_{\mathrm{M}} P_{\mathrm{tot}} = \Delta(2W + \Delta)/4$, so $M t = T M^2 = T \Delta(2W + \Delta)/4$, giving \eqref{eq:calibrated-bound}.
+\end{proof}
+
+\begin{remark}[Growth of $M(t)$ and continuum stress comparison]
+Two qualifications govern physical interpretation. First, if $M(t)$ grows linearly with $t$, a constant positive time-averaged light energy $L/t = 2a$ is compatible with $A = 0$: releasing $n$ opposite pairs of energy $a$ sequentially from $\pm R$ over intervals of length $2R$ while holding waiting edges at zero spatial displacement with nonzero stored spatial momentum gives $M = 2 n a$, $t = 2 R n$, $A = 0$, $L = 4 a R n = 2 R M$, and $L/t = 2a$ (while the light fraction $L/(Mt) = 1/n \to 0$; verified in exact rational arithmetic for $n = 1, 2, 4, 8$ in the companion suite). Note that stationary edges carrying nonzero spatial momentum are permitted by the algebraic class $A = 0$, though they do not represent ordinary free particles. By contrast, any sublinear energy growth $M(t) = o(t)$ at fixed $R$ still forces $L/t \le 2 R M(t)/t \to 0$. Second, the factor $1/2$ in \eqref{eq:cone-bound} stems from the discrete edge cone condition $|\vp_e \cdot \Delta\vx_e| \le p_e^0 \Delta x_e^0$ ($\kappa = 1$). In $3+1$ continuum fields, isotropic radiation of energy density $u$ and pressure $u/3$ (spatial stress trace $3(u/3) = u$) can be balanced algebraically by an auxiliary medium of energy density $u/3$ and isotropic tension $p_{\mathrm{aux}} = -u/3$ (spatial stress trace $-3(u/3) = -u$, corresponding to $\kappa = 3$ and $C/(L+C) = 1/4$). General continuum fields therefore require their own stress estimate before importing $\kappa = 1$. Likewise, when spectators or fields add energy, the enlarged total mass $M$ requires its own calibration in \eqref{eq:calibrated-bound}, and the separate-cone hypothesis of part~(4) cannot be dropped (replacing the auxiliary flows of Theorem~\ref{thm:sharp}(2) by $(\eta, -\sigma, 0, 0)$ with $0 < \eta < 1$ breaks the causal cone and yields $2L > Mt$).
+\end{remark}
+
+One might try to evade \eqref{eq:ordinary-bound} by letting multiple edges travel together along the same displacement with partially cancelling momenta. The next theorem proves that local momentum-velocity compatibility on displacement bundles closes that loophole completely.
+
+\begin{theorem}[Displacement-bundle transport closure]
+\label{thm:bundles}
+Let $\mathcal{W}$ be an individually causal finite conserved flat web with simultaneous causal cuts at $(t, R)$ and light subset $U \subseteq E$. Suppose $E$ is partitioned into bundles $\{S_i\}_{i \in I}$ such that every $e \in S_i$ shares a common displacement vector $\Delta x^{(i)}$ and every bundle obeys local momentum-velocity compatibility
+\begin{equation}\label{eq:bundle-compat}
+  \Bigl(\sum_{e \in S_i} p_e^0\Bigr) \Delta x^{(i)} = (\Delta x^{(i)})^0 \sum_{e \in S_i} p_e.
+\end{equation}
+Then the stronger ordinary bound $L \le 2 R M$ holds unconditionally.
+\end{theorem}
+
+\begin{proof}
+Write $E_i := \sum_{e \in S_i} p_e^0 \ge 0$, $\mathbf{P}_i := \sum_{e \in S_i} \vp_e$, and $d_i := \Delta x^{(i)} = (d_i^0, \mathbf{d}_i) \in \CalC$. Taking the spatial inner product of \eqref{eq:bundle-compat} with $\mathbf{d}_i$ yields $d_i^0 (\mathbf{P}_i \cdot \mathbf{d}_i) = E_i |\mathbf{d}_i|^2$. We claim that for every bundle $S_i$,
+\begin{equation}\label{eq:bundle-est}
+  \sum_{e \in S_i \cap U} p_e^0 d_i^0 \le \sum_{e \in S_i} \vp_e \cdot \mathbf{d}_i = \mathbf{P}_i \cdot \mathbf{d}_i.
+\end{equation}
+If $d_i^0 = 0$, future causality of $d_i$ forces $\mathbf{d}_i = \mathbf{0}$, so both sides of \eqref{eq:bundle-est} vanish. Suppose $d_i^0 > 0$. If $S_i \cap U = \emptyset$, the left side of \eqref{eq:bundle-est} is $0$ while $\mathbf{P}_i \cdot \mathbf{d}_i = E_i |\mathbf{d}_i|^2 / d_i^0 \ge 0$. If $S_i \cap U \ne \emptyset$, then $d_i$ is null, so $|\mathbf{d}_i|^2 = (d_i^0)^2$; hence $\mathbf{P}_i \cdot \mathbf{d}_i = E_i d_i^0 = \sum_{e \in S_i} p_e^0 d_i^0 \ge \sum_{e \in S_i \cap U} p_e^0 d_i^0$ because $p_e^0 d_i^0 \ge 0$ for all $e \in S_i$. Summing \eqref{eq:bundle-est} over $i \in I$ gives $L \le \sum_{e \in E} \vp_e \cdot \Delta\vx_e = B \le 2 R M$.
+\end{proof}
+
+\begin{theorem}[Sharpness witnesses and the confined counterflow family]
+\label{thm:sharp}
+Both \eqref{eq:ordinary-bound} and \eqref{eq:cone-bound} are sharp, and separate causality with conservation alone permits confined persistent light:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Crossing rays:} Two free light edges from $(0, -1, 0, 0) \to (2, 1, 0, 0)$ with flow $(1, 1, 0, 0)$ and from $(0, 1, 0, 0) \to (2, -1, 0, 0)$ with flow $(1, -1, 0, 0)$ satisfy $R = 1$, $t = 2$, $M = 2$, $C = A = 0$, and $L = B = 4 = 2 R M$.
+  \item \textbf{Eight-edge counterflow diamond and confined repetition:} Fix $s > 0$ and four vertices $v_0 = (0, 0, 0, 0)$, $v_1 = (s, s, 0, 0)$, $v_2 = (s, -s, 0, 0)$, $v_3 = (2s, 0, 0, 0)$ with $V_{\mathrm{in}} = \{v_0\}$, $V_{\mathrm{out}} = \{v_3\}$ ($R = 0$ on the cuts, $t = 2s$). Place two parallel edges along each of the four legs $(v_0, v_1)$, $(v_0, v_2)$, $(v_1, v_3)$, $(v_2, v_3)$: one light edge with flow $(1, \sigma, 0, 0)$ aligned with the leg sign $\sigma \in \{+1, -1\}$, and one auxiliary edge with opposite-momentum flow $(1, -\sigma, 0, 0)$. Every internal vertex conserves four-flow identically, every edge lies in $\CalC \times \CalC$, $M = 4$, $L = C = 4 s = M t/2$, $A = -4 s$, and $B = 0$, saturating \eqref{eq:cone-bound} at $R = 0$ while violating \eqref{eq:bundle-compat}. Moreover, taking $s = R > 0$ and concatenating $k$ copies end-to-end keeps every event and edge inside the spatial ball of radius $R$ for duration $t = 2 k R$ with fixed $M = 4$, $L = C = 4 k R$, $L/t = 2$, and $L/(Mt) = 1/2$ for arbitrarily large $k$.
+  \item \textbf{Finite-radius saturation for arbitrary $M > 0$ and $t > 2R > 0$ (and $R = 0$):} Fix $M > 0$, $R > 0$, and $t > 2R$, and set $\ell := t - 2R > 0$. Send two inward light edges of four-flow $(M/2, \pm M/2, 0, 0)$ from $(0, \mp R, 0, 0)$ to $(R, 0, 0, 0)$ and two outward light edges of four-flow $(M/2, \pm M/2, 0, 0)$ from $(t - R, 0, 0, 0)$ to $(t, \pm R, 0, 0)$. Bridging $(R, 0, 0, 0)$ to $(t - R, 0, 0, 0)$ by a stationary rest-energy edge of flow $(M, \mathbf{0})$ gives an ordinary, bundle-compatible web with all vertices inside radius $R$ attaining $L = 2 R M$. Instead, choosing any positive integer $k \ge \ell / (2R)$ and half-duration $s := \ell / (2k) \le R$, and bridging $[R, t - R]$ by $k$ concatenated counterflow diamonds rescaled by $M/4$, keeps every bridge vertex inside $[-s, s] \subseteq [-R, R]$ and every vertex of the complete construction (including the boundary cut vertices at $\pm R$) inside $[-R, R]$, yielding an individually causal web attaining $2 L = M t + 2 R M$. At $R = 0$ ($t > 0$), a stationary edge $(M, \mathbf{0})$ attains $L = 0 = 2RM$ and a single counterflow diamond of half-duration $s = t/2$ rescaled by $M/4$ attains $2L = Mt$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct verification of vertex sums and edge contractions. At $v_1$ of the counterflow diamond, incoming flows are $(1,1,0,0) + (1,-1,0,0) = (2,0,0,0)$ and outgoing flows are $(1,-1,0,0) + (1,1,0,0) = (2,0,0,0)$, giving $b_{v_1} = 0$ (and identically $b_{v_2} = 0$). Each of the four light edges contributes $1 \cdot s = s$ to $L$ and each auxiliary edge contributes $1 \cdot s = s$ to $C$ and $(-1) \cdot s = -s$ to $A$. Identifying $v_3$ of copy $j$ with $v_0$ of copy $j+1$ matches incoming and outgoing total flow $(4, 0, 0, 0)$ at every junction, giving $M = 4$, $t = 2 k s$, $L = C = 4 k s$, and $|\vx_v| \le s = R$ for every vertex. Removing the auxiliary edges or setting their momentum to zero leaves unbooked momentum residuals $(0, +2, 0, 0)$ at $v_1$ and $(0, -2, 0, 0)$ at $v_2$. For part~(3) with $R > 0$ and $t > 2R$, the two inward and two outward end rays conserve $(M, \mathbf{0})$ at $(R, 0, 0, 0)$ and $(t - R, 0, 0, 0)$ and contribute $4 \cdot (M/2) R = 2 R M$ to $L$ (and $B = 2 R M$). A stationary bridge $(M, \mathbf{0})$ contributes $0$ to $L$ and $A$, giving $L = 2 R M$. Replacing the stationary bridge by $k \ge \ell / (2R)$ scaled counterflow diamonds of half-duration $s = \ell/(2k) \le R$ and flow scale $M/4$ matches total flow $(M, \mathbf{0})$ at every junction, keeps every bridge vertex within $|\vx_v| \le s \le R$ (and all vertices, including the boundary vertices at $\pm R$, within $|\vx_v| \le R$), and adds $k \cdot (M/4)(4 s) = M \ell / 2 = M(t - 2R)/2$ to both $L$ and $C$ (and $-M \ell / 2$ to $A$), giving $L = 2RM + M(t-2R)/2 = Mt/2 + RM$, i.e.\ $2L = Mt + 2RM$. The $R = 0$ cases follow directly from part~(2) rescaled by $M/4$ with $s = t/2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+  % Panel A: Crossing rays
+  \begin{scope}[xshift=0cm]
+    \draw[hair,->] (-1.3,0) -- (1.4,0) node[right] {$x$};
+    \draw[hair,->] (0,-0.2) -- (0,2.5) node[above] {$t$};
+    \draw[hair,dashed] (-1,0) -- (-1,2.2) (1,0) -- (1,2.2);
+    \draw[epblue,line width=1.4pt,-{Latex[length=2.2mm]}] (-1,0) -- (1,2);
+    \draw[epblue,line width=1.4pt,-{Latex[length=2.2mm]}] (1,0) -- (-1,2);
+    \fill[epblue] (-1,0) circle (1.8pt) (1,0) circle (1.8pt) (1,2) circle (1.8pt) (-1,2) circle (1.8pt);
+    \node[below] at (-1,0) {$-R$};
+    \node[below] at (1,0) {$+R$};
+    \node[align=center,font=\footnotesize] at (0,-0.85) {(a) Crossing rays\\$L = 4 = 2RM$};
+  \end{scope}
+  % Panel B: Bare diamond (unbalanced)
+  \begin{scope}[xshift=4.2cm]
+    \draw[hair,->] (-1.3,0) -- (1.4,0) node[right] {$x$};
+    \draw[hair,->] (0,-0.2) -- (0,2.5) node[above] {$t$};
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (0,0) -- (1,1);
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (0,0) -- (-1,1);
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (1,1) -- (0,2);
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (-1,1) -- (0,2);
+    \draw[epmagenta,line width=1.5pt,-{Latex[length=2.2mm]}] (1,1) -- (1.65,1) node[right,font=\scriptsize] {$+2$};
+    \draw[epmagenta,line width=1.5pt,-{Latex[length=2.2mm]}] (-1,1) -- (-1.65,1) node[left,font=\scriptsize] {$-2$};
+    \fill[epmagenta] (1,1) circle (2.2pt) (-1,1) circle (2.2pt);
+    \node[align=center,font=\footnotesize] at (0,-0.85) {(b) Bare diamond\\unbooked impulses};
+  \end{scope}
+  % Panel C: Counterflow diamond (balanced, saturating)
+  \begin{scope}[xshift=8.5cm]
+    \draw[hair,->] (-1.3,0) -- (1.4,0) node[right] {$x$};
+    \draw[hair,->] (0,-0.2) -- (0,2.5) node[above] {$t$};
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (0,0) -- (1,1);
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (0,0) -- (-1,1);
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (1,1) -- (0,2);
+    \draw[epblue,line width=1.3pt,-{Latex[length=2.2mm]}] (-1,1) -- (0,2);
+    \draw[epgold,line width=1.1pt,densely dashed,-{Latex[length=2mm]}] (0.08,0) -- (1.08,1);
+    \draw[epgold,line width=1.1pt,densely dashed,-{Latex[length=2mm]}] (-0.08,0) -- (-1.08,1);
+    \draw[epgold,line width=1.1pt,densely dashed,-{Latex[length=2mm]}] (1.08,1) -- (0.08,2);
+    \draw[epgold,line width=1.1pt,densely dashed,-{Latex[length=2mm]}] (-1.08,1) -- (-0.08,2);
+    \fill[ink] (0,0) circle (1.8pt) (1,1) circle (1.8pt) (-1,1) circle (1.8pt) (0,2) circle (1.8pt);
+    \node[align=center,font=\footnotesize] at (0,-0.85) {(c) Counterflow diamond\\$L = C = Mt/2$, $A = -L$};
+  \end{scope}
+  % Panel D: kappa bound curve
+  \begin{scope}[xshift=11.4cm,yshift=0.1cm]
+    \draw[hair,->] (0,0) -- (3.3,0) node[right] {$\kappa$};
+    \draw[hair,->] (0,0) -- (0,2.3) node[above] {$\frac{L}{Mt}$};
+    \foreach \k in {0,1,2,3}{\draw[hair] (\k,0) -- (\k,-0.06) node[below,font=\scriptsize] {\k};}
+    \foreach \y/\lbl in {0.5/0.25,1.0/0.50,1.5/0.75,2.0/1.00}{\draw[hair] (0,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lbl};}
+    \draw[hair,dotted] (0,1.0) -- (3.1,1.0);
+    % plot:kappa_r0
+    \draw[epblue,line width=1.3pt] plot[smooth] coordinates {(0.00,0.000) (0.25,0.400) (0.50,0.667) (0.75,0.857) (1.00,1.000) (1.50,1.200) (2.00,1.333) (2.50,1.429) (3.00,1.500)};
+    % end:kappa_r0
+    % plot:kappa_r01
+    \draw[epmagenta,line width=1.2pt,densely dashed] plot[smooth] coordinates {(0.00,0.400) (0.25,0.720) (0.50,0.933) (0.75,1.086) (1.00,1.200) (1.50,1.360) (2.00,1.467) (2.50,1.543) (3.00,1.600)};
+    % end:kappa_r01
+    \node[epblue,font=\scriptsize,right] at (2.1,1.18) {$R/t=0$};
+    \node[epmagenta,font=\scriptsize,above] at (2.3,1.62) {$R/t=0.1$};
+    \node[align=center,font=\footnotesize] at (1.5,-0.95) {(d) Stress bound\\$(\kappa + 2R/t)/(1+\kappa)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Sharp flat-web witnesses and the stress-ratio ceiling (Theorems~\ref{thm:ledger}--\ref{thm:sharp}). (a)~Crossing rays attain $L = 2RM$. (b)~A bare diamond fails local conservation at both tips with residuals $\pm 2$. (c)~Adding opposite-momentum counterflow edges (dashed gold) restores local balance and saturates $L = C = Mt/2$ at $R = 0$, violating displacement-bundle compatibility. (d)~Upper bound on $L/(Mt)$ versus stress ratio $\kappa$ for $1 + \kappa > 0, C \ge 0$ (vertical scale $2\times$; $\kappa = 1$ gives $1/2$ at $R/t = 0$, while 3D isotropic continuum tension corresponds to $\kappa = 3$ and $3/4$).}
+\label{fig:webs}
+\end{figure}
+
+Table~\ref{tab:webs} records the exact rational evaluations of all seven flat-web witnesses (verified in exact rational arithmetic by the companion code).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact rational flat-web ledger evaluations (\texttt{[Calculated]}). Every balanced web satisfies $L + C = M t$, $L + A = B$, and $|B| \le 2 R M$.}
+\label{tab:webs}
+% table:webs
+\begin{tabular}{@{}lrrrrrrrrcc@{}}
+\toprule
+Witness web & $M$ & $t$ & $R$ & $L$ & $C$ & $A$ & $B$ & $2RM$ & Bal. & Ord. \\
+\midrule
+Crossing rays & $2$ & $2$ & $1$ & $4$ & $0$ & $0$ & $4$ & $4$ & yes & yes \\
+Bare diamond ($s=7/3$) & $2$ & $14/3$ & $0$ & $28/3$ & $0$ & $0$ & $0$ & $0$ & no & yes \\
+Zero-momentum relay ($s=7/3$) & $4$ & $14/3$ & $0$ & $28/3$ & $28/3$ & $0$ & $0$ & $0$ & no & yes \\
+Counterflow diamond ($s=1$) & $4$ & $2$ & $0$ & $4$ & $4$ & $-4$ & $0$ & $0$ & yes & no \\
+Counterflow diamond ($s=7/3$) & $4$ & $14/3$ & $0$ & $28/3$ & $28/3$ & $-28/3$ & $0$ & $0$ & yes & no \\
+Finite-radius ordinary cap & $2$ & $6$ & $1$ & $4$ & $8$ & $0$ & $4$ & $4$ & yes & yes \\
+Finite-radius cone cap & $4$ & $6$ & $1$ & $16$ & $8$ & $-8$ & $8$ & $8$ & yes & no \\
+\bottomrule
+\end{tabular}
+% end:webs
+\end{table}
+
+\section{Native contact separation, passive impossibility, and perturbed optical escape}
+\label{sec:contacts}
+
+We next analyze three structural questions arising directly from the pair-contact and optical-probe laws of \cite{washburn2026ep,washburn2026mm}: whether the next contact can be interpreted as a point collision at current sites, whether a passive controller observing mass-blind two-account histories can determine the first return scale $a(m) = \pi/(2m^2)$, and what separates confined from escaping dark schedules under perturbations.
+
+\subsection{Spatial separation forces cross-cut contacts}
+
+Let a finite multi-account holding be represented by a matrix $H \in \mathbb{C}^{V \times 2}$ whose rows $H_i = (H_{i0}, H_{i1}) \in \mathbb{C}^2$ index accounts $i \in V$. Its Gram matrix $G = H^\dagger H$ is $2 \times 2$ positive semidefinite Hermitian and decomposes in Pauli coordinates as $G = E I_2 + \vp \cdot \boldsymbol{\sigma}$, where $E = \frac{1}{2}\operatorname{tr}(G)$ is the holding energy, $\vp \in \mathbb{R}^3$ is the holding three-momentum, and $\det(G) = E^2 - |\vp|^2 \ge 0$ is the squared rest mass $M^2$. By the Cauchy--Binet identity,
+\begin{equation}\label{eq:cauchy-binet}
+  M^2 = \det(H^\dagger H) = \sum_{\{i,j\} \subset V} |\det(H_i, H_j)|^2,
+\end{equation}
+where $\det(H_i, H_j) := H_{i0} H_{j1} - H_{i1} H_{j0}$. When $M^2 > 0$, the next-contact law assigns unordered pair $\{i, j\}$ ($i \ne j$) probability $P(\{i, j\}) := |\det(H_i, H_j)|^2 / M^2$.
+
+\begin{theorem}[Cross-contact positivity and exact cut probability]
+\label{thm:cut}
+Let $H \in \mathbb{C}^{V \times 2}$ have positive squared rest mass $M^2 = \det(H^\dagger H) > 0$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Spatial separation forces cross contact:} Let $x : V \to \mathcal{X}$ assign sites to accounts. If there exist $u, v \in V$ with $H_u \ne 0$, $H_v \ne 0$, and $x(u) \ne x(v)$, then there exists a cross pair $\{i, j\}$ with $x(i) \ne x(j)$ and $P(\{i, j\}) > 0$.
+  \item \textbf{Convex multi-branch probability mixtures:} Under convex probability mixing (\texttt{[Assumed]}) over branches $a \in \mathcal{I}$ with nonzero amplitude vector $\psi$ and positive-mass holdings $H^{(a)}$ weighted by $|\psi_a|^2$, a single occupied branch ($\psi_a \ne 0$) containing spatially separated nonzero rows guarantees strictly positive cross-contact probability independent of local branch placement phases. (By contrast, occupying distinct sites only in disjoint branches gives zero cross probability.)
+  \item \textbf{Exact general-frame and center-frame cut probability:} Partition $V = S \sqcup S^c$ and write $G_1 = H_S^\dagger H_S$, $G_2 = H_{S^c}^\dagger H_{S^c}$ with energies $E_1, E_2$ and momenta $\vp_1, \vp_2$. Then the total cross-cut probability $P_\times := \sum_{i \in S} \sum_{j \in S^c} P(\{i, j\})$ equals
+  \begin{equation}\label{eq:cut-general}
+    P_\times = \frac{2 E_1 E_2 + |\vp_1|^2 + |\vp_2|^2 - |\vp_1 + \vp_2|^2}{M^2}.
+  \end{equation}
+  In the center frame ($\vp_1 + \vp_2 = \mathbf{0}$, so $M = E_1 + E_2$), this reduces to
+  \begin{equation}\label{eq:cut-price}
+    P_\times = \frac{2 E_1 E_2 + |\vp_1|^2 + |\vp_2|^2}{M^2} \ge \frac{2 E_1 E_2}{M^2},
+  \end{equation}
+  with equality in the lower bound if and only if $\vp_1 = \vp_2 = \mathbf{0}$. (When both sides have positive energy, $E_1 > 0$ and $E_2 > 0$, attaining equality requires both $H_S$ and $H_{S^c}$ to have rank $2$, since any rank-$1$ occupied group obeys $|\vp_i| = E_i > 0$; for instance, $H = I_2$ split into two singletons gives $P_\times = 1 > 2 E_1 E_2 / M^2 = 1/2$. By contrast, an empty side such as $H_3 = 0$ with $S = \{3\}$ has rank $0$, $E_1 = 0$, $\vp_1 = \vp_2 = \mathbf{0}$, and trivially attains equality $P_\times = 0 = 2 E_1 E_2 / M^2$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), suppose toward a contradiction that $\det(H_i, H_j) = 0$ whenever $x(i) \ne x(j)$. Since $H_u \ne 0$, every nonzero row $H_j$ with $x(j) \ne x(u)$ is a complex scalar multiple of $H_u$. In particular $H_v$ is a nonzero multiple of $H_u$. Then every nonzero row $H_k$ with $x(k) = x(u) \ne x(v)$ has $\det(H_k, H_v) = 0$, so $H_k$ is a multiple of $H_v$ and hence of $H_u$. Thus all rows of $H$ lie in $\mathbb{C} H_u$, forcing $\operatorname{rank}(H) \le 1$ and $\det(H^\dagger H) = 0$, a contradiction. For (2), each branch $a$ contributes nonnegative weight proportional to $|\psi_a|^2 P^{(a)}(\{i, j\})$ independent of branch placement phases; one occupied split branch therefore makes the sum strictly positive. For (3), Cauchy--Binet gives $\sum_{i \in S, j \in S^c} |\det(H_i, H_j)|^2 = \det(G) - \det(G_1) - \det(G_2)$. Substituting $\det(G) = (E_1 + E_2)^2 - |\vp_1 + \vp_2|^2$, $\det(G_1) = E_1^2 - |\vp_1|^2$, and $\det(G_2) = E_2^2 - |\vp_2|^2$ yields $2 E_1 E_2 + |\vp_1|^2 + |\vp_2|^2 - |\vp_1 + \vp_2|^2$. Dividing by $M^2 = \det(G)$ yields \eqref{eq:cut-general}, and setting $\vp_1 + \vp_2 = \mathbf{0}$ yields \eqref{eq:cut-price}.
+\end{proof}
+
+Theorem~\ref{thm:cut} rules out interpreting every selected contact as an instantaneous point collision at current sites: whenever positive-mass accounts occupy separated sites, cross-site contacts carry strictly positive probability (for example, in the center frame at $M = 2$, $P_\times = 1/2$ for balanced zero-momentum rank-2 spectator groups with $E_1 = E_2 = 1$ and $\vp_1 = \vp_2 = \mathbf{0}$, $P_\times = 0.68$ for $E_1 = E_2 = 1$ with opposite group momenta $|\vp_1| = |\vp_2| = 0.6$, and $P_\times = 0.375$ for zero-momentum groups with $E_1 = 0.5, E_2 = 1.5$). Turning a selected pair into a spacetime meeting requires an independent propagation rule, and any resulting flat-spacetime web remains subject to Theorems~\ref{thm:ledger}--\ref{thm:bundles}.
+
+\subsection{Passive-controller impossibility and retained distinction}
+
+We now state precisely the isolated two-account passive model imported from \cite{washburn2026mm} (\texttt{[Model input / derived bound]}). For a two-account holding $H = (H_0, H_1) \in \mathbb{C}^{2 \times 2}$ with positive squared rest mass $m^2 = |\det(H_0, H_1)|^2 > 0$, there is a single unordered pair $\{0, 1\}$ (unordered contact probability $1$), and each full swap transposes the two rows $(H_0, H_1) \mapsto (H_1, H_0)$, preserving $m^2 = |\det(H_1, H_0)|^2 > 0$. At step $k + 1$ following a finite event-bit history $h = ((e_1, b_1), \dots, (e_k, b_k))$, the pair emits a directed event $e_{k+1} \in \{0 \to 1, 1 \to 0\}$ and binary swap bit $b_{k+1} \in \{0, 1\}$ drawn from a fixed \emph{mass-blind joint conditional transition kernel} $K(e_{k+1}, b_{k+1} \mid h)$ (\texttt{[Model input / derived bound]}) that depends only on $h$ (and not on the holding $H$ whenever $\det(H) \ne 0$), with symmetric directional marginal $\sum_{b \in \{0, 1\}} K(e, b \mid h) = 1/2$. An external passive record starts from a fixed common initial matrix $B_0 \in \mathbb{C}^{2 \times K}$ (a \emph{writing table} storing two rows of $K$ complex amplitudes) and updates at each step by a fixed deterministic rule $B_{k+1} = \mathcal{U}(B_k, e_{k+1}, b_{k+1})$ driven solely by $(B_k, e_{k+1}, b_{k+1})$, without reading row norms or $|\det(H_0, H_1)|$. Write $\mathcal{P}_{B_0}(H_0, H_1)$ for the resulting table mapping every finite event-bit history $h = ((e_1, b_1), \dots, (e_k, b_k))$ to the pair $(\Pr_H(h), B_k(B_0, h))$.
+
+Notice why full joint mass blindness of $K(e, b \mid h)$ is essential and cannot be replaced by directional marginal symmetry alone: if one encodes the direction as a fair bit $d \in \{0, 1\}$ and defines the swap bit by $b = d \oplus \mathbf{1}_{\{m^2 > 100\}}$, then both marginals $d$ and $b$ are fair ($1/2, 1/2$) at $m_1^2 = 16$ and $m_2^2 = 256$ while every swap preserves $|\det(H)|^2$, yet a one-step passive observer reading $(d, b)$ immediately distinguishes the two mass classes via $b \oplus d$ (verified explicitly in the companion tests).
+
+\begin{theorem}[Passive-controller impossibility and retained readability]
+\label{thm:passive}
+Under the isolated two-account passive swap model with mass-blind joint conditional transition kernel $K(e, b \mid h)$ defined above and any fixed initial writing table $B_0$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Passive blindness:} For any two positive-mass pairs $H = (H_0, H_1)$ and $G = (G_0, G_1)$ with $\det(H) \ne 0$ and $\det(G) \ne 0$, $\mathcal{P}_{B_0}(H_0, H_1) = \mathcal{P}_{B_0}(G_0, G_1)$. Consequently, no decision rule (deterministic or randomized with a shared seed) taking only $\mathcal{P}_{B_0}(H_0, H_1)$ as input can output the mass-dependent first dark return scale $a(m) = \pi/(2m^2)$ even across two distinct masses such as $m_1^2 = 16$ ($a_1 = \pi/32$) and $m_2^2 = 256$ ($a_2 = \pi/512$).
+  \item \textbf{Retained distinction:} Under every finite history of full swaps on an incompatible pair ($x \ne y$), the two underlying calibrated account readings remain distinct (up to permutation of slots). The obstruction is therefore passive access under the mass-blind joint transition kernel, not erasure of the distinction.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove $\Pr_H(h) = \Pr_G(h)$ and independence of $B_k(B_0, h)$ from $H$ by induction on the history length $k$. At $k = 0$, the empty history has probability $1$ and table $B_0$ for both $H$ and $G$. Suppose the claim holds at length $k$. After any $k$ swaps, both $H^{(k)}$ and $G^{(k)}$ are row permutations of $H$ and $G$, so $|\det(H^{(k)})|^2 = |\det(H)|^2 > 0$ and $|\det(G^{(k)})|^2 = |\det(G)|^2 > 0$. By the mass-blind joint transition kernel premise, the conditional step probability satisfies $\Pr_H(e_{k+1}, b_{k+1} \mid h) = K(e_{k+1}, b_{k+1} \mid h) = \Pr_G(e_{k+1}, b_{k+1} \mid h)$, hence $\Pr_H(h, (e_{k+1}, b_{k+1})) = \Pr_G(h, (e_{k+1}, b_{k+1}))$, and the deterministic update $B_{k+1} = \mathcal{U}(B_k, e_{k+1}, b_{k+1})$ depends only on $(B_k, e_{k+1}, b_{k+1})$. Thus $\mathcal{P}_{B_0}(H_0, H_1) = \mathcal{P}_{B_0}(G_0, G_1)$. Any function $F(\mathcal{P}_{B_0}(H_0, H_1))$ therefore returns one common value $c_0$ for both $m_1^2 = 16$ and $m_2^2 = 256$; since $\pi/32 \ne \pi/512$, $c_0$ cannot equal both. (For a randomized controller coupled on a common seed, the output distribution is identical across all positive masses and can match $a(m)$ almost surely for at most one mass.) Part~(2) follows immediately because each full swap acts by transposition on the two-element slot set, preserving $x \ne y$ at every finite step.
+\end{proof}
+
+\subsection{Optical aliasing and uniform perturbation margin}
+
+We now examine the standing response \eqref{eq:native-response} under an explicit two-arm optical diagnostic (\texttt{[Assumed]} extension) introducing an arm amplitude ratio $b > 0$ and a relative phase shift $h \in \mathbb{R}$:
+\begin{equation}\label{eq:two-arm}
+  I(q, r, b, h) := \frac{1 + b^2 + 2 b \cos(2 q r + h)}{8(1 + b^2)}
+  = \frac{(1 - b)^2 + 4 b \cos^2\!\bigl(q r + h/2\bigr)}{8(1 + b^2)}.
+\end{equation}
+At $b = 1, h = 0$, $I(q, r, 1, 0) = R(q, r)$ identically. For $b > 0$ with $b \ne 1$, $(1 - b)^2 > 0$ strictly lifts every exact zero to at least the floor $(1 - b)^2 / (8(1 + b^2)) > 0$.
+
+A sequence $(r_n)_{n \ge 0}$ with $r_0 = 0$ and $r_n \ge 0$ is \emph{nominally dark} for $q > 0$ if $R(q, r_n) = 0$ for every $n \ge 1$ (equivalently $r_n = (2 k_n + 1) a$ for nonnegative integers $k_n$, where $a = \pi/(2q)$). At any dark point $r$ ($\cos(2qr) = -1, \sin(2qr) = 0$), an additive timing shift $u$ gives
+\begin{equation}\label{eq:dark-sig}
+  I(q, r + u, b, h) = \frac{1 + b^2 - 2 b \cos(2 q u + h)}{8(1 + b^2)},
+\end{equation}
+which is completely independent of $r$. Thus every common additive timing shift, arm imbalance, and phase offset preserves exact observational aliasing between the fixed orbit $r_n^{\mathrm{fix}} = a$ and the escaping schedule $r_n^{\mathrm{esc}} = (2^n - 1)a$. By contrast, fractional timing drift breaks the aliasing cleanly.
+
+\begin{definition}[Uniform dark perturbation margin]
+A nominally dark schedule $(r_n)_{n \ge 0}$ has \emph{uniform dark margin} for $q > 0$ if there exists $\varepsilon > 0$ such that for every turn $n \ge 1$, every positive arm ratio $b > 0$, every fractional timing error $|\delta| \le \varepsilon$, and every phase shift $|h| \le \varepsilon$,
+\begin{equation}\label{eq:margin-def}
+  I\bigl(q, r_n (1 + \delta), b, h\bigr) < \frac{1}{8}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Bounded dark schedules are exactly those with uniform margin]
+\label{thm:margin}
+Fix $q > 0$ and let $(r_n)_{n \ge 0}$ be any nominally dark schedule. Then $(r_n)$ has uniform dark margin if and only if $(r_n)$ is bounded ($\exists B \ge 0,\ \forall n,\ r_n \le B$). Specifically, whenever $(r_n)$ is unbounded, for every $\varepsilon > 0$ there exist a turn $n \ge 1$ and a fractional timing shift $\delta \in (0, \varepsilon)$ such that $I(q, r_n(1 + \delta), 1, 0) = 1/4$ (maximum brightness).
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) Suppose $0 \le r_n \le B$ for all $n$. Set $\varepsilon := \frac{\pi}{4(2 B q + 1)} > 0$. For any $n \ge 1$, $b > 0$, $|\delta| \le \varepsilon$, and $|h| \le \varepsilon$, setting $u = r_n \delta$ in \eqref{eq:dark-sig} gives
+\[
+  |2 q r_n \delta + h| \le 2 q B \varepsilon + \varepsilon = (2 B q + 1)\varepsilon = \frac{\pi}{4} < \frac{\pi}{2}.
+\]
+Hence $\cos(2 q r_n \delta + h) > 0$. Because $b > 0$, the numerator $1 + b^2 - 2 b \cos(2 q r_n \delta + h)$ is strictly less than $1 + b^2$, yielding $I(q, r_n(1 + \delta), b, h) < \frac{1}{8}$. (Note that uniform refers to the allowable perturbation radius $\varepsilon$, not to a uniform intensity gap away from $1/8$ as $b \to 0$ or $b \to \infty$.)
+
+($\Rightarrow$) Suppose $(r_n)$ is unbounded, and let $\varepsilon > 0$ be arbitrary. Because $r_0 = 0$, there exists $n \ge 1$ with $r_n > \frac{\pi}{2 \varepsilon q}$. Set $\delta := \frac{\pi}{2 q r_n}$. Then $0 < \delta < \varepsilon$, and $2 q r_n \delta = \pi$. Evaluating \eqref{eq:dark-sig} at $u = r_n \delta$, $b = 1$, and $h = 0$ yields
+\[
+  I\bigl(q, r_n(1 + \delta), 1, 0\bigr) = \frac{1 + 1 - 2\cos(\pi)}{16} = \frac{4}{16} = \frac{1}{4} \not< \frac{1}{8}.
+\]
+Thus no $\varepsilon > 0$ can satisfy \eqref{eq:margin-def}.
+\end{proof}
+
+Figure~\ref{fig:optical} and Table~\ref{tab:dark-trains} quantify this separation explicitly for the escaping dark schedule $r_n^{\mathrm{esc}} = (2^n - 1)a$. At turn $n = 8$ ($r_8 = 255 a$), a fractional timing shift of only $\delta = 1/255 \approx 0.003922$ drives the escaping orbit to maximum brightness $I_{\mathrm{esc}} = 0.2500$, while keeping the fixed orbit nearly dark at $I_{\mathrm{fix}} = 9.486 \times 10^{-6}$. Theorem~\ref{thm:margin} is an optical diagnostic on nominal schedules: it neither selects $a$ over another bounded dark schedule (such as $3a$) nor supplies a dynamical restoring force.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Left: Two-arm dark response I(q, r, 1, 0) showing aliasing at a, 3a, 7a
+  \begin{scope}[xshift=0cm]
+    \draw[hair,->] (0,0) -- (6.8,0) node[right] {$r / a$};
+    \draw[hair,->] (0,0) -- (0,2.6) node[above] {$I$};
+    \foreach \x in {0,1,2,3,4,5,6,7,8}{\draw[hair] (\x*0.8,0) -- (\x*0.8,-0.07) node[below,font=\scriptsize] {\x};}
+    \draw[hair] (0,1.0) -- (-0.07,1.0) node[left,font=\scriptsize] {$1/8$};
+    \draw[hair] (0,2.0) -- (-0.07,2.0) node[left,font=\scriptsize] {$1/4$};
+    \draw[hair,dotted] (0,1.0) -- (6.5,1.0);
+    % plot:optical
+    \draw[epblue,line width=1.25pt] plot[smooth] coordinates {(0.000,2.000) (0.100,1.924) (0.200,1.707) (0.300,1.383) (0.400,1.000) (0.500,0.617) (0.600,0.293) (0.700,0.076) (0.800,0.000) (0.900,0.076) (1.000,0.293) (1.100,0.617) (1.200,1.000) (1.300,1.383) (1.400,1.707) (1.500,1.924) (1.600,2.000) (1.700,1.924) (1.800,1.707) (1.900,1.383) (2.000,1.000) (2.100,0.617) (2.200,0.293) (2.300,0.076) (2.400,0.000) (2.500,0.076) (2.600,0.293) (2.700,0.617) (2.800,1.000) (2.900,1.383) (3.000,1.707) (3.100,1.924) (3.200,2.000) (3.300,1.924) (3.400,1.707) (3.500,1.383) (3.600,1.000) (3.700,0.617) (3.800,0.293) (3.900,0.076) (4.000,0.000) (4.100,0.076) (4.200,0.293) (4.300,0.617) (4.400,1.000) (4.500,1.383) (4.600,1.707) (4.700,1.924) (4.800,2.000) (4.900,1.924) (5.000,1.707) (5.100,1.383) (5.200,1.000) (5.300,0.617) (5.400,0.293) (5.500,0.076) (5.600,0.000) (5.700,0.076) (5.800,0.293) (5.900,0.617) (6.000,1.000) (6.100,1.383) (6.200,1.707) (6.300,1.924) (6.400,2.000)};
+    % end:optical
+    \foreach \k in {1,3,7}{
+      \fill[epmagenta] (\k*0.8,0) circle (2.6pt);
+      \node[epmagenta,above=4pt,font=\scriptsize] at (\k*0.8,0.12) {$\k a$};
+    }
+    \node[align=center,font=\footnotesize] at (3.2,-0.85) {(a) Native two-arm response $I(q, r, 1, 0)$\\exact dark zeros at $a, 3a, 7a, \dots$};
+  \end{scope}
+  % Right: Fractional spike test across turns n=1..8
+  \begin{scope}[xshift=8.4cm]
+    \draw[hair,->] (0,0) -- (6.0,0) node[right] {turn $n$};
+    \draw[hair,->] (0,0) -- (0,2.6) node[above] {$I(\delta_n)$};
+    \foreach \n in {1,2,3,4,5,6,7,8}{\draw[hair] (\n*0.7,0) -- (\n*0.7,-0.07) node[below,font=\scriptsize] {\n};}
+    \draw[hair] (0,1.0) -- (-0.07,1.0) node[left,font=\scriptsize] {$1/8$};
+    \draw[hair] (0,2.0) -- (-0.07,2.0) node[left,font=\scriptsize] {$1/4$};
+    \draw[hair,dotted] (0,1.0) -- (5.8,1.0);
+    % plot:spike_esc
+    \draw[epmagenta,line width=1.3pt] (0.7,2.000) -- (1.4,2.000) -- (2.1,2.000) -- (2.8,2.000) -- (3.5,2.000) -- (4.2,2.000) -- (4.9,2.000) -- (5.6,2.000);
+    % end:spike_esc
+    % plot:spike_fix
+    \draw[epblue,line width=1.3pt] (0.7,2.000) -- (1.4,0.500) -- (2.1,0.099) -- (2.8,0.022) -- (3.5,0.005) -- (4.2,0.001) -- (4.9,0.000) -- (5.6,0.000);
+    % end:spike_fix
+    \foreach \x/\y in {0.7/2.0,1.4/2.0,2.1/2.0,2.8/2.0,3.5/2.0,4.2/2.0,4.9/2.0,5.6/2.0}{\fill[epmagenta] (\x,\y) circle (2pt);}
+    \foreach \x/\y in {0.7/2.0,1.4/0.5,2.1/0.099,2.8/0.022,3.5/0.005,4.2/0.001,4.9/0.0,5.6/0.0}{\fill[epblue] (\x,\y) circle (2pt);}
+    \node[epmagenta,font=\scriptsize,above] at (3.6,2.05) {escaping $r_n = (2^n-1)a$: $I = 1/4$};
+    \node[epblue,font=\scriptsize,above] at (3.6,0.22) {confined $r_n = a$: $I \to 0$};
+    \node[align=center,font=\footnotesize] at (3.1,-0.85) {(b) Response at fractional drift $\delta_n = 1/(2^n - 1)$\\uniform margin holds iff bounded};
+  \end{scope}
+\end{tikzpicture}
+\caption{Optical aliasing and uniform perturbation margin (Theorem~\ref{thm:margin}). (a)~The periodic orbit $r_n = a$ and the escaping schedule $a, 3a, 7a, \dots$ are indistinguishable at exact dark points and under any common additive shift. (b)~At fractional timing shift $\delta_n = 1/(2^n - 1)$ (shrinking geometrically to $0$), the escaping orbit spikes to maximum brightness $I = 1/4$ on every turn while the bounded orbit collapses toward $I = 0$ (vertical scale $8\times$).}
+\label{fig:optical}
+\end{figure}
+
+\section{Axial tension-strip localization and free-boundary yo-yo dynamics}
+\label{sec:strip}
+
+Theorem~\ref{thm:ledger} shows that confining light in a flat conserved web requires negative spatial moment $N \ge -A \ge L - 2RM$, and saturating the separate-cone bound at $R = 0$ assigns equal integrated energy $mD/2$ to the rays and to the auxiliary carrier, with opposite integrated spatial stresses $+mD/2$ and $-mD/2$ (\texttt{[Model input / derived bound]} target). We now test a $(1+1)$-dimensional symmetric axial stress-energy tensor filling the causal diamond bounded by two opposite null rays of total center-frame mass $m > 0$ and duration $D > 0$.
+
+\subsection{Conditional null-energy saturation and tile rigidity}
+
+Consider the causal diamond $\mathcal{D}_D := \{(t, x) \in \mathbb{R}^2 : 0 \le t \le D,\ |x| \le \min(t, D - t)\}$, which has spacetime area $D^2 / 2$. Suppose the interior of $\mathcal{D}_D$ carries a symmetric $(1+1)$-dimensional stress-energy tensor (zero transverse stresses) relative to the exterior, resolved into finitely many constant-state cells $i \in \mathcal{I}$ of positive areas $w_i > 0$ summing to $D^2 / 2$. Write $(e_i, j_i, p_i)$ for the energy density $T^{00}$, energy flux $T^{01} = T^{10}$, and axial pressure $T^{11}$ in cell $i$. We say cells $i$ and $k$ satisfy \emph{source-free interface flux matching}, written $i \sim k$, if there exists a nonzero normal covector $(a, b) \ne (0, 0)$ such that
+\begin{equation}\label{eq:interface}
+  a e_i + b j_i = a e_k + b j_k \qquad\text{and}\qquad a j_i + b p_i = a j_k + b p_k.
+\end{equation}
+Notice that $(a, b)$ is unrestricted in signature; characteristic (null) interfaces $a = \pm b$ are explicitly included.
+
+\begin{theorem}[Conditional rigidity of a saturated axial strip]
+\label{thm:rigid}
+Fix $m > 0$ and $D > 0$. Suppose a finite tiling $\{w_i, e_i, j_i, p_i\}_{i \in \mathcal{I}}$ of positive areas $w_i > 0$ with $\sum_i w_i = D^2/2$ satisfies:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item axial null energy inequalities $e_i + p_i \ge 2|j_i|$ in every cell $i \in \mathcal{I}$;
+  \item exact integrated strip energy and pressure budgets $\sum_i w_i e_i = m D / 2$ and $\sum_i w_i p_i = -m D / 2$;
+  \item every pair of cells $i, k \in \mathcal{I}$ is connected by a finite chain of source-free interfaces \eqref{eq:interface}.
+\end{enumerate}
+Then every cell is uniquely forced to the uniform tension state
+\begin{equation}\label{eq:uniform-strip}
+  j_i = 0, \qquad p_i = -e_i, \qquad e_i = f := \frac{m}{D} \qquad (\forall i \in \mathcal{I}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Adding the two integrated budgets gives $\sum_{i \in \mathcal{I}} w_i (e_i + p_i) = mD/2 - mD/2 = 0$. By hypothesis~(1), $e_i + p_i \ge 2|j_i| \ge 0$, and $w_i > 0$ for every $i$. A sum of nonnegative terms vanishes only if every term vanishes; thus $e_i + p_i = 0$, hence $2|j_i| \le 0 \implies j_i = 0$ and $p_i = -e_i$ for all $i \in \mathcal{I}$. Substituting $j = 0$ and $p = -e$ into \eqref{eq:interface} yields $a e_i = a e_k$ and $-b e_i = -b e_k$. Since $a \ne 0$ or $b \ne 0$, we cancel the nonzero coefficient to conclude $e_i = e_k$ across every interface. Connectivity extends $e_i = e_k$ to all $i, k \in \mathcal{I}$. Finally, $e_i (D^2 / 2) = \sum_k w_k e_k = m D / 2$ yields $e_i = m / D$.
+\end{proof}
+
+\begin{remark}[Localization gap and necessity of exact budgets]
+Theorem~\ref{thm:rigid} establishes rigidity \emph{conditional on exact integrated saturation}; it does not derive the integrated budgets from local null inequalities. Without hypothesis~(2), a uniform state $e = 2m/D, j = 0, p = -m/D$ satisfies the axial null inequalities and source-free matching while failing $e = m/D$. Conversely, integrated budgets alone without pointwise null inequalities do not force \eqref{eq:uniform-strip}. Within the finite constant-state tiling class itself, splitting $\mathcal{D}_D$ along $x = 0$ into two equal-area cells of area $D^2/4$ with $j_1 = j_2 = 0$, $p_1 = p_2 = -f$, $e_1 = f + \eta$, and $e_2 = f - \eta$ ($0 < \eta < f$) satisfies both integrated budgets and source-free interface matching across the vertical normal $(a, b) = (0, 1)$, while breaking uniformity because the second cell violates $e_2 + p_2 \ge 0$ (verified in the companion test suite). In the smooth continuum setting, for any smooth scalar $\phi(t, x)$ compactly supported inside the open diamond $\mathcal{D}_D$, adding $(\delta T^{00}, \delta T^{01}, \delta T^{11}) = (\phi_{xx}, -\phi_{tx}, \phi_{tt})$ similarly preserves $\partial_\mu T^{\mu\nu} = 0$ and leaves the full-diamond spacetime integrals $\iint_{\mathcal{D}_D} T^{00}\,\dd t\,\dd x$ and $\iint_{\mathcal{D}_D} T^{11}\,\dd t\,\dd x$ unchanged.
+\end{remark}
+
+\subsection{Free-boundary yo-yo motion and exact half-and-half budget payment}
+
+Independently of the tiling rigidity theorem above (which starts from a prescribed diamond duration $D$ and does not derive endpoint equations), we now grant a uniform strip traction $f > 0$ ($T^{00} = f, T^{01} = 0, T^{11} = -f$) together with center-cut balances and null-tip evolution for two symmetric endpoints launched from $X = 0$ at $t = 0$ with initial energy and momentum $E(0) = P(0) = m/2$ (left tip obtained by spatial reflection $x \mapsto -x$). Across any fixed vertical interior cut $x \in (-X(t), X(t))$, the strip to the right of $x$ holds energy $f(X(t) - x)$ and zero momentum, while the flux entering the right half-space from the left is $(0, -f)$. This recovers the classical $(1+1)$-dimensional relativistic yo-yo string \cite{artru1974} directly from finite-cut conservation, giving a conditional dynamical description mutually consistent with Theorem~\ref{thm:rigid} once $D = m/f$.
+
+\begin{theorem}[Free-boundary yo-yo dynamics and $T m^2$ payment]
+\label{thm:yoyo}
+Fix $m > 0$ and a constant positive traction $f > 0$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Free-boundary determination on the first excursion:} Without prescribing any return duration in advance, if the right tip during the first excursion $t \in [0, m/f]$ satisfies center-cut energy balance $E(t) + f X(t) = m/2$, impulse balance $P(t) - m/2 = -f t$, and the null-tip condition $E(t) = |P(t)|$, then its trajectory and turnaround time are uniquely determined on $[0, D]$ (with $D := m/f$) as
+  \begin{equation}\label{eq:yoyo-sol}
+    X(t) = \min\!\left(t, \frac{m}{f} - t\right), \qquad
+    E(t) = \frac{m}{2} - f X(t) = \left|\frac{m}{2} - f t\right|, \qquad
+    P(t) = \frac{m}{2} - f t,
+  \end{equation}
+  with turnaround $t_{\mathrm{turn}} = m/(2f)$ ($P = 0 \iff t = m/(2f)$), maximum physical radius $X_{\max} = m/(2f)$, and return duration $D = m/f$ (with $X(t) \ge 0$ on $[0, D]$ and $X(0) = X(D) = 0$; beyond $t = D$, the algebraic formula $m/f - t$ turns negative, corresponding to crossing through the origin into the next excursion).
+  \item \textbf{Finite interior cut conservation and prescribed-diamond uniqueness:} Set $D := m/f$. On the causal diamond $X_D(t) := \min(t, D - t)$, the functions \eqref{eq:yoyo-sol} satisfy for every pair of times $0 \le a \le b \le D$ (including intervals crossing the fold $t = D/2$) and every fixed cut $x$ with $|x| \le \min(X_D(a), X_D(b))$:
+  \begin{equation}\label{eq:cut-law}
+    E(b) + f(X_D(b) - x) = E(a) + f(X_D(a) - x), \qquad P(b) - P(a) = -f(b - a).
+  \end{equation}
+  Conversely, for any prescribed diamond geometry $X_D(t) = \min(t, D - t)$ with $D > 0$, any pair $(E, P)$ satisfying \eqref{eq:cut-law} on $[0, D]$ with initial data $E(0) = P(0) = m/2$ and reversed return $P(D) = -E(D)$ forces $f D = m$, agrees identically with \eqref{eq:yoyo-sol} on $[0, D]$, and satisfies the null-tip relation $E(t) = |P(t)|$ automatically. (Without fixing $X_D(t)$ or imposing $E = |P|$, the cut equations \eqref{eq:cut-law} alone admit slower non-null trajectories such as $X(t) = \frac{1}{2}\min(t, D - t)$ with $E(t) = m/2 - f X(t)$ and $P(t) = m/2 - ft$.)
+  \item \textbf{Exact half-and-half payment of $T m^2$:} Writing $S(t) := 2 f X(t) = 2 f \min(t, D - t)$ for the total stored strip energy, total energy is conserved pointwise, $2 E(t) + S(t) = m$, and the cycle integrals satisfy (with $T = D/m$)
+  \begin{equation}\label{eq:payment}
+    \int_0^D 2 E(t)\,\dd t = \frac{m D}{2}, \qquad
+    \int_0^D S(t)\,\dd t = \frac{m D}{2}, \qquad
+    \int_0^D 2 X(t) f\,\dd t = \frac{m D}{2},
+  \end{equation}
+  so the strip's stored energy and inward force moment sum to
+  \begin{equation}\label{eq:total-payment}
+    \int_0^D \bigl(S(t) + 2 X(t) f\bigr)\,\dd t = m D = T m^2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), substituting $E = |m/2 - f t|$ into $E + f X = m/2$ gives $f X = m/2 - |m/2 - f t|$. If $t \le m/(2f)$, then $m/2 - ft \ge 0$, so $f X = f t \implies X = t$. If $t > m/(2f)$, then $m/2 - ft < 0$, so $f X = m - f t \implies X = m/f - t$. In both cases $X = \min(t, m/f - t)$, and $P = 0 \iff f t = m/2 \iff t = m/(2f)$. For (2), substituting \eqref{eq:yoyo-sol} into \eqref{eq:cut-law} yields $m/2 - f x$ on both sides of the energy identity and $-f(b - a)$ for momentum. Conversely, given $X_D(t) = \min(t, D - t)$, applying \eqref{eq:cut-law} from $a = 0$ to $b = t$ at $x = 0$ (where $|0| \le X_D(0) = 0$ and $|0| \le X_D(t)$) forces $E(t) = m/2 - f X_D(t)$ and $P(t) = m/2 - f t$; evaluating at $t = D$ with $X_D(D) = 0$ gives $E(D) = m/2$, so $P(D) = -E(D)$ reads $m/2 - f D = -m/2$, i.e.\ $f D = m$, from which $E(t) = |m/2 - f t| = |P(t)|$ follows. For (3), $2 E(t) + S(t) = m$, and the triangular function $S(t) = 2 f \min(t, D - t)$ has peak $f D = m$ on $[0, D]$, giving $\int_0^D S(t)\,\dd t = \frac{1}{2} D (f D) = f D^2 / 2 = m D / 2$. Since $2 X(t) f = S(t)$ pointwise, $\int_0^D 2 X(t) f\,\dd t = m D / 2$ and $\int_0^D 2 E(t)\,\dd t = m D - m D / 2 = m D / 2$. Adding stored strip energy and force moment gives $m D = (D/m) m^2 = T m^2$.
+\end{proof}
+
+Notice a critical accounting point in \eqref{eq:payment}: the strip's inward force moment alone pays only half ($mD/2$) of the virial budget $T m^2$; its stored energy pays the other half, draining the null tips completely at the fold ($E(D/2) = 0, S(D/2) = m$) before returning all energy at collapse. Keeping two full-energy rays of constant energy $m/2$ \emph{alongside} this strip would spend total energy $m$ twice.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Left: Causal diamond with uniform axial tension
+  \begin{scope}[xshift=0cm]
+    \fill[epfill] (0,0) -- (1.8,1.8) -- (0,3.6) -- (-1.8,1.8) -- cycle;
+    \draw[hair,->] (-2.2,0) -- (2.3,0) node[right] {$x$};
+    \draw[hair,->] (0,-0.2) -- (0,3.9) node[above] {$t$};
+    \draw[epblue,line width=1.4pt] (0,0) -- (1.8,1.8) -- (0,3.6) -- (-1.8,1.8) -- cycle;
+    \draw[epmagenta,line width=0.9pt,densely dashed] (0.95,0.95) -- (0.95,2.65);
+    \node[epmagenta,font=\scriptsize,above right] at (0.92,2.68) {cut $x$};
+    \node[epblue,font=\scriptsize,align=center] at (-0.18,1.8) {$e = f = m/D$\\$p = -f,\ j = 0$};
+    \node[right,font=\scriptsize] at (1.85,1.8) {$E = 0, P = 0$};
+    \node[left,font=\scriptsize] at (-0.1,3.6) {$D = m/f$};
+    \node[below,font=\scriptsize] at (1.8,0) {$X_{\max} = D/2$};
+    \draw[hair,dotted] (1.8,0) -- (1.8,1.8);
+    \node[align=center,font=\footnotesize] at (0,-0.8) {(a) Localized axial tension diamond\\area $D^2/2$, constant traction $f = m/D$};
+  \end{scope}
+  % Right: Energy profiles S(t), 2E(t), and illustrative finite Hermitian curve
+  \begin{scope}[xshift=5.6cm,yshift=0.3cm]
+    \draw[hair,->] (0,0) -- (6.6,0) node[right] {$t / D$};
+    \draw[hair,->] (0,0) -- (0,3.2) node[above] {energy $/ m$};
+    \foreach \x/\lbl in {0/0,1.5/0.25,3.0/0.5,4.5/0.75,6.0/1.0}{\draw[hair] (\x,0) -- (\x,-0.07) node[below,font=\scriptsize] {\lbl};}
+    \foreach \y/\lbl in {1.3/0.5,2.6/1.0}{\draw[hair] (0,\y) -- (-0.07,\y) node[left,font=\scriptsize] {\lbl};}
+    \draw[hair,dotted] (3.0,0) -- (3.0,2.6) (0,2.6) -- (6.0,2.6);
+    % Exact triangular strip energy S(t)/m
+    \draw[epmagenta,line width=1.5pt] (0,0) -- (3.0,2.6) -- (6.0,0);
+    % Exact total tip energy 2E(t)/m
+    \draw[epblue,line width=1.2pt,densely dashed] (0,2.6) -- (3.0,0) -- (6.0,2.6);
+    % Illustrative two-level Hermitian curve sin^2(pi t / D)
+    % plot:hermitian_curve
+    \draw[epgold,line width=1.35pt] plot[smooth] coordinates {(0.00,0.000) (0.30,0.064) (0.60,0.248) (0.90,0.536) (1.20,0.898) (1.50,1.300) (1.80,1.702) (2.10,2.064) (2.40,2.352) (2.70,2.536) (3.00,2.600) (3.30,2.536) (3.60,2.352) (3.90,2.064) (4.20,1.702) (4.50,1.300) (4.80,0.898) (5.10,0.536) (5.40,0.248) (5.70,0.064) (6.00,0.000)};
+    % end:hermitian_curve
+    \node[epmagenta,font=\scriptsize,anchor=west] at (3.25,2.78) {required $S(t)/m$};
+    \node[epgold,font=\scriptsize,anchor=west] at (4.55,1.05) {analytic $\sin^2(\pi t/D)$};
+    \node[epblue,font=\scriptsize,anchor=west] at (0.25,2.42) {tips $2E(t)/m$};
+    \node[align=center,font=\footnotesize] at (3.0,-1.1) {(b) Yo-yo energy exchange vs.\ illustrative analytic Hermitian curve\\quadratic onset at $t = 0$ and smooth dome at $t = D/2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Conditional axial tension-strip rigidity and free-boundary dynamics (Theorems~\ref{thm:rigid}--\ref{thm:yoyo}) and the microscopic ramp mismatch (Theorems~\ref{thm:noramp}--\ref{thm:onset}). (a)~Under the hypotheses of Theorem~\ref{thm:rigid}, exact saturation $\pm mD/2$ forces uniform tension $f = m/D$; separately, granting traction $f$ with endpoint balances and $E = |P|$ (Theorem~\ref{thm:yoyo}) drains the null tips to $E = 0$ at the fold. (b)~The required piecewise-linear strip energy $S(t) = 2f\min(t, D-t)$ (magenta) has constant slope $2f$ from $t = 0$ and a sharp crease at $t = D/2$, whereas an initially empty smooth two-level Hermitian evolution $m\sin^2(\pi t/D)$ (gold) starts quadratically at $t = 0$ and rounds off smoothly at $t = D/2$, attaining a continuous maximum deviation of $0.1053\,m$ at $t/D = \arcsin(2/\pi)/(2\pi) \approx 0.1098$.}
+\label{fig:yoyo}
+\end{figure}
+
+\section{Scale freedom at collapse, escaping dark trains, and the tension floor}
+\label{sec:scale}
+
+Theorem~\ref{thm:yoyo} shows that a prescribed positive tension $f$ reverses tip momentum continuously through zero without an external wall or impulsive kick (with a trajectory corner in $X(t)$ and vanishing tip energy $E(D/2) = 0$ at the fold; any physical interpretation of light persisting across zero energy requires additional microscopic structure). Does the turn determine the \emph{next} tension? We prove that under pinch conservation and an additive zero-junction reduced action, it does not.
+
+\begin{theorem}[Zero-width pinch decoupling and additive reduced-action timing zero mode]
+\label{thm:pinch}
+Fix $m > 0$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Pinch decoupling:} Let $(f, D)$ satisfy $D = m/f > 0$. At collapse ($t = D$), $S(D) = 0$, $E(D) = m/2$, and $P(D) = -m/2$. Gluing any subsequent excursion with arbitrary new positive tension $f_{\mathrm{new}} > 0$ and duration $D_{\mathrm{new}} = m/f_{\mathrm{new}}$ matches strip energy ($0 = 0$), tip energy ($m/2 = m/2$), and total four-momentum ($(m, \mathbf{0}) = (m, \mathbf{0})$) identically at the pinch, with opposite tip velocities exchanged. Conservation imposes zero constraint between $f$ and $f_{\mathrm{new}}$.
+  \item \textbf{Additive reduced-action timing zero mode:} For an additive reduced action without junction terms (\texttt{[Assumed]}) whose on-shell value on a balanced rest diamond of mass $m$ and duration $D > 0$ is $\mathcal{A}(m, D) = m D$, splitting a total duration $T_{\mathrm{tot}} > 0$ into two consecutive diamonds of durations $u$ and $T_{\mathrm{tot}} - u$ ($0 < u < T_{\mathrm{tot}}$) gives
+  \begin{equation}\label{eq:timing-zero-mode}
+    \mathcal{A}(m, u) + \mathcal{A}(m, T_{\mathrm{tot}} - u) = m T_{\mathrm{tot}}, \qquad
+    \frac{\dd}{\dd u}\Bigl[\mathcal{A}(m, u) + \mathcal{A}(m, T_{\mathrm{tot}} - u)\Bigr] = 0.
+  \end{equation}
+  This additive reduced action exerts zero restoring force on the meeting time $u$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct evaluation of \eqref{eq:yoyo-sol} at $t = D$ gives $X(D) = 0$, $S(D) = 0$, $E(D) = m/2$, and $P(D) = -m/2$; the new diamond at $t' = 0$ has $S_{\mathrm{new}}(0) = 0$, $E_{\mathrm{new}}(0) = m/2$, and $P_{\mathrm{new}}(0) = +m/2$, so the right-going outgoing ray carries the exact four-momentum of the left-coming incoming ray (and vice versa). For (2), $\mathcal{A}(m, u) + \mathcal{A}(m, T_{\mathrm{tot}} - u) = m u + m(T_{\mathrm{tot}} - u) = m T_{\mathrm{tot}}$ is constant on $(0, T_{\mathrm{tot}})$, so its derivative in $u$ vanishes identically.
+\end{proof}
+
+To analyze sequences of repeated returns with a fixed mass $m > 0$, we must explicitly enforce the fixed-mass launch condition on every excursion.
+
+\begin{definition}[Valid fixed-mass yo-yo train]
+\label{def:train}
+Fix $m > 0$. A pair of sequences $(r_n, f_n)_{n \ge 0}$ is a \emph{valid fixed-mass yo-yo train} of mass $m$ if $r_0 = 0$ and, for every $n \ge 0$, setting $D_{n+1} := 2 m r_{n+1}$ and $X_n(t) := \min(t, D_{n+1} - t)$, we have $D_{n+1} > 0$, $f_n > 0$, and functions $(E_n, P_n)$ on $[0, D_{n+1}]$ satisfying:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item the cut conservation law \eqref{eq:cut-law} on $X_n$ with traction $f_n$;
+  \item fixed-mass launch initialization $E_n(0) = P_n(0) = m/2$;
+  \item the null-tip condition $E_n(t) = |P_n(t)|$ on $[0, D_{n+1}]$ and reversed return $P_n(D_{n+1}) = -E_n(D_{n+1})$.
+\end{enumerate}
+Note that excursion $k \ge 1$ has duration $D_k = 2 m r_k$ and uses traction $f_{k-1}$. Without the initialization condition~(2), a cell of arbitrary duration $D_{n+1} = 2 m r_{n+1}$ with $E_n(t) = f_n(D_{n+1}/2 - X_n(t))$ and $P_n(t) = f_n(D_{n+1}/2 - t)$ satisfies (1) and (3) while violating the declared mass $m$ and $2 f_n r_{n+1} = 1$.
+\end{definition}
+
+\begin{theorem}[Train characterization, escaping dark alias, tension floor, and reversible drift]
+\label{thm:trains}
+Fix $m > 0$, $q = m^2$, $a = \pi/(2 m^2)$, $f_{\mathrm{ref}} = m^2/\pi$, and $D_{\mathrm{ref}} = \pi/m$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact algebraic criterion:} $(r_n, f_n)$ is a valid fixed-mass yo-yo train if and only if
+  \begin{equation}\label{eq:train-iff}
+    r_0 = 0, \qquad f_n > 0, \qquad 2 f_n r_{n+1} = 1 \qquad (\forall n \ge 0).
+  \end{equation}
+  In particular, selecting the first dark return $r_1 = a$ is equivalent to prescribing $f_0 = f_{\mathrm{ref}} = m^2/\pi$ (and $D_1 = D_{\mathrm{ref}} = \pi/m$).
+  \item \textbf{Simultaneous dark bounded and escaping trains:} Both the periodic sequence $r_n^{\mathrm{fix}} = a$ with $f_{n-1}^{\mathrm{fix}} = f_{\mathrm{ref}}$ ($n \ge 1$) and the escaping sequence $r_n^{\mathrm{esc}} = (2^n - 1)a$ with $f_{n-1}^{\mathrm{esc}} = f_{\mathrm{ref}} / (2^n - 1)$ ($n \ge 1$) are valid fixed-mass trains sharing the same mass $m$, the identical first excursion ($r_1 = a, f_0 = f_{\mathrm{ref}}, D_1 = D_{\mathrm{ref}}$), and exact darkness $R(q, r_n) = 0$ at every turn. The escaping train continues past every finite time ($\sum_{k=1}^n D_k^{\mathrm{esc}} = (2^{n+1} - 2 - n) D_{\mathrm{ref}} \to \infty$), yet is unbounded.
+  \item \textbf{Uniform tension-floor equivalence:} Let $\{(r^{(i)}, f^{(i)})\}_{i \in \mathcal{I}}$ be \emph{any} family of valid fixed-mass yo-yo trains. Then the return parameters admit a uniform upper bound ($\exists B \ge 0,\ \forall i, n,\ r^{(i)}_{n+1} \le B$) if and only if the chosen tensions admit a uniform strictly positive lower bound ($\exists c > 0,\ \forall i, n,\ f^{(i)}_n \ge c$).
+  \item \textbf{Reversibility does not stabilize:} The time-reversible update $F(r, \lambda) = (r \lambda, \lambda)$ with involution $I(r, \lambda) = (r, \lambda^{-1})$ ($I \circ F \circ I = F^{-1}$ for $\lambda > 0$) repeats $r_n = a$ identically at $\lambda = 1$, yet for every $\varepsilon > 0$ choosing $\lambda = 1 + \varepsilon/2$ yields a valid fixed-mass train matching the first excursion $r_1 = a$ whose return radii $r_n = a \lambda^{n-1}$ diverge to $+\infty$ over infinite total time.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), by Theorem~\ref{thm:yoyo}(2) and Definition~\ref{def:train}, a valid excursion on $D_{n+1} = 2 m r_{n+1} > 0$ with $f_n > 0$ and initialization $E_n(0) = P_n(0) = m/2$ exists if and only if $f_n (2 m r_{n+1}) = m$, which upon dividing by $m > 0$ is $2 f_n r_{n+1} = 1$. Setting $r_1 = \pi/(2m^2)$ gives $f_0 = 1/(2 r_1) = m^2/\pi$ and $D_1 = 2 m r_1 = \pi/m$. Part~(2) substitutes $r_n^{\mathrm{fix}} = a$ and $r_n^{\mathrm{esc}} = (2^n - 1)a$ with $f_{n-1} = 1/(2 r_n)$ into \eqref{eq:train-iff}; both satisfy $2 q r_n \equiv \pi \pmod{2\pi}$ so $R(q, r_n) = 0$, and $\sum_{k=1}^n (2^k - 1) = 2^{n+1} - 2 - n \to \infty$. For (3), if $r^{(i)}_{n+1} \le B$ for all $i, n$, set $c := \frac{1}{2(B + 1)} > 0$; then $2 f^{(i)}_n (B + 1) > 2 f^{(i)}_n r^{(i)}_{n+1} = 1$, so $f^{(i)}_n \ge c$. Conversely, if $f^{(i)}_n \ge c > 0$, then $r^{(i)}_{n+1} = \frac{1}{2 f^{(i)}_n} \le \frac{1}{2 c} =: B$. For (4), direct composition verifies $I(F(I(F(r, \lambda)))) = (r, \lambda)$ and $F(I(F(I(r, \lambda)))) = (r, \lambda)$; for $\lambda = 1 + \varepsilon/2 > 1$, $r_n = a \lambda^{n-1}$ satisfies $r_1 = a$, grows without bound, has diverging cumulative duration $\sum_{k=1}^n 2 m a \lambda^{k-1} \to \infty$, and forms a valid train with $f_{n-1} = 1/(2 a \lambda^{n-1})$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={font=\small}]
+  % Top row: Periodic confined train (r_n = a, f_{n-1} = f_ref)
+  \begin{scope}[yshift=3.1cm]
+    \node[anchor=west,font=\footnotesize\bfseries,epblue] at (-0.2,1.05) {Confined dark train: constant tension $f_{n-1} = f_{\mathrm{ref}} = m^2/\pi$ ($r_n = a, a, a, \dots$)};
+    \draw[hair,->] (0,0) -- (14.6,0) node[right] {$t / D_{\mathrm{ref}}$};
+    \foreach \k in {0,1,2,3,4,5,6,7,8,9,10,11}{
+      \fill[epfill] (\k*1.2,0) -- (\k*1.2+0.6,0.55) -- (\k*1.2+1.2,0) -- (\k*1.2+0.6,-0.55) -- cycle;
+      \draw[epblue,line width=1.1pt] (\k*1.2,0) -- (\k*1.2+0.6,0.55) -- (\k*1.2+1.2,0) -- (\k*1.2+0.6,-0.55) -- cycle;
+    }
+    \node[below,font=\scriptsize] at (1.2,-0.58) {$1$};
+    \node[below,font=\scriptsize] at (4.8,-0.58) {$4$};
+    \node[below,font=\scriptsize] at (13.2,-0.58) {$11$};
+  \end{scope}
+  % Bottom row: Escaping dark train (r_n = a, 3a, 7a) sharing identical first diamond
+  \begin{scope}[yshift=-0.8cm]
+    \node[anchor=west,font=\footnotesize\bfseries,epmagenta] at (-0.2,2.15) {Escaping dark train: decaying tension $f_{n-1} = f_{\mathrm{ref}} / (2^n - 1)$ ($r_n = a, 3a, 7a, \dots$)};
+    \draw[hair,->] (0,0) -- (14.6,0) node[right] {$t / D_{\mathrm{ref}}$};
+    % Diamond 1: [0, 1.2], duration 1 D_ref
+    \fill[epfill] (0,0) -- (0.6,0.55) -- (1.2,0) -- (0.6,-0.55) -- cycle;
+    \draw[epblue,line width=1.2pt] (0,0) -- (0.6,0.55) -- (1.2,0) -- (0.6,-0.55) -- cycle;
+    % Diamond 2: [1.2, 4.8], duration 3 D_ref
+    \fill[epwarn] (1.2,0) -- (3.0,1.15) -- (4.8,0) -- (3.0,-1.15) -- cycle;
+    \draw[epmagenta,line width=1.2pt] (1.2,0) -- (3.0,1.15) -- (4.8,0) -- (3.0,-1.15) -- cycle;
+    % Diamond 3: [4.8, 13.2], duration 7 D_ref
+    \fill[epwarn] (4.8,0) -- (9.0,1.85) -- (13.2,0) -- (9.0,-1.85) -- cycle;
+    \draw[epmagenta,line width=1.2pt] (4.8,0) -- (9.0,1.85) -- (13.2,0) -- (9.0,-1.85) -- cycle;
+    \fill[ink] (1.2,0) circle (2.2pt) (4.8,0) circle (2.2pt) (13.2,0) circle (2.2pt);
+    \node[font=\scriptsize] at (0.6,0) {$f_{\mathrm{ref}}$};
+    \node[font=\scriptsize] at (3.0,0) {$f_{\mathrm{ref}}/3$};
+    \node[font=\scriptsize] at (9.0,0) {$f_{\mathrm{ref}}/7$};
+    \node[below,font=\scriptsize] at (1.2,-0.65) {pinch $1$};
+    \node[below,font=\scriptsize] at (4.8,-1.25) {$4$};
+    \node[below,font=\scriptsize] at (13.2,-1.9) {$11$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Center-pinch scale freedom (Theorems~\ref{thm:pinch}--\ref{thm:trains}). Both trains launch identically at $t = 0$ with mass $m$ and first-dark tension $f_0 = f_{\mathrm{ref}} = m^2/\pi$ (duration $D_1 = D_{\mathrm{ref}} = \pi/m$). At the first zero-width pinch ($t = D_{\mathrm{ref}}$), conservation and an additive zero-junction reduced action permit either repeating $f_{\mathrm{ref}}$ forever (top) or stepping down through $f_{\mathrm{ref}}/3, f_{\mathrm{ref}}/7, \dots$ (bottom) while remaining dark at every turn. Horizontal durations follow the exact $1:3:7$ ratio; vertical spatial amplitudes are drawn schematically on a compressed scale for readability (in physical coordinates they also scale as $1:3:7$).}
+\label{fig:trains}
+\end{figure}
+
+Table~\ref{tab:dark-trains} juxtaposes the first eight turns ($n = 1, \dots, 8$) of the periodic and escaping dark trains, indexing the tension used during excursion $n$ explicitly as $f_{n-1}^{\mathrm{esc}}$ (satisfying $2 f_{n-1}^{\mathrm{esc}} r_n^{\mathrm{esc}} = 1$). The exact rational drift witness with $\lambda = 4097/4096$ demonstrates that a bias of $2.44 \times 10^{-4}$ multiplies the return radius by $(4097/4096)^{4096} \approx 2.7180 \in (2, 3)$ over $4096$ cycles while remaining exactly time-reversible ($\lambda \cdot \lambda^{-1} = 1$). Arbitrary rapidly shrinking excursions ($D_n \to 0$ with $\sum D_n < \infty$, such as $f_n = 2^n f_*$ with total elapsed time $2m/f_* < \infty$) satisfy a positive tension floor while accumulating in finite physical time; extending through all physical times additionally requires $\sum_{n=0}^\infty 1/f_n = \infty$ (for which an upper tension ceiling is sufficient but not necessary), and the escaping examples above explicitly continue past every finite time.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Periodic vs.\ escaping dark trains ($m = 1$, $f_{\mathrm{ref}} = m^2/\pi$, $D_{\mathrm{ref}} = \pi/m$, excursion $n$ tension $f_{n-1}^{\mathrm{esc}}$) and fractional-drift spike test at $\delta_n = 1/(2^n - 1)$ (\texttt{[Calculated]}).}
+\label{tab:dark-trains}
+% table:dark_trains
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Turn $n$ & $r_n^{\mathrm{esc}}/a$ & $f_{n-1}^{\mathrm{esc}}/f_{\mathrm{ref}}$ & $\sum D^{\mathrm{fix}}/D_{\mathrm{ref}}$ & $\sum D^{\mathrm{esc}}/D_{\mathrm{ref}}$ & $\delta_n$ & $I_{\mathrm{esc}}(\delta_n)$ & $I_{\mathrm{fix}}(\delta_n)$ \\
+\midrule
+$1$ & $1$ & $1.0000$ & $1$ & $1$ & $1.000000$ & $0.2500$ & $0.250000$ \\
+$2$ & $3$ & $0.3333$ & $2$ & $4$ & $0.333333$ & $0.2500$ & $0.062500$ \\
+$3$ & $7$ & $0.1429$ & $3$ & $11$ & $0.142857$ & $0.2500$ & $0.012379$ \\
+$4$ & $15$ & $0.0667$ & $4$ & $26$ & $0.066667$ & $0.2500$ & $0.002732$ \\
+$5$ & $31$ & $0.0323$ & $5$ & $57$ & $0.032258$ & $0.2500$ & $0.000641$ \\
+$6$ & $63$ & $0.0159$ & $6$ & $120$ & $0.015873$ & $0.2500$ & $0.000155$ \\
+$7$ & $127$ & $0.0079$ & $7$ & $247$ & $0.007874$ & $0.2500$ & $0.000038$ \\
+$8$ & $255$ & $0.0039$ & $8$ & $502$ & $0.003922$ & $0.2500$ & $0.000009$ \\
+\bottomrule
+\end{tabular}
+% end:dark_trains
+\end{table}
+
+\section{Microscopic obstructions against generating the triangular ramp}
+\label{sec:micro}
+
+Even for a single cycle $[0, D]$, Theorem~\ref{thm:yoyo} specifies an exacting microscopic target: a carrier initially empty at launch ($S(0) = 0$) must absorb energy linearly at constant positive rate $S(t) = 2 f t$ throughout $t \in [0, D/2]$, undergo a slope reversal from $+2f$ to $-2f$ at the fold $t = D/2$, and release all energy linearly back to zero at $t = D$. We now prove three independent obstructions showing that closed row-unitary holdings, finite time-independent Hermitian generators with fixed real-analytic nonnegative readouts, and finitely many differentiable initially empty channels cannot generate this profile.
+
+\begin{theorem}[Closed row-unitary holdings cannot fund an external strip]
+\label{thm:holdings}
+Let $H \in \mathbb{C}^{V \times 2}$ be a finite holding with energy $E(H) = \frac{1}{2}\operatorname{tr}(H^\dagger H)$. Every legal sequence of pairwise unitary contact updates on $H$, and every standing-branch transition $H^{(i)} \mapsto H^{(j)}$ mediated by a local two-row unitary matrix $U \in U(2)$, preserves $H^\dagger H$ and hence $E(H)$ identically. Consequently, for every $f > 0$, $D > 0$, and $t \in (0, D)$,
+\begin{equation}\label{eq:holding-wall}
+  E(H_{\mathrm{after}}) + S(t) = E(H_{\mathrm{before}}) + 2 f \min(t, D - t) > E(H_{\mathrm{before}}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A two-row unitary update embeds as a unitary matrix $\widetilde{U} \in U(|V|)$ acting on the left of $H$, so $(\widetilde{U} H)^\dagger (\widetilde{U} H) = H^\dagger H$, preserving $E(H) = \frac{1}{2}\operatorname{tr}(H^\dagger H)$. Because $0 < t < D$ implies $\min(t, D - t) > 0$, $S(t) = 2 f \min(t, D - t) > 0$, giving \eqref{eq:holding-wall}.
+\end{proof}
+
+Theorem~\ref{thm:holdings} forbids treating the outgoing holding as the complete tip sector while debiting it to pay for a separate external strip. Energy redistribution \emph{inside} an enlarged holding remains open, provided one identifies which subsystem transports the negative longitudinal stress.
+
+Next we test finite-dimensional unitary evolution generated by a time-independent Hermitian matrix $A \in \mathbb{C}^{N \times N}$, covering any finite-basis Hermitian Hamiltonian combining free propagation, momentum shifts, and Hermitian charge-exchange couplings.
+
+\begin{theorem}[No-ramp theorem for finite Hermitian unitary generators]
+\label{thm:noramp}
+Let $A \in \mathbb{C}^{N \times N}$ be any finite-dimensional Hermitian matrix ($A^\dagger = A$), with unitary evolution $U(t) := \exp(-i t A)$ for $t \in \mathbb{R}$. Let $\Phi : \mathbb{C}^{N \times N} \to \mathbb{R}$ be any fixed real-analytic function on $\mathbb{C}^{N \times N}$ that is nonnegative on every unitary matrix ($\Phi(U) \ge 0$ whenever $U^\dagger U = I_N$). Then for every $x \in \mathbb{R}$, $b \in \mathbb{R}$, and nonzero slope $k \ne 0$, the function $t \mapsto \Phi(U(t))$ cannot agree with $b + k t$ on any open neighborhood of $x$.
+\end{theorem}
+
+\begin{proof}
+The matrix exponential $t \mapsto \exp(-i t A) = \sum_{n=0}^\infty \frac{(-i t)^n}{n!} A^n$ is real-analytic on all of $\mathbb{R}$. Because $\Phi$ is real-analytic on $\mathbb{C}^{N \times N}$, the composition $g(t) := \Phi(U(t))$ is real-analytic on all of $\mathbb{R}$. Suppose $g(t) = b + k t$ on an open neighborhood of $x$. Both $g(t)$ and the affine function $b + k t$ are real-analytic on the connected open set $\mathbb{R}$, so by the identity theorem for real-analytic functions, $g(t) = b + k t$ holds for \emph{all} $t \in \mathbb{R}$. Because $k \ne 0$, evaluating at $t_* := (-1 - b)/k \in \mathbb{R}$ gives
+\[
+  \Phi\bigl(U(t_*)\bigr) = g(t_*) = b + k \frac{-1 - b}{k} = -1 < 0.
+\]
+Yet $A^\dagger = A$ and $t_* \in \mathbb{R}$ imply $U(t_*)^\dagger U(t_*) = \exp(i t_* A) \exp(-i t_* A) = I_N$, contradicting $\Phi(U) \ge 0$ on unitary matrices.
+\end{proof}
+
+\begin{corollary}[Quadratic channel readouts on finite Hermitian generators]
+\label{cor:charged}
+For any continuous real-linear functional $L : \mathbb{C}^{N \times N} \to \mathbb{C}$, the squared-amplitude readout $\Phi(U) := |L(U)|^2$ is real-analytic on $\mathbb{C}^{N \times N}$ and nonnegative everywhere. Hence no finite-dimensional Hermitian generator $A$ and fixed quadratic readout $|L(U(t))|^2$ can match $S(t) = 2 f \min(t, D - t)$ on the open outward leg $(0, D/2)$ for any $f > 0, D > 0$, regardless of initial amplitudes, relative phases, basis choice, or time origin.
+\end{corollary}
+
+\begin{proof}
+Writing $L(U) = L_1(U) + i L_2(U)$ with continuous real-linear $L_1, L_2 : \mathbb{C}^{N \times N} \to \mathbb{R}$, $\Phi(U) = L_1(U)^2 + L_2(U)^2$ is a real polynomial on $\mathbb{C}^{N \times N}$, hence real-analytic everywhere and nonnegative. On $(0, D/2)$, $S(t) = 0 + 2 f t$ is affine with slope $k = 2f > 0$, contradicting Theorem~\ref{thm:noramp} at $x = D/4$.
+\end{proof}
+
+Even without finite dimensionality or global analyticity, local differentiability at launch or at the turnaround already obstructs the required ramp.
+
+\begin{theorem}[Smooth onset obstruction and fold-crease obstruction]
+\label{thm:onset}
+Fix $f > 0$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Quadratic onset from empty occupation:} Let $\mathcal{H}$ be a real inner-product space (or complex Hilbert space viewed over $\mathbb{R}$) and let $\psi : [0, T] \to \mathcal{H}$ ($T > 0$) be right-differentiable at $t = 0$. Then $\|\psi(t)\|^2$ cannot equal $2 f t$ on $[0, T]$. The same holds for any finite weighted sum $\sum_{i \in I} w_i |\psi_i(t)|^2$ of initially empty differentiable occupation amplitudes $\psi_i(0) = 0$ (even inside an evolution with unbounded total occupation number). Conversely, the non-differentiable amplitude $\psi(t) = \sqrt{2 f t}$ satisfies $\|\psi(t)\|^2 = 2 f t$ identically.
+  \item \textbf{Fold-crease obstruction:} Let $D > 0$, $b \in \mathbb{R}$, and $g : [0, D] \to \mathbb{R}$ be differentiable at the midpoint $t = D/2$. Then $g(t)$ cannot equal $b + S(t) = b + 2 f \min(t, D - t)$ on $[0, D]$. In particular, no single smooth trajectory coordinate $x^\mu(t)$ can match $b + X(t)$ across the reversal without a non-smooth switch.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), if $\|\psi(t)\|^2 = 2 f t$ on $[0, T]$, setting $t = 0$ forces $\psi(0) = 0$. Right-differentiability at $t = 0$ gives $\psi(t) = t \psi'(0^+) + o(t)$, hence $\|\psi(t)\|^2 = t^2 \|\psi'(0^+)\|^2 + o(t^2) = O(t^2)$ with right derivative $2 \langle \psi(0), \psi'(0^+) \rangle = 0$, whereas the right derivative of $2 f t$ is $2 f > 0$, a contradiction. For a finite weighted sum with $\psi_i(0) = 0$, each term has right derivative $2 w_i \operatorname{Re}(\overline{\psi_i(0)}\psi_i'(0^+)) = 0$, so the finite sum is $O(t^2)$ with right derivative $0 \ne 2f$. For (2), if $g(t) = b + 2f\min(t, D-t)$ on $[0, D]$, then $g$ coincides with $b + 2 f t$ on $[0, D/2]$ (left derivative $+2f$) and with $b + 2f(D - t)$ on $[D/2, D]$ (right derivative $-2f$). Differentiability at $D/2$ forces $+2f = g'(D/2) = -2f$, contradicting $f > 0$. Setting $f = 1/2$ yields the trajectory-coordinate statement for $X(t) = \min(t, D - t)$.
+\end{proof}
+
+As a concrete numerical illustration of Theorem~\ref{thm:onset}(1), Table~\ref{tab:onset} evaluates an illustrative smooth two-state real rotation normalized to total energy $m$ ($E_{\mathrm{abs}}(t) = m\sin^2\theta(z)$ with dimensionless time $z := t / X_{\max} = 2 f t / m = 1/n^2$ and rational rotation $\sin\theta = 2z/(1+z^2)$, $\cos\theta = (1-z^2)/(1+z^2)$): the ratio of absorbed energy to the linear target $2 f t = m z$ equals $\sin^2\theta / z = 4 z / (1 + z^2)^2 \le 4 z \to 0$, whereas $\psi(t) = \sqrt{2ft}$ maintains ratio $1$. (This example illustrates quadratic scaling $O(z^2)$ without claiming any universal upper bound across unconstrained generator norms.) Similarly, Figure~\ref{fig:yoyo}(b) illustrates an initially empty two-level Hermitian evolution $m\sin^2(\pi t / D)$ matching the endpoints and midpoint of $S(t)$: its continuous maximum deviation over $x = t/D \in [0, 1]$ occurs at $x_* = \arcsin(2/\pi)/(2\pi) \approx 0.1098$ (and symmetric points), where $\max_{0 \le x \le 1} |2\min(x, 1-x) - \sin^2(\pi x)| = \frac{\arcsin(2/\pi)}{\pi} - \frac{1 - \sqrt{1 - 4/\pi^2}}{2} \approx 0.1052568$, rounding to $0.1053\,m$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Illustrative smooth two-state rotation onset ratio vs.\ linear target $2 f t = m z$ at $z = t/X_{\max} = 1/n^2$ (\texttt{[Calculated]}).}
+\label{tab:onset}
+% table:onset
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $z = t/X_{\max}$ & Smooth ratio $\sin^2\theta / z$ & Upper bound $4z$ & $\sqrt{2ft}$ ratio \\
+\midrule
+$4$ & $1/16$ & $0.248058$ & $0.250000$ & $1.000000$ \\
+$16$ & $1/256$ & $0.015625$ & $0.015625$ & $1.000000$ \\
+$64$ & $1/4096$ & $0.000977$ & $0.000977$ & $1.000000$ \\
+$256$ & $1/65536$ & $0.000061$ & $0.000061$ & $1.000000$ \\
+$4096$ & $1/16777216$ & $2.384 \times 10^{-7}$ & $2.384 \times 10^{-7}$ & $1.000000$ \\
+\bottomrule
+\end{tabular}
+% end:onset
+\end{table}
+
+\subsection{Examples of surviving mechanisms outside Theorems~\ref{thm:noramp} and \ref{thm:onset}}
+\label{sec:loopholes}
+
+The obstructions in Section~\ref{sec:micro} depend sharply on their stated regularity and finiteness hypotheses. Five illustrative classes (not claimed to be exhaustive) escape those hypotheses:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Fixed continuous non-analytic readouts on finite unitary evolutions:} Even for the one-dimensional unitary evolution $U(t) = e^{-2\pi i t / D}$, the fixed continuous nonnegative readout on all of $\mathbb{C}$ defined by $\Phi(z) := \frac{f D}{\pi}\arccos\bigl(\operatorname{clip}_{[-1,1]}(\operatorname{Re} z)\bigr)$ (where $\operatorname{clip}_{[-1,1]}(u) := \max(-1, \min(1, u))$) reproduces $\Phi(U(t)) = 2 f \min(t, D - t)$ identically on $[0, D]$ by breaking real analyticity and differentiability at $z = \pm 1$.
+  \item \textbf{Infinite-mode non-differentiable translation:} In an infinite-dimensional Hilbert space such as $L^2(\mathbb{R})$ or $L^2(S^1)$, unitary translation of a discontinuous half-interval step packet into the complementary half produces an exact triangular overlap $\min(t, D-t)$ because the shifted indicator state lacks strong differentiability in $L^2$.
+  \item \textbf{Discrete-time sampled shifts:} A finite cyclic shift on $N = 2K$ modes applied to a half-filled step state produces the exact triangular overlap $\min(k, N - k)$ at integer ticks $k = 0, 1, \dots, N$ (verified for $N = 8$ in the companion code: $0, 1, 2, 3, 4, 3, 2, 1, 0$), without holding on an open continuous interval.
+  \item \textbf{Moving or time-dependent readouts:} Allowing the observation region or operator $Q(t)$ to track the moving endpoints changes the readout with $t$ and escapes Theorem~\ref{thm:noramp}.
+  \item \textbf{Continuum nonlinear fields or dynamical spacetime curvature:} Leaving flat-frame finite-web kinematics or finite time-independent Hermitian generators alters the premises of both Sections~\ref{sec:webs} and \ref{sec:micro}.
+\end{enumerate}
+None of these examples by itself constructs an energy-conserving recoil mechanism or enforces a tension floor across repeated pinches; they identify where a future dynamical model can escape the present no-go hypotheses.
+
+\section{Discussion: what a self-confined exchange body still requires}
+\label{sec:discussion}
+
+Taken together, the theorems above separate what flat finite webs and localized axial strips prohibit from what remains open:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Negative relative stress beyond compatible bundles (or exiting the flat finite-web class):} To sustain a positive lower bound on $L/t$ at fixed $(M, R)$ inside a flat conserved web with simultaneous future-causal cuts, the dynamics must either transport net negative spatial moment $-A \ge L - 2RM$ outside aggregate nonnegative auxiliary moment ($A \ge 0$) and individually causal displacement-bundle-compatible transport (Theorems~\ref{thm:ledger}--\ref{thm:bundles}), or exit the flat finite-web class altogether (for example via flat continuum field theories or dynamical spacetime geometry).
+  \item \textbf{Escaping closed external-strip and smooth/analytic finite-generator ramp limits:} If localization takes the form of an axial tension strip with triangular energy profile $S(t) = 2f\min(t, D - t)$, closed row-unitary finite holdings cannot fund it as an external strip (Theorem~\ref{thm:holdings}; internal energy redistribution inside an enlarged holding remains logically open if supplied with axial negative stress), nor can it arise from a fixed globally real-analytic nonnegative readout on a finite time-independent Hermitian evolution or from finitely many smooth initially empty amplitudes (Theorems~\ref{thm:noramp}--\ref{thm:onset}); surviving examples include fixed non-analytic readouts, infinite-mode non-differentiable transport, discrete-tick switching, moving readouts, or alternative localization geometries.
+  \item \textbf{A positive tension floor across collapse:} Even when uniform local traction reverses tip momentum continuously through zero without a wall or impulsive kick (leaving a trajectory corner and vanishing tip energy at the fold), zero-width center pinches and an additive zero-junction reduced action leave the next tension free (Theorem~\ref{thm:pinch}). Uniformly bounding excursion radii across every perturbed fixed-mass train is mathematically equivalent to enforcing a uniform strictly positive tension floor $f_n \ge c > 0$ (Theorem~\ref{thm:trains}), while extending through arbitrarily long physical time additionally requires $\sum_n 1/f_n = \infty$. A physical law achieving this would need either a constitutive restriction on admissible tensions at each pinch (such as restricting $f_n \in [c, 2c]$ independently of previous cycles) or a mechanism breaking pinch decoupling (for example via non-vanishing junction terms or retained state); restoring a specific cycle duration such as $D_{\mathrm{ref}} = \pi/m$ (maximum physical tip radius $X_{\max,\mathrm{ref}} = \pi/(2m)$) would require an additional selection or restoring mechanism beyond a mere floor.
+  \item \textbf{Breaking passive mass blindness:} Whenever the isolated passive two-account transition law remains mass-blind as in Theorem~\ref{thm:passive} and all energy sits in the strip at the fold ($E(D/2) = 0$), identifying the mass-dependent scale and reading the confined distinction require operational access beyond that passive law.
+\end{enumerate}
+
+The obstructions established here are therefore sharp within their explicit hypotheses, while leaving the existence of self-confined bodies in continuum fields, non-analytic or infinite-mode architectures, or dynamically curved Exchange geometries open.
+
+\section{Reproducible computational verification and provenance}
+\label{sec:verify}
+
+The rational flat-web witnesses, cross-cut contact examples, optical perturbation values, rational yo-yo cells, reversible drift gain, smooth-onset table, continuous two-level Hermitian maximum, and surviving loophole checks reported in this paper are regenerated from scratch by the MIT-licensed Python standard-library companion package (\texttt{reproduce.py {-}{-}from-scratch <out-dir>}) and checked against marked sections of this manuscript by \texttt{check\_paper.py}. Specifically, \texttt{reproduce.py} verifies exact SHA-256 digests of the self-contained computational and manuscript files against \texttt{SHA256SUMS}, recomputes \texttt{model/results.json} and \texttt{model/fixtures.json} (requiring exact type-preserving equality for strings, integers, and booleans, and relative tolerance $10^{-9}$ with absolute tolerance $10^{-11}$ for floating-point entries), runs \texttt{check\_paper.py} on all three marked numerical tables (including every column header), the marked inline summary below (with yo-yo rational strings constructed directly from the recomputed cells), selected key formulas and reversed-inequality guards, and the six marked TikZ curve blocks (evaluating printed abscissae against the model to ordinate tolerance $0.002$ in plotted units with minimum point counts), and runs the unit and adversarial mutation test suites. All outputs carry explicit provenance sections separating direct computations (\texttt{[Calculated]}), imported identities and conventions (\texttt{[Model input / derived bound]}), and explicit premises (\texttt{[Assumed]}).
+
+% inline:summary_numbers
+Under the companion model (\texttt{[Calculated]}), the balanced four-row complex spectator cut attains $P_\times = 0.5000$, the momentum-split cut ($|\vp_1| = |\vp_2| = 0.6$) gives $P_\times = 0.6800$, and the asymmetric-energy cut ($E_1 = 0.5, E_2 = 1.5$) gives $P_\times = 0.3750$. At $q = m^2 = 16$ and $\varepsilon = 10^{-4}$, arm imbalance alone ($b = 1 + \varepsilon$, $u = h = 0$) lifts every dark zero identically to $6.249 \times 10^{-10}$, while the combined additive perturbation ($u = \varepsilon$, $b = 1 + \varepsilon$, $h = \varepsilon$) gives identical response $6.812 \times 10^{-7}$ at both $r = a$ and $r = 7a$. For the rational yo-yo test mass $m = 5/3$ across scaled physical half-widths $R_{\mathrm{phys}} \in \{1, 3, 7\}$, the exact tractions are $f \in \{5/6, 5/18, 5/42\}$ with budgets $T m^2 \in \{10/3, 10, 70/3\}$. Under reversible drift $\lambda = 4097/4096$, $4096$ cycles amplify the radius by $2.7180$. On the single-cycle ramp comparison, the illustrative two-level curve $m\sin^2(\pi t / D)$ deviates from $S(t)$ by a continuous maximum of $0.1053\,m$.
+% end:summary_numbers
+
+\paragraph{What the companion code does not check.}
+Running the companion suite verifies exact rational conservation on the constructed finite witnesses, numerical precision of the optical, yo-yo, and continuous-extremum formulas, consistency of the marked manuscript tables, headers, inline summary, guarded inequalities, and plotted curve coordinates within the stated tolerances, and rejection of targeted mutations. It does not check unmarked prose or figure captions, does not substitute for the analytic proofs in Sections~\ref{sec:webs}--\ref{sec:micro}, and does not prove or disprove confinement in continuum field theories or curved spacetime.
+
+\begin{thebibliography}{9}\small
+\bibitem{washburn2026ep}
+J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (2026). \doi{10.5281/zenodo.25574765}.
+
+\bibitem{washburn2026mm}
+J. Washburn, \emph{From Meaning to Matter}, preprint, version 1.0 (2026). \doi{10.5281/zenodo.25582092}.
+
+\bibitem{poincare1906}
+H. Poincar\'e, Sur la dynamique de l'\'electron, \emph{Rendiconti del Circolo Matematico di Palermo} \textbf{21}, 129--176 (1906).
+
+\bibitem{laue1911}
+M. von Laue, Zur Dynamik der Relativit\"atstheorie, \emph{Annalen der Physik} \textbf{340}(8), 524--542 (1911).
+
+\bibitem{artru1974}
+X. Artru and G. Mennessier, String model and multiproduction, \emph{Nuclear Physics B} \textbf{70}(1), 93--115 (1974).
+\end{thebibliography}
+
+\end{document}
