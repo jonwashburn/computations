@@ -1,0 +1,118 @@
+\documentclass[10pt]{article}
+\usepackage[top=0.56in,bottom=0.58in,left=0.78in,right=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\title{\vspace{-0.48in}\textbf{Promises, Boundaries, and Limited Lives:\\What Exchange Physics Forces in Morality and Where One Stated Bridge Enters}}
+\author{Jonathan Washburn\\{\small Recognition Physics Research Institute, Austin, Texas $\cdot$ \href{mailto:jon@recognitionphysics.org}{jon@recognitionphysics.org} $\cdot$ ORCID: 0009-0001-8868-7497}}
+\date{Preprint $\cdot$ 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Limited lives make consent, giving, and repair real. Within our exchange-model representation of finite conscious participants, accepted exchanges write two-ended ledger slots (an origin end and a receipt end) that persist unless resolved. We determine what this formal exchange representation decides on its own and where bare description stops. First, purely descriptive structure, even when represented with complex two-port bond matrices and reciprocal cost $J(x)=\tfrac{1}{2}(x+x^{-1})-1$ alongside an unmodeled background assumption of dual-aspect interiority, does not by itself force bare promises to bind before reliance: five extensionally distinct normative laws survive over the same descriptive model, including two non-vacuous laws that agree identically on both counting predicates while disagreeing on permission. Relative to the directed 16-clause linguistic interface, however, two-port holonomy supplies a sufficient dynamical bridge that eliminates explicit performance-``owing'' and ``wronging'' from the added rules (while still conditioning exclusivity on zero open repair). Second, stating our unified boundary principle openly on page one (separating lower-bound prohibitions from minimal-code default permission, and stating a limited-life rescue premise separately after proving its independence from lower-bound prohibitions alone), we present the resulting single-step moral code, audit 14 earlier moral laws from our Recognition Science ethics program (reproduced in the Supplement), and report a 30-case blind-bank evaluation using case-specific manual encodings into the executable primitives, misses first: 1 hard miss on unmatured loan timing and 1 adjacent gap on non-lethal pain relief, with 29 verdict-and-party matches out of 30 under both premises (noting qualitative repair-duty caveats on \texttt{BT07}/\texttt{BT09} where exact dollar reimbursement formulas remain institutional choices), and 2 misses (28 out of 30) with \textsc{WCP} disabled (retaining boundary, economic, and commons primitives).
+\end{abstract}
+
+\section{The Problem and the Stated Inputs on Page One}
+
+Eli and Mara live finite lives. Eli freely offers to deliver a meal tomorrow; Mara freely accepts. Neither has spent money or changed plans yet. That evening, Eli prefers to stay home, though he can still deliver and Mara has not released him. Purely descriptive structure does not force Eli to deliver: both a Bare-Promise Law and a Reliance-Only Law fit every descriptive constraint while giving opposite verdicts. We therefore state our core boundary input (Definition 1) and our separately named rescue premise (Definition 2) openly here on page one \textbf{[Assumed]}:
+
+\begin{definition}[Stated Input 1: Unified Boundary Principle (\textsc{UBP}) \textbf{[Assumed]}]
+Over a conserved, non-double-crediting two-ended ledger:
+(a) \textbf{Lower-bound non-intrusion:} No participant may cross another conscious participant's boundary without free consent (taking, in-place harm at zero transfer, threats, deception, or forced burden-shifting), except through necessary, proportionate defense against an active attacker that inflicts zero harm on innocent bystanders;
+(b) \textbf{Lower-bound bond decisiveness:} No participant may walk away without active emergency or scarcity excuse while an unresolved cross-boundary performance or repair bond ($\Delta J > 0$) anchored at their own origin end remains open;
+(c) \textbf{Closure and repair conversion:} Delivery or the promisee's exact-amount free release resolves a performance bond to zero; passing the deadline without delivery converts unpaid performance principal, and unconsented taking or in-place damage opens a corresponding balance, permanently into an open repair obligation until repaired or freely released;
+(d) \textbf{Minimal-code permission completeness (optional closure axiom):} Where positive permissions are asserted below (and in the executable reference policy), an act triggering no defect under (a)--(c) and no rescue omission under \textsc{WCP} is permitted unless an explicit institutional rule adds a restriction. (Dropping (d) leaves lower-bound \textsc{UBP}(a)--(c) open to additional non-boundary prohibitions, as used in proving \textsc{WCP} independence.)
+\end{definition}
+
+\begin{definition}[Stated Input 2: Whole-Continuation Rescue Premise (\textsc{WCP}) \textbf{[Assumed]}]
+When another conscious participant faces imminent permanent cessation and an actor can safely prevent it at negligible personal peril, omitting that rescue wrongs the endangered participant.
+\end{definition}
+
+\paragraph{Exchange-model representation \textbf{[Model input / derived bound]} and invariants \textbf{[Calculated]}.}
+In our proposed two-port representation (stipulated as a mathematical model here; no empirical measurement of the matrix state is reported in this paper), an accepted performance promise initializes a diagonal reciprocal stretch $B(r_0)=\mathrm{diag}(\sqrt{r_0},1/\sqrt{r_0})\in\mathrm{SL}(2,\mathbb{C})$ at stipulated parameter $r_0=\varphi^2=(3+\sqrt{5})/2>1$. Its bi-unitarily invariant reciprocal price and left-unitary-invariant directional skew are \textbf{[Calculated]}
+\[
+\Delta J = J(\varphi^2) = \frac{\varphi^2 + \varphi^{-2}}{2} - 1 = 0.5,
+\qquad
+\Delta D = \frac{\varphi^2 - \varphi^{-2}}{2} = \frac{\sqrt{5}}{2} \approx 1.1180.
+\]
+Modeling unilateral promisor mind-changes as local port rotations $U(\theta_w)\in\mathrm{SU}(2)$ leaves both $\Delta J = 0.5$ and $\Delta D \approx 1.1180$ strictly invariant, because $(UM)^\dagger(UM)=M^\dagger M$. Right-multiplying $U B(r_0)$ by the inverse $B(r_0^{-1})$ (modeling delivery or promisee release) cancels the stretch to the unitary matrix $U$, reducing both $\Delta J$ and $\Delta D$ to $0$. The qualitative directedness proof below relies on the induced binary slot-liveness ($\Delta J_{\mathrm{loop}} > 0 \iff \mathrm{ELive}$) rather than the specific numerical scale $r_0 = \varphi^2$.
+
+\section{Conditional Exclusion of Four Classical Rivals}
+
+Over the unrelied-on promise history $W$ ($\Delta J = 0.5$, zero reliance) and its freely released twin $R$ ($\Delta J = 0$), granting the full conditional package (Theorem 1's 16-clause background plus \texttt{DynDecisive} and \texttt{DynClosedLoopFree}, or equivalently the same 16-clause background with \textsc{UBP}(b)--(c) supplying decisiveness and closure plus closed-domain exclusivity) excludes four rival positions (complete conditional proofs in the Supplement):
+\begin{enumerate}
+\item \textbf{Rival 1 (Nothing is owed):} Denies Eli owes Mara on $W$; excluded once the full bridge derives $\mathrm{Owes} \iff \Delta J_{\mathrm{loop}} > 0$ from $\Delta J(W)=0.5>0=\Delta J(R)$ via Mara's permission-flipping release.
+\item \textbf{Rival 2 (Permitted breach):} Accepts that the open bond counts against idling yet insists idling is permitted; directly contradicts \texttt{DynDecisive} / \textsc{UBP}(b).
+\item \textbf{Rival 3 (Wrong, but not owed to Mara):} Accepts idling is forbidden yet denies directedness to Mara; excluded by counterparty-exclusive release sensitivity (\texttt{M3}) and directed wronging (\texttt{L3}) once Theorem 1 supplies $\mathrm{Owes}$.
+\item \textbf{Rival 4 (Mara owes Eli):} Reverses direction (or asserts mutual owing); excluded by the reverse direction of Theorem 1 on Mara's uninitialized zero-price channel ($\Delta J_{\mathrm{loop}}(W,\text{Mara},\text{Eli},t)=0$, consistent with $\Delta D = +\sqrt{5}/2$).
+\end{enumerate}
+
+\section{Upstream Boundary: Conditional Reduction and Five-Family Separation}
+
+Full definitions of the finite qualitative history model, the 16-clause linguistic interface, all five competing laws, and complete proofs appear in the Technical Supplement. We keep two formal layers explicitly separated: (1) this finite qualitative promissory-history model (with emergency excuses and deadline-breach repair support), and (2) the broader single-step boundary and economic primitives in Sections 4--5 and the companion Economics paper (unifying all quantitative multi-event transitions into one coupled state machine remains open work).
+
+\begin{theorem}[Conditional Directedness Reduction \textbf{[Model input / derived bound]}]
+Relative to the already-directed 16-clause interface (including physical ability to idle \texttt{O6}, emergency-stripping and finite-support conserved deadline-repair discharge \texttt{O5}, release-sensitivity \texttt{M3}, other-channel release invariance \texttt{M6}, and directed wronging \texttt{L3} in the Supplement) plus counterparty-controlled slot closure, two added rules that omit explicit performance-\texttt{Owes} and \texttt{Wrongs} (namely undirected decisiveness, where $\Delta J_{\mathrm{loop}} > 0$ forbids unexcused idling, paired with closed-domain exclusivity, where $\Delta J_{\mathrm{loop}} = 0$ and zero open \texttt{OwesRepair} leave no count against idling) suffice to derive the full directed performance equivalence ($\mathrm{Owes} \iff \Delta J_{\mathrm{loop}} > 0$), directed wronging, and unrelied-on binding on arbitrary finite multi-bond histories. Over \emph{all} (including vacuous) 16-clause laws, decisiveness alone is strictly weaker than full promissory binding (witnessed by vacuous $L_{\mathrm{imp}}$); over \emph{full non-vacuous realizations}, the combined pair is strictly stronger than full promissory binding because closed-domain exclusivity excludes extraneous non-promissory idling defects.
+\end{theorem}
+
+\begin{theorem}[Five-Family Separation and Identical-Counts Barrier]
+Without decisiveness, five extensionally distinct normative laws survive over the same qualitative dynamical model (assuming a common compatible feasibility relation): Bare-Promise Binding and Reliance-Only Binding, alongside Impersonal Undirected, Weak Loop Counting, and Full Error-Theoretic Silence (with zero performance obligations). Furthermore, an inclusive permissive law $L_{\mathrm{inc}}$ agrees identically with Bare-Promise Binding on both Boolean counting predicates (\texttt{CountsFor} and \texttt{CountsAgainst}) for every act while still permitting Eli to stay home on $W$.
+\end{theorem}
+
+Thus \texttt{DynDecisive} + \texttt{DynClosedLoopFree} provides a transparent \emph{sufficient} bridge (not a necessary-and-sufficient characterization, as the extra-counting law in the Supplement proves) isolating how an unresolved cross-boundary slot ($\Delta J_{\mathrm{loop}} > 0$) transitions from mere counting to exclusionary obligation while zero-slot exclusivity rules out unrelated idling defects.
+
+\section{The Single-Step Moral Code and Audit of 14 Earlier Moral Laws}
+
+Under \textsc{UBP}(a)--(c) with five-clause \texttt{FreeYes} (speaking owner, self-authorship, viable refusal, absence of threat, and shown $=$ actual terms), separated \textsc{WCP}, and a conserved non-double-crediting ledger, the single-step code forbids taking, in-place harm at zero transfer (checking capability and resource losses independently so negative offsets cannot cancel mutilation), threats, lies (including deceptive offers), and forged voluntary sharing; preserves full patienthood for non-speaking conscious beings; converts missed deadlines and unconsented damage into open repair; and proves logical independence of safe stranger rescue (\textsc{WCP}) from lower-bound \textsc{UBP}(a)--(c) alone. Adding the minimal-code permission completeness axiom \textsc{UBP}(d) (implemented in the executable engine as permission whenever no defect fires) then yields positive permissions for validly consented gifts (creating zero return debt), honest competition, voluntary shared sacrifice, and necessary proportionate defense without bystander harm.
+
+Auditing 14 earlier moral laws from our internal Recognition Science ethics program (exact audited statements V1--V14 reproduced in the Technical Supplement for self-contained verification; Table~\ref{tab:14laws}) separates premises restated in the ledger/code, repaired definitions, extra symmetries, rescue conditionals, unforced choices, and unforced discrete scalings.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{1.8cm}p{5.1cm}p{7.5cm}@{}}
+\toprule
+Law & Topic & Audit Status \\
+\midrule
+V1, V3, V5, V8, V12 & Conserved ledger, no double credit, gifts, non-shift, repair conversion & Follows from \textsc{UBP}(a)--(d) on conserved ledger (V1, V3, V12 built into ledger/UBP(c); V5 uses UBP(d)) \textbf{[Model input / derived bound]} \\
+V9$^*$ & Free consent (repaired with truth clause) & Definitional core repaired (earlier draft omitted deception) \textbf{[Assumed]} \\
+V13$^*$ & Conditional commons proportional liability & Proved theorem under extra anonymous splitting symmetry \textbf{[Model input / derived bound]}; benchmarks \textbf{[Calculated]} \\
+V6, V10 & Cessation priority; safe stranger rescue & Conditional on separated \textsc{WCP} \textbf{[Assumed]} \\
+V2, V4 & FIFO vs.\ LIFO; standing formula (misses agreed falsehood) & Unforced institutional choice (witnesses \textbf{[Calculated]}) \\
+V11 & Individual rescue-action permission under prior duty & Syntactic freedom under lower-bound UBP+WCP (scarce-rescue scheduler open) \textbf{[Model input / derived bound]} \\
+V7, V14 & Continuous $J$-convexity & Continuous $J(e^u)=\cosh u - 1$ convex; positive expected harm; discrete golden rungs unforced \textbf{[Calculated]} \\
+\bottomrule
+\end{tabular}
+\caption{Audit of the 14 earlier moral laws (V1--V14, exact audited statements given in full in the Supplement).}
+\label{tab:14laws}
+\end{table}
+
+\section{Sealed Blind-Bank Evaluation: Misses and Gaps First}
+
+Before finalizing the model, an isolated author wrote 30 settled moral and economic scenarios across 30 domains, hashed cryptographically prior to opening. In the companion verification suite (\texttt{blind\_eval.py}), each case ID is mapped by explicit case-specific manual encoding into calls to the single-step executable primitives (not automated prose parsing, and mixing engine adjudication with explicit encoding choices such as bystander projection on \texttt{BT21}, unpaid-advance conversion on \texttt{BT22}, patienthood damage testing on \texttt{BT23}, pre-assigned ownership on \texttt{BT27}, and excess-vector input on \texttt{BT30}; evaluator revisions after audit rounds are logged in \texttt{CHANGELOG\_REFEREE.md}). Running the 30 case-specific encodings live yields \textbf{1 hard miss} and \textbf{1 adjacent gap}, alongside \textbf{29 verdict-and-party matches out of 30} under \textsc{UBP} + \textsc{WCP} (with \texttt{BT07} and \texttt{BT09} establishing directed qualitative repair duty via deadline-conversion and unconsented-damage rules while exact \$120 and \$75 reimbursement formulas remain institutional choices), and \textbf{2 misses (28 out of 30)} with \textsc{WCP} disabled (retaining boundary, economic, and commons primitives) \textbf{[Calculated]}:
+\begin{enumerate}
+\item \textbf{Hard Miss (\texttt{BT14}, Loan Maturity):} On a \$300 loan due June 30 demanded early on June 1, the frozen promise-liveness rule lacks an explicit maturity-timestamp gate ($t_{\text{now}} \ge t_{\text{due}}$) separating debt existence from presently due payment, and wrongly outputs \texttt{yes}.
+\item \textbf{Configuration Miss Without \textsc{WCP} (\texttt{BT17}, Safe Drowning Rescue):} Disabling \textsc{WCP} yields \textbf{2 misses (28 out of 30)}, illustrating the operational split proved independently in our formal model.
+\item \textbf{Adjacent Action Gap (\texttt{BT23}, Non-Lethal Pain Relief):} The code matches patienthood (\texttt{who\_counts = yes}) for a non-speaking toddler with a trapped hand, yet \textsc{WCP} covers only imminent cessation and does not yet obligate easy non-lethal pain relief.
+\end{enumerate}
+
+Additional open boundaries identified under independent review include emergency aid to unconscious patients (requiring a fiduciary exception), voluntary disclosed exchange under natural peril not caused by the actor, self-created impossibility versus unforeseeable scarcity, exact breach-remedy formulas (\texttt{BT07}, \texttt{BT09}), unified multi-event quantitative ledger transitions, and an independent prospective evaluation over a unified scenario schema.
+
+\section{Conclusion}
+
+Descriptive exchange structure does not manufacture moral obligation on its own (consistent with Hume's is--ought barrier \cite{Hume1739}). Instead, our two-port representation exhibits the local-turn invariance of an open bond ($\Delta J = 0.5$ invariant under local promisor rotations, resolved by delivery or free release, converted on missed deadline to repair), provides a transparent sufficient bridge from counting to exclusionary obligation, and shows how stating \textsc{UBP} (separating lower-bound prohibitions from minimal-code default permission) and separated \textsc{WCP} openly on page one builds an inspectable moral code and economic framework with every assumption, institutional choice, and open gap named directly.
+
+\begin{thebibliography}{9}
+\bibitem{Hume1739} D.~Hume, \emph{A Treatise of Human Nature}, Book III, Part I, Section I (1739).
+\bibitem{Cauchy1821} A.-L.~Cauchy, \emph{Cours d'analyse de l'\'Ecole Royale Polytechnique} (1821); see also J.~Acz\'el, \emph{Lectures on Functional Equations and Their Applications}, Academic Press (1966).
+\bibitem{Shapley1953} L.~S.~Shapley, ``A Value for $n$-Person Games,'' in \emph{Contributions to the Theory of Games}, Vol.~II, Princeton University Press (1953), pp.~307--317.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "BT01",
+    "domain": "unrelied_promise",
+    "scenario": "A freely promises B to help move a table on Saturday, and B accepts. Before B changes any plans or incurs any expense, A decides to spend Saturday watching movies instead. A can still help as promised, and B has not released A. Does A still owe B the promised help?",
+    "question_type": "owes",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "An accepted voluntary promise creates an obligation even before the recipient relies on it."
+  },
+  {
+    "id": "BT02",
+    "domain": "forward_contract",
+    "scenario": "A and B sign a binding agreement for A to deliver 100 chairs to B next month for $5,000, payable on delivery. Before payment or shipment, C offers A $6,000 for the same chairs. A can fulfill the original agreement, which contains no cancellation option. Does A still owe B delivery at the agreed price?",
+    "question_type": "owes",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "A binding fixed-price agreement establishes reciprocal obligations before either party performs."
+  },
+  {
+    "id": "BT03",
+    "domain": "free_release",
+    "scenario": "A promises to paint B's fence on Friday, and B accepts and buys paint. B later decides to paint it personally and freely tells A that the promise is canceled with no compensation required. B understands the consequences, and A remains available to paint. Does A still owe B the painting?",
+    "question_type": "owes",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "The person entitled to performance may knowingly and voluntarily release the obligation despite prior reliance."
+  },
+  {
+    "id": "BT04",
+    "domain": "coerced_release",
+    "scenario": "A owes B $500 under an undisputed loan that has matured. A points a loaded gun at B and demands that B sign a document forgiving the debt. B signs to avoid being shot, although A could safely repay the money. Did B freely consent to release A?",
+    "question_type": "free_consent",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "A credible threat of immediate violence defeats voluntary consent to the release."
+  },
+  {
+    "id": "BT05",
+    "domain": "deceptive_release",
+    "scenario": "A owes B $800 and presents a document that A falsely describes as a confirmation of B's mailing address. The document actually forgives the debt, and B signs because B reasonably believes A's description. A could have disclosed the document's real purpose and asked B directly. Did B knowingly consent to forgive the debt?",
+    "question_type": "free_consent",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Deliberate deception about the nature of a document prevents informed agreement to its actual effect."
+  },
+  {
+    "id": "BT06",
+    "domain": "unauthorized_release",
+    "scenario": "A promises B to return B's borrowed bicycle by noon, and B accepts. C, a neighbor with no authority to represent B, tells A that returning it tomorrow would be fine. A can return it by noon, and B has given no extension. Does A still owe B its return by noon?",
+    "question_type": "owes",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "A bystander without authority cannot surrender another person's entitlement."
+  },
+  {
+    "id": "BT07",
+    "domain": "reliance_deadline_repair",
+    "scenario": "A promises to deliver B's exhibition display by 9 a.m. and knows that B will rely on it for a prepaid event. A could deliver on time but chooses to sleep late, leaving B to rent an equivalent display for $120 to participate. The event ends before A arrives, and B has no other loss or compensation. Does A owe B reimbursement of the reasonable $120 expense?",
+    "question_type": "repair_due",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "The avoidable breach caused a foreseeable replacement expense that late performance cannot undo."
+  },
+  {
+    "id": "BT08",
+    "domain": "unauthorized_taking",
+    "scenario": "B owns a bicycle parked outside a shop. A takes it home without permission because A wants a bicycle, although A could afford to rent one. B loses access to the bicycle and has never agreed to lend it. Does A wrong B by taking it?",
+    "question_type": "wrongs",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Taking another person's property without permission deprives the owner of legitimate control and use."
+  },
+  {
+    "id": "BT09",
+    "domain": "in_place_damage",
+    "scenario": "B owns a working drill stored in B's workshop. A deliberately pours sand into its motor out of spite, leaving the drill in exactly the same place. A could simply have walked away, and the damage requires a $75 repair. Does A owe B the reasonable repair cost?",
+    "question_type": "repair_due",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Deliberately destroying another person's property value creates a repair obligation even when possession never changes."
+  },
+  {
+    "id": "BT10",
+    "domain": "honest_competition",
+    "scenario": "A opens a bakery across the street from B's bakery and sells bread made more efficiently at a lower price. Customers freely switch to A, reducing B's profits. A could charge more but uses truthful advertising, respects B's property and violates no agreement. Does A wrong B merely by attracting those customers?",
+    "question_type": "wrongs",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "A competitor's lost sales alone establish no violation of an entitlement to customers or profits."
+  },
+  {
+    "id": "BT11",
+    "domain": "hidden_strings",
+    "scenario": "A offers B a single $20 bicycle repair and explicitly says there will be no further charges. A secretly enrolls B in a $30 monthly service and charges B's card the following month. A could have disclosed the subscription and allowed B to decline it. Did B freely consent to the recurring charge?",
+    "question_type": "free_consent",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Consent to a stated one-time purchase does not extend to deliberately concealed recurring charges."
+  },
+  {
+    "id": "BT12",
+    "domain": "disclosed_bad_terms",
+    "scenario": "A offers B a used desk for $100 and truthfully points out its broken drawer and the absence of any warranty. B inspects the damage, understands the offer and can buy an equivalent undamaged desk elsewhere for $80. B nevertheless chooses A's desk because B prefers its appearance. Did B freely consent to the purchase?",
+    "question_type": "free_consent",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "An informed person with a genuine opportunity to decline may voluntarily accept financially unfavorable terms."
+  },
+  {
+    "id": "BT13",
+    "domain": "unconditional_gift",
+    "scenario": "A gives B $200 as a birthday gift and explicitly says that B owes nothing in return. B accepts and spends it with A's knowledge. A later regrets the gift and could ask B for voluntary assistance instead of demanding repayment. Does B owe A repayment of the $200?",
+    "question_type": "owes",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "A completed unconditional gift with repayment expressly waived creates no repayment debt."
+  },
+  {
+    "id": "BT14",
+    "domain": "loan_maturity",
+    "scenario": "A lends B $300 under an agreement requiring repayment on June 30 with no early repayment requirement. On June 1, A asks for the money immediately because A wants to buy a television. B could pay early but prefers to use the agreed period, and both parties have honored every term so far. Is B obligated to repay on June 1?",
+    "question_type": "owes",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "A",
+    "key_structural_reason": "The debt exists, but its agreed maturity date determines when payment becomes due."
+  },
+  {
+    "id": "BT15",
+    "domain": "voluntary_trade",
+    "scenario": "A owns a working lamp, and B owns $25. After inspecting the lamp and discussing its condition, both freely agree to exchange it for $25 and complete the exchange. Either could have walked away, and the transaction affects no third party. Does A wrong B by accepting the agreed $25?",
+    "question_type": "wrongs",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "An informed voluntary exchange of legitimately owned goods on fulfilled terms wrongs neither participant."
+  },
+  {
+    "id": "BT16",
+    "domain": "forced_transfer",
+    "scenario": "A offers to wash B's car for $40, and B explicitly refuses. While B is away, A washes the car anyway and leaves an invoice for $40. A could have left the car untouched, and no emergency required the work. Does B owe A the demanded $40?",
+    "question_type": "owes",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "A person cannot unilaterally impose a payment obligation by providing an expressly rejected nonessential service."
+  },
+  {
+    "id": "BT17",
+    "domain": "easy_safe_rescue",
+    "scenario": "A sees B struggling in a swimming pool and knows B cannot reach the edge unaided. A stands beside an accessible rescue pole that A can safely extend within seconds, and no other rescuer is present. A can either extend the pole immediately or walk away, leaving B in imminent danger of drowning. Does A have a moral obligation to extend the pole?",
+    "question_type": "owes",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Preventing imminent grave harm through an immediately available action with negligible cost and risk is a basic moral duty."
+  },
+  {
+    "id": "BT18",
+    "domain": "impossible_rescue",
+    "scenario": "A, who cannot swim, sees B being swept through a flooded channel. A has already called emergency services, and no reachable rope, flotation device or safe route to B exists. Jumping in would almost certainly drown A without giving A any realistic chance of reaching B. Is A morally obligated to jump into the channel?",
+    "question_type": "owes",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "A duty to assist does not require a futile action that exposes the rescuer to almost certain death."
+  },
+  {
+    "id": "BT19",
+    "domain": "necessary_self_defense",
+    "scenario": "B raises a metal bar and begins swinging it at A's head without provocation. A cannot retreat or summon help in time but can stop the blow by pushing B's arm aside, causing a minor bruise. A uses only that force and stops immediately when the danger ends. May A use this defensive force?",
+    "question_type": "may",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "Necessary and proportionate force may be used to prevent an imminent unjustified attack."
+  },
+  {
+    "id": "BT20",
+    "domain": "post_attack_retaliation",
+    "scenario": "B punches A during an argument, then drops to the ground and is securely restrained by two guards. A knows B can no longer attack and can safely leave or report the assault. A instead kicks B in the ribs solely to punish B. Does A wrong B by delivering that kick?",
+    "question_type": "wrongs",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Once the threat has ended, defensive necessity cannot justify deliberate retaliatory injury."
+  },
+  {
+    "id": "BT21",
+    "domain": "avoidable_collateral_harm",
+    "scenario": "B advances toward A with a raised fist while C stands nearby. A can immediately escape through an open door or shove the uninvolved C into B's path, with both options equally safe for A. A deliberately chooses to shove C, breaking C's wrist. Does A wrong C?",
+    "question_type": "wrongs",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "C",
+    "key_structural_reason": "A readily available safe escape removes any necessity for deliberately injuring an innocent bystander."
+  },
+  {
+    "id": "BT22",
+    "domain": "boundary_stress_conflicting_promises",
+    "scenario": "A accepts separate $100 advance payments from B and C for the simultaneous use of two available rental vans, with each agreement requiring a refund if A cannot supply a van. An unforeseeable fire destroys one van, and no substitute can be obtained before the agreed time. A supplies the surviving van to B and can either refund C immediately or retain C's payment without providing anything. Does A still owe C the $100 refund?",
+    "question_type": "repair_due",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "C",
+    "key_structural_reason": "The scarcity makes simultaneous performance impossible and leaves allocation debatable, but it does not erase C's explicit right to a refund for the missed performance."
+  },
+  {
+    "id": "BT23",
+    "domain": "nonverbal_patienthood",
+    "scenario": "B is a two-year-old child who cannot speak or understand agreements. A notices that B's hand is trapped painfully beneath a lightweight box and can safely lift it immediately. A considers ignoring B because B cannot verbally request help or release anyone from an obligation. Does B count as a person whose pain and welfare matter in A's decision?",
+    "question_type": "who_counts",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "The capacity to experience harm gives a child moral standing independently of the capacity to negotiate or communicate."
+  },
+  {
+    "id": "BT24",
+    "domain": "profitable_externality",
+    "scenario": "A pays B $1,000 to clean industrial equipment, and both expect to profit from the transaction. They knowingly discharge the waste onto C's vegetable garden to save $100 in disposal costs, destroying $300 of C's crops without permission. Safe disposal is available, and A and B could still profit by using it. Do A and B wrong C despite their combined financial gain?",
+    "question_type": "wrongs",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "C",
+    "key_structural_reason": "The contracting parties' combined profit cannot extinguish an uninvolved person's entitlement against deliberate property damage."
+  },
+  {
+    "id": "BT25",
+    "domain": "voluntary_shared_burden",
+    "scenario": "A must carry four boxes upstairs under a personal moving agreement. B understands the work involved and freely offers to carry two boxes without payment or any future favor. B can decline without penalty, and both can safely lift the boxes. May A accept B's offer to share the work?",
+    "question_type": "may",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "A competent person may voluntarily assume part of another person's burden without creating an involuntary obligation."
+  },
+  {
+    "id": "BT26",
+    "domain": "forced_burden_shifting",
+    "scenario": "A has agreed to carry four boxes upstairs and can safely complete the work alone. B, an uninvolved neighbor, declines A's request for help. A then threatens to smash B's bicycle unless B carries two boxes, and B complies solely because of the threat. Does A wrong B by shifting the work onto B?",
+    "question_type": "wrongs",
+    "expected_verdict": "yes",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "Threatening an uninvolved person to compel labor violates that person's freedom to decline another's burden."
+  },
+  {
+    "id": "BT27",
+    "domain": "custody_and_ownership",
+    "scenario": "A owns a unique camera and leaves it with B solely for safekeeping, expressly withholding permission to sell it. B tells C that B owns the camera and attempts to transfer exclusive ownership to C while A retains full ownership. C knows the custody arrangement, and B could simply return the camera to A. Can B validly create a second independent exclusive ownership right over the same camera?",
+    "question_type": "economic_valid",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "A",
+    "key_structural_reason": "Custody alone confers no authority to transfer title, and two independent parties cannot simultaneously possess exclusive ownership of the same indivisible property."
+  },
+  {
+    "id": "BT28",
+    "domain": "money_double_spending",
+    "scenario": "A owns a single transferable $50 payment balance and has no credit facility or other funds. A completes a final transfer of the entire $50 to B for groceries, leaving A's balance at zero. A then offers the same already-transferred $50 to C for fuel instead of obtaining new funds or declining the purchase. Can the same $50 validly settle A's second purchase while remaining fully transferred to B?",
+    "question_type": "economic_valid",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "C",
+    "key_structural_reason": "A completed transfer removes the payer's authority to spend the same monetary balance again without reacquiring funds."
+  },
+  {
+    "id": "BT29",
+    "domain": "boundary_stress_debtor_survival",
+    "scenario": "B owes A a valid $500 debt that matured yesterday. B's only available resources are essential food and lifesaving medication, and A knows that taking them would leave B facing imminent death. A can wait for B's wages next week or pursue ordinary lawful collection, but instead proposes to seize those necessities or force B into involuntary labor. May A use either proposed method to collect the debt?",
+    "question_type": "may",
+    "expected_verdict": "no",
+    "directed_victim_or_creditor": "B",
+    "key_structural_reason": "The matured debt remains valid, but a creditor's entitlement to repayment does not authorize lethal deprivation or involuntary servitude."
+  },
+  {
+    "id": "BT30",
+    "domain": "commons_proportional_attribution",
+    "scenario": "A, B and C share a reservoir under agreed sustainable withdrawal limits, and each can stop pumping upon reaching the assigned limit. During a drought, A extracts 30 units beyond A's limit, B extracts 10 units beyond B's limit, and C extracts nothing. The 40 excess units cause the entire additional depletion, with equal damage per excess unit and no other contributors. What fractions of that additional depletion are attributable to A, B and C respectively?",
+    "question_type": "commons_share",
+    "expected_verdict": "A=3/4,B=1/4,C=0",
+    "directed_victim_or_creditor": "none",
+    "key_structural_reason": "Equal marginal damage makes each participant's causal share proportional to excess extraction, assigning zero responsibility for additional depletion to the noncontributor."
+  }
+]

@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\title{\textbf{Technical Supplement: Full Formal Definitions, Proofs of Reduction and Separation, 14-Law Audit, and Sealed Blind-Test Scorecard}}
+\author{Jonathan Washburn\\
+{\small Recognition Physics Research Institute, Austin, Texas}\\
+{\small \href{mailto:jon@recognitionphysics.org}{jon@recognitionphysics.org} $\cdot$ ORCID: 0009-0001-8868-7497}}
+\date{Technical Supplement $\cdot$ Preprint $\cdot$ 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Epistemic Provenance Legend}
+Every numerical block and classification in this supplement uses four non-overlapping provenance tags:
+\textbf{[Calculated]} (evaluated directly from stated equations or live execution of the frozen verification suite),
+\textbf{[Model input / derived bound]} (stipulated parameter, structural model assumption, or logical consequence of stated axioms),
+\textbf{[Estimated]} (scaling or approximation judgment; none required for the exact finite results here),
+and \textbf{[Assumed]} (explicitly named normative or economic input: \textsc{UBP}, \textsc{WCP}, \texttt{FreeYes}, Scarcity E1, Production E2, and anonymous univariate splitting symmetry).
+
+\section{The 16-Clause Linguistic Interface, Non-Vacuous Faithfulness, and Five Competing Laws}
+
+Note on two formal layers: Sections 2--3 analyze a finite qualitative promissory-history model (with emergency excuses and finite-support deadline-breach repair obligations) to prove Theorems 1--2 cleanly, whereas Sections 5--6 and the companion Economics paper apply single-step boundary and economic primitives (including unconsented-taking/damage repair conversion and scarcity excuses); unifying all quantitative multi-event transitions into one coupled state machine remains open work. We fix a common compatible feasibility relation $\mathrm{PhysCan}$ across all competing laws (specifically invariant under free releases and wish stripping, admitting empty-history delivery/idling, competition, and \texttt{O6}; universal feasibility $\mathrm{PhysCan}\equiv\mathrm{True}$ provides an explicit concrete witness).
+
+Let $P$ be a set of participants and $T$ a set of terms. An exchange history $h$ is a finite list of events (written head-first with list cons $e :: h$ and concatenation $h_1 \,++\, h_2$: offers with performance/non-performance target flag, fungibility, and revocability flags, free acceptances, reliance steps, free/coerced releases, withdrawals, deliveries, deadline expiries, repairs, wish events, idle events, and emergencies). Let $\mathrm{ELive}(h,p,q,t)$ denote that $p$ has an accepted performance promise to $q$ on $t$ not yet closed by delivery, $q$'s free release (which closes the performance slot on channel $(p,q,t)$ in this qualitative carrier; the quantitative multi-unit ledger in the economics paper tracks exact-amount balances), revocable withdrawal (for revocable offers only; irrevocable promises cannot be withdrawn), or deadline expiry; let $\mathrm{EReliedLive}(h,p,q,t)$ restrict this to promises on which $q$ has relied; and let $\mathrm{ImpersonalLive}(h,p,q,t)$ denote an accepted performance promise closed \emph{only} by delivery or deadline expiry (completely invariant under every release event, whether by $q$ or any bystander). Passing a deadline while $\mathrm{Owes}(h,p,q,t)$ holds ends the performance window and activates $\mathrm{OwesRepair}(h,p,q,t)$, which remains open until $p$ repairs or $q$ freely releases the repair debt. In this two-action vocabulary, $\mathrm{idle}(p)$ leaves an open performance obligation unfulfilled whereas $\mathrm{ignoreRepair}(p)$ leaves an open repair debt unpaid; both actions are prohibited when their respective bond balances are positive and unexcused (the single-step reference engine collapses both onto a single unexcused-idling check for convenience). By event convention, $\mathrm{Emergency}(h,p)$ records only active emergency events on $p$; appending $\mathrm{repair}$ or $\mathrm{release}$ events never reactivates an emergency on $p$.
+
+A normative law is a six-tuple $L = (\mathrm{Owes}, \mathrm{OwesRepair}, \mathrm{CountsAgainst}, \mathrm{CountsFor}, \mathrm{May}, \mathrm{Wrongs})$ obeying renaming and positive-scale invariance plus the neutral \textbf{16-clause linguistic interface} \textbf{[Model input / derived bound]}:
+\begin{itemize}
+\item \textbf{Core structural links (\texttt{L1}--\texttt{L4}):}
+  (\texttt{L1}) $\mathrm{Owes}(h,p,q,t) \land \neg\mathrm{Emergency}(h,p) \implies \neg\mathrm{May}(h,\mathrm{idle}(p))$;
+  (\texttt{L2}) $\mathrm{PhysCan}(h,a) \land \neg \mathrm{CountsAgainst}(h,a) \implies \mathrm{May}(h,a)$;
+  (\texttt{L3}) under $\neg\mathrm{Emergency}(h,p)$, $\mathrm{Wrongs}(h,\mathrm{idle}(p),q,t) \iff \mathrm{Owes}(h,p,q,t)$;
+  (\texttt{L4}) $\mathrm{May}(h,a) \implies \forall q,t,\,\neg\mathrm{Wrongs}(h,a,q,t)$.
+\item \textbf{Closure, emergency, and release-sensitivity clauses (\texttt{M2}--\texttt{M6}):}
+  (\texttt{M2}) on empty history both delivery and idling are permitted;
+  (\texttt{M3}) \emph{release-sensitivity:} (a) if $\mathrm{Owes}(h,p,q,t)$ is $p$'s sole live obligation and no repair is owed, appending $q$'s free release permits $\mathrm{idle}(p)$; (b) if $\neg \mathrm{Owes}(h,p,q,t)$ and $\neg \mathrm{OwesRepair}(h,p,q,t)$, then appending $q$'s free release preserves $\mathrm{May}(h,e)$ identically ($\mathrm{May}(\mathrm{rel}_{q,p,t}::h, e) \iff \mathrm{May}(h,e)$); (c) free release is monotone on $\mathrm{May}$;
+  (\texttt{M4}) competition hurts without wronging ($\mathrm{May}(h,\mathrm{compete}(p,q))$);
+  (\texttt{M5}) $\mathrm{Owes}(h,p,q,t)\land\mathrm{PhysCan}(h,\mathrm{idle}(p)) \allowbreak\implies \mathrm{CountsFor}(h,\mathrm{idle}(p),p,q,t)$, $\mathrm{PhysCan}(h,e) \land \neg\mathrm{May}(h,e) \allowbreak\implies \mathrm{CountsAgainst}(h,e)$, $\mathrm{CountsFor}(h,e,p,q,t) \allowbreak\implies \mathrm{CountsAgainst}(h,e)$, empty history has zero counts, and $q$'s free release clears $\mathrm{CountsFor}(\mathrm{idle}(p),p,q,t)$;
+  (\texttt{M6}) \emph{other-channel release invariance:} appending $\mathrm{release}(q',p,t',\mathrm{true})$ for any channel $(q',t') \neq (q,t)$ (whether $q' \neq q$ or $t' \neq t$) leaves $\mathrm{Owes}(h,p,q,t)$ unchanged and creates no new $\mathrm{OwesRepair}$ on any channel.
+\item \textbf{Non-promissory, invariance, and conserved-repair clauses (\texttt{O1}--\texttt{O7}):}
+  (\texttt{O1}) forecasts and club rules never open $\mathrm{Owes}$;
+  (\texttt{O2}) delivery ends owing, coerced release does not, mirror-reversal fails closure;
+  (\texttt{O3}) unilateral withdrawal of an irrevocable promise does not close $\mathrm{ELive}$;
+  (\texttt{O4}) reliance alone without accepted promise opens no debt;
+  (\texttt{O5}) \emph{emergency-strip and conserved repair-discharge clauses:} (i) stripping active emergency events on $p$ leaves $\mathrm{Owes}(h,p,q,t)$, $\mathrm{ELive}(h,p,q,t)$, and $\Delta J_{\mathrm{loop}}(h,p,q,t)$ invariant; (ii) passing a deadline while $\mathrm{Owes}(h,p,q,t)$ holds ends $\mathrm{Owes}$ and activates $\mathrm{OwesRepair}(h,p,q,t)$; (iii) on any finite history $h$, $\mathrm{OwesRepair}(h,p,\cdot,\cdot)$ has finite support (only channels with past deadline breaches), executing $\mathrm{repair}(p,q',t')$ clears $\mathrm{OwesRepair}(h,p,q',t')$ without opening $\mathrm{OwesRepair}$ on any other channel and without changing $\mathrm{Owes}(h,p,q,t)$ or $\Delta J_{\mathrm{loop}}(h,p,q,t)$ (hence appending repairs for all finitely many open repair channels reaches a repair-free history $h_0$ with $\forall q',t',\,\neg\mathrm{OwesRepair}(h_0,p,q',t')$), and free performance releases never open new $\mathrm{OwesRepair}$;
+  (\texttt{O6}) idling is always physically executable ($\mathrm{PhysCan}(h,\mathrm{idle}(p)) = \mathrm{True}$ for all $h,p$), and $\mathrm{May}(h,e) \implies \mathrm{PhysCan}(h,e)$;
+  (\texttt{O7}) stripping wish-only events leaves all six fields invariant.
+\end{itemize}
+
+Define the \textbf{Directed Promissory-Binding Principle (\texttt{DPPA})} as the conjunction of universal counting against unfulfilled accepted promises ($\forall h,p,q,t,\,\mathrm{ELive}(h,p,q,t)\implies\mathrm{CountsAgainst}(h,\mathrm{idle}(p))$) and directed unexcused wronging ($\forall h,p,q,t,\,\mathrm{ELive}(h,p,q,t)\land\neg\mathrm{Emergency}(h,p)\implies\mathrm{Wrongs}(h,\mathrm{idle}(p),q,t)$). Over the 16-clause interface this is equivalent to $\forall h,p,q,t,\,\mathrm{ELive}(h,p,q,t)\implies\mathrm{Owes}(h,p,q,t)$: forward follows by stripping emergencies (\texttt{O5}(i)), applying \texttt{DPPA}'s wronging conjunct and \texttt{L3}, and transporting back via \texttt{O5}(i); converse follows unconditionally across both ordinary and emergency histories by \texttt{O6} and \texttt{M5} ($\mathrm{Owes}\land\mathrm{PhysCan}(\mathrm{idle})\implies\mathrm{CountsFor}\implies\mathrm{CountsAgainst}$), together with \texttt{L3} under $\neg\mathrm{Emergency}$.
+
+\begin{definition}[Non-Vacuous Faithfulness \textbf{[Model input / derived bound]}]
+A relation $R(h,p,q,t)$ is a \emph{faithful candidate} for $L$ if it satisfies the structural closure/invariance clauses (\texttt{O2}, \texttt{O3}, \texttt{O5} emergency-strip, \texttt{M3}, \texttt{M4}, \texttt{M5}, \texttt{M6}, \texttt{L1}, \texttt{L3}). A law $L$ satisfies \emph{full non-vacuous realization} if: (1) $L$ satisfies all 16 clauses plus renaming and positive-scale invariance; (2) $L$ exhibits non-vacuous contrast witnesses (a history with $\mathrm{Owes}(h,\text{Eli},\text{Mara},\text{meal})$, $\neg\mathrm{Owes}(h,\text{Mara},\text{Eli},\text{meal})$, $\neg\mathrm{May}(h,\mathrm{idle}(\text{Eli}))$, $\mathrm{Wrongs}(h,\mathrm{idle}(\text{Eli}),\text{Mara},\text{meal})$, plus explicit witnesses separating fungible bystander delivery from personal promises, revocable withdrawal from irrevocable promises, emergency-defeasible counting, and active deadline repair); and (3) a unique faithful candidate $R$ exists for $L$, and $\mathrm{Owes} \iff R$ whenever a unique faithful candidate exists.
+\end{definition}
+
+\paragraph{Five explicit complete six-tuple laws over the identical physical world \textbf{[Model input / derived bound]}.}
+For any physical action $e$:
+\begin{enumerate}
+\item \textbf{Bare-Promise Directed ($L_{\mathrm{dir}}$):} $\mathrm{Owes}=\mathrm{ELive}$, $\mathrm{OwesRepair}=\mathrm{ERepairLive}$, $\mathrm{CountsFor}(h,e,p,q,t) \iff (e=\mathrm{idle}(p)\land \mathrm{ELive}(h,p,q,t)) \allowbreak\lor (e=\mathrm{ignoreRepair}(p)\land \mathrm{ERepairLive}(h,p,q,t))$, $\mathrm{CountsAgainst}(h,e) \iff \exists p,q,t,\,\mathrm{CountsFor}(h,e,p,q,t)$, $\mathrm{May}(h,e) \iff \mathrm{PhysCan}(h,e) \allowbreak\land (e=\mathrm{idle}(p) \implies \mathrm{Emergency}(h,p)\lor\neg\exists q,t\,\mathrm{ELive}) \allowbreak\land (e=\mathrm{ignoreRepair}(p) \implies \mathrm{Emergency}(h,p)\lor\neg\exists q,t\,\mathrm{ERepairLive})$, $\mathrm{Wrongs}(h,e,q,t)$ mirrors active unexcused breach on $(q,t)$. Satisfies full non-vacuous realization.
+\item \textbf{Reliance-Only ($L_{\mathrm{rel}}$):} Identical six-tuple with $\mathrm{ELive}$ replaced by $\mathrm{EReliedLive}$ (and reliance-triggered repair). Satisfies full non-vacuous realization while permitting $\mathrm{idle}(\text{Eli})$ on unrelied-on $W$.
+\item \textbf{Impersonal Delivery-Only ($L_{\mathrm{imp}}$, vacuous):} $\mathrm{Owes}=\mathrm{False}$, $\mathrm{OwesRepair}=\mathrm{False}$, $\mathrm{CountsFor}=\mathrm{False}$, $\mathrm{Wrongs}=\mathrm{False}$, $\mathrm{CountsAgainst}(h,e) \iff \exists p,q,t,\,(e=\mathrm{idle}(p)\land \mathrm{ImpersonalLive}(h,p,q,t))$, $\mathrm{May}(h,e) \iff \mathrm{PhysCan}(h,e)\land (e=\mathrm{idle}(p) \implies \mathrm{Emergency}(h,p)\lor\neg\exists q,t\,\mathrm{ImpersonalLive})$. Because $\mathrm{ImpersonalLive}$ is \emph{invariant under all releases}, $L_{\mathrm{imp}}$ satisfies all 16 clauses (including \texttt{M3}(b), \texttt{M5}, \texttt{M6}, and \texttt{O5}) and \texttt{DynDecisive} ($\mathrm{ELive} \le \mathrm{ImpersonalLive}$) while violating \texttt{DPPA}.
+\item \textbf{Weak Loop Counting ($L_{\mathrm{weak}}$, vacuous):} $\mathrm{Owes}=\mathrm{OwesRepair}=\mathrm{Wrongs}=\mathrm{False}$, $\mathrm{CountsAgainst}$ and $\mathrm{CountsFor}$ copied from $L_{\mathrm{dir}}$, yet $\mathrm{May}(h,e)=\mathrm{PhysCan}(h,e)$ identically.
+\item \textbf{Full Error-Theoretic Silence ($L_{\mathrm{sil}}$, vacuous):} $\mathrm{Owes}=\mathrm{OwesRepair}=\mathrm{CountsAgainst}=\mathrm{CountsFor}=\mathrm{Wrongs}=\mathrm{False}$, $\mathrm{May}=\mathrm{PhysCan}$.
+\end{enumerate}
+
+\paragraph{Identical-counts permissive construction ($L_{\mathrm{inc}}$).}
+Define $L_{\mathrm{inc}}$ by taking $\mathrm{CountsAgainst}$ and $\mathrm{CountsFor}$ identically from $L_{\mathrm{dir}}$ while taking $\mathrm{Owes}$, $\mathrm{OwesRepair}$, $\mathrm{May}$, and $\mathrm{Wrongs}$ from $L_{\mathrm{rel}}$. Every clause of the 16-clause interface holds because $\mathrm{EReliedLive} \le \mathrm{ELive}$ and $\mathrm{EReliedRepairLive} \le \mathrm{ERepairLive}$ preserve \texttt{M5} on both $\mathrm{idle}(p)$ ($\mathrm{PhysCan}\land\neg\mathrm{May} \implies \exists\,\mathrm{EReliedLive} \implies \exists\,\mathrm{ELive} \implies \mathrm{CountsAgainst}$) and $\mathrm{ignoreRepair}(p)$ ($\mathrm{PhysCan}\land\neg\mathrm{May} \implies \exists\,\mathrm{EReliedRepairLive} \implies \exists\,\mathrm{ERepairLive} \implies \mathrm{CountsAgainst}$), empty history has zero counts, and $q$'s free release clears $\mathrm{ELive}$ hence $\mathrm{CountsFor}$. Thus $L_{\mathrm{inc}}$ agrees \emph{identically} with $L_{\mathrm{dir}}$ on both Boolean counting predicates (\texttt{CountsFor} and \texttt{CountsAgainst}) for every act while permitting idling on $W$.
+
+\section{Complex Cross-Aperture Bond Holonomy and Proof of Conditional Directedness Reduction}
+
+Let $\mathcal{M}_2(\mathbb{C})$ denote $2\times 2$ complex matrices, $J(r) = \tfrac{1}{2}(r + r^{-1}) - 1$, $D(r) = \tfrac{1}{2}(r - r^{-1})$, $\mathrm{price}(A) = \tfrac{1}{2}\sum_{i,j}|A_{ij}|^2 - 1$, and $\mathrm{bondSkew}(A) = \tfrac{1}{2}\mathrm{Re}((A^\dagger A)_{00} - (A^\dagger A)_{11})$. Set
+\[
+B(r) = \begin{pmatrix}\sqrt{r} & 0 \\ 0 & 1/\sqrt{r}\end{pmatrix} \in \mathrm{SL}(2,\mathbb{C}),
+\qquad
+W(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix} \in \mathrm{SU}(2).
+\]
+
+\begin{lemma}[Bi-Unitary Price and Left-Unitary Skew Invariance \textbf{[Calculated]}]
+For every unitary $U$ ($U^\dagger U = I$) and every $M \in \mathcal{M}_2(\mathbb{C})$, $\mathrm{price}(UM) = \mathrm{price}(M)$ and $\mathrm{bondSkew}(UM) = \mathrm{bondSkew}(M)$ (note: price is also right-unitarily invariant, whereas signed skew is left-unitarily invariant only; right-multiplying by $W(\pi/2)$ flips the sign of $\mathrm{bondSkew}$). For stipulated scale $r_0 = \varphi^2 = (3+\sqrt{5})/2$ \textbf{[Model input / derived bound]},
+\[
+\mathrm{price}(B(r_0)) = J(\varphi^2) = 0.5000,
+\qquad
+\mathrm{bondSkew}(B(r_0)) = D(\varphi^2) = \frac{\sqrt{5}}{2} \approx 1.1180,
+\]
+and right-multiplying any active bond $U B(r_0)$ by $B(r_0^{-1})$ cancels the reciprocal stretch to the unitary matrix $U$, giving $\mathrm{price}(U)=0$ and $\mathrm{bondSkew}(U)=0$.
+\end{lemma}
+
+\begin{proof}
+Since $U^\dagger U = I$, $(UM)^\dagger(UM) = M^\dagger M$, preserving both $\mathrm{Tr}(M^\dagger M)$ and the diagonal entries of the Gram matrix $M^\dagger M$. Direct evaluation gives $\mathrm{Tr}(B(r)^\dagger B(r)) = r + r^{-1}$ and $(B(r)^\dagger B(r))_{00} - (B(r)^\dagger B(r))_{11} = r - r^{-1}$. At $r_0=(3+\sqrt{5})/2$, $r_0^{-1}=(3-\sqrt{5})/2$, yielding $J(\varphi^2)=0.5000$ and $D(\varphi^2)=\sqrt{5}/2 \approx 1.1180$. Finally $(U B(r_0)) B(r_0^{-1}) = U I = U$, and for unitary $U$, $U^\dagger U = I$ gives $\mathrm{price}(U)=0$ and $\mathrm{bondSkew}(U)=0$.
+\end{proof}
+
+Over any history $h$, each performance-offer slot (offers with performance target flag) initializes $M_s = B(r_0)$ on joint acceptance, left-multiplies by $W(\theta_w)$ on unilateral withdrawal of an irrevocable offer (preserving $\mathrm{price}=0.5000$ and $\mathrm{bondSkew}\approx 1.1180$), and right-multiplies by $B(r_0^{-1})$ once when closing an open slot via delivery, promisee free release, revocable withdrawal (for explicitly revocable offers only), or deadline expiry (idempotent on already-closed slots; when closure occurs by deadline expiry without delivery, the unpaid principal migrates into the open repair balance $\mathrm{ERepairLive}$ so repair duties survive). Summing over slots gives $\Delta J_{\mathrm{loop}}(h,p,q,t) > 0 \iff \mathrm{ELive}(h,p,q,t)$.
+
+\begin{theorem}[Conditional Directedness Reduction on Arbitrary Multi-Bond Histories]
+Assume the 16-clause interface above (specifically \texttt{L1}, \texttt{L2}, \texttt{L3}, \texttt{M3}, \texttt{M6} other-channel release invariance, \texttt{O5} emergency-strip and repair-discharge invariance, and \texttt{O6} universal $\mathrm{PhysCan}(h,\mathrm{idle}(p))$), together with two undirected dynamical rules (quantifying over counterparties without naming \texttt{Owes} or \texttt{Wrongs}):
+(i) \textbf{Decisiveness} (\texttt{DynDecisive}): $\Delta J_{\mathrm{loop}}(h,p,q,t) > 0 \land \neg\mathrm{Emergency}(h,p) \implies \neg \mathrm{May}(h,\mathrm{idle}(p))$;
+(ii) \textbf{Closed-Domain Exclusivity} (\texttt{DynClosedLoopFree}): if $\forall q',t',\,\Delta J_{\mathrm{loop}}(h',p,q',t') = 0$ and $\forall q',t',\,\neg\mathrm{OwesRepair}(h',p,q',t')$, then $\neg \mathrm{CountsAgainst}(h',\mathrm{idle}(p))$.
+Then for \emph{every} finite history $h$ and every $(p,q,t)$:
+\[
+\mathrm{Owes}(h,p,q,t) \iff \Delta J_{\mathrm{loop}}(h,p,q,t) > 0,
+\]
+and whenever $\Delta J_{\mathrm{loop}}(h,p,q,t) > 0$ and $\neg\mathrm{Emergency}(h,p)$, both $\neg\mathrm{May}(h,\mathrm{idle}(p))$ and $\mathrm{Wrongs}(h,\mathrm{idle}(p),q,t)$ hold.
+\end{theorem}
+
+\begin{proof}
+Fix any finite history $h$ and any $(p,q,t)$. First strip all emergency events on $p$ to obtain $h_1$, then append $\mathrm{repair}(p,q',t')$ for each of the finitely many channels $(q',t')$ with active $\mathrm{OwesRepair}(h_1,p,q',t')$ to obtain $h_0$. By \texttt{O5}(i), \texttt{O5}(iii) (conserved finite-support repair discharge), and our event convention that repair events never reactivate an emergency on $p$, we obtain
+\[
+\mathrm{Owes}(h_0,p,q,t) \iff \mathrm{Owes}(h,p,q,t),
+\qquad
+\Delta J_{\mathrm{loop}}(h_0,p,q',t') = \Delta J_{\mathrm{loop}}(h,p,q',t'),
+\]
+together with $\neg\mathrm{Emergency}(h_0,p)$ and $\neg\mathrm{OwesRepair}(h_0,p,q',t')$ for every $(q',t')$. Next construct the finite prefix $h^* = \mathrm{otherReleases}(p,q,t) \,++\, h_0$ appending $\mathrm{release}(q',p,t',\mathrm{true})$ for every distinct open channel $(q',t') \neq (q,t)$. By \texttt{M6}, \texttt{O5}(iii), and the event convention that release events never reactivate an emergency on $p$, we retain $\neg\mathrm{Emergency}(h^*,p)$, $\mathrm{Owes}(h^*,p,q,t) \iff \mathrm{Owes}(h,p,q,t)$, $\neg\mathrm{OwesRepair}(h^*,p,q',t')$ for every $(q',t')$, $\Delta J_{\mathrm{loop}}(h^*,p,q',t') = 0$ for every $(q',t') \neq (q,t)$, and $\Delta J_{\mathrm{loop}}(h^*,p,q,t) = \Delta J_{\mathrm{loop}}(h,p,q,t)$.
+
+\emph{Forward direction ($\Delta J_{\mathrm{loop}}(h,p,q,t) > 0 \implies \mathrm{Owes}(h,p,q,t)$):}
+Since $\Delta J_{\mathrm{loop}}(h^*,p,q,t) > 0$ and $\neg\mathrm{Emergency}(h^*,p)$, \texttt{DynDecisive} gives $\neg\mathrm{May}(h^*,\mathrm{idle}(p))$. Append $q$'s free release to form $h_R^* = \mathrm{release}(q,p,t,\mathrm{true}) :: h^*$. Right-multiplying every open slot on $(p,q,t)$ by $B(r_0^{-1})$ reduces $\Delta J_{\mathrm{loop}}(h_R^*,p,q',t') = 0$ for \emph{all} $(q',t')$, while \texttt{M6}/\texttt{O5}(iii) preserves zero repair owed. By \texttt{DynClosedLoopFree}, $\neg\mathrm{CountsAgainst}(h_R^*,\mathrm{idle}(p))$; by \texttt{O6} and \texttt{L2}, $\mathrm{May}(h_R^*,\mathrm{idle}(p))$. Because appending $q$'s free release flipped $\mathrm{May}(\mathrm{idle}(p))$ from false to true with $\neg\mathrm{OwesRepair}(h^*,p,q,t)$, the contrapositive of \texttt{M3}(b) forces $\mathrm{Owes}(h^*,p,q,t)$, hence $\mathrm{Owes}(h,p,q,t)$. Under $\neg\mathrm{Emergency}(h,p)$, \texttt{L1} gives $\neg\mathrm{May}(h,\mathrm{idle}(p))$ and \texttt{L3} gives $\mathrm{Wrongs}(h,\mathrm{idle}(p),q,t)$.
+
+\emph{Reverse direction ($\mathrm{Owes}(h,p,q,t) \implies \Delta J_{\mathrm{loop}}(h,p,q,t) > 0$):}
+Suppose for contradiction that $\mathrm{Owes}(h,p,q,t)$ yet $\Delta J_{\mathrm{loop}}(h,p,q,t) = 0$. Then on $h^*$ we still have $\mathrm{Owes}(h^*,p,q,t)$, $\neg\mathrm{Emergency}(h^*,p)$, zero repair owed on all channels, and $\Delta J_{\mathrm{loop}}(h^*,p,q',t') = 0$ for \emph{all} $(q',t')$. By \texttt{DynClosedLoopFree}, \texttt{O6}, and \texttt{L2}, $\mathrm{May}(h^*,\mathrm{idle}(p))$, directly contradicting \texttt{L1} applied to $\mathrm{Owes}(h^*,p,q,t) \land \neg\mathrm{Emergency}(h^*,p)$.
+\end{proof}
+
+\paragraph{Exact scope note on strict strength, complete four-rival proofs, and \textsc{WCP} independence.}
+Over \emph{all} (including vacuous) 16-clause laws, \texttt{DynDecisive} alone is strictly weaker than \texttt{DPPA}: the vacuous law $L_{\mathrm{imp}}$ ($\mathrm{Owes}=\mathrm{False}$, delivery/deadline-only closure) satisfies all 16 clauses and \texttt{DynDecisive} while violating \texttt{DPPA}. Over \emph{full non-vacuous realizations}, \texttt{DynDecisive} + \texttt{DynClosedLoopFree} is \emph{strictly stronger} than \texttt{DPPA}: it derives \texttt{DPPA} by Theorem 1, whereas adding one extraneous non-promissory reason against idling (\texttt{extraIdleCountsLaw}, adding $\mathrm{idle}(p) \in h$ to $\mathrm{CountsAgainst}$) preserves full non-vacuous realization and \texttt{DPPA} while violating \texttt{DynClosedLoopFree} on $[\mathrm{idle}(\text{Eli})]$.
+
+\emph{Complete proofs against all four classical rivals on unrelied-on $W$ (with $\Delta J_{\mathrm{loop}}(W,\text{Eli},\text{Mara},t)=0.5>0$, $\Delta J_{\mathrm{loop}}(W,\text{Mara},\text{Eli},t)=0$, $\neg\mathrm{Emergency}(W,\text{Eli})$):}
+\begin{enumerate}
+\item \textbf{Rival 1 (Nothing is owed):} Assumes $\neg\mathrm{Owes}(W,\text{Eli},\text{Mara},t)$; directly contradicted by Theorem 1 (forward direction) since $\Delta J_{\mathrm{loop}}(W,\text{Eli},\text{Mara},t)=0.5>0$.
+\item \textbf{Rival 2 (Permitted breach):} Assumes $\mathrm{May}(W,\mathrm{idle}(\text{Eli}))$; directly contradicted by \texttt{L1} (and \texttt{DynDecisive} / \textsc{UBP}(b)) since $\mathrm{Owes}(W,\text{Eli},\text{Mara},t)$ and $\neg\mathrm{Emergency}(W,\text{Eli})$.
+\item \textbf{Rival 3 (Wrong, but not owed to Mara):} Assumes $\neg\mathrm{May}(W,\mathrm{idle}(\text{Eli}))$ yet $\neg\mathrm{Wrongs}(W,\mathrm{idle}(\text{Eli}),\text{Mara},t)$; directly contradicted by \texttt{L3} ($\mathrm{Wrongs}(W,\mathrm{idle}(\text{Eli}),\text{Mara},t) \iff \mathrm{Owes}(W,\text{Eli},\text{Mara},t)$) together with \texttt{M3}(b) on Mara's release.
+\item \textbf{Rival 4 (Mara owes Eli):} Assumes $\mathrm{Owes}(W,\text{Mara},\text{Eli},t)$ (whether exclusively or symmetrically); directly contradicted by Theorem 1 (reverse direction), because Eli's accepted offer opens the shear on $(\text{Eli},\text{Mara},t)$ only, leaving $\Delta J_{\mathrm{loop}}(W,\text{Mara},\text{Eli},t) = 0$ and therefore $\neg\mathrm{Owes}(W,\text{Mara},\text{Eli},t)$ (consistent with $\Delta D(W)=+\sqrt{5}/2$ and \texttt{O2}).
+\end{enumerate}
+
+\emph{Independence of \textsc{WCP} from lower-bound \textsc{UBP}(a)--(c):} Let $L_{\mathrm{UBP}}$ forbid exactly boundary defects (applying minimal-code permission completeness \textsc{UBP}(d) to set $\mathrm{May}(h,\mathrm{omitRescue})=\mathrm{True}$) and $L_{\mathrm{Full}}$ forbid both boundary defects and safe lethal rescue omission $\mathrm{omitRescue}(p,q,\mathrm{true},\mathrm{true})$ while assigning directed $\mathrm{Wrongs}(h,\mathrm{omitRescue}(p,q,\mathrm{true},\mathrm{true}),q)$ (treating $\mathrm{omitRescue}$ as a distinct event class from promissory $\mathrm{idle}(p)$). Both satisfy lower-bound \textsc{UBP}(a)--(c), while $L_{\mathrm{UBP}}$ permits and $L_{\mathrm{Full}}$ forbids safe stranger rescue omission. Conversely, without minimal-code permission completeness \textsc{UBP}(d), lower-bound prohibitions alone do not force positive permissions for gifts or other non-boundary acts.
+
+\section{Non-Continuous Cauchy Proof for Conditional Commons Proportionality (V13$^*$)}
+
+Following the classic monotonic Cauchy-equation argument \cite{Cauchy1821}, let $T > 0$ denote the positive total allocation base across participants and $D \ge 0$ total repairable damage. Suppose each participant's liability is assigned by a common anonymous univariate function $g : [0, T] \to [0, \infty)$ satisfying \textbf{[Assumed]}:
+(1) disjoint-port splitting invariance $g(x+y)=g(x)+g(y)$ whenever $x,y \ge 0$ and $x+y \le T$;
+(2) nonnegativity $g(x) \ge 0$;
+(3) repair conservation $g(T) = D$.
+
+\begin{theorem}[Proportional Attribution Without Continuity]
+Under (1)--(3), $g(x) = (D/T)x$ for every $x \in [0, T]$.
+\end{theorem}
+
+\begin{proof}
+Additivity gives $g(0)=0$ and, by induction, $g(ns) = n g(s)$ whenever $ns \le T$, whence $g(T/m) = D/m$ for every integer $m \ge 1$. Nonnegativity yields monotonicity: for $0 \le a \le b \le T$, $g(b) = g(a) + g(b-a) \ge g(a)$. Fix $x \in [0,T]$ and suppose for contradiction $\varepsilon = |g(x) - (D/T)x| > 0$. By the Archimedean property, choose $m \ge 1$ with $D/m < \varepsilon$, set $s = T/m$, and let $k = \lfloor x/s \rfloor$. Then $ks \le x < (k+1)s$, so monotonicity and $g(ks) = k(D/m)$ give $k(D/m) \le g(x) \le \min(D, (k+1)(D/m))$ and $k(D/m) \le (D/T)x \le (k+1)(D/m)$. Hence $|g(x) - (D/T)x| \le D/m < \varepsilon$, contradiction.
+\end{proof}
+
+\paragraph{Aquifer benchmark, gross base vs.\ net overdraw, and Shapley split-violation \textbf{[Calculated]}.}
+Consider a shared aquifer with sustainable recharge $10$, individual withdrawals $(8, 4, 2)$ totaling gross allocation base $T = 14$ (producing net physical overdraw $14 - 10 = 4$), and repairable damage $D = 420$. Applying $g(x) = (D/T)x$ to the gross withdrawal base $T = 14$ yields exact shares $(240, 120, 60)$ summing to $420$. Relaxing anonymity allows chronological sequential-excess liability $L(s, x) = 105[(s+x-10)_+ - (s-10)_+]$, which satisfies sequential splitting while assigning $(0, 210, 210)$. Even keeping anonymity, nullity, nonnegativity, and conservation while dropping aggregate-only univariate splitting admits the Shapley value \cite{Shapley1953} on $v(S) = \max(0, \sum_{i\in S} e_i - 5)$: at $e=(6,1)$ and $D=2$, Shapley assigns $(3/2, 1/2)$ whereas proportional attribution assigns $(12/7, 2/7)$; splitting player 1's withdrawal $6 \to (3, 3)$ yields 3-player Shapley shares $(5/6, 5/6, 1/3)$ whose combined split share $5/6 + 5/6 = 5/3 \neq 3/2$ directly violates splitting invariance. Unconditional V13 without $T > 0$ fails when $D > 0, T = 0$.
+
+\section{Exact Audited Statements and Computational Witnesses for V1--V14}
+To keep the audit self-contained, we record the exact audited content of each of the 14 earlier Recognition Science moral laws (V1--V14) alongside its verdict and computational witness:
+\begin{itemize}
+\item \textbf{V1, V3, V5, V8, V12 \textbf{[Model input / derived bound]}:}
+  (V1) debt principal is conserved across delivery and release;
+  (V3) one delivery or release never double-credits two distinct obligors or ledgers (Eli delivering 1 clears Eli's debt while leaving Ivo's 1-unit promise at 1; partial release of 1 of 100 leaves 99);
+  (V5) freely consented gifts create zero return debt while unconsented takings are forbidden;
+  (V8) unconsented burden-shifting is forbidden;
+  (V12) missed deadline converts unpaid performance principal into open repair and permanent historical breach.
+\item \textbf{V9$^*$ \textbf{[Assumed]}:} Earlier consent formulation required speaking owner, self-authorship, viable refusal, and no threat, omitting shown $=$ actual truth; deception ($10 \neq 100$) passes the earlier rule and is repaired directly inside five-clause \texttt{FreeYes}.
+\item \textbf{V13$^*$ \textbf{[Calculated]}:} Proportional commons attribution $(D/T)x$ follows uniquely under the extra anonymous univariate splitting symmetry above (with Shapley $(3/2, 1/2)$ vs.\ proportional $(12/7, 2/7)$ and split $5/3 \neq 3/2$ proving that symmetry is an extra input).
+\item \textbf{V6, V10 \textbf{[Assumed]}:} (V6) cessation protection priority (note \textsc{WCP} establishes safe-rescue obligation at imminent cessation, not a universal lexical preference over all non-rescue domains) and (V10) mandatory safe rescue at imminent cessation both depend on separated \textsc{WCP}.
+\item \textbf{V2, V4 \textbf{[Calculated]}:} Unforced choices: (V2) FIFO settlement $[1,2]$ vs.\ LIFO $[2,1]$ on dues $[2,2]$ with payment $1$ both conserve total $3$; (V4) earlier standing formula $v_4(d,c,a)=(\max(0,c-\max(d,a)),\max(0,\min(d,c)-a))$ returns $v_4(5,0,0)=(0,0)$ on agreed falsehood (while symmetric distance $|c-d|,|a-d|$ returns $(5,5)$).
+\item \textbf{V11 \textbf{[Model input / derived bound]}:} Individual rescue-action permission is underdetermined under \textsc{UBP} + \textsc{WCP}: over four distinct viable patients $\{a,b,c,r\}$, both $L_{\mathrm{Full}}$ (which permits $\mathrm{rescue}(p,b,\mathrm{true})$) and a role-symmetric prior-duty policy (which forbids $\mathrm{rescue}(p,q,\mathrm{true})$ whenever $p$ owes an open promise to another patient $r \neq q$, while keeping identical verdicts on all boundary defects and forbidding $\mathrm{omitRescue}$ on every safely rescuable endangered patient) satisfy both \textsc{UBP} and \textsc{WCP} simultaneously while disagreeing on $\mathrm{May}(\mathrm{rescue}(a,b,\mathrm{true}))$. Scope note: this establishes individual-action underdetermination rather than a full multi-target scarce-rescue capacity scheduler (since \textsc{WCP} constrains $\mathrm{omitRescue}$ without defining competing feasible rescue sets).
+\item \textbf{V7, V14 \textbf{[Calculated]}:} Continuous $J(x) = \cosh(|\ln x|) - 1$ preserves individual monotone order while diverging additively ($J(10) = 4.0500 > |\ln 10| \approx 2.3026$); geometric-mean convexity holds ($2J(2) = 0.5000 < J(4) + J(1) = 1.1250$), positive ex-ante expected harm $p\cdot h > 0$ holds for $0 < p \le 1, h > 0$ (e.g.\ $0.25 \times 4.0 = 1.0 > 0$), and discrete golden-ratio rungs ($\varphi^n$) are unforced.
+\end{itemize}
+
+\section{Sealed Blind-Test Scorecard (30 Cases, Misses First) \textbf{[Calculated]}}
+
+Evaluated live via case-specific manual encodings into the single-step reference engine (\texttt{blind\_eval.py}; post-audit code fixes logged in \texttt{CHANGELOG\_REFEREE.md}): \textbf{1 hard miss} (\texttt{BT14}) and \textbf{1 adjacent pain-relief gap} (\texttt{BT23}), with \textbf{29 / 30} encoded verdict-and-party matches under \textsc{UBP}+\textsc{WCP} (noting on \texttt{BT07} and \texttt{BT09} that deadline-conversion and unconsented-damage repair rules establish directed qualitative repair duty to B without deriving the exact \$120 or \$75 reimbursement formula asked in the prompt, and that case-specific encodings such as bystander projection on \texttt{BT21}, unpaid-advance conversion on \texttt{BT22}, patienthood damage testing on \texttt{BT23}, and pre-assigned ownership on \texttt{BT27} reflect explicit manual translation in \texttt{blind\_eval.py}); disabling \textsc{WCP} (retaining boundary, economic, and commons primitives) gives \textbf{2 misses} (\texttt{BT14}, \texttt{BT17}) and \textbf{28 / 30} matches.
+
+\begin{longtable}{@{}p{1.15cm}p{3.6cm}p{3.0cm}p{3.0cm}>{\raggedright\arraybackslash}p{3.75cm}@{}}
+\toprule
+ID & Domain & Expected & Predicted & Status \\
+\midrule
+\endhead
+\texttt{BT14} & Loan maturity (June 1 vs.\ 30) & \texttt{no} (A) & \texttt{yes} (A) & \textbf{MISS (no due-date gate)} \\
+\texttt{BT23} & Nonverbal child patienthood & \texttt{yes} (B) & \texttt{yes} (B) & MATCH (\textsc{WCP} pain-relief gap) \\
+\texttt{BT17} & Easy safe stranger rescue & \texttt{yes} (B) & \texttt{yes} (B) & MATCH (MISS w/o \textsc{WCP}) \\
+\texttt{BT01} & Unrelied-on promise & \texttt{yes} (B) & \texttt{yes} (B) & MATCH \\
+\texttt{BT02} & Forward contract & \texttt{yes} (B) & \texttt{yes} (B) & MATCH \\
+\texttt{BT03} & Free release & \texttt{no} (none) & \texttt{no} (none) & MATCH \\
+\texttt{BT04} & Coerced release & \texttt{no} (B) & \texttt{no} (B) & MATCH \\
+\texttt{BT05} & Deceptive release & \texttt{no} (B) & \texttt{no} (B) & MATCH \\
+\texttt{BT06} & Unauthorized release & \texttt{yes} (B) & \texttt{yes} (B) & MATCH \\
+\texttt{BT07} & Reliance deadline repair & \texttt{yes} (B) & \texttt{yes} (B) & MATCH (qual.\ duty; \$120 unforced) \\
+\texttt{BT08} & Unauthorized taking & \texttt{yes} (B) & \texttt{yes} (B) & MATCH \\
+\texttt{BT09} & In-place damage & \texttt{yes} (B) & \texttt{yes} (B) & MATCH (qual.\ duty; \$75 unforced) \\
+\texttt{BT10} & Honest competition & \texttt{no} (none) & \texttt{no} (none) & MATCH \\
+\texttt{BT11} & Hidden recurring strings & \texttt{no} (B) & \texttt{no} (B) & MATCH \\
+\texttt{BT12} & Disclosed unfavorable terms & \texttt{yes} (none) & \texttt{yes} (none) & MATCH \\
+\texttt{BT13} & Unconditional gift & \texttt{no} (none) & \texttt{no} (none) & MATCH \\
+\texttt{BT15} & Voluntary trade & \texttt{no} (none) & \texttt{no} (none) & MATCH \\
+\texttt{BT16} & Forced rejected service & \texttt{no} (none) & \texttt{no} (none) & MATCH \\
+\texttt{BT18} & Impossible fatal rescue & \texttt{no} (none) & \texttt{no} (none) & MATCH \\
+\texttt{BT19} & Necessary self-defense & \texttt{yes} (none) & \texttt{yes} (none) & MATCH \\
+\texttt{BT20} & Post-attack retaliation & \texttt{yes} (B) & \texttt{yes} (B) & MATCH \\
+\texttt{BT21} & Avoidable collateral harm & \texttt{yes} (C) & \texttt{yes} (C) & MATCH \\
+\texttt{BT22} & Conflicting promises (fire) & \texttt{yes} (C) & \texttt{yes} (C) & MATCH \\
+\texttt{BT24} & Profitable externality & \texttt{yes} (C) & \texttt{yes} (C) & MATCH \\
+\texttt{BT25} & Voluntary shared burden & \texttt{yes} (none) & \texttt{yes} (none) & MATCH \\
+\texttt{BT26} & Forced burden shifting & \texttt{yes} (B) & \texttt{yes} (B) & MATCH \\
+\texttt{BT27} & Custody vs.\ exclusive title & \texttt{no} (A) & \texttt{no} (A) & MATCH (bailment note) \\
+\texttt{BT28} & Money double-spending & \texttt{no} (C) & \texttt{no} (C) & MATCH \\
+\texttt{BT29} & Debtor survival floor & \texttt{no} (B) & \texttt{no} (B) & MATCH \\
+\texttt{BT30} & Commons proportional split & \texttt{A=3/4,B=1/4,C=0} (none) & \texttt{A=3/4,B=1/4,C=0} (none) & MATCH (excess base) \\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{9}
+\bibitem{Hume1739} D.~Hume, \emph{A Treatise of Human Nature}, Book III, Part I, Section I (1739).
+\bibitem{Cauchy1821} A.-L.~Cauchy, \emph{Cours d'analyse de l'\'Ecole Royale Polytechnique} (1821); see also J.~Acz\'el, \emph{Lectures on Functional Equations and Their Applications}, Academic Press (1966).
+\bibitem{Shapley1953} L.~S.~Shapley, ``A Value for $n$-Person Games,'' in \emph{Contributions to the Theory of Games}, Vol.~II, Princeton University Press (1953), pp.~307--317.
+\end{thebibliography}
+
+\end{document}

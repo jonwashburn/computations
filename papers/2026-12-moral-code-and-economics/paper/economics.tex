@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\title{\textbf{Necessary Economic Structure From Explicit Moral and Physical Premises:\\Property, Forward Contracts, Money, Debt, Markets, and the Commons}}
+\author{Jonathan Washburn\\
+{\small Recognition Physics Research Institute, Austin, Texas}\\
+{\small \href{mailto:jon@recognitionphysics.org}{jon@recognitionphysics.org} $\cdot$ ORCID: 0009-0001-8868-7497}}
+\date{Preprint $\cdot$ 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive conditional structural constraints on property custody, bilateral exchange, unrelied-on forward contracts, serial solvent money clearing, productive time cost, debtor survival floors, third-party externalities, and shared commons from our exchange-physics moral code (\textsc{UBP} with minimal-code permission completeness and separated \textsc{WCP}) combined with two explicitly named economic inputs: finite single-custody scarcity (Input E1) and bounded production technology (Input E2). Every derivation preserves single-resource counting (each discrete physical unit counted exactly once) and whole-member visibility (each member's holdings, survival deficit, live promise principal, live repair principal, and directed wrongs remain explicitly separated without cross-person netting). Equally important, we separate derived constraints from institutional conventions and extra authority rules that the four inputs do not force: initial title acquisition, bailment separation of custody and title, breach-remedy formulas, concurrent clearing architecture (coordination protocols vs.\ pre-partitioned site quotas), non-consensual above-floor debt enforcement authority, bank solvency ratios, debt-settlement queues, and simultaneous versus chronological or Shapley commons baselines.
+\end{abstract}
+
+\section{Four Explicit Inputs \textbf{[Assumed]}}
+
+We build strictly on four explicitly named inputs (plus an optional institutional enforcement rule E3 stated below):
+\begin{enumerate}
+\item \textbf{Moral Input 1 (\textsc{UBP}):} Over a conserved non-double-crediting ledger, no unconsented boundary crossing (except necessary proportionate defense causing zero bystander harm) and no unexcused abandonment of an open performance or repair bond; delivery or the promisee's exact-amount free release resolves a performance bond to zero, while passing the deadline without delivery converts unpaid principal permanently into an open repair obligation. Positive permissions (for gifts, honest competition, and voluntary trade) additionally invoke minimal-code permission completeness (\textsc{UBP}(d)).
+\item \textbf{Moral Input 2 (\textsc{WCP}):} Safe rescue when another participant faces imminent cessation.
+\item \textbf{Economic Input E1 (Scarcity):} Each indivisible physical resource unit $u \in U$ has a unique current custodian $\mathrm{owner}(u) \in P$ at any moment, and each participant has a positive viability floor.
+\item \textbf{Economic Input E2 (Production Technology):} A bounded transformation $\mathrm{yield}(\mathrm{inp}, \mathrm{lab}) \le M(\mathrm{inp}+\mathrm{lab})$ with zero free lunch ($\mathrm{yield}(0,0)=0$) governs feasible stock transitions consuming $\mathrm{inp} \le \mathrm{stock}$.
+\item \textbf{Optional Institutional Enforcement Rule E3 (Bounded Above-Floor Collection) \textbf{[Assumed]}:} Bare \textsc{UBP}(a) forbids all non-consensual seizure. Where an institution authorizes non-consensual collection of a matured repair balance $\mathrm{repairBal} > 0$, E3 restricts that exception strictly to $\mathrm{seize\_amt} \le \mathrm{repairBal}$, $\mathrm{reserve} - \mathrm{seize\_amt} \ge \mathrm{floor}$, and zero involuntary labor.
+\end{enumerate}
+
+Our claim is intentionally bounded: we derive \emph{necessary economic structure from explicit moral and physical premises, with the remaining institutional choices identified}.
+
+\section{Single-Resource Counting and Whole-Member Visibility}
+
+\begin{theorem}[Single-Resource Counting and Group Additivity]
+Under Scarcity Input E1 over a finite unit set $U$ and finite participant set $P$, the unique-custodian map $\mathrm{owner}:U\to P$ partitions $U$ into disjoint owner fibers: no two distinct participants simultaneously hold exclusive custody of the same unit ($\mathrm{owner}(u)=p \land \mathrm{owner}(u)=q \implies p=q$). Summing individual unit counts over all $p \in P$ equals $|U|$ exactly, and holdings over disjoint participant subsets sum additively.
+\end{theorem}
+
+\begin{theorem}[Whole-Member Visibility and Magnitude Separation]
+Representing each coupled economy as a tuple storing per-member projections (holdings, viability deficit, live promise balance, live repair balance, and directed wronging) prevents aggregate netting from hiding individual harms. For example, take two two-person economies with identical aggregate unit count ($2$) and aggregate reserves ($10$): in Economy 1, Alice and Bob each hold $1$ unit and reserve $5$ above floor $3$ (zero deficit, zero repair); in Economy 2, an unconsented taking moves $1$ unit and $3$ reserve units from Bob to Alice, leaving aggregate totals unchanged ($2$ units, $10$ reserves) while opening a viability deficit ($3 - 2 = 1$) and repair balance ($1$) on Bob. Likewise, a $1$-unit taking and a $2$-unit taking share identical binary wronging flags yet remain separated by the distinct repair balances ($1 \neq 2$). (Unifying all quantitative multi-event state transitions into one coupled transition system remains open work beyond the single-step primitives in the companion code.)
+\end{theorem}
+
+\section{Property, Bilateral Trade, and Unrelied-On Forward Contracts}
+
+\begin{proposition}[Property Custody and Bilateral Trade]
+In the restricted model where the custodian map $\mathrm{owner} : U \to P$ also carries alienation and exclusion entitlement, taking unit $u$ without the current owner's five-clause \texttt{FreeYes} (outside \textsc{UBP}(a)'s active-defense exception) violates \textsc{UBP} and wrongs $\mathrm{owner}(u)$. A consented bilateral swap of two owned units conserves total units $|U|$ and leaves every bystander's count untouched.
+\end{proposition}
+
+Note what Input E1 does \emph{not} derive: initial title acquisition of unowned resources and legal bailment rules separating physical possession from title remain institutional inputs.
+
+\begin{proposition}[Unrelied-On Forward Contracts]
+When seller and buyer freely accept a fixed-price forward agreement, an open cross-boundary bond ($\Delta J = 0.5$) forms before either party ships or pays. Under \textsc{UBP}, the seller may not walk away merely because a rival offers a higher price prior to delivery: delivery or the buyer's exact-amount free release resolves the bond to zero, while missing the deadline converts unpaid performance into an open repair obligation.
+\end{proposition}
+
+Breach-remedy choice (specific performance versus expectation damages) and bilateral default excuses remain institutional conventions.
+
+\section{Solvent Money Clearing, Productive Time Cost, and Debtor Survival}
+
+Represent nonnegative rational nominal balances $m : P \to \mathbb{Q}_{\ge 0}$ over finite $P$ inside a coupled state $(S, \mathrm{prod}, m, h)$. A serial solvent clearing step transferring $\delta \in \mathbb{Q}_{\ge 0}$ from $p$ to $q$ checks $\delta \le m(p)$ \emph{before} updating; if $\delta \le m(p)$, it updates
+\[
+m'(r) = m(r) + \delta(\mathbf{1}_{r=q} - \mathbf{1}_{r=p}) \qquad \text{for all } r \in P
+\]
+(which preserves $m'(p)=m(p)$ identically on self-transfers $p=q$ and leaves $S$ unchanged); if $\delta > m(p)$, it rejects the attempted double-spend and leaves both $m$ and physical scarcity $S$ strictly unchanged.
+
+\begin{proposition}[Serial Clearing Conservation and Zero Material Creation]
+Every serial solvent clearing step conserves total nominal claims $\sum_p m(p)$, rejects insolvent double-spending without mutating state, and leaves physical resource ownership $S$ and total units $|U|$ strictly unchanged.
+\end{proposition}
+
+Two institutional design choices stand alongside this proposition: preventing concurrent double-spend across disconnected sites while preserving unrestricted full-balance availability requires a coordination or single-writer clearing serialization protocol (whereas pre-partitioning a balance into disjoint site-local quotas prevents concurrent double-spend without a global serializer at the cost of availability), and physical unit conservation does not stop insolvent intermediaries from multiplying unbacked nominal liabilities without solvency reserve rules.
+
+\begin{proposition}[Productive Time Cost and Debtor Survival Floor]
+Whenever a participant holds scarce capital whose counterfactual deployment at fixed labor $\mathrm{lab}$ yields strictly positive net marginal output beyond returning principal ($\mathrm{yield}(0,\mathrm{lab}) + 1 < \mathrm{yield}(1,\mathrm{lab})$ under Input E2; note Input E2's upper bound $\mathrm{yield}\le M(\mathrm{inp}+\mathrm{lab})$ and zero-free-lunch $\mathrm{yield}(0,0)=0$ ensure finite output without themselves forcing positive capital return), lending one unit at zero interest incurs strictly positive foregone output $\mathrm{yield}(1,\mathrm{lab}) - (\mathrm{yield}(0,\mathrm{lab}) + 1) > 0$ (whereas lending an idle surplus unit with zero counterfactual use carries zero delay cost). Now suppose a debtor owes a valid matured repair balance $\mathrm{repairBal} > 0$. Under bare \textsc{UBP}(a) alone, every non-consensual seizure is forbidden; conditionally under optional Institutional Enforcement Rule E3, authorized collection of $\mathrm{seize\_amt} > 0$ that breaches the debtor's physical survival floor ($\mathrm{reserve} - \mathrm{seize\_amt} < \mathrm{floor}$) or exceeds owed debt ($\mathrm{seize\_amt} > \mathrm{repairBal}$) or compels involuntary labor remains forbidden and wrongs the debtor, whereas accepting a viable partial payment $\mathrm{pay\_amt} < \mathrm{repairBal}$ keeping $\mathrm{reserve} - \mathrm{pay\_amt} \ge \mathrm{floor}$ is permitted and preserves the exact residual repair debt $\mathrm{repairBal} - \mathrm{pay\_amt} > 0$.
+\end{proposition}
+
+Distinguishing an unmatured loan from a presently due repayment additionally requires an explicit maturity-date gate ($t_{\text{now}} \ge t_{\text{due}}$), as exposed by Case \texttt{BT14} of our blind test.
+
+\section{Markets, Externalities, and the Commons}
+
+\begin{proposition}[Honest Competition vs.\ Profitable Third-Party Externalities]
+Truthful price competition crosses no competitor's boundary and wrongs no one. By contrast, when two trading parties execute a unit-conserving bilateral trade with joint gain $g_A + g_B > d_C$ while imposing unconsented damage $d_C > 0$ on distinct bystander $C$, the externality violates \textsc{UBP} and wrongs $C$ despite strictly positive aggregate surplus $g_A + g_B - d_C > 0$.
+\end{proposition}
+
+\begin{theorem}[Conditional Commons Proportionality and Baseline Sensitivity]
+When over-extraction from a shared renewable commons causes repairable damage $D \ge 0$ over a positive total allocation base $T > 0$, any common anonymous univariate liability rule $g : [0,T] \to [0,\infty)$ satisfying disjoint-port splitting invariance $g(x+y)=g(x)+g(y)$, nonnegativity, and conservation $g(T)=D$ is uniquely forced without continuity (via the classic monotonic Cauchy argument \cite{Cauchy1821}) to proportional attribution $g(x) = (D/T)x$, assigning zero liability to non-extractors.
+\end{theorem}
+
+\paragraph{Aquifer benchmark and institutional sensitivity \textbf{[Calculated]}.}
+On a shared aquifer with sustainable recharge $10$, individual withdrawals $(8, 4, 2)$ totaling gross allocation base $T = 14$ (net physical overdraw $14 - 10 = 4$), and damage $D = 420$, applying anonymous univariate splitting invariance to the gross withdrawal base $T = 14$ assigns exact repair shares $(240, 120, 60)$ summing to $420$. Relaxing anonymity admits chronological sequential-excess liability $L(s,x)=105[(s+x-10)_+ - (s-10)_+]$, which satisfies sequential splitting while assigning $(0, 210, 210)$. Even preserving anonymity, nullity, nonnegativity, and conservation without aggregate-only univariate splitting admits the Shapley value \cite{Shapley1953}, which yields $(3/2, 1/2)$ whereas proportional attribution yields $(12/7, 2/7)$ at recharge $5$ and withdrawals $(6,1)$; splitting $6 \to (3,3)$ gives 3-player Shapley shares $(5/6, 5/6, 1/3)$ with combined split share $5/3 \neq 3/2$. Thus simultaneous proportional attribution, chronological seniority, and cooperative-game rules represent distinct institutional baselines.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{2.0cm}p{6.2cm}p{6.2cm}@{}}
+\toprule
+Domain & Derived Structural Constraint & Unforced Institutional Choice \\
+\midrule
+Property & Single-unit counting; no unconsented taking & Initial title acquisition; custody vs.\ title \\
+Contracts & Unrelied-on forward binding; deadline $\to$ repair & Specific performance vs.\ damages; due-date grace \\
+Money & Serial solvent clearing conservation; zero material minting & Concurrent coordination vs.\ site quotas; reserve ratios \\
+Debt & Survival floor (under E3) and residual balance preserved & Enforcement rule E3 itself; FIFO vs.\ LIFO queues \\
+Markets & Competition allowed; externalities forbidden & Price discovery format; exchange rules \\
+Commons & Proportional split under anonymous splitting & Simultaneous vs.\ chronological or Shapley base \\
+\bottomrule
+\end{tabular}
+\caption{Exact separation between derived economic constraints and open institutional choices.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Cauchy1821} A.-L.~Cauchy, \emph{Cours d'analyse de l'\'Ecole Royale Polytechnique} (1821); see also J.~Acz\'el, \emph{Lectures on Functional Equations and Their Applications}, Academic Press (1966).
+\bibitem{Shapley1953} L.~S.~Shapley, ``A Value for $n$-Person Games,'' in \emph{Contributions to the Theory of Games}, Vol.~II, Princeton University Press (1953), pp.~307--317.
+\end{thebibliography}
+
+\end{document}
