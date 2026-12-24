@@ -1,0 +1,1276 @@
+{
+  "provenance": "[Calculated]",
+  "fixture_count": 71,
+  "fixtures": [
+    {
+      "id": "pair_boost_diag_2",
+      "category": "reversible_pairs",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0.5
+          ]
+        ]
+      },
+      "outputs": {
+        "det": 1.0,
+        "price": 1.125,
+        "inv_price": 1.125,
+        "J_4": 1.125
+      }
+    },
+    {
+      "id": "pair_unit_shear_golden",
+      "category": "reversible_pairs",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "outputs": {
+        "det": 1.0,
+        "price": 0.5,
+        "phi_sq": 2.618033988749895,
+        "J_phi_sq": 0.5
+      }
+    },
+    {
+      "id": "pair_complex_unimodular",
+      "category": "reversible_pairs",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M": [
+          [
+            "1+1j",
+            "1j"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "outputs": {
+        "abs_det": 0.9999999999999998,
+        "price": 1.5,
+        "sos_price": 1.4999999999999998,
+        "J_sigma_max_sq": 1.4999999999999987
+      }
+    },
+    {
+      "id": "pair_nonreversible_control",
+      "category": "reversible_pairs",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "outputs": {
+        "abs_det": 2.0,
+        "price": 1.5,
+        "inv_price": -0.375,
+        "reversible": false
+      }
+    },
+    {
+      "id": "pair_zero_price_nonunitary_control",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M": [
+          [
+            "sqrt(3/2)",
+            0
+          ],
+          [
+            0,
+            "sqrt(1/2)"
+          ]
+        ]
+      },
+      "outputs": {
+        "price": 0.0,
+        "abs_det": 0.8660254037844386,
+        "unitary_err": 0.4999999999999999,
+        "is_unitary": false,
+        "is_reversible": false
+      }
+    },
+    {
+      "id": "pair_pauli_average_law",
+      "category": "reversible_pairs",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "A": "complex_unimodular",
+        "B": "unit_shear"
+      },
+      "outputs": {
+        "lhs": 3.75,
+        "rhs": 3.75
+      }
+    },
+    {
+      "id": "pair_three_component_control",
+      "category": "reversible_pairs",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M3": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "outputs": {
+        "det": 1.0,
+        "price_M": 0.6666666666666667,
+        "price_Minv": 1.0,
+        "reversible": false
+      }
+    },
+    {
+      "id": "pair_bounded_nonunitary_counterexample",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "M": [
+          [
+            0,
+            -4
+          ],
+          [
+            0.25,
+            0
+          ]
+        ],
+        "S": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0.5
+          ]
+        ]
+      },
+      "outputs": {
+        "det": 1.0,
+        "price_frac": "225/32",
+        "price_float": 7.03125,
+        "M4_eq_I": true,
+        "continuous_max_singular_val": 4.0,
+        "continuous_min_singular_val": 0.25
+      }
+    },
+    {
+      "id": "kernel_ladder_m0",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "m": 0,
+        "ratio": "1"
+      },
+      "outputs": {
+        "J_frac": "0",
+        "J_float": 0.0,
+        "K_exp": 1.0,
+        "K_J_frac": "1",
+        "K_J_float": 1.0
+      }
+    },
+    {
+      "id": "kernel_ladder_m1",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "m": 1,
+        "ratio": "7/4"
+      },
+      "outputs": {
+        "J_frac": "9/56",
+        "J_float": 0.16071428571428573,
+        "K_exp": 0.8515353321631064,
+        "K_J_frac": "56/65",
+        "K_J_float": 0.8615384615384616
+      }
+    },
+    {
+      "id": "kernel_ladder_m2",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "m": 2,
+        "ratio": "49/16"
+      },
+      "outputs": {
+        "J_frac": "1089/1568",
+        "J_float": 0.6945153061224489,
+        "K_exp": 0.4993164049473087,
+        "K_J_frac": "1568/2657",
+        "K_J_float": 0.590139254798645
+      }
+    },
+    {
+      "id": "kernel_ladder_m3",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "m": 3,
+        "ratio": "343/64"
+      },
+      "outputs": {
+        "J_frac": "77841/43904",
+        "J_float": 1.7729819606413995,
+        "K_exp": 0.16982581911267755,
+        "K_J_frac": "43904/121745",
+        "K_J_float": 0.3606226128383096
+      }
+    },
+    {
+      "id": "kernel_ladder_m4",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "m": 4,
+        "ratio": "2401/256"
+      },
+      "outputs": {
+        "J_frac": "4601025/1229312",
+        "J_float": 3.742764245366514,
+        "K_exp": 0.023688531631398925,
+        "K_J_frac": "1229312/5830337",
+        "K_J_float": 0.21084750332613705
+      }
+    },
+    {
+      "id": "kernel_exp_neg_J_refutation",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "weights": [
+          1,
+          -4,
+          6,
+          -4,
+          1
+        ]
+      },
+      "outputs": {
+        "Q_exp_exact": -0.08007456775866387,
+        "Q_exp_decimal_ub": -0.00936,
+        "min_eig_G_exp": -0.0032139286819273614,
+        "min_eig_G_exp_mp": -0.0032139286819272443,
+        "d8_at_zero": -43.0,
+        "moment_cs_gap": 3.0,
+        "bessel_2K_xi0": 0.8420488764814167,
+        "bessel_2K_xi4": -0.004321427196470602,
+        "Q_exp_at_r1p9": -0.003032990016765671,
+        "Q_exp_at_r2p0": 0.208288162540766,
+        "is_gram_psd": false
+      }
+    },
+    {
+      "id": "kernel_exp_neg_tJ_multi_t",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "t_values": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "n": 9,
+        "r": "7/4"
+      },
+      "outputs": {
+        "checks": [
+          {
+            "t": 0.5,
+            "m2": 0.5,
+            "m4": 0.25,
+            "m6": -1.375,
+            "m4sq_minus_m2m6": 0.75,
+            "formula_m4sq_minus_m2m6": 0.75,
+            "gram_n9_r7_4_min_eig": -0.0487771159241159,
+            "is_gram_psd": false
+          },
+          {
+            "t": 1.0,
+            "m2": 1.0,
+            "m4": 2.0,
+            "m6": 1.0,
+            "m4sq_minus_m2m6": 3.0,
+            "formula_m4sq_minus_m2m6": 3.0,
+            "gram_n9_r7_4_min_eig": -0.02122421050706717,
+            "is_gram_psd": false
+          },
+          {
+            "t": 2.0,
+            "m2": 2.0,
+            "m4": 10.0,
+            "m6": 62.0,
+            "m4sq_minus_m2m6": -24.0,
+            "formula_m4sq_minus_m2m6": -24.0,
+            "gram_n9_r7_4_min_eig": -0.00688065595801705,
+            "is_gram_psd": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kernel_reciprocal_J_psd",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "r": "7/4",
+        "weights": [
+          1,
+          -4,
+          6,
+          -4,
+          1
+        ]
+      },
+      "outputs": {
+        "Q_J_frac": "455359208021550/377195360503741",
+        "Q_J_exact": 1.2072237776557535,
+        "Q_J_laplace": 1.2072237776557535,
+        "min_eig_G_J": 0.012113017115437896,
+        "is_gram_psd": true
+      }
+    },
+    {
+      "id": "kernel_reciprocal_J_hankel_fail",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "u_points": [
+          0.0,
+          1.0
+        ]
+      },
+      "outputs": {
+        "hankel_det": -0.15417211277994639,
+        "is_hankel_psd": false
+      }
+    },
+    {
+      "id": "kernel_damping_decay",
+      "category": "kernels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "gamma": 1.0,
+        "t": 10.0
+      },
+      "outputs": {
+        "exp_neg_gamma_t": 4.5399929762484854e-05,
+        "norm_sq": 2.061153622438558e-09,
+        "scalar_damping_price": -0.9999999979388464
+      }
+    },
+    {
+      "id": "two_mirror_E_0p0",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 0.0,
+        "d": 1.0
+      },
+      "outputs": {
+        "phi_half_angle": 0.0,
+        "theta_full_angle": 0.0,
+        "cos_phi_sech": 1.0,
+        "sin_phi_tanh": 0.0,
+        "cos_theta": 1.0,
+        "sin_theta": 0.0,
+        "U_price": 0.0,
+        "U_det_re": 1.0
+      }
+    },
+    {
+      "id": "two_mirror_E_0p1",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 0.1,
+        "d": 0.951229424500714
+      },
+      "outputs": {
+        "phi_half_angle": 0.04997917967805184,
+        "theta_full_angle": 0.09995835935610368,
+        "cos_phi_sech": 0.998751300760889,
+        "sin_phi_tanh": 0.04995837495787998,
+        "cos_theta": 0.9950083215431356,
+        "sin_theta": 0.0997919839461657,
+        "U_price": -2.220446049250313e-16,
+        "U_det_re": 1.0
+      }
+    },
+    {
+      "id": "two_mirror_E_0p25",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 0.25,
+        "d": 0.8824969025845955
+      },
+      "outputs": {
+        "phi_half_angle": 0.12467574498946848,
+        "theta_full_angle": 0.24935148997893697,
+        "cos_phi_sech": 0.9922380414751257,
+        "sin_phi_tanh": 0.1243530017715962,
+        "cos_theta": 0.9690726619007866,
+        "sin_theta": 0.2467755578588029,
+        "U_price": -2.220446049250313e-16,
+        "U_det_re": 0.9999999999999999
+      }
+    },
+    {
+      "id": "two_mirror_E_0p5",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 0.5,
+        "d": 0.7788007830714049
+      },
+      "outputs": {
+        "phi_half_angle": 0.24743579898243148,
+        "theta_full_angle": 0.49487159796486296,
+        "cos_phi_sech": 0.9695436291402145,
+        "sin_phi_tanh": 0.24491866240370913,
+        "cos_theta": 0.8800296976127557,
+        "sin_theta": 0.4749186575821183,
+        "U_price": 2.220446049250313e-16,
+        "U_det_re": 1.0
+      }
+    },
+    {
+      "id": "two_mirror_E_1p0",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 1.0,
+        "d": 0.6065306597126334
+      },
+      "outputs": {
+        "phi_half_angle": 0.48038107913372946,
+        "theta_full_angle": 0.9607621582674589,
+        "cos_phi_sech": 0.886818883970074,
+        "sin_phi_tanh": 0.46211715726000974,
+        "cos_theta": 0.5728954659318553,
+        "sin_theta": 0.81962844332949,
+        "U_price": -1.1102230246251565e-16,
+        "U_det_re": 0.9999999999999999
+      }
+    },
+    {
+      "id": "two_mirror_E_2p0",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 2.0,
+        "d": 0.36787944117144233
+      },
+      "outputs": {
+        "phi_half_angle": 0.8657694832396586,
+        "theta_full_angle": 1.7315389664793173,
+        "cos_phi_sech": 0.6480542736638855,
+        "sin_phi_tanh": 0.7615941559557649,
+        "cos_theta": -0.16005131677194773,
+        "sin_theta": 0.9871086951291462,
+        "U_price": -3.3306690738754696e-16,
+        "U_det_re": 0.9999999999999998
+      }
+    },
+    {
+      "id": "two_mirror_E_4p0",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 4.0,
+        "d": 0.1353352832366127
+      },
+      "outputs": {
+        "phi_half_angle": 1.301760336046015,
+        "theta_full_angle": 2.60352067209203,
+        "cos_phi_sech": 0.2658022288340797,
+        "sin_phi_tanh": 0.9640275800758169,
+        "cos_theta": -0.858698350293671,
+        "sin_theta": 0.5124813588833528,
+        "U_price": -2.220446049250313e-16,
+        "U_det_re": 0.9999999999999999
+      }
+    },
+    {
+      "id": "two_mirror_E_8p0",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 8.0,
+        "d": 0.01831563888873418
+      },
+      "outputs": {
+        "phi_half_angle": 1.5341691443347332,
+        "theta_full_angle": 3.0683382886694663,
+        "cos_phi_sech": 0.03661899347368653,
+        "sin_phi_tanh": 0.999329299739067,
+        "cos_theta": -0.9973180986339482,
+        "sin_theta": 0.07318886621041726,
+        "U_price": 4.440892098500626e-16,
+        "U_det_re": 1.0000000000000004
+      }
+    },
+    {
+      "id": "two_mirror_E_neg1p0",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": -1.0,
+        "d": 1.6487212707001282
+      },
+      "outputs": {
+        "phi_half_angle": -0.48038107913372946,
+        "theta_full_angle": -0.9607621582674589,
+        "U_price": 0.0,
+        "U_det_re": 1.0
+      }
+    },
+    {
+      "id": "two_mirror_linear_parametrization",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "parametrization": "d = tan(pi/4 - E/4)",
+        "test_Es": [
+          -2.0,
+          -0.7,
+          0.0,
+          0.5,
+          1.2,
+          2.4
+        ]
+      },
+      "outputs": {
+        "max_linear_rot_match_err": 2.2204460492503136e-16
+      }
+    },
+    {
+      "id": "trotter_N_1",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 1.0,
+        "N": 1
+      },
+      "outputs": {
+        "total_angle": 0.9607621582674589,
+        "angle_deficit": 0.03923784173254108,
+        "asymptotic_prediction": 0.041666666666666664,
+        "deficit_to_asymptotic_ratio": 0.9417082015809859
+      }
+    },
+    {
+      "id": "trotter_N_2",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 1.0,
+        "N": 2
+      },
+      "outputs": {
+        "total_angle": 0.9897431959297259,
+        "angle_deficit": 0.010256804070274073,
+        "asymptotic_prediction": 0.010416666666666666,
+        "deficit_to_asymptotic_ratio": 0.984653190746311
+      }
+    },
+    {
+      "id": "trotter_N_4",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 1.0,
+        "N": 4
+      },
+      "outputs": {
+        "total_angle": 0.9974059599157479,
+        "angle_deficit": 0.002594040084252125,
+        "asymptotic_prediction": 0.0026041666666666665,
+        "deficit_to_asymptotic_ratio": 0.996111392352816
+      }
+    },
+    {
+      "id": "trotter_N_8",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 1.0,
+        "N": 8
+      },
+      "outputs": {
+        "total_angle": 0.9993495933956931,
+        "angle_deficit": 0.0006504066043069301,
+        "asymptotic_prediction": 0.0006510416666666666,
+        "deficit_to_asymptotic_ratio": 0.9990245442154446
+      }
+    },
+    {
+      "id": "trotter_N_16",
+      "category": "two_mirror",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "E": 1.0,
+        "N": 16
+      },
+      "outputs": {
+        "total_angle": 0.9998372793084946,
+        "angle_deficit": 0.00016272069150535806,
+        "asymptotic_prediction": 0.00016276041666666666,
+        "deficit_to_asymptotic_ratio": 0.9997559286089199
+      }
+    },
+    {
+      "id": "faces_x_1_2",
+      "category": "comparison_faces",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "x": "1/2"
+      },
+      "outputs": {
+        "J_frac": "1/4",
+        "D_frac": "-3/4",
+        "reconstruct_err": 0.0,
+        "hyperbolic_id_err": 0.0
+      }
+    },
+    {
+      "id": "faces_x_1",
+      "category": "comparison_faces",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "x": "1"
+      },
+      "outputs": {
+        "J_frac": "0",
+        "D_frac": "0",
+        "reconstruct_err": 0.0,
+        "hyperbolic_id_err": 0.0
+      }
+    },
+    {
+      "id": "faces_x_7_4",
+      "category": "comparison_faces",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "x": "7/4"
+      },
+      "outputs": {
+        "J_frac": "9/56",
+        "D_frac": "33/56",
+        "reconstruct_err": 0.0,
+        "hyperbolic_id_err": 0.0
+      }
+    },
+    {
+      "id": "faces_x_2",
+      "category": "comparison_faces",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "x": "2"
+      },
+      "outputs": {
+        "J_frac": "1/4",
+        "D_frac": "3/4",
+        "reconstruct_err": 0.0,
+        "hyperbolic_id_err": 0.0
+      }
+    },
+    {
+      "id": "faces_x_4",
+      "category": "comparison_faces",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "x": "4"
+      },
+      "outputs": {
+        "J_frac": "9/8",
+        "D_frac": "15/8",
+        "reconstruct_err": 0.0,
+        "hyperbolic_id_err": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q0",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 0,
+        "angle_deg": 0.0
+      },
+      "outputs": {
+        "spatial_x": 1.0,
+        "spatial_y": -0.0,
+        "spinor_overlap_re": 0.9999999999999998,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q1",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 1,
+        "angle_deg": 90.0
+      },
+      "outputs": {
+        "spatial_x": 1.7938038903913487e-16,
+        "spatial_y": 1.0,
+        "spinor_overlap_re": 0.7071067811865475,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q2",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 2,
+        "angle_deg": 180.0
+      },
+      "outputs": {
+        "spatial_x": -1.0,
+        "spatial_y": 1.2246467991473532e-16,
+        "spinor_overlap_re": 6.123233995736765e-17,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q3",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 3,
+        "angle_deg": 270.0
+      },
+      "outputs": {
+        "spatial_x": -1.9967346175427393e-16,
+        "spatial_y": -1.0,
+        "spinor_overlap_re": -0.7071067811865474,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q4",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 4,
+        "angle_deg": 360.0
+      },
+      "outputs": {
+        "spatial_x": 1.0,
+        "spatial_y": -2.4492935982947064e-16,
+        "spinor_overlap_re": -0.9999999999999998,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q5",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 5,
+        "angle_deg": 450.0
+      },
+      "outputs": {
+        "spatial_x": 3.363896349075124e-16,
+        "spatial_y": 1.0000000000000002,
+        "spinor_overlap_re": -0.7071067811865476,
+        "price": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "spin_half_q6",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 6,
+        "angle_deg": 540.0
+      },
+      "outputs": {
+        "spatial_x": -1.0,
+        "spatial_y": 3.6739403974420594e-16,
+        "spinor_overlap_re": -1.8369701987210294e-16,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q7",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 7,
+        "angle_deg": 630.0
+      },
+      "outputs": {
+        "spatial_x": -4.677050100851671e-16,
+        "spatial_y": -1.0,
+        "spinor_overlap_re": 0.7071067811865472,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_q8",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "quarter_turns": 8,
+        "angle_deg": 720.0
+      },
+      "outputs": {
+        "spatial_x": 1.0,
+        "spatial_y": -4.898587196589413e-16,
+        "spinor_overlap_re": 0.9999999999999998,
+        "price": 0.0
+      }
+    },
+    {
+      "id": "spin_half_hopf_and_offaxis",
+      "category": "spin_half",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "axis": [
+          1,
+          1,
+          1
+        ],
+        "angles": [
+          "2pi",
+          "4pi"
+        ]
+      },
+      "outputs": {
+        "hopf_null_err": 2.7755575615628914e-17,
+        "hopf_phase_inv_err": 1.1151203222504215e-16,
+        "off_axis_2pi_neg_I_err": 9.999199243478977e-17,
+        "off_axis_4pi_pos_I_err": 1.9998398486957954e-16
+      }
+    },
+    {
+      "id": "u2_no_sign_flip_counterexample",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "V_z": "diag(1, exp(i*theta))",
+        "theta_test": 1.2,
+        "theta_return": "2pi"
+      },
+      "outputs": {
+        "provenance": "[Calculated]",
+        "Vz_price": 0.0,
+        "Vz_same_spatial_action_err": 4.449553062973864e-16,
+        "Vz_2pi_pos_I_err": 2.4492935982947064e-16
+      }
+    },
+    {
+      "id": "u2_nonunit_det_sign_flip_counterexample",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "W_z": "diag(exp(i*theta/2), exp(3i*theta/2))",
+        "theta_test": 1.2,
+        "theta_flip": "2pi",
+        "theta_return": "4pi"
+      },
+      "outputs": {
+        "provenance": "[Calculated]",
+        "Wz_price": 0.0,
+        "Wz_det_dist_from_1": 1.8640781719344526,
+        "Wz_same_spatial_action_err": 2.482534153247273e-16,
+        "Wz_2pi_neg_I_err": 3.6739403974420594e-16,
+        "Wz_4pi_pos_I_err": 7.347880794884119e-16,
+        "Wz_fringe_at_pi_2": 5.551115123125783e-17,
+        "Rz_fringe_at_pi_2": 0.7071067811865476
+      }
+    },
+    {
+      "id": "su2_discontinuous_countermodel",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "U_disc": "R_z(theta mod 2pi)",
+        "theta_test": "1.2 + 2pi",
+        "theta_return": "2pi"
+      },
+      "outputs": {
+        "provenance": "[Calculated]",
+        "Ud_price": 0.0,
+        "Ud_det_re": 1.0,
+        "Ud_same_spatial_action_err": 4.577566798522237e-16,
+        "Ud_0_pos_I_err": 0.0,
+        "Ud_2pi_pos_I_err": 0.0
+      }
+    },
+    {
+      "id": "u2_no_4pi_return_counterexample",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "Y_z": "exp(i * theta*(theta-2pi)/(8pi)) * R_z(theta)",
+        "theta_test": 1.2,
+        "angles": [
+          "0",
+          "2pi",
+          "4pi"
+        ]
+      },
+      "outputs": {
+        "provenance": "[Calculated]",
+        "Yz_price": 0.0,
+        "Yz_same_spatial_action_err": 1.1102230246251565e-16,
+        "Yz_0_pos_I_err": 0.0,
+        "Yz_2pi_neg_I_err": 1.2246467991473532e-16,
+        "Yz_4pi_neg_I_err": 3.6739403974420594e-16
+      }
+    },
+    {
+      "id": "born_p_0p5",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 0.5
+      },
+      "outputs": {
+        "w_half_sum": 1.681792830507429,
+        "residual_equal": 0.681792830507429,
+        "residual_345": 0.6690238602413991,
+        "satisfies_additivity": false
+      }
+    },
+    {
+      "id": "born_p_1p0",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 1.0
+      },
+      "outputs": {
+        "w_half_sum": 1.414213562373095,
+        "residual_equal": 0.4142135623730949,
+        "residual_345": 0.3999999999999999,
+        "satisfies_additivity": false
+      }
+    },
+    {
+      "id": "born_p_1p5",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 1.5
+      },
+      "outputs": {
+        "w_half_sum": 1.1892071150027208,
+        "residual_equal": 0.1892071150027208,
+        "residual_345": 0.18029975434482282,
+        "satisfies_additivity": false
+      }
+    },
+    {
+      "id": "born_p_2p0",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 2.0
+      },
+      "outputs": {
+        "w_half_sum": 0.9999999999999998,
+        "residual_equal": -2.220446049250313e-16,
+        "residual_345": 0.0,
+        "satisfies_additivity": true
+      }
+    },
+    {
+      "id": "born_p_2p5",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 2.5
+      },
+      "outputs": {
+        "w_half_sum": 0.8408964152537144,
+        "residual_equal": -0.1591035847462856,
+        "residual_345": -0.14871179683311975,
+        "satisfies_additivity": false
+      }
+    },
+    {
+      "id": "born_p_3p0",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 3.0
+      },
+      "outputs": {
+        "w_half_sum": 0.7071067811865474,
+        "residual_equal": -0.29289321881345265,
+        "residual_345": -0.2719999999999999,
+        "satisfies_additivity": false
+      }
+    },
+    {
+      "id": "born_p_4p0",
+      "category": "born_rule",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "p": 4.0
+      },
+      "outputs": {
+        "w_half_sum": 0.49999999999999983,
+        "residual_equal": -0.5000000000000002,
+        "residual_345": -0.4607999999999999,
+        "satisfies_additivity": false
+      }
+    },
+    {
+      "id": "born_normalized_countermodel_3u2_minus_2u3",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "g": "3u^2 - 2u^3",
+        "amplitudes": [
+          "3/5",
+          "4/5"
+        ],
+        "c3_unit_squared": [
+          "1/4",
+          "1/4",
+          "1/2"
+        ]
+      },
+      "outputs": {
+        "g_9_25_frac": "4617/15625",
+        "g_9_25_float": 0.295488,
+        "g_16_25_frac": "11008/15625",
+        "g_16_25_float": 0.704512,
+        "sum_345_frac": "1",
+        "unnorm_lhs_frac": "11/128",
+        "unnorm_rhs_frac": "5/32",
+        "c3_unit_vec_sum_frac": "13/16",
+        "c3_born_sum_frac": "1"
+      }
+    },
+    {
+      "id": "incompat_Z_destroys_X",
+      "category": "incompatibility",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "state": "|+>",
+        "channel": "measure_Z"
+      },
+      "outputs": {
+        "tr_before_X": 0.9999999999999998,
+        "tr_after_X": 0.0,
+        "tr_arb_Z_before": 0.39999999999999997,
+        "tr_arb_Z_after": 0.39999999999999997
+      }
+    },
+    {
+      "id": "chsh_classical_bound",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "assignments": 16
+      },
+      "outputs": {
+        "unique_values": [
+          -2,
+          2
+        ],
+        "max_abs_S": 2
+      }
+    },
+    {
+      "id": "chsh_beta_0p0deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 0.0,
+        "beta_rad": 0.0
+      },
+      "outputs": {
+        "S_bell": 1.9999999999999996,
+        "S_product_00": 2.0,
+        "sos_identity_err": 8.881784197001252e-16,
+        "violates_classical": false
+      }
+    },
+    {
+      "id": "chsh_beta_22p5deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 22.5,
+        "beta_rad": 0.39269908169872414
+      },
+      "outputs": {
+        "S_bell": 2.6131259297527523,
+        "S_product_00": 1.8477590650225735,
+        "sos_identity_err": 3.552713678800501e-15,
+        "violates_classical": true
+      }
+    },
+    {
+      "id": "chsh_beta_45p0deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 45.0,
+        "beta_rad": 0.7853981633974483
+      },
+      "outputs": {
+        "S_bell": 2.8284271247461894,
+        "S_product_00": 1.4142135623730951,
+        "sos_identity_err": 1.7763568394002505e-15,
+        "violates_classical": true
+      }
+    },
+    {
+      "id": "chsh_beta_67p5deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 67.5,
+        "beta_rad": 1.1780972450961724
+      },
+      "outputs": {
+        "S_bell": 2.6131259297527527,
+        "S_product_00": 0.7653668647301797,
+        "sos_identity_err": 0.0,
+        "violates_classical": true
+      }
+    },
+    {
+      "id": "chsh_beta_90p0deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 90.0,
+        "beta_rad": 1.5707963267948966
+      },
+      "outputs": {
+        "S_bell": 1.9999999999999996,
+        "S_product_00": 1.2246467991473532e-16,
+        "sos_identity_err": 0.0,
+        "violates_classical": false
+      }
+    },
+    {
+      "id": "chsh_beta_135p0deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 135.0,
+        "beta_rad": 2.356194490192345
+      },
+      "outputs": {
+        "S_bell": 3.14018491736755e-16,
+        "S_product_00": -1.414213562373095,
+        "sos_identity_err": 8.881784197001252e-16,
+        "violates_classical": false
+      }
+    },
+    {
+      "id": "chsh_beta_180p0deg",
+      "category": "chsh",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "beta_deg": 180.0,
+        "beta_rad": 3.141592653589793
+      },
+      "outputs": {
+        "S_bell": -1.9999999999999993,
+        "S_product_00": -2.0,
+        "sos_identity_err": 8.881784197001252e-16,
+        "violates_classical": false
+      }
+    },
+    {
+      "id": "real_only_countermodel",
+      "category": "countermodels",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "groups": [
+          "SO(2)",
+          "O(2)",
+          "SU(2)"
+        ]
+      },
+      "outputs": {
+        "so2_commutator_norm": 0.0,
+        "o2_reflection_commutator_norm": 1.92,
+        "su2_commutator_norm": 0.9999999999999998
+      }
+    },
+    {
+      "id": "randomized_matrix_suite",
+      "category": "randomized_checks",
+      "provenance": "[Calculated]",
+      "inputs": {
+        "seed": 20261223,
+        "unimodular": 25,
+        "nonunimodular": 10,
+        "pauli": 25,
+        "tsirelson": 15
+      },
+      "outputs": {
+        "max_reversibility_err": 3.1086244689504383e-15,
+        "max_sos_err": 1.7763568394002505e-15,
+        "min_nonreversible_price_gap": 1.2071011881022007,
+        "max_pauli_avg_err": 7.105427357601002e-15,
+        "max_tsirelson_sos_err": 4.441356336451495e-15,
+        "max_tsirelson_spectral_norm": 2.8100108145285145,
+        "max_tsirelson_excess": -0.018416310217675758
+      }
+    }
+  ]
+}

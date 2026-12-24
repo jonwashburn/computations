@@ -1,0 +1,778 @@
+% !TEX program = lualatex
+\documentclass[11pt]{article}
+\usepackage{recognitionphysics-paper}
+\geometry{a4paper,margin=23mm,headheight=15pt}
+\linespread{1.01}\setlength{\parskip}{.35em}
+\usepackage{array}
+\hypersetup{
+  pdftitle={Unitary Phase Turning, Spin-1/2, and the Born Rule on Reversible Complex Pairs: Exact Constructions, Obstructions, and Additional Premises},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Unitary turning, spin-1/2 double cover, Born rule, and Tsirelson bound},
+  pdfkeywords={Exchange Physics, unitary turning, Gudermannian angle, spin-1/2, Born rule, CHSH, Tsirelson bound, Gram positive-semidefiniteness}
+}
+\RecognitionRunningHeads{Unitary Turning, Spin-1/2, and the Born Rule on Complex Pairs}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\SL}{\mathrm{SL}(2,\C)}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\SO}{\mathrm{SO}(2)}
+\newcommand{\SOthree}{\mathrm{SO}(3)}
+\newcommand{\U}{\mathrm{U}(2)}
+\newcommand{\Otwo}{\mathrm{O}(2)}
+\newcommand{\pr}{\mathcal{P}}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\definecolor{deep}{HTML}{00647C}
+\definecolor{berry}{HTML}{94184D}
+\definecolor{ochre}{HTML}{B86B00}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Unitary Phase Turning, Spin-1/2,\\and the Born Rule on Reversible\\Complex Pairs: Exact Constructions,\\Obstructions, and Additional Premises}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\begin{center}\small
+ORCID: \href{https://orcid.org/0009-0001-8868-7497}{0009-0001-8868-7497}\\[2pt]
+Preprint \quad $\cdot$ \quad Version 1.0 \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Not peer reviewed
+\end{center}
+
+\begin{abstract}
+In Exchange Physics \cite{washburn2026ep}, an elementary two-sided encounter acts on $\C^2$ by an invertible matrix $M$ priced by its mean squared norm gain less one; equal pricing of $M$ and $M^{-1}$ selects $|\det M|=1$ (inducing the proper orthochronous Lorentz action on $2\times 2$ Hermitian matrices \cite{penrose1984,washburn2026ep}) and identifies zero price on that locus with $\U$. Here we establish exact obstructions, explicit constructions, and sufficient additional premises, together with explicit countermodels for four non-implications: boundedness with price reversibility does not imply zero price, zero price on $|\det M|=1$ does not fix the $360^\circ$ spinor sign or $720^\circ$ return, $\det U=1$ without continuity does not fix $U(2\pi)=-I$, and magnitude-only normalization on $\C^2$ alone does not force the Born square rule. Specific to this paper are an explicit five-point rational witness refuting Gram positive-semidefiniteness of $\exp(-J)$ (quadratic form $-0.0801 < 0$, minimum Gram eigenvalue $-0.00321 < 0$), the unified obstruction and countermodel catalog on reversible complex pairs, and the accompanying verification package.
+
+We organize four results. (1)~Positive-rate scalar damping violates $|\det M|=1$ and decays to zero, yet boundedness on $\C^2$ does not force zero price (periodic counterexample of price $225/32=7.03125$), so norm preservation is adopted as Premise~P3; independently, $\exp(-tJ)$ fails Gram positive-semidefiniteness for every $t>0$ (proved via analytic continuation at $y=2\pi$, complemented by the rational witness at $t=1$, $r=7/4$), whereas the Cauchy-rescaled kernel $K_J(x,y)=2xy/(x^2+y^2)$ is universally Gram positive-semidefinite (yet fails the Euclidean-time Hankel test). (2)~Composing two swapped Hermitian reflections in the coordinate choice $d=e^{-E/2}$ gives a zero-price $\SO\subset\SU$ rotation through $\varphi(E)=2\arctan(\sinh(E/2))=E-E^3/24+O(E^5)$, converging in fine steps to $\exp(-iE\sigma_y)$. (3)~On $|\det M|=1$, zero price selects $\U$ rather than $\SU$; every continuous lift $U(\theta)\in\U$ with $U(0)=I$ inducing spatial rotation $R_{\hat n}(\theta)$ factors uniquely as $U(\theta)=e^{i\alpha(\theta)}R_{\hat n}(\theta)$ with $\alpha(0)=0$, so $U(2\pi)=-I$ holds iff $\alpha(2\pi)\in 2\pi\mathbb{Z}$, $U(4\pi)=+I$ additionally needs $\alpha(4\pi)\in 2\pi\mathbb{Z}$, and the standard $\cos(\theta/2)$ fringe law needs $\alpha\equiv 0$ (supplied by $\det U(\theta)=1$ with continuity). (4)~For a nonnegative magnitude-only weight with $w(1)=1$, unnormalized orthogonal additivity forces $w(r)=r^2$ without continuity (whereas $g(u)=3u^2-2u^3$ survives on normalized $\C^2$, and dimension independence on normalized $\C^3$ or $\C^4$ restores $w(r)=r^2$), $Z$-dephasing erases $X$-coherence on $|+\rangle$, and on $\C^2\otimes\C^2$ with $|\Phi^+\rangle$ and the $\C^4$ expectation rule, local involutions attain the Tsirelson bound $2\sqrt{2}$ above the classical bound $2$.
+\end{abstract}
+
+\section{Scope, motivation, and explicit premises}
+
+In Exchange Physics \cite{washburn2026ep}, an elementary two-sided encounter acts linearly on a two-component complex vector $v\in\C^2$ (a \emph{complex pair}) by an invertible matrix $M$ priced by its mean squared norm gain on unit inputs, less one. Demanding equal price for $M$ and $M^{-1}$ selects $|\det M|=1$; on $2\times 2$ Hermitian comparisons $vv\adj$ this reproduces the textbook proper orthochronous Lorentz action \cite{penrose1984,washburn2026ep}, and the price equals the canonical reciprocal cost $J(\sigma_{\max}^2)=\tfrac{1}{2}(\sigma_{\max}^2+\sigma_{\max}^{-2})-1$ \cite{cost,dalembert} of the larger squared singular value.
+
+Price reversibility alone does not fix dynamical evolution, spinor phase conventions, probability weights, or bipartite entanglement. The purpose of this paper is to exhibit exact obstructions, explicit constructions, countermodels, and sufficient additional premises on the page with full transparency:
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \textbf{Damping, boundedness, and ratio kernels (Section~3).} Positive-rate scalar damping $e^{-\gamma t}$ ($\gamma>0$) drives amplitudes to zero and already violates $|\det M|=1$. Yet boundedness on $\C^2$ does \emph{not} force zero price (Proposition~\ref{prop:bounded-ce} exhibits periodic and continuous bounded non-unitary exchanges of strictly positive price), so norm preservation is adopted explicitly as Premise~P3. In a standalone structural comparison of candidate exchange-cost kernels (Section~3.1), we prove that $\exp(-tJ(x/y))$ fails Gram positive-semidefiniteness for every $t>0$ via analytic continuation at $y=2\pi$ and give an explicit five-point rational witness at $t=1$, $r=7/4$, contrasted with the classical Cauchy-rescaled reciprocal kernel $K_J(x,y)=2xy/(x^2+y^2)$ (which is universally Gram positive-semidefinite, yet fails the Euclidean-time Hankel test).
+\item \textbf{Two-mirror turning construction (Section~4).} On $\C^2$, composing two component-swapped Hermitian reflections $R_1(d),R_2(d)$ gives an explicit zero-price $\SO\subset\SU$ rotation whose $\C^2$ angle in the parametrization $d=e^{-E/2}$ is $\varphi(E)=2\arctan(\sinh(E/2))$ (inducing spatial rotation through $\theta=2\varphi(E)$), converging in fine steps to $\exp(-iE\sigma_y)$.
+\item \textbf{Rotations in $\U$ versus $\SU$ and continuous lifts (Section~5).} On $|\det M|=1$, zero price selects $\U$, which allows $360^\circ$ return to $+I$ ($\diag(1,e^{i\theta})$); we prove that every continuous lift $U(\theta)\in\U$ with $U(0)=I$ inducing spatial rotation $R_{\hat n}(\theta)$ factors uniquely as $U(\theta)=e^{i\alpha(\theta)}R_{\hat n}(\theta)$ ($\alpha(0)=0$), separating the $360^\circ$ sign ($\alpha(2\pi)\in 2\pi\mathbb{Z}$), the $720^\circ$ return ($\alpha(4\pi)\in 2\pi\mathbb{Z}$), and the standard $\cos(\theta/2)$ fringe law ($\alpha\equiv 0$, supplied by $\det U(\theta)=1$ with continuity), alongside explicit countermodels for each omitted requirement.
+\item \textbf{Born rule, dephasing, and CHSH correlations (Section~6).} We prove continuity-free uniqueness of $w(r)=r^2$ from assumed magnitude-only unnormalized orthogonal additivity (Theorem~\ref{thm:born}) alongside the normalized-$\C^2$ countermodel $g(u)=3u^2-2u^3$ (Proposition~\ref{prop:born-ce}) and the normalized-$\C^3$/$\C^4$ dimension-independence route (Proposition~\ref{prop:born-c3}), record $Z$-dephasing erasure of $X$-coherence (Proposition~\ref{prop:incompat}), and prove the classical CHSH bound $2$ and Tsirelson bound $2\sqrt{2}$ on $\C^2\otimes\C^2$ (Theorem~\ref{thm:chsh}).
+\end{enumerate}
+Real-only and higher-dimensional countermodels (Sections~2 and~7) isolate what each premise does, and classical theorems are cited explicitly wherever they enter. Throughout the paper and accompanying verification package we mark epistemic status with five explicit tags: \texttt{[Assumed]} for physical or operational premises, \texttt{[Proved]} for analytical theorems proved on the page from stated hypotheses, \texttt{[Calculated]} for concrete rational, arbitrary-precision, or numerical evaluations in the code, \texttt{[Model input]} for explicit parameter or coordinate choices, and \texttt{[Derived bound]} for derived mathematical or cited literature bounds.
+
+\subsection{Explicit core premises and additional inputs}
+
+Every analytical theorem below follows from linear algebra, real analysis, and the core premises P1--P3 \cite{washburn2026ep}, together with the explicit additional inputs listed immediately below:
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=0.32em,label=\textbf{P\arabic*.}]
+\item \textbf{Complex Pair \textnormal{\texttt{[Assumed]}}.} An elementary two-sided exchange acts on a complex pair $v=(v_0,v_1)^T\in\C^2$, equipped with its standard Hermitian squared norm $\|v\|^2=|v_0|^2+|v_1|^2$, by an invertible complex linear map $M\in\mathrm{GL}(2,\C)$. Composite systems of two independent pairs live on the tensor product $\C^2\otimes\C^2\cong\C^4$.
+\item \textbf{Price Reversibility \textnormal{\texttt{[Assumed]}}.} Every change $M$ and its inverse $M^{-1}$ are priced by the same normalized, unitarily invariant average squared gain less one,
+\begin{equation}\label{eq:price-def}
+\pr(M)=\int_{\|v\|=1}\|Mv\|^2\,d\mu(v)-1=\frac{1}{2}\tr(M\adj M)-1,
+\end{equation}
+where $d\mu$ is any unitarily invariant probability measure on the unit sphere $S^3\subset\C^2$. Admissible elementary exchanges are \emph{price reversible}: $\pr(M^{-1})=\pr(M)$.
+\item \textbf{Composition and Norm-Preserving Isolated Evolution \textnormal{\texttt{[Assumed]}}.} Consecutive exchanges on a pair compose by matrix multiplication. An isolated reversible dynamical step between measurement or recording interactions (measurement itself lies outside P3) preserves squared norm in the reference norm of P1 on every input, that is, $M\in\U$ (which by Theorem~\ref{thm:rev-unitary}(iii) coincides with $\pr(M)=0$ on the price-reversible locus $|\det M|=1$).
+\end{enumerate}
+
+Notice an immediate logical dependence: because every unitary $M\in\U$ automatically satisfies $|\det M|=1$, Premise~P3 already implies Premise~P2. Thus P2 is not invoked independently in Sections~4--6; rather, P2 defines the wider price-reversible class ($|\det M|=1$) analyzed in Sections~2 and~3. The further inputs introduced explicitly in Sections~4--6 are:
+\begin{itemize}[leftmargin=2em,itemsep=0.18em]
+\item \textbf{Section~4 (\texttt{[Model input]}):} the reflections $R_1(d),R_2(d)$ and exponential parametrization $d=e^{-E/2}$.
+\item \textbf{Section~5 (\texttt{[Assumed]}):} identifying the traceless Hermitian coordinates $(x,y,z)$ of \eqref{eq:herm-map} with physical three-dimensional space (required before spin-$1/2$ interferometry applies), together with a continuous lift phase condition ($\alpha(2\pi)\in 2\pi\mathbb{Z}$ for $U(2\pi)=-I$, $\alpha(4\pi)\in 2\pi\mathbb{Z}$ for $U(4\pi)=+I$, or $\alpha\equiv 0$ for the standard $\cos(\theta/2)$ fringe law, supplied by $\det U(\theta)=1$ with continuity and $U(0)=I$).
+\item \textbf{Section~6.1 (\texttt{[Assumed]}):} a nonnegative, magnitude-only, basis-independent readout weight $w(r)$ with $w(1)=1$, together with an additivity condition such as unnormalized orthogonal additivity \eqref{eq:orth-add} or dimension independence on normalized $\C^3$ or $\C^4$ (with the exponent $2$ entering directly through the Euclidean norm $\sqrt{x^2+y^2}$).
+\item \textbf{Section~6.3 (\texttt{[Assumed]}):} the maximally entangled two-pair state $|\Phi^+\rangle\in\C^2\otimes\C^2$ and the $\C^4$ operator expectation functional $\langle v,Sv\rangle$.
+\end{itemize}
+
+\section{Reversible two-sided complex exchanges}
+
+Write $\|M\|_F^2=\tr(M\adj M)=\sum_{i,j=0}^1|m_{ij}|^2$ for the Frobenius squared norm of $M=(m_{ij})\in M_2(\C)$. Because $\tr((MU)\adj(MU))=\tr(U\adj M\adj M U)=\tr(M\adj M)$ for every unitary $U=[u_0,u_1]\in\U$, the price \eqref{eq:price-def} equals the average squared-norm gain over any orthonormal basis $\{u_0,u_1\}$ of $\C^2$:
+\begin{equation}\label{eq:basis-inv}
+\pr(M)=\frac{1}{2}\bigl(\|Mu_0\|^2+\|Mu_1\|^2\bigr)-1.
+\end{equation}
+No preferred basis enters the price.
+
+\begin{theorem}[Price reversibility and zero-price unitarity \cite{washburn2026ep}]\label{thm:rev-unitary}
+Let $M=(m_{ij})\in\mathrm{GL}(2,\C)$.
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item $\pr(M^{-1})=\pr(M)$ if and only if $|\det M|=1$.
+\item Whenever $|\det M|=1$, the price satisfies the exact sum-of-squares identity
+\begin{equation}\label{eq:price-sos}
+\pr(M)=\frac{1}{2}\Bigl(\bigl|m_{00}-(\det M)\,\overline{m_{11}}\bigr|^2+\bigl|m_{01}+(\det M)\,\overline{m_{10}}\bigr|^2\Bigr)\ge 0.
+\end{equation}
+\item Under the hypothesis $|\det M|=1$, $\pr(M)=0$ if and only if $M\adj M=I$, that is, $M\in\U$. Dividing $M\in\U$ by a square root of $\det M$ yields a representative in $\SU$ unique up to sign.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any invertible $2\times 2$ matrix $M$, $M^{-1}=(\det M)^{-1}\bigl(\begin{smallmatrix} m_{11} & -m_{01}\\ -m_{10} & m_{00}\end{smallmatrix}\bigr)$, so $|\det M|^2\|M^{-1}\|_F^2=\|M\|_F^2$. Since $\det M\neq 0$, at least one entry in the first row is nonzero, so $\|M\|_F^2>0$. Therefore
+\[
+\pr(M^{-1})=\pr(M)\iff \|M^{-1}\|_F^2=\|M\|_F^2\iff \bigl(|\det M|^2-1\bigr)\|M\|_F^2=0\iff |\det M|=1,
+\]
+proving~(i).
+
+For~(ii), expand the right-hand side of \eqref{eq:price-sos} with $\Delta=\det M=m_{00}m_{11}-m_{01}m_{10}$:
+\begin{align*}
+|m_{00}-\Delta\overline{m_{11}}|^2+|m_{01}+\Delta\overline{m_{10}}|^2
+&=|m_{00}|^2+|m_{01}|^2+|\Delta|^2\bigl(|m_{11}|^2+|m_{10}|^2\bigr)\\
+&\quad -2\operatorname{Re}\bigl(\overline{\Delta}\,(m_{00}m_{11}-m_{01}m_{10})\bigr).
+\end{align*}
+Because $m_{00}m_{11}-m_{01}m_{10}=\Delta$, the final term equals $-2|\Delta|^2$. Substituting $|\Delta|^2=1$ yields $\|M\|_F^2-2=2\pr(M)$, establishing \eqref{eq:price-sos} and $\pr(M)\ge 0$.
+
+For~(iii), if $M\adj M=I$, then $\tr(M\adj M)=2$ and $\pr(M)=0$. Conversely, if $|\Delta|=1$ and $\pr(M)=0$, both nonnegative squares in \eqref{eq:price-sos} vanish, giving $m_{00}=\Delta\overline{m_{11}}$ and $m_{01}=-\Delta\overline{m_{10}}$. Substituting into $\Delta=m_{00}m_{11}-m_{01}m_{10}=\Delta(|m_{11}|^2+|m_{10}|^2)$ and canceling $\Delta\neq 0$ yields $|m_{10}|^2+|m_{11}|^2=1$. Direct evaluation of $(M\adj M)_{jk}$ using $|\Delta|^2=1$ gives $(M\adj M)_{00}=(M\adj M)_{11}=1$ and $(M\adj M)_{01}=(M\adj M)_{10}=0$, so $M\adj M=I$. Finally, if $M\in\U$, choosing $\zeta\in\C$ with $\zeta^2=\det M$ gives $|\zeta|=1$, so $\pm\zeta^{-1}M\in\SU$.
+\end{proof}
+
+In terms of singular values $\sigma_1\ge\sigma_2>0$ of $M$, parts~(ii)--(iii) of Theorem~\ref{thm:rev-unitary} are the classical AM--GM inequality $\tfrac{1}{2}(\sigma_1^2+\sigma_2^2)\ge \sigma_1\sigma_2=|\det M|=1$ with equality if and only if $\sigma_1=\sigma_2=1$.
+
+\textbf{Necessity of $|\det M|=1$ in Theorem~\ref{thm:rev-unitary}(iii).} Dropping the unit-determinant hypothesis breaks the equivalence between zero price and unitarity: the diagonal matrix $M_{\mathrm{zero}}=\diag(\sqrt{3/2},\sqrt{1/2})$ satisfies $\pr(M_{\mathrm{zero}})=\tfrac{1}{2}(\tfrac{3}{2}+\tfrac{1}{2})-1=0$, yet $|\det M_{\mathrm{zero}}|=\sqrt{3}/2\neq 1$ and $M_{\mathrm{zero}}\adj M_{\mathrm{zero}}=\diag(3/2,1/2)\neq I$ (\texttt{[Calculated]}).
+
+\begin{proposition}[Singular-value cost, Pauli composition, and higher-dimension failure]\label{prop:pair-extra}
+Define the reciprocal cost $J(x)=\tfrac{1}{2}(x+x^{-1})-1=(x-1)^2/(2x)$ for $x>0$ \cite{cost,dalembert}, and let $\sigma_x,\sigma_y,\sigma_z$ be the Pauli matrices.
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item Every price-reversible $M\in\mathrm{GL}(2,\C)$ has a unique ratio $x\ge 1$ such that $\pr(M)=J(x)$ and $x^{-1}\|v\|^2\le\|Mv\|^2\le x\|v\|^2$ for all $v\in\C^2$.
+\item For any two $2\times 2$ complex matrices $A,B$, averaging $1+\pr$ over the identity and three Pauli half-turns multiplies exactly:
+\begin{equation}\label{eq:pauli-avg}
+\frac{1}{4}\Bigl(\pr(AB)+\pr(A\sigma_x B)+\pr(A\sigma_y B)+\pr(A\sigma_z B)\Bigr)+1=\bigl(\pr(A)+1\bigr)\bigl(\pr(B)+1\bigr).
+\end{equation}
+\item On $d\ge 3$ components with normalized price $\pr_d(M)=\tfrac{1}{d}\tr(M\adj M)-1$, unit determinant no longer enforces price reversibility: for $d=3$,
+\[
+M_3=\begin{pmatrix} 1&1&0\\ 0&1&1\\ 0&0&1\end{pmatrix},\qquad
+M_3^{-1}=\begin{pmatrix} 1&-1&1\\ 0&1&-1\\ 0&0&1\end{pmatrix}
+\]
+satisfies $\det M_3=1$ yet $\pr_3(M_3)=2/3\neq 1=\pr_3(M_3^{-1})$, and $M_3\oplus I_{d-3}$ extends this counterexample to every $d\ge 3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), let $x\ge y>0$ be the eigenvalues of $M\adj M$. Since $xy=\det(M\adj M)=|\det M|^2=1$, we have $y=x^{-1}$, $x\ge 1$, $\pr(M)=J(x)$, and Rayleigh bounds $x^{-1}\|v\|^2\le\|Mv\|^2\le x\|v\|^2$. Uniqueness of $x\ge 1$ follows because $J'(u)=\tfrac{1}{2}(1-u^{-2})>0$ on $(1,\infty)$, so $J$ is strictly increasing on $[1,\infty)$.
+
+For~(ii), let $X=A\adj A$ and $Y=BB\adj$. Using the standard Pauli twirl identity $\sum_{\mu\in\{I,x,y,z\}}\sigma_\mu X\sigma_\mu=2(\tr X)I$ \cite{nielsen2010},
+\[
+\sum_{\mu\in\{I,x,y,z\}}\tr\bigl((A\sigma_\mu B)\adj(A\sigma_\mu B)\bigr)
+=\tr\biggl(\Bigl(\sum_\mu \sigma_\mu X\sigma_\mu\Bigr)Y\biggr)=2(\tr X)(\tr Y)=2\|A\|_F^2\|B\|_F^2.
+\]
+Dividing by $8$ yields \eqref{eq:pauli-avg}.
+
+For~(iii), direct multiplication confirms $M_3M_3^{-1}=I$ and $\det M_3=1$, while $\|M_3\|_F^2=5$ gives $\pr_3(M_3)=2/3$ and $\|M_3^{-1}\|_F^2=6$ gives $\pr_3(M_3^{-1})=1$. Taking $M_d=M_3\oplus I_{d-3}$ gives $\det M_d=1$ and $\pr_d(M_d)=2/d\neq 3/d=\pr_d(M_d^{-1})$.
+\end{proof}
+
+As worked examples, the diagonal boost $M=\diag(2,1/2)$ has $|\det M|=1$ and $\pr(M)=\pr(M^{-1})=9/8=J(4)=1.125$ (\texttt{[Calculated]}). In the Gaussian-integer subgroup $\mathrm{SL}(2,\mathbb{Z}[i])$, every entry $m_{ij}\in\mathbb{Z}[i]$ has integer squared modulus $|m_{ij}|^2\in\mathbb{Z}_{\ge 0}$, so $\|M\|_F^2\in\mathbb{Z}$; for any non-unitary $M\in\mathrm{SL}(2,\mathbb{Z}[i])$, Theorem~\ref{thm:rev-unitary} gives $\|M\|_F^2>2$, hence $\|M\|_F^2\ge 3$ and $\pr(M)\ge 1/2$ (\texttt{[Proved]}), attained by the unit shear $S=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ with $\pr(S)=1/2=J\bigl((\tfrac{1+\sqrt{5}}{2})^2\bigr)$ (\texttt{[Calculated]}).
+
+\section{Damping, boundedness, and Gram positive-semidefiniteness}
+
+We collect three structural facts concerning non-unitary evolution and candidate exchange-cost kernels: positive-rate scalar damping drives amplitudes exponentially to zero (and fails Premise~P2), bounded evolution on $\C^2$ does \emph{not} force zero price, and as a standalone kernel comparison, $\exp(-tJ(x/y))$ fails Gram positive-semidefiniteness for every $t>0$ whereas $K_J(x,y)=2xy/(x^2+y^2)$ is universally Gram positive-semidefinite.
+
+\begin{proposition}[Positive-rate scalar damping decay]\label{prop:freeze}
+For every strictly positive decay rate $\gamma>0$, $\lim_{t\to\infty} e^{-\gamma t}=0$. Moreover, on $\C^2$, the scalar damping operator $e^{-\gamma t}I$ has $\pr(e^{-\gamma t}I)=e^{-2\gamma t}-1<0$ and $|\det(e^{-\gamma t}I)|=e^{-2\gamma t}\neq 1$ for all $t>0$, so Premise~P2 already excludes it.
+\end{proposition}
+
+\begin{proof}
+Since $\gamma>0$, $-\gamma t\to -\infty$ as $t\to+\infty$, so $e^{-\gamma t}\to 0$. Directly, $\frac{1}{2}\tr((e^{-\gamma t}I)\adj(e^{-\gamma t}I))-1=e^{-2\gamma t}-1<0$ and $\det(e^{-\gamma t}I)=e^{-2\gamma t}\in(0,1)$ for $\gamma,t>0$.
+\end{proof}
+
+Avoiding exponential decay and blowup does \emph{not} by itself force zero exchange price in the reference norm of Premise~P1.
+
+\begin{proposition}[Bounded price-reversible non-unitary counterexamples]\label{prop:bounded-ce}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item The matrix $M=\bigl(\begin{smallmatrix}0&-4\\ 1/4&0\end{smallmatrix}\bigr)$ satisfies $\det M=1$ (hence $\pr(M^{-1})=\pr(M)$) and $M^2=-I$, $M^4=I$, so its iterates remain strictly periodic and bounded, yet its price is strictly positive:
+\begin{equation}\label{eq:bounded-ce}
+\pr(M)=\frac{1}{2}\Bigl(16+\frac{1}{16}\Bigr)-1=\frac{225}{32}=7.03125=J(16)>0.
+\end{equation}
+\item With $S=\diag(2,1/2)$ and $R(t)=\bigl(\begin{smallmatrix}\cos t&-\sin t\\\sin t&\cos t\end{smallmatrix}\bigr)$, the continuous one-parameter family
+\[
+G(t):=S R(t) S^{-1}=\begin{pmatrix}\cos t & -4\sin t \\ \frac{1}{4}\sin t & \cos t\end{pmatrix}
+\]
+satisfies $G(s)G(t)=G(s+t)$, $\det G(t)=1$, and $\tfrac{1}{4}\|v\|\le\|G(t)v\|\le 4\|v\|$ for all $t\in\R$ and $v\in\C^2$, yet $\pr(G(t))=\frac{225}{32}\sin^2 t>0$ for every $t\notin\pi\mathbb{Z}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $\det M=1$, $M^2=-I$, $M^4=I$, and $\|M\|_F^2=16+1/16=257/16$, giving $\pr(M)=257/32-1=225/32=J(16)$. For~(ii), $G(s)G(t)=SR(s+t)S^{-1}=G(s+t)$ and $\det G(t)=1$. Since $\|S\|=\|S^{-1}\|=2$ and $\|R(t)w\|=\|w\|$, we have $\|G(t)v\|\le 4\|v\|$ and $\|v\|=\|G(-t)G(t)v\|\le 4\|G(t)v\|$. Finally, $\|G(t)\|_F^2=2\cos^2 t+(16+1/16)\sin^2 t=2+\frac{225}{16}\sin^2 t$, so $\pr(G(t))=\frac{225}{32}\sin^2 t$.
+\end{proof}
+
+By standard invariant inner-product averaging (Weyl's unitarian trick \cite{hall2015}), any compact or bounded subgroup of $\mathrm{GL}(2,\C)$ is conjugate to a subgroup of $\U$, meaning it preserves some equivalent inner product $v\adj(S^{-1})\adj S^{-1}v$ rather than the fixed reference norm of P1. Proposition~\ref{prop:bounded-ce} shows why unitarity is not derived from boundedness alone; ruling out conjugate bounded groups is precisely what Premise~P3 (\texttt{[Assumed]}) supplies.
+
+\subsection{Standalone kernel comparison: Gram positive-semidefiniteness of \texorpdfstring{$\exp(-tJ)$ versus $K_J$}{exp(-tJ) versus K\_J}}
+
+As an independent structural comparison of symmetric ratio kernels built from $J$, note that a classical transition probability weight need only be nonnegative (which $K_{\exp,t}(x,y):=\exp(-tJ(x/y))$ already is for $t>0$). By contrast, using a symmetric kernel $K(x,y)$ directly to define a positive-semidefinite inner product (a reproducing-kernel Hilbert space or Bochner positive-definite function \cite{bochner1933}) requires \emph{Gram positive-semidefiniteness}: $\sum_{i,j} c_i c_j K(x_i,x_j)\ge 0$ for all finite tuples $x_i>0$ and real weights $c_i$. In logarithmic coordinates $u=\ln x, v=\ln y$, $K_{\exp,t}(e^u,e^v)=f_t(u-v)$ where $f_t(h):=\exp(-t(\cosh h-1))$. By Schoenberg's theorem \cite{schoenberg1938}, $\exp(-t\psi(u-v))$ is positive-semidefinite for all $t>0$ simultaneously only if $\psi$ is conditionally negative definite (which for continuous $\psi$ forces $\psi(h)=O(h^2)$ as $|h|\to\infty$), whereas $\cosh(h)-1$ grows exponentially. More strongly, $K_{\exp,t}$ fails Gram positive-semidefiniteness for \emph{every individual} $t>0$, and at $t=1$ we exhibit an explicit five-point rational witness.
+
+\begin{theorem}[Non-positivity of $\exp(-tJ)$ for all $t>0$ and five-point rational witness at $t=1$]\label{thm:exp-not-psd}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item \textbf{All $t>0$.} For every real $t>0$, the kernel $K_{\exp,t}(x,y)=\exp(-tJ(x/y))$ is not Gram positive-semidefinite on $\R_{>0}$.
+\item \textbf{Constructive rational witness at $t=1$.} Let $r=7/4$, let $x_k=r^k$ for $k\in\{0,1,2,3,4\}$, and let $c=(1,-4,6,-4,1)$. Then $K_{\exp}(x,y):=\exp(-J(x/y))$ satisfies
+\begin{equation}\label{eq:exp-neg-bound}
+Q_{\exp}(c):=\sum_{i=0}^{4}\sum_{j=0}^{4} c_i c_j \exp\!\bigl(-J(x_i/x_j)\bigr) < -0.00936 < 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), suppose $K_{\exp,t}$ were Gram positive-semidefinite on $\R_{>0}$ for some $t>0$. Setting $u=\ln x,v=\ln y$, the continuous even function $f_t(h)=\exp(-t(\cosh h-1))$ with $f_t(0)=1$ would be positive-definite on $\R$. By Bochner's theorem \cite{bochner1933}, $f_t(h)=\mathbb{E}[e^{ihX}]$ for a symmetric real random variable $X$. Because $f_t(z)=\exp(-t(\cosh z-1))$ is entire on $\C$, analytic continuation of characteristic functions \cite[Theorem~7.1.1]{lukacs1970} implies that all exponential moments exist and satisfy
+\[
+\mathbb{E}[e^{yX}] = f_t(-iy) = \exp\!\bigl(t(1-\cos y)\bigr)\qquad (y\in\R).
+\]
+Setting $y=2\pi$ and using symmetry of $X$ gives $\mathbb{E}[\cosh(2\pi X)]=\mathbb{E}[e^{2\pi X}]=\exp(0)=1$. Since $\cosh(2\pi x)\ge 1$ for all $x\in\R$ with equality only at $x=0$, this forces $X=0$ almost surely and hence $f_t\equiv 1$, contradicting $f_t(h)<1$ for every $h\neq 0$ and $t>0$.
+
+For~(ii), because $J(x_i/x_j)=J(r^{|i-j|})$ depends only on $m=|i-j|$, let $k_m=\exp(-J(r^m))$ ($k_0=1$). Grouping pairs $(i,j)$ by $m=|i-j|$ gives
+\begin{equation}\label{eq:Q-toeplitz}
+Q_{\exp}(c) = 70 - 112 k_1 + 56 k_2 - 16 k_3 + 2 k_4,
+\end{equation}
+since $\sum_i c_i^2=70$, $2\sum_i c_i c_{i+1}=-112$, $2\sum_i c_i c_{i+2}=56$, $2\sum_i c_i c_{i+3}=-16$, and $2c_0 c_4=2$. Direct rational evaluation of $J(r^m)=(r^m-1)^2/(2r^m)$ at $r=7/4$ gives
+\begin{align*}
+u_1&:=J(7/4)=\frac{9}{56}, & u_2&:=J(49/16)=\frac{1089}{1568},\\
+u_3&:=J(343/64)=\frac{77841}{43904}, & u_4&:=J(2401/256)=\frac{4601025}{1229312}.
+\end{align*}
+
+We use two elementary Taylor inequalities valid for all $x\ge 0$:
+\begin{align}
+e^{-x} &\le \left(1+x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}\right)^{-1},\label{eq:exp-ub}\\
+\left(1-\frac{x}{4}+\frac{(x/4)^2}{2}-\frac{(x/4)^3}{6}\right)^4 &\le e^{-x}
+\qquad\text{whenever } 1-\frac{x}{4}+\frac{(x/4)^2}{2}-\frac{(x/4)^3}{6}\ge 0.\label{eq:exp-lb}
+\end{align}
+Inequality~\eqref{eq:exp-ub} holds because every term of $e^x=\sum_{n=0}^{\infty}x^n/n!$ is nonnegative for $x\ge 0$. For \eqref{eq:exp-lb}, integrate $e^{-s}\ge 1-s$ ($s\ge 0$) from $0$ to $u\ge 0$ to obtain $1-u+u^2/2-e^{-u}\ge 0$, integrate again from $0$ to $y\ge 0$ to obtain $e^{-y}\ge 1-y+y^2/2-y^3/6$, set $y=x/4$, and raise to the fourth power.
+
+Applying \eqref{eq:exp-lb} to $u_1,u_3$ (whose cubic bases are $0.96061777\dots$ and $0.64047397\dots$, both positive) and \eqref{eq:exp-ub} to $u_2,u_4$, exact rational arithmetic gives
+\begin{align*}
+k_1 &\ge \Bigl(1-\tfrac{u_1}{4}+\tfrac{(u_1/4)^2}{2}-\tfrac{(u_1/4)^3}{6}\Bigr)^4 = 0.85153495\dots > 0.85153,\\
+k_2 &\le \Bigl(1+u_2+\tfrac{u_2^2}{2}+\tfrac{u_2^3}{6}+\tfrac{u_2^4}{24}\Bigr)^{-1} = 0.49969549\dots < 0.4997,\\
+k_3 &\ge \Bigl(1-\tfrac{u_3}{4}+\tfrac{(u_3/4)^2}{2}-\tfrac{(u_3/4)^3}{6}\Bigr)^4 = 0.16826970\dots > 0.1682,\\
+k_4 &\le \Bigl(1+u_4+\tfrac{u_4^2}{2}+\tfrac{u_4^3}{6}+\tfrac{u_4^4}{24}\Bigr)^{-1} = 0.03488997\dots < 0.035.
+\end{align*}
+Substituting these bounds into \eqref{eq:Q-toeplitz} with signs $-112<0$, $+56>0$, $-16<0$, $+2>0$ yields
+\[
+Q_{\exp}(c) < 70 - 112(0.85153) + 56(0.4997) - 16(0.1682) + 2(0.035) = -0.00936 < 0. \qedhere
+\]
+\end{proof}
+
+\textbf{Moments, Fourier transform, and eighth central difference.} Direct differentiation of $f_t(h)=\exp(-t(\cosh h-1))$ yields formal even moments $m_{2k}=(-1)^k f_t^{(2k)}(0)$ given by $m_2=t$, $m_4=3t^2-t$, and $m_6=15t^3-15t^2+t$, so $m_4^2-m_2 m_6=3t^3(3-2t)$; thus the sixth-moment Cauchy--Schwarz inequality $m_4^2\le m_2 m_6$ is violated for $0<t<3/2$ (at $t=1$, $m_2=1$, $m_4=2$, and $m_6=1$, giving $4>1$), whereas Theorem~\ref{thm:exp-not-psd}(i) excludes every $t>0$ (confirmed numerically by negative $9\times 9$ Gram eigenvalues at $t=0.5, 1.0, 2.0$, \texttt{[Calculated]}). As a concrete Fourier illustration at $t=1$, the Fourier transform of $\exp(-\cosh h)$ is $2K_{i\xi}(1)$, which takes opposite signs at $\xi=0$ and $\xi=4$: $2K_0(1)=0.842049>0$ whereas $2K_{4i}(1)=-0.004321<0$ (\texttt{[Calculated]}). Fifty-digit evaluation of the $r=7/4$ witness gives $Q_{\exp}(c)=-0.0800745678$, and both $50$-digit and double-precision diagonalization give minimum Gram eigenvalue $\lambda_{\min}(G_{\exp})=-0.003214<0$ (\texttt{[Calculated]}). Because $c=(1,-4,6,-4,1)$ is the fourth binomial difference, $Q_{\exp}(r)=\sum_{k=-4}^{4}(-1)^k\binom{8}{4+k}f_1(k\ln r)$ is the eighth central difference of $f_1(h)=\exp(1-\cosh h)$ at step $\ln r$; since $f^{(8)}(0)=-43<0$, $Q_{\exp}(r)=-43(\ln r)^8+O((\ln r)^{10})<0$ already as $r\to 1^+$, with $r=7/4$ near the trough before $Q_{\exp}(r)$ crosses zero between $r=1.9$ and $r=2.0$. Note that Theorem~\ref{thm:exp-not-psd} applies directly to $K_{\exp,t}$ itself; a two-step convolution $\int_0^\infty K_{\exp}(x,z)K_{\exp}(z,y)\,dz/z$ is automatically Gram positive-semidefinite.
+
+By contrast, the reciprocal of $1+J$ is a diagonal rescaling of a classical Cauchy matrix \cite{bhatia2007} that is universally Gram positive-semidefinite on $\R_{>0}$.
+
+\begin{theorem}[Universal Gram positive-semidefiniteness of the reciprocal kernel $K_J$]\label{thm:KJ-psd}
+For all positive real numbers $x,y>0$, define
+\begin{equation}\label{eq:KJ-def}
+K_J(x,y):=\frac{1}{1+J(x/y)}=\frac{2xy}{x^2+y^2}=\sech\!\bigl(\ln(x/y)\bigr).
+\end{equation}
+Then for every $n\in\N$, every tuple $x_1,\dots,x_n>0$, and every real vector $c=(c_1,\dots,c_n)\in\R^n$,
+\begin{equation}\label{eq:KJ-psd}
+\sum_{i=1}^{n}\sum_{j=1}^{n} c_i c_j K_J(x_i,x_j) = 2\int_{0}^{\infty}\left(\sum_{i=1}^{n} c_i x_i e^{-x_i^2 s}\right)^2 ds \ge 0.
+\end{equation}
+Moreover, if $x_1,\dots,x_n>0$ are pairwise distinct and $c\neq 0$, the quadratic form is strictly positive.
+\end{theorem}
+
+\begin{proof}
+For $x,y>0$, $1+J(x/y)=(x^2+y^2)/(2xy)$, whose reciprocal is $2xy/(x^2+y^2)=\sech(\ln(x/y))$. Setting $a=x_i^2+x_j^2>0$ in $\int_0^\infty e^{-as}\,ds=a^{-1}$ gives
+\[
+c_i c_j \frac{2 x_i x_j}{x_i^2+x_j^2} = \int_0^\infty 2\bigl(c_i x_i e^{-x_i^2 s}\bigr)\bigl(c_j x_j e^{-x_j^2 s}\bigr)\,ds.
+\]
+Summing finitely over $i,j$ and interchanging sum and integral yields \eqref{eq:KJ-psd}. If $x_1,\dots,x_n>0$ are distinct, then $x_1^2,\dots,x_n^2$ are distinct and the exponentials $s\mapsto e^{-x_i^2 s}$ are linearly independent on $(0,\infty)$, so $f(s)=\sum_i c_i x_i e^{-x_i^2 s}$ cannot vanish identically for $c\neq 0$, giving $2\int_0^\infty f(s)^2\,ds>0$.
+\end{proof}
+
+\textbf{Gram positivity versus Euclidean-time reflection positivity.} By Bochner's theorem \cite{bochner1933}, the Toeplitz kernel $K_J(e^u,e^v)=\sech(u-v)$ is Gram positive-semidefinite because its Fourier transform $\pi\sech(\pi\xi/2)$ is strictly positive. If $u=\ln x$ were instead interpreted as Euclidean time, Osterwalder-Schrader reflection positivity \cite{os1973} would test the \emph{Hankel} matrix $(K(e^{u_i+u_j}))$; under that Hankel test even $K_J$ fails at $u_0=0,u_1=b>0$, since $\sech(2b)-\sech^2(b)=(2\cosh^2 b-1)^{-1}-\cosh^{-2}b<0$ (at $b=1$, $-0.154172<0$ \texttt{[Calculated]}). This section stands as a standalone observation on candidate ratio kernels; neither $K_{\exp,t}$ nor $K_J$ is invoked in Sections~4--6. Table~\ref{tab:five-point} and Figure~\ref{fig:kernels} compare both kernels on the $r=7/4$ ladder.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.16}
+\small
+\begin{tabular}{@{}cllcccr@{}}
+\toprule
+Step $m$ & Ratio $r^m$ & $J(r^m)$ & $K_{\exp}(r^m,1)$ & $K_J(r^m,1)$ (exact) & $K_J(r^m,1)$ & Weight \\
+\midrule
+$0$ & $1$ & $0$ & $1.000000$ & $1$ & $1.000000$ & $+70$ \\
+$1$ & $7/4$ & $9/56$ & $0.851535$ & $56/65$ & $0.861538$ & $-112$ \\
+$2$ & $49/16$ & $1089/1568$ & $0.499316$ & $1568/2657$ & $0.590139$ & $+56$ \\
+$3$ & $343/64$ & $77841/43904$ & $0.169826$ & $43904/121745$ & $0.360623$ & $-16$ \\
+$4$ & $2401/256$ & $4601025/1229312$ & $0.023689$ & $1229312/5830337$ & $0.210848$ & $+2$ \\
+\midrule
+\multicolumn{3}{@{}l}{Quadratic form $Q(c)$} & $-0.080075$ & \multicolumn{2}{c}{$+1.207224$} & \\
+\multicolumn{3}{@{}l}{Minimum Gram eigenvalue $\lambda_{\min}$} & $-0.003214$ & \multicolumn{2}{c}{$+0.012113$} & \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Calculated]} Comparison of $K_{\exp}(x,y)=\exp(-J(x/y))$ and $K_J(x,y)=2xy/(x^2+y^2)$ on $x_k=(7/4)^k$ with $c=(1,-4,6,-4,1)$. Exact rational evaluation gives $Q_J(c)=455359208021550/377195360503741$.}
+\label{tab:five-point}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kernels.pdf}
+\caption{\texttt{[Calculated]} Gram positive-semidefiniteness obstruction for $K_{\exp}(x,y)=\exp(-J(x/y))$ versus universal Gram positive-semidefiniteness of $K_J(x,y)=2xy/(x^2+y^2)$. (a)~Five-point quadratic form $Q(c)$ across $r\in[1.05,2.35]$ for $c=(1,-4,6,-4,1)$; $Q_{\exp}(r)$ is already negative as $r\to 1^+$ (scaling as $-43(\ln r)^8$), reaches its trough near $r=7/4$, and crosses zero before $r=2$, while $K_J$ stays strictly positive everywhere. (b)~Ordered eigenvalues of the $5\times 5$ Gram matrices at $r=7/4$, showing $\lambda_{\min}(G_{\exp})=-0.003214<0$ against $\lambda_{\min}(G_J)=+0.012113>0$.}
+\label{fig:kernels}
+\end{figure}
+
+\section{An explicit two-mirror unitary turning construction}
+
+Under Premise~P3, isolated dynamical steps lie in $\U$. We now exhibit an explicit zero-price construction inside $\SO\subset\SU$ built from two component-swapped Hermitian reflections, applying the classical planar fact that composing two reflections across lines meeting at angle $\phi$ yields rotation by $2\phi$ \cite{coxeter1969} together with the classical Gudermannian function $\gd(x)=\arctan(\sinh x)$. Throughout this section we denote the $\C^2$ rotation angle by $\varphi$ to distinguish it from the three-dimensional spatial rotation angle $\theta=2\varphi$ of Section~5.
+
+For any real parameter $d>0$, define the reflections $R_1(d)$ and $R_2(d)$ in $M_2(\C)$ by
+\begin{equation}\label{eq:mirrors}
+R_1(d)=\frac{1}{1+d^2}\begin{pmatrix} 1-d^2 & 2d \\ 2d & d^2-1 \end{pmatrix},\qquad
+R_2(d)=\frac{1}{1+d^2}\begin{pmatrix} d^2-1 & 2d \\ 2d & 1-d^2 \end{pmatrix}.
+\end{equation}
+Here $R_1(d)$ reflects across the line spanned by $(1,d)^T$, and $R_2(d)=\sigma_x R_1(d)\sigma_x$ reflects across the component-swapped line spanned by $(d,1)^T$.
+
+\begin{theorem}[Two-mirror unitary turning and exact Gudermannian angle]\label{thm:two-mirror}
+Let $d>0$ and let $R_1(d),R_2(d)$ be defined by \eqref{eq:mirrors}.
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item Both $R_1(d)$ and $R_2(d)$ are Hermitian unitary involutions of zero price:
+\[
+R_k(d)\adj=R_k(d),\qquad R_k(d)^2=I,\qquad \det R_k(d)=-1,\qquad \pr(R_k(d))=0\qquad (k=1,2).
+\]
+\item Their composition $U(d):=R_2(d)R_1(d)$ is an exact zero-price rotation in $\SO\subset\SU$:
+\begin{equation}\label{eq:U-alg}
+U(d)=\begin{pmatrix} c(d) & -s(d) \\ s(d) & c(d) \end{pmatrix},\qquad
+c(d)=\frac{6d^2-1-d^4}{(1+d^2)^2},\qquad
+s(d)=\frac{4d(1-d^2)}{(1+d^2)^2},
+\end{equation}
+satisfying $c(d)^2+s(d)^2=1$, $\det U(d)=1$, $U(d)\adj U(d)=I$, and $\pr(U(d))=0$.
+\item In the exponential parametrization $d=e^{-E/2}$ ($E\in\R$), let $\phi(E):=\gd(E/2)=\arctan(\sinh(E/2))$ be the oriented angle from the line $(1,d)$ to the line $(d,1)$. Then
+\begin{equation}\label{eq:half-angle}
+\cos\phi(E)=\sech(E/2),\qquad \sin\phi(E)=\tanh(E/2),
+\end{equation}
+and $U(e^{-E/2})$ is the exact $\C^2$ rotation through the doubled Gudermannian angle $\varphi(E):=2\phi(E)=2\arctan(\sinh(E/2))$:
+\begin{equation}\label{eq:full-angle}
+U(e^{-E/2})=\begin{pmatrix}\cos\varphi(E) & -\sin\varphi(E)\\ \sin\varphi(E) & \cos\varphi(E)\end{pmatrix}=\exp\bigl(-i\varphi(E)\sigma_y\bigr),
+\end{equation}
+with $\cos\varphi(E)=2\sech^2(E/2)-1$ and $\sin\varphi(E)=2\tanh(E/2)\sech(E/2)$.
+\item As $E\to 0$,
+\begin{equation}\label{eq:theta-taylor}
+\varphi(E)=E-\frac{E^3}{24}+O(E^5),
+\end{equation}
+and for every $E\in\R$, $N$ fine steps of size $E/N$ converge to
+\begin{equation}\label{eq:trotter-limit}
+\lim_{N\to\infty}\Bigl(R_2(e^{-E/(2N)})R_1(e^{-E/(2N)})\Bigr)^N=\exp(-iE\sigma_y).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), both matrices in \eqref{eq:mirrors} are real symmetric, so $R_k(d)\adj=R_k(d)$. Direct multiplication gives $R_k(d)^2=I$, $\det R_k(d)=-1$, and $\pr(R_k(d))=0$.
+
+For~(ii), multiplying $R_2(d)$ and $R_1(d)$ directly yields \eqref{eq:U-alg}, and $(6d^2-1-d^4)^2+(4d(1-d^2))^2=(1+d^2)^4$ gives $c(d)^2+s(d)^2=1$, whence $\det U(d)=1$, $U(d)\adj U(d)=I$, and $\pr(U(d))=0$.
+
+For~(iii), set $d=e^{-E/2}>0$ and $t=\sinh(E/2)=(1-d^2)/(2d)$, so $1+t^2=\cosh^2(E/2)$ with $\cosh(E/2)=(1+d^2)/(2d)$. Since $\phi(E)=\arctan(t)\in(-\pi/2,\pi/2)$, $\cos\phi(E)=(1+t^2)^{-1/2}=\sech(E/2)=2d/(1+d^2)$ and $\sin\phi(E)=t(1+t^2)^{-1/2}=\tanh(E/2)=(1-d^2)/(1+d^2)$, proving \eqref{eq:half-angle}. Geometrically, $(1,d)$ has angle $\alpha=\arctan(d)$ and $(d,1)$ has angle $\frac{\pi}{2}-\alpha$, so the angle between them is $\frac{\pi}{2}-2\arctan(e^{-E/2})=2\arctan(e^{E/2})-\frac{\pi}{2}=\gd(E/2)=\phi(E)$. By the double-angle identities for $\varphi(E)=2\phi(E)$, $\cos\varphi(E)=2\sech^2(E/2)-1=c(d)$ and $\sin\varphi(E)=2\tanh(E/2)\sech(E/2)=s(d)$. Since $(-i\sigma_y)^2=-I$, $\exp(-i\varphi\sigma_y)=(\cos\varphi)I+(\sin\varphi)(-i\sigma_y)$, establishing \eqref{eq:full-angle}.
+
+For~(iv), $\varphi'(E)=\sech(E/2)=1-E^2/8+5E^4/384+O(E^6)$; integrating from $0$ gives $\varphi(E)=E-E^3/24+E^5/384+O(E^7)$. Commutativity of $\SO$ yields $(U(e^{-E/(2N)}))^N=\exp(-iN\varphi(E/N)\sigma_y)$, and $N\varphi(E/N)=E-E^3/(24N^2)+O(N^{-4})\to E$, proving \eqref{eq:trotter-limit}. On the $\sigma_y=+1$ eigenstate $\frac{1}{\sqrt{2}}(1,i)^T$, the limit acts as multiplication by $e^{-iE}$.
+\end{proof}
+
+\textbf{Parametrization convention and spatial-angle factor of two.} Both the reflections $R_1(d),R_2(d)$ and the entire Gudermannian functional form $\varphi(E)=2\arctan(\sinh(E/2))$ are explicit coordinate choices (\texttt{[Model input]}), not consequences forced by P1--P3. Replacing $d=e^{-E/2}$ with $d=e^{-\kappa E}$ ($\kappa>0$) gives $\varphi_\kappa(E)=2\arctan(\sinh(\kappa E))=2\kappa E+O(E^3)$ and limit $\exp(-2i\kappa E\sigma_y)$; setting instead $d=\tan(\pi/4-E/4)$ for $|E|<\pi$ yields $\phi=\frac{\pi}{2}-2\arctan d=E/2$ and hence exact linear turning $\varphi(E)=E$ (\texttt{[Proved]}). The fine-step limit \eqref{eq:trotter-limit} depends only on $\varphi(0)=0$ and $\varphi'(0)=1$, not on the Gudermannian curve specifically. Under the spatial conjugation action of Section~5 (where $R_{\hat n}(\theta)=\exp(-i\frac{\theta}{2}\hat n\cdot\vec\sigma)$ rotates three-dimensional vectors by $\theta$), for every finite $E\in\R$ the $\C^2$ rotation $U(e^{-E/2})=\exp(-i\varphi(E)\sigma_y)$ induces a three-dimensional rotation about the $y$-axis through spatial angle $\theta=2\varphi(E)=4\arctan(\sinh(E/2))$, approaching $2E$ in the fine-step limit \eqref{eq:trotter-limit}. No physical unit or time scale is attached to the dimensionless parameter $E$, and $R_2(d)R_1(d)$ generates only the $\sigma_y$ subgroup $\SO\subset\SU$; general unitary bases and distinct mode frequencies in Theorem~\ref{thm:turn-shrink}(ii) are additional inputs. Figure~\ref{fig:mirrors-tikz} illustrates the reflection geometry on $\C^2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=3.1,font=\small]
+  \draw[->,black!55] (-0.10,0)--(1.42,0) node[right] {$v_0$};
+  \draw[->,black!55] (0,-0.10)--(0,1.38) node[above] {$v_1$};
+  \draw[black!30,dashed] (0:1) arc (0:92:1);
+  \def\angA{26}
+  \def\angB{64}
+  \def\vZero{8}
+  \def\vOne{44}
+  \def\vTwo{84}
+  \draw[line width=1.15pt,deep] (0,0)--(\angA:1.30) node[right,text=deep] {Axis $(1,d)$};
+  \draw[line width=1.15pt,berry] (0,0)--(\angB:1.30) node[above right,text=berry] {Swapped axis $(d,1)$};
+  \draw[->,line width=1.2pt,black] (0,0)--(\vZero:1.0) node[right=2pt] {$v$};
+  \draw[->,line width=1.0pt,black!65,densely dashed] (0,0)--(\vOne:1.0) node[right=2pt,black!75,font=\footnotesize] {$R_1(d)v$};
+  \draw[->,line width=1.3pt,deep] (0,0)--(\vTwo:1.0) node[above left=1pt,text=deep] {$R_2(d)R_1(d)v$};
+  \draw[->,thick,ochre] (\angA:0.50) arc (\angA:\angB:0.50);
+  \node[text=ochre,fill=white,inner sep=1.2pt,font=\footnotesize] at (53:0.62) {$\phi=\gd(E/2)$};
+  \draw[->,thick,deep] (\vZero:1.08) arc (\vZero:\vTwo:1.08);
+  \node[text=deep,fill=white,inner sep=1.2pt,font=\footnotesize] at (74:1.17) {$\varphi=2\phi$};
+\end{tikzpicture}
+\caption{Planar reflection geometry of Theorem~\ref{thm:two-mirror}. Reflecting $v$ across $(1,d)$ and then across $(d,1)$ preserves norm and rotates $v$ by twice the inter-axis angle $\phi=\gd(E/2)=\arctan(\sinh(E/2))$, giving $\C^2$ rotation angle $\varphi(E)=2\arctan(\sinh(E/2))$.}
+\label{fig:mirrors-tikz}
+\end{figure}
+
+\subsection{Reciprocal cost, odd signed response, and phase cost}
+
+Extending the reciprocal cost analytically to $z\in\C\setminus\{0\}$ by $J(z):=\tfrac{1}{2}(z+z^{-1})-1$ links the symmetric ratio cost, the odd signed response, and the periodic phase cost.
+
+\begin{proposition}[Reciprocal cost, signed response, and phase cost]\label{prop:three-faces}
+For $x>0$ and $\varphi\in\R$, let $J(z)=\tfrac{1}{2}(z+z^{-1})-1$ ($z\in\C\setminus\{0\}$), $D(x)=\tfrac{1}{2}(x-x^{-1})$, and $C_{\mathrm{ph}}(\varphi)=1-\cos\varphi$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=0.16em,label=\textnormal{(\roman*)}]
+\item $J(x^{-1})=J(x)$ and $D(x^{-1})=-D(x)$;
+\item $1+J(x)+D(x)=x$ and $D(x)^2=J(x)\bigl(J(x)+2\bigr)$;
+\item $C_{\mathrm{ph}}(\varphi)=\operatorname{Re}\bigl(1-e^{i\varphi}\bigr)=-J(e^{i\varphi})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct algebra gives $J(x^{-1})=J(x)$, $D(x^{-1})=-D(x)$, $1+J(x)+D(x)=x$, $J(x)(J(x)+2)=\tfrac{1}{4}(x+x^{-1})^2-1=\tfrac{1}{4}(x-x^{-1})^2=D(x)^2$, and $\operatorname{Re}(1-e^{i\varphi})=1-\cos\varphi=1-\tfrac{1}{2}(e^{i\varphi}+e^{-i\varphi})=-J(e^{i\varphi})$.
+\end{proof}
+
+\begin{theorem}[Scalar exponential trichotomy and unitary one-parameter groups]\label{thm:turn-shrink}
+Let $a,\omega\in\R$.
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item For every scalar exponential $e^{(a+i\omega)t}$ ($t\in\R$), $\bigl|e^{(a+i\omega)t}\bigr|=e^{at}$. Thus norm preservation $\bigl|e^{(a+i\omega)t}\bigr|=1$ for all $t\in\R$ holds if and only if $a=0$ (pure phase turning); when $a<0$ the amplitude decays exponentially to $0$ as $t\to+\infty$, and when $a>0$ it grows without bound as $t\to+\infty$.
+\item For any unitary basis $V\in\U$ and real frequencies $\omega_0,\omega_1\in\R$, the real-time step
+\[
+U_{V,\omega_0,\omega_1}(t):=V\diag\!\bigl(e^{-i\omega_0 t},e^{-i\omega_1 t}\bigr)V\adj
+\]
+is unitary of zero price, preserves $\|U_{V,\omega_0,\omega_1}(t)v\|^2=\|v\|^2$ for all $v\in\C^2$ and $t\in\R$, and satisfies $U_{V,\omega_0,\omega_1}(s)\,U_{V,\omega_0,\omega_1}(t)=U_{V,\omega_0,\omega_1}(s+t)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $|e^{(a+i\omega)t}|=e^{at}$, which equals $1$ for all $t\in\R$ iff $e^a=1$ (setting $t=1$), i.e.\ $a=0$; for $a<0$, $e^{at}\to 0$, and for $a>0$, $e^{at}\to+\infty$ as $t\to+\infty$. For~(ii), $D(t)=\diag(e^{-i\omega_0 t},e^{-i\omega_1 t})$ satisfies $D(t)\adj D(t)=I$ and $D(s)D(t)=D(s+t)$, giving $U(t)\adj U(t)=I$, $\pr(U(t))=0$, $\|U(t)v\|^2=\|v\|^2$, and $U(s)U(t)=U(s+t)$.
+\end{proof}
+
+Part~(i) governs scalar exponentials (one-dimensional eigenmodes); on $\C^2$, Proposition~\ref{prop:bounded-ce} showed that bounded non-unitary conjugate groups $SR(t)S^{-1}$ exist unless Premise~P3 is enforced. Table~\ref{tab:turning} and Figure~\ref{fig:turning} summarize the two-mirror curve, its $O(N^{-2})$ fine-step convergence, and the decay comparison.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$E$ & $d=e^{-E/2}$ & $\phi=\gd(E/2)$ & $\varphi=2\phi$ & $\cos\varphi$ & $\sin\varphi$ & $E-\varphi$ \\
+\midrule
+$0.00$ & $1.000000$ & $0.000000$ & $0.000000$ & $1.000000$ & $0.000000$ & $0.000000$ \\
+$0.10$ & $0.951229$ & $0.049979$ & $0.099958$ & $0.995008$ & $0.099792$ & $0.000042$ \\
+$0.25$ & $0.882497$ & $0.124676$ & $0.249351$ & $0.969073$ & $0.246776$ & $0.000649$ \\
+$0.50$ & $0.778801$ & $0.247436$ & $0.494872$ & $0.880030$ & $0.474919$ & $0.005128$ \\
+$1.00$ & $0.606531$ & $0.480381$ & $0.960762$ & $0.572895$ & $0.819628$ & $0.039238$ \\
+$2.00$ & $0.367879$ & $0.865769$ & $1.731539$ & $-0.160051$ & $0.987109$ & $0.268461$ \\
+$4.00$ & $0.135335$ & $1.301760$ & $2.603521$ & $-0.858698$ & $0.512481$ & $1.396479$ \\
+$8.00$ & $0.018316$ & $1.534169$ & $3.068338$ & $-0.997318$ & $0.073189$ & $4.931662$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Calculated]} Two-mirror turning values $U(e^{-E/2})=R_2(e^{-E/2})R_1(e^{-E/2})$ across step sizes $E$. In every row $\pr(U)=0$ and $\det U=1$. For $E=1$, composing $N=1,4,16,64,256$ fine steps of size $1/N$ gives total $\C^2$ angles $0.960762$, $0.997406$, $0.999837$, $0.999990$, and $0.999999$, reducing $1-N\varphi(1/N)$ as $1/(24N^2)$ down to $6.36\times 10^{-7}$.}
+\label{tab:turning}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_turning.pdf}
+\caption{\texttt{[Calculated]} (a)~Two-mirror Gudermannian $\C^2$ rotation angle $\varphi(E)=2\arctan(\sinh(E/2))$ compared against linear $E$ and cubic $E-E^3/24$; as $E\to\infty$, $\varphi(E)$ saturates at $\pi$ (inducing spatial rotation angle $\theta=2\varphi(E)\to 2\pi$). (b)~Scalar norm comparison: zero-price unitary turning preserves $\|v(t)\|^2/\|v(0)\|^2=1$, whereas positive-rate scalar damping $e^{-2\gamma t}$ ($\gamma>0$) drives amplitudes exponentially to zero.}
+\label{fig:turning}
+\end{figure}
+
+\section{Rotations in \texorpdfstring{$\U$ versus $\SU$}{U(2) versus SU(2)} and the 720-degree sign}
+
+Parameterize every Hermitian $2\times 2$ matrix by four real coordinates $(t,x,y,z)\in\R^4$ (the standard spinor-spacetime map \cite{penrose1984,washburn2026ep}):
+\begin{equation}\label{eq:herm-map}
+H(t,x,y,z):=\begin{pmatrix} t+z & x-iy \\ x+iy & t-z \end{pmatrix}.
+\end{equation}
+Directly, $H\adj=H$, $\tr H=2t$, and $\det H=t^2-x^2-y^2-z^2$. Identifying the traceless Hermitian coordinates $(x,y,z)$ with physical three-dimensional space is an explicit physical identification (\texttt{[Assumed]}).
+
+\begin{proposition}[Future light cone and Hopf projection $S^3\to S^2$ \cite{hopf1931}]\label{prop:hopf}
+For any complex pair $\psi=(\psi_0,\psi_1)^T\in\C^2$, its outer-product observable $\psi\psi\adj$ equals $H(t_\psi,x_\psi,y_\psi,z_\psi)$ with
+\begin{equation}\label{eq:hopf-coords}
+t_\psi=\frac{|\psi_0|^2+|\psi_1|^2}{2},\quad
+x_\psi=\operatorname{Re}(\psi_0\overline{\psi_1}),\quad
+y_\psi=-\operatorname{Im}(\psi_0\overline{\psi_1}),\quad
+z_\psi=\frac{|\psi_0|^2-|\psi_1|^2}{2}.
+\end{equation}
+Moreover, $t_\psi\ge 0$, $t_\psi^2=x_\psi^2+y_\psi^2+z_\psi^2$, $\det(\psi\psi\adj)=0$, and global phase multiplication $\psi\mapsto e^{i\alpha}\psi$ ($\alpha\in\R$) leaves $\psi\psi\adj$ invariant, giving the $S^1$-fibered Hopf map $S^3\to S^2$ on $\|\psi\|=1$ via $(2x_\psi,2y_\psi,2z_\psi)\in S^2$.
+\end{proposition}
+
+\begin{proof}
+Comparing entries of $\psi\psi\adj$ with \eqref{eq:herm-map} yields \eqref{eq:hopf-coords}. Directly, $t_\psi\ge 0$, $x_\psi^2+y_\psi^2+z_\psi^2=|\psi_0\overline{\psi_1}|^2+\tfrac{1}{4}(|\psi_0|^2-|\psi_1|^2)^2=t_\psi^2$, $\det(\psi\psi\adj)=0$, and $(e^{i\alpha}\psi)(e^{i\alpha}\psi)\adj=|e^{i\alpha}|^2\psi\psi\adj=\psi\psi\adj$.
+\end{proof}
+
+By Theorem~\ref{thm:rev-unitary}(iii), on $|\det U|=1$ the condition $\pr(U)=0$ selects $\U$, not $\SU$. The next theorem establishes what holds for all of $\U$, gives four explicit countermodels separating $360^\circ$ sign inversion, $720^\circ$ return, and the standard fringe law, and proves the unique continuous factorization of lifts in $\U$.
+
+\begin{theorem}[Zero-price $\U$ rotations, continuous factorization, and phase conditions]\label{thm:spin-half}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item Every zero-price unitary exchange $U\in\U$ preserves Hermiticity of \eqref{eq:herm-map}, leaves $t=\tfrac{1}{2}\tr H$ invariant, and preserves the three-dimensional Euclidean squared length $x^2+y^2+z^2$.
+\item For any spatial angle $\theta\in\R$, define the five zero-price families:
+$R_z(\theta):=\diag(e^{-i\theta/2},e^{i\theta/2})\in\SU$,
+$V_z(\theta):=\diag(1,e^{i\theta})\in\U$,
+$W_z(\theta):=e^{i\theta}R_z(\theta)=\diag(e^{i\theta/2},e^{3i\theta/2})\in\U$,
+$U_{\mathrm{disc}}(\theta):=R_z(\theta\bmod 2\pi)\in\SU$ (with $\theta\bmod 2\pi\in[0,2\pi)$), and
+$Y_z(\theta):=e^{i\theta(\theta-2\pi)/(8\pi)}R_z(\theta)\in\U$.
+Every $U\in\{R_z(\theta),V_z(\theta),W_z(\theta),U_{\mathrm{disc}}(\theta),Y_z(\theta)\}$ induces the exact same spatial rotation of $(x,y)$ counterclockwise by $\theta$:
+\begin{equation}\label{eq:rotz-action}
+U\,H(t,x,y,z)\,U\adj = H\bigl(t,\,x\cos\theta-y\sin\theta,\,x\sin\theta+y\cos\theta,\,z\bigr).
+\end{equation}
+\item \textbf{Four countermodels:}
+(a)~$V_z(\theta)\in\U$ is continuous with zero price and $V_z(0)=I$, yet $V_z(2\pi)=+I$;
+(b)~$W_z(\theta)\in\U$ is continuous with zero price, $W_z(0)=I$, $W_z(2\pi)=-I$, and $W_z(4\pi)=+I$, even though $\det W_z(\theta)=e^{2i\theta}\neq 1$ in general, and its interferometric trace $\tfrac{1}{2}\operatorname{Re}\tr W_z(\theta)=\cos\theta\cos(\theta/2)$ differs from $\cos(\theta/2)$;
+(c)~$U_{\mathrm{disc}}(\theta)\in\SU$ satisfies $\pr(U_{\mathrm{disc}}(\theta))=0$, $\det U_{\mathrm{disc}}(\theta)=1$, and $U_{\mathrm{disc}}(0)=I$ for all $\theta\in\R$, yet $U_{\mathrm{disc}}(2\pi)=+I$;
+(d)~$Y_z(\theta)\in\U$ is continuous with zero price, $Y_z(0)=I$, and $Y_z(2\pi)=-I$, yet $Y_z(4\pi)=-I\neq +I$.
+\item \textbf{Unique continuous factorization and $\det U(\theta)=1$ corollary:} For any unit axis $\hat n\in S^2$, set $R_{\hat n}(\theta):=\cos(\theta/2)I-i\sin(\theta/2)(\hat n\cdot\vec\sigma)\in\SU$. Let $\theta\mapsto U(\theta)\in\U$ be any \emph{continuous} family with $U(0)=I$ inducing the same conjugation action on \eqref{eq:herm-map} as $R_{\hat n}(\theta)$ for all $\theta\in\R$. Then there exists a unique continuous real phase $\alpha:\R\to\R$ with $\alpha(0)=0$ such that
+\begin{equation}\label{eq:cont-lift}
+U(\theta)=e^{i\alpha(\theta)}R_{\hat n}(\theta)\qquad(\theta\in\R).
+\end{equation}
+In particular, imposing the additional hypothesis $\det U(\theta)=1$ \textnormal{(\texttt{[Assumed]})} for all $\theta\in\R$ on a continuous family with $U(0)=I$ (equivalently, a traceless generator for a one-parameter group) forces $\alpha\equiv 0$, $U(\theta)=R_{\hat n}(\theta)$, $U(2\pi)=-I$ (four quarter-turns $\pi/2$), $U(4\pi)=+I$ (eight quarter-turns, $720^\circ$), and $\tfrac{1}{2}\operatorname{Re}\tr U(\theta)=\cos(\theta/2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $U\in\U$ satisfies $U\adj U=I$ and $|\det U|=1$. Since $H\adj=H$, we have $(UHU\adj)\adj=UH\adj U\adj=UHU\adj$, preserving Hermiticity. Moreover $\tr(UHU\adj)=\tr(U\adj UH)=2t$ and $\det(UHU\adj)=|\det U|^2\det H=t^2-x^2-y^2-z^2$, preserving $x^2+y^2+z^2$.
+
+For~(ii), $V_z(\theta)=e^{i\theta/2}R_z(\theta)$, $W_z(\theta)=e^{i\theta}R_z(\theta)$, and $Y_z(\theta)=e^{i\theta(\theta-2\pi)/(8\pi)}R_z(\theta)$ differ from $R_z(\theta)$ by unit-modulus scalars, while $U_{\mathrm{disc}}(\theta)=\pm R_z(\theta)$ because $R_z(\theta+2\pi k)=(-1)^k R_z(\theta)$; all such scalars cancel in $UHU\adj$. Direct evaluation of $R_z(\theta)HR_z(\theta)\adj$ leaves $t\pm z$ fixed and sends $x-iy\mapsto e^{-i\theta}(x-iy)=(x\cos\theta-y\sin\theta)-i(x\sin\theta+y\cos\theta)$.
+
+For~(iii), $V_z(2\pi)=\diag(1,e^{2\pi i})=+I$; $W_z(2\pi)=-I$, $W_z(4\pi)=+I$, $\det W_z(\theta)=e^{2i\theta}$, and $\tfrac{1}{2}\operatorname{Re}\tr W_z(\theta)=\tfrac{1}{2}\operatorname{Re}(e^{i\theta}\cdot 2\cos(\theta/2))=\cos\theta\cos(\theta/2)$; $U_{\mathrm{disc}}(2\pi)=R_z(0)=+I$ with $\det U_{\mathrm{disc}}(\theta)=1$ everywhere; and for $\alpha(\theta)=\theta(\theta-2\pi)/(8\pi)$, $\alpha(0)=\alpha(2\pi)=0$ gives $Y_z(0)=I$ and $Y_z(2\pi)=-I$, while $\alpha(4\pi)=\pi$ gives $Y_z(4\pi)=e^{i\pi}R_z(4\pi)=-I$.
+
+For~(iv), $(\hat n\cdot\vec\sigma)^2=I$ implies $R_{\hat n}(\theta)\in\SU$, $R_{\hat n}(0)=I$, $R_{\hat n}(2\pi)=-I$, $R_{\hat n}(4\pi)=+I$, and $\tfrac{1}{2}\operatorname{Re}\tr R_{\hat n}(\theta)=\cos(\theta/2)$. Let $Q(\theta):=U(\theta)R_{\hat n}(\theta)\adj\in\U$. The equality $U(\theta)HU(\theta)\adj=R_{\hat n}(\theta)HR_{\hat n}(\theta)\adj$ for every Hermitian $H$ implies $Q(\theta)H=HQ(\theta)$ for all Hermitian $H$. Taking $H=\sigma_z$ forces $Q(\theta)$ to be diagonal, and taking $H=\sigma_x$ forces its diagonal entries to be equal, so $Q(\theta)=\lambda(\theta)I$ for a continuous map $\lambda:\R\to S^1$ with $\lambda(0)=1$. By unique path lifting for the covering map $\R\to S^1$, $t\mapsto e^{it}$, there is a unique continuous function $\alpha:\R\to\R$ with $\alpha(0)=0$ and $\lambda(\theta)=e^{i\alpha(\theta)}$, establishing \eqref{eq:cont-lift}. Finally, if $\det U(\theta)=1$ for all $\theta$, then $1=\det U(\theta)=e^{2i\alpha(\theta)}\det R_{\hat n}(\theta)=e^{2i\alpha(\theta)}$, so $\alpha(\theta)\in\pi\mathbb{Z}$; continuity and $\alpha(0)=0$ force $\alpha\equiv 0$, yielding $U(\theta)=R_{\hat n}(\theta)$.
+\end{proof}
+
+\textbf{Phase conditions at $2\pi$, $4\pi$, and all angles; scope and attribution.} From the factorization \eqref{eq:cont-lift} it follows immediately that:
+(a)~$U(2\pi)=-e^{i\alpha(2\pi)}I=-I$ holds if and only if $\alpha(2\pi)\in 2\pi\mathbb{Z}$, which governs the $360^\circ$ sign only;
+(b)~$U(4\pi)=e^{i\alpha(4\pi)}I=+I$ additionally requires $\alpha(4\pi)\in 2\pi\mathbb{Z}$, as demonstrated by the countermodel $Y_z(\theta)$ in Theorem~\ref{thm:spin-half}(iii)(d);
+(c)~reproducing the full standard spin-$1/2$ interferometric fringe law $\tfrac{1}{2}\operatorname{Re}\tr U(\theta)=\cos(\theta/2)$ across all rotation angles requires $\alpha(\theta)\equiv 0$, as demonstrated by $W_z(\theta)$ (where $\tfrac{1}{2}\operatorname{Re}\tr W_z(\pi/2)=0\neq\cos(\pi/4)$, \texttt{[Calculated]}).
+Notice also that $\det U(\theta)=1$ applies to the composed continuous rotation family $U(\theta)$, not to the elementary reflections $R_1(d),R_2(d)$ of Section~4 (which satisfy $\det R_k=-1$, while rephasing both by $i$ gives $\det(iR_k)=+1$ but flips $(iR_2)(iR_1)=-U(d)$). The double cover $\SU\to\SOthree$ and the Hopf map $S^3\to S^2$ are classical mathematics \cite{wigner1959,hopf1931}. Under Premise~P3, $\U$ acts on \eqref{eq:herm-map} with continuous $\SOthree$ isotropy; once $(x,y,z)$ is identified with physical space (\texttt{[Assumed]}), because Proposition~\ref{prop:hopf} removes global phase from $\psi\psi\adj$, the $-I$ sign at $2\pi$ and the full $\cos(\theta/2)$ fringe law are invisible on an isolated pair and become observable only relative to an unrotated reference path, as realized in neutron $4\pi$ interferometry \cite{rauch1975,werner1975}.
+
+\section{The Born square rule, dephasing, and two-pair CHSH correlations}
+
+\subsection{The Born square rule and additional operational inputs}
+
+Assume (\texttt{[Assumed]}) that a readout assigns a nonnegative, magnitude-only, basis-independent weight $w(r)$ to a basis component of amplitude magnitude $r=|\langle e_k,\psi\rangle|\ge 0$, normalized by $w(1)=1$. Merely requiring the basis sum $w(x)+w(y)$ to depend only on $\sqrt{x^2+y^2}$ does \emph{not} fix $w(r)=r^2$: for instance, $w(r)=\tfrac{1}{2}(1+r^2)$ satisfies $w(x)+w(y)=1+\tfrac{1}{2}(x^2+y^2)$ yet has $w(0)=1/2\neq 0$. Requiring instead that the \emph{same} function $w$ evaluate both individual orthogonal components and their vector sum across vectors of \emph{arbitrary} norm (\texttt{[Assumed]}) reads
+\begin{equation}\label{eq:orth-add}
+w(x)+w(y)=w\!\left(\sqrt{x^2+y^2}\right)\qquad\text{for all } x,y\ge 0.
+\end{equation}
+Notice that the exponent $2$ enters \eqref{eq:orth-add} directly through the Euclidean norm $\sqrt{x^2+y^2}$ of Premise~P1. Equation~\eqref{eq:orth-add} forces $w(0)=0$ (via $w(0)+w(0)=w(0)$) and reduces to Cauchy's additive equation bounded below on $[0,\infty)$, whose continuity-free linearity is a classical theorem of Darboux and Acz\'{e}l \cite{aczel1966}.
+
+\begin{theorem}[Uniqueness of the Born square rule under unnormalized additivity]\label{thm:born}
+Let $w:[0,\infty)\to\R$ be a magnitude-only, basis-independent readout weight \textnormal{(\texttt{[Assumed]})} satisfying:
+\begin{enumerate}[leftmargin=2em,itemsep=0.18em,label=\textnormal{(\roman*)}]
+\item $w(r)\ge 0$ for all $r\ge 0$ \textnormal{(nonnegativity)};
+\item $w(1)=1$ \textnormal{(normalization)};
+\item $w(x)+w(y)=w\bigl(\sqrt{x^2+y^2}\bigr)$ for all $x,y\ge 0$ \textnormal{(unnormalized orthogonal additivity, \texttt{[Assumed]})}.
+\end{enumerate}
+Then $w(r)=r^2$ for every $r\ge 0$.
+\end{theorem}
+
+\begin{proof}
+Define $g:[0,\infty)\to\R$ by $g(u):=w(\sqrt{u})$. By~(i)--(iii), $g(u)\ge 0$, $g(1)=1$, and $g(u)+g(v)=g(u+v)$ for all $u,v\ge 0$. Setting $u=v=0$ gives $g(0)=0$. For $0\le u\le v$, $g(v)=g(u)+g(v-u)\ge g(u)$, so $g$ is monotone nondecreasing. Induction yields $g(nu)=n\,g(u)$ ($n\in\N$), hence $g(p/q)=p/q$ on $\Q_{\ge 0}$. For any $u\ge 0$, if $g(u)<u$, density of $\Q$ supplies a rational $q\in(g(u),u)$ with $q>0$, contradicting $q=g(q)\le g(u)<q$; similarly $u<g(u)$ is impossible. Thus $g(u)=u$ and $w(r)=g(r^2)=r^2$.
+\end{proof}
+
+For any competing power law $w_p(r)=r^p$ evaluated on any unit-norm pair $(x,y)$ with $x,y\in(0,1)$ and $x^2+y^2=1$, differentiation gives $\frac{d}{dp}(x^p+y^p)=x^p\ln x+y^p\ln y<0$ for all $p\in\R$, so $p\mapsto x^p+y^p$ is strictly decreasing and equals $1$ uniquely at $p=2$ (\texttt{[Proved]}). Table~\ref{tab:born-chsh} and Figure~\ref{fig:quantum}(b) tabulate concrete residuals on $(1/\sqrt{2},1/\sqrt{2})$ and $(3/5,4/5)$ (\texttt{[Calculated]}). However, on normalized pairs in dimension $2$, non-Born magnitude-only rules survive.
+
+\begin{proposition}[Normalized-pair countermodel in dimension $2$]\label{prop:born-ce}
+Define $p_g(r):=g(r^2)$ on $[0,1]$ by $g(u):=3u^2-2u^3$. Then $p_g$ is nonnegative, depends only on amplitude magnitude, satisfies $p_g(0)=0$ and $p_g(1)=1$, and sums identically to $1$ in every orthonormal basis of $\C^2$ for every unit vector $\|\psi\|=1$. Yet $p_g$ is not the Born rule: for amplitudes $(3/5,4/5)$,
+\begin{equation}\label{eq:born-ce}
+g(9/25)=\frac{4617}{15625}=0.295488\neq 0.36,\qquad g(16/25)=\frac{11008}{15625}=0.704512\neq 0.64.
+\end{equation}
+It fails hypothesis~(iii) of Theorem~\ref{thm:born} on unnormalized vectors: at $(1/\sqrt{8},1/\sqrt{8})$, $2g(1/8)=11/128\neq 5/32=g(1/4)$.
+\end{proposition}
+
+\begin{proof}
+On $[0,1]$, $g(u)=u^2(3-2u)\ge 0$, $g(0)=0$, $g(1)=1$, and $g(u)+g(1-u)=(3u^2-2u^3)+(1-u)^2(1+2u)=1$. Direct arithmetic gives $g(9/25)=4617/15625=0.295488$, $g(16/25)=11008/15625=0.704512$, $2g(1/8)=11/128$, and $g(1/4)=5/32\neq 11/128$.
+\end{proof}
+
+Requiring the same magnitude-only normalized weight to apply on $\C^3$ (or on the composite space $\C^4$ of Premise~P1) restores uniqueness using normalized states alone.
+
+\begin{proposition}[Normalized-state Born uniqueness in dimension $d\ge 3$]\label{prop:born-c3}
+Let $d\ge 3$, and suppose a nonnegative, magnitude-only readout weight $w:[0,1]\to[0,\infty)$ with $w(1)=1$ \textnormal{(\texttt{[Assumed]})} satisfies $\sum_{k=1}^{d} w(|c_k|)=1$ for every unit vector $(c_1,\dots,c_d)^T\in\C^d$ ($\sum_{k=1}^{d}|c_k|^2=1$). Then $w(r)=r^2$ for all $r\in[0,1]$.
+\end{proposition}
+
+\begin{proof}
+Set $g(u):=w(\sqrt{u})\ge 0$ for $u\in[0,1]$, with $g(1)=1$. Evaluating on the unit vector $(1,0,\dots,0)^T\in\C^d$ gives $g(1)+(d-1)g(0)=1$, whence $g(0)=0$. For any $u,v\ge 0$ with $u+v\le 1$, comparing the $\C^d$ unit vectors $(\sqrt{u},\sqrt{v},\sqrt{1-u-v},0,\dots,0)^T$ and $(\sqrt{u+v},0,\sqrt{1-u-v},0,\dots,0)^T$ yields $g(u)+g(v)+g(1-u-v)=1=g(u+v)+g(1-u-v)$, so $g(u)+g(v)=g(u+v)$ whenever $u,v\ge 0$ and $u+v\le 1$. For $0\le u\le v\le 1$, $g(v)=g(u)+g(v-u)\ge g(u)$, so $g$ is nondecreasing on $[0,1]$. Induction gives $g(n/q)=n\,g(1/q)$ for integers $0\le n\le q$ ($q\ge 1$); setting $n=q$ yields $g(1/q)=1/q$ and hence $g(p/q)=p/q$ for every rational $p/q\in[0,1]$. By monotonicity and density of $\Q\cap[0,1]$, $g(u)=u$ for all $u\in[0,1]$, so $w(r)=r^2$.
+\end{proof}
+
+Concretely, the $\C^2$ countermodel $g(u)=3u^2-2u^3$ of Proposition~\ref{prop:born-ce} fails normalization on the $\C^3$ unit vector $(1/2,1/2,1/\sqrt{2})$ (squared magnitudes $1/4,1/4,1/2$), yielding $g(1/4)+g(1/4)+g(1/2)=13/16\neq 1$ (\texttt{[Calculated]}). Thus Gleason's theorem \cite{gleason1957} (which derives the Born rule in $d\ge 3$ without assuming magnitude-only dependence) fails in $d=2$, Proposition~\ref{prop:born-ce} shows magnitude-only dependence does not close $d=2$ on normalized states alone, and three distinct additional inputs restore $w(r)=r^2$: unnormalized orthogonal additivity (Theorem~\ref{thm:born}), generalized-measurement (POVM) additivity in $d=2$ (Busch's theorem \cite{busch2003}), or dimension independence on normalized $\C^3$ or $\C^4$ (Proposition~\ref{prop:born-c3}).
+
+\subsection{Dephasing and loss of \texorpdfstring{$X$}{X}-coherence}
+
+\begin{proposition}[$Z$-dephasing preserves $Z$-statistics and erases $X$-coherence]\label{prop:incompat}
+Define the $Z$-basis dephasing (measure-and-prepare) channel on $2\times 2$ complex matrices by $\mathcal{D}_Z(\rho):=\diag(\rho_{00},\rho_{11})$, and let $|+\rangle=\frac{1}{\sqrt{2}}(1,1)^T$ with $\rho_+=|+\rangle\langle +|$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=0.16em,label=\textnormal{(\roman*)}]
+\item $\tr(\mathcal{D}_Z(\rho)\,\sigma_z)=\tr(\rho\,\sigma_z)$ for every $2\times 2$ matrix $\rho$;
+\item $\tr(\rho_+\,\sigma_x)=1$, whereas $\tr(\mathcal{D}_Z(\rho_+)\,\sigma_x)=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Directly, $\tr(\mathcal{D}_Z(\rho)\sigma_z)=\rho_{00}-\rho_{11}=\tr(\rho\sigma_z)$. For $\rho_+=\tfrac{1}{2}\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$, $\tr(\rho_+\sigma_x)=1$, while $\mathcal{D}_Z(\rho_+)=\tfrac{1}{2}I$ gives $\tr(\mathcal{D}_Z(\rho_+)\sigma_x)=0$.
+\end{proof}
+
+Proposition~\ref{prop:incompat} shows that diagonal $Z$-projection erases the off-diagonal coherence carrying $X$-certainty. Because explicit single-qubit classical hidden-variable models exist \cite{bell1966}, excluding local hidden variables requires a bipartite Bell test.
+
+\subsection{CHSH bound and Tsirelson bound on two complex pairs}
+
+Consider two separated participants on $\C^2\otimes\C^2\cong\C^4$. We list the inputs to Theorem~\ref{thm:chsh} explicitly (\texttt{[Assumed]}): the tensor-product space (Premise~P1), the maximally entangled state $|\Phi^+\rangle$, and the $\C^4$ operator expectation functional $\langle v,Sv\rangle$. Single-pair pricing (Premise~P2) does not define a joint two-pair interaction, local unitaries cannot create $|\Phi^+\rangle$ from a product state, and Theorem~\ref{thm:born} does not supply the $\C^4$ expectation rule.
+
+\begin{theorem}[Classical CHSH bound, Tsirelson bound, and attainment]\label{thm:chsh}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em,label=\textnormal{(\roman*)}]
+\item \textbf{Classical local hidden-variable bound \cite{bell1964,chsh1969} \textnormal{(\texttt{[Derived bound]})}.} For any $a_0,a_1,b_0,b_1\in\{-1,+1\}$,
+\begin{equation}\label{eq:chsh-classical}
+|a_0 b_0 + a_0 b_1 + a_1 b_0 - a_1 b_1|\le 2.
+\end{equation}
+Under locality and measurement independence (the hidden-variable distribution is independent of the measurement settings), any convex mixture over local hidden-variable assignments obeys $|S_{\mathrm{cl}}|\le 2$.
+\item \textbf{Quantum Tsirelson bound \cite{tsirelson1980} \textnormal{(\texttt{[Derived bound]})}.} Let $A_0,A_1,B_0,B_1\in M_4(\C)$ be Hermitian involutions ($A_j\adj=A_j$, $B_k\adj=B_k$, $A_j^2=B_k^2=I_4$) with $[A_j,B_k]=0$ for all $j,k\in\{0,1\}$. For $S:=A_0(B_0+B_1)+A_1(B_0-B_1)$ and every $v\in\C^4$, $\langle v,Sv\rangle\in\R$ and
+\begin{equation}\label{eq:tsirelson}
+\bigl|\langle v, S v\rangle\bigr|\le 2\sqrt{2}\,\|v\|^2.
+\end{equation}
+\item \textbf{Exact attainment on $\C^2\otimes\C^2$.} With $A_0=\sigma_z\otimes I$, $A_1=\sigma_x\otimes I$, $B_0=I\otimes\frac{\sigma_z+\sigma_x}{\sqrt{2}}$, $B_1=I\otimes\frac{\sigma_z-\sigma_x}{\sqrt{2}}$, and $|\Phi^+\rangle=\frac{1}{\sqrt{2}}(1,0,0,1)^T\in\C^4$, we have $\|\Phi^+\|^2=1$ and $\langle\Phi^+,S\Phi^+\rangle=2\sqrt{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $a_0(b_0+b_1)+a_1(b_0-b_1)=\pm 2$ since one of $b_0\pm b_1$ equals $\pm 2$ and the other vanishes; averaging over any setting-independent distribution preserves $|\cdot|\le 2$.
+
+For~(ii), $S\adj=S$ since $A_j,B_k$ are Hermitian and commute. Using the standard sum-of-squares decomposition (cf.\ \cite{tsirelson1980}), set $M_1:=\sqrt{2}\,A_0-(B_0+B_1)$ and $M_2:=\sqrt{2}\,A_1-(B_0-B_1)$. Expanding $M_1\adj M_1+M_2\adj M_2$ with $A_j^2=B_k^2=I_4$ and $[A_j,B_k]=0$ cancels $B_0B_1+B_1B_0$ identically:
+\begin{equation}\label{eq:sos-tsirelson}
+M_1\adj M_1 + M_2\adj M_2 = 8 I_4 - 2\sqrt{2}\,S.
+\end{equation}
+For any $v\in\C^4$, $0\le\|M_1 v\|^2+\|M_2 v\|^2=8\|v\|^2-2\sqrt{2}\,\langle v,Sv\rangle$, so $\langle v,Sv\rangle\le 2\sqrt{2}\,\|v\|^2$. Replacing $(A_0,A_1)$ by $(-A_0,-A_1)$ yields $-\langle v,Sv\rangle\le 2\sqrt{2}\,\|v\|^2$, proving \eqref{eq:tsirelson}.
+
+For~(iii), $(B_0+B_1)|\Phi^+\rangle=(1,0,0,-1)^T$ and $(B_0-B_1)|\Phi^+\rangle=(0,1,1,0)^T$, so $S|\Phi^+\rangle=(2,0,0,2)^T=2\sqrt{2}\,|\Phi^+\rangle$, giving $\|\Phi^+\|^2=1$ and $\langle\Phi^+,S\Phi^+\rangle=2\sqrt{2}$.
+\end{proof}
+
+Varying Bob's analyzer angle $\beta$ via $B_0(\beta)=I\otimes(\cos\beta\,\sigma_z+\sin\beta\,\sigma_x)$ and $B_1(\beta)=I\otimes(\cos\beta\,\sigma_z-\sin\beta\,\sigma_x)$ gives $\langle\Phi^+,S(\beta)\Phi^+\rangle=2(\cos\beta+\sin\beta)=2\sqrt{2}\cos(\beta-\pi/4)$, exceeding $2$ on $\beta\in(0,\pi/2)$, whereas $|00\rangle$ satisfies $S_{|00\rangle}(\beta)=2\cos\beta\le 2$ (Table~\ref{tab:born-chsh} and Figure~\ref{fig:quantum}(c)).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}rrrr@{\hspace{2.2em}}rrr@{}}
+\toprule
+\multicolumn{4}{@{}c}{Born exponent sweep $w_p(r)=r^p$} & \multicolumn{3}{c@{}}{CHSH sweep on $\C^2\otimes\C^2$}\\
+\cmidrule(r{1.8em}){1-4}\cmidrule{5-7}
+$p$ & $2w_p(1/\sqrt{2})$ & $\Delta_p(\text{eq})$ & $\Delta_p(3/5,4/5)$ & $\beta$ & $S_{\mathrm{Bell}}(\beta)$ & $S_{|00\rangle}(\beta)$ \\
+\midrule
+$0.5$ & $1.681793$ & $+0.681793$ & $+0.669024$ & $0.0^\circ$ & $2.000000$ & $2.000000$ \\
+$1.0$ & $1.414214$ & $+0.414214$ & $+0.400000$ & $22.5^\circ$ & $2.613126$ & $1.847759$ \\
+$1.5$ & $1.189207$ & $+0.189207$ & $+0.180300$ & $45.0^\circ$ & $2.828427$ & $1.414214$ \\
+$2.0$ & $1.000000$ & $0.000000$ & $0.000000$ & $67.5^\circ$ & $2.613126$ & $0.765367$ \\
+$2.5$ & $0.840896$ & $-0.159104$ & $-0.148712$ & $90.0^\circ$ & $2.000000$ & $0.000000$ \\
+$3.0$ & $0.707107$ & $-0.292893$ & $-0.272000$ & $135.0^\circ$ & $0.000000$ & $-1.414214$ \\
+$4.0$ & $0.500000$ & $-0.500000$ & $-0.460800$ & $180.0^\circ$ & $-2.000000$ & $-2.000000$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Calculated]} Left: sampled orthogonal-additivity residuals $\Delta_p(x,y)=x^p+y^p-(x^2+y^2)^{p/2}$ on $(1/\sqrt{2},1/\sqrt{2})$ and $(3/5,4/5)$ (analytically vanishing uniquely at $p=2$ by strict monotonicity of $p\mapsto x^p+y^p$). Right: CHSH expectations $S(\beta)$ for $|\Phi^+\rangle$ (attaining $2\sqrt{2}\approx 2.828427$ at $\beta=45^\circ$) and $|00\rangle$ (bounded by $2$).}
+\label{tab:born-chsh}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_quantum.pdf}
+\caption{\texttt{[Calculated]} Operational signatures on the complex-pair carrier. (a)~Spin-$1/2$ double cover under $\SU$: spatial projection $\cos\theta$ returns at $2\pi$ while spinor overlap $\cos(\theta/2)$ flips to $-1$ at $2\pi$ and returns to $+1$ at $4\pi$. (b)~Sampled power-law residuals on $(1/\sqrt{2},1/\sqrt{2})$ and $(3/5,4/5)$ (analytically nonzero for all $p\neq 2$ by strict monotonicity). (c)~Two-pair CHSH curve $S(\beta)$ exceeding $2$ on $\beta\in(0,\pi/2)$ and saturating $2\sqrt{2}$ at $\beta=\pi/4$.}
+\label{fig:quantum}
+\end{figure}
+
+\section{Scope, real-only countermodel, and open frontiers}
+
+\subsection{What survives and what is lost over real scalars}
+
+Restricting Premise~P1 from $\C^2$ to $\R^2$ does \emph{not} eliminate every result in this paper: the two-mirror $\SO$ construction (Theorem~\ref{thm:two-mirror}), the real-valued Born proof (Theorem~\ref{thm:born}), the $Z$-dephasing calculation (Proposition~\ref{prop:incompat}), and the Tsirelson attainment $2\sqrt{2}$ (Theorem~\ref{thm:chsh}(iii), whose operators and Bell state are real) all survive over $\R$. What real two-component exchanges lose is the three-dimensional rotation group $\SOthree$, its $\SU$ double cover, and the $3+1$ Hermitian comparison space (real symmetric $2\times 2$ matrices span only $2+1$ dimensions).
+
+\begin{proposition}[Real two-component restriction]\label{prop:real-collapse}
+Under real exchanges $M\in\mathrm{GL}(2,\R)$ satisfying $|\det M|=1$ (Premise~P2 over $\R$), the zero-price locus $\pr(M)=0$ is the one-dimensional orthogonal group $\Otwo$, which is non-abelian (containing the reflections $R_1(d),R_2(d)$) and whose identity component $\SO$ is abelian. Neither $\Otwo$ nor $\SO$ can generate the three-dimensional rotation group $\SOthree$ or $\SU$, and real symmetric $2\times 2$ matrices span only a $(2+1)$-dimensional subspace of \eqref{eq:herm-map}.
+\end{proposition}
+
+\begin{proof}
+A real matrix $M$ with $|\det M|=1$ and $\pr(M)=0$ satisfies $M^T M=I$ by Theorem~\ref{thm:rev-unitary}(iii), so $M\in\Otwo$. Its identity component $\SO$ consists of commuting planar rotations, while $\Otwo$ has real dimension $1$ (with noncommuting reflections $R_1(d)R_2(d)\neq R_2(d)R_1(d)$ for $d\neq 1$), whereas $\SOthree$ and $\SU$ have real dimension $3$. Restricting \eqref{eq:herm-map} to real entries forces $y=0$, leaving three real coordinates $(t,x,z)$.
+\end{proof}
+
+Proposition~\ref{prop:real-collapse} isolates the loss of three-dimensional rotations when complex entries are dropped; taking $\C^2$ as the carrier remains Premise~P1 (\texttt{[Assumed]}).
+
+\subsection{Provenance, attribution, and open frontiers}
+
+Table~\ref{tab:scope} separates explicit assumptions, model inputs, analytical proofs, derived bounds, and numerical calculations.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.14}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\toprule
+Component & Provenance & Attribution and scope \\
+\midrule
+Premises P1--P3 ($\C^2$, $\C^2\otimes\C^2$, norm preservation) & \texttt{[Assumed]} & Physical starting point \cite{washburn2026ep}; Prop.~\ref{prop:bounded-ce} shows boundedness alone does not force P3; P3 implies P2. \\
+Price reversibility ($|\det M|=1$) and zero-price unitarity ($\U$) & \texttt{[Proved]} & AM--GM on squared singular values (Thm.~\ref{thm:rev-unitary}; \cite{washburn2026ep}); control $\diag(\sqrt{3/2},\sqrt{1/2})$ shows $|\det M|=1$ is essential. \\
+$\exp(-tJ)$ fails Gram PSD ($t>0$); $K_J$ Gram PSD & \texttt{[Proved]} / \texttt{[Calculated]} & Analytic continuation at $y=2\pi$ \cite{bochner1933,lukacs1970} rules out all $t>0$ (Thm.~\ref{thm:exp-not-psd}(i)); Thm.~\ref{thm:exp-not-psd}(ii) gives explicit $r=7/4$ rational witness; $K_J$ Cauchy matrix (Thm.~\ref{thm:KJ-psd}; \cite{schoenberg1938,bhatia2007}) fails Hankel test \cite{os1973}. \\
+Two-mirror turn $\varphi(E)=2\arctan(\sinh(E/2))$ & \texttt{[Model input]} / \texttt{[Proved]} & Explicit construction (Thm.~\ref{thm:two-mirror}; cf.\ \cite{coxeter1969}); $R_1,R_2$ and $d=e^{-E/2}$ are coordinate choices; spatial angle is $\theta=2\varphi(E)$. \\
+Physical $(x,y,z)$ space, $\U$ vs.\ $\SU$, and $720^\circ$ sign & \texttt{[Assumed]} / \texttt{[Proved]} & Identifying $(x,y,z)$ with 3D space \texttt{[Assumed]}; Hopf map and $\SU\to\SOthree$ classical \cite{wigner1959,hopf1931,penrose1984}; Thm.~\ref{thm:spin-half}(iv) proves continuous factorization $U=e^{i\alpha}R_{\hat n}$ ($\det U=1$ \texttt{[Assumed]} forces $\alpha\equiv 0$; controls $V_z,W_z,U_{\mathrm{disc}},Y_z$). \\
+Born square rule $w(r)=r^2$ & \texttt{[Assumed]} / \texttt{[Proved]} & Magnitude-only $w(r)$ and unnormalized additivity \texttt{[Assumed]} yield Thm.~\ref{thm:born} via Cauchy/Darboux \cite{aczel1966} (cf.\ \cite{gleason1957,busch2003}); $\C^2$ countermodel Prop.~\ref{prop:born-ce}; normalized $d\ge 3$ route Prop.~\ref{prop:born-c3}. \\
+$Z$-dephasing erasure of $X$-coherence & \texttt{[Proved]} & Elementary diagonal projection on $|+\rangle$ (Prop.~\ref{prop:incompat}); does not rule out single-qubit hidden variables \cite{bell1966}. \\
+CHSH bound $2$ and Tsirelson bound $2\sqrt{2}$ & \texttt{[Assumed]} / \texttt{[Derived bound]} & Standard bounds \cite{bell1964,chsh1969,tsirelson1980} (Thm.~\ref{thm:chsh}); takes $|\Phi^+\rangle$ and $\C^4$ expectation functional as \texttt{[Assumed]} inputs. \\
+\bottomrule
+\end{tabular}
+\caption{Epistemic provenance and attribution map distinguishing explicit assumptions, model inputs, analytical proofs, derived bounds, and numerical calculations.}
+\label{tab:scope}
+\end{table}
+
+Equally important is stating plainly what this paper does \emph{not} prove:
+\begin{enumerate}[leftmargin=2em,itemsep=0.22em]
+\item \textbf{Deriving the extra premises internally.} We do not derive norm preservation (P3) from P1--P2, derive $R_1(d),R_2(d)$ or $d=e^{-E/2}$ with physical units for $E$, derive the spatial identification of $(x,y,z)$ or a continuous phase-fixing condition such as $\det U(\theta)=1$ from $\pr(M)=0$, derive magnitude-only unnormalized or dimension-independent orthogonal additivity from P1--P3, or construct a priced two-pair interaction that generates entanglement dynamically.
+\item \textbf{Interacting multi-body quantum field theory.} Only single-pair and two-pair kinematics and finite-dimensional operators appear here, not relativistic QED, renormalization, or scattering amplitudes.
+\item \textbf{Definite single measurement outcomes.} Isolated unitary evolution preserves superpositions indefinitely; measurement lies outside P3, and explaining single definite outcomes remains open.
+\item \textbf{Curved spacetime gravity and Standard Model constants.} The Hermitian map \eqref{eq:herm-map} supplies a pointwise flat $3+1$ light cone; emergent curved gravity, gauge couplings, particle masses, and fermion generations remain open.
+\end{enumerate}
+
+\section*{Reproducing the calculations}
+
+All numerical tables, counterexample evaluations, Gram spectra, and data figures are regenerated from scratch by the accompanying MIT-licensed Python package via
+\begin{center}
+\texttt{python reproduce.py \mbox{-}\mbox{-}from-scratch <new-output-dir>}
+\end{center}
+The script runs single-threaded with a fixed random seed, refuses optimized flags (\texttt{-O}/\texttt{PYTHONOPTIMIZE}) and non-empty target directories, fails loudly if required source or manuscript files are missing, exports verified input-to-output fixtures alongside CSV tables and vector PDF figures, and invokes \texttt{check\_paper.py}. Exact rational calculations ($J(r^m)$, $K_J$, $Q_J$, Taylor bounds, $225/32$, and $g(u)=3u^2-2u^3$ including its $\C^3$ failure $13/16$) use Python \texttt{fractions.Fraction}; transcendental values ($K_{\exp}$, $Q_{\exp}$, even moments across $t=0.5,1.0,2.0$, $f^{(8)}(0)=-43$, Bessel transforms $2K_{i\xi}(1)$, independent symmetric Gram eigenvalues via \texttt{mpmath.eigsy}, the $r\in(1.9,2.0)$ zero crossing, the Laplace check, and the Hankel determinant) use $50$-digit \texttt{mpmath}; matrix identities, multi-$t$ spectra, and randomized matrix checks use IEEE-754 double precision (\texttt{numpy}). Specifically, \texttt{check\_paper.py} verifies Tables~1--3 (including the $N=256$ deficit $6.36\times 10^{-7}$), the worked examples in Section~2 ($9/8$, $1/2$, $2/3$, $1$, and $\diag(\sqrt{3/2},\sqrt{1/2})$), the displayed fractions $u_1,\dots,u_4$, Taylor directions, and $8$-digit intermediate values in Theorem~\ref{thm:exp-not-psd}, the moment/Bessel/eighth-derivative/zero-crossing values in Section~3.1, the mirror formulas \eqref{eq:U-alg} and \eqref{eq:theta-taylor}, the counterexamples in Propositions~\ref{prop:bounded-ce}, \ref{prop:born-ce}, and~\ref{prop:born-c3} and Theorem~\ref{thm:spin-half}, and the anchored inequalities in Theorems~\ref{thm:rev-unitary}, \ref{thm:exp-not-psd}, \ref{thm:KJ-psd}, and~\ref{thm:chsh}. The code checks arithmetic consistency and agreement with the manuscript; it does not test the physical premises P1--P3 or prove general analytical theorems.
+
+\begin{thebibliography}{23}
+
+\bibitem{washburn2026ep}
+J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (23 December 2026). \doi{10.5281/zenodo.25574765}; \doi{10.67347/pith.preprint.2026.000142}.
+
+\bibitem{cost}
+J. Washburn and M. Lj. Zlatanovi\'{c}, Uniqueness of the canonical reciprocal cost, \emph{Mathematics} \textbf{14}, 935 (2026). \doi{10.3390/math14060935}.
+
+\bibitem{dalembert}
+J. Washburn, M. Lj. Zlatanovi\'{c}, and E. Allahyarov, The d'Alembert inevitability theorem, \emph{Mathematics} \textbf{14}, 1386 (2026). \doi{10.3390/math14081386}.
+
+\bibitem{penrose1984}
+R. Penrose and W. Rindler, \emph{Spinors and Space-Time, Vol.~1: Two-Spinor Calculus and Relativistic Fields} (Cambridge University Press, Cambridge, 1984).
+
+\bibitem{wigner1959}
+E. P. Wigner, \emph{Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren} (Vieweg, Braunschweig, 1931); expanded English ed., \emph{Group Theory and Its Application to the Quantum Mechanics of Atomic Spectra} (Academic Press, New York, 1959).
+
+\bibitem{hopf1931}
+H. Hopf, \"{U}ber die Abbildungen der dreidimensionalen Sph\"{a}re auf die Kugelfl\"{a}che, \emph{Mathematische Annalen} \textbf{104}, 637--665 (1931). \doi{10.1007/BF01457962}.
+
+\bibitem{rauch1975}
+H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, and U. Bonse, Verification of coherent spinor rotation of fermions, \emph{Physics Letters A} \textbf{54}, 425--427 (1975). \doi{10.1016/0375-9601(75)90798-7}.
+
+\bibitem{werner1975}
+S. A. Werner, R. Colella, A. W. Overhauser, and C. F. Eagen, Observation of the phase shift of a neutron due to precession in a magnetic field, \emph{Physical Review Letters} \textbf{35}, 1053--1055 (1975). \doi{10.1103/PhysRevLett.35.1053}.
+
+\bibitem{hall2015}
+B. C. Hall, \emph{Lie Groups, Lie Algebras, and Representations}, 2nd ed. (Springer, Cham, 2015).
+
+\bibitem{nielsen2010}
+M. A. Nielsen and I. L. Chuang, \emph{Quantum Computation and Quantum Information}, 10th anniversary ed. (Cambridge University Press, Cambridge, 2010).
+
+\bibitem{bochner1933}
+S. Bochner, Monotone Funktionen, Stieltjessche Integrale und harmonische Analyse, \emph{Mathematische Annalen} \textbf{108}, 378--410 (1933). \doi{10.1007/BF01452844}.
+
+\bibitem{lukacs1970}
+E. Lukacs, \emph{Characteristic Functions}, 2nd ed. (Griffin, London, 1970).
+
+\bibitem{schoenberg1938}
+I. J. Schoenberg, Metric spaces and positive definite functions, \emph{Transactions of the American Mathematical Society} \textbf{44}, 522--536 (1938). \doi{10.1090/S0002-9947-1938-1501980-0}.
+
+\bibitem{bhatia2007}
+R. Bhatia, \emph{Positive Definite Matrices} (Princeton University Press, Princeton, 2007).
+
+\bibitem{coxeter1969}
+H. S. M. Coxeter, \emph{Introduction to Geometry}, 2nd ed. (Wiley, New York, 1969).
+
+\bibitem{aczel1966}
+J. Acz\'{e}l, \emph{Lectures on Functional Equations and Their Applications} (Academic Press, New York, 1966).
+
+\bibitem{gleason1957}
+A. M. Gleason, Measures on the closed subspaces of a Hilbert space, \emph{Journal of Mathematics and Mechanics} \textbf{6}, 885--893 (1957). \doi{10.1512/iumj.1957.6.56050}.
+
+\bibitem{busch2003}
+P. Busch, Quantum states and generalized observables: A simple proof of Gleason's theorem, \emph{Physical Review Letters} \textbf{91}, 120403 (2003). \doi{10.1103/PhysRevLett.91.120403}.
+
+\bibitem{bell1964}
+J. S. Bell, On the Einstein Podolsky Rosen paradox, \emph{Physics Physique Fizika} \textbf{1}, 195--200 (1964). \doi{10.1103/PhysicsPhysiqueFizika.1.195}.
+
+\bibitem{bell1966}
+J. S. Bell, On the problem of hidden variables in quantum mechanics, \emph{Reviews of Modern Physics} \textbf{38}, 447--452 (1966). \doi{10.1103/RevModPhys.38.447}.
+
+\bibitem{chsh1969}
+J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, Proposed experiment to test local hidden-variable theories, \emph{Physical Review Letters} \textbf{23}, 880--884 (1969). \doi{10.1103/PhysRevLett.23.880}.
+
+\bibitem{os1973}
+K. Osterwalder and R. Schrader, Axioms for Euclidean Green's functions, \emph{Communications in Mathematical Physics} \textbf{31}, 83--112 (1973). \doi{10.1007/BF01645738}.
+
+\bibitem{tsirelson1980}
+B. S. Cirel'son (Tsirelson), Quantum generalizations of Bell's inequality, \emph{Letters in Mathematical Physics} \textbf{4}, 93--100 (1980). \doi{10.1007/BF00417500}.
+
+\end{thebibliography}
+
+\end{document}

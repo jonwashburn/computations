@@ -1,0 +1,858 @@
+QUANTUM TURNING COMPANION TEST SUITE
+Provenance: [Calculated] directly from model/engine.py equations
+Rule: Expected value is printed BEFORE every assertion.
+==========================================================================
+[TEST] boost_diag_2_price_eq_9_8
+  expected : 1.125 (tol=1e-12)
+  actual   : 1.125
+  status   : PASS
+[TEST] boost_diag_2_reversible
+  expected : 1.125 (tol=1e-12)
+  actual   : 1.125
+  status   : PASS
+[TEST] boost_price_eq_J4
+  expected : 1.125 (tol=1e-12)
+  actual   : 1.125
+  status   : PASS
+[TEST] unit_shear_price_half
+  expected : 0.5 (tol=1e-12)
+  actual   : 0.5
+  status   : PASS
+[TEST] golden_ratio_sq_J_half
+  expected : 0.5 (tol=1e-12)
+  actual   : 0.5
+  status   : PASS
+[TEST] complex_unimodular_det_1
+  expected : 1.0 (tol=1e-12)
+  actual   : 0.9999999999999998
+  status   : PASS
+[TEST] complex_unimodular_reversible
+  expected : 1.5 (tol=1e-12)
+  actual   : 1.5
+  status   : PASS
+[TEST] complex_price_eq_sum_of_squares
+  expected : 1.4999999999999998 (tol=1e-12)
+  actual   : 1.5
+  status   : PASS
+[TEST] complex_price_eq_J_sigma_max_sq
+  expected : 1.4999999999999987 (tol=1e-12)
+  actual   : 1.5
+  status   : PASS
+[TEST] unitary_zero_price
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] price_basis_invariance
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] nonreversible_forward_price
+  expected : 1.5 (tol=1e-12)
+  actual   : 1.5
+  status   : PASS
+[TEST] nonreversible_inverse_price
+  expected : -0.375 (tol=1e-12)
+  actual   : -0.375
+  status   : PASS
+[TEST] pauli_average_composition_law
+  expected : 3.75 (tol=1e-12)
+  actual   : 3.75
+  status   : PASS
+[TEST] three_component_M_price_2_3
+  expected : 0.6666666666666666 (tol=1e-12)
+  actual   : 0.6666666666666667
+  status   : PASS
+[TEST] three_component_Minv_price_1
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] zero_price_nonunitary_price_0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] zero_price_nonunitary_abs_det_sqrt3_2
+  expected : 0.8660254037844386 (tol=1e-12)
+  actual   : 0.8660254037844386
+  status   : PASS
+[TEST] zero_price_nonunitary_err_0p5
+  expected : 0.5 (tol=1e-12)
+  actual   : 0.4999999999999999
+  status   : PASS
+[TEST] zero_price_nonunitary_is_unitary_false
+  expected : False
+  actual   : False
+  status   : PASS
+[TEST] bounded_nonunitary_det_1
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] bounded_nonunitary_M2_neg_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] bounded_nonunitary_M4_pos_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] bounded_nonunitary_price_frac
+  expected : '225/32'
+  actual   : '225/32'
+  status   : PASS
+[TEST] bounded_nonunitary_price_7p03125
+  expected : 7.03125 (tol=1e-12)
+  actual   : 7.03125
+  status   : PASS
+[TEST] bounded_nonunitary_reversible
+  expected : 7.03125 (tol=1e-12)
+  actual   : 7.03125
+  status   : PASS
+[TEST] bounded_continuous_group_law
+  expected : 0.0 (tol=1e-12)
+  actual   : 4.440892098500626e-16
+  status   : PASS
+[TEST] bounded_continuous_price_formula
+  expected : 0.0 (tol=1e-12)
+  actual   : 4.440892098500626e-16
+  status   : PASS
+[TEST] bounded_continuous_max_sval_4
+  expected : 4.0 (tol=1e-09)
+  actual   : 4.0
+  status   : PASS
+[TEST] bounded_continuous_min_sval_0p25
+  expected : 0.25 (tol=1e-09)
+  actual   : 0.25
+  status   : PASS
+[TEST] five_point_J_1_exact
+  expected : '9/56'
+  actual   : '9/56'
+  status   : PASS
+[TEST] five_point_J_2_exact
+  expected : '1089/1568'
+  actual   : '1089/1568'
+  status   : PASS
+[TEST] five_point_J_3_exact
+  expected : '77841/43904'
+  actual   : '77841/43904'
+  status   : PASS
+[TEST] five_point_J_4_exact
+  expected : '4601025/1229312'
+  actual   : '4601025/1229312'
+  status   : PASS
+[TEST] five_point_cubic_base_u1_trunc8
+  expected : '0.96061777'
+  actual   : '0.96061777'
+  status   : PASS
+[TEST] five_point_cubic_base_u3_trunc8
+  expected : '0.64047397'
+  actual   : '0.64047397'
+  status   : PASS
+[TEST] exp_neg_J_Q_strictly_negative
+  expected : Q_exp(c) < -0.08
+  actual   : -0.08007456775866387
+  status   : PASS
+[TEST] exp_neg_J_Q_matrix_matches_mp
+  expected : -0.08007456775866387 (tol=1e-12)
+  actual   : -0.08007456775867039
+  status   : PASS
+[TEST] exp_neg_J_taylor_ub_negative
+  expected : Q_exp_taylor_ub < -0.011
+  actual   : -0.011502189364240753
+  status   : PASS
+[TEST] exp_neg_J_decimal_ub_exact
+  expected : -0.00936 (tol=1e-15)
+  actual   : -0.00936
+  status   : PASS
+[TEST] exp_neg_J_min_eigenvalue_negative
+  expected : lambda_min(G_exp) < -0.001
+  actual   : -0.0032139286819273614
+  status   : PASS
+[TEST] exp_neg_J_min_eig_mp_matches_np
+  expected : |mp - np| < 1e-12
+  actual   : 1.1709383462843448e-16
+  status   : PASS
+[TEST] exp_neg_J_min_eig_6dec
+  expected : -0.003214 (tol=5e-07)
+  actual   : -0.0032139286819272443
+  status   : PASS
+[TEST] exp_neg_J_moment_cs_violation_m4sq_minus_m2m6
+  expected : 3.0 (tol=1e-09)
+  actual   : 3.0
+  status   : PASS
+[TEST] multi_t_m4sq_minus_m2m6_formula_t0p5
+  expected : 0.75 (tol=1e-09)
+  actual   : 0.75
+  status   : PASS
+[TEST] multi_t_gram_n9_min_eig_neg_t0p5
+  expected : lambda_min(t=0.5) < -0.001
+  actual   : -0.0487771159241159
+  status   : PASS
+[TEST] multi_t_m4sq_minus_m2m6_formula_t1p0
+  expected : 3.0 (tol=1e-09)
+  actual   : 3.0
+  status   : PASS
+[TEST] multi_t_gram_n9_min_eig_neg_t1p0
+  expected : lambda_min(t=1.0) < -0.001
+  actual   : -0.02122421050706717
+  status   : PASS
+[TEST] multi_t_m4sq_minus_m2m6_formula_t2p0
+  expected : -24.0 (tol=1e-09)
+  actual   : -24.0
+  status   : PASS
+[TEST] multi_t_gram_n9_min_eig_neg_t2p0
+  expected : lambda_min(t=2.0) < -0.001
+  actual   : -0.00688065595801705
+  status   : PASS
+[TEST] exp_neg_J_eighth_deriv_neg43
+  expected : -43.0 (tol=1e-09)
+  actual   : -43.0
+  status   : PASS
+[TEST] exp_neg_J_bessel_xi0_positive
+  expected : 2 K_0(1) > 0.8
+  actual   : 0.8420488764814167
+  status   : PASS
+[TEST] exp_neg_J_bessel_xi4_negative
+  expected : 2 K_{4i}(1) < -0.004
+  actual   : -0.004321427196470602
+  status   : PASS
+[TEST] exp_neg_J_r1p9_still_negative
+  expected : Q_exp(1.9) < 0.0
+  actual   : -0.003032990016765671
+  status   : PASS
+[TEST] exp_neg_J_r2p0_positive
+  expected : Q_exp(2.0) > 0.2
+  actual   : 0.208288162540766
+  status   : PASS
+[TEST] reciprocal_K_J_Q_strictly_positive
+  expected : Q_J(c) > 0.5
+  actual   : 1.2072237776557535
+  status   : PASS
+[TEST] reciprocal_K_J_Q_matrix_matches_frac
+  expected : 1.2072237776557535 (tol=1e-12)
+  actual   : 1.207223777655745
+  status   : PASS
+[TEST] reciprocal_K_J_laplace_integral_err
+  expected : |Q_J - Q_laplace| < 1e-12
+  actual   : 0.0
+  status   : PASS
+[TEST] reciprocal_K_J_min_eigenvalue_positive
+  expected : lambda_min(G_J) > 0.0
+  actual   : 0.012113017115437896
+  status   : PASS
+[TEST] reciprocal_K_J_min_eig_mp_matches_np
+  expected : |mp - np| < 1e-12
+  actual   : 4.891920202254596e-16
+  status   : PASS
+[TEST] reciprocal_K_J_min_eig_6dec
+  expected : 0.012113 (tol=5e-07)
+  actual   : 0.012113017115438385
+  status   : PASS
+[TEST] reciprocal_K_J_hankel_det_negative
+  expected : sech(2) - sech(1)^2 < -0.15
+  actual   : -0.15417211277994639
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=0.0
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=0.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : -2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=0.1
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=0.1
+  expected : 0.0 (tol=1e-12)
+  actual   : 6.938893903907228e-18
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : -2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=0.25
+  expected : 1.0 (tol=1e-12)
+  actual   : 0.9999999999999999
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.6653345369377348e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=0.25
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.3877787807814457e-17
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=0.5
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=0.5
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.4041783412751216e-17
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.4041783412751216e-17
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : -1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=1.0
+  expected : 1.0 (tol=1e-12)
+  actual   : 0.9999999999999999
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=1.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 5.551115123125783e-17
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : -3.3306690738754696e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=2.0
+  expected : 1.0 (tol=1e-12)
+  actual   : 0.9999999999999998
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=2.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : -2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=4.0
+  expected : 1.0 (tol=1e-12)
+  actual   : 0.9999999999999999
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=4.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_hermitian_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R1_involution_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_R2_hermitian_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] two_mirror_R2_involution_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] two_mirror_U_price_zero_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 4.440892098500626e-16
+  status   : PASS
+[TEST] two_mirror_U_det_one_E=8.0
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0000000000000004
+  status   : PASS
+[TEST] two_mirror_U_matches_gudermannian_rot_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 3.3306690738754696e-16
+  status   : PASS
+[TEST] two_mirror_half_angle_sech_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.7755575615628914e-17
+  status   : PASS
+[TEST] two_mirror_half_angle_tanh_E=8.0
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] trotter_N16_inverse_N2_scaling
+  expected : 1.0 (tol=0.001)
+  actual   : 0.9997559286089199
+  status   : PASS
+[TEST] trotter_N64_inverse_N2_scaling
+  expected : 1.0 (tol=0.001)
+  actual   : 0.9999847414837859
+  status   : PASS
+[TEST] trotter_N256_inverse_N2_scaling
+  expected : 1.0 (tol=0.001)
+  actual   : 0.9999990466749296
+  status   : PASS
+[TEST] trotter_N256_matrix_err
+  expected : max|U_step^256 - rot(1)| < 1e-06
+  actual   : 5.349922622688297e-07
+  status   : PASS
+[TEST] two_mirror_linear_alt_exact_rot
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.2204460492503136e-16
+  status   : PASS
+[TEST] comparison_faces_reconstruct_x_1/2
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_hyperbolic_x_1/2
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_reconstruct_x_1
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_hyperbolic_x_1
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_reconstruct_x_7/4
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_hyperbolic_x_7/4
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_reconstruct_x_2
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_hyperbolic_x_2
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_reconstruct_x_4
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_hyperbolic_x_4
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] comparison_faces_complex_extension
+  expected : 0.0 (tol=1e-12)
+  actual   : 5.551115123125783e-17
+  status   : PASS
+[TEST] scalar_turn_shrink_a=-0.5_t=4
+  expected : 0.1353352832366127 (tol=1e-12)
+  actual   : 0.1353352832366127
+  status   : PASS
+[TEST] scalar_turn_shrink_a=0.0_t=4
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] scalar_turn_shrink_a=0.25_t=4
+  expected : 2.718281828459045 (tol=1e-12)
+  actual   : 2.718281828459045
+  status   : PASS
+[TEST] hopf_future_null_cone
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.7755575615628914e-17
+  status   : PASS
+[TEST] hopf_outer_eq_herm
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.114503166067738e-16
+  status   : PASS
+[TEST] hopf_global_phase_invariance
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1151203222504215e-16
+  status   : PASS
+[TEST] spin_half_2pi_is_minus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.2246467991473532e-16
+  status   : PASS
+[TEST] spin_half_4pi_is_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.4492935982947064e-16
+  status   : PASS
+[TEST] spin_half_off_axis_2pi_minus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 9.999199243478977e-17
+  status   : PASS
+[TEST] spin_half_off_axis_4pi_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.9998398486957954e-16
+  status   : PASS
+[TEST] u2_Vz_zero_price
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] u2_Vz_same_SO3_action
+  expected : 0.0 (tol=1e-12)
+  actual   : 4.449553062973864e-16
+  status   : PASS
+[TEST] u2_Vz_2pi_is_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.4492935982947064e-16
+  status   : PASS
+[TEST] u2_Wz_zero_price
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] u2_Wz_det_ne_1
+  expected : |det W(1.2) - 1| > 1.0
+  actual   : 1.8640781719344526
+  status   : PASS
+[TEST] u2_Wz_same_SO3_action
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.482534153247273e-16
+  status   : PASS
+[TEST] u2_Wz_2pi_is_minus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 3.6739403974420594e-16
+  status   : PASS
+[TEST] u2_Wz_4pi_is_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 7.347880794884119e-16
+  status   : PASS
+[TEST] u2_Wz_fringe_at_pi_2_is_zero
+  expected : 0.0 (tol=1e-12)
+  actual   : 5.551115123125783e-17
+  status   : PASS
+[TEST] su2_disc_zero_price
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] su2_disc_det_1
+  expected : 1.0 (tol=1e-12)
+  actual   : 1.0
+  status   : PASS
+[TEST] su2_disc_same_SO3_action
+  expected : 0.0 (tol=1e-12)
+  actual   : 4.577566798522237e-16
+  status   : PASS
+[TEST] su2_disc_0_is_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] su2_disc_2pi_is_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] u2_Yz_zero_price
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] u2_Yz_same_SO3_action
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.1102230246251565e-16
+  status   : PASS
+[TEST] u2_Yz_0_is_plus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] u2_Yz_2pi_is_minus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.2246467991473532e-16
+  status   : PASS
+[TEST] u2_Yz_4pi_is_still_minus_I
+  expected : 0.0 (tol=1e-12)
+  actual   : 3.6739403974420594e-16
+  status   : PASS
+[TEST] born_p0.5_breaks_additivity
+  expected : max_abs_residual > 0.001
+  actual   : 0.681792830507429
+  status   : PASS
+[TEST] born_p1.0_breaks_additivity
+  expected : max_abs_residual > 0.001
+  actual   : 0.4142135623730949
+  status   : PASS
+[TEST] born_p1.5_breaks_additivity
+  expected : max_abs_residual > 0.001
+  actual   : 0.1892071150027208
+  status   : PASS
+[TEST] born_p2_zero_residual
+  expected : 0.0 (tol=1e-12)
+  actual   : 2.220446049250313e-16
+  status   : PASS
+[TEST] born_p2.5_breaks_additivity
+  expected : max_abs_residual > 0.001
+  actual   : 0.1591035847462856
+  status   : PASS
+[TEST] born_p3.0_breaks_additivity
+  expected : max_abs_residual > 0.001
+  actual   : 0.29289321881345265
+  status   : PASS
+[TEST] born_p4.0_breaks_additivity
+  expected : max_abs_residual > 0.001
+  actual   : 0.5000000000000002
+  status   : PASS
+[TEST] born_norm_ce_g_9_25_frac
+  expected : '4617/15625'
+  actual   : '4617/15625'
+  status   : PASS
+[TEST] born_norm_ce_g_16_25_frac
+  expected : '11008/15625'
+  actual   : '11008/15625'
+  status   : PASS
+[TEST] born_norm_ce_sum_1
+  expected : '1'
+  actual   : '1'
+  status   : PASS
+[TEST] born_norm_ce_basis_sum_err
+  expected : 0.0 (tol=1e-12)
+  actual   : 4.440892098500626e-16
+  status   : PASS
+[TEST] born_norm_ce_unnorm_lhs
+  expected : '11/128'
+  actual   : '11/128'
+  status   : PASS
+[TEST] born_norm_ce_unnorm_rhs
+  expected : '5/32'
+  actual   : '5/32'
+  status   : PASS
+[TEST] born_norm_ce_c3_unit_vec_fails
+  expected : '13/16'
+  actual   : '13/16'
+  status   : PASS
+[TEST] born_c3_unit_vec_born_normalized
+  expected : '1'
+  actual   : '1'
+  status   : PASS
+[TEST] incompat_plus_X_before_dephase
+  expected : 1.0 (tol=1e-12)
+  actual   : 0.9999999999999998
+  status   : PASS
+[TEST] incompat_plus_X_after_Z_dephase
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] incompat_Z_preserved_under_Z_dephase
+  expected : 0.39999999999999997 (tol=1e-12)
+  actual   : 0.39999999999999997
+  status   : PASS
+[TEST] chsh_classical_16_assignments
+  expected : 16
+  actual   : 16
+  status   : PASS
+[TEST] chsh_classical_max_2
+  expected : 2
+  actual   : 2
+  status   : PASS
+[TEST] chsh_sos_identity_exact
+  expected : 0.0 (tol=1e-12)
+  actual   : 1.7763568394002505e-15
+  status   : PASS
+[TEST] chsh_tsirelson_attained_2sqrt2
+  expected : 2.8284271247461903 (tol=1e-12)
+  actual   : 2.8284271247461894
+  status   : PASS
+[TEST] chsh_bell_M1_annihilated
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] chsh_bell_M2_annihilated
+  expected : 0.0 (tol=1e-12)
+  actual   : 9.860761315262648e-32
+  status   : PASS
+[TEST] real_SO2_commutes
+  expected : 0.0 (tol=1e-12)
+  actual   : 0.0
+  status   : PASS
+[TEST] real_O2_reflections_nonabelian
+  expected : ||[R1, R2]|| > 0.5
+  actual   : 1.92
+  status   : PASS
+[TEST] complex_SU2_nonabelian
+  expected : ||[Rx, Rz]|| > 0.5
+  actual   : 0.9999999999999998
+  status   : PASS
+[TEST] rand_25_unimodular_reversibility
+  expected : max_rev_err < 1e-11
+  actual   : 3.1086244689504383e-15
+  status   : PASS
+[TEST] rand_25_unimodular_sos
+  expected : max_sos_err < 1e-11
+  actual   : 1.7763568394002505e-15
+  status   : PASS
+[TEST] rand_25_unimodular_J_sigma
+  expected : max_J_err < 1e-11
+  actual   : 1.7763568394002505e-15
+  status   : PASS
+[TEST] rand_10_nonunimodular_controls
+  expected : min_price_gap > 0.2
+  actual   : 1.2071011881022007
+  status   : PASS
+[TEST] rand_25_pauli_average_law
+  expected : max_pauli_err < 1e-11
+  actual   : 7.105427357601002e-15
+  status   : PASS
+[TEST] rand_15_tsirelson_sos
+  expected : max_tsir_sos_err < 1e-11
+  actual   : 4.441356336451495e-15
+  status   : PASS
+[TEST] rand_15_tsirelson_spectral_norm_bound
+  expected : max(||S||_2 - 2*sqrt(2)) < 1e-11
+  actual   : -0.018416310217675758
+  status   : PASS
+==========================================================================
+SUMMARY: 213/213 assertions PASSED | fixtures=71
