@@ -1,0 +1,61 @@
+Verification targets for Coherent Motion, Fundamental Clocks, and Storage-Ring Bounds
+======================================================================================
+
+1. Two-observer radar minimax bound & dark-fringe contrast [Calculated]:
+   - radar_minimax_cap(r) = (r - 1)/(r + 1), attained sharply at (t, z) = (r + 1, 1 - r)
+   - Five settings at r = 2 (v = 3/5), a = 1/3: Moving zero -> (3/2, 0, 0, 7/6), Ref -> (3/4, 0, 0, 5/4)
+   - Up/down linear identity coefficient squared sums: 11/4 <= 3 and 89/100 <= 3
+   - Sharp sum bound S_ref <= (11/4)*(S_mov + S_x + S_y) (attained sharply by dt0=-8/3, dz0=6, dx1=1, dy1=i)
+     and sharp individual-setting bound max(S_mov, S_x, S_y) >= (4/25) S_ref (attained sharply by
+     dt0=-5/3, dz0=3, dx1=1, dy1=i) verified over 300 random complex jets (exceeding 4/33 and 1/9)
+   - General-a check at a = 9/10: dark-to-bright ratio |M|^2/|B|^2 = 3249/52900 < 1/9
+   - Carried material frame (U, V) -> (rU, V/r) invariance verified to < 1e-15
+
+2. Clock-free finite-apparatus discriminators [Calculated]:
+   - Periodic momentum wrapping on L_0 = 12 (n = 0) and L_1 = 24 (n = 1), cutoff K = 1, b = 1
+   - Truncated-Taylor numerical evolution cross-checked by step-doubling AND L_0=12 vs L_1=24
+     agreement to < 1e-12 at benchmark exposure points for all three discriminators
+     (t = 1.0 for three-arm and recoil bit; t = pi/4 for strictly positive four-count)
+   - Three-arm exact rational coefficients -35/2496 < -1/80 and +137/7488 > +1/80;
+     numerical S(a=1) <= -t/80, S(a=1/3) >= +t/80 across t in {0.2, 0.5, 1.0, pi/2}
+   - Recoil population difference: (U - V)(a=1) >= g^2 t^4 / 1200, (V - U)(a=1/3) >= g^2 t^4 / 1200
+   - Strictly positive (-1/16 offset, strict kin_eff > 0) Gershgorin floor >= 1/192 (K=1: 0.013021);
+     F4(a=1) <= -g^2 t^4 / 68, F4(a=1/3) >= +g^2 t^4 / 68
+
+3. Scalar-flight networks & 8-diagonal counterexample [Calculated]:
+   - Finite bound 6(1-h)|sin(ah)| <= 2h + 15h^2 + 30 delta at h = 0.1, a = 1 -> > 1/76800 wrong-spin error
+   - Noncommuting trace identity regression test (F_0 = F_1 = sigma_z, j = 1) confirming right-multiplied
+     A_hat_j = F_j exp(+i x sigma_j) matches exact trace while left-multiplication fails
+   - Exact 3-stage unitary attainment at |a| <= 1/3 (0 error across all 12 probes)
+   - Exact 8-diagonal cube-corner counterexample at a = 1/sqrt(3) (unitary at all k, 0 on 12 probes,
+     z-input annihilation verified per corner, merger cross-momentum intensity defect = 2 sin(h/sqrt(3)))
+
+4. Storage-ring confrontation I: Brookhaven E821 & Bertozzi 1964 [Model input / derived bound]:
+   - E821 conservative allowances (r >= 7.0 m, eps <= 0.1 m, T <= 46.0 m, D >= 39.2 m):
+     a = 0.85 yields 33.32 > 33.26275 (excluded, root ~0.851472); strides h <= 0.8 m cap D <= 2846/75 = 37.9467 < 39.2
+   - Bertozzi 1964 straight flight: (33 ns * c + 2 m)^2 = 141.45 < 192 = 3 * 8^2
+
+5. Storage-ring confrontation II: Berlin MLS & 23/450 subspace-distance floor [Model input / derived bound]:
+   - MLS conservative allowances (D <= 50 m, alpha L >= 40 m, T >= 30,000 m, fQ <= 550 pA, f >= 6 MHz):
+     a = 1/3 caps I <= 8503/36 (~236.1944) < 240.625 < 241 pA (vs 527-539 pA optical, 541 pA inventory); I >= 500 pA forces |a| > 7/10
+   - Incoherent two-part fast-sector floor > 1/3 of TQ with explicit endpoint convexity check f(0) < f(1/3) < LHS
+   - Frame-independent boosted mean speed > 14/25 across beta in [0, 0.99]
+   - Six-port inequality 7|J(f)| <= 3 N(f) + 18 N(f - g) over 500 random states + exact saturation witness
+     (N(f) = 153/49, |J| = 81/49, N(f - g) = 6/49, equality at 18, failure at 17) -> floor 23/450 = 5.1111%
+
+6. Tilted-box representation counterexample, five-row rival & twin test [Calculated]:
+   - Explicit locally open slower single-mode family S_{a,k} with Hermitian V = (a - 1)k sigma_z
+   - Five-row isometry: density rho, spatial current a r^dagger sigma r, tag-sorted down share 0,
+     direct down share (1-a)/2 (= 1/3), duplicate-cloud twin ratio (1-a^2)/2 (= 4/9)
+   - Calibration-transfer counterexample F(x) = (|x0|^2 - |x1|^2)/2 checked in tests/test_adversarial.py
+
+7. Recoil ladder, screen bypass, moving dark plane, first-partner clock, & single donor [Calculated]:
+   - Second-difference curvature (1-a^2)(rg)^2 = 8/9 at a = 1/3; cumulative deficit E0 - P0 = (1-a)mg
+   - Screen bypass at a = 1/3: equal normalized matrices A = B = diag(sqrt(2/3), sqrt(1/3)), f_A = 6, f_B = 5,
+     backward unseen row (2/3, -2/3), lab odds ratio 17/15
+   - Moving dark plane under total Delta E = a Delta P: unseen sum = 8/9 Delta P at a = 1/3
+   - First-partner recovery a = 1 + 2(H-L-U)/(U+V), five-reading measured score S_5, and speed 3/5 behavior
+   - Single-donor transfer (explicit 1-contact & 2-contact unitary realizations with positive pair weights)
+
+8. Explicit external physical identifications [Assumed]:
+   - Complete 10-item inventory recorded in fixtures.json under physical_identifications.

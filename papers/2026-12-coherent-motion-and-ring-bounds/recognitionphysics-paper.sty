@@ -1,0 +1,42 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{recognitionphysics-paper}[2026/10/24 Recognition Physics print paper design]
+\RequirePackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif-Regular.otf}[Path=fonts/,BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+\setsansfont{InterBody.ttf}[Path=fonts/,BoldFont=InterBold.ttf]
+\setmonofont{JetBrainsMono.ttf}[Path=fonts/,BoldFont=JetBrainsMonoBold.ttf,Scale=0.85]
+\setmathfont{LibertinusMath-Regular.otf}[Path=fonts/]
+\RequirePackage{xcolor,tikz,graphicx,booktabs,enumitem,microtype,fancyhdr,titlesec,caption,needspace}
+\RequirePackage[section]{placeins}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{paper}{gray}{1}\definecolor{ink}{gray}{0}\definecolor{bodyink}{gray}{0}
+\definecolor{softink}{gray}{0}\definecolor{hair}{gray}{0.45}
+\definecolor{gold}{gray}{0}\definecolor{valid}{gray}{0}\definecolor{reject}{gray}{0}
+\color{bodyink}
+\RequirePackage[colorlinks=true,allcolors=ink]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{.6ex}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+\linespread{1.04}\setlength{\emergencystretch}{1.5em}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+% Recognition Physics Research Institute title-page mark.
+\newcommand{\RecognitionRunningHeads}[2]{%
+  \fancyhead[L]{\scriptsize #1}\fancyhead[R]{\scriptsize #2}}
+\newcommand{\RecognitionPaperTitle}[4]{%
+  \thispagestyle{empty}
+  \begin{center}
+  \includegraphics[height=12mm]{brand/recognition-physics-mark.pdf}\par
+  \vspace{3mm}
+  {\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{4mm}
+  {\large #2}\par
+  \vspace{1mm}
+  {\small #3\par\href{mailto:#4}{#4}}
+  \end{center}
+  \vspace{2mm}}

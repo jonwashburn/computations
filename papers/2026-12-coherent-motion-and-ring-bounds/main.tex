@@ -1,0 +1,905 @@
+% !TEX program = lualatex
+\documentclass[11pt]{article}
+\usepackage{recognitionphysics-paper}
+\usepackage{array}
+\hypersetup{
+  pdftitle={Coherent Motion, Fundamental Clocks, and Storage-Ring Bounds},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Coherent two-component motion, clock-free rate discriminators, and storage-ring transport bounds},
+  pdfkeywords={Weyl equation, causal light cone, storage rings, Brookhaven E821, Metrology Light Source, Lorentz covariance, clock-free discriminators, Exchange Physics}
+}
+\RecognitionRunningHeads{Coherent Motion, Fundamental Clocks, and Storage-Ring Bounds}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vJ}{\mathbf{J}}
+\newcommand{\vP}{\mathbf{P}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vh}{\mathbf{h}}
+\newcommand{\ve}{\mathbf{e}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vsig}{\boldsymbol{\sigma}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/#1}{arXiv\,\nolinkurl{#1}}}
+\newcommand{\Calc}{\textbf{[Calculated]}}
+\newcommand{\Input}{\textbf{[Model input / derived bound]}}
+\newcommand{\Assumed}{\textbf{[Assumed]}}
+\definecolor{sea}{HTML}{00647C}
+\definecolor{wine}{HTML}{921644}
+\definecolor{amber}{HTML}{9A5B00}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+
+\begin{document}
+\RecognitionPaperTitle{Coherent Motion, Fundamental Clocks,\\and Storage-Ring Bounds}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas \quad ORCID 0009-0001-8868-7497}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+
+\begin{abstract}
+When a two-component charged wave moves on a three-dimensional cubic lattice by stepping along the $z$, $x$, and $y$ axes in turn under spin-conditioned translations $\ee^{-\ii h p_y \sigma_y}\ee^{-\ii h p_x \sigma_x}\ee^{-\ii h p_z \sigma_z}$, one cycle spends three durations of light travel to advance by at most one duration along any single axis. The leading averaged kinetic generator carries a factor $a = 1/3$ multiplying $\vsig\cdot\vp$, whereas relativistic continuum kinematics requires unit kinetic speed $a = 1$. Rescaling the laboratory unit of time scales charge and light together and cannot erase this ratio. We establish five sets of conditional results separating $a = 1$ from $a = 1/3$ and pinpointing where each route succeeds or hits a genuine structural wall. First, on a finite periodic lattice with photon recoil and arbitrary transverse coupling $|b|\le 1$, testing a two-mode dark fringe across two light-calibrated observers at boost ratio $r = 2$ under the bare local $a = 1/3$ spin equation forces at least $4/25 = 16\%$ (sharp individual-setting optimum; $4/33$ from the sharp $11/4$ sum bound, conservatively $1/9$) of the leading quadratic bright reference response into one of three dark settings, whereas at $a = 1$ doubling the preparation momenta matches all five leading-order signals (and exact free evolution); for general $a \in (0,1)$, on a pure spin-up gradient the dark-to-bright ratio $|M|^2/|B|^2$ vanishes continuously as $a \to 1$ (falling below $1/9$ already at $a = 9/10$). Conversely, an apparatus carrying its own material reference frame evades the contradiction for every Hermitian law. Second, three finite-apparatus binary discriminators using the internal photon-energy reference separate $a = 1$ from $a = 1/3$ over bounded exposures without entering elapsed time $t$ into the score: a conserved-momentum three-arm sign test ($\pm t/80$), a phase-insensitive recoil population difference ($\pm g^2 t^4/1200$ for $b \ne 0$), and a strictly positive-spectrum four-count score ($\pm g^2 t^4/68$ for $b \ne 0$ under an explicit affine diagonal readout and $2:1$ exposure ratio after a $-1/16$ momentum offset with spectral floor $1/192$). Third, arbitrary finite networks of light-speed scalar flights whose vertices preserve inner products across all four probe momenta simultaneously can drive all twelve four-probe wrong-spin probabilities arbitrarily close to zero at every small $h > 0$ if and only if $|a|\le 1/3$, with a conservative finite error floor $> 1/76800$ at $h = 0.1$ and $a = 1$; dropping cross-momentum conservation allows an explicit eight-diagonal device to reach $a = 1/\sqrt{3}$ with a local merger intensity defect of $2\sin(h/\sqrt{3})$. Fourth, conditional on stated transport, geometry, metering-window, and calibration-transfer identifications, confronting universal transport speed caps with published storage-ring observations in any single inertial frame excludes $a \le 17/20 = 0.85$ (and axial strides up to $0.8\text{ m}$) against the Brookhaven E821 muon ring ($149\text{ ns}$ recurrence at $7.112\text{ m}$ radius), caps universal $a = 1/3$ current below $241\text{ pA}$ against the $541\text{ pA}$ counted-electron inventory scale and $527\text{--}539\text{ pA}$ optically transferred current estimates at Berlin's Metrology Light Source (forcing $|a| > 7/10$), and forces any six-port representation to place more than $23/450 \approx 5.11\%$ of its integrated squared norm outside the equal-split Pauli subspace (measured via orthogonal projection). Fifth, continuum tilted-box conservation for the stipulated unit-coefficient current forces a unique local Hermitian potential in the unit-speed representation when local row values span all amplitudes (while an explicit single-mode slower family proves that openness of values alone does not identify $a$ without an additional potential or derivative constraint), and restricting preparation admits an exact five-row tag-sorted imitation rival at $a = 1/3$ that is exposed by direct spin grouping along the bright axis ($1/3$ down share) or duplicate-cloud cross contacts (ratio $4/9$). Independently, any extension supplying physical momentum-energy steps or exchange-reference preparations obeys exact conditional constraints: recoil ladders ($E(0) - P(0) \ge (1-a)mg$), moving dark planes under $\Delta E = a\Delta P$ ($\Delta T_{\mathrm{unseen}} + \Delta V_{\mathrm{unseen}} = (1-a^2)\Delta P$), velocity-independent first-partner references, and single-donor energy thresholds ($p > g$ in two contacts vs $p = 2g/3$ in one).
+\end{abstract}
+
+\section{The factor of three between sequential motion and relativistic kinematics}\label{sec:intro}
+
+Consider a two-component wave $\psi(t,\vx) \in \mathbb{C}^2$ coupled to light propagating at speed $c = 1$. Suppose microscopic motion on a three-dimensional cubic lattice proceeds sequentially along the three coordinate axes via the spin-conditioned translation operators
+\begin{equation}\label{eq:trotter-step}
+  U_h(\vp) = \ee^{-\ii h p_y \sigma_y}\,\ee^{-\ii h p_x \sigma_x}\,\ee^{-\ii h p_z \sigma_z} = I_2 - \ii h\,\vsig\cdot\vp + O(h^2),
+\end{equation}
+spending duration $h$ along $z$, then $h$ along $x$, then $h$ along $y$ (total cycle duration $3h$). Each leg advances at light speed, yet a complete cycle spends $3h$ of light time to advance at most $h$ along any single coordinate axis (and at most $\sqrt{3}\,h$, i.e.\ radial speed $1/\sqrt{3}$, along a cube diagonal when all three signs are aligned). Dividing the leading generator in \eqref{eq:trotter-step} by the cycle duration $3h$ as $h \to 0$ at fixed momentum (a Trotter product limit \cite{trotter1959}) yields the continuum kinetic operator $a\,\vsig\cdot(-\ii\nabla)$ with isotropic kinetic speed coefficient $a = 1/3$,
+\begin{equation}\label{eq:weyl-a}
+  \partial_t \psi + a \sum_{j=1}^3 \sigma_j \partial_j \psi = 0,
+\end{equation}
+where $\sigma_1,\sigma_2,\sigma_3$ are the standard Pauli matrices. (Three sequential light-speed legs alone do not uniquely force these Pauli operators; \eqref{eq:trotter-step} is the explicit microscopic premise under test.) Relativistic massless continuum kinematics requires $a = 1$. A uniform change of the time unit multiplies both the charge evolution rate and the photon frequency by the same factor, so no recalibration of the stopwatch can turn $a = 1/3$ into $a = 1$.
+
+This discrepancy raises a sharp physical and mathematical question: which operational tests actually force $a = 1$, which real laboratory data already confront $a = 1/3$, and which hidden-sector, representation, or frame-dependent constructions still survive? Answering that question cleanly requires separating three distinct quantities that are easy to conflate.
+
+\textbf{Spin response, radial stride speed, and charge-transport cap.} First, in a finite network of light-speed scalar flights meeting at local vertices that preserve inner products across all four probe momenta simultaneously (Section~\ref{sec:network}), $|a| \le 1/3$ is the exact ceiling on the isotropic \emph{spin-response coefficient}, even though every individual flight channel travels at full speed $c = 1$. Second, in ordered sequential axial strides of leg duration $h$ without directional restriction, the three-axis diagonal displacement reaches radial speed $1/\sqrt{3} \approx 0.577$, not $1/3$; the axial average $1/3$ does not by itself establish a universal radial cap of $1/3$. Third, in coupled spinor fields whose local current obeys $|\vJ| \le a\rho$ in some inertial frame (Sections~\ref{sec:e821}--\ref{sec:mls}), $a$ is a universal \emph{charge-transport speed cap}. Storage-ring measurements directly confront the third quantity (and, separately via \eqref{eq:ring-strides}, the second); they constrain the first only when physical charge transport is itself identified with the spinor current $a\psi^\dagger\vsig\psi$.
+
+\textbf{Epistemic tags and scope.} Every theorem, proposition, lemma, top-level summary table, experimental confrontation, and block in the companion dataset carries one of three explicit provenance tags (with inline tabular displays inside a theorem inheriting the enclosing theorem's tag): \Calc\ for exact algebraic, analytical, or numerical consequences of stated definitions and equations; \Input\ for published experimental values combined with stated conservative sensitivity allowances and proved theorem bounds; and \Assumed\ for external physical identifications (collected explicitly in Section~\ref{sec:walls} and in the \texttt{physical\_identifications} block of the companion dataset, such as interpreting beam-monitor peaks as circulating charge transport, applying optical calibration transfer across intensity ranges, or equating Fourier phase readouts with local spacetime detectors). Throughout, we work in natural light units $c = 1$ (converting seconds to light-metres via the exact SI speed of light $c = 299\,792\,458\text{ m s}^{-1}$ \cite{bipm}). Where discrete exchange records appear, we define the two-component reversible-pair contact rule explicitly before using it (following \cite{ep}), so every theorem is stated and proved from its displayed algebraic and analytical hypotheses.
+
+\textbf{What is standard, what is established here, and what stays open.} The light-cone energy estimate for symmetric hyperbolic systems \eqref{eq:weyl-a} is classical (Friedrichs \cite{friedrichs1954}), as is the sequential product limit (Trotter \cite{trotter1959}); the Brookhaven E821 \cite{e821}, Bertozzi \cite{bertozzi}, and Berlin Metrology Light Source (MLS) \cite{klein2008,budz2006,petenev2022} datasets are published experimental measurements, and the reversible-pair contact framework follows \cite{ep}. The specific conditional results developed here are: (i) the finite-grid dark-fringe recoil cancellation and five-setting contrast bounds for $a = 1/3$ at $r = 2$, paired with the carried material-frame escape; (ii) the three clock-free finite-apparatus discriminators (three-arm sign test, recoil population difference, and strictly positive $-1/16$ offset four-count test); (iii) the exact $|a|\le 1/3$ small-$h$ four-probe equivalence for cross-momentum isometric scalar-flight networks together with the eight-diagonal $1/\sqrt{3}$ merger-defect counterexample; (iv) the conditional frame-independent storage-ring bounds (E821 $> 0.85$, MLS $< 241\text{ pA}$ and $|a| > 0.70$, incoherent fast share $> 1/3$, and the six-route orthogonal subspace-distance floor $> 23/450$); and (v) the tilted-box unit-speed Hermitian representation theorem alongside its single-mode slower counterexample, exact five-row tag-sorted imitation rival, duplicate-cloud twin discriminator, recoil ladder, moving dark plane, velocity-independent first-partner clock, and single-donor contact thresholds. Open physical walls are collected honestly in Section~\ref{sec:walls}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.6cm}r@{}}
+\toprule
+Result & Quantitative statement & Tag & Sec. \\
+\midrule
+Two-observer radar minimax & $a \ge (r-1)/(r+1)$; $r=4 \Rightarrow a > 1/2$ & \Calc & \ref{sec:radar} \\
+Dark-fringe contrast ($r=2, a=1/3$) & Leading $S_{\mathrm{ref}} \le \frac{11}{4}(S_{\mathrm{mov}}+S_x+S_y)$; sharp max dark $\ge 4/25$ & \Calc & \ref{sec:radar} \\
+Three-arm / recoil / strict-positive & $\pm t/80$; $\pm g^2t^4/1200$; $\pm g^2t^4/68$ ($\lambda_{\min} \ge 1/192$) & \Calc & \ref{sec:clocks} \\
+Cross-momentum scalar flights & $\inf_{\mathcal{N}}\max P_{\mathrm{wrong}}=0$ at each small $h \iff |a|\le 1/3$; $> 1/76800$ at $h=0.1$ & \Calc & \ref{sec:network} \\
+Eight-diagonal counterexample & $a = 1/\sqrt{3}$ exact on probes; merger defect $2\sin(h/\sqrt{3})$ & \Calc & \ref{sec:network} \\
+E821 complete-turn ring bound & Excludes $a \le 17/20 = 0.85$ and strides $h \le 0.8\text{ m}$ & \Input & \ref{sec:e821} \\
+Berlin MLS current-meter bound & $a=1/3 \Rightarrow I < 241\text{ pA}$ vs $527\text{--}539\text{ pA}$ ($fQ=541\text{ pA}$); $|a| > 7/10$ & \Input & \ref{sec:mls} \\
+MLS hidden-sector distance floors & Incoherent $> 1/3$ of $TQ$; 6-port subspace distance $> 23/450$ & \Input & \ref{sec:mls} \\
+Tilted-box rep.\ vs 5-row rival & Linear + box cons.\ + open prep $\Rightarrow$ unique Hermitian $V$; 5-row mimics $a=1/3$ & \Calc & \ref{sec:cone} \\
+Recoil / dark plane / partners / donor & $E_0-P_0 \ge (1-a)mg$; $\Delta T+\Delta V = \frac{8}{9}\Delta P$; $p=\frac{2}{3}g$ & \Calc & \ref{sec:ladders} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of principal theorems, experimental bounds, and epistemic provenance tags.}\label{tab:summary}
+\end{table}
+
+\section{Two-observer radar bounds, dark fringes, and material frames}\label{sec:radar}
+
+We begin with the simplest kinematic comparison between two light-calibrated observers, then refine it to a coherent wave on a finite periodic lattice with photon recoil.
+
+\begin{theorem}[Two-observer minimax speed bound, \Calc]\label{thm:radar}
+Let a radar boost with Doppler ratio $r \ge 1$ act on $(t,z) \in \mathbb{R}^2$ by
+\begin{equation}\label{eq:radar-boost}
+  t' = \frac{(t+z)r + (t-z)/r}{2}, \qquad z' = \frac{(t+z)r - (t-z)/r}{2},
+\end{equation}
+so that $t' + z' = r(t+z)$ and $t' - z' = (t-z)/r$. If $t > 0$ and a common speed cap $a$ satisfies $|z| \le a t$ and $|z'| \le a t'$, then
+\begin{equation}\label{eq:minimax}
+  a \ge \frac{r-1}{r+1}.
+\end{equation}
+The bound is attained sharply at $(t,z) = (r+1, 1-r)$, for which $(t',z') = (r+1, r-1)$. Requiring \eqref{eq:minimax} for every $r \ge 1$ forces $a \ge 1$.
+\end{theorem}
+
+\begin{proof}
+Since $|z| \le a t$ with $t > 0$, we have $a \ge 0$ and $(1-a)t \le t+z$, $t-z \le (1+a)t$. Suppose for contradiction that $a < (r-1)/(r+1)$, so $a < 1$ and $1 + a < (1-a)r$. The second observer's bound $z' \le a t'$ rearranges via \eqref{eq:radar-boost} to $(1-a)r^2(t+z) \le (1+a)(t-z)$. Substituting the two inequalities from the first observer gives
+\[
+  ((1-a)r)^2 t \le (1-a)r^2(t+z) \le (1+a)(t-z) \le (1+a)^2 t.
+\]
+Dividing by $t > 0$ yields $((1-a)r)^2 \le (1+a)^2$, contradicting $0 < 1+a < (1-a)r$. Direct substitution verifies $(t',z') = (r+1, r-1)$ at $(t,z) = (r+1, 1-r)$. If $a < 1$, choosing $r = 2/(1-a) \ge 1$ gives $(r-1)/(r+1) = (1+a)/(3-a) > a$, a contradiction.
+\end{proof}
+
+At $r = 4$ (relative speed $v = (r^2-1)/(r^2+1) = 15/17 \approx 0.882$), Theorem~\ref{thm:radar} gives $a \ge 3/5$, already excluding $a \le 1/2$. For ordered sequential axial strides of leg duration $h$ (allowing arbitrary sign choices on each leg and partial first and last legs), summing the three orthogonal displacements over total duration $\tau$ yields the radial inequalities
+\begin{equation}\label{eq:stride-radial}
+  m \le \tau, \qquad 3m^2 \le (\tau + 2h)^2,
+\end{equation}
+since writing $\tau = 3 q h + s$ with integer $q \ge 0$ and $0 \le s < 3h$, for any starting phase each of the three axes receives at most $q h + \min(s, h) \le (\tau + 2h)/3$ of travel time; hence $|x_j| \le (\tau + 2h)/3$ for each $j \in \{1,2,3\}$, and squaring and summing over all three axes gives $3m^2 = 3(x_1^2 + x_2^2 + x_3^2) \le (\tau + 2h)^2$. After at least ten leg durations ($\tau \ge 10 h$), $m/\tau \le (1 + 2/10)/\sqrt{3} = 1.2/\sqrt{3} < 0.7$. Even with endpoint tolerances $|\Delta z| + \frac{3}{4}|\Delta t| \le \tau/20$, the apparent speed stays at most $0.75$, which is excluded at $r = 9$ where Theorem~\ref{thm:radar} requires $a \ge 4/5 = 0.8$.
+
+\subsection{Finite-apparatus dark fringes and the five-setting veto}
+
+To remove any reliance on tracked particle endpoints, consider a finite periodic cubic lattice of side $L_n = 12(n+1)$ ($n \in \mathbb{Z}_{\ge 0}$, volume $V = L_n^3$) with centered integer momentum coordinates $p_j \in \{-L_n/2, \dots, L_n/2 - 1\}$ ($j = 1,2,3$) and periodic addition $p_z \oplus k$ reduced modulo $L_n$ into that centered set. Couple the charge to four axial photon modes $q \in \{(\mathrm{fwd},x), (\mathrm{bwd},x), (\mathrm{fwd},y), (\mathrm{bwd},y)\}$ with recoil momenta $\mathbf{k}_q = \pm \hat{\ve}_z$, polarizations $\sigma_{\mathrm{pol}(q)} \in \{\sigma_x, \sigma_y\}$, and truncated occupation numbers $0 \le n_q \le K + 1$ ($K \in \mathbb{Z}_{\ge 0}$). Define the finite Hermitian lattice Hamiltonian $H_{n,K}(a,b)$ directly by its basis matrix elements on $|\vp, \mathbf{n}, s\rangle$:
+\begin{align}\label{eq:ham-def}
+  \langle \vp, \mathbf{n}, s' | H_{n,K}(a,b) | \vp, \mathbf{n}, s \rangle &= a\,(\vsig\cdot\vp)_{s's} + \delta_{s's}\sum_q n_q, \\
+  \langle \vp \ominus \mathbf{k}_q, \mathbf{n} + \mathbf{e}_q, s' | H_{n,K}(a,b) | \vp, \mathbf{n}, s \rangle &= \frac{b}{256}\sqrt{n_q + 1}\,(\sigma_{\mathrm{pol}(q)})_{s's} \qquad (n_q \le K), \label{eq:ham-emit}
+\end{align}
+together with the Hermitian conjugate absorption matrix elements $\langle \vp \oplus \mathbf{k}_q, \mathbf{n} - \mathbf{e}_q, s' | H_{n,K}(a,b) | \vp, \mathbf{n}, s \rangle = \frac{b}{256}\sqrt{n_q}\,(\sigma_{\mathrm{pol}(q)})_{s's}$ for $n_q \ge 1$, and zero for all other basis pairs. Note that each emission transition carries a single ladder factor $\sqrt{n_q + 1}$ (and absorption carries $\sqrt{n_q}$). The case $(a,b) = (1,1)$ is the undivided test law; setting $(a,b) = (1/3,1/3)$ pairs the averaged sequential-stride kinetic factor $a = 1/3$ with a scaled photon coupling $b = 1/3$ as a model choice (\Assumed\ for equating the averaged interaction coupling with $a$; every theorem below holds uniformly for all real $|b| \le 1$).
+
+Prepare the normalized two-mode spin-up photon-vacuum state
+\begin{equation}\label{eq:two-mode}
+  \psi_0 = \frac{1}{\sqrt{2}}\big(|p_z = 2,\uparrow,\mathrm{vac}\rangle - |p_z = 1,\uparrow,\mathrm{vac}\rangle\big).
+\end{equation}
+Both free energies ($2a$ and $a$) are positive whenever $a > 0$, and the spatial amplitude at the origin vanishes identically: $\sum_{\vp} \psi_0(\vp,\mathbf{n},s) = 0$ for every photon occupation $\mathbf{n}$ and spin $s$. For a small real scale $u$, evolve for duration $u t$ under $H_{n,K}(a,b)$, apply the momentum phase $\ee^{\ii u \vp\cdot(x,y,z)}$, and read out the inclusive origin probability $\Pr(\mathrm{origin}; u)$ summed over both spins and all outgoing photon occupations.
+
+\begin{lemma}[Exact recoil cancellation at a joint dark point, \Calc]\label{lem:recoil-cancel}
+Let $\psi$ be any state on the finite periodic lattice $(n,K)$ satisfying the joint origin-node condition $\sum_{\vp} \psi(\vp,\mathbf{n},s) = 0$ for all $\mathbf{n},s$. Then for every $a,b \in \mathbb{R}$,
+\begin{equation}\label{eq:node-deriv}
+  \sum_{\vp} \big(H_{n,K}(a,b)\psi\big)(\vp,\mathbf{n},s) = a \sum_{\vp,r} (\vsig\cdot\vp)_{sr}\,\psi(\vp,\mathbf{n},r).
+\end{equation}
+Consequently, for $\psi_0$ in \eqref{eq:two-mode} on any fixed finite apparatus $(n,K,b)$,
+\begin{equation}\label{eq:pair-limit}
+  \lim_{u \to 0} \frac{V}{u^2}\Pr(\mathrm{origin}; u) = \frac{(z - a t)^2}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $H_{n,K}(a,b) = H_{\mathrm{kin}}(a) + H_{\mathrm{int}}(b)$, where $H_{\mathrm{int}}(b) = H_{n,K}(0,b)$ contains photon number, emission \eqref{eq:ham-emit}, and absorption. Because every term of $H_{\mathrm{int}}(b)$ shifts $\vp$ periodically on the torus by $0$ or $\pm \mathbf{k}_q$, the column sum $\sum_{\vp} H_{\mathrm{int}}(b)_{(\vp,\mathbf{n},s),(\mathbf{q},\mathbf{m},r)}$ is independent of $\mathbf{q}$. Factoring it out of $\sum_{\mathbf{q}} \psi(\mathbf{q},\mathbf{m},r) = 0$ annihilates the entire interaction sum identically before squaring, proving \eqref{eq:node-deriv}. Differentiating $\sum_{\vp} \ee^{\ii u\vp\cdot\vx} (\ee^{-\ii u t H}\psi_0)(\vp,\mathbf{n},s)$ at $u = 0$ leaves only $\ii \sum_{\vp} (\vp\cdot\vx - a t\,\vsig\cdot\vp)\psi_0(\vp,\mathbf{n},s)$, which for $\psi_0$ equals $\frac{\ii}{\sqrt{2}}(2 - 1)(z - a t)$ in the spin-up vacuum slot and $0$ in every other slot. Squaring and dividing by $V$ gives \eqref{eq:pair-limit}.
+\end{proof}
+
+Now test whether a second observer boosted by $r = 2$ (relative speed $v = 3/5$, $\cosh\eta = 5/4$, $\sinh\eta = 3/4$) can describe the same five displaced readings using the same bare local spin equation $\partial_t \psi_l + a\,\vsig\cdot\nabla \psi_l = 0$ at $a = 1/3$, allowing any finite number of hidden labels $l$ and requiring no map between the two observers' spins.
+
+\begin{theorem}[Five-setting dark-fringe contrast bound at $a = 1/3$, \Calc]\label{thm:five-settings}
+Under the boost \eqref{eq:radar-boost} with $r = 2$, the five displacement directions of Observer~1 map to Observer~2 as in Table~\ref{tab:five-settings}. Let $J = \{J_l\}_{l\in L}$ be any finite collection of complex two-component spacetime gradients at a joint zero satisfying the bare local spin equation at $a = 1/3$,
+\begin{equation}\label{eq:local-13}
+  \partial_t \psi_{l,0} + \tfrac{1}{3}(\partial_z \psi_{l,0} + \partial_x \psi_{l,1} - \ii\partial_y \psi_{l,1}) = 0, \qquad
+  \partial_t \psi_{l,1} + \tfrac{1}{3}(-\partial_z \psi_{l,1} + \partial_x \psi_{l,0} + \ii\partial_y \psi_{l,0}) = 0,
+\end{equation}
+and let $S(t,x,y,z) = \sum_{l\in L}\sum_{s\in\{0,1\}} |t\partial_t\psi_{l,s} + x\partial_x\psi_{l,s} + y\partial_y\psi_{l,s} + z\partial_z\psi_{l,s}|^2$ be the quadratic signal. Then the sum of the three dark settings satisfies the sharp bound
+\begin{equation}\label{eq:contrast}
+\begin{aligned}
+  S\!\left(\tfrac{3}{4},0,0,\tfrac{5}{4}\right)
+  &\le \frac{11}{4}\left[S\!\left(\tfrac{3}{2},0,0,\tfrac{7}{6}\right) + S(0,1,0,0) + S(0,0,1,0)\right] \\
+  &\le 3\left[S\!\left(\tfrac{3}{2},0,0,\tfrac{7}{6}\right) + S(0,1,0,0) + S(0,0,1,0)\right],
+\end{aligned}
+\end{equation}
+and the largest individual dark setting obeys the strictly sharper optimal bound
+\begin{equation}\label{eq:sharp-max-dark}
+  \max\!\left\{S\!\left(\tfrac{3}{2},0,0,\tfrac{7}{6}\right),\; S(0,1,0,0),\; S(0,0,1,0)\right\} \ge \frac{4}{25}\,S\!\left(\tfrac{3}{4},0,0,\tfrac{5}{4}\right),
+\end{equation}
+attained sharply by a single label with $\partial_t\psi_0 = -5/3, \partial_z\psi_0 = 3, \partial_x\psi_1 = 1, \partial_y\psi_1 = \ii$ (other derivatives $0$). In particular, whenever $S(3/4,0,0,5/4) > 0$, at least one of Observer~2's three dark settings receives at least $4/25 = 16\%$ of the bright reference response (exceeding both the $4/33$ average from \eqref{eq:contrast} and the conservative $1/9$ bound), whereas Observer~1 registers zero at all three dark settings to leading order.
+\end{theorem}
+
+\begin{proof}
+Write $B(u) = \frac{3}{4}u_t + \frac{5}{4}u_z$ and $M(u) = \frac{3}{2}u_t + \frac{7}{6}u_z$ for any component slope $u = (u_t,u_x,u_y,u_z)$. Using the first equation of \eqref{eq:local-13} to eliminate $\partial_t \psi_{l,0}$, direct linear combination yields the exact identity
+\begin{equation}\label{eq:up-id}
+  B(\psi_{l,0}) = \tfrac{3}{2}\,M(\psi_{l,0}) + \tfrac{1}{2}\,\partial_x\psi_{l,1} - \tfrac{1}{2}\,(\ii\partial_y\psi_{l,1}),
+\end{equation}
+since $\frac{3}{2}(\frac{3}{2}) - \frac{3}{4} = \frac{3}{2}$ and $\frac{3}{2}(\frac{7}{6}) - \frac{5}{4} = \frac{1}{2}$, which equals $\frac{3}{2}(\partial_t + \frac{1}{3}\partial_z)\psi_{l,0} = -\frac{1}{2}(\partial_x - \ii\partial_y)\psi_{l,1}$. Similarly, using the second equation of \eqref{eq:local-13},
+\begin{equation}\label{eq:dn-id}
+  B(\psi_{l,1}) = \tfrac{9}{10}\,M(\psi_{l,1}) + \tfrac{1}{5}\,\partial_x\psi_{l,0} + \tfrac{1}{5}\,(\ii\partial_y\psi_{l,0}),
+\end{equation}
+since $\frac{9}{10}(\frac{3}{2}) - \frac{3}{4} = \frac{3}{5}$ and $\frac{9}{10}(\frac{7}{6}) - \frac{5}{4} = -\frac{1}{5}$. The squared coefficient sums in \eqref{eq:up-id} and \eqref{eq:dn-id} are
+\[
+  \left(\tfrac{3}{2}\right)^2 + \left(\tfrac{1}{2}\right)^2 + \left(-\tfrac{1}{2}\right)^2 = \frac{11}{4} \le 3, \qquad
+  \left(\tfrac{9}{10}\right)^2 + \left(\tfrac{1}{5}\right)^2 + \left(\tfrac{1}{5}\right)^2 = \frac{89}{100} \le 3.
+\]
+Applying Cauchy--Schwarz $|c_1 z_1 + c_2 z_2 + c_3 z_3|^2 \le (c_1^2 + c_2^2 + c_3^2)(|z_1|^2 + |z_2|^2 + |z_3|^2) \le \frac{11}{4}(|z_1|^2 + |z_2|^2 + |z_3|^2)$ to both spin components and summing over $l \in L$ yields \eqref{eq:contrast}; equality in the $11/4$ sum bound is attained sharply by the single-label witness $\partial_t\psi_0 = -8/3, \partial_z\psi_0 = 6, \partial_x\psi_1 = 1, \partial_y\psi_1 = \ii$ (other derivatives $0$), which obeys $-\frac{8}{3} + \frac{1}{3}(6 + 1 - \ii^2) = 0$ and gives $M_0 = 3, B_0 = 11/2$, hence $S_{\mathrm{ref}}/(S_{\mathrm{mov}} + S_x + S_y) = (121/4)/(9 + 1 + 1) = 11/4$. For the individual-setting optimum \eqref{eq:sharp-max-dark}, collect the hidden labels into vectors $\mathbf{B}, \mathbf{M}, \mathbf{X}, \mathbf{Y} \in (\mathbb{C}^2)^L$ and put $D = \max\{\|\mathbf{M}\|, \|\mathbf{X}\|, \|\mathbf{Y}\|\}$. In \eqref{eq:up-id}--\eqref{eq:dn-id}, the three diagonal/off-diagonal spin coefficient matrices have operator norms $\max(\frac{3}{2},\frac{9}{10}) = \frac{3}{2}$, $\max(\frac{1}{2},\frac{1}{5}) = \frac{1}{2}$, and $\max(\frac{1}{2},\frac{1}{5}) = \frac{1}{2}$, so the triangle inequality gives
+\[
+  \|\mathbf{B}\| \le \frac{3}{2}\|\mathbf{M}\| + \frac{1}{2}\|\mathbf{X}\| + \frac{1}{2}\|\mathbf{Y}\| \le \frac{5}{2} D.
+\]
+Squaring yields $D^2 \ge \frac{4}{25} S_{\mathrm{ref}}$. Direct substitution on the witness $\partial_t\psi_0 = -5/3, \partial_z\psi_0 = 3, \partial_x\psi_1 = 1, \partial_y\psi_1 = \ii$ checks $-\frac{5}{3} + \frac{1}{3}(3 + 1 - \ii^2) = 0$, $M_0 = 1$, $B_0 = 5/2$, $M_1 = B_1 = 0$, and $S_{\mathrm{mov}} = S_x = S_y = 1 = \frac{4}{25}(\frac{25}{4}) = \frac{4}{25}S_{\mathrm{ref}}$, establishing sharpness of \eqref{eq:sharp-max-dark}.
+\end{proof}
+
+\textbf{Dependence on $a$.} The numerical $4/25$ (and conservative $1/9$) floor in Theorem~\ref{thm:five-settings} applies specifically to the tested $a = 1/3$ equation at $r = 2$. For a general proposed $a \in (0,1)$, boosting $(1,0,0,a)$ by $r = 2$ gives $(\frac{5+3a}{4}, 0, 0, \frac{3+5a}{4})$. On a pure spin-up gradient with $u_z = 1, u_t = -a, u_x = u_y = 0$, the moving and reference amplitudes are $M = \frac{3(1-a^2)}{4}$ and $B = \frac{5-3a}{4}$, so the dark-to-bright ratio $|M|^2/|B|^2$ vanishes continuously as $a \to 1$ (for instance, at $a = 9/10$, $|M|^2/|B|^2 = (57/230)^2 = 3249/52900 \approx 0.0614 < 1/9$, \Calc; on a pure spin-down gradient $u_z = 1, u_t = a$, the ratio tends to $4$). Nevertheless, exact zero matching at all three dark settings ($S_{\mathrm{mov}} = S_x = S_y = 0$) is impossible whenever $S_{\mathrm{ref}} > 0$ and $0 < a < 1$: vanishing transverse derivatives decouple the two spin equations into $\partial_t\psi_{l,0} = -a\partial_z\psi_{l,0}$ and $\partial_t\psi_{l,1} = +a\partial_z\psi_{l,1}$, making $M_0 = \frac{3(1-a^2)}{4}\partial_z\psi_{l,0} = 0$ and $M_1 = \frac{3+10a+3a^2}{4}\partial_z\psi_{l,1} = 0$, which forces $\partial_z\psi_l = \partial_t\psi_l = 0$ and hence $S_{\mathrm{ref}} = 0$. Thus exact three-setting dark matching fails for every $a \in (0,1)$, while the quantitative dark-share floor depends explicitly on $a$ and $r$.
+
+By compactness on the unit ball of states of any fixed finite apparatus $(n_2,K_2,b_2)$, the leading-order bound \eqref{eq:contrast} at $a = 1/3$ extends to finite nonzero displacements with a small central leakage: fixing any $L > 0$ and $H < \infty$ and setting $\varepsilon = L u^2/800$, for all sufficiently small $u \ne 0$ no normalized second state can simultaneously satisfy $Q(\mathrm{center}) \le \varepsilon$, $Q(\mathrm{dark}) \le H P(\mathrm{dark}) + \varepsilon$ at all three dark settings, and $Q(\mathrm{ref}) \ge L P(\mathrm{ref}) - \varepsilon$, where $P = V_1\Pr_1$ and $Q = V_2\Pr_2$ (along any hypothetical violating sequence, rescaling by $u$ and taking a convergent subsequence yields center norm $\le d = \sqrt{L/800}$, dark derivatives $\le 2d$, reference derivative $\le 6d$, and total reference response $\le 49L/800 < 399L/800$, contradiction). At $a = 1$, by contrast, the moving dark direction $(1,0,0,1)$ boosts to $(2,0,0,2)$, remaining parallel to the light cone; while the identical state $\psi_0$ yields half the boosted reference amplitude ($\frac{5}{4} - \frac{3}{4} = \frac{1}{2}$), preparing the doubled-momentum normalized state $\psi_0' = \frac{1}{\sqrt{2}}(|p_z = 4,\uparrow,\mathrm{vac}\rangle - |p_z = 2,\uparrow,\mathrm{vac}\rangle)$ on the same finite grid matches all five leading-order signals identically (and matches the exact free $b = 0$ evolution at every displacement, whereas higher-order $b \ne 0$ interacting corrections are not claimed to cancel beyond leading order).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Observer 1 $(t,x,y,z)$ & Observer 2 $(t',x',y',z')$ & Obs.\ 1 leading $(z-at)^2/2$ ($a=1/3$) \\
+\midrule
+Center & $(0,0,0,0)$ & $(0,0,0,0)$ & $0$ \\
+Moving zero & $(1,0,0,1/3)$ & $(3/2,0,0,7/6)$ & $0$ \\
+Across $x$ & $(0,1,0,0)$ & $(0,1,0,0)$ & $0$ \\
+Across $y$ & $(0,0,1,0)$ & $(0,0,1,0)$ & $0$ \\
+Reference & $(0,0,0,1)$ & $(3/4,0,0,5/4)$ & $1/2$ \\
+\bottomrule
+\end{tabular}
+\caption{\Calc\ Five displacement settings at $r = 2$ ($v = 3/5$) and $a = 1/3$. For Observer~2, the bright reference slope is bounded by $11/4 \le 3$ times the sum of the three dark settings.}\label{tab:five-settings}
+\end{table}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,scale=.84]
+  % Left panel: two-observer light cone and dark line mismatch
+  \begin{scope}
+    \draw[->] (-0.3,0) -- (4.0,0) node[right] {$z$};
+    \draw[->] (0,-0.2) -- (0,3.5) node[above] {$t$};
+    \draw[hair,dashed] (0,0) -- (3.2,3.2) node[above right,font=\scriptsize] {$z = t$ ($a=1$)};
+    \draw[sea,line width=1.3pt,->] (0,0) -- (1.0,3.0) node[right,sea,font=\scriptsize,yshift=3pt] {Obs.\ 1 zero $(1,1/3)$};
+    \draw[wine,line width=1.3pt,->] (0,0) -- (2.10,2.70) node[below right,wine,font=\scriptsize,xshift=1pt,yshift=2pt] {Boosted $(3/2,7/6)$};
+    \draw[amber,line width=1.0pt,dotted,->] (0,0) -- (2.5,1.5) node[right,amber,font=\scriptsize] {Ref.\ $(3/4,5/4)$};
+    \node[below,font=\scriptsize] at (1.9,-0.45) {(a) Bare $a=1/3$ law at $r=2$: $S_{\mathrm{ref}} \le \frac{11}{4}(S_{\mathrm{mov}}+S_x+S_y)$};
+  \end{scope}
+  % Right panel: carried material frame invariant
+  \begin{scope}[shift={(7.4,0)}]
+    \draw[->] (-0.3,0) -- (4.0,0) node[right] {$z$};
+    \draw[->] (0,-0.2) -- (0,3.5) node[above] {$t$};
+    \draw[hair,dashed] (0,0) -- (3.2,3.2);
+    \draw[sea,line width=1.2pt,->] (0,0) -- (1.6,2.8) node[above right,sea,font=\scriptsize] {Material axis $(U,V)$};
+    \draw[wine,line width=1.1pt,->] (0,0) -- (2.4,2.0) node[right,wine,font=\scriptsize] {Signal $(t+z,t-z)$};
+    \node[draw=hair,fill=black!3,align=left,font=\scriptsize,inner sep=4pt] at (2.15,0.75) {$(t'+z')V' = (t+z)V$\\$(t'-z')U' = (t-z)U$};
+    \node[below,font=\scriptsize] at (1.9,-0.45) {(b) Carried frame $(U,V) \mapsto (Ur, V/r)$: any $a$ fits};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{\Calc\ (a) At $a = 1/3$, a boost $r = 2$ tilts Observer~1's moving dark line $(1,1/3)$ into $(3/2,7/6)$, forcing a clash with Observer~2's local equation \eqref{eq:local-13}. (b) If the apparatus carries a material reference with null coordinates $(U,V)$, the invariant products preserve every Hermitian law.}\label{fig:dark-fringe}
+\end{minipage}
+\end{center}
+
+\subsection{The carried material-frame escape and the common-receiver wall}
+
+Theorem~\ref{thm:five-settings} rules out $a = 1/3$ precisely because it forbids a preferred frame. Two companion propositions mark the exact boundary of that assumption.
+
+\begin{proposition}[Carried material-frame escape and common-receiver obstruction, \Calc]\label{prop:frame-front}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Material-frame covariance.} If an apparatus carries a material reference with positive null coordinates $(U,V)$ that boost as $(U',V') = (rU, V/r)$ together with the displacement $(t'+z', t'-z') = (r(t+z), (t-z)/r)$, then the relative combinations $(t+z)V$ and $(t-z)U$ are strictly boost invariant. Consequently, defining the relative time and space intervals $\tilde{t} = \frac{1}{2}[(t+z)V + (t-z)U]$ and $\tilde{z} = \frac{1}{2}[(t+z)V - (t-z)U]$ allows every self-adjoint finite lattice Hamiltonian $H_{n,K}(a,b)$ to yield identical probabilities for all observers.
+  \item \emph{Uncountable-source common receiver.} Conversely, suppose uncountably many Doppler-boosted sources with ratios $r \in \Lambda \subset (0,\infty)$ (where for $r < s$, chart $s$ moves in the $+z$ direction relative to chart $r$ so that $t_r = C t_s + S z_s$ with $C = \frac{1}{2}(s/r + r/s) > 1$ and $S = \frac{1}{2}(s/r - r/s) > 0$) release signals into a single fixed receiver on a state space with a countable basis of open sets, evaluating weights on a common family $\mathcal{R}$ of spacetime event regions. Assume each source $r$ has asymptotic radial speed cap $a \in [0,1]$ in its own chart (for every $\epsilon > 0$ and every sequence of regions $R_k \in \mathcal{R}$ whose events satisfy $|\vx_r| > (a+\epsilon)t_r$ and $\inf_{(t_r,\vx_r)\in R_k} t_r \to \infty$, source $r$'s weight on $R_k$ tends to $0$), retains a positive forward weight fraction $\delta_r > 0$ along a sequence of common forward cone-tip regions $R_{r,k} \in \mathcal{R}$ ($z_r \ge 0$, $t_r^2 - |\vx_r|^2 < \gamma t_r^2$, $\inf_{R_{r,k}} t_r \to \infty$) for every $\gamma > 1 - a^2$, and that the receiver is \emph{uniformly stable} in the following sense: for every source state $s \in \Lambda$ and $p > 0$, there exist an open neighborhood $U_s$ of $s$ and $\eta > 0$ such that for \emph{every} region $R \in \mathcal{R}$ where state $s$ has weight $\ge p$, every state $r \in U_s$ has weight $\ge \eta$ on $R$. Then $a = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (a) is immediate: $(t'+z')V' = r(t+z)(V/r) = (t+z)V$ and $(t'-z')U' = ((t-z)/r)(rU) = (t-z)U$. For part (b), put $c = 1 - a^2$ and suppose $c > 0$. For each $s \in \Lambda$, uniform stability at $p = \delta_s/2$ supplies a single open neighborhood $U_s$ of $s$ and $\eta_s > 0$ valid uniformly across all regions $R \in \mathcal{R}$ where $s$ has weight $\ge \delta_s/2$. Take any $r < s$ in $\Lambda$, with $C = \frac{1}{2}(s/r + r/s) > 1$ and $S = \frac{1}{2}(s/r - r/s) > 0$. Every forward event ($z_s \ge 0$) obeys $t_r = C t_s + S z_s \ge C t_s$ while its Minkowski interval $Q = t^2 - |\vx|^2$ is invariant. Events in the forward region $R$ defined by $Q < c C\, t_s^2$ therefore satisfy $Q < (c/C)\,t_r^2$, so their radial speed in chart $r$ exceeds $\sqrt{1 - c/C} > \sqrt{1-c} = a$. Along sufficiently late times, those common regions $R \in \mathcal{R}$ carry weight $\ge \delta_s/2$ at source $s$ while their weight at source $r$ drops below $\eta_s$. Hence $r \notin U_s$ for every $r < s$. Selecting one countable-basis open set $B_s$ with $s \in B_s \subseteq U_s$ assigns distinct basis elements to distinct $s \in \Lambda$ (if $r < s$ then $r \notin U_s \supseteq B_s$, so $B_r \ne B_s$), contradicting uncountability of $\Lambda$. Thus $c = 0$ and $a = 1$.
+\end{proof}
+
+Note the honest scope of part (b): uniform stability across late regions is stronger than pointwise stability on each fixed finite region, and a finite periodic box has no automatically expanding late-time front, so Proposition~\ref{prop:frame-front}(b) applies only when an asymptotic expanding signal and a uniformly stable common receiver are available.
+
+\section{Clock-free discriminators inside the finite dynamics}\label{sec:clocks}
+
+A common change of the time unit scales $H_{n,K}(a,b) \mapsto \lambda H_{n,K}(a,b)$ and $t \mapsto t/\lambda$, leaving $\exp(-\ii t H)$ unchanged. Inside a single finite apparatus, however, the photon energy unit $1$ provides an internal reference clock against which $a$ is directly measurable without supplying any elapsed time $t$ as an input. We construct three discriminators with progressively weaker preparation and spectral requirements.
+
+\begin{theorem}[Three-arm conserved-momentum sign test, \Calc]\label{thm:three-arm}
+On any finite periodic lattice $(n,K)$ with Hamiltonian \eqref{eq:ham-def}--\eqref{eq:ham-emit} and $|b| \le 1$, consider the three spin-up states of common total axial momentum $P_{\mathrm{tot}} = 2$:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Arm & Charge $p_z$ & Photons ($x$-polarized) & Diagonal energy \\
+\midrule
+$X$ & $2$ & vacuum & $2a$ \\
+$Y$ & $1$ & $1$ forward & $a + 1$ \\
+$Z$ & $2$ & $1$ forward, $1$ backward & $2a + 2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Prepare $\psi(0) = \frac{1}{\sqrt{3}}(|X\rangle + |Y\rangle + |Z\rangle)$, write $f = \ee^{-\ii t H_{n,K}(a,b)}(|X\rangle + |Y\rangle + |Z\rangle)$, and define the three probabilities
+\begin{equation}\label{eq:pqr}
+  P = \frac{|f_X + \ii f_Y|^2}{6}, \qquad Q = \frac{|f_X + \ii f_Z|^2}{6}, \qquad R = \frac{|f_X - f_Z|^2}{6},
+\end{equation}
+and the linear sign indicator
+\begin{equation}\label{eq:indicator-S}
+  S = \left(P - \tfrac{1}{3}\right) - \frac{1}{13}\left(Q - \tfrac{1}{3} + R\right).
+\end{equation}
+Then for every finite grid $n \ge 0$, cutoff $K \ge 0$, transverse coupling $|b| \le 1$, and exposure $0 \le t \le \pi/2$,
+\begin{equation}\label{eq:S-bounds}
+  S(a=1) \le -\frac{t}{80}, \qquad S(a=1/3) \ge +\frac{t}{80}.
+\end{equation}
+Moreover, for $t > 0$, any error of at most $t/100$ in each of $(P,Q,R)$ preserves the strict sign of $S$, and the same sign bounds hold with $t$ replaced by the mean exposure $\bar{t} = \sum_i w_i t_i > 0$ under any unknown common finite mixture of grids, cutoffs, couplings, and durations $t_i \in [0,\pi/2]$.
+\end{theorem}
+
+\begin{proof}
+At $b = 0$, the evolved amplitudes are pure phases $f_X = \ee^{-2\ii a t}$, $f_Y = \ee^{-\ii(a+1)t}$, $f_Z = \ee^{-\ii(2a+2)t}$, giving exact free values
+\[
+  P_0 = \frac{1 + \sin((1-a)t)}{3}, \qquad Q_0 = \frac{1 + \sin(2t)}{3}, \qquad R_0 = \frac{1 - \cos(2t)}{3}.
+\]
+Because $\sin(2t) + 1 - \cos(2t) = 2\sin t(\cos t + \sin t)$ and $\frac{5}{8}t \le \frac{2}{\pi}t \le \sin t \le t$, $1 \le \sin t + \cos t \le 2$ on $[0,\pi/2]$, we have $\frac{5}{4}t \le \sin(2t) + 1 - \cos(2t) \le 4t$. For the coupled Hamiltonian \eqref{eq:ham-def}--\eqref{eq:ham-emit} with $|b| \le 1$, each of the four photon modes connects each arm (whose occupations are all $\le 1$) to at most one emission target (weight $\le \sqrt{2}/256$) and one absorption target (weight $\le 1/256$), with zero direct links among $X,Y,Z$ because transverse photon coupling flips spin. The $\ell^1$ off-diagonal column norm at each arm is therefore at most $8 \cdot (2/256) = 1/16$. Integrating the twice-iterated interaction-picture Duhamel formula (retaining the unitary middle propagator) bounds both diagonal return and indirect inter-arm transfer amplitudes by $\frac{1}{2}(1/16)^2 t^2 = t^2/512$, so each arm's amplitude differs from its free phase by at most $3t^2/512$, and each probability in \eqref{eq:pqr} differs from $(P_0,Q_0,R_0)$ by at most $5t^2/512 \le t/64$ on $[0,\pi/2]$.
+
+For $a = 1$, $P_0 = 1/3$, so $P - 1/3 \le t/64$ while $Q - 1/3 + R \ge \frac{5}{12}t - \frac{2t}{64}$, yielding for $t > 0$
+\[
+  S(a=1) \le \frac{t}{64} - \frac{1}{13}\left(\frac{5}{12} - \frac{1}{32}\right)t = \left(\frac{1}{64} - \frac{37}{1248}\right)t = -\frac{35}{2496}t < -\frac{t}{80}.
+\]
+For $a = 1/3$, $\sin(\frac{2}{3}t) \ge \frac{5}{12}t$, so $P - 1/3 \ge \frac{5}{36}t - \frac{t}{64}$ while $Q - 1/3 + R \le \frac{4}{3}t + \frac{2t}{64}$, yielding for $t > 0$
+\[
+  S(a=1/3) \ge \left(\frac{5}{36} - \frac{1}{64}\right)t - \frac{1}{13}\left(\frac{4}{3} + \frac{1}{32}\right)t = \frac{137}{7488}t > +\frac{t}{80}
+\]
+(both inequalities hold with equality at $t = 0$). Finally, perturbing $(P,Q,R)$ by at most $d$ shifts $S$ by at most $\frac{15}{13}d$; at $d = t/100$ with $t > 0$, $\frac{15}{1300} = \frac{3}{260} < \frac{1}{80}$. Linearity of $S$ in $(P,Q,R)$ immediately extends the inequalities to arbitrary finite convex mixtures.
+\end{proof}
+
+Numerical truncated-Taylor matrix exponentiation of the full 162-state coupled axial sector on periodic grids $L_0 = 12$ ($n = 0$) and $L_1 = 24$ ($n = 1$) with $K = 1, b = 1$ (with step-doubling convergence diagnostic $< 10^{-12}$ across all three clock-free discriminators; observed maximum vector difference $1.25 \times 10^{-15}$ across the benchmark points and $L_0$ vs $L_1$ score agreement $< 10^{-12}$) confirms wide margins: at $t = 1.0$, $S(a=1) = -0.059645 \le -0.0125$ and $S(a=1/3) = +0.146460 \ge +0.0125$ (\Calc).
+
+To remove coherent superpositions across different photon sectors and remove all phase sensitivity at readout, we next test single-photon recoil populations.
+
+\begin{theorem}[Phase-insensitive recoil bit and strictly positive four-count test, \Calc]\label{thm:recoil-strict}
+Set $g = |b|/256$ with $|b| \le 1$ on any finite periodic lattice $(n,K)$ with Hamiltonian \eqref{eq:ham-def}--\eqref{eq:ham-emit}.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Signed recoil bit.} Starting from $|p_z = 1, \uparrow, \mathrm{vac}\rangle$ (diagonal energy $a$), let $U(t)$ and $V(t)$ be the probabilities of the forward-emission state $|0,\downarrow,+1\text{ fwd }x\gamma\rangle$ (energy gap $d_U = a - 1$) and backward-emission state $|2,\downarrow,+1\text{ bwd }x\gamma\rangle$ (gap $d_V = 3a - 1$, using the negative free spin-down energy $-2a$). For every $(n,K)$ and $0 \le t \le \pi/2$,
+  \begin{equation}\label{eq:recoil-bit}
+    U(t) - V(t) \ge \frac{g^2 t^4}{1200} \quad (a = 1), \qquad V(t) - U(t) \ge \frac{g^2 t^4}{1200} \quad (a = 1/3),
+  \end{equation}
+  giving strict separation whenever $t > 0$ and $b \ne 0$. The population difference \eqref{eq:recoil-bit} stands independently of any specific detector model. Under the additional diagonal binary measurement instrument (\Assumed\ for physical realization) that outputs ``yes'' with conditional probability $\frac{16}{17}$ on the forward emission state, $\frac{1}{17}$ on the backward emission state, and $\frac{1}{2}$ on the remaining population $1 - U - V$, the unconditional binary readout is
+  \[
+    \Pr(\mathrm{yes}) = \frac{16}{17}U + \frac{1}{17}V + \frac{1}{2}(1 - U - V) = \frac{1}{2} + \frac{15}{34}(U - V),
+  \]
+  which is completely invariant under arbitrary rephasing of all outgoing amplitudes.
+  \item \emph{Strictly positive spectrum ($-1/16$ offset) four-count test.} Offset every axial charge momentum by $-1/16$ in photon-momentum units and project the Hamiltonian \eqref{eq:ham-def}--\eqref{eq:ham-emit} onto the strictly positive free charge branch ($E_{\mathrm{free}} > 0$) before evolution. For every $a \ge 1/3$ and $|b| \le 1$, the full interacting energy expectation on the retained subspace obeys the strict floor
+  \begin{equation}\label{eq:spectral-floor}
+    \langle \psi, H_{\mathrm{strict}} \psi \rangle \ge \frac{1}{192}\|\psi\|^2.
+  \end{equation}
+  Let $P(t)$ be the transition probability $|p_z = 15/16,\uparrow,\mathrm{vac}\rangle \to |-1/16,\downarrow,+1\text{ fwd }x\gamma\rangle$ (gap $d_P = \frac{7}{8}a - 1$) and $Q(t)$ be $|-1/16,\downarrow,\mathrm{vac}\rangle \to |15/16,\uparrow,+1\text{ bwd }x\gamma\rangle$ (gap $d_Q = -\frac{7}{8}a - 1$). Setting $D(P) = 4P(t) - P(2t)$ and $D(Q) = 4Q(t) - Q(2t)$, for $0 \le 2t \le \pi/2$ the raw population combination obeys $D(P) - \frac{1}{10}D(Q) \le -g^2 t^4/30$ at $a = 1$ and $\ge +g^2 t^4/30$ at $a = 1/3$. Applying the same diagonal binary instrument (\Assumed) to each of $P(t), P(2t), Q(t), Q(2t)$ against an empty comparison channel ($V = 0$, at controlled exposure ratio $2:1$ under common preparation conditions) gives four frequencies $(p,q,r,s)$ obeying $p - \frac{1}{2} = \frac{15}{34}P(t)$, etc., whose four-frequency score
+  \begin{equation}\label{eq:four-score}
+    F_4 = 4\left(p - \tfrac{1}{2}\right) - \left(q - \tfrac{1}{2}\right) - \frac{1}{10}\left[4\left(r - \tfrac{1}{2}\right) - \left(s - \tfrac{1}{2}\right)\right]
+  \end{equation}
+  satisfies $F_4(a=1) \le -g^2 t^4/68$ and $F_4(a=1/3) \ge +g^2 t^4/68$ (strict whenever $t > 0, b \ne 0$), surviving arbitrary common finite mixtures (with $M = \mathbb{E}[g^2 t^4] > 0$) and per-frequency measurement error $e < M/374$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $t = 0$ or $b = 0$, all transition probabilities vanish and \eqref{eq:recoil-bit} and \eqref{eq:four-score} reduce to $0 = 0$; assume henceforth $t > 0$ and $b \ne 0$ ($g = |b|/256 > 0$). Write $H = H_0 + W$, where $H_0$ preserves photon number and $W$ changes total photon number $N$ by $\pm 1$. From the vacuum initial state $|i\rangle$, four emission modes contribute weight $g$ each, so $\|W|i\rangle\| \le 2g$. On the one-photon subspace, each state couples to at most one vacuum state (weight $g$) and four two-photon states (weight $\sqrt{2}g$ for the occupied mode and $g$ for the three empty modes), giving maximum absolute row and column sums $\le (1 + \sqrt{2} + 3)g < 6g$; hence the operator norm of $W$ restricted to the one-photon subspace and the column norm of the final one-photon state $|f\rangle$ are both at most $6g$. Photon-number parity eliminates the second-order Duhamel term $\langle f | W U_0 W | i \rangle = 0$. Therefore, retaining the exact unitary propagator inside the third-order Duhamel remainder bounds the complex amplitude difference between $\langle f | \ee^{-\ii t H} | i \rangle$ and the exact first-order $x$-polarized integral $-\ii \frac{b}{256}\,\ee^{-\ii t E_f} \int_0^t \ee^{-\ii d s}\,\dd s$ (where $d = E_i - E_f$, of magnitude $g |S_d(t)|$ with $S_d(t) = \frac{2\sin(dt/2)}{d}$) uniformly over all $(n,K)$ and over any orthogonal compression preserving each fixed photon-number subspace $N$ and the free evolution while retaining $|i\rangle$, $|f\rangle$, and their direct transition (in particular, the positive-free-energy branch projection in part (b), which is diagonal in the free momentum-occupation-spin basis) by
+\begin{equation}\label{eq:duhamel-third}
+  \frac{t^3}{6}\,\|W|i\rangle\|\,\|W|_{N=1}\|\,\|W|f\rangle\| \le \frac{t^3}{6}(2g)(6g)(6g) = 12 g^3 t^3 \le \frac{g t^3}{384},
+\end{equation}
+using $g \le 1/256$ (so $12g^2 \le 12/65536 < 1/384$). (Preserving fixed photon number $N$, rather than mere photon parity, is essential here: a parity-preserving compression that mixes one-photon states with degenerate high-occupation odd-photon states can produce unbounded $\sqrt{n_q + 1}$ transition elements.)
+
+For (a), on resonance ($d = 0$), $|S_0(t)| = t$. Off resonance ($|d| = 2/3$ at $a = 1/3$, or $|d| = 2$ at $a = 1$), using $\sin u \le u - u^3/6 + u^5/120$ on $0 \le u \le \pi/2$ gives $|S_d(t)| \le t - t^3/144$ on $[0,\pi/2]$. Combining this with \eqref{eq:duhamel-third}, the resonant probability is at least $g^2(t - t^3/384)^2$ while the off-resonant probability is at most $g^2(t - t^3/144 + t^3/384)^2 = g^2(t - 5t^3/1152)^2$; subtracting gives
+\[
+  |U(t) - V(t)| \ge g^2 t^4 \frac{2 - t^2/144}{576} > \frac{g^2 t^4}{1200} \qquad (0 < t \le \pi/2,\; b \ne 0),
+\]
+with forward resonance at $a = 1$ ($U > V$) and backward resonance at $a = 1/3$ ($V > U$).
+
+For (b), every retained state with $N$ photons has diagonal energy at least $N + \frac{1}{16}a \ge N + \frac{1}{48}$ when $a \ge 1/3$. Each of the four modes has at most one raising link (weight $\le \sqrt{n_q+1}/256 \le (n_q+1)/256$) and one lowering link (weight $\le \sqrt{n_q}/256 \le n_q/256$), so the sum of off-diagonal magnitudes in any $N$-photon column is at most $(2N+4)/256 = (N+2)/128$. By Gershgorin's inequality (equivalently bounding $2|H_{ij}\bar{\psi}_i\psi_j| \le |H_{ij}|(|\psi_i|^2 + |\psi_j|^2)$), every normalized vector satisfies
+\[
+  \langle\psi, H_{\mathrm{strict}}\psi\rangle \ge \min_{N \ge 0}\left(N + \frac{1}{48} - \frac{N+2}{128}\right) = \frac{1}{48} - \frac{1}{64} = \frac{1}{192}.
+\]
+For the double-duration deficit $D(P) = 4P(t) - P(2t)$, the exact trigonometric identity
+\begin{equation}\label{eq:double-angle}
+  4 S_d(t)^2 - S_d(2t)^2 = 4\left(\frac{2\sin(dt/2)}{d}\right)^2 - \left(\frac{2\sin(dt)}{d}\right)^2 = d^2 S_d(t)^4
+\end{equation}
+cancels the dominant $O(t^2)$ contribution identically. By \eqref{eq:duhamel-third}, each transition probability differs from $g^2 S_d(\tau)^2$ by at most $2(g\tau)(g\tau^3/384) + (g\tau^3/384)^2 \le g^2 \tau^4/180$ on $\tau \le \pi/2$, so $D(P)$ differs from $g^2 d_P^2 S_{d_P}(t)^4$ (and likewise $D(Q)$) by at most $(4 + 16)g^2 t^4/180 = g^2 t^4/9$. Across both values $a \in \{1, 1/3\}$ and $2t \le \pi/2$, we have $|d t/2| \le \frac{15}{8}\cdot\frac{\pi}{8} = \frac{15\pi}{64} < 0.74$, where $\frac{\sin u}{u} > 0.9$, hence $0.9^4 t^4 \le S_d(t)^4 \le t^4$. At $a = 1$, $d_P^2 = 1/64$ and $d_Q^2 = 225/64$, so
+\[
+  \frac{D(P) - \frac{1}{10}D(Q)}{g^2 t^4} \le \frac{1}{64} - \frac{225}{640}(0.9)^4 + \frac{11}{90} \approx -0.0928 < -\frac{1}{30}.
+\]
+At $a = 1/3$, $d_P^2 = 289/576$ and $d_Q^2 = 961/576$, so
+\[
+  \frac{D(P) - \frac{1}{10}D(Q)}{g^2 t^4} \ge \frac{289}{576}(0.9)^4 - \frac{961}{5760} - \frac{11}{90} \approx +0.0401 > +\frac{1}{30}.
+\]
+Multiplying by $\frac{15}{34}$ yields $\pm \frac{15}{34 \cdot 30} = \pm \frac{1}{68}$. Since the coefficients of $(p,q,r,s)$ in \eqref{eq:four-score} have absolute sum $4 + 1 + \frac{4}{10} + \frac{1}{10} = \frac{11}{2}$, an error $e < M/(68 \cdot \frac{11}{2}) = M/374$ preserves the strict sign.
+\end{proof}
+
+Numerical $K = 1, b = 1$ truncated-Taylor evolution on $L_0 = 12$ (and cross-checked on $L_1 = 24$ with step-doubling vector error $< 10^{-12}$ at the test points in Section~\ref{sec:clocks}) gives Gershgorin floor $0.013021 > 1/192 \approx 0.005208$, and at $t = \pi/4$ yields $F_4(a=1) = -5.827 \times 10^{-7} \le -8.538 \times 10^{-8}$ versus $F_4(a=1/3) = +8.614 \times 10^{-7} \ge +8.538 \times 10^{-8}$ (\Calc). Note that removing the negative free levels does not require an unphysical negative-energy sea, though $g^2 t^4 \approx 5.81 \times 10^{-6}$ at $b=1, t=\pi/4$ gives a guaranteed score margin of order $10^{-7}$ and requires a controlled $2:1$ exposure ratio, so Theorem~\ref{thm:recoil-strict}(b) is a mathematical separation rather than a high-visibility laboratory design.
+
+\section{Scalar-flight networks, the \texorpdfstring{$1/3$}{1/3} ceiling, and the eight-diagonal counterexample}\label{sec:network}
+
+Why does $a = 1/3$ emerge in discrete sequential transport even when every individual flight moves at speed $c = 1$? We now prove an exact characterization for arbitrary finite networks of light-speed scalar flights, and show why \emph{cross-momentum} local conservation is the decisive hypothesis.
+
+Normalize total elapsed duration to $1$ and light speed to $1$. A \emph{scalar-flight network} consists of finite sets of vertices $V$ (including a designated launch vertex at $t = 0$ with two exterior input ports carrying the common identity amplitudes $\delta_{ik}$ independent of probe momentum, and a designated readout vertex at $t = 1$ with exterior terminal ports indexed by hidden output labels $z \in H$ and output spin $s \in \{0,1\}$), directed internal flight edges $E$, and vertex times $t_v \in [0,1]$. Each flight $e = (u \to w)$ has duration $\tau_e = t_w - t_u \ge 0$ and average velocity $\vv_e \in \mathbb{R}^3$ with $|\vv_e| \le 1$ (waiting at $\vv_e = 0$ is allowed). We probe the network at four momenta $\vp_0 = 0$ and $\vp_j = h\hat{\ve}_j$ ($j = 1,2,3$, $h > 0$) and both basis input spins $k \in \{0,1\}$. Along flight $e$, the arriving scalar amplitude $a_e(p,k) \in \mathbb{C}$ at $w$ is related to the departing amplitude $d_e(p,k)$ at $u$ by the single flight phase
+\begin{equation}\label{eq:flight-phase}
+  a_e(p,k) = \ee^{-\ii \tau_e \vp\cdot\vv_e}\,d_e(p,k).
+\end{equation}
+
+\textbf{Cross-momentum local conservation.} Require that at every vertex $v \in V$ (including the exterior input ports at launch and exterior output ports at readout), the incoming and outgoing responses preserve the \emph{full joint Gram matrix} across all pairs of probes $(p,q)$ and all pairs of input spins $(i,k)$:
+\begin{equation}\label{eq:cross-gram}
+  \sum_{e \in \mathrm{in}(v)} \overline{a_e(p,i)}\,a_e(q,k) = \sum_{e \in \mathrm{out}(v)} \overline{d_e(p,i)}\,d_e(q,k) \qquad \forall\, v, p, q, i, k.
+\end{equation}
+Equivalently, by polarization, incoming and outgoing intensities match for all four linear combinations $a(p,i) + \omega\,a(q,k)$ with $\omega \in \{1,-1,\ii,-\ii\}$.
+
+For each probe $p$ and candidate coefficient $a$, undo the target free rotation $U_{\mathrm{free}}(p) = \exp(-\ii a \vp\cdot\vsig)$ on each $2\times 2$ terminal output block $F_p(z)$ ($z \in H$, with columns indexed by input spin $k \in \{0,1\}$ and rows by output spin $s \in \{0,1\}$) and measure three wrong-spin probabilities summed over all hidden labels $z \in H$: spin-down from spin-up input, spin-up from spin-down input, and the orthogonal equal superposition $\frac{1}{\sqrt{2}}(|\uparrow\rangle - |\downarrow\rangle)$ from $\frac{1}{\sqrt{2}}(|\uparrow\rangle + |\downarrow\rangle)$. This gives twelve probabilities in all (three per probe).
+
+\begin{theorem}[Sharp $1/3$ ceiling for cross-momentum scalar-flight networks, \Calc]\label{thm:network}
+Let a finite scalar-flight network satisfy \eqref{eq:flight-phase}--\eqref{eq:cross-gram} at momentum scale $h \in (0,1]$. Let $F_p = \{F_p(z)\}_{z\in H}$ be its stacked terminal output map (so $F_p^\dagger F_q = \sum_{z \in H} F_p(z)^\dagger F_q(z) \in \mathbb{C}^{2\times 2}$, with $F_p^\dagger F_p = I_2$).
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Duration-weighted trace bounds.} The output overlaps obey
+  \begin{equation}\label{eq:trace-bounds}
+    |\tr(F_0^\dagger F_j)| \ge 2(1 - h) \quad (j=1,2,3), \qquad \sum_{j=1}^3 |\tr(\sigma_j F_0^\dagger F_j)| \le 2h + 15h^2.
+  \end{equation}
+  \item \emph{Finite wrong-spin separation.} If the sum of the three wrong-spin probabilities at each probe is at most $\delta^2$ ($\delta > 0$) for target angle $x = ah$, then
+  \begin{equation}\label{eq:finite-net}
+    6(1 - h)|\sin x| \le 2h + 15h^2 + 30\delta.
+  \end{equation}
+  In particular, at $h = 0.1$ and $a = 1$, at least one of the twelve wrong-spin probabilities exceeds $1/76800$ (whereas the continuous Weyl law \eqref{eq:weyl-a} gives zero for all twelve).
+  \item \emph{Exact equivalence.} All twelve wrong-spin probabilities can be made arbitrarily small at every small $h > 0$ (allowing a new network and hidden dimension at each $(h,\delta)$) \emph{if and only if} $|a| \le 1/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each flight $e \in E$, collect its two departing amplitudes into $1 \times 2$ row vectors $\mathbf{r}_e = (d_e(0,0), d_e(0,1))$ and $\mathbf{s}_{e,j} = (d_e(j,0), d_e(j,1))$, so that the $(i,k)$ entry of $\mathbf{r}_e^\dagger \mathbf{s}_{e,j} \in \mathbb{C}^{2\times 2}$ is $\overline{d_e(0,i)}\,d_e(j,k)$. By \eqref{eq:cross-gram}, multiplying the equal-probe Gram identity at vertex $v$ by $(1 - t_v)$ and summing over $v \in V$ telescopes every interior vertex, yielding the exact duration-weighted budgets
+\begin{equation}\label{eq:telescope}
+  \sum_{e\in E} \tau_e \|\mathbf{r}_e\|^2 = \sum_{e\in E} \tau_e \|\mathbf{s}_{e,j}\|^2 = \tr(I_2) = 2.
+\end{equation}
+Set $X_j^2 = \sum_{e\in E} \tau_e \|\mathbf{s}_{e,j} - \mathbf{r}_e\|^2$. Along edge $e$ with phase $\theta = h\tau_e v_{e,j}$ ($|\theta| \le h\tau_e$), the arriving difference exceeds the departing difference by
+\[
+  \|\ee^{-\ii\theta}\mathbf{s}_{e,j} - \mathbf{r}_e\|^2 - \|\mathbf{s}_{e,j} - \mathbf{r}_e\|^2
+  \le 2h\tau_e\|\mathbf{s}_{e,j} - \mathbf{r}_e\|\,\|\mathbf{s}_{e,j}\| + h^2\tau_e^2\|\mathbf{s}_{e,j}\|^2.
+\]
+Because \eqref{eq:cross-gram} preserves $\|\mathbf{s} - \mathbf{r}\|^2$ across every vertex (and $\mathbf{s} - \mathbf{r} = 0$ at launch), telescoping with the remaining-time weight $(1 - t_v) \in [0,1]$ and applying Cauchy--Schwarz with \eqref{eq:telescope} gives $X_j^2 \le 2\sqrt{2}\,h X_j + 2h^2$, whence $X_j \le (\sqrt{2} + 2)h$ and $X_j^2 < 12 h^2$.
+
+Telescoping \eqref{eq:cross-gram} for the mixed pair $(p=0, q=j)$ across all vertices gives the exact overlap identity
+\[
+  F_0^\dagger F_j - I_2 = \sum_{e\in E} (\ee^{-\ii h\tau_e v_{e,j}} - 1)\,\mathbf{r}_e^\dagger \mathbf{s}_{e,j}.
+\]
+Taking the trace and using $|\ee^{-\ii h\tau_e v_{e,j}} - 1| \le h\tau_e$ with Cauchy--Schwarz and \eqref{eq:telescope} yields $|\tr(F_0^\dagger F_j) - 2| \le 2h$, hence $|\tr(F_0^\dagger F_j)| \ge 2(1-h)$. For the Pauli traces, expand $\ee^{-\ii h\tau_e v_{e,j}} - 1 = -\ii h\tau_e v_{e,j} + \Delta_{e,j}$ (with $|\Delta_{e,j}| \le \frac{1}{2}h^2\tau_e^2$) and write $\mathbf{s}_{e,j} = \mathbf{r}_e + (\mathbf{s}_{e,j} - \mathbf{r}_e)$. In the first-order term, $\tr(\sigma_j \mathbf{r}_e^\dagger \mathbf{r}_e) = \mathbf{r}_e \sigma_j \mathbf{r}_e^\dagger$ is real and satisfies the rank-one Bloch-vector identity $\sum_{j=1}^3 (\mathbf{r}_e \sigma_j \mathbf{r}_e^\dagger)^2 = \|\mathbf{r}_e\|^4$. Hence for every flight with $|\vv_e| \le 1$,
+\[
+  \sum_{j=1}^3 |v_{e,j}|\,|\mathbf{r}_e \sigma_j \mathbf{r}_e^\dagger| \le |\vv_e|\,\sqrt{\sum_{j=1}^3 (\mathbf{r}_e \sigma_j \mathbf{r}_e^\dagger)^2} \le \|\mathbf{r}_e\|^2,
+\]
+whose duration-weighted sum is bounded by $2h$ via \eqref{eq:telescope}. Substituting $\mathbf{s}_{e,j} - \mathbf{r}_e$ adds at most $h\sqrt{\sum_{e,j} \tau_e v_{e,j}^2 \|\mathbf{r}_e\|^2}\sqrt{\sum_{j=1}^3 X_j^2} \le h\sqrt{2}\sqrt{36 h^2} = \sqrt{72}\,h^2$, and the quadratic phase remainder $\Delta_{e,j}$ adds at most $\sum_{j=1}^3 \frac{1}{2}h^2\sum_e \tau_e \|\mathbf{r}_e\|\,\|\mathbf{s}_{e,j}\| \le 3h^2$. Since $\sqrt{72} + 3 < 15$, this proves \eqref{eq:trace-bounds}.
+
+For (b), let $A_0(z) = F_0(z)$ and let $A_j(z) = \ee^{+\ii x\sigma_j} F_j(z)$ be the output-undone block. For any $2 \times 2$ block $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, its three wrong-spin amplitudes are $c$, $b$, and $w = (a + b - c - d)/2$, so $|a - d|^2 = |2w - b + c|^2 \le 6(|w|^2 + |b|^2 + |c|^2)$, and the squared Frobenius distance of $A$ from its scalar part $\frac{a+d}{2}I_2$ is $|b|^2 + |c|^2 + \frac{1}{2}|a-d|^2 \le 4(|w|^2 + |b|^2 + |c|^2)$. Define the input-side rotated block $\widehat{A}_j(z) = F_j(z)\ee^{+\ii x\sigma_j} = \ee^{-\ii x\sigma_j} A_j(z)\ee^{+\ii x\sigma_j}$. Because unitary conjugation leaves every scalar multiple of $I_2$ invariant and preserves the Frobenius norm, $\widehat{A}_j(z)$ has the exact same Frobenius distance from its scalar part as $A_j(z)$. Summing over $z \in H$ shows that both $A_0$ and $\widehat{A}_j$ lie within Frobenius distance $2\delta$ of scalar-block maps $c_0 \otimes I_2$ and $c_j \otimes I_2$, while $\|A_0\|_F = \|\widehat{A}_j\|_F = \sqrt{2}$. By cyclicity of the trace and $\ee^{\ii x\sigma_j}\sigma_j = \cos x\,\sigma_j + \ii\sin x\,I_2$,
+\[
+  \tr(\sigma_j A_0^\dagger \widehat{A}_j) = \tr(\sigma_j F_0^\dagger F_j \ee^{\ii x\sigma_j}) = \tr(\ee^{\ii x\sigma_j}\sigma_j F_0^\dagger F_j) = \cos x\,\tr(\sigma_j F_0^\dagger F_j) + \ii\sin x\,\tr(F_0^\dagger F_j).
+\]
+This trace vanishes identically on the scalar-block approximations and is therefore bounded in modulus by $2(2\delta)\sqrt{2} = 4\sqrt{2}\,\delta < 10\delta$. (Using the right-multiplied $\widehat{A}_j$ rather than left-multiplied $A_j$ is essential when $F_0^\dagger$ and $\sigma_j$ do not commute, e.g.\ $F_0 = F_1 = \sigma_z$.) By the triangle inequality and \eqref{eq:trace-bounds},
+\[
+  2(1-h)|\sin x| \le |\sin x|\,|\tr(F_0^\dagger F_j)| \le |\tr(\sigma_j F_0^\dagger F_j)| + 10\delta.
+\]
+Summing over $j = 1,2,3$ gives \eqref{eq:finite-net}. At $h = x = 0.1$ and $\delta = 1/160$, the left-hand side of \eqref{eq:finite-net} is $5.4\sin(0.1) \approx 0.539100$, while the right-hand side is $0.2 + 0.15 + 0.1875 = 0.537500 < 0.539100$; hence some probe has total error $> (1/160)^2$, and at least one of its three settings exceeds $\frac{1}{3}(1/160)^2 = 1/76800$.
+
+For (c), setting $\delta = h^2$ in \eqref{eq:finite-net}, dividing by $h$, and taking $h \to 0^+$ yields $6|a| \le 2$, i.e., $|a| \le 1/3$. Conversely, for any $|a| \le 1/3$, build three sequential stages of duration $1/3$ each: stage $j \in \{1,2,3\}$ transforms into the $\sigma_j$ eigenbasis, sends the $+1$ eigenstate at velocity $+3a\hat{\ve}_j$ and the $-1$ eigenstate at $-3a\hat{\ve}_j$ (speed $|3a| \le 1$), and changes basis unitarily to the next stage. Every vertex is a momentum-independent unitary, so \eqref{eq:cross-gram} holds identically; along probe axis $k$, only stage $k$ imparts a phase $\ee^{\mp \ii h(1/3)(3a)} = \ee^{\mp \ii a h}$, yielding exactly $\exp(-\ii a h\sigma_k)$ with zero wrong-spin error on all twelve settings.
+\end{proof}
+
+Notice that the bound $1/76800$ is conservative; the optimal three-stage device at its ceiling $a = 1/3$ already incurs actual error $\sin^2((1 - 1/3)\cdot 0.1) \approx 0.004438$ at $h = 0.1$ (\Calc). More importantly, the cross-momentum part of \eqref{eq:cross-gram} cannot be dropped.
+
+\begin{theorem}[Eight-diagonal counterexample without cross-momentum conservation, \Calc]\label{thm:eight-diag}
+Let $P_j^\pm = \frac{1}{2}(I_2 \pm \sigma_j)$. Send eight scalar flights of duration $1$ along the cube diagonals $\vv_s = \frac{1}{\sqrt{3}}(s_1,s_2,s_3)$ ($s \in \{\pm 1\}^3$, $|\vv_s| = 1$) with rank-one launch operators $A_s = P_1^{s_1} P_2^{s_2} P_3^{s_3}$ and a single momentum-independent linear merger summing all eight arriving amplitudes. Then:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item Launch conserves intensity ($\sum_s A_s^\dagger A_s = I_2$), and at every momentum $\mathbf{k} \in \mathbb{R}^3$ the output map
+  \[
+    U(\mathbf{k}) = \sum_{s\in\{\pm 1\}^3} \ee^{-\ii \mathbf{k}\cdot\vv_s} A_s = \ee^{-\ii (k_1/\sqrt{3})\sigma_1}\,\ee^{-\ii (k_2/\sqrt{3})\sigma_2}\,\ee^{-\ii (k_3/\sqrt{3})\sigma_3}
+  \]
+  is strictly unitary, conserving single-momentum intensity at both launch and merger.
+  \item On all four probes ($0$ and $h\hat{\ve}_j$), all twelve wrong-spin probabilities vanish identically for kinetic speed $a = 1/\sqrt{3} \approx 0.57735 > 1/3$.
+  \item Cross-momentum conservation fails at the merger: for the unnormalized superposition $|0,\uparrow\rangle + \ii |h\hat{\ve}_1,\downarrow\rangle$, outgoing minus incoming local intensity at the merger is exactly $2\sin(h/\sqrt{3})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $P_j^+ + P_j^- = I_2$ and $P_j^\pm$ are orthogonal projectors,
+\[
+  \sum_{s\in\{\pm 1\}^3} A_s^\dagger A_s = \sum_{s_3} P_3^{s_3}\!\left(\sum_{s_2} P_2^{s_2}\!\left(\sum_{s_1} P_1^{s_1}\right)\! P_2^{s_2}\right)\! P_3^{s_3} = I_2,
+\]
+and factoring the sum over $s_1,s_2,s_3$ gives
+\[
+  U(\mathbf{k}) = \prod_{j=1}^3 \big(\ee^{-\ii k_j/\sqrt{3}} P_j^+ + \ee^{+\ii k_j/\sqrt{3}} P_j^-\big)
+  = \ee^{-\ii(k_1/\sqrt{3})\sigma_1}\,\ee^{-\ii(k_2/\sqrt{3})\sigma_2}\,\ee^{-\ii(k_3/\sqrt{3})\sigma_3},
+\]
+which is unitary for all $\mathbf{k}$ and equals $\ee^{-\ii(h/\sqrt{3})\sigma_j}$ on axis $j$. For (c), each corner operator $A_s = P_1^{s_1} P_2^{s_2} P_3^{s_3}$ annihilates one of the two $z$-basis inputs ($A_s|\uparrow\rangle = 0$ whenever $s_3 = -1$, and $A_s|\downarrow\rangle = 0$ whenever $s_3 = +1$), so the incoming cross-momentum inner product vanishes term by term on every flight channel: $\sum_s \langle A_s\uparrow, \ee^{-\ii h s_1/\sqrt{3}} A_s\downarrow\rangle = 0$. At the output, however, $\langle U(0)\uparrow, U(h\hat{\ve}_1)\downarrow\rangle = \langle \uparrow, \ee^{-\ii(h/\sqrt{3})\sigma_1}\downarrow\rangle = -\ii\sin(h/\sqrt{3})$. Forming $|0,\uparrow\rangle + \ii|h\hat{\ve}_1,\downarrow\rangle$ yields outgoing minus incoming intensity $2\Re[\ii(-\ii\sin(h/\sqrt{3}))] = 2\sin(h/\sqrt{3})$.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,scale=.82]
+  % Left: 3-stage 1/3
+  \begin{scope}
+    \draw[sea,thick] (0,0) rectangle (1.1,2.2);
+    \draw[sea,thick] (1.35,0) rectangle (2.45,2.2);
+    \draw[sea,thick] (2.7,0) rectangle (3.8,2.2);
+    \node[sea] at (0.55,1.5) {$\sigma_x$}; \node[font=\scriptsize] at (0.55,0.75) {$\pm 3a\,\hat{\ve}_x$}; \node[font=\scriptsize] at (0.55,0.28) {$\tau=\frac{1}{3}$};
+    \node[sea] at (1.90,1.5) {$\sigma_y$}; \node[font=\scriptsize] at (1.90,0.75) {$\pm 3a\,\hat{\ve}_y$}; \node[font=\scriptsize] at (1.90,0.28) {$\tau=\frac{1}{3}$};
+    \node[sea] at (3.25,1.5) {$\sigma_z$}; \node[font=\scriptsize] at (3.25,0.75) {$\pm 3a\,\hat{\ve}_z$}; \node[font=\scriptsize] at (3.25,0.28) {$\tau=\frac{1}{3}$};
+    \draw[->] (1.1,1.1) -- (1.35,1.1); \draw[->] (2.45,1.1) -- (2.7,1.1);
+    \node[below,align=center,font=\scriptsize] at (1.90,-0.25) {(a) 3-stage cross-momentum\\isometric: ceiling $|a|\le 1/3$};
+  \end{scope}
+  % Middle: 8-diagonal
+  \begin{scope}[shift={(4.7,0)}]
+    \node[circle,draw=wine,fill=wine!10,inner sep=2pt,font=\scriptsize] (L) at (0.3,1.1) {L};
+    \node[circle,draw=wine,fill=wine!10,inner sep=2pt,font=\scriptsize] (M) at (3.4,1.1) {M};
+    \foreach \y in {0.1,0.4,0.7,1.0,1.2,1.5,1.8,2.1}{
+      \draw[wine!80,->] (L) to[out=20,in=160] (1.85,\y) to[out=0,in=180] (M);
+    }
+    \node[fill=white,inner sep=1.5pt,font=\scriptsize,wine] at (1.85,1.1) {$\vv_s = \frac{(\pm1,\pm1,\pm1)}{\sqrt{3}}$};
+    \node[below,align=center,font=\scriptsize] at (1.85,-0.25) {(b) 8-diagonal unitary per $\mathbf{k}$:\\$a = 1/\sqrt{3}$, defect $2\sin(h/\sqrt{3})$};
+  \end{scope}
+  % Right: simultaneous Weyl cone
+  \begin{scope}[shift={(9.3,0)}]
+    \draw[amber,thick,fill=amber!8] (1.45,0.2) -- (0.25,2.1) -- (2.65,2.1) -- cycle;
+    \draw[amber,thick] (1.45,2.1) ellipse (1.2 and 0.22);
+    \node[amber,font=\scriptsize] at (1.45,1.35) {$\partial_t\psi + \vsig\cdot\nabla\psi = 0$};
+    \node[below,align=center,font=\scriptsize] at (1.45,-0.25) {(c) Simultaneous Weyl cone:\\causal at $a = 1$, no scalar split};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{\Calc\ Three transport architectures on the same unit clock. Cross-momentum local isometry caps scalar-flight spin response at $|a| \le 1/3$ (a); relaxing cross-momentum balance allows $a = 1/\sqrt{3}$ with local merger excess $2\sin(h/\sqrt{3})$ (b); the continuum Weyl field achieves causal speed $a = 1$ without decomposing into scalar flights (c).}\label{fig:network}
+\end{minipage}
+\end{center}
+
+\section{Storage-ring confrontation I: Brookhaven E821 complete turns}\label{sec:e821}
+
+A straight-line fast flight (such as Bertozzi's $8.4\text{ m}$ electron runs in $32.3\text{ ns}$ and $29.2\text{ ns}$ at $0.5$ and $1.5\text{ MeV}$ \cite{bertozzi}, which already violate equal-axis strides $3m^2 \le (\tau + 2h)^2$ up to $h = 1\text{ m}$ in the laboratory frame since $(33\text{ ns}\cdot c + 2\text{ m})^2 \approx 141.45 < 3\cdot 8^2 = 192$, \Input) always permits a simple escape: a slow law might operate in an inertial medium moving rapidly along the flight line. A closed storage-ring turn eliminates every single inertial background simultaneously, because the returning pulse finishes close to where it began even after covering four long chords.
+
+\begin{theorem}[Frame-independent complete-turn ring inequality, \Calc]\label{thm:orbit}
+Consider four successive segments $i \in \{1,2,3,4\}$ with nonnegative laboratory durations $t_i$, laboratory chord lengths $d_i \ge 0$, and rest-frame durations $\tau_i \ge 0$ and distances $m_i$ in a single inertial background, linked by the Lorentz interval identity $t_i^2 - d_i^2 = \tau_i^2 - m_i^2$. Write $T = \sum_{i=1}^4 t_i$ and $D = \sum_{i=1}^4 d_i$, and suppose the net laboratory return distance $\delta$ between start and finish satisfies $0 \le \delta \le \varepsilon$ with $T^2 - \delta^2 = (\sum_i \tau_i)^2 - M^2$ for some $M \ge 0$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Universal speed cap $a \in [0,1]$.} If $m_i \le a\tau_i$ on each quadrant, then
+  \begin{equation}\label{eq:ring-cap}
+    a D \le a^2 T + (1 - a^2)\varepsilon.
+  \end{equation}
+  \item \emph{Ordered axial strides.} If each quadrant obeys the sequential axial-stride bounds \eqref{eq:stride-radial} with stride duration $h_i \ge 0$ (even with different triad orientations per quadrant), then
+  \begin{equation}\label{eq:ring-strides}
+    D \le \frac{3}{5}T + \frac{16}{15}\varepsilon + \frac{16}{5}\sum_{i=1}^4 h_i.
+  \end{equation}
+  \item \emph{Coherent amplitude integrals.} Let $\int_\Omega w(\omega)\prod_{i=1}^4 A_i(\omega)\,\dd\mu(\omega)$ be any well-defined coherent integral over arbitrary hidden labels $\omega$ where each labeled route factors into four quadrant amplitudes $A_i(\omega)$ (even allowing a different inertial frame for each $\omega$). If every contributing route vanishes outside the admissible support of (a) and the lab circuit violates \eqref{eq:ring-cap}, then the integral vanishes identically; likewise, if every contributing route vanishes outside the admissible support of (b) and the lab circuit violates \eqref{eq:ring-strides}, then the integral vanishes identically (and for mixed route classes, the integral vanishes whenever every contributing route violates its own applicable bound).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First, $T^2 \le (\sum_i \tau_i)^2 + \delta^2 \le (\sum_i \tau_i + \delta)^2$, so $\sum_i \tau_i \ge T - \delta \ge T - \varepsilon$. For (a), $m_i \le a\tau_i$ implies $d_i^2 + (1-a^2)\tau_i^2 \le t_i^2$. Subtracting $(a d_i + (1-a^2)\tau_i)^2$ from $d_i^2 + (1-a^2)\tau_i^2$ leaves the exact nonnegative remainder
+\begin{equation}\label{eq:tangent-rem}
+  \big[d_i^2 + (1-a^2)\tau_i^2\big] - \big[a d_i + (1-a^2)\tau_i\big]^2 = (1-a^2)(d_i - a\tau_i)^2 \ge 0.
+\end{equation}
+Taking square roots gives the linear tangent inequality $a d_i + (1-a^2)\tau_i \le t_i$. Summing over $i=1,\dots,4$ and substituting $\sum_i \tau_i \ge T - \varepsilon$ yields $a D + (1-a^2)(T - \varepsilon) \le T$, which rearranges immediately to \eqref{eq:ring-cap}.
+
+For (b), if $\tau_i \le 3h_i$, then $m_i \le \tau_i$ gives $d_i \le t_i$, so $\frac{3}{5}d_i + \frac{16}{25}(\tau_i - 3h_i) \le t_i$ trivially. If $\tau_i > 3h_i$, put $w = \tau_i - 3h_i > 0$. From \eqref{eq:stride-radial}, $m_i^2 \le \frac{1}{3}(w + 5h_i)^2$, so
+\[
+  \tau_i^2 - m_i^2 - \frac{16}{25}w^2 \ge (w + 3h_i)^2 - \frac{1}{3}(w + 5h_i)^2 - \frac{16}{25}w^2 = \frac{2}{75}w^2 + \frac{8}{3}h_i w + \frac{2}{3}h_i^2 \ge 0.
+\]
+Hence $d_i^2 + (1 - (3/5)^2)(\tau_i - 3h_i)^2 \le t_i^2$. Applying \eqref{eq:tangent-rem} at $a = 3/5$ gives $\frac{3}{5}d_i + \frac{16}{25}(\tau_i - 3h_i) \le t_i$ in both cases. Summing over $i=1,\dots,4$ and using $\sum_i \tau_i \ge T - \varepsilon$ yields \eqref{eq:ring-strides}. Part (c) follows because every $\omega \in \Omega$ has at least one quadrant where $A_i(\omega) = 0$, making the integrand pointwise zero.
+\end{proof}
+
+\textbf{Confrontation with Brookhaven E821 (\Input\ and \Assumed).} The Brookhaven E821 muon $g-2$ storage ring had equilibrium orbit radius $R_0 = 7.112\text{ m}$ inside a circular storage aperture of diameter $90\text{ mm}$ \cite[pp.~18--19]{e821}, with beam-monitor intensity peaks recurring every $149\text{ ns}$ (fiber and decay-electron traces, \cite[Figs.~19 and~21, pp.~38, 41--43]{e821}). In light-metres, $149\text{ ns} \cdot c = 44.669\text{ m}$ (matching the circumference $2\pi R_0 = 44.686\text{ m}$). Following the experimental identification (\Assumed) that the recurring peaks reflect transport of the stored bunch around four successive orthogonal radial half-planes, we adopt post-hoc conservative sensitivity allowances that weaken the bound relative to central values: minimum radius $r \ge 7.0\text{ m}$ (since $7.112 - 0.045 = 7.067 > 7.0$), return offset $\varepsilon \le 0.10\text{ m}$ (exceeding the $0.090\text{ m}$ aperture), and turn duration $T \le 46.0\text{ m}$ (covering $153\text{ ns} \cdot c \approx 45.868\text{ m}$). Each quarter chord has squared length at least $7^2 + 7^2 = 98 > (9.8)^2$, so $D \ge 4 \times 9.8 = 39.2\text{ m}$.
+\begin{itemize}[nosep]
+  \item At $a = 17/20 = 0.85$, inequality \eqref{eq:ring-cap} yields the contradiction $33.32\text{ m} \le a D \le a^2 T + (1-a^2)\varepsilon \le 33.26275\text{ m}$. Because any smaller cap $a_0 \le 0.85$ implies $m_i \le a_0\tau_i \le 0.85\,\tau_i$ (monotonicity of the cap hypothesis eliminates the small-root branch of the quadratic automatically), every universal single-frame speed cap must satisfy $a > 0.85$ (the conservative quadratic root is $a_{\min} \approx 0.8515$, specifically $0.851472\ldots$; at the nominal central values $D = 40.232\text{ m}$, $T = 44.669\text{ m}$, $\varepsilon = 0.090\text{ m}$, the root is $a_{\min} \approx 0.9002$).
+  \item For ordered sequential axial strides with stride length $h_i \le 0.8\text{ m}$, inequality \eqref{eq:ring-strides} caps $D \le \frac{3}{5}(46) + \frac{16}{15}(0.1) + \frac{16}{5}(3.2) = \frac{2846}{75} \approx 37.947\text{ m} < 39.2\text{ m}$, a contradiction.
+\end{itemize}
+\textbf{Explicit limits of E821.} The E821 monitors record beam intensity at fixed azimuths, not four tagged crossings of one individual muon; the allowances ($153\text{ ns}$, $7\text{ m}$, $0.1\text{ m}$) were chosen after inspecting the report as sensitivity margins rather than formal confidence intervals. Moreover, E821 excludes a universal slow transport cap ($a \le 0.85$), not a non-inertial frame rotating with the bunch, nonlocal transfer, or a flight-network spin model whose individual channels move at light speed.
+
+\section{Storage-ring confrontation II: Berlin MLS current metering and the \texorpdfstring{$23/450$}{23/450} floor}\label{sec:mls}
+
+A recurring brightness pattern around a ring could in principle be a phase wave rather than circulating charge. A current meter asks a stronger, path-free question: given a known stored charge inventory $Q$ at the start of an open interval $[0,T]$, how much total charge $W$ can pass through one fixed cross section of the ring?
+
+\begin{theorem}[Open-interval current-meter inequality, \Calc]\label{thm:meter}
+Cut a closed storage-ring tube open at a monitor cross section ($s \in [0,L]$, transverse coordinates $(x,y)$ in a bounded piecewise-smooth domain $\Omega_\perp$) and let $K = (K^0, K^s, K^x, K^y)$ be a $C^1$ flux density (including the coordinate Jacobian) on $[0,T] \times [0,L] \times \overline{\Omega_\perp}$ satisfying: nonnegative density $K^0 \ge 0$; matching ends $K|_{s=0} = K|_{s=L}$; zero lateral boundary flux on $\partial\Omega_\perp$; and no charge injection ($\partial_\mu K^\mu \le 0$, allowing arbitrary loss sinks). Let $Q = \int_{t=0} K^0$ be the initial stored inventory and $W = \int_{s=0} K^s$ be the signed throughput across the monitor. Let $\mathbf{X} \in C^1([0,T]\times[0,L]\times\overline{\Omega_\perp}; [0,D]^3)$ map the tube periodically in $s$ into a laboratory cube $[0,D]^3$, define laboratory density $\rho = K^0$ and current $\vJ = K^\mu \partial_\mu \mathbf{X}$, and assume the longitudinal length factor obeys $|\vJ| \ge \alpha |K^s|$ for some $\alpha > 0$ (for a stationary planar tube with curvature $\le \kappa$, transverse offset $\le r$, and orthogonal transverse coordinates, $|\partial_s\mathbf{X}| \ge 1 - \kappa r = \alpha$). If the four-current $(\rho,\vJ)$ obeys a speed cap $a \in [0,1]$ in \emph{any single inertial frame} $u = (\gamma, \vh)$ ($\gamma \ge 1$, $|\vh|^2 = \gamma^2 - 1$, $U = \gamma\rho - \vh\cdot\vJ$, $|\vJ|^2 + (1-a^2)U^2 \le \rho^2$), then
+\begin{equation}\label{eq:meter-bound}
+  a (\alpha L)(W - Q) \le \big[a^2 T + (1-a^2)\,2D\big] Q.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any $C^1$ weight $g(t,s,x,y)$ satisfying $0 \le g \le M$ on the tube and a constant cut jump $g|_{s=L} - g|_{s=0} = \Delta g$, integrating $\partial_\mu(g K^\mu) = g\,\partial_\mu K^\mu + K^\mu\partial_\mu g \le K^\mu\partial_\mu g$ over the piecewise-smooth spacetime cylinder $[0,T]\times[0,L]\times\Omega_\perp$ by the divergence theorem gives, because final density $\int_{t=T} g K^0 \ge 0$ and $\int_{t=0} g K^0 \le M Q$,
+\begin{equation}\label{eq:weight-test}
+  \int K^\mu\partial_\mu g \ge \Delta g\, W - M Q.
+\end{equation}
+Applying \eqref{eq:weight-test} to three elementary weights yields:
+\begin{enumerate}[nosep]
+  \item $g = s$ ($M = L$, $\Delta g = L$): $\int K^s \ge L(W - Q)$;
+  \item $g = T - t$ ($M = T$, $\Delta g = 0$, reversing sign by integrating $\partial_\mu((T-t)K^\mu) \le -K^0$): $\int K^0 \le T Q$;
+  \item $g = X_k$ and $g = D - X_k$ ($M = D$, $\Delta g = 0$ since $\mathbf{X}$ is periodic across the cut): $\left|\int J_k\right| \le D Q$ for each $k = 1,2,3$, hence $\left|\int \vJ\right| \le \sqrt{3}\,D Q \le 2 D Q$.
+\end{enumerate}
+Pointwise, applying \eqref{eq:tangent-rem} to $|\vJ|^2 + (1-a^2)U^2 \le \rho^2$ gives $a|\vJ| + (1-a^2)U \le \rho$. Integrating over the spacetime cylinder and using $|\vh| < \gamma$ together with $\gamma \ge 1$ gives
+\[
+  \int U = \gamma\int\rho - \vh\cdot\int\vJ \ge \gamma\left(\int\rho - \left|\int\vJ\right|\right) \ge \int\rho - 2 D Q
+\]
+(if $\int\rho < 2DQ$, the lower bound $\int U \ge 0 > \int\rho - 2DQ$ holds directly). Combining $a\alpha\int K^s \le a\int |\vJ| \le \int\rho - (1-a^2)\int U \le a^2\int\rho + (1-a^2)2DQ$ with $\int K^s \ge L(W-Q)$ and $\int\rho \le TQ$ produces \eqref{eq:meter-bound}.
+\end{proof}
+
+\textbf{Confrontation with Berlin's Metrology Light Source (\Input\ and \Assumed).} The Metrology Light Source (MLS) in Berlin-Adlershof is an electron storage ring of circumference $48\text{ m}$, dipole bend radius $1.528\text{ m}$, and revolution frequency $f = 6.25\text{ MHz}$ ($500\text{ MHz}$ RF, harmonic $80$) \cite{klein2008,budz2006}. Petenev et al.\ \cite[pp.~113--116]{petenev2022} report a direct low-current comparison bridging two distinct measurement paths: scraping electrons out while counting single-electron steps in emitted synchrotron light to obtain the \emph{counted-electron inventory scale} $f Q = 541\text{ pA}$, versus \emph{optically transferred current estimates} from calibrated photodiodes anchored to two parametric DC current transformers at $0.1\text{--}10\text{ mA}$, which returned $539\text{ pA}$, $536\text{ pA}$, and $527\text{ pA}$ (under an alternate electrometer range transfer). Here $f Q$ uses \emph{only the stored inventory} $Q$, while the calibrated optical estimates target the through-current $I$ (\Assumed\ that optical efficiency per unit actual current transfers across intensity ranges).
+
+Adopt conservative post-hoc sensitivity allowances: box width $D \le 50\text{ m}$; longitudinal length $\alpha L \ge 40\text{ m}$ (e.g.\ $L \ge 46\text{ m}$, curvature $\kappa \le 2/3\text{ m}^{-1}$, offset $r \le 0.15\text{ m}$); metering window $T \ge 30\,000\text{ light-metres} \approx 0.1\text{ ms}$; inventory scale $f Q \le 550\text{ pA}$ with $f \ge 6.0\text{ MHz}$; and $I T \le v W$ with positive throughput conversion $0 < v \le 3\times 10^8\text{ m s}^{-1}$ and $T Q > 0$. Note that $v\cdot(fQ)/f \le 27\,500\text{ pA}\cdot\text{m}$.
+\begin{itemize}[nosep]
+  \item At $a = 1/3$, \eqref{eq:meter-bound} forces $W < \frac{7}{800} T Q$ (exact rational formula $I_{\max}(1/3) = \frac{8503}{36} \approx 236.19\text{ pA}$), hence
+  \[
+    I < 27\,500 \times \frac{7}{800} = 240.625 < 241\text{ pA},
+  \]
+  less than $46\%$ of even the lowest $527\text{ pA}$ optically transferred reading.
+  \item Conversely, any reading $I \ge 500\text{ pA}$ (giving $27\text{ pA}$ downward margin below $527\text{ pA}$) forces $|a| > 7/10 = 0.70$ (conservative root $a_{\mathrm{crit}} \approx 0.7237$; in the idealized infinite-window $T \to \infty$, zero-curvature $L = 48\text{ m}$, zero-loss limit, $\frac{I}{fQ}\cdot\frac{L f}{c} = \frac{527}{541}\cdot\frac{48\text{ m}\times 6.25\text{ MHz}}{c} \approx 0.9748$).
+\end{itemize}
+\textbf{Explicit experimental caveats.} Petenev et al.\ report one comparison at this low-current overlap and flag electrometer range offsets; their report does not publish the exact integration window duration, electron loss budget, or statistical uncertainties for that specific run, and both scales ultimately depend on synchrotron radiation from the beam. Confirming a single run with logged window duration, loss history, and uncertainties would close this gap directly.
+
+\subsection{How far outside the equal-split subspace must a six-port state lie? The \texorpdfstring{$1/3$}{1/3} and \texorpdfstring{$23/450$}{23/450} floors}
+
+What if only part of the charge is slow, or the state lives in a coherent six-port space with arbitrary phases? Both possibilities obey exact frame-independent lower bounds under the same MLS budgets.
+
+\begin{theorem}[Incoherent $1/3$ floor and six-port squared-distance $23/450$ floor, \Calc]\label{thm:leak}
+Let the total four-current $(\rho, \vJ)$ be future-causal ($|\vJ| \le \rho$) with $T Q > 0$ and obey the MLS budgets of Theorem~\ref{thm:meter} ($I \ge 500\text{ pA}$, $I T \le v W$ with $0 < v \le 3\times 10^8\text{ m s}^{-1}$, $D \le 50\text{ m}$, $\alpha L \ge 40\text{ m}$, $T \ge 30\,000\text{ m}$, $fQ \le 550\text{ pA}$, $f \ge 6\text{ MHz}$). Write $S = \int \rho$, $F = \alpha\int K^s$, and $d = |\int \vJ|$, which obey $S \le TQ$, $F \ge \frac{29}{40}TQ$, and $d \le TQ/300$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Incoherent two-part split.} If the causal four-current splits as $J = J_{\mathrm{slow}} + Y$ with both $J_{\mathrm{slow}}$ and $Y$ future-causal ($|\vJ_{\mathrm{slow}}| \le J_{\mathrm{slow}}^0$, $|\mathbf{Y}| \le Y^0$) and $J_{\mathrm{slow}}$ capped at speed $1/3$ in some single inertial frame, then $\int Y^0 > \frac{1}{3} T Q$.
+  \item \emph{Frame-independent mean speed floor.} In \emph{every} single inertial frame $u = (\gamma,\vh)$, the boosted density $U = \gamma\rho - \vh\cdot\vJ$ and spatial current magnitude $m = \sqrt{U^2 - \rho^2 + |\vJ|^2}$ satisfy
+  \begin{equation}\label{eq:mean-14-25}
+    \int m > \frac{14}{25} \int U = 0.56 \int U.
+  \end{equation}
+  \item \emph{Six-port squared-distance floor.} Describe the charge in frame $u$ by any finite collection of integrable hidden labels $l \in L$, each carrying six complex amplitudes $f_l \in \mathbb{C}^6$ (two signed directions per spatial axis), with density $N(f_l) = \sum_{i=1}^6 |f_{l,i}|^2$ and axis currents $J_j(f_l) = |f_{l,j,+}|^2 - |f_{l,j,-}|^2$. Define the equal-split Pauli spinor embedding $C : \mathbb{C}^2 \to \mathbb{C}^6$ by
+  \begin{equation}\label{eq:six-embed}
+    C(r_0, r_1) = \left(\frac{r_0+r_1}{\sqrt{2}},\;\frac{r_0-r_1}{\sqrt{2}},\;\frac{r_0-\ii r_1}{\sqrt{2}},\;\frac{r_0+\ii r_1}{\sqrt{2}},\;r_0,\;r_1\right),
+  \end{equation}
+  which satisfies $C^\dagger C = 3 I_2$, $N(C r) = 3\|r\|^2$, and $|\vJ(C r)| = N(C r)/3$. For \emph{any} $g_l = C r_l$ in the equal-split subspace $\operatorname{im}(C)$, pointwise and with no small-correction assumption,
+  \begin{equation}\label{eq:seven-eighteen}
+    7|\vJ(f_l)| \le 3 N(f_l) + 18 N(f_l - g_l).
+  \end{equation}
+  The constant $18$ is sharp: for $g = C(1/\sqrt{2}, 1/\sqrt{2})$ and $f$ obtained by scaling the $+x$ port of $g$ by $9/7$ and the remaining five ports by $6/7$, $N(f) = 153/49$, $|\vJ(f)| = 81/49$, and $N(f-g) = 6/49$, achieving exact equality in \eqref{eq:seven-eighteen}. Choosing the orthogonal projection $g_l = \frac{1}{3} C C^\dagger f_l$ onto $\operatorname{im}(C)$ (so $N(f_l - g_l) = \inf_{r \in \mathbb{C}^2} N(f_l - C r)$ is literally the squared Euclidean distance of $f_l$ to the equal-split subspace) and integrating over the MLS window with $U = \sum_l N(f_l)$ and $m \le \sum_l |\vJ(f_l)|$ forces the integrated ratio to obey
+  \begin{equation}\label{eq:23-450}
+    \int \sum_{l\in L} N(f_l - \tfrac{1}{3}C C^\dagger f_l) > \frac{23}{450} \int U \approx 5.111\% \text{ of integrated density.}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Note the precise mathematical scope of \eqref{eq:23-450}: it bounds the \emph{integrated} squared distance to $\operatorname{im}(C)$ divided by $\int U$ (not a pointwise lower bound on local $\eta$ at every event), and interpreting that Hilbert-space distance as the physical charge fraction of a separate fast sector requires an additional dynamical decomposition (\Assumed).
+
+\begin{proof}
+First, $I \ge 500$ implies $W \ge \frac{1}{55}TQ$, so $F \ge 40(\frac{1}{55}TQ - Q) \ge (\frac{40}{55} - \frac{40}{30000})TQ > \frac{29}{40}TQ$, and $d \le 2DQ \le 100 Q \le TQ/300$. For (a), write $S_s = \int \rho_{\mathrm{slow}}$, $\mathbf{j}_s = \int \vJ_{\mathrm{slow}}$, $U_s$ for the slow-frame density, and $q = \int Y^0 = \tilde{q}\,TQ$ with $\tilde{q} \in [0, 1/3]$. Pointwise, the speed-$1/3$ cap $|\vJ_{\mathrm{slow}}|^2 + \frac{8}{9}U_s^2 \le \rho_{\mathrm{slow}}^2$ integrates via Minkowski's integral inequality ($\|(\int|\vJ_{\mathrm{slow}}|, \sqrt{8/9}\int U_s)\|_2 \le \int \|(|\vJ_{\mathrm{slow}}|, \sqrt{8/9}U_s)\|_2 \le \int \rho_{\mathrm{slow}}$) to
+\[
+  S_s^2 \ge \left(\int |\vJ_{\mathrm{slow}}|\right)^2 + \frac{8}{9}\left(\int U_s\right)^2.
+\]
+Meanwhile, because the total slow current $(S_s, \mathbf{j}_s)$ is future-causal and $u = (\gamma,\vh)$ has $\gamma^2 - |\vh|^2 = 1$, reverse Cauchy--Schwarz gives $\int U_s = \gamma S_s - \vh\cdot\mathbf{j}_s \ge \sqrt{S_s^2 - |\mathbf{j}_s|^2}$, hence $(\int U_s)^2 \ge S_s^2 - |\mathbf{j}_s|^2$. Substituting into the inequality above leaves $(\int |\vJ_{\mathrm{slow}}|)^2 \le \frac{1}{9}S_s^2 + \frac{8}{9}|\mathbf{j}_s|^2$. Since $\int|\vJ_{\mathrm{slow}}| \ge F - q$, $S_s = S - q \le TQ - q$, and $|\mathbf{j}_s| \le d + q \le TQ/300 + q$, dividing by $(TQ)^2$ puts the left side at least $(\frac{29}{40} - \frac{1}{3})^2 = (\frac{47}{120})^2 \approx 0.1534$, while the right side is bounded above by the convex function $\phi(\tilde{q}) = \frac{1}{9}(1 - \tilde{q})^2 + \frac{8}{9}(\frac{1}{300} + \tilde{q})^2$ ($\phi''(\tilde{q}) = 2 > 0$). On $[0, 1/3]$, a convex function attains its maximum at an endpoint: $\phi(0) = \frac{1}{9} + \frac{8}{810000} \approx 0.1111 < \phi(1/3) = \frac{4}{81} + \frac{8}{9}(\frac{101}{300})^2 \approx 0.1501 < 0.1534$, contradiction.
+
+For (b), write $\bar{U} = \int U$, $\bar{M} = \int m$, $h = |\vh| = \sqrt{\gamma^2 - 1}$, and $j = |\vJ| \le \rho$. We verify two exact pointwise inequalities: first, direct expansion gives $h^2 m^2 - (\gamma U - \rho)^2 = h^2|\vJ|^2 - (\vh\cdot\vJ)^2 \ge 0$, whence $\gamma U - \rho \le h m$ (since $h m \ge 0$). Second, for fixed $\rho \ge j \ge 0$, the function $u \mapsto u - \sqrt{u^2 - \rho^2 + j^2}$ is nonincreasing for $u \ge \sqrt{\rho^2 - j^2}$, so over admissible $U \ge \gamma\rho - h j$ it is maximized at $U = \gamma\rho - h j$, giving
+\[
+  U - m \le (\gamma\rho - h j) - |\gamma j - h\rho| \le (\gamma + h)(\rho - j) = (\gamma + h)(\rho - |\vJ|).
+\]
+Using $\bar{U} \ge \gamma(S - d) \ge \gamma(S - TQ/300)$ together with these two bounds: if $h \le \frac{29}{50}\gamma$, integrating the second bound ($U - m \le (\gamma+h)(\rho - |\vJ|)$) gives $\bar{M} \ge \bar{U} - (\gamma+h)(S-F) > \frac{14}{25}\bar{U}$ because $\frac{11}{25}(S - \frac{TQ}{300}) > \frac{79}{50}(S - \frac{29}{40}TQ)$ for $S \le TQ$. If $h > \frac{29}{50}\gamma$, then $(\gamma - \frac{14}{25}h)\gamma = \gamma^2 - \frac{14}{25}\gamma h = 1 + h(h - \frac{14}{25}\gamma) > 1 + \frac{29}{50}\cdot\frac{1}{50}\gamma^2 > \frac{101}{100}$, so multiplying by $(S - TQ/300) \ge \frac{29}{40}TQ - \frac{1}{300}TQ$ and using the first bound ($\gamma \bar{U} - S \le h\bar{M}$) forces $\bar{M} > \frac{14}{25}\bar{U}$.
+
+For (c), if $\vJ(f_l) = 0$ then \eqref{eq:seven-eighteen} is trivial; otherwise take any unit vector $\vv \in \mathbb{R}^3$ and set $w_i = \pm v_j \le 1$ on each signed axis port $i = (j,\pm)$. The elementary cubic identity
+\begin{equation}\label{eq:cubic-id}
+  (3 - w)(6 + 2w + w^2) = 18 + w^2(1 - w) \ge 18 \qquad (w \le 1)
+\end{equation}
+together with $7(3-w) > 0$ implies, for all $x,y \in \mathbb{C}$,
+\[
+  18(|x|^2 + |y|^2 - |x-y|^2) \le 36|x|\,|y| \le 7(3-w)|x|^2 + \frac{18}{7}(6 + 2w + w^2)|y|^2,
+\]
+since $7(3-w)\cdot \frac{18}{7}(6+2w+w^2) \ge 18^2 = 324 = (36/2)^2$. Summing over the six ports $i$ with $x_i = f_{l,i}$ and $y_i = g_{l,i} = (C r_l)_i$, observe that for any equal-split Pauli spinor $g_l = C r_l$, $\sum_i w_i^2 |g_{l,i}|^2 = \|r_l\|^2 = \frac{1}{3}N(g_l)$ and $\sum_i w_i |g_{l,i}|^2 = \vv\cdot\vJ(g_l) \le \frac{1}{3}N(g_l)$, so
+\[
+  \sum_{i=1}^6 (6 + 2w_i + w_i^2)|g_{l,i}|^2 \le \left(6 + \frac{2}{3} + \frac{1}{3}\right)N(g_l) = 7 N(g_l).
+\]
+Hence the $\frac{18}{7}\cdot 7 N(g_l) = 18 N(g_l)$ cancels $18 N(g_l)$ on the left side, leaving
+\[
+  18 N(f_l) - 18 N(f_l - g_l) \le 21 N(f_l) - 7\,\vv\cdot\vJ(f_l),
+\]
+i.e.\ $7\,\vv\cdot\vJ(f_l) \le 3 N(f_l) + 18 N(f_l - g_l)$. Choosing $\vv = \vJ(f_l)/|\vJ(f_l)|$ yields \eqref{eq:seven-eighteen}. Direct substitution verifies equality on the witness $N(f) = 153/49$, $|\vJ(f)| = 81/49$, $N(f-g) = 6/49$: $7(81/49) = 567/49 = 3(153/49) + 18(6/49)$. Summing over $l \in L$, integrating, and substituting \eqref{eq:mean-14-25} gives
+\[
+  18 \int \sum_l N(f_l - g_l) \ge 7\int m - 3\int U > \left(7\cdot\frac{14}{25} - 3\right)\int U = \frac{23}{25}\int U,
+\]
+and dividing by $18$ yields \eqref{eq:23-450}.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,scale=.90]
+  % Left: Berlin MLS current cap curve I_max(a) vs 527-539 pA optical (541 pA inventory)
+  \begin{scope}
+    \draw[->] (0,0) -- (5.2,0) node[right] {$a$};
+    \draw[->] (0,0) -- (0,3.6) node[above] {$I\text{ (pA)}$};
+    \foreach \av/\lbl in {0.333/{$\frac{1}{3}$}, 0.70/{$0.70$}, 1.0/{$1$}}{
+      \draw (4.8*\av,0) -- (4.8*\av,-0.08) node[below,font=\scriptsize] {\lbl};
+    }
+    \draw (0,3.3*241/700) -- (-0.08,3.3*241/700) node[left,font=\scriptsize] {$241$};
+    \draw (0,3.3*500/700) -- (-0.08,3.3*500/700) node[left,font=\scriptsize,yshift=-3pt] {$500$};
+    \draw (0,3.3*541/700) -- (-0.08,3.3*541/700) node[left,font=\scriptsize,yshift=3pt] {$541$};
+    % Optical transfer band 527..539 pA + inventory line 541 pA
+    \fill[sea!16] (0,3.3*527/700) rectangle (4.8,3.3*539/700);
+    \draw[sea,thick] (0,3.3*527/700) -- (4.8,3.3*527/700);
+    \draw[sea,densely dotted] (0,3.3*541/700) -- (4.8,3.3*541/700);
+    \node[sea,above right,font=\scriptsize,align=left] at (0.08,3.3*550/700) {Optical $527\text{--}539\text{ pA}$\\[-2pt](inv.\ $fQ=541\text{ pA}$)};
+    % Conservative allowance line 500 pA
+    \draw[sea,dashed] (0,3.3*500/700) -- (4.8,3.3*500/700);
+    % Curve I_max(a) from exact fixtures
+    \draw[wine,line width=1.4pt] plot[smooth] coordinates {
+      (0.48, 0.435) (0.96, 0.704) (1.60, 1.113) (1.92, 1.323) (2.40, 1.641)
+      (2.88, 1.960) (3.36, 2.281) (3.60, 2.441) (3.84, 2.602) (4.32, 2.923) (4.80, 3.245)
+    };
+    \fill[wine] (1.60,1.113) circle (2.2pt);
+    \draw[wine,dotted] (1.60,0) -- (1.60,1.113) -- (0,1.113);
+    \node[wine,right,font=\scriptsize] at (1.72,0.98) {$< 241\text{ pA}$};
+    \draw[hair,dotted] (3.36,0) -- (3.36,2.36);
+    \node[below,font=\scriptsize] at (2.4,-0.55) {(a) MLS current cap vs speed $a$};
+  \end{scope}
+  % Right: Coherent 6-route leak floor 23/450
+  \begin{scope}[shift={(7.0,0)}]
+    \draw[->] (0,0) -- (4.9,0) node[right] {$\eta = \frac{N(f-g)}{N(f)}$};
+    \draw[->] (0,0) -- (0,3.6) node[above,font=\scriptsize] {upper bound on $|\vJ|/N$};
+    \foreach \ev/\lbl in {0.05111/{$\frac{23}{450}$}, 0.15/{$0.15$}, 0.2222/{$\frac{2}{9}$}}{
+      \draw (18*\ev,0) -- (18*\ev,-0.08) node[below,font=\scriptsize] {\lbl};
+    }
+    \draw (0,3.2*0.4286) -- (-0.08,3.2*0.4286) node[left,font=\scriptsize,yshift=-3pt] {$\frac{3}{7}$};
+    \draw (0,3.2*0.56) -- (-0.08,3.2*0.56) node[left,font=\scriptsize,yshift=3pt] {$\frac{14}{25}$};
+    \draw (0,3.2*1.0) -- (-0.08,3.2*1.0) node[left,font=\scriptsize] {$1$};
+    \fill[wine!10] (0,0) rectangle (0.92,3.2);
+    \draw[sea,thick,dashed] (0,3.2*0.56) -- (4.5,3.2*0.56);
+    \node[sea,below right,font=\scriptsize] at (1.35,3.2*0.54) {MLS mean speed $> 14/25$};
+    \draw[amber,line width=1.4pt] (0,3.2*3/7) -- (4.0,3.2) -- (4.5,3.2);
+    \fill[wine] (0.92,3.2*0.56) circle (2.2pt);
+    \draw[wine,dotted] (0.92,0) -- (0.92,3.2*0.56);
+    \node[amber,above left,font=\scriptsize] at (3.25,2.72) {$\frac{3+18\eta}{7}$};
+    \node[below,font=\scriptsize] at (2.3,-0.55) {(b) Six-port subspace distance floor $\eta > 23/450$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{\Input\ (a) Conservative Berlin MLS upper bound $I_{\max}(a)$ vs optically transferred current estimates $527\text{--}539\text{ pA}$ and counted-electron inventory scale $fQ = 541\text{ pA}$ \cite{petenev2022}: universal $a = 1/3$ stays below $241\text{ pA}$, and $I \ge 500\text{ pA}$ forces $|a| > 0.70$. (b) Pointwise six-port upper bound $(3+18\eta)/7$ (exact speed at $\eta = 0$ is $1/3 < 3/7$) illustrating how the frame-independent mean speed floor $14/25$ forces the integrated density-weighted orthogonal subspace-distance ratio $\bar{\eta} = \frac{\int\sum_l N(f_l - \frac{1}{3}CC^\dagger f_l)}{\int U} > 23/450 \approx 5.11\%$.}\label{fig:mls}
+\end{minipage}
+\end{center}
+
+\section{Continuum light cone, tilted-box representation, and the five-row imitation rival}\label{sec:cone}
+
+We now turn to continuous spacetime fields to ask when local charge conservation fixes a unit-speed representation, what additional condition is required to identify the kinetic coefficient $a$, and how a restricted hidden-row state evades tilted-box tests altogether.
+
+\begin{theorem}[Sharp $C^1$ domain of dependence for coupled spinors, \Calc]\label{thm:cone}
+Consider any finite family of $C^1$ two-component fields $\{\psi_l\}_{l\in L}$ with real constant kinetic coefficients $a_l$ and pointwise Hermitian mixing matrix $V(x)$:
+\begin{equation}\label{eq:coupled}
+  \partial_t \psi_l + a_l \sum_{j=1}^3 \sigma_j \partial_j \psi_l = -\ii (V(x)\psi)_l.
+\end{equation}
+Define total density $\rho = \sum_l \psi_l^\dagger\psi_l$ and spatial current $J_j = \sum_l a_l \psi_l^\dagger \sigma_j \psi_l$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item Local conservation $\partial_t\rho + \nabla\cdot\vJ = 0$ holds identically, and $|\vJ| \le c\,\rho$ whenever $\max_l |a_l| \le c$.
+  \item For any $c > 0$, the domain-of-dependence property holds \emph{uniformly over all pointwise Hermitian potentials $V$ and all $C^1$ solution pairs $(\psi,\chi)$ of \eqref{eq:coupled} sharing $V$} (namely, agreement on the open ball $B(\vx_0, R)$ at $t = 0$ implies agreement at $\vx_0$ for all $0 \le T < R/c$) \emph{if and only if} $\max_l |a_l| \le c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $\rho = \sum_l \psi_l^\dagger\psi_l$ eliminates $V$ because $\psi^\dagger V\psi$ is real ($V^\dagger = V$), and moving $\sigma_j$ across the inner product yields $\partial_t\rho + \nabla\cdot\vJ = 0$. Since each single spinor obeys $|\psi_l^\dagger\vsig\psi_l| = \psi_l^\dagger\psi_l$, the triangle inequality gives $|\vJ| \le \sum_l |a_l|\psi_l^\dagger\psi_l \le c\rho$. For (b), sufficiency follows by rescaling time $\tilde{t} = c t$ and choosing a smooth nondecreasing cutoff $g$ vanishing on $(-\infty,0]$ and positive on $(0,\infty)$ (a classical symmetric-hyperbolic energy estimate \cite{friedrichs1954}): setting $w(\tilde{t},\vx) = g((R-\tilde{t})^2 - |\vx-\vx_0|^2)$, the four-divergence of $(w\rho, w\vJ/c)$ inside the ball is
+\[
+  -2g'((R-\tilde{t})^2 - |\vx-\vx_0|^2)\big[(R-\tilde{t})\rho + (\vx-\vx_0)\cdot(\vJ/c)\big] \le 0
+\]
+because $|\vx-\vx_0| \le R-\tilde{t}$ and $|\vJ/c| \le \rho$. Integrating over the centered spacetime slab $[0,cT]\times(\vx_0 + [-R,R]^3)$ (where all six side faces vanish) yields $\int w(cT,\vx)\rho(T,\vx)\,\dd^3x \le \int w(0,\vx)\rho(0,\vx)\,\dd^3x$. Applying this to the difference $\psi - \chi$ proves agreement at $\vx_0$ whenever $cT < R$. Conversely, if $|a_l| > c$ for some $l$, choose $c < R < |a_l|$, set $V \equiv 0$, and compare $\chi \equiv 0$ with $\psi_l(t,\vx) = e_\uparrow\,g((z - z_0 - a_l t)^2 - R^2)$ (and $0$ on other labels), which vanishes on $B(\vx_0,R)$ at $t = 0$ yet is strictly positive at $(t=1, \vx=\vx_0)$. (Quantifying uniformly over permitted $V$ is necessary because an irregular potential such as $V(t) = \mathbf{1}_{\mathbb{Q}}(t)I$ admits only the trivial $C^1$ solution $\psi \equiv 0$, rendering fixed-$V$ dependence vacuous.)
+\end{proof}
+
+\subsection{Reversible-pair contact rules and tilted-box representation}
+
+To keep the exchange-based results of Sections~\ref{sec:cone} and~\ref{sec:ladders} completely self-contained, we state the two-component reversible-pair contact rule (following \cite{ep}) explicitly before invoking it. Represent a finite collection of participants by a list of two-component complex rows $A = \{A_l\}_{l\in L}$ ($A_l \in \mathbb{C}^2$), with total density $\rho_A = \sum_l A_l^\dagger A_l$, spatial vector $J_{A,j} = \sum_l A_l^\dagger \sigma_j A_l$, and row-unit energy-momentum $(E_A, \vP_A) = \frac{1}{2}(\rho_A, \vJ_A)$. For any two rows $x, y \in \mathbb{C}^2$, define their \emph{pair contact weight} as the squared complex determinant $|x \wedge y|^2 = |x_0 y_1 - x_1 y_0|^2 = \frac{1}{2}\big((x^\dagger x)(y^\dagger y) - (x^\dagger \vsig x)\cdot(y^\dagger \vsig y)\big)$. Summing over pairs gives:
+\begin{itemize}[nosep]
+  \item internal squared rest mass $\mathrm{rest}(A) = \sum_{l < m} |A_l \wedge A_m|^2 = \frac{1}{4}(\rho_A^2 - |\vJ_A|^2) = E_A^2 - |\vP_A|^2$, and
+  \item cross-contact sum between disjoint lists $A$ and $D$: $C(A,D) = \sum_{l\in A, m\in D} |A_l \wedge D_m|^2 = \frac{1}{2}(\rho_A \rho_D - \vJ_A \cdot \vJ_D) = 2(E_A E_D - \vP_A \cdot \vP_D)$.
+\end{itemize}
+Under the contact probability law, the next meeting selects an unordered pair in proportion to its pair contact weight, and a \emph{mixing exchange} replaces a chosen pair $(x,y)$ by $(U_{00}x + U_{01}y, U_{10}x + U_{11}y)$ using a $2 \times 2$ unitary matrix $U$ ($|\det U| = 1$), which preserves both $(\rho, \vJ)$ and $|x \wedge y|^2$. For a two-row reference $D$ of unit squared rest mass ($\mathrm{rest}(D) = 1$) and unit future axis $(\gamma, \vh) = (E_D, \vP_D)$ ($\gamma^2 - |\vh|^2 = 1$), the odds ratio of $D$'s first contact being with signal $A$ rather than with itself is $C(A,D)/\mathrm{rest}(D) = 2(\gamma E_A - \vh\cdot\vP_A) = \gamma\rho_A - \vh\cdot\vJ_A$.
+
+Choosing the four explicit references $(1,0)$ and $(\frac{5}{4}, \frac{3}{4}\hat{\ve}_j)$ ($j=1,2,3$) determines $(\rho,\vJ)$ uniquely and defines tilted coordinates
+\begin{equation}\label{eq:tilted-coords}
+  y_0 = t, \qquad y_j = \frac{5t - 3x_j}{4} \quad (j=1,2,3),
+\end{equation}
+whose Jacobian determinant is constant: $|\det(\partial(t,\vx)/\partial y)| = (4/3)^3$. In coordinates \eqref{eq:tilted-coords}, the transformed flux components of a four-current $(\rho,\vJ)$ are $\tilde{J}^0 = \rho$ and $\tilde{J}^j = \frac{5\rho - 3 J_j}{4}$ ($j = 1,2,3$), whose face integrals measure the four reference-normal odds directly.
+
+\begin{theorem}[Tilted-box conservation and unit-speed Hermitian representation, \Calc]\label{thm:forced}
+Let $S$ be a complex vector space of $C^1$ histories $\psi: \mathbb{R}^4 \to (\mathbb{C}^2)^L$, and equip each history with the stipulated unit-coefficient four-current $\rho = \sum_l \psi_l^\dagger \psi_l$, $J_j = \sum_l \psi_l^\dagger \sigma_j \psi_l$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item For any $C^1$ history $\psi$, vanishing of the signed sum of all four oriented face flux differences over every rectangular box $B = \prod_{\mu=0}^3 [a_\mu, b_\mu]$ in coordinates \eqref{eq:tilted-coords},
+  \begin{equation}\label{eq:signed-box}
+    \sum_{\mu=0}^3 \left(\int_{y_\mu = b_\mu} \tilde{J}^\mu\,\dd^3 y_{\hat{\mu}} - \int_{y_\mu = a_\mu} \tilde{J}^\mu\,\dd^3 y_{\hat{\mu}}\right) = 0,
+  \end{equation}
+  holds if and only if $\partial_t\rho + \nabla\cdot\vJ = 0$ pointwise.
+  \item Suppose $S$ is \emph{locally open} (at every event $x$, the values $\{\psi(x) : \psi \in S\}$ span $(\mathbb{C}^2)^L$). Then every history in $S$ satisfies \eqref{eq:signed-box} \emph{if and only if} there exists a unique pointwise Hermitian potential $V(x)$ on $(\mathbb{C}^2)^L$ such that every $\psi \in S$ obeys the unit-speed representation
+  \begin{equation}\label{eq:forced-one}
+    \partial_t \psi_l + \sum_{j=1}^3 \sigma_j \partial_j \psi_l = -\ii (V(x)\psi)_l.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In coordinates \eqref{eq:tilted-coords}, $\partial_{y_0}\tilde{J}^0 + \sum_{j=1}^3 \partial_{y_j}\tilde{J}^j = \partial_t\rho + \nabla\cdot\vJ$ identically (with constant Jacobian factor $(4/3)^3$), so the divergence theorem on arbitrary shrinking boxes $B$ proves (a). For (b), write $F(\psi) = \psi(x)$ and $R(\psi) = \ii(\partial_t + \vsig\cdot\nabla)\psi(x)$. By (a), $\partial_t\rho + \nabla\cdot\vJ = 2\Im[F(\psi)^\dagger R(\psi)] = 0$, so $F(\psi)^\dagger R(\psi) \in \mathbb{R}$ for all $\psi \in S$. Polarizing over $\varphi + \psi$ and $\varphi + \ii\psi$ in the complex vector space $S$ gives
+\[
+  F(\varphi)^\dagger R(\psi) = R(\varphi)^\dagger F(\psi) \qquad \forall\, \varphi,\psi \in S.
+\]
+If $F(\psi) = 0$, then $F(\varphi)^\dagger R(\psi) = 0$ for all $\varphi \in S$; because $\{F(\varphi)\}$ spans $(\mathbb{C}^2)^L$, $R(\psi) = 0$. Thus $R(\psi) = V(x)F(\psi)$ for a unique linear map $V(x)$, and the polarized identity forces $V(x)^\dagger = V(x)$, giving \eqref{eq:forced-one}. The converse is immediate from Theorem~\ref{thm:cone}(a) at $a_l \equiv 1$.
+\end{proof}
+
+\textbf{Why local openness alone does not identify $a$ (explicit counterexample, \Calc).} Theorem~\ref{thm:forced}(b) is a \emph{representation theorem} for the stipulated unit-coefficient current $J_j = \sum_l \psi_l^\dagger \sigma_j \psi_l$ and derivative operator $\partial_t + \vsig\cdot\nabla$; it does not by itself force the underlying physical kinetic coefficient to equal $1$. Take a single spinor label ($L = 1$), any $0 < a < 1$, any fixed real $k \ne 0$, and the two-dimensional complex history space
+\begin{equation}\label{eq:slower-counter}
+  S_{a,k} = \big\{ \psi_b(t,\vx) = \ee^{\ii k z}\,\ee^{-\ii a k \sigma_z t}\,b : b \in \mathbb{C}^2 \big\}.
+\end{equation}
+At every event $(t,\vx)$, evaluation $b \mapsto \psi_b(t,\vx)$ is invertible, so $S_{a,k}$ is locally open. Every $\psi_b \in S_{a,k}$ solves the slower free equation $(\partial_t + a\vsig\cdot\nabla)\psi_b = 0$, yet its unit-coefficient density $\rho = \|b\|^2$ and current $\vJ = b^\dagger \ee^{+\ii a k \sigma_z t}\vsig \ee^{-\ii a k \sigma_z t} b$ are spatially uniform with $\partial_t\rho = 0$, so $\partial_t\rho + \nabla\cdot\vJ = 0$ and \eqref{eq:signed-box} hold identically. Meanwhile $\ii(\partial_t + \vsig\cdot\nabla)\psi_b = (a - 1)k\sigma_z \psi_b$, which has the unique Hermitian residual potential $V = (a - 1)k\sigma_z$. Identifying the physical kinetic coefficient $a$ therefore requires either an independent physical identification of the conserved current as $\psi^\dagger \vsig \psi$ across varying spatial momenta at fixed field value (so that $V(x)$ cannot absorb $(a-1)k\sigma_z$ simultaneously for multiple $k$), or an independently fixed potential $V$ (such as $V = 0$ in free space).
+
+\subsection{The five-row tag-sorted imitation rival and its two structural discriminators}
+
+Even when $V = 0$ is imposed on a visible spinor wave, dropping local openness admits an exact slower rival that satisfies every tilted-box count \eqref{eq:signed-box} and every free dark-fringe reading.
+
+\begin{theorem}[Five-row tag-sorted imitation rival and discriminators, \Calc]\label{thm:imitation}
+For any $a \in [0,1]$, define the linear isometry $\mathcal{C}_a : \mathbb{C}^2 \to (\mathbb{C}^2)^5$ on $r = (r_0,r_1)$ by
+\begin{equation}\label{eq:five-row}
+  \mathcal{C}_a(r) = \Big(\sqrt{a}\,r,\; c r_0 e_0,\; c r_0 e_1,\; c r_1 e_0,\; c r_1 e_1\Big), \qquad c = \sqrt{\frac{1-a}{2}},
+\end{equation}
+where $e_0 = (1,0)$ and $e_1 = (0,1)$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Exact box conservation and free dark-fringe match.} $\mathcal{C}_a(r)$ has total unit-coefficient density $\rho = \|r\|^2$ and total spatial current $\vJ = a\,r^\dagger\vsig r$. Feeding the pure spin-up two-mode wave $r_0(t,z) = \frac{1+\ii}{2}[\ee^{2\ii(z-at)} - \ee^{\ii(z-at)}]$, $r_1 = 0$ into \eqref{eq:five-row} satisfies every tilted-box law \eqref{eq:signed-box} and reproduces the exact free origin intensity $V\Pr(\mathrm{origin})$ of $H_{n,K}(a,0)$ at every displacement.
+  \item \emph{Tag-sorted spin imitation.} Using the determinant contact weights $|x \wedge e_0|^2 = |x_1|^2$ and $|x \wedge e_1|^2 = |x_0|^2$, grouping the $e_0$-contact of row $0$ ($a|r_1|^2$) together with the total densities ($e_0$- plus $e_1$-contacts) of rows $3,4$ ($2c^2|r_1|^2$) as the opposite-hand channel relative to total density $\rho$ (tag-sorted readout) yields opposite-hand fraction $|r_1|^2/\|r\|^2 = 0$ identically on the spin-up wave whenever $\rho > 0$, imitating $a = 1$ at every $a \in [0,1]$.
+  \item \emph{Direct-grouping single-pulse discriminator along the bright axis.} Under direct contact grouping across complementary basis references $e_1 = [0,1]$ and $e_0 = [1,0]$ without sorting by hidden tag ($U(u) = \sum_l |\psi_l(0,0,0,u) \wedge e_1|^2 = \sum_l |\psi_{l,0}(0,0,0,u)|^2$ and $D_-(u) = \sum_l |\psi_l(0,0,0,u) \wedge e_0|^2 = \sum_l |\psi_{l,1}(0,0,0,u)|^2$, \Assumed\ operationally), tilted-box conservation on any $C^1$ single pulse matching the four quadratic lines $(0,1,0,0)$, $(0,0,1,0)$, $(1,0,0,a)$ (dark) and $(0,0,0,1)$ (bright, $\partial_z\psi(0) \ne 0$) at a joint zero forces the opposite-hand fraction along the bright $z$-approach $(0,0,0,u)$ ($u \to 0$) to converge to
+  \begin{equation}\label{eq:down-share}
+    \lim_{u \to 0} \frac{D_-(u)}{U(u) + D_-(u)} = \frac{1 - a}{2},
+  \end{equation}
+  which equals $1/3$ (eventually $> 1/4$) at $a = 1/3$ versus $0$ for the prepared finite state and at $a = 1$. (Approaching along a bright direction with nonvanishing first derivative is essential: adding an independent conserved row $x^2 e_0$ leaves all first derivatives at the node unchanged while giving zero opposite-hand fraction along the dark $x$-axis. Likewise, requiring direct grouping across hidden tags is an explicit operational assumption, since an additive mixing-invariant readout such as $R(x) = \frac{1}{2}(|x_0|^2 + |x_1|^2)$ matches $|x_1|^2$ on $X_0 = (1,1)/\sqrt{2}$ yet deviates on $Y = (0,1)$.)
+  \item \emph{Duplicate-cloud twin discriminator.} For any row list $A$ with nonzero density $\rho > 0$ and total four-current $(\rho, \vJ)$ obeying $|\vJ| = a\rho$, preparing two independent copies $(A, A')$ and computing the normalized cross-copy contact ratio yields
+  \begin{equation}\label{eq:twin-ratio}
+    \frac{C(A, A')}{\rho^2} = \frac{\rho^2 - |\vJ|^2}{2\rho^2} = \frac{1 - a^2}{2},
+  \end{equation}
+  which vanishes at $a = 1$ and equals $4/9$ at $a = 1/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:five-row}, the pairs $(c r_0 e_0, c r_0 e_1)$ and $(c r_1 e_0, c r_1 e_1)$ each have opposite $z$-spins and zero $x,y$-components, so their spatial currents cancel pairwise while their densities sum to $2c^2(|r_0|^2 + |r_1|^2) = (1-a)\|r\|^2$. Adding row $0$ (density $a\|r\|^2$, current $a r^\dagger\vsig r$) proves (a). In (b), the tag-sorted numerator is $a|r_1|^2 + 2c^2|r_1|^2 = |r_1|^2$, which is $0$ when $r_1 = 0$ and $\rho > 0$.
+
+For (c), matching the four lines at a zero forces $\partial_x\psi = \partial_y\psi = 0$ and $\partial_t\psi = -a\partial_z\psi$ at the origin, with $v = \partial_z\psi(0) \ne 0$; write $U_z = \sum_l |v_{l,0}|^2$ and $D_{-,z} = \sum_l |v_{l,1}|^2$ for the leading quadratic intensity coefficients ($U(u) = u^2 U_z + o(u^2)$, $D_-(u) = u^2 D_{-,z} + o(u^2)$). Evaluating along the bright path $(0,0,0,u)$, dividing $\Re\sum_l \psi_l^\dagger(\partial_t + \vsig\cdot\nabla)\psi_l = 0$ by $u$, and taking $u \to 0$ yields $\Re\sum_l v_l^\dagger(\sigma_z - a)v_l = (1-a)U_z - (1+a)D_{-,z} = 0$, hence $\lim_{u \to 0} D_-(u)/(U(u) + D_-(u)) = D_{-,z}/(U_z + D_{-,z}) = (1-a)/2$. For (d), $C(A, A') = \frac{1}{2}(\rho^2 - |\vJ|^2)$ by the reversible-pair cross-contact identity; substituting $|\vJ| = a\rho$ with $\rho > 0$ gives $(1-a^2)/2$, equal to $4/9$ at $a = 1/3$.
+\end{proof}
+
+Note also a general structural obstacle to building local openness dynamically from discrete exchanges: even when unitary mixing turns reach linearly independent row values across distinct exchange sequences, distinct exchange histories leave distinct records and are not automatically available in coherent superposition.
+
+\section{Recoil ladders, moving dark planes, first partners, and single donors}\label{sec:ladders}
+
+What if a slower system hides energy in hidden sectors without invoking a spin detector at all? Four momentum-energy identities bound every causal hidden sector directly.
+
+\begin{theorem}[Three-momentum dispersion curvature and cumulative recoil deficit, \Calc]\label{thm:ladder}
+On axial spin-up modes $j = 0,1,\dots,m$ with physical energy $E(j)$, axial momentum $P(j)$, forward photon quantum $g > 0$, recoil step $P(j+1) - P(j) = g$, and phase-clock energy step $E(j+1) - E(j) = a g$:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item Defining the squared transverse-mass invariant $D(j) = E(j)^2 - P(j)^2 = M_{\mathrm{eff}}(j)^2$, for any $2r \le m$ every common energy or momentum offset cancels in the exact second difference
+  \begin{equation}\label{eq:curv}
+    D(r) - \frac{D(0) + D(2r)}{2} = (1 - a^2)(r g)^2.
+  \end{equation}
+  If $D(0) = D(r) = D(2r)$ (constant invariant mass across the three steps) with $a \ge 0$ and $r,g > 0$, then $a = 1$ and $E(0) = P(0)$ (zero rest mass and zero transverse momentum).
+  \item Dropping constancy of $D$, causal positivity $P(m) \le E(m)$ at the top step forces the cumulative deficit
+  \begin{equation}\label{eq:deficit}
+    E(0) - P(0) \ge (1 - a) m g,
+  \end{equation}
+  attained sharply for every finite $m$ and $g > 0$ by $P(j) = (j+1)g$, $E(j) = [a(j+1) + (1-a)(m+1)]g$ (giving $E(0)/g = 1 + 2m/3$ at $a = 1/3$). Assuming additionally future causality at the starting step, $E(0) + P(0) \ge 0$, yields $2E(0) \ge (1-a)mg$, so a bounded starting energy $E(0)/g$ across unbounded steps $m$ forces $a \ge 1$. Under a unit first-partner reference with photon odds $U = 2g$ and lowest-mode odds $O = 2E(0)$, six steps with deficit at least $g/2$ each imply $2 O \ge 3 U$, so if the photon crossing probability $U/(1+U)$ is $\ge 1/2$, the lowest-mode probability $O/(1+O)$ must be at least $3/5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $E(j) = E(0) + a j g$ and $P(j) = P(0) + j g$ into $D(j) = E(j)^2 - P(j)^2$ gives a quadratic in $j$ with leading coefficient $(a^2 - 1)g^2$, whose discrete second difference at $0, r, 2r$ is identically \eqref{eq:curv}. If $D$ is constant, $(1-a^2)(rg)^2 = 0$, so $a = 1$; then $D(r) - D(0) = 2(E(0) - P(0))rg = 0$, forcing $E(0) = P(0)$. For (b), $0 \le E(m) - P(m) = E(0) - P(0) - (1-a)mg$ gives \eqref{eq:deficit}. Adding starting-point causality $E(0) + P(0) \ge 0$ (which is necessary, since $E(0) = g$, $P(0) = g - (1-a)mg$ saturates $P(m) = E(m)$ for every $m$ when $a < 1$) yields $2E(0) \ge (1-a)mg$; dividing by $g$ and taking $m \to \infty$ forces $a \ge 1$. With cumulative deficit $c g$, $2O = 4E(0) \ge 2 c g = c U$; at $c = 3$ and $U \ge 1$, $O \ge 3/2$ gives $O/(1+O) \ge 3/5$.
+\end{proof}
+
+\begin{theorem}[Screen bypass, moving dark plane, first-partner clock, and single donor, \Calc]\label{thm:passing-donor}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{Phase-scan screen bypass.} Let an upper preparation $(E,P)$ and lower preparation $(F,Q)$ satisfy $P - Q = g > 0$ and $E - F = a g$, decomposed into normalized visible two-column arrays $A, B$ with independent positive directional conversion scales $f_A, f_B > 0$ (so $E_{\mathrm{vis},A} = f_A\tr(A^\dagger A)$, $P_{\mathrm{vis},A} = f_A\tr(\sigma_z A^\dagger A)$, and similarly for $(B, f_B)$) plus hidden causal rows $(u,r)$ ($|r|\le u$) and $(v,s)$ ($|s|\le v$). If an all-site phase scan matches the normalized visible exchange matrices ($B^\dagger B = A^\dagger A$), then either $v \ge \frac{1-a}{2}g$ or $u \ge \frac{1+a}{2}g$; if the shared visible ratio is $P_{\mathrm{vis}}/E_{\mathrm{vis}} = a$, then
+  \begin{equation}\label{eq:screen-cost}
+    (1 - a^2)g \le (1 - a)u + (1 + a)v.
+  \end{equation}
+  At $a = 1/3$, $g = 1$, this bound is attained sharply by the equal normalized visible arrays $A = B = \operatorname{diag}(\sqrt{2/3}, \sqrt{1/3})$ ($\tr(A^\dagger A) = 1$, $\tr(\sigma_z A^\dagger A) = 1/3$) with scales $f_A = 6$, $f_B = 5$ (giving $(E_{\mathrm{vis},A}, P_{\mathrm{vis},A}) = (6,2)$ and $(E_{\mathrm{vis},B}, P_{\mathrm{vis},B}) = (5, 5/3)$), zero upper hidden row $(u,r) = (0,0)$, and backward lower hidden row $(v,s) = (2/3,-2/3)$, which raises the lower preparation's laboratory first-partner odds to exactly $17/15$ of the screen inference.
+  \item \emph{Moving dark plane.} On a box $B = \Omega_\perp \times [-L,0]$ with piecewise-smooth transverse section $\Omega_\perp$, positive conversion scale $f > 0$, total energy $E = f\int_B \rho\,\dd^3x$, total axial momentum $P = f\int_B J_z\,\dd^3x$, and matched transverse wall fluxes ($\int_{\partial\Omega_\perp \times [-L,0]} (z+L)\,\mathbf{J}_\perp\cdot\hat{\mathbf{n}} = 0$), prepare two shifted adjacent-mode pairs of unit norm with dark plane $z = 0$ at $t = 0$. For any conserved $C^1$ total current $(\rho,\vJ)$ whose visible part is causal, vanishes on $z = 0$, and is stationary at release in coordinates moving at speed $a$, integrating conservation against $u = z + L$ over $B$ gives $P - aE = T + V$, where $T = f L \int_{z=0} (J_z - a\rho)\,\dd A$ and $V = f\int_B u(\partial_t + a\partial_z)\rho\,\dd^3x$. The visible part contributes zero to both $T$ and $V$, so subtracting the two preparations cancels any spectator hidden current and gives $\Delta T_{\mathrm{unseen}} + \Delta V_{\mathrm{unseen}} = \Delta P - a\Delta E$. Under the additional total energy-momentum identification $\Delta E = a\Delta P$ (\Assumed\ when extending a visible dispersion step to hidden sectors), this forces
+  \begin{equation}\label{eq:unseen-plane}
+    \Delta T_{\mathrm{unseen}} + \Delta V_{\mathrm{unseen}} = (1 - a^2)\Delta P,
+  \end{equation}
+  which equals $\frac{8}{9}\Delta P$ at $a = 1/3$ (so at least one of $|\Delta T_{\mathrm{unseen}}|$ or $|\Delta V_{\mathrm{unseen}}|$ is at least $\frac{4}{9}|\Delta P|$).
+  \item \emph{Velocity-independent first-partner clock.} Pair four identically initialized copies of a unit-rest-mass two-row reference of \emph{unknown} velocity $(\gamma,\vh)$ (or a reset/nondestructively read reference so that the same $(\gamma,\vh)$ and unit rest mass govern all four readings, \Assumed\ operationally) with four fresh preparations: upper and lower shifted charge packets (first-partner odds $H,L$ with $\Delta P_\perp = 0$, $\Delta P_z = g$, $\Delta E = ag$) and opposing forward/backward null controls of energy $g$ (odds $U = 2g(\gamma - h_z)$, $V = 2g(\gamma + h_z)$). Then both the unknown velocity and any common multiplicative gain cancel identically:
+  \begin{equation}\label{eq:by-light}
+    a = 1 + \frac{2(H - L - U)}{U + V}.
+  \end{equation}
+  At reference speed $v = 3/5$ ($\gamma = 5/4, h_z = 3/4$), relative to the laboratory difference $\Delta_{\mathrm{lab}} = 2ag$, the odds difference $H - L$ decreases by half to $+\frac{1}{2}\Delta_{\mathrm{lab}}$ while remaining positive for $a = 1$, yet \emph{reverses sign} to $-\Delta_{\mathrm{lab}}$ for $a = 1/3$. On ideal odds, $6(H - L) - 5U + V = (3a - 2)(U + V)$. If measured readings carry a common positive gain $c > 0$ and an unknown additive background $Z$ ($\widehat{O} = c O + Z$ for $O \in \{H,L,U,V\}$, plus an independent background reading $\widehat{Z} = Z$, \Assumed\ operationally), then the five-reading score
+  \begin{equation}\label{eq:five-score}
+    S_5 = 6(\widehat{H} - \widehat{L}) - 5\widehat{U} + \widehat{V} + 4\widehat{Z} = c(3a - 2)(U + V) = (3a - 2)(\widehat{U} + \widehat{V} - 2\widehat{Z})
+  \end{equation}
+  separates $a = 1$ ($>0$) from $a = 1/3$ ($<0$) with error bound $22\varepsilon$ for per-reading odds error $\le \varepsilon$.
+  \item \emph{Single-donor transfer threshold.} Suppose one initially occupied forward null row of energy $p > 0$ supplies axial momentum gain $g > 0$ and energy gain $a g$ (zero transverse change) to all remaining rows in a finite positive-probability exchange history with an active unitary mixing turn. Because a nonzero row preserves nonzero pair weight under unitary turns and can never be emptied in finite positive-probability exchanges, there \emph{exist} prepared partner rows permitting the donor to supply this balance in at most $d$ contacts \emph{if and only if} either:
+  \begin{center}\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccc@{}}
+  \toprule
+  Rate $a$ & Incoming energy $p$ & Outgoing residual & Min.\ contacts $d$ \\
+  \midrule
+  $a = 1$ & any $p > g$ & $p - g$ forward & $2$ \\
+  $|a| < 1$ ($a = 1/3$) & $p = \frac{1+a}{2}g$ ($= \frac{2}{3}g$) & $\frac{1-a}{2}g$ ($= \frac{1}{3}g$) backward & $1$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  In particular, $p = g$ is impossible for every $a$, and achieving the same $(g, ag)$ transfer at two distinct incoming energies $p \ne q$ forces $a = 1$. (Sufficiency is existential over freely chosen partner rows: if the remaining system contains only one fixed backward null row of energy $q > 0$, absorbing a forward null transfer $g$ would leave squared invariant $(q+g)^2 - (g-q)^2 = 4qg > 0$, impossible for a single null row.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), $B^\dagger B = A^\dagger A$ implies equal visible momentum-to-energy ratios $|P_{\mathrm{vis},A} - P_{\mathrm{vis},B}| = |f_A - f_B|\,|\tr(\sigma_z A^\dagger A)| \le |f_A - f_B|\,\tr(A^\dagger A) = |E_{\mathrm{vis},A} - E_{\mathrm{vis},B}|$, i.e.\ $|(P-r)-(Q-s)| \le |(E-u)-(F-v)|$. Inserting $P-Q = g$, $E-F = ag$, and $|r|\le u, |s|\le v$ yields the disjunction and \eqref{eq:screen-cost}; direct substitution checks $A = B = \operatorname{diag}(\sqrt{2/3}, \sqrt{1/3})$ with $f_A = 6, f_B = 5$, $E_{\mathrm{tot},B} = 5 + 2/3 = 17/3$, giving laboratory odds ratio $(17/3)/5 = 17/15$. For (b), at release the spin-up vacuum kinetic operator is $a p_z$, so translation at speed $a$ cancels the first time derivative of inclusive density while initially empty channels contribute only at $O(t^2)$; integrating $\partial_t\rho + \nabla\cdot\vJ = 0$ against $u = z + L$ by parts over $B$ (using matched transverse walls and $u(-L) = 0$) gives $P - aE = T + V$. Subtracting two preparations cancels any spectator hidden current and leaves $\Delta T_{\mathrm{unseen}} + \Delta V_{\mathrm{unseen}} = \Delta P - a\Delta E$; substituting the premise $\Delta E = a\Delta P$ (without which a constant static hidden density on one preparation yields $\Delta P = 0, \Delta E \ne 0$) yields \eqref{eq:unseen-plane}. For (c), $H - L = 2g(a\gamma - h_z)$ while $U+V = 4g\gamma$ and $V - U = 4g h_z$, so $2(H-L) = (a+1)U + (a-1)V$, which solves directly to \eqref{eq:by-light} and gives $6(H-L) - 5U + V = (3a-2)(U+V)$; substituting $\widehat{O} = c O + Z$ and $\widehat{Z} = Z$ cancels $Z$ in \eqref{eq:five-score} with coefficient $\ell^1$ sum $|6|+|{-6}|+|{-5}|+|1|+|4| = 22$. For (d), any single unitary pair contact $U$ on $(x,y)$ satisfies $|\Delta\vP|^2 - (\Delta E)^2 = |U_{01}|^2 |x \wedge y|^2 > 0$ whenever energy changes, ruling out a single-contact null forward residual ($|\Delta\vP| = \Delta E$). Since a nonzero row preserves nonzero pair weight under unitary turns, its final energy $p - ag = |p - g|$ must stay strictly positive: forward residual ($p > g$) forces $a = 1$ and $\ge 2$ contacts, while backward residual ($0 < p < g$) forces $p - ag = g - p \implies p = \frac{1+a}{2}g$ and $|a| < 1$. Existential sufficiency follows explicitly: let $x$ be the initial donor row and $z$ the desired nonzero final donor row with active mixing entry $U_{01} \ne 0$. When $z$ is linearly independent of $x$ (the backward branch), preparing $y = (z - U_{00}x)/U_{01}$ gives $|x \wedge y|^2 = |x \wedge z|^2/|U_{01}|^2 > 0$ and maps $x \mapsto z$ in $1$ contact. When $z$ is parallel to $x$ (the forward branch $p > g$), choosing any nonzero intermediate row $w$ linearly independent of $x$ and preparing two partners $y_1 = (w - U_{00}x)/U_{01}$ and $y_2 = (z - U_{00}w)/U_{01}$ yields strictly positive pair weight at both steps and maps $x \mapsto w \mapsto z$ in $2$ contacts.
+\end{proof}
+
+\textbf{First-partner internal-contact statistics and ordering (\Calc).} Under the reversible-pair law above, for a massive signal $A$ of squared rest mass $R = m^2$ ($m > 0$) and energy $m\gamma$ in the frame of a unit-rest-mass two-row reference $D$ ($S = 1$), the cross-contact weight is $C = 2m\gamma$ and total weight is $Z = R + S + C$. Weighting internal signal exchanges by $s$ and internal reference exchanges by $t$ yields the exact geometric series $\sum_{n=0}^\infty ((R s + S t)/Z)^n (C/Z) = C/(C + R(1-s) + S(1-t))$. Differentiating at $s = t = 1$ gives exact expected internal exchanges before first crossing: $R/C = m/(2\gamma)$ on the signal and $S/C = 1/(2m\gamma)$ on the reference (both dropping from $1/2$ to $2/5$ at $m = 1, \gamma = 5/4$, while the probability $C/(C+1)$ at $s=1,t=0$ that the reference's own first participation is a crossing rises from $2/3$ to $5/7$; the probability that the very first global event is a crossing is $C/(R+S+C)$). For $\le 2$ signal rows every internal contact involves a participant in the crossing, so event ordering cannot change the count; for $\ge 3$ signal rows, a five-participant history with signal rows $(0,1,2)$ and reference rows $(r_0,r_1)$ allows an internal signal contact $(0,1)$ and a crossing $(2,r_1)$ on disjoint pairs to swap order, changing the prior internal signal count from $0$ to $1$, while the two-row reference's first-partner outcome stays invariant under all disjoint swaps.
+
+\section{Honest scope, physical premises, and open walls}\label{sec:walls}
+
+Several results above are sharp within their stated hypotheses (the minimax bound \eqref{eq:minimax}, the dark-fringe sum bound $11/4$ and individual-setting optimum $4/25$ in \eqref{eq:contrast}--\eqref{eq:sharp-max-dark}, the small-probe scalar-flight ceiling $|a| \le 1/3$, the six-route cubic inequality \eqref{eq:seven-eighteen}, the recoil curvature and finite-step deficit bounds, the screen-bypass cost \eqref{eq:screen-cost}, and the single-donor kinematic branches), whereas others are deliberately conservative bounds (the $1/9$ dark-fringe share, the finite network floor $1/76800$, and the post-hoc storage-ring allowances). Five genuine structural walls and ten explicit physical identifications (\Assumed, inventoried in the \texttt{physical\_identifications} block of the companion dataset) remain open:
+\begin{enumerate}[nosep]
+  \item \emph{Carried material frames and measurement realizations.} The dark-fringe veto of $a = 1/3$ (Theorem~\ref{thm:five-settings}) assumes that two Lorentz-boosted observers apply the same bare local spin equation without a material reference and equate Fourier phase readouts with local spacetime detectors (\Assumed). Proposition~\ref{prop:frame-front}(a) proves that every Hermitian finite lattice law passes once the apparatus carries its own reference coordinates $(U,V)$. Similarly, the binary affine readouts in Theorem~\ref{thm:recoil-strict}, the operational reference odds and common gain in Theorem~\ref{thm:passing-donor}(c), and equating the averaged photon coupling $b$ with $a$ are explicit measurement/model assumptions (\Assumed).
+  \item \emph{Unit-speed representation versus physical kinetic identification, and tag-sorted imitation.} Theorem~\ref{thm:forced}(b) shows that tilted-box conservation for the stipulated unit-coefficient current forces a unique Hermitian residual potential $V(x)$ under local openness, but the single-mode counterexample \eqref{eq:slower-counter} shows that local openness alone does not identify $a$ without an additional condition constraining $V(x)$ across distinct spatial momenta. Moreover, dropping local openness admits the five-row tag-sorted imitation rival (Theorem~\ref{thm:imitation}) at $a = 1/3$; within the five-row row-list setting, separating it requires direct spin grouping along the bright axis (\Assumed\ operationally) or duplicate-cloud cross contacts (Theorem~\ref{thm:imitation}(c--d)). Independently, any physical extension supplying stepped momentum-energy preparations, moving dark-plane currents obeying $\Delta E = a\Delta P$ (\Assumed), resettable exchange references, or single-donor histories is constrained by the conditional identities of Section~\ref{sec:ladders} (constructing a unified dynamical extension linking the five-row embedding to those stepped preparations remains open).
+  \item \emph{Cross-history coherence.} Distinct exchange histories leave distinct records and are not automatically available in coherent superposition.
+  \item \emph{Experimental identifications.} Brookhaven E821 and Berlin MLS confront universal transport speed caps conditionally under the stated geometry, one-sign flux, no-injection metering window ($\ge 30\,000\text{ m}$), and optical calibration transfer premises (\Assumed). They do not track individual muons around four quadrants, do not log the exact MLS integration window and loss budget, do not test the scalar-flight spin ceiling where individual channels travel at $c$, and do not by themselves equate the $23/450$ integrated six-port subspace distance floor with a separate dynamical fast-sector population.
+  \item \emph{Absolute durations.} Every theorem here fixes dimensionless speed ratios relative to light. None derives an absolute clock period in seconds or derives macroscopic measurement hardware from microscopic exchange rules alone.
+\end{enumerate}
+
+\section*{Reproducing the calculations}
+The \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-coherent-motion-and-ring-bounds}{companion verification package} regenerates the reference dataset (\texttt{model/fixtures.json}) from scratch using the Python standard library alone (\texttt{reproduce.py --from-scratch}), including exact rational bounds, the sharp $11/4$ sum witness and $4/25$ individual-setting dark-fringe witness, numerical truncated-Taylor coupled Hamiltonian evolutions for all three clock-free discriminators on $L_0 = 12$ ($K = 1, b = 1$) with per-discriminator step-doubling diagnostics and $L_0$ vs $L_1 = 24$ score agreement $< 10^{-12}$ at the benchmark exposure points ($t = 1$ for three-arm and recoil; $t = \pi/4$ for four-count, checking both $t$ and $2t$), the noncommuting scalar-flight trace identity test, the eight-diagonal counterexample, storage-ring margins, six-route saturation witness, explicit one- and two-contact donor unitary realizations, and five-row imitation checks. An automated consistency checker (\texttt{check\_paper.py}) backed by adversarial mutation and counterexample tests verifies a curated suite of displayed rational fractions, numerical values, inequality directions, counterexamples, and theorem-header provenance tags against the regenerated fixtures, and the complete verbatim clean-room referee reports are archived in \texttt{referee/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{friedrichs1954} K. O. Friedrichs, Symmetric hyperbolic linear differential equations, \emph{Commun. Pure Appl. Math.} \textbf{7}, 345--392 (1954). \doi{10.1002/cpa.3160070206}.
+\bibitem{trotter1959} H. F. Trotter, On the product of semi-groups of operators, \emph{Proc. Am. Math. Soc.} \textbf{10}, 545--551 (1959). \doi{10.1090/S0002-9939-1959-0108732-6}.
+\bibitem{e821} G. W. Bennett et al.\ (Muon $g-2$ Collaboration), Final report of the muon E821 anomalous magnetic moment measurement at BNL, \emph{Phys. Rev. D} \textbf{73}, 072003 (2006). \doi{10.1103/PhysRevD.73.072003}, \ax{hep-ex/0602035}.
+\bibitem{bertozzi} W. Bertozzi, Speed and kinetic energy of relativistic electrons, \emph{Am. J. Phys.} \textbf{32}, 551--555 (1964). \doi{10.1119/1.1970770}.
+\bibitem{klein2008} R. Klein, G. Brandt, R. Fliegauf, A. Hoehl, R. M\"uller, R. Thornagel, G. Ulm, M. Abo-Bakr, J. Feikes, M. v. Hartrott, K. Holldack and G. W\"ustefeld, Operation of the Metrology Light Source as a primary radiation source standard, \emph{Phys. Rev. ST Accel. Beams} \textbf{11}, 110701 (2008). \doi{10.1103/PhysRevSTAB.11.110701}.
+\bibitem{budz2006} P. Budz et al., The Magnets of the Metrology Light Source in Berlin-Adlershof, in \emph{Proc. 10th European Particle Accelerator Conf. (EPAC 2006)}, Edinburgh, UK, paper THPLS013 (2006). \url{https://proceedings.jacow.org/e06/PAPERS/THPLS013.pdf}.
+\bibitem{petenev2022} Y. Petenev, A. B. Barboutis, J. Feikes, R. Klein, J. Li and M. M\"uller, Automatic Adjustment and Measurement of the Electron Beam Current at the Metrology Light Source (MLS), in \emph{Proc. 11th Int. Beam Instrumentation Conf. (IBIC 2022)}, Krak\'ow, Poland, paper MOP31, pp. 113--116 (2022). \doi{10.18429/JACoW-IBIC2022-MOP31}.
+\bibitem{bipm} Bureau International des Poids et Mesures (BIPM), \emph{The International System of Units (SI)}, 9th ed.\ (2019), defining $c = 299\,792\,458\text{ m s}^{-1}$. \url{https://www.bipm.org/en/measurement-units/si-defining-constants}.
+\end{thebibliography}
+\end{document}
