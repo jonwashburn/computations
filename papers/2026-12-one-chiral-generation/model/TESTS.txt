@@ -1,0 +1,112 @@
+# Exact Verification Test Log: One Chiral Generation and the Mass Wall
+# Provenance tags: [Calculated], [Model input / derived bound], [Estimated]
+
+TEST T01 [Calculated] Even-parity slot count
+  expected: 16 even-parity slots out of 32 total 5-bit states
+  observed: total=32, even=16, odd=16
+  status:   PASS
+TEST T02 [Calculated] Standard Model multiplet multiplicities
+  expected: {Q_L: 6, u_R^c: 3, d_R^c: 3, L_L: 2, e_R^c: 1, nu_R^c: 1}
+  observed: {'Q_L': 6, 'u_R^c': 3, 'd_R^c': 3, 'L_L': 2, 'e_R^c': 1, 'nu_R^c': 1}
+  status:   PASS
+TEST T03 [Calculated] All five perturbative anomaly sums vanish on E_16
+  expected: grav=0, cubic_Y3=0, mixed_color=0, mixed_weak=0, cubic_SU3=0
+  observed: {'gravitational_Y': '0', 'cubic_Y3': '0', 'mixed_color_Y': '0', 'mixed_weak_Y': '0', 'cubic_SU3': '0'}
+  status:   PASS
+TEST T04 [Calculated] Count-linear lambda_c/lambda_w uniqueness
+  expected: only lambda_c/lambda_w = 2/3 cancels all five anomaly conditions across 10 rational ratios
+  observed: ['2/3']
+  status:   PASS
+TEST T05 [Calculated] Three anomaly-cancelling planes in free-multiplet hypercharge space
+  expected: s=-t (eq. 7), s=+t (u^c <-> d^c relabelling), and q=0 all cancel all 5 conditions
+  observed: {'Q_L': '0', 'u_R^c': '1', 'd_R^c': '-1', 'L_L': '0', 'e_R^c': '2', 'nu_R^c': '-2'}
+  status:   PASS
+TEST T06 [Calculated] Whole-multiplet deletions (both Q_L and L_L are Witten-odd)
+  expected: Q_L: 5 broken + Witten odd (1 dbl); u_R^c/d_R^c: 4; L_L: 3 + Witten odd (3 dbl); e_R^c: 2; nu_R^c: 0 SM (B-L=-1)
+  observed: {'Q_L': (5, False, '-2'), 'u_R^c': (4, True, '1'), 'd_R^c': (4, True, '1'), 'L_L': (3, False, '2'), 'e_R^c': (2, True, '-1'), 'nu_R^c': (0, True, '-1')}
+  status:   PASS
+TEST T07 [Calculated] Single-slot hypercube residuals
+  expected: Q_L: 5, u_R^c/d_R^c: 4, L_L: 3, e_R^c: 2, nu_R^c: 0 SM
+  observed: {'Q_L': 5, 'u_R^c': 4, 'd_R^c': 4, 'L_L': 3, 'e_R^c': 2, 'nu_R^c': 0}
+  status:   PASS
+TEST T08 [Calculated] All 80 single-bit parity swaps break sum(Y) = 0
+  expected: deltas == {-1/2, -1/3, 1/3, 1/2}
+  observed: ['-1/2', '-1/3', '1/2', '1/3']
+  status:   PASS
+TEST T09 [Calculated] Non-parity subsets: two failing examples & two anomaly-cancelling counterexamples
+  expected: w2=0 and wt<=2 fail; replace 000|00->111|11 and 8 comp pairs cancel all 5 SM sums
+  observed: w2=0 grav=-4, wt<=2 SU3^3=6, CE1 B-L=-2
+  status:   PASS
+TEST T10 [Calculated] Gauge-invariant bare bilinears, Higgs Yukawa neutrality & 1-loop AF bounds
+  expected: 1 of 136 bare bilinears singlet; 5 Yukawa/Majorana Y=0; SU(3) N_g<=8, SU(2)+1H N_g<=5
+  observed: singlets=['000|00*000|00'], af={'SU3_max_Ng': 8, 'SU2_1Higgs_max_Ng': 5}
+  status:   PASS
+TEST T11 [Calculated] Yukawa/Dirac/Type-I seesaw realizations across N_g = 1..5
+  expected: all 5 profiles satisfy 5 anomalies + Witten even + Dirac PMNS + 2N_g seesaw diagonalization; J_CP=0 at N_g=2, J_CP!=0 at N_g=3
+  observed: N_g=2 J=0.0, N_g=3 J=0.05500033, seesaw_nonu=1.732e-07
+  status:   PASS
+TEST T12 [Calculated] Unimodular spectrum, alternating S S^dag S... = phi^n, and ring dependence of P=3 gap
+  expected: k=2:(32,8,4Z); k=3:(256,64,16Z); k=7:SS^H; k=8: 0 in Z, Z[i], Z[omega], attained in Z[sqrt(-2)]
+  observed: k=3 Z:16/Z[i]:64; k=8 Z:0/Z[i]:0/Z[w]:0/Z[sqrt(-2)]:attained
+  status:   PASS
+TEST T13 [Model input / derived bound] PDG 2024 m_tau/m_mu exact rational Fibonacci bracket
+  expected: phi^5 < 16.817692 < phi^6, signed vs rung -6.278%, >1320 sigma
+  observed: meas=16.8176918, vs_rung=-6.278%, sigma=1322.6
+  status:   PASS
+TEST T14 [Model input / derived bound] PDG 2024 m_mu/m_e exact rational Fibonacci bracket
+  expected: phi^11 < 206.768283 < phi^12, signed vs rung +3.901%, >1.68e6 sigma
+  observed: meas=206.7682830, vs_rung=+3.901%, sigma=1724633.1
+  status:   PASS
+TEST T15 [Model input / derived bound] PDG 2024 m_tau/m_e exact rational Fibonacci bracket
+  expected: phi^16 < 3477.365267 < phi^17, signed vs rung -2.622%, >530 sigma
+  observed: meas=3477.3652666, vs_rung=-2.622%, sigma=531.6
+  status:   PASS
+TEST T16 [Model input / derived bound] Proposition 10 exact chain: phi^6 e^-0.064 > 16.8315 > PDG + 16 sigma
+  expected: 16.83177 > 16.8315 > 16.83132 (16.6 sigma)
+  observed: rat_lb=16.831774 > 16.8315 > 16.831321 (16.6 sigma)
+  status:   PASS
+TEST T17 [Estimated] One-loop QED & Yukawa running shifts across lepton ratios
+  expected: QED tau/mu ~ 0.98% (factor ~6.6 below 6.48%), mu/e ~ 1.86% (wrong sign for phi^11), Yukawa < 0.01%
+  observed: QED_tau_mu=0.983% (factor 6.59), QED_mu_e=1.858%, Yuk=0.00389%
+  status:   PASS
+TEST T18 [Calculated] Reference fixture set generated
+  expected: 60 deterministic input-to-output fixtures
+  observed: fixture_count=60
+  status:   PASS
+
+SUMMARY: 18/18 engine self-tests PASSED, 60 fixtures generated.
+FIXTURE CROSS-CHECK: 60/60 freshly calculated fixtures match shipped model/fixtures.json exactly.
+
+# Automated Manuscript Verification (check_paper.py)
+MANUSCRIPT VERIFICATION PASSED: 494 checks verified across paper/main.tex
+  - theorem1_summary_table: 48 checks PASS
+  - table2_16slots: 183 checks PASS
+  - table3_stress: 98 checks PASS
+  - table4_gaussian: 54 checks PASS
+  - table5_leptons: 33 checks PASS
+  - evaluated_equations_and_inequalities: 78 checks PASS
+
+# Adversarial Suite (tests/test_adversarial.py)
+1. Baseline sanity: unmutated main.tex must pass check_paper.py
+  PASS [baseline]: 494 checks verified
+2. Manuscript mutation attacks against check_paper.py
+  PASS [rejected]: Theorem 1 multiplet count corruption (Q_L: 6 -> 5)
+  PASS [rejected]: Table 2 sign flip on 6Y for u_R^c (k=3)
+  PASS [rejected]: Table 2 swapped rows (k=0 and k=3)
+  PASS [rejected]: Table 2 corrupted bottom sum row (0 -> 1)
+  PASS [rejected]: Theorem 3(a) cubic polynomial coefficient mutation (20 -> 21)
+  PASS [rejected]: Table 3 mutated SU(3)^3 anomaly on full Q_L deletion (-6 -> 0)
+  PASS [rejected]: Table 3 false gravitational anomaly on nu_R^c deletion
+  PASS [rejected]: Table 4 altered SL(2, Z[i]) count at P=1/2 (64 -> 65)
+  PASS [rejected]: Table 4 invalid witness matrix (det = 3 != 1)
+  PASS [rejected]: Table 5 flipped sign on percentage gap (-6.28% -> +6.28%)
+  PASS [rejected]: Table 5 drifted PDG uncertainty (0.0009 -> 0.0090)
+  PASS [rejected]: eq:brackets tight-tolerance drift on m_mu/m_e (+1e-5)
+  PASS [rejected]: Theorem 9 flipped bracket inequality direction
+  PASS [rejected]: Proposition 10 false intermediate bound (16.831 < PDG + 16 sigma)
+  PASS [rejected]: Proposition 10 flipped inequality direction
+3. Direct physical/mathematical obstruction checks on engine.py and matrices
+  PASS [engine]: +/- 1e-3 and +/- 1e-2 lambda_c/lambda_w perturbations break all 4 hypercharge sums
+  PASS [engine]: all 80 single-bit flips break sum(Y); only nu_R^c deletion preserves all 5 SM sums
+  PASS [matrices]: direct SVD over 32 unitary + 1024 non-unitary Z[i] matrices confirms P>=1/2, sigma_max>=phi
+ADVERSARIAL SUITE PASSED: 19/19 adversarial checks succeeded.

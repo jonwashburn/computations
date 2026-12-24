@@ -1,0 +1,1226 @@
+{
+  "provenance": "[Calculated], [Model input / derived bound], and [Estimated]",
+  "count": 60,
+  "fixtures": [
+    {
+      "id": "F01",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 0,
+        "bits": "000|00"
+      },
+      "expected": {
+        "n_c": 0,
+        "n_w": 0,
+        "color_rep": "1",
+        "weak_rep": "1",
+        "multiplet": "nu_R^c",
+        "6Y": 0,
+        "Y": "0",
+        "T3": "0",
+        "Q": "0",
+        "(6Y)^3": 0,
+        "su3_cubic_coeff": 0
+      }
+    },
+    {
+      "id": "F02",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 3,
+        "bits": "110|00"
+      },
+      "expected": {
+        "n_c": 2,
+        "n_w": 0,
+        "color_rep": "3bar",
+        "weak_rep": "1",
+        "multiplet": "u_R^c",
+        "6Y": -4,
+        "Y": "-2/3",
+        "T3": "0",
+        "Q": "-2/3",
+        "(6Y)^3": -64,
+        "su3_cubic_coeff": -1
+      }
+    },
+    {
+      "id": "F03",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 5,
+        "bits": "101|00"
+      },
+      "expected": {
+        "n_c": 2,
+        "n_w": 0,
+        "color_rep": "3bar",
+        "weak_rep": "1",
+        "multiplet": "u_R^c",
+        "6Y": -4,
+        "Y": "-2/3",
+        "T3": "0",
+        "Q": "-2/3",
+        "(6Y)^3": -64,
+        "su3_cubic_coeff": -1
+      }
+    },
+    {
+      "id": "F04",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 6,
+        "bits": "011|00"
+      },
+      "expected": {
+        "n_c": 2,
+        "n_w": 0,
+        "color_rep": "3bar",
+        "weak_rep": "1",
+        "multiplet": "u_R^c",
+        "6Y": -4,
+        "Y": "-2/3",
+        "T3": "0",
+        "Q": "-2/3",
+        "(6Y)^3": -64,
+        "su3_cubic_coeff": -1
+      }
+    },
+    {
+      "id": "F05",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 9,
+        "bits": "100|10"
+      },
+      "expected": {
+        "n_c": 1,
+        "n_w": 1,
+        "color_rep": "3",
+        "weak_rep": "2",
+        "multiplet": "Q_L",
+        "6Y": 1,
+        "Y": "1/6",
+        "T3": "1/2",
+        "Q": "2/3",
+        "(6Y)^3": 1,
+        "su3_cubic_coeff": 1
+      }
+    },
+    {
+      "id": "F06",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 10,
+        "bits": "010|10"
+      },
+      "expected": {
+        "n_c": 1,
+        "n_w": 1,
+        "color_rep": "3",
+        "weak_rep": "2",
+        "multiplet": "Q_L",
+        "6Y": 1,
+        "Y": "1/6",
+        "T3": "1/2",
+        "Q": "2/3",
+        "(6Y)^3": 1,
+        "su3_cubic_coeff": 1
+      }
+    },
+    {
+      "id": "F07",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 12,
+        "bits": "001|10"
+      },
+      "expected": {
+        "n_c": 1,
+        "n_w": 1,
+        "color_rep": "3",
+        "weak_rep": "2",
+        "multiplet": "Q_L",
+        "6Y": 1,
+        "Y": "1/6",
+        "T3": "1/2",
+        "Q": "2/3",
+        "(6Y)^3": 1,
+        "su3_cubic_coeff": 1
+      }
+    },
+    {
+      "id": "F08",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 15,
+        "bits": "111|10"
+      },
+      "expected": {
+        "n_c": 3,
+        "n_w": 1,
+        "color_rep": "1",
+        "weak_rep": "2",
+        "multiplet": "L_L",
+        "6Y": -3,
+        "Y": "-1/2",
+        "T3": "1/2",
+        "Q": "0",
+        "(6Y)^3": -27,
+        "su3_cubic_coeff": 0
+      }
+    },
+    {
+      "id": "F09",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 17,
+        "bits": "100|01"
+      },
+      "expected": {
+        "n_c": 1,
+        "n_w": 1,
+        "color_rep": "3",
+        "weak_rep": "2",
+        "multiplet": "Q_L",
+        "6Y": 1,
+        "Y": "1/6",
+        "T3": "-1/2",
+        "Q": "-1/3",
+        "(6Y)^3": 1,
+        "su3_cubic_coeff": 1
+      }
+    },
+    {
+      "id": "F10",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 18,
+        "bits": "010|01"
+      },
+      "expected": {
+        "n_c": 1,
+        "n_w": 1,
+        "color_rep": "3",
+        "weak_rep": "2",
+        "multiplet": "Q_L",
+        "6Y": 1,
+        "Y": "1/6",
+        "T3": "-1/2",
+        "Q": "-1/3",
+        "(6Y)^3": 1,
+        "su3_cubic_coeff": 1
+      }
+    },
+    {
+      "id": "F11",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 20,
+        "bits": "001|01"
+      },
+      "expected": {
+        "n_c": 1,
+        "n_w": 1,
+        "color_rep": "3",
+        "weak_rep": "2",
+        "multiplet": "Q_L",
+        "6Y": 1,
+        "Y": "1/6",
+        "T3": "-1/2",
+        "Q": "-1/3",
+        "(6Y)^3": 1,
+        "su3_cubic_coeff": 1
+      }
+    },
+    {
+      "id": "F12",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 23,
+        "bits": "111|01"
+      },
+      "expected": {
+        "n_c": 3,
+        "n_w": 1,
+        "color_rep": "1",
+        "weak_rep": "2",
+        "multiplet": "L_L",
+        "6Y": -3,
+        "Y": "-1/2",
+        "T3": "-1/2",
+        "Q": "-1",
+        "(6Y)^3": -27,
+        "su3_cubic_coeff": 0
+      }
+    },
+    {
+      "id": "F13",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 24,
+        "bits": "000|11"
+      },
+      "expected": {
+        "n_c": 0,
+        "n_w": 2,
+        "color_rep": "1",
+        "weak_rep": "1",
+        "multiplet": "e_R^c",
+        "6Y": 6,
+        "Y": "1",
+        "T3": "0",
+        "Q": "1",
+        "(6Y)^3": 216,
+        "su3_cubic_coeff": 0
+      }
+    },
+    {
+      "id": "F14",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 27,
+        "bits": "110|11"
+      },
+      "expected": {
+        "n_c": 2,
+        "n_w": 2,
+        "color_rep": "3bar",
+        "weak_rep": "1",
+        "multiplet": "d_R^c",
+        "6Y": 2,
+        "Y": "1/3",
+        "T3": "0",
+        "Q": "1/3",
+        "(6Y)^3": 8,
+        "su3_cubic_coeff": -1
+      }
+    },
+    {
+      "id": "F15",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 29,
+        "bits": "101|11"
+      },
+      "expected": {
+        "n_c": 2,
+        "n_w": 2,
+        "color_rep": "3bar",
+        "weak_rep": "1",
+        "multiplet": "d_R^c",
+        "6Y": 2,
+        "Y": "1/3",
+        "T3": "0",
+        "Q": "1/3",
+        "(6Y)^3": 8,
+        "su3_cubic_coeff": -1
+      }
+    },
+    {
+      "id": "F16",
+      "category": "even_slot",
+      "provenance": "[Calculated]",
+      "input": {
+        "state_index": 30,
+        "bits": "011|11"
+      },
+      "expected": {
+        "n_c": 2,
+        "n_w": 2,
+        "color_rep": "3bar",
+        "weak_rep": "1",
+        "multiplet": "d_R^c",
+        "6Y": 2,
+        "Y": "1/3",
+        "T3": "0",
+        "Q": "1/3",
+        "(6Y)^3": 8,
+        "su3_cubic_coeff": -1
+      }
+    },
+    {
+      "id": "F17",
+      "category": "generation_count",
+      "provenance": "[Calculated]",
+      "input": {
+        "bit_width": 5,
+        "parity": "even"
+      },
+      "expected": {
+        "total_states": 32,
+        "even_count": 16,
+        "multiplet_counts": {
+          "Q_L": 6,
+          "u_R^c": 3,
+          "d_R^c": 3,
+          "L_L": 2,
+          "e_R^c": 1,
+          "nu_R^c": 1
+        }
+      }
+    },
+    {
+      "id": "F18",
+      "category": "anomaly_cancellation",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E_16",
+        "anomaly": "gravitational_Y"
+      },
+      "expected": {
+        "rational_sum": "0",
+        "integer_sum": 0
+      }
+    },
+    {
+      "id": "F19",
+      "category": "anomaly_cancellation",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E_16",
+        "anomaly": "cubic_Y3"
+      },
+      "expected": {
+        "rational_sum": "0",
+        "integer_sum": 0
+      }
+    },
+    {
+      "id": "F20",
+      "category": "anomaly_cancellation",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E_16",
+        "anomaly": "mixed_color_Y"
+      },
+      "expected": {
+        "rational_sum": "0",
+        "integer_sum": 0
+      }
+    },
+    {
+      "id": "F21",
+      "category": "anomaly_cancellation",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E_16",
+        "anomaly": "mixed_weak_Y"
+      },
+      "expected": {
+        "rational_sum": "0",
+        "integer_sum": 0
+      }
+    },
+    {
+      "id": "F22",
+      "category": "anomaly_cancellation",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E_16",
+        "anomaly": "cubic_SU3"
+      },
+      "expected": {
+        "rational_sum": "0",
+        "integer_sum": 0
+      }
+    },
+    {
+      "id": "F23",
+      "category": "anomaly_cancellation",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E_16",
+        "anomaly": "B_minus_L_and_cubed"
+      },
+      "expected": {
+        "B_minus_L": "0",
+        "cubic_B_minus_L3": "0"
+      }
+    },
+    {
+      "id": "F24",
+      "category": "whole_multiplet_deletion",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_whole_multiplet": "Q_L"
+      },
+      "expected": {
+        "remaining_slots": 10,
+        "remaining_su2_doublets": 1,
+        "witten_su2_even": false,
+        "gravitational_Y": "-1",
+        "cubic_Y3": "-1/36",
+        "mixed_color_Y": "-1",
+        "mixed_weak_Y": "-1",
+        "cubic_SU3": "-6",
+        "B_minus_L": "-2",
+        "cubic_B_minus_L3": "-2/9",
+        "sm_anomalies_broken": 5
+      }
+    },
+    {
+      "id": "F25",
+      "category": "whole_multiplet_deletion",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_whole_multiplet": "u_R^c"
+      },
+      "expected": {
+        "remaining_slots": 13,
+        "remaining_su2_doublets": 4,
+        "witten_su2_even": true,
+        "gravitational_Y": "2",
+        "cubic_Y3": "8/9",
+        "mixed_color_Y": "2",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "3",
+        "B_minus_L": "1",
+        "cubic_B_minus_L3": "1/9",
+        "sm_anomalies_broken": 4
+      }
+    },
+    {
+      "id": "F26",
+      "category": "whole_multiplet_deletion",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_whole_multiplet": "d_R^c"
+      },
+      "expected": {
+        "remaining_slots": 13,
+        "remaining_su2_doublets": 4,
+        "witten_su2_even": true,
+        "gravitational_Y": "-1",
+        "cubic_Y3": "-1/9",
+        "mixed_color_Y": "-1",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "3",
+        "B_minus_L": "1",
+        "cubic_B_minus_L3": "1/9",
+        "sm_anomalies_broken": 4
+      }
+    },
+    {
+      "id": "F27",
+      "category": "whole_multiplet_deletion",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_whole_multiplet": "L_L"
+      },
+      "expected": {
+        "remaining_slots": 14,
+        "remaining_su2_doublets": 3,
+        "witten_su2_even": false,
+        "gravitational_Y": "1",
+        "cubic_Y3": "1/4",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "1",
+        "cubic_SU3": "0",
+        "B_minus_L": "2",
+        "cubic_B_minus_L3": "2",
+        "sm_anomalies_broken": 3
+      }
+    },
+    {
+      "id": "F28",
+      "category": "whole_multiplet_deletion",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_whole_multiplet": "e_R^c"
+      },
+      "expected": {
+        "remaining_slots": 15,
+        "remaining_su2_doublets": 4,
+        "witten_su2_even": true,
+        "gravitational_Y": "-1",
+        "cubic_Y3": "-1",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "-1",
+        "cubic_B_minus_L3": "-1",
+        "sm_anomalies_broken": 2
+      }
+    },
+    {
+      "id": "F29",
+      "category": "whole_multiplet_deletion",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_whole_multiplet": "nu_R^c"
+      },
+      "expected": {
+        "remaining_slots": 15,
+        "remaining_su2_doublets": 4,
+        "witten_su2_even": true,
+        "gravitational_Y": "0",
+        "cubic_Y3": "0",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "-1",
+        "cubic_B_minus_L3": "-1",
+        "sm_anomalies_broken": 0
+      }
+    },
+    {
+      "id": "F30",
+      "category": "single_slot_residual",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_single_slot": "Q_L",
+        "state_index": 9
+      },
+      "expected": {
+        "deleted_state": 9,
+        "deleted_bits": "100|10",
+        "remaining_slots": 15,
+        "gravitational_Y": "-1/6",
+        "cubic_Y3": "-1/216",
+        "mixed_color_Y": "-1/6",
+        "mixed_weak_Y": "-1/6",
+        "cubic_SU3": "-1",
+        "B_minus_L": "-1/3",
+        "cubic_B_minus_L3": "-1/27",
+        "sm_anomalies_broken": 5
+      }
+    },
+    {
+      "id": "F31",
+      "category": "single_slot_residual",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_single_slot": "u_R^c",
+        "state_index": 3
+      },
+      "expected": {
+        "deleted_state": 3,
+        "deleted_bits": "110|00",
+        "remaining_slots": 15,
+        "gravitational_Y": "2/3",
+        "cubic_Y3": "8/27",
+        "mixed_color_Y": "2/3",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "1",
+        "B_minus_L": "1/3",
+        "cubic_B_minus_L3": "1/27",
+        "sm_anomalies_broken": 4
+      }
+    },
+    {
+      "id": "F32",
+      "category": "single_slot_residual",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_single_slot": "d_R^c",
+        "state_index": 27
+      },
+      "expected": {
+        "deleted_state": 27,
+        "deleted_bits": "110|11",
+        "remaining_slots": 15,
+        "gravitational_Y": "-1/3",
+        "cubic_Y3": "-1/27",
+        "mixed_color_Y": "-1/3",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "1",
+        "B_minus_L": "1/3",
+        "cubic_B_minus_L3": "1/27",
+        "sm_anomalies_broken": 4
+      }
+    },
+    {
+      "id": "F33",
+      "category": "single_slot_residual",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_single_slot": "L_L",
+        "state_index": 15
+      },
+      "expected": {
+        "deleted_state": 15,
+        "deleted_bits": "111|10",
+        "remaining_slots": 15,
+        "gravitational_Y": "1/2",
+        "cubic_Y3": "1/8",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "1/2",
+        "cubic_SU3": "0",
+        "B_minus_L": "1",
+        "cubic_B_minus_L3": "1",
+        "sm_anomalies_broken": 3
+      }
+    },
+    {
+      "id": "F34",
+      "category": "single_slot_residual",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_single_slot": "e_R^c",
+        "state_index": 24
+      },
+      "expected": {
+        "deleted_state": 24,
+        "deleted_bits": "000|11",
+        "remaining_slots": 15,
+        "gravitational_Y": "-1",
+        "cubic_Y3": "-1",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "-1",
+        "cubic_B_minus_L3": "-1",
+        "sm_anomalies_broken": 2
+      }
+    },
+    {
+      "id": "F35",
+      "category": "single_slot_residual",
+      "provenance": "[Calculated]",
+      "input": {
+        "delete_single_slot": "nu_R^c",
+        "state_index": 0
+      },
+      "expected": {
+        "deleted_state": 0,
+        "deleted_bits": "000|00",
+        "remaining_slots": 15,
+        "gravitational_Y": "0",
+        "cubic_Y3": "0",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "-1",
+        "cubic_B_minus_L3": "-1",
+        "sm_anomalies_broken": 0
+      }
+    },
+    {
+      "id": "F36",
+      "category": "parity_stress_test",
+      "provenance": "[Calculated]",
+      "input": {
+        "mutation": "swap_nu_R_00000_to_10000"
+      },
+      "expected": {
+        "remaining_slots": 16,
+        "gravitational_Y": "-1/3",
+        "cubic_Y3": "-1/27",
+        "mixed_color_Y": "-1/3",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "1",
+        "B_minus_L": "-2/3"
+      }
+    },
+    {
+      "id": "F37",
+      "category": "non_parity_subset",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "fixed_w2_eq_0"
+      },
+      "expected": {
+        "remaining_slots": 16,
+        "gravitational_Y": "-4",
+        "cubic_Y3": "-2",
+        "mixed_color_Y": "-3",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "0"
+      }
+    },
+    {
+      "id": "F38",
+      "category": "non_parity_subset",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "low_weight_le_2"
+      },
+      "expected": {
+        "remaining_slots": 16,
+        "gravitational_Y": "0",
+        "cubic_Y3": "5/18",
+        "mixed_color_Y": "-2",
+        "mixed_weak_Y": "2",
+        "cubic_SU3": "6",
+        "B_minus_L": "6"
+      }
+    },
+    {
+      "id": "F39",
+      "category": "non_parity_counterexample",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "E16_replace_00000_with_11111"
+      },
+      "expected": {
+        "remaining_slots": 16,
+        "gravitational_Y": "0",
+        "cubic_Y3": "0",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "-2"
+      }
+    },
+    {
+      "id": "F40",
+      "category": "non_parity_counterexample",
+      "provenance": "[Calculated]",
+      "input": {
+        "subset": "8_complementary_pairs"
+      },
+      "expected": {
+        "remaining_slots": 16,
+        "gravitational_Y": "0",
+        "cubic_Y3": "0",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "B_minus_L": "0"
+      }
+    },
+    {
+      "id": "F41",
+      "category": "weight_ratio_sweep",
+      "provenance": "[Calculated]",
+      "input": {
+        "lambda_c_over_lambda_w": "0",
+        "lambda_w": "1/2"
+      },
+      "expected": {
+        "gravitational_Y": "8",
+        "cubic_Y3": "5",
+        "mixed_color_Y": "6",
+        "mixed_weak_Y": "4",
+        "cubic_SU3": "0",
+        "all_five_zero": false
+      }
+    },
+    {
+      "id": "F42",
+      "category": "weight_ratio_sweep",
+      "provenance": "[Calculated]",
+      "input": {
+        "lambda_c_over_lambda_w": "1/3",
+        "lambda_w": "1/2"
+      },
+      "expected": {
+        "gravitational_Y": "4",
+        "cubic_Y3": "2",
+        "mixed_color_Y": "3",
+        "mixed_weak_Y": "2",
+        "cubic_SU3": "0",
+        "all_five_zero": false
+      }
+    },
+    {
+      "id": "F43",
+      "category": "weight_ratio_sweep",
+      "provenance": "[Calculated]",
+      "input": {
+        "lambda_c_over_lambda_w": "1/2",
+        "lambda_w": "1/2"
+      },
+      "expected": {
+        "gravitational_Y": "2",
+        "cubic_Y3": "17/16",
+        "mixed_color_Y": "3/2",
+        "mixed_weak_Y": "1",
+        "cubic_SU3": "0",
+        "all_five_zero": false
+      }
+    },
+    {
+      "id": "F44",
+      "category": "weight_ratio_sweep",
+      "provenance": "[Calculated]",
+      "input": {
+        "lambda_c_over_lambda_w": "2/3",
+        "lambda_w": "1/2"
+      },
+      "expected": {
+        "gravitational_Y": "0",
+        "cubic_Y3": "0",
+        "mixed_color_Y": "0",
+        "mixed_weak_Y": "0",
+        "cubic_SU3": "0",
+        "all_five_zero": true
+      }
+    },
+    {
+      "id": "F45",
+      "category": "weight_ratio_sweep",
+      "provenance": "[Calculated]",
+      "input": {
+        "lambda_c_over_lambda_w": "1",
+        "lambda_w": "1/2"
+      },
+      "expected": {
+        "gravitational_Y": "-4",
+        "cubic_Y3": "-4",
+        "mixed_color_Y": "-3",
+        "mixed_weak_Y": "-2",
+        "cubic_SU3": "0",
+        "all_five_zero": false
+      }
+    },
+    {
+      "id": "F46",
+      "category": "weight_ratio_sweep",
+      "provenance": "[Calculated]",
+      "input": {
+        "lambda_c_over_lambda_w": "4/3",
+        "lambda_w": "1/2"
+      },
+      "expected": {
+        "gravitational_Y": "-8",
+        "cubic_Y3": "-13",
+        "mixed_color_Y": "-6",
+        "mixed_weak_Y": "-4",
+        "cubic_SU3": "0",
+        "all_five_zero": false
+      }
+    },
+    {
+      "id": "F47",
+      "category": "mass_wall_bare_bilinears",
+      "provenance": "[Calculated]",
+      "input": {
+        "unordered_pairs_in_E16": 136
+      },
+      "expected": {
+        "gauge_singlet_bare_bilinears": [
+          "000|00*000|00"
+        ],
+        "yukawa_hypercharge_sums": {
+          "Q_L H u_R^c": "0",
+          "Q_L H_tilde d_R^c": "0",
+          "L_L H_tilde e_R^c": "0",
+          "L_L H nu_R^c": "0",
+          "nu_R^c nu_R^c": "0"
+        },
+        "asymptotic_freedom_1loop": {
+          "SU3_max_Ng": 8,
+          "SU2_1Higgs_max_Ng": 5
+        }
+      }
+    },
+    {
+      "id": "F48",
+      "category": "mass_wall_yukawa_Ng3",
+      "provenance": "[Calculated]",
+      "input": {
+        "N_g": 3,
+        "higgs_doublet": "(1, 2, +1/2)"
+      },
+      "expected": {
+        "N_g": 3,
+        "total_slots": 48,
+        "su2_doublet_count": 12,
+        "witten_su2_even": true,
+        "all_five_anomalies_zero": true,
+        "up_quark_masses_GeV": [
+          300.888607,
+          233.684406,
+          50.040522
+        ],
+        "charged_lepton_masses_GeV": [
+          6.57678,
+          3.415972,
+          1.884618
+        ],
+        "dirac_neutrino_masses_eV": [
+          0.584452,
+          0.356487,
+          0.107889
+        ],
+        "seesaw_light_masses_GeV_scaled_check": [
+          0.001,
+          0.002,
+          0.003
+        ],
+        "seesaw_active_non_unitarity": 1.732e-07,
+        "jarlskog_J": 0.05500033,
+        "majorana_MR_symmetric": true
+      }
+    },
+    {
+      "id": "F49",
+      "category": "gaussian_shear_spectrum",
+      "provenance": "[Calculated]",
+      "input": {
+        "frob_sq": 2
+      },
+      "expected": {
+        "price": "0",
+        "unit_det_count": 32,
+        "sl2_count": 8,
+        "sl2_Z_count": 4,
+        "x_max_sq_singular": "1.000000000000",
+        "sigma_max": "1.000000000000"
+      }
+    },
+    {
+      "id": "F50",
+      "category": "gaussian_shear_spectrum",
+      "provenance": "[Calculated]",
+      "input": {
+        "frob_sq": 3
+      },
+      "expected": {
+        "price": "1/2",
+        "unit_det_count": 256,
+        "sl2_count": 64,
+        "sl2_Z_count": 16,
+        "x_max_sq_singular": "2.618033988750",
+        "sigma_max": "1.618033988750"
+      }
+    },
+    {
+      "id": "F51",
+      "category": "gaussian_shear_spectrum",
+      "provenance": "[Calculated]",
+      "input": {
+        "frob_sq": 6
+      },
+      "expected": {
+        "price": "2",
+        "unit_det_count": 384,
+        "sl2_count": 96,
+        "sl2_Z_count": 16,
+        "x_max_sq_singular": "5.828427124746",
+        "sigma_max": "2.414213562373"
+      }
+    },
+    {
+      "id": "F52",
+      "category": "gaussian_shear_spectrum",
+      "provenance": "[Calculated]",
+      "input": {
+        "frob_sq": 7
+      },
+      "expected": {
+        "price": "5/2",
+        "unit_det_count": 768,
+        "sl2_count": 192,
+        "sl2_Z_count": 16,
+        "x_max_sq_singular": "6.854101966250",
+        "sigma_max": "2.618033988750"
+      }
+    },
+    {
+      "id": "F53",
+      "category": "gaussian_shear_spectrum",
+      "provenance": "[Calculated]",
+      "input": {
+        "frob_sq": 8
+      },
+      "expected": {
+        "price": "3",
+        "unit_det_count": 0,
+        "sl2_count": 0,
+        "sl2_Z_count": 0,
+        "x_max_sq_singular": "7.872983346207",
+        "sigma_max": "2.805883701476"
+      }
+    },
+    {
+      "id": "F54",
+      "category": "p3_gap_ring_dependence",
+      "provenance": "[Calculated]",
+      "input": {
+        "frob_sq": 8,
+        "rings": [
+          "Z",
+          "Z[i]",
+          "Z[omega]",
+          "Z[sqrt(-2)]"
+        ]
+      },
+      "expected": {
+        "Z_count": 0,
+        "Z_i_count": 0,
+        "Z_omega_eisenstein_count": 0,
+        "Z_sqrt_minus2_attained": true,
+        "Z_sqrt_minus2_witness": [
+          [
+            "1",
+            "2+sqrt(-2)"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "F55",
+      "category": "alternating_shear_ladder",
+      "provenance": "[Calculated]",
+      "input": {
+        "product": "S S^dag S ... (n=1..8)"
+      },
+      "expected": [
+        {
+          "n": 1,
+          "sigma_max": 1.6180339887,
+          "phi_n": 1.6180339887
+        },
+        {
+          "n": 2,
+          "sigma_max": 2.6180339887,
+          "phi_n": 2.6180339887
+        },
+        {
+          "n": 3,
+          "sigma_max": 4.2360679775,
+          "phi_n": 4.2360679775
+        },
+        {
+          "n": 4,
+          "sigma_max": 6.8541019662,
+          "phi_n": 6.8541019662
+        },
+        {
+          "n": 5,
+          "sigma_max": 11.0901699437,
+          "phi_n": 11.0901699437
+        },
+        {
+          "n": 6,
+          "sigma_max": 17.94427191,
+          "phi_n": 17.94427191
+        },
+        {
+          "n": 7,
+          "sigma_max": 29.0344418537,
+          "phi_n": 29.0344418537
+        },
+        {
+          "n": 8,
+          "sigma_max": 46.9787137637,
+          "phi_n": 46.9787137637
+        }
+      ]
+    },
+    {
+      "id": "F56",
+      "category": "lepton_ladder_falsification",
+      "provenance": "[Model input / derived bound]",
+      "input": {
+        "ratio": "m_tau / m_mu"
+      },
+      "expected": {
+        "measured": "16.8176918",
+        "uncertainty": "0.0008518",
+        "n_low": 5,
+        "phi_low": "11.090170",
+        "n_high": 6,
+        "phi_high": "17.944272",
+        "nearest_n": 6,
+        "signed_gap_vs_rung_pct": "-6.278",
+        "signed_gap_vs_measured_pct": "+6.699",
+        "sigma_deviation": "1322.6"
+      }
+    },
+    {
+      "id": "F57",
+      "category": "lepton_ladder_falsification",
+      "provenance": "[Model input / derived bound]",
+      "input": {
+        "ratio": "m_mu / m_e"
+      },
+      "expected": {
+        "measured": "206.7682830",
+        "uncertainty": "0.0000045",
+        "n_low": 11,
+        "phi_low": "199.005025",
+        "n_high": 12,
+        "phi_high": "321.996894",
+        "nearest_n": 11,
+        "signed_gap_vs_rung_pct": "+3.901",
+        "signed_gap_vs_measured_pct": "-3.755",
+        "sigma_deviation": "1724633.1"
+      }
+    },
+    {
+      "id": "F58",
+      "category": "lepton_ladder_falsification",
+      "provenance": "[Model input / derived bound]",
+      "input": {
+        "ratio": "m_tau / m_e"
+      },
+      "expected": {
+        "measured": "3477.3652666",
+        "uncertainty": "0.1761256",
+        "n_low": 16,
+        "phi_low": "2206.999547",
+        "n_high": 17,
+        "phi_high": "3571.000280",
+        "nearest_n": 17,
+        "signed_gap_vs_rung_pct": "-2.622",
+        "signed_gap_vs_measured_pct": "+2.693",
+        "sigma_deviation": "531.6"
+      }
+    },
+    {
+      "id": "F59",
+      "category": "lepton_ladder_falsification",
+      "provenance": "[Model input / derived bound]",
+      "input": {
+        "ratio": "m_tau / m_mu (PDG 2022)"
+      },
+      "expected": {
+        "measured": "16.8170293",
+        "uncertainty": "0.0011357",
+        "n_low": 5,
+        "phi_low": "11.090170",
+        "n_high": 6,
+        "phi_high": "17.944272",
+        "nearest_n": 6,
+        "signed_gap_vs_rung_pct": "-6.282",
+        "signed_gap_vs_measured_pct": "+6.703",
+        "sigma_deviation": "992.5"
+      }
+    },
+    {
+      "id": "F60",
+      "category": "running_obstruction",
+      "provenance": "[Model input / derived bound]",
+      "input": {
+        "bare_uv_ratio": "phi^6",
+        "delta_tested": "0.064"
+      },
+      "expected": {
+        "phi6": "17.944272",
+        "delta_needed_exact": "0.064840",
+        "delta_needed_pct": "6.484",
+        "delta_bound_tested": "0.064",
+        "exp_neg_0064_rational_lb": "5496119/5859375",
+        "phi6_times_exp_minus_0064_rat_lb": "16.831774",
+        "phi6_times_exp_minus_0064": "16.831817",
+        "intermediate_bound": "16.8315",
+        "pdg2024_plus_16sigma": "16.831321",
+        "excess_over_pdg2024_sigma": "16.6"
+      }
+    }
+  ]
+}

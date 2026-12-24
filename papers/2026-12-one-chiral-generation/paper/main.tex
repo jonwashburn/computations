@@ -1,0 +1,637 @@
+% !TEX program = lualatex
+\documentclass[11pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{
+  pdftitle={One Chiral Generation and the Mass Wall: Anomaly Cancellation and Mass Freedom in Five-Switch Exchange Slots},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Five-switch chiral generation, exact anomaly cancellation, Yukawa mass freedom, Gaussian-integer shear algebra},
+  pdfkeywords={Exchange Physics, Spin(10), chiral fermion generation, anomaly cancellation, mass wall, golden ratio, SL(2, Z[i])}
+}
+\RecognitionRunningHeads{One Chiral Generation and the Mass Wall}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\definecolor{deep}{HTML}{00647C}
+\definecolor{berry}{HTML}{94184D}
+\definecolor{slate}{HTML}{2F3E46}
+\definecolor{amber}{HTML}{A8620C}
+\definecolor{deepbg}{HTML}{E7F2F5}
+\definecolor{berrybg}{HTML}{F8E5ED}
+\definecolor{muted}{HTML}{6E7B82}
+\raggedbottom
+
+\begin{document}
+\RecognitionPaperTitle{One Chiral Generation and the Mass Wall:\\Anomaly Cancellation and Mass Freedom\\in Five-Switch Exchange Slots}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\begin{center}\small ORCID: \href{https://orcid.org/0009-0001-8868-7497}{0009-0001-8868-7497} \;\;$\cdot$\;\; Preprint \;\;$\cdot$\;\; Version 1.0 \;\;$\cdot$\;\; 23 December 2026 \;\;$\cdot$\;\; Not peer reviewed\end{center}
+
+\begin{abstract}
+What can discrete binary charge switches determine about elementary matter, and where does discrete kinematics hit a wall? Adopting five binary switches (three color switches and two weak switches), an even-parity selection rule, and gauge-representation assignments as explicit modeling premises alongside the reversible two-account framework of Exchange Physics, while treating the five switches purely as a discrete charge-bookkeeping layer without constructing a map from the $2\times 2$ exchange algebra, we examine the exact deductive reach of the resulting $16$-slot chiral space. With a zero-offset count-linear hypercharge $Y = \lambda_w n_w - \lambda_c n_c$ normalized by $\lambda_w = 1/2$, imposing either $\lambda_c = 1/3$ or perturbative anomaly cancellation uniquely fixes $\lambda_c/\lambda_w = 2/3$ and reproduces one complete Standard Model generation including a sterile right-handed neutrino ($6\,Q_L + 3\,u_R^c + 3\,d_R^c + 2\,L_L + 1\,e_R^c + 1\,\nu_R^c = 16$), realizing the classical $16$-dimensional half-spin representation of $\Spin(10)$ with exact rational cancellation of all five perturbative gauge and mixed gravitational anomaly conditions. Explicit deletion, swap, and non-parity perturbations test the structural fragility of cancellation while exhibiting non-parity counterexamples whose five anomaly sums still vanish. We then state the Mass Wall in its physical gauge-invariant form: coupled to a single scalar Higgs doublet $H \sim (\mathbf{1},\mathbf{2},+1/2)$ under $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$, gauge invariance forbids bare masses for all $15$ non-sterile Weyl slots and unbroken color locks intra-triplet quark masses together, yet all five perturbative anomaly conditions and Witten's global $\SU(2)_L$ parity remain identically satisfied for every integer generation count $N_g \ge 1$, arbitrary $N_g \times N_g$ complex Yukawa matrices $(Y_u, Y_d, Y_e, Y_\nu)$, and arbitrary symmetric Majorana matrix $M_R$. Finally, we separate where the golden ratio $\varphi$ genuinely enters discrete two-account exchange algebra (as the smallest $\sigma_{\max} > 1$ of a non-unitary unimodular matrix at price $\pr = 1/2$ over $\Z$, $\Z[i]$, and any imaginary quadratic integer ring, alongside a ring-dependent empty arithmetic gap at $\pr = 3$ holding over $\Z$, $\Z[i]$, and $\Z[\omega]$ and failing over $\Z[\sqrt{-2}]$) from bare integer $\varphi^n$ charged-lepton pole-mass ladders: tested with zero theoretical error against Particle Data Group 2024 masses, the two independent ratios miss their nearest integer rungs by $-6.28\%$ ($1323\,\sigma$ for $m_\tau/m_\mu$ below $\varphi^6$) and $+3.90\%$ ($1.72\times 10^6\,\sigma$ for $m_\mu/m_e$ above $\varphi^{11}$), and leading one-loop QED running to a common scale still leaves discrepancies of about $-5.4\%$ and $+5.8\%$.
+\end{abstract}
+
+\section{What five binary switches can and cannot decide}
+In Exchange Physics \cite{ep1}, an elementary encounter acts on a pair of complex accounts by an invertible $2\times 2$ linear map $M$, priced by its unitarily invariant average squared gain $\pr(M) = \tfrac{1}{2}\tr(M\adj M) - 1$. Requiring equal forward and inverse price selects $|\det M| = 1$, whose action on Hermitian pair comparisons produces the proper orthochronous Lorentz group, while retained local encounter lists generate a causal partial order without a background spacetime lattice. Those two-account rules leave the internal quantum numbers, multiplicity, and masses of elementary matter completely open.
+
+This paper examines the next layer by separating what discrete five-switch charge kinematics determines from what it provably leaves undetermined. We do not claim to derive the five switches, their $3+2$ color-weak partition, even parity, or $\Z[i]$ integrality from the two-account rules of \cite{ep1}. Instead, we list those inputs explicitly as modeling premises (Table~\ref{tab:premises}) and map their exact mathematical consequences and limits.
+
+The $16$-state charge lattice studied here is classical in grand unified theory: it is the $16$-dimensional chiral half-spin representation of $\Spin(10)$ introduced by Georgi \cite{georgi1975} and Fritzsch and Minkowski \cite{fritzsch1975}, using the five-bit spinor weight basis described by Wilczek and Zee \cite{wilczek1982} and in exterior-algebra form by Baez and Huerta \cite{baez2010}, with Pati-Salam decomposition \cite{pati1974}. Generation-wise anomaly cancellation in the Standard Model dates to Bouchiat, Iliopoulos, and Meyer \cite{bouchiat1972} and Gross and Jackiw \cite{gross1972}, while the extent to which anomaly cancellation fixes hypercharge with or without a sterile neutrino was analyzed by Geng and Marshak \cite{geng1989}, Babu and Mohapatra \cite{babu1989}, and Minahan, Ramond, and Warner \cite{minahan1990}.
+
+Within that established algebraic setting, this paper presents four sharp, self-contained calculations:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em]
+\item an explicit rational and integer-scaled ($6Y = 3n_w - 2n_c$) verification of all five perturbative gauge and mixed gravitational anomaly conditions on the $16$ even-parity five-switch slots;
+\item exact structural stress tests distinguishing gauge-representation-preserving whole-multiplet deletions from hypercube arithmetic residuals, proving uniqueness of $\lambda_c/\lambda_w = 2/3$ inside the zero-offset count-linear ansatz while exhibiting the three anomaly-cancelling planes in free-multiplet hypercharge space and two non-parity $16$-state counterexamples whose five anomaly sums still vanish;
+\item a gauge-invariant formulation and constructive proof of the Mass Wall under $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$ with a Higgs doublet $H \sim (\mathbf{1},\mathbf{2},+1/2)$, four $N_g\times N_g$ complex Yukawa matrices $(Y_u, Y_d, Y_e, Y_\nu)$, and a symmetric Majorana matrix $M_R$, covering both Dirac and Type-I seesaw neutrinos; and
+\item an exact discrete unimodular shear analysis (including the elementary minimal shear singular value $\sigma_{\max} = \varphi$ at price $\pr = 1/2$, the exact $\SL(2,\Z[i])$ shell counts, and the ring-dependent empty gap at $\pr = 3$ holding over $\Z$, $\Z[i]$, and $\Z[\omega]$ while failing over $\Z[\sqrt{-2}]$), paired with an explicit refutation of bare integer $\varphi^n$ charged-lepton mass ladders against Particle Data Group (PDG) 2024 measurements \cite{pdg2024}.
+\end{enumerate}
+
+The $16$-slot $\Spin(10)$ charge lattice, five-condition anomaly cancellation, free-charge planes, Yukawa freedom, and minimal integer shear singular value $\varphi$ are classical; this paper's original contribution is assembling them into a single premise-tracked boundary analysis separating discrete kinematics from the Mass Wall, recording the ring-dependent $\pr = 3$ arithmetic obstruction in Proposition~\ref{prop:gap3}, and executing the explicit empirical refutation of bare $\varphi^n$ charged-lepton pole-mass ladders alongside a reproducible verification package.
+
+Every table and quantitative calculation carries an explicit provenance tag: \texttt{[Calculated]} for exact mathematical evaluation from stated definitions, \texttt{[Model input / derived bound]} for published experimental inputs and bounds derived from them, \texttt{[Estimated]} for leading-order perturbative estimates, and \texttt{[Assumed]} for explicit physical or algebraic premises not derived here.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}clp{10.2cm}@{}}
+\toprule
+ID & Tag & Explicit modeling premise (not derived from two-account exchange rules) \\
+\midrule
+A1 & \texttt{[Assumed]} & Five binary internal switches $b = (c_1, c_2, c_3 \mid w_1, w_2) \in \{0,1\}^5$ ($32$ states). \\
+A2 & \texttt{[Assumed]} & Partition into $3$ color + $2$ weak switches with $\SU(3)_c \times \SU(2)_L$ representations $n_c \in \{0,1,2,3\} \mapsto (\mathbf{1},\mathbf{3},\bar{\mathbf{3}},\mathbf{1})$ and $n_w \in \{0,1,2\} \mapsto (\mathbf{1},\mathbf{2},\mathbf{1})$, with $\SU(3)_c$ unbroken after electroweak symmetry breaking in Section~4. \\
+A3 & \texttt{[Assumed]} & Even-parity selection rule $n_c + n_w \equiv 0 \pmod{2}$, retaining the $16$-state chiral half $E_{16}$. \\
+A4 & \texttt{[Assumed]} & Zero-offset count-linear hypercharge ansatz $Y = \lambda_w n_w - \lambda_c n_c$ (enforcing sterile empty state $Y(\text{\texttt{000|00}}) = 0$), with overall charge unit normalized by $Y(e_R^c) = +1$ ($\lambda_w = 1/2$). \\
+A5 & \texttt{[Assumed]} & Fixing $\lambda_c = 1/3$ (used directly in Theorems~\ref{thm:slots} and \ref{thm:anomalies}; equivalently, imposing perturbative anomaly cancellation on A1--A4, which uniquely forces $\lambda_c/\lambda_w = 2/3$ by Theorem~\ref{thm:stress}(a)). \\
+A6 & \texttt{[Assumed]} & Standard Model gauge symmetry $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$ coupled to one scalar Higgs doublet $H \sim (\mathbf{1},\mathbf{2},+1/2)$ in Section~4. \\
+A7 & \texttt{[Assumed]} & Restriction of two-account exchange entries to Gaussian integers $\Z[i]$ in Section~5.1 (independent of A1--A6). \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Assumed]} Explicit inventory of physical and algebraic premises used in this paper. Each theorem in Sections~2--5 is an exact mathematical consequence of the subset of listed premises stated in its hypotheses (together with experimental inputs where tagged).}
+\label{tab:premises}
+\end{table}
+
+\section{Five binary exchange switches and sixteen chiral slots}
+We refer to these five-bit states as \emph{exchange slots} solely as a discrete charge-bookkeeping layer alongside \cite{ep1}; no map from the $2\times 2$ exchange algebra of Section~5 to these five switches is constructed here. Under premises A1--A3 (Table~\ref{tab:premises}), let $B_5 = \{0,1\}^5$ be the set of $2^5 = 32$ five-bit configurations $b = (c_1, c_2, c_3 \mid w_1, w_2)$, indexed by $k(b) = c_1 + 2c_2 + 4c_3 + 8w_1 + 16w_2 \in \{0, 1, \dots, 31\}$. Associate to each $b \in B_5$ its color count, weak count, and total switch count:
+\begin{equation}\label{eq:counts}
+  n_c(b) = c_1 + c_2 + c_3 \in \{0,1,2,3\}, \quad
+  n_w(b) = w_1 + w_2 \in \{0,1,2\}, \quad
+  |b| = n_c(b) + n_w(b) \in \{0,\dots,5\}.
+\end{equation}
+Define the centered signed weights $s_i(b) = b_i - \tfrac{1}{2} \in \{-\tfrac{1}{2}, +\tfrac{1}{2}\}$ ($i=1,\dots,5$). The \emph{even-parity chiral slot space} is
+\begin{equation}\label{eq:even}
+  E_{16} = \bigl\{\, b \in B_5 : n_c(b) + n_w(b) \equiv 0 \pmod{2} \,\bigr\},
+\end{equation}
+and its complement is the odd-parity set $O_{16} = B_5 \setminus E_{16}$.
+
+Under premises A4 and A5 ($\lambda_c = \tfrac{1}{3}$, $\lambda_w = \tfrac{1}{2}$), the rational weak hypercharge $Y(b)$ and integer-scaled hypercharge $6Y(b)$ are
+\begin{equation}\label{eq:hypercharge}
+  Y(b) = -\frac{1}{3}\bigl(s_1(b) + s_2(b) + s_3(b)\bigr) + \frac{1}{2}\bigl(s_4(b) + s_5(b)\bigr)
+       = \frac{1}{2}\,n_w(b) - \frac{1}{3}\,n_c(b),
+\end{equation}
+so that $6Y(b) = 3n_w(b) - 2n_c(b) \in \Z$. The centered and count-linear expressions in \eqref{eq:hypercharge} coincide identically because $s_1+s_2+s_3 = n_c - \tfrac{3}{2}$ and $s_4+s_5 = n_w - 1$, making the constant offsets $-\tfrac{1}{3}(-\tfrac{3}{2}) = +\tfrac{1}{2}$ and $+\tfrac{1}{2}(-1) = -\tfrac{1}{2}$ cancel. Under premise A2, a slot is \emph{colored} when $n_c(b) \in \{1, 2\}$ ($\mathbf{3}$ for $n_c=1$, $\bar{\mathbf{3}}$ for $n_c=2$; color singlets for $n_c \in \{0,3\}$) and a \emph{weak doublet} when $n_w(b) = 1$, with third weak isospin $T_3(b) = \tfrac{1}{2}(w_1 - w_2)$.
+
+\begin{theorem}[Even-parity chiral count and multiplet decomposition]\label{thm:slots}
+Under premises A1--A5, the even-parity set $E_{16}$ contains exactly $16$ states and decomposes into the five left-handed Weyl fermion multiplets of one Standard Model generation plus a sterile right-handed neutrino (\textup{\texttt{[Calculated]}}):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Multiplet & $(n_c, n_w)$ & $\SU(3)_c \times \SU(2)_L$ & Count & $6Y$ & $Y$ & $Q = T_3 + Y$ & $B-L$ \\
+\midrule
+$Q_L$ & $(1,1)$ & $(\mathbf{3},\mathbf{2})$ & $6$ & $+1$ & $+1/6$ & $+2/3,\,-1/3$ & $+1/3$ \\
+$u_R^c$ & $(2,0)$ & $(\bar{\mathbf{3}},\mathbf{1})$ & $3$ & $-4$ & $-2/3$ & $-2/3$ & $-1/3$ \\
+$d_R^c$ & $(2,2)$ & $(\bar{\mathbf{3}},\mathbf{1})$ & $3$ & $+2$ & $+1/3$ & $+1/3$ & $-1/3$ \\
+$L_L$ & $(3,1)$ & $(\mathbf{1},\mathbf{2})$ & $2$ & $-3$ & $-1/2$ & $0,\,-1$ & $-1$ \\
+$e_R^c$ & $(0,2)$ & $(\mathbf{1},\mathbf{1})$ & $1$ & $+6$ & $+1$ & $+1$ & $+1$ \\
+$\nu_R^c$ & $(0,0)$ & $(\mathbf{1},\mathbf{1})$ & $1$ & $0$ & $0$ & $0$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+For any choice of the first four bits $(c_1,c_2,c_3,w_1) \in \{0,1\}^4$, the parity equation $c_1+c_2+c_3+w_1+w_2 \equiv 0 \pmod{2}$ determines $w_2 \in \{0,1\}$ uniquely, so $|E_{16}| = 2^4 = 16$. Grouping by $(n_c, n_w)$ with $n_c + n_w$ even yields exactly the six pairs $(1,1)$, $(2,0)$, $(2,2)$, $(3,1)$, $(0,2)$, and $(0,0)$. Counting bit strings by $\binom{3}{n_c}\binom{2}{n_w}$ gives $6+3+3+2+1+1 = 16$. Evaluating $6Y = 3n_w - 2n_c$ yields the six distinct integers $+1, -4, +2, -3, +6, 0$, and adding $T_3 = \tfrac{1}{2}(w_1 - w_2)$ gives the listed electric charges $Q = T_3 + Y$.
+\end{proof}
+
+\textbf{Equivalence to $\Spin(10)$ and the sign convention.}
+Mapping each $b \in E_{16}$ to $e_1^{c_1}\wedge e_2^{c_2}\wedge e_3^{c_3}\wedge e_4^{w_1}\wedge e_5^{w_2}$ identifies $E_{16}$ with the canonical weight basis of $\Lambda^{\mathrm{even}}(\C^5)$, the $16$-dimensional half-spin representation $\mathbf{16}_L$ of $\Spin(10)$ \cite{georgi1975,fritzsch1975,wilczek1982,baez2010}. Under the Pati-Salam subalgebra $\mathfrak{su}(4)_{\mathrm{PS}} \oplus \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R \subset \mathfrak{so}(10)$ (corresponding to $(\SU(4)_{\mathrm{PS}} \times \SU(2)_L \times \SU(2)_R)/\Z_2 \subset \Spin(10)$ \cite{pati1974}), the diagonal generators are
+\begin{equation}\label{eq:bl_t3r}
+  B - L = 1 - \frac{2}{3}n_c = -\frac{2}{3}(s_1 + s_2 + s_3), \qquad
+  T_{3R} = \frac{1}{2}(n_w - 1) = \frac{1}{2}(s_4 + s_5),
+\end{equation}
+and \eqref{eq:hypercharge} reads $Y = T_{3R} + \tfrac{1}{2}(B - L)$. Bitwise complement $b \mapsto \mathbf{1} - b$ maps $E_{16}$ bijectively onto $O_{16}$, sends $(n_c, n_w) \mapsto (3-n_c, 2-n_w)$, negates every $s_i$, and reverses the sign of $Y$ ($Y(\mathbf{1}-b) = -Y(b) = \tfrac{1}{3}n_c - \tfrac{1}{2}n_w$ on $O_{16}$). Thus, interpreted as right-handed fields, $O_{16}$ carries the CPT-conjugate representation $\overline{\mathbf{16}}_R$ of the same generation; interpreted as left-handed fields (the reading used in the non-parity constructions of Theorem~\ref{thm:stress}(c)), $O_{16}$ forms a mirror generation $\overline{\mathbf{16}}_L$, while $B_5 = E_{16} \cup O_{16}$ is the vector-like Dirac spinor $\mathbf{16} \oplus \overline{\mathbf{16}}$. Table~\ref{tab:16slots} lists all $16$ even-parity slots explicitly, and Figure~\ref{fig:lattice} displays them on the $(n_c, n_w)$ lattice.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}rccclrrrrrr@{}}
+\toprule
+$k$ & $c_1c_2c_3|w_1w_2$ & $(n_c,n_w)$ & Color / Weak & Multiplet & $T_3$ & $6Y$ & $Y$ & $Q$ & $B{-}L$ & $(6Y)^3$ \\
+\midrule
+$0$ & \texttt{000|00} & $(0,0)$ & $\mathbf{1},\,\mathbf{1}$ & $\nu_R^c$ & $0$ & $0$ & $0$ & $0$ & $+1$ & $0$ \\
+$3$ & \texttt{110|00} & $(2,0)$ & $\bar{\mathbf{3}},\,\mathbf{1}$ & $u_R^c$ & $0$ & $-4$ & $-2/3$ & $-2/3$ & $-1/3$ & $-64$ \\
+$5$ & \texttt{101|00} & $(2,0)$ & $\bar{\mathbf{3}},\,\mathbf{1}$ & $u_R^c$ & $0$ & $-4$ & $-2/3$ & $-2/3$ & $-1/3$ & $-64$ \\
+$6$ & \texttt{011|00} & $(2,0)$ & $\bar{\mathbf{3}},\,\mathbf{1}$ & $u_R^c$ & $0$ & $-4$ & $-2/3$ & $-2/3$ & $-1/3$ & $-64$ \\
+$9$ & \texttt{100|10} & $(1,1)$ & $\mathbf{3},\,\mathbf{2}$ & $Q_L\,(u_L)$ & $+1/2$ & $+1$ & $+1/6$ & $+2/3$ & $+1/3$ & $+1$ \\
+$10$ & \texttt{010|10} & $(1,1)$ & $\mathbf{3},\,\mathbf{2}$ & $Q_L\,(u_L)$ & $+1/2$ & $+1$ & $+1/6$ & $+2/3$ & $+1/3$ & $+1$ \\
+$12$ & \texttt{001|10} & $(1,1)$ & $\mathbf{3},\,\mathbf{2}$ & $Q_L\,(u_L)$ & $+1/2$ & $+1$ & $+1/6$ & $+2/3$ & $+1/3$ & $+1$ \\
+$15$ & \texttt{111|10} & $(3,1)$ & $\mathbf{1},\,\mathbf{2}$ & $L_L\,(\nu_L)$ & $+1/2$ & $-3$ & $-1/2$ & $0$ & $-1$ & $-27$ \\
+$17$ & \texttt{100|01} & $(1,1)$ & $\mathbf{3},\,\mathbf{2}$ & $Q_L\,(d_L)$ & $-1/2$ & $+1$ & $+1/6$ & $-1/3$ & $+1/3$ & $+1$ \\
+$18$ & \texttt{010|01} & $(1,1)$ & $\mathbf{3},\,\mathbf{2}$ & $Q_L\,(d_L)$ & $-1/2$ & $+1$ & $+1/6$ & $-1/3$ & $+1/3$ & $+1$ \\
+$20$ & \texttt{001|01} & $(1,1)$ & $\mathbf{3},\,\mathbf{2}$ & $Q_L\,(d_L)$ & $-1/2$ & $+1$ & $+1/6$ & $-1/3$ & $+1/3$ & $+1$ \\
+$23$ & \texttt{111|01} & $(3,1)$ & $\mathbf{1},\,\mathbf{2}$ & $L_L\,(e_L)$ & $-1/2$ & $-3$ & $-1/2$ & $-1$ & $-1$ & $-27$ \\
+$24$ & \texttt{000|11} & $(0,2)$ & $\mathbf{1},\,\mathbf{1}$ & $e_R^c$ & $0$ & $+6$ & $+1$ & $+1$ & $+1$ & $+216$ \\
+$27$ & \texttt{110|11} & $(2,2)$ & $\bar{\mathbf{3}},\,\mathbf{1}$ & $d_R^c$ & $0$ & $+2$ & $+1/3$ & $+1/3$ & $-1/3$ & $+8$ \\
+$29$ & \texttt{101|11} & $(2,2)$ & $\bar{\mathbf{3}},\,\mathbf{1}$ & $d_R^c$ & $0$ & $+2$ & $+1/3$ & $+1/3$ & $-1/3$ & $+8$ \\
+$30$ & \texttt{011|11} & $(2,2)$ & $\bar{\mathbf{3}},\,\mathbf{1}$ & $d_R^c$ & $0$ & $+2$ & $+1/3$ & $+1/3$ & $-1/3$ & $+8$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Sum over all 16 slots}} & $16$ states & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Calculated]} Complete enumeration of the $16$ even-parity slots $E_{16} \subset \{0,1\}^5$ in left-handed Weyl convention under premises A1--A5, ordered by $k = c_1 + 2c_2 + 4c_3 + 8w_1 + 16w_2$. Every column total vanishes identically.}
+\label{tab:16slots}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.82cm,y=1.86cm,font=\small,scale=0.90,transform shape]
+  \fill[deepbg!55,rounded corners=6pt] (0.50,-0.46) rectangle (2.50,2.46);
+  \fill[berrybg!55,rounded corners=6pt] (-0.50,0.56) rectangle (3.50,1.44);
+  \node[font=\scriptsize\bfseries,text=deep] at (1.50,2.60) {Colored sector: $n_c \in \{1,2\}$ (12 slots, $\sum 6Y = 0$, $\sum\mathcal{A}_3 = 0$)};
+  \node[font=\scriptsize\bfseries,text=berry,anchor=west] at (3.56,1.00) {\shortstack[l]{Weak doublets\\$n_w = 1$ (8 slots)\\$\sum 6Y = 0$}};
+
+  \draw[->,thick,slate] (-0.62,-0.56) -- (3.60,-0.56) node[right,font=\small\bfseries] {$n_c$};
+  \draw[->,thick,slate] (-0.62,-0.56) -- (-0.62,2.46) node[above,font=\small\bfseries] {$n_w$};
+
+  \foreach \nc/\lbl in {0/{0 ($\mathbf{1}$)},1/{1 ($\mathbf{3}$)},2/{2 ($\bar{\mathbf{3}}$)},3/{3 ($\mathbf{1}$)}}{
+    \draw[slate] (\nc,-0.60) -- (\nc,-0.52);
+    \node[below,font=\scriptsize,slate] at (\nc,-0.60) {\lbl};
+  }
+  \foreach \nw/\lbl in {0/{0 ($\mathbf{1}$)},1/{1 ($\mathbf{2}$)},2/{2 ($\mathbf{1}$)}}{
+    \draw[slate] (-0.66,\nw) -- (-0.58,\nw);
+    \node[left,font=\scriptsize,slate] at (-0.66,\nw) {\lbl};
+  }
+
+  \foreach \nc/\nw/\cnt/\yy in {0/1/2/{+3},1/0/3/{-2},1/2/3/{+4},2/1/6/{-1},3/0/1/{-6},3/2/1/{0}}{
+    \node[draw=muted!65,dashed,fill=white,rounded corners=4pt,minimum width=2.22cm,minimum height=1.18cm,align=center,text=muted,font=\scriptsize] at (\nc,\nw) {Odd $\overline{\mathbf{16}}$\\(\cnt\ \ifnum\cnt=1 slot\else slots\fi, $6Y=\yy$)};
+  }
+
+  \node[draw=deep,line width=1.1pt,fill=white,rounded corners=5pt,minimum width=2.36cm,minimum height=1.24cm,align=center] at (0,0) {\textbf{$\nu_R^c$} (1 slot)\\{\scriptsize $6Y = 0,\; Y = 0$}};
+  \node[draw=deep,line width=1.1pt,fill=white,rounded corners=5pt,minimum width=2.36cm,minimum height=1.24cm,align=center] at (0,2) {\textbf{$e_R^c$} (1 slot)\\{\scriptsize $6Y = +6,\; Y = +1$}};
+  \node[draw=berry,line width=1.2pt,fill=white,rounded corners=5pt,minimum width=2.36cm,minimum height=1.24cm,align=center] at (1,1) {\textbf{$Q_L$} (6 slots)\\{\scriptsize $6Y = +1,\; Y = +1/6$}};
+  \node[draw=deep,line width=1.1pt,fill=white,rounded corners=5pt,minimum width=2.36cm,minimum height=1.24cm,align=center] at (2,0) {\textbf{$u_R^c$} (3 slots)\\{\scriptsize $6Y = -4,\; Y = -2/3$}};
+  \node[draw=deep,line width=1.1pt,fill=white,rounded corners=5pt,minimum width=2.36cm,minimum height=1.24cm,align=center] at (2,2) {\textbf{$d_R^c$} (3 slots)\\{\scriptsize $6Y = +2,\; Y = +1/3$}};
+  \node[draw=berry,line width=1.2pt,fill=white,rounded corners=5pt,minimum width=2.36cm,minimum height=1.24cm,align=center] at (3,1) {\textbf{$L_L$} (2 slots)\\{\scriptsize $6Y = -3,\; Y = -1/2$}};
+\end{tikzpicture}
+\caption{\texttt{[Calculated]} The $32$ five-switch configurations on the $(n_c, n_w)$ lattice. Solid cards show the $16$ even-parity slots $E_{16}$ forming one left-handed generation; dashed cards show the $16$ odd-parity states $O_{16}$ ($\overline{\mathbf{16}}$: CPT-conjugate right-handed states of the same generation, or a left-handed mirror generation).}
+\label{fig:lattice}
+\end{figure}
+
+\section{Exact cancellation of all five perturbative anomalies and structural stress tests}
+In four spacetime dimensions, a chiral gauge theory with gauge group $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$ coupled to gravity is free of perturbative gauge and mixed gravitational triangle anomalies precisely when five anomaly traces over the left-handed Weyl spectrum vanish \cite{adler1969,bell1969,bouchiat1972,gross1972,alvarez1984} (the pure $\SU(2)_L^3$ anomaly vanishes identically in $\SU(2)$ because every representation of $\SU(2)$ has vanishing symmetric cubic Casimir):
+\begin{enumerate}[leftmargin=2em,itemsep=.2em]
+\item mixed gravitational-$\U(1)_Y$: $\sum Y = 0$;
+\item cubic $\U(1)_Y^3$: $\sum Y^3 = 0$;
+\item mixed $\SU(3)_c^2 \times \U(1)_Y$: $\sum_{\mathrm{col}} Y = 0$ (summed over all $\mathbf{3}$ and $\bar{\mathbf{3}}$ slots, with each color-triplet multiplet carrying Dynkin index $T(\mathbf{3}) = T(\bar{\mathbf{3}}) = \tfrac{1}{2}$);
+\item mixed $\SU(2)_L^2 \times \U(1)_Y$: $\sum_{\mathrm{dbl}} Y = 0$ (summed over all $\SU(2)_L$ doublet slots, with each doublet multiplet carrying $T(\mathbf{2}) = \tfrac{1}{2}$); and
+\item pure cubic color $\SU(3)_c^3$: $\sum \mathcal{A}_3 = 0$, where $\mathcal{A}_3(s) = +1$ for fundamental $\mathbf{3}$ ($n_c=1$), $-1$ for antifundamental $\bar{\mathbf{3}}$ ($n_c=2$), and $0$ for color singlets ($n_c \in \{0,3\}$).
+\end{enumerate}
+Summing over individual Weyl slots rather than grouping by multiplet multiplies standard multiplet anomaly normalizations by the color and weak dimensions ($3$ and $2$); all vanishing conditions are unaffected, while nonzero deletion residuals in Table~\ref{tab:stress} carry that factor (for instance, the slot sum $\mathrm{SU}(3)_c^3 = +3$ for deleting $u_R^c$ corresponds to standard multiplet coefficient $+1$).
+
+\begin{theorem}[Exact rational cancellation of all five perturbative anomaly conditions]\label{thm:anomalies}
+Under premises A1--A5, all five perturbative anomaly sums vanish identically on $E_{16}$ (\textup{\texttt{[Calculated]}}):
+\begin{equation}\label{eq:five_anomalies}
+  \sum_{E_{16}} Y = 0, \quad
+  \sum_{E_{16}} Y^3 = 0, \quad
+  \sum_{\mathrm{col}} Y = 0, \quad
+  \sum_{\mathrm{dbl}} Y = 0, \quad
+  \sum_{E_{16}} \mathcal{A}_3 = 0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Scaling $Y = (6Y)/6$ reduces the first four identities to exact integer sums from Theorem~\ref{thm:slots}:
+\begin{align*}
+  \sum_{E_{16}} 6Y &= 6(+1) + 3(-4) + 3(+2) + 2(-3) + 1(+6) + 1(0) = 6 - 12 + 6 - 6 + 6 + 0 = 0, \\
+  \sum_{E_{16}} (6Y)^3 &= 6(1)^3 + 3(-4)^3 + 3(2)^3 + 2(-3)^3 + 1(6)^3 + 1(0)^3 \\
+    &= 6 - 192 + 24 - 54 + 216 + 0 = 0, \\
+  \sum_{\mathrm{col}} 6Y &= 6(+1) + 3(-4) + 3(+2) = 6 - 12 + 6 = 0, \qquad
+  \sum_{\mathrm{dbl}} 6Y = 6(+1) + 2(-3) = 6 - 6 = 0.
+\end{align*}
+For the fifth condition, $E_{16}$ contains $6$ fundamental $\mathbf{3}$ slots ($Q_L$, $n_c=1$) and $6$ antifundamental $\bar{\mathbf{3}}$ slots ($u_R^c$ and $d_R^c$, $n_c=2$), so $\sum_{E_{16}} \mathcal{A}_3 = 6(+1) + 6(-1) = 0$.
+\end{proof}
+
+We now test explicit perturbations to distinguish \emph{gauge-representation-preserving} perturbations (deleting whole $\SU(3)_c \times \SU(2)_L$ multiplets or varying charge weights across complete multiplets, which preserve gauge-covariant field content) from \emph{hypercube-level} perturbations (deleting one color component, flipping a single bit, or fixing $w_2=0$, which break $\SU(3)_c \times \SU(2)_L$ representation closure and therefore measure arithmetic residuals on the five-switch hypercube).
+
+\begin{theorem}[Structural stress tests and obstructions]\label{thm:stress}
+Let $E_{16} \subset \{0,1\}^5$ be the even-parity slot space (\textup{\texttt{[Calculated]}}). Part~\textnormal{(a)} holds under premises A1--A3; parts~\textnormal{(b)} and \textnormal{(c)} hold under premises A1--A5.
+\begin{enumerate}[leftmargin=2em,itemsep=.32em,label=\textnormal{(\alph*)}]
+\item \textbf{Uniqueness of $\lambda_c/\lambda_w = 2/3$ in the zero-offset count-linear ansatz.} For any zero-offset count-linear hypercharge $Y_{\lambda_c,\lambda_w}(b) = \lambda_w\,n_w(b) - \lambda_c\,n_c(b)$ with $(\lambda_c,\lambda_w) \in \R^2 \setminus \{(0,0)\}$ (enforcing $Y(\textup{\texttt{000|00}}) = 0$), the four hypercharge anomaly sums on $E_{16}$ are
+\begin{equation}\label{eq:lw_polys}
+\begin{aligned}
+  \sum_{E_{16}} Y_{\lambda_c,\lambda_w} &= 8(2\lambda_w - 3\lambda_c), &
+  \sum_{\mathrm{col}} Y_{\lambda_c,\lambda_w} &= 6(2\lambda_w - 3\lambda_c), \\
+  \sum_{\mathrm{dbl}} Y_{\lambda_c,\lambda_w} &= 4(2\lambda_w - 3\lambda_c), &
+  \sum_{E_{16}} Y_{\lambda_c,\lambda_w}^3 &= (2\lambda_w - 3\lambda_c)\bigl(36\lambda_c^2 - 24\lambda_c\lambda_w + 20\lambda_w^2\bigr).
+\end{aligned}
+\end{equation}
+Each of the four sums vanishes individually (and all vanish simultaneously) if and only if $\lambda_c/\lambda_w = 2/3$.
+\item \textbf{Whole-multiplet deletions (gauge-theory obstructions) and single-slot hypercube residuals.} Deleting any whole charged multiplet from $E_{16}$ preserves $\SU(3)_c \times \SU(2)_L$ representation closure yet breaks anomaly cancellation: removing $Q_L$ breaks all five perturbative conditions and leaves $1$ weak doublet (violating Witten's global $\SU(2)_L$ parity \cite{witten1982}); removing $u_R^c$ or $d_R^c$ breaks four perturbative conditions (including $\SU(3)_c^3 = +3$); removing $L_L$ breaks three perturbative conditions and leaves $3$ weak doublets (also violating Witten's $\SU(2)_L$ parity); and removing $e_R^c$ breaks two. Removing the sterile singlet $\nu_R^c = \textup{\texttt{000|00}}$ preserves all five Standard Model anomaly conditions because $Y(\nu_R^c) = 0$ and $\nu_R^c$ is a color and weak singlet, while reducing the slot count to $15$ (breaking $2^4=16$ even-parity completeness) and yielding $\sum(B-L) = \sum(B-L)^3 = -1$. Deleting any single charged slot individually gives the arithmetic hypercube residuals $-Y(s_0)$, $-Y(s_0)^3$, and $-\mathcal{A}_3(s_0)$ (breaking representation closure for colored or doublet states).
+\item \textbf{Parity swaps, two failing non-parity halves, and non-parity counterexamples.} Replacing any single state $s \in E_{16}$ (including $\nu_R^c$) by any Hamming-distance-one neighbor $s \oplus e_i \in O_{16}$ shifts the arithmetic hypercube sum $\sum Y$ by $\pm\tfrac{1}{3}$ or $\pm\tfrac{1}{2}$ across all $16\times 5 = 80$ single-bit swaps. Furthermore, the following two non-parity $16$-state subsets fail: the fixed-switch half $\{b : w_2 = 0\}$ fails three sums ($\sum Y = -4$, $\sum Y^3 = -2$, $\sum_{\mathrm{col}} Y = -3$), while the low-weight half $\{b : n_c + n_w \le 2\}$ satisfies $\sum Y = 0$ by bit-permutation symmetry yet fails all four remaining sums ($\sum Y^3 = +5/18$, $\sum_{\mathrm{col}} Y = -2$, $\sum_{\mathrm{dbl}} Y = +2$, $\sum \mathcal{A}_3 = +6$). However, the five anomaly sums alone do \emph{not} uniquely force the even-parity rule:
+\begin{itemize}[leftmargin=1.5em,itemsep=.15em]
+\item the full odd-parity half $O_{16}$ itself cancels all five anomaly sums identically (with opposite hypercharge and $\mathcal{A}_3$ signs);
+\item replacing $\textup{\texttt{000|00}} \in E_{16}$ with the odd-parity singlet $\textup{\texttt{111|11}} \in O_{16}$ yields a non-parity $16$-state set whose five Standard Model anomaly sums all vanish identically (physically, $\textup{\texttt{000|00}}$ and $\textup{\texttt{111|11}}$ carry identical Standard Model quantum numbers $(\mathbf{1},\mathbf{1},0)$, so the swap leaves the Standard Model gauge content unchanged while shifting $\sum(B-L)$ from $0$ to $-2$); and
+\item any union of $8$ complementary pairs $\{b, \mathbf{1}-b\} \subset B_5$ has all five anomaly sums identically zero because $Y(\mathbf{1}-b) = -Y(b)$ and $\mathcal{A}_3(\mathbf{1}-b) = -\mathcal{A}_3(b)$ (such a union need not form a closed $\SU(3)_c \times \SU(2)_L$ representation in general, though selecting complete conjugate multiplets, such as the $8$ states with $n_w=0$ paired with $n_w=2$, yields a closed vector-like gauge representation).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (a), write $Y_{\lambda_c,\lambda_w}(b) = Y^{\mathrm{ctr}}_{\lambda_c,\lambda_w}(b) - \Delta$, where
+\[
+  Y^{\mathrm{ctr}}_{\lambda_c,\lambda_w}(b) = -\lambda_c\bigl(n_c(b) - \tfrac{3}{2}\bigr) + \lambda_w\bigl(n_w(b) - 1\bigr),
+  \qquad \Delta = \frac{3}{2}\lambda_c - \lambda_w = -\frac{1}{2}(2\lambda_w - 3\lambda_c).
+\]
+Direct summation over the six multiplets of Theorem~\ref{thm:slots} gives $\sum_{E_{16}} Y^{\mathrm{ctr}} = \sum_{\mathrm{col}} Y^{\mathrm{ctr}} = \sum_{\mathrm{dbl}} Y^{\mathrm{ctr}} = 0$, and pairing $(u-\lambda_w)^3 + (u+\lambda_w)^3 = 2u^3 + 6u\lambda_w^2$ on $(0,0)/(0,2)$ and $(2,0)/(2,2)$ gives $\sum_{E_{16}}(Y^{\mathrm{ctr}})^3 = (\tfrac{27}{4}-\tfrac{3}{4}+\tfrac{3}{4}-\tfrac{27}{4})\lambda_c^3 + (9-9)\lambda_c\lambda_w^2 = 0$. Subtracting $\Delta$ across $16$, $12$, and $8$ slots yields the three linear identities in \eqref{eq:lw_polys}. Since fixing any two bits leaves $2^2 = 4$ even-parity completions, the five signed weights $s_i \in \{\pm\tfrac{1}{2}\}$ are pairwise orthogonal on $E_{16}$ with $\sum s_i^2 = 4$ and $\sum s_i s_j = 0$ ($i\ne j$). Hence $\sum_{E_{16}}(Y^{\mathrm{ctr}})^2 = 4(3\lambda_c^2 + 2\lambda_w^2) = 12\lambda_c^2 + 8\lambda_w^2$, giving
+\[
+  \sum_{E_{16}} Y_{\lambda_c,\lambda_w}^3
+  = -3\Delta(12\lambda_c^2+8\lambda_w^2) - 16\Delta^3
+  = (2\lambda_w-3\lambda_c)(36\lambda_c^2 - 24\lambda_c\lambda_w + 20\lambda_w^2).
+\]
+Since $36\lambda_c^2 - 24\lambda_c\lambda_w + 20\lambda_w^2 = 36(\lambda_c - \tfrac{1}{3}\lambda_w)^2 + 16\lambda_w^2 > 0$ for all $(\lambda_c,\lambda_w) \ne (0,0)$, all four sums vanish if and only if $2\lambda_w - 3\lambda_c = 0$.
+
+For (b), subtracting each multiplet's contribution from the zero totals of Theorem~\ref{thm:anomalies} yields Table~\ref{tab:stress}; removing $Q_L$ leaves only the $1$ lepton doublet $L_L$ ($1$ is odd), and removing $L_L$ leaves only the $3$ color doublets of $Q_L$ ($3$ is odd). On $E_{16}$, $\sum(B-L) = \sum(B-L)^3 = 0$, so removing $\nu_R^c$ ($B-L = +1$) leaves $-1$ in both sums.
+
+For (c), flipping bit $i$ changes $n_c$ or $n_w$ by $\pm 1$, shifting $\sum Y$ by $\mp\tfrac{1}{3}$ or $\pm\tfrac{1}{2}$. Direct summation over $\{b : w_2=0\}$ gives $\sum Y = -4$, $\sum Y^3 = -2$, $\sum_{\mathrm{col}} Y = -3$, $\sum_{\mathrm{dbl}} Y = 0$, $\sum \mathcal{A}_3 = 0$. On $\{b : n_c+n_w \le 2\}$, each bit is $1$ five times, so $\sum Y = \tfrac{1}{2}(10)-\tfrac{1}{3}(15)=0$, whereas evaluating over $(0,0):1$, $(1,0):3$, $(0,1):2$, $(2,0):3$, $(1,1):6$, $(0,2):1$ yields $\sum Y^3 = +5/18$, $\sum_{\mathrm{col}} Y = -2$, $\sum_{\mathrm{dbl}} Y = +2$, and $\sum \mathcal{A}_3 = (3+6)(+1) + 3(-1) = +6$. Finally, $\texttt{111|11}$ has $(n_c,n_w) = (3,2)$, so $Y = \tfrac{1}{2}(2)-\tfrac{1}{3}(3)=0$, $\mathcal{A}_3=0$, and $B-L = -1$; and for every complementary pair $\{b, \mathbf{1}-b\}$, $Y(\mathbf{1}-b)=-Y(b)$ and $n_c(\mathbf{1}-b)=3-n_c(b)$ exchanges $n_c=1 \leftrightarrow n_c=2$, canceling all five sums pairwise.
+\end{proof}
+
+\begin{proposition}[Affine shift and the two-parameter $\mathfrak{so}(10)$ Cartan plane]\label{prop:cartan}
+Within the count-linear family with arbitrary constant offset, $Y_{\lambda_c,\lambda_w,c}(b) = \lambda_w n_w(b) - \lambda_c n_c(b) + c$, the anomaly sums on $E_{16}$ vanish if and only if $c = \tfrac{3}{2}\lambda_c - \lambda_w$ (\textup{\texttt{[Calculated]}}), yielding the two-parameter centered plane
+\begin{equation}\label{eq:cartan_plane}
+  Y^{\mathrm{ctr}}_{\lambda_c,\lambda_w}(b) = -\lambda_c\bigl(n_c(b) - \tfrac{3}{2}\bigr) + \lambda_w\bigl(n_w(b) - 1\bigr)
+  = \frac{3\lambda_c}{2}\,(B - L) + 2\lambda_w\,T_{3R}.
+\end{equation}
+For $(\lambda_c,\lambda_w) \ne (0,0)$, imposing sterility of the empty switch state ($Y(\textup{\texttt{000|00}}) = 0$) forces $c = 0$ and uniquely locks $\lambda_c/\lambda_w = 2/3$.
+\end{proposition}
+\begin{proof}
+Replacing $\Delta$ by $\Delta' = \Delta - c$ in the proof of Theorem~\ref{thm:stress}(a) gives $\sum_{E_{16}} Y_{\lambda_c,\lambda_w,c} = -16\Delta'$, which vanishes if and only if $c = \tfrac{3}{2}\lambda_c - \lambda_w$; at that value $Y_{\lambda_c,\lambda_w,c} = Y^{\mathrm{ctr}}_{\lambda_c,\lambda_w}$ cancels all five anomaly sums for all $(\lambda_c,\lambda_w) \in \R^2$. Since $Y_{\lambda_c,\lambda_w,c}(\texttt{000|00}) = c$, sterility forces $c = 0$, hence $3\lambda_c = 2\lambda_w$.
+\end{proof}
+
+Proposition~\ref{prop:cartan} clarifies the role of premise A4: within the count-linear family with offset, the anomaly conditions alone select the two-parameter $\mathfrak{so}(10)$ Cartan plane \eqref{eq:cartan_plane}, and imposing $Y(\texttt{000|00}) = 0$ selects $3\lambda_c = 2\lambda_w$, which in grand unification is the hypercharge tracelessness condition $\tr(Y) = 0$ on the fundamental $\mathbf{5}$ of $\SU(5)$ \cite{georgi1974}. If one drops the count-linear ansatz altogether in favor of six free multiplet hypercharges $(q, u^c, d^c, l, e^c, n^c)$ \cite{geng1989,babu1989,minahan1990}, the three linear anomaly conditions give $u^c = -q+t$, $d^c = -q-t$, $l = -3q$, $e^c = 3q+s$, $n^c = 3q-s$, and the cubic condition becomes $18q(s^2 - t^2) = 0$. The full solution set is the union of three planes: (i) $s = -t$ (matching \eqref{eq:cartan_plane} via $q = \tfrac{1}{2}\lambda_c$, $s = +\lambda_w$, $t = -\lambda_w$), (ii) $s = +t$ (a second plane outside the count-linear family obtained by relabelling $u_R^c \leftrightarrow d_R^c$), and (iii) the third plane $q = 0$, which contains solutions such as $(q, u^c, d^c, l, e^c, n^c) = (0, 1, -1, 0, 2, -2)$ (\texttt{[Calculated]}). Table~\ref{tab:stress} and Figure~\ref{fig:stress} summarize the exact rational stress tests.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Configuration / perturbation & Slots & $\sum Y$ & $\sum Y^3$ & $\sum_{\mathrm{col}} Y$ & $\sum_{\mathrm{dbl}} Y$ & $\mathrm{SU}(3)^3$ & $\sum(B{-}L)$ \\
+\midrule
+Intact even-parity $E_{16}$ ($\lambda_c/\lambda_w = 2/3$) & $16$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+\multicolumn{8}{@{}l}{\emph{Whole-multiplet deletions (closed $\SU(3)_c \times \SU(2)_L$ representations):}} \\
+Delete full $Q_L$ ($6$ slots; Witten odd) & $10$ & $-1$ & $-1/36$ & $-1$ & $-1$ & $-6$ & $-2$ \\
+Delete full $u_R^c$ ($3$ slots) & $13$ & $+2$ & $+8/9$ & $+2$ & $0$ & $+3$ & $+1$ \\
+Delete full $d_R^c$ ($3$ slots) & $13$ & $-1$ & $-1/9$ & $-1$ & $0$ & $+3$ & $+1$ \\
+Delete full $L_L$ ($2$ slots; Witten odd) & $14$ & $+1$ & $+1/4$ & $0$ & $+1$ & $0$ & $+2$ \\
+Delete $e_R^c$ ($1$ slot) & $15$ & $-1$ & $-1$ & $0$ & $0$ & $0$ & $-1$ \\
+Delete $\nu_R^c$ ($1$ slot) & $15$ & $0$ & $0$ & $0$ & $0$ & $0$ & $-1$ \\
+\multicolumn{8}{@{}l}{\emph{Hypercube arithmetic residuals, non-parity subsets, and weight perturbations:}} \\
+Delete one $Q_L$ slot (\texttt{100|10}) & $15$ & $-1/6$ & $-1/216$ & $-1/6$ & $-1/6$ & $-1$ & $-1/3$ \\
+Parity swap $\nu_R^c \to \text{\texttt{100|00}}$ & $16$ & $-1/3$ & $-1/27$ & $-1/3$ & $0$ & $+1$ & $-2/3$ \\
+Fixed-switch half $w_2 = 0$ & $16$ & $-4$ & $-2$ & $-3$ & $0$ & $0$ & $0$ \\
+Low-weight half $n_c + n_w \le 2$ & $16$ & $0$ & $+5/18$ & $-2$ & $+2$ & $+6$ & $+6$ \\
+Non-parity counterexample $\text{\texttt{000|00}} \to \text{\texttt{111|11}}$ & $16$ & $0$ & $0$ & $0$ & $0$ & $0$ & $-2$ \\
+Weight ratio $\lambda_c/\lambda_w = 1/2$ ($\lambda_w=1/2$) & $16$ & $+2$ & $+17/16$ & $+3/2$ & $+1$ & $0$ & $0$ \\
+Weight ratio $\lambda_c/\lambda_w = 1$ ($\lambda_w=1/2$) & $16$ & $-4$ & $-4$ & $-3$ & $-2$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Calculated]} Exact rational five-anomaly stress tests. Whole-multiplet deletions preserve gauge representation closure (both $Q_L$ and $L_L$ deletions leave an odd number of $\SU(2)_L$ doublets); single-slot deletions, bit flips, and $w_2=0$ are arithmetic residuals on the five-switch hypercube. Replacing $\texttt{000|00}$ with $\texttt{111|11}$ shows that the five Standard Model anomaly sums do not uniquely force even parity.}
+\label{tab:stress}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig2_anomaly_stress_tests.pdf}
+\caption{\texttt{[Calculated]} Structural stress tests on $E_{16}$. (a) All four hypercharge anomaly sums for the zero-offset count-linear ansatz $Y_{\lambda_c,1/2} = \tfrac{1}{2}n_w - \lambda_c n_c$ cross zero simultaneously at the unique ratio $\lambda_c/\lambda_w = 2/3$. (b) Exact rational residuals across whole-multiplet deletions (both $Q_L$ and $L_L$ are Witten-odd), parity swaps, failing non-parity halves, and the anomaly-cancelling non-parity counterexample $\texttt{000|00} \to \texttt{111|11}$.}
+\label{fig:stress}
+\end{figure}
+
+\section{The Mass Wall: Yukawa and generation freedom}
+What do the five-switch gauge charges and anomaly conditions constrain about fermion masses, and what do they leave untouched? One cannot assign $16$ independent bare masses to the $16$ Weyl slots of $E_{16}$. Instead, the gauge quantum numbers of Table~\ref{tab:16slots} and unbroken $\SU(3)_c$ (premise A2) impose two sharp constraints:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em]
+\item \textbf{Bare mass terms are forbidden for $15$ of the $16$ slots.} A Lorentz-invariant bare Weyl mass bilinear $\psi_i \psi_j$ must be an $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$ singlet. Exhaustively checking all $\binom{16+1}{2} = 136$ unordered slot pairs in $E_{16}$ (\texttt{[Calculated]}) confirms that only the sterile Majorana pair $\nu_R^c \nu_R^c$ (\texttt{000|00} with \texttt{000|00}) is a gauge singlet.
+\item \textbf{Unbroken color symmetry locks quark masses within each triplet.} After electroweak symmetry breaking, unbroken $\SU(3)_c$ enforces equal Dirac masses across the three colors of each quark, fixing intra-triplet ratios such as $m_{u,\mathrm{red}}/m_{u,\mathrm{green}} = 1$ and leaving at most $5$ mass eigenstates per generation (up quark, down quark, charged lepton, and two Majorana neutrinos).
+\end{enumerate}
+
+To formulate the genuine freedom of particle masses and flavor mixings under the Standard Model gauge group, adopt premise A6 (Table~\ref{tab:premises}) and couple $N_g \ge 1$ identical copies of $E_{16}$ to one complex scalar Higgs doublet $H = (H^+, H^0)^T \sim (\mathbf{1}, \mathbf{2}, +\tfrac{1}{2})$ and its conjugate $\tilde{H} = i\sigma_2 H^* = (H^{0*}, -H^-)^T \sim (\mathbf{1}, \mathbf{2}, -\tfrac{1}{2})$. The most general renormalizable $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$-invariant Yukawa and sterile Majorana interactions in left-handed Weyl notation are
+\begin{equation}\label{eq:yukawa}
+\begin{aligned}
+  \mathcal{L}_{\mathrm{Yuk}} = &-\sum_{g,h=1}^{N_g} \Bigl(
+      (Y_u)_{gh}\, Q_L^g H u_R^{c,h}
+    + (Y_d)_{gh}\, Q_L^g \tilde{H} d_R^{c,h}
+    + (Y_e)_{gh}\, L_L^g \tilde{H} e_R^{c,h}
+    + (Y_\nu)_{gh}\, L_L^g H \nu_R^{c,h}
+    \Bigr) \\
+  &- \frac{1}{2}\sum_{g,h=1}^{N_g} (M_R)_{gh}\, \nu_R^{c,g} \nu_R^{c,h} + \mathrm{h.c.},
+\end{aligned}
+\end{equation}
+where every hypercharge sum vanishes identically (\texttt{[Calculated]}): $\tfrac{1}{6}+\tfrac{1}{2}-\tfrac{2}{3} = \tfrac{1}{6}-\tfrac{1}{2}+\tfrac{1}{3} = -\tfrac{1}{2}-\tfrac{1}{2}+1 = -\tfrac{1}{2}+\tfrac{1}{2}+0 = 0$. In \eqref{eq:yukawa}, $\SU(2)_L$ doublets are contracted with the antisymmetric tensor $\varepsilon_{ab}$ ($\varepsilon_{12}=+1$); the relative sign between up- and down-sector mass terms produced by $\tilde{H} = i\sigma_2 H^*$ is absorbed into the right-handed field rephasing $U_{fR}$.
+
+Upon acquiring $\langle H^0 \rangle = v/\sqrt{2} > 0$, the singular-value decompositions $Y_f = U_{fL} D_f U_{fR}\adj$ ($f \in \{u, d, e\}$) diagonalize $f_L^T Y_f f_R^c$ via the unitary basis changes $f_L = U_{fL}^* f'_L$ and $f_R^c = U_{fR} f_R^{\prime c}$, producing arbitrary non-negative Dirac mass matrices $m_f = (v/\sqrt{2}) D_f$ and the unitary quark charged-current mixing matrix $V_{\mathrm{CKM}} = (U_{uL}\adj U_{dL})^* = U_{uL}^T U_{dL}^*$. In the neutrino sector, two regimes occur:
+\begin{itemize}[leftmargin=1.5em,itemsep=.2em]
+\item \emph{Pure Dirac neutrinos ($M_R = 0$):} the SVD $Y_\nu = U_{\nu L} D_\nu U_{\nu R}\adj$ with $\nu_L = U_{\nu L}^* \nu'_L$ gives arbitrary non-negative Dirac masses $m_\nu = (v/\sqrt{2}) D_\nu$ and an arbitrary unitary $N_g \times N_g$ lepton mixing matrix $U_{\mathrm{PMNS}} = (U_{eL}\adj U_{\nu L})^* = U_{eL}^T U_{\nu L}^*$.
+\item \emph{Majorana and Type-I seesaw neutrinos ($M_R \ne 0$):} the $2N_g \times 2N_g$ complex symmetric mass matrix $\mathcal{M}_\nu = \left(\begin{smallmatrix} 0 & m_D \\ m_D^T & M_R \end{smallmatrix}\right)$ ($m_D = \tfrac{v}{\sqrt{2}} Y_\nu$) is Takagi-diagonalized by a $2N_g \times 2N_g$ unitary matrix $\mathcal{U}$ ($\mathcal{U}^T \mathcal{M}_\nu \mathcal{U} = \diag(m_1, \dots, m_{2N_g})$). The zero upper-left $N_g \times N_g$ block constrains active and sterile masses and mixings jointly ($\sum_{a=1}^{2N_g} \mathcal{U}_{ga}^* \mathcal{U}_{ha}^* m_a = 0$). In the Type-I seesaw regime $\|m_D M_R^{-1}\| \ll 1$ with invertible $M_R = U_R^* D_R U_R\adj$ \cite{minkowski1977}, the active $N_g \times N_g$ mixing block has $\mathcal{O}(\|m_D M_R^{-1}\|^2)$ non-unitarity, the effective light Majorana mass matrix is $m_\nu^{\mathrm{eff}} = -m_D M_R^{-1} m_D^T$, and in the basis where the charged-lepton mass matrix is diagonal the Casas-Ibarra parametrization $m_D = i U_{\mathrm{PMNS}}^* \sqrt{D_\nu} R \sqrt{D_R} U_R\adj$ ($R R^T = I$) \cite{casas2001} realizes arbitrary non-negative light neutrino masses and arbitrary unitary $U_{\mathrm{PMNS}}$ at leading seesaw order, up to relative corrections of order $\mathcal{O}(\|m_D M_R^{-1}\|^2)$ (for general $R$, mixing-angle corrections can be enhanced when light neutrino masses are nearly degenerate).
+\end{itemize}
+
+The following standard structural fact of chiral gauge theory \cite{weinberg1996} states the Mass Wall for five-switch generations.
+
+\begin{theorem}[The Mass Wall: Anomaly independence of Yukawa and Majorana couplings]\label{thm:masswall}
+Under premises A1--A6, let $N_g \ge 1$ be any positive integer, let $(Y_u, Y_d, Y_e, Y_\nu) \in \mathrm{M}_{N_g}(\C)^4$ be any four $N_g \times N_g$ complex Yukawa matrices, and let $M_R \in \mathrm{Sym}_{N_g}(\C)$ be any complex symmetric $N_g \times N_g$ Majorana matrix in \eqref{eq:yukawa}. Then, simultaneously for every choice of $(N_g, Y_u, Y_d, Y_e, Y_\nu, M_R)$:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\roman*)}]
+\item the chiral fermion spectrum consists of $16 N_g$ even-parity slots with exact multiplet multiplicities $(6,3,3,2,1,1)$ per generation;
+\item all five perturbative anomaly conditions in \eqref{eq:five_anomalies} are identically satisfied across the $N_g$-generation theory (a complex scalar Higgs doublet carries zero chiral fermion anomaly); and
+\item the total number of left-handed $\SU(2)_L$ fermion doublets is $4 N_g$ ($3$ quark doublets and $1$ lepton doublet per generation), which is even for every $N_g \ge 1$, so Witten's global $\SU(2)_L$ anomaly condition \cite{witten1982} is identically satisfied.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Perturbative triangle anomalies and the Witten $\SU(2)_L$ doublet parity depend solely on the chiral fermion representations and hypercharges of the $N_g$ copies of $E_{16}$, not on the Yukawa or Majorana couplings in \eqref{eq:yukawa} or on the scalar doublet $H$ \cite{weinberg1996}. Summing each zero identity of Theorem~\ref{thm:anomalies} over $g = 1, \dots, N_g$ multiplies $0$ by $N_g$, giving $0$. Each generation contributes $8/2 = 4$ fundamental $\SU(2)_L$ doublets, so $N_g$ generations contribute $4N_g = 2(2N_g)$, which is even for every $N_g \ge 1$.
+\end{proof}
+
+\begin{corollary}[The kinematic boundary under the Standard Model gauge group]\label{cor:wall}
+Within $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$ with one Higgs doublet (premises A1--A6), while gauge invariance forbids bare masses for the $15$ non-sterile slots and unbroken $\SU(3)_c$ fixes intra-triplet quark color mass ratios to $1$, five-switch charge assignments and anomaly conditions do not constrain $N_g$, any physical quark or charged-lepton mass scale or inter-species/inter-generation mass ratio, any entry of $V_{\mathrm{CKM}}$, or (in either the pure Dirac or leading Type-I seesaw regimes) any light neutrino mass or unitary leading-order $U_{\mathrm{PMNS}}$ parameter. (Imposing full $\Spin(10)$ symmetry on Yukawa couplings can relate matrices across sectors and is not assumed here.)
+\end{corollary}
+\begin{proof}
+Given any $N_g \ge 1$, any non-negative diagonal mass matrices $D_u, D_d, D_e, D_\nu$, and any unitary $V, U \in \U(N_g)$, setting $Y_u = \tfrac{\sqrt{2}}{v} D_u$, $Y_d = \tfrac{\sqrt{2}}{v} V^* D_d$, and $Y_e = \tfrac{\sqrt{2}}{v} D_e$ realizes the exact quark and charged-lepton masses with $V_{\mathrm{CKM}} = V$ (and leaves the charged-lepton mass matrix diagonal). For neutrinos, setting ($M_R = 0$, $Y_\nu = \tfrac{\sqrt{2}}{v} U^* D_\nu$) realizes the exact Dirac masses $D_\nu$ and exact $U_{\mathrm{PMNS}} = U$; alternatively, choosing positive diagonal $D_R$ with $\min(D_R) \gg \max(D_\nu)$ and setting ($M_R = D_R$, $Y_\nu = \tfrac{\sqrt{2}}{v}\,i U^* \sqrt{D_\nu}\sqrt{D_R}$) satisfies $\|m_D M_R^{-1}\| \le \sqrt{\max(D_\nu)/\min(D_R)} \ll 1$ and realizes the target light neutrino masses $D_\nu$ and $U_{\mathrm{PMNS}} = U$ at leading Type-I seesaw order, up to relative corrections of order $\mathcal{O}(\max(D_\nu)/\min(D_R))$ (indeed, replacing $\sqrt{D_\nu}\sqrt{D_R}$ by $\sqrt{D_\nu(D_R + D_\nu)}$ reproduces the light singular values $D_\nu$ exactly while keeping active non-unitarity $\mathcal{O}(\max(D_\nu)/\min(D_R))$). Every such choice satisfies all conditions of Theorem~\ref{thm:masswall}.
+\end{proof}
+
+In nature, $N_g$ is tightly constrained by experiment and continuum dynamics rather than by five-switch kinematics. Precision $Z$-boson invisible width measurements give $N_\nu = 2.9963 \pm 0.0074$ \cite{pdg2024} (\texttt{[Model input / derived bound]}), excluding additional light active neutrinos ($m_\nu < m_Z/2$), while LHC Higgs production and decay rates severely constrain a sequential heavy fourth chiral generation \cite{pdg2024}. On the theoretical side, Kobayashi-Maskawa CP violation requires $N_g \ge 3$ because $(N_g-1)(N_g-2)/2 = 0$ for $N_g \le 2$ \cite{km1973}, one-loop $\SU(3)_c$ asymptotic freedom requires $11 - \tfrac{4}{3}N_g > 0$, i.e., $N_g \le 8$ (\texttt{[Calculated]} \cite{gross1973,politzer1973}), and one-loop $\SU(2)_L$ asymptotic freedom with one Higgs doublet ($\tfrac{43}{6} - \tfrac{4}{3}N_g > 0$, i.e., $N_g \le 5$, \texttt{[Calculated]}) is an optional ultraviolet theoretical criterion rather than an observational requirement.
+
+\section{Where the golden ratio appears, and that bare \texorpdfstring{$\varphi^n$}{phi-n} mass ladders fail for leptons}
+Section~4 shows that anomaly cancellation and gauge invariance under $\SU(3)_c \times \SU(2)_L \times \U(1)_Y$ cannot constrain Yukawa couplings or fix particle masses. We now examine a distinct question arising directly from the reversible two-account exchange algebra of \cite{ep1}: when two-account exchange matrices are restricted to discrete integers, the golden ratio $\varphi = (1+\sqrt{5})/2$ appears naturally as the smallest largest-singular-value $\sigma_{\max} > 1$ among non-unitary unimodular Gaussian-integer matrices. Can integer powers $\varphi^n$ serve as a bare geometric mass ladder for charged leptons? This section is logically independent of premises A1--A6; its goal is to separate an exact algebraic fact about discrete unimodular shears from an empirically falsified mass ansatz.
+
+\subsection{The discrete price gap in \texorpdfstring{$\SL(2,\Z[i])$}{SL(2, Z[i])}}
+Recall from \cite{ep1} that a two-account complex exchange $M \in \mathrm{M}_2(\C)$ has squared Frobenius norm $\|M\|_F^2 = \sum_{i,j}|M_{ij}|^2 = \tr(M\adj M)$ and price $\pr(M) = \tfrac{1}{2}\|M\|_F^2 - 1$. For every price-reversible exchange ($|\det M| = 1$, equivalent to $\pr(M) = \pr(M^{-1})$),
+\begin{equation}\label{eq:price_sos}
+  \pr(M) = \frac{1}{2}\Bigl(\bigl|M_{00} - (\det M)\overline{M_{11}}\bigr|^2 + \bigl|M_{01} + (\det M)\overline{M_{10}}\bigr|^2\Bigr) \ge 0,
+\end{equation}
+so $\pr(M) = 0$ if and only if $M\adj M = I$. Writing $\sigma_{\max} \ge 1 \ge \sigma_{\min} = \sigma_{\max}^{-1}$ for the singular values of $M$ and $x = \sigma_{\max}^2 \ge 1$, the trace identity $\|M\|_F^2 = x + x^{-1}$ yields
+\begin{equation}\label{eq:price_J}
+  \pr(M) = J(x), \qquad J(x) = \frac{x + x^{-1}}{2} - 1 = \frac{(x-1)^2}{2x}.
+\end{equation}
+Over the continuous group $\SL(2,\C)$, $\pr(M)$ fills $[0,\infty)$ continuously with no gap and no distinguished role for $\varphi$; geometrically, on hyperbolic $3$-space $\mathbb{H}^3$ with basepoint $o$, $\pr(M) = \cosh d(o, M\cdot o) - 1$.
+
+Now adopt premise A7 (Table~\ref{tab:premises}) and restrict $M$ to Gaussian-integer entries $M_{ij} \in \Z[i]$, so $\SL(2,\Z[i])$ is the classical Picard group \cite{fine1989}. Note carefully which features depend on the ring $\Z[i]$: parts (2) and (4) of Theorem~\ref{thm:golden} (the lower bound $\pr(M) \ge \tfrac{1}{2}$ and the elementary singular value $\sigma_{\max} = \varphi$ of $S$) hold over $\Z$ and over the ring of integers of any imaginary quadratic field, where squared moduli are non-negative integers. The empty gap at $\pr = 3$ ($\|M\|_F^2 = 8$) proved in Proposition~\ref{prop:gap3} is ring-dependent: it holds over $\Z$ (since $\Z \subset \Z[i]$), over $\Z[i]$, and over the Eisenstein integers $\Z[\omega]$ ($\omega = e^{2\pi i/3}$), whereas it fails over $\Z[\sqrt{-2}]$. What is specific to $\Z[i]$ are the exact finite shell counts in Table~\ref{tab:gauss}.
+
+\begin{theorem}[Discrete Gaussian-integer price gap and minimal shear]\label{thm:golden}
+Let $M \in \mathrm{M}_2(\Z[i])$ satisfy $|\det M| = 1$ (equivalently $\det M \in \{\pm 1, \pm i\}$) (\textup{\texttt{[Calculated]}}). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=.25em,label=\textnormal{(\arabic*)}]
+\item $\pr(M) \in \tfrac{1}{2}\Z_{\ge 0}$, with $\pr(M) = 0$ if and only if $M$ is one of the $32$ Gaussian-integer unitary matrices (of which $8$ lie in $\SL(2,\Z[i])$, forming $Q_8$, and $4$ lie in $\SL(2,\Z)$).
+\item Every non-unitary unimodular Gaussian-integer exchange obeys $\pr(M) \ge \tfrac{1}{2}$.
+\item Equality $\pr(M) = \tfrac{1}{2}$ is attained by the unit shear $S = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right) \in \SL(2,\Z) \subset \SL(2,\Z[i])$, and in total by $256$ matrices with $|\det M| = 1$ ($64$ in $\SL(2,\Z[i])$, $16$ in $\SL(2,\Z)$).
+\item For every reversible exchange with $\pr(M) = \tfrac{1}{2}$, its larger squared singular value $x = \sigma_{\max}^2 \ge 1$ uniquely solves $x + x^{-1} = 3$, giving the elementary shear singular values
+\begin{equation}\label{eq:phi_forced}
+  x = \frac{3 + \sqrt{5}}{2} = \varphi^2, \qquad
+  \sigma_{\max} = \varphi = \frac{1 + \sqrt{5}}{2}, \qquad
+  \sigma_{\min} = \varphi^{-1} = \varphi - 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each entry $M_{ij} = m_{ij} + i n_{ij} \in \Z[i]$ has squared modulus $|M_{ij}|^2 = m_{ij}^2 + n_{ij}^2 \in \Z_{\ge 0}$, so $\|M\|_F^2 \in \Z_{\ge 0}$. By \eqref{eq:price_sos}, $|\det M| = 1$ gives $\pr(M) \ge 0$, hence $\|M\|_F^2 \ge 2$ and $\pr(M) = (\|M\|_F^2 - 2)/2 \in \tfrac{1}{2}\Z_{\ge 0}$.
+
+If $\|M\|_F^2 = 2$, the unordered entry squared-modulus multiset is either $\{2,0,0,0\}$ or $\{1,1,0,0\}$. The pattern $\{2,0,0,0\}$ has $\det M = 0$, contradicting $|\det M| = 1$. In $\{1,1,0,0\}$, $|\det M| = 1$ puts the two unit entries ($\{\pm 1, \pm i\}$) on the main diagonal ($4^2 = 16$ matrices) or anti-diagonal ($16$ matrices), totaling $32$ ($8$ with $\det M = 1$, generating $Q_8$; $4$ over $\Z$).
+
+If $M$ is non-unitary, then $\pr(M) > 0$, so $\|M\|_F^2 > 2$; integrality forces $\|M\|_F^2 \ge 3$ and $\pr(M) \ge \tfrac{1}{2}$. For $\|M\|_F^2 = 3$, the entry squared-modulus multiset is either $\{2,1,0,0\}$ or $\{1,1,1,0\}$ (as $3$ is not a sum of two squares). In $\{2,1,0,0\}$, $|\det M|^2 \in \{0, 2\}$, contradicting $|\det M| = 1$. In $\{1,1,1,0\}$, choosing the zero entry ($4$ positions) and three units ($4^3 = 64$ choices) always gives $|\det M| = 1$, totaling $256$ matrices ($64$ in $\SL(2,\Z[i])$, $16$ in $\SL(2,\Z)$), including $S$.
+
+Finally, $J(x) = \tfrac{1}{2}(x + x^{-1}) - 1 = \tfrac{1}{2}$ gives $x^2 - 3x + 1 = 0$, whose unique root $x \ge 1$ is $(3+\sqrt{5})/2 = \varphi^2$, whence $\sigma_{\max} = \varphi$ and $\sigma_{\min} = \varphi^{-1}$.
+\end{proof}
+
+Exhaustive enumeration of $\mathrm{M}_2(\Z[i])$ with $|\det M| = 1$ up to $\|M\|_F^2 \le 8$ reveals further structure (Table~\ref{tab:gauss}): $\pr = 2$ ($\|M\|_F^2 = 6$) gives the silver ratio $\sigma_{\max} = 1 + \sqrt{2}$, $\pr = 5/2$ ($\|M\|_F^2 = 7$) gives $\sigma_{\max} = \varphi^2$ (attained by the classical Arnold cat-map / Fibonacci matrix $S S\adj = \left(\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\right)$ \cite{arnold1968} as well as by $\left(\begin{smallmatrix} 0 & -1 \\ 1 & -2-i \end{smallmatrix}\right)$), and $\pr = 3$ ($\|M\|_F^2 = 8$) is an empty arithmetic gap.
+
+\begin{proposition}[{Ring-dependent arithmetic gap at $\pr = 3$}]\label{prop:gap3}
+No matrix $M \in \mathrm{M}_2(\Z[i])$ with $|\det M| = 1$ (and hence no matrix in $\mathrm{M}_2(\Z)$ with $|\det M| = 1$) has $\|M\|_F^2 = 8$ (equivalently $\pr(M) = 3$) (\textup{\texttt{[Calculated]}}). The same gap holds over the Eisenstein integers $\Z[\omega]$ ($\omega = e^{2\pi i/3}$), whereas over $\Z[\sqrt{-2}]$ the matrix $\left(\begin{smallmatrix}1 & 2+\sqrt{-2} \\ 0 & 1\end{smallmatrix}\right)$ has $\det = 1$ and $\|M\|_F^2 = 8$ ($\pr = 3$).
+\end{proposition}
+\begin{proof}
+In $\Z[i]$, write $M = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$ with squared moduli $n_a, n_b, n_c, n_d \in \{0,1,2,4,5,8\}$ summing to $8$. If one entry vanishes, $|\det M| = 1$ forces the surviving diagonal entries to have norm $1$, leaving the fourth entry with squared modulus $6$, impossible since $6$ is not a sum of two integer squares. If all four entries are nonzero, the squared-modulus multiset is $\{2,2,2,2\}$, $\{4,2,1,1\}$, or $\{5,1,1,1\}$. In $\{2,2,2,2\}$, every entry is divisible by $1+i$, so $4 \mid |\det M|^2$. In $\{4,2,1,1\}$, either norms $4$ and $2$ share a diagonal (giving $|ad-bc| \ge \sqrt{8}-1 > 1$) or sit on opposite diagonals (making both $ad$ and $bc$ divisible by $1+i$, so $2 \mid |\det M|^2$). In $\{5,1,1,1\}$, $|ad-bc| \ge \sqrt{5}-1 > 1$. Every case contradicts $|\det M| = 1$, and $\Z \subset \Z[i]$ inherits the gap immediately.
+
+Over $\Z[\omega]$, the norms $\le 8$ are $\{0,1,3,4,7\}$ (so norm $6$ is again absent); the only all-nonzero multiset summing to $8$ is $\{3,3,1,1\}$, where norms $3$ on the same diagonal give $|ad-bc| \ge 3-1 = 2$ and on opposite diagonals make $\det M$ divisible by $\sqrt{-3}$, so $3 \mid |\det M|^2$. Over $\Z[\sqrt{-2}]$, $|2+\sqrt{-2}|^2 = 4 + 2 = 6$, so $\left(\begin{smallmatrix}1 & 2+\sqrt{-2} \\ 0 & 1\end{smallmatrix}\right)$ has $\det = 1$ and $\|M\|_F^2 = 1 + 6 + 0 + 1 = 8$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\|M\|_F^2$ & $\pr(M)$ & $|\det|{=}1$ & $\SL(2,\Z[i])$ & $x = \sigma_{\max}^2$ & $\sigma_{\max}$ & Sample witness \\
+\midrule
+$2$ & $0$ & $32$ & $8$ & $1.000000$ & $1.000000$ & $\left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)$ \\
+$3$ & $1/2$ & $256$ & $64$ & $2.618034\;(\varphi^2)$ & $1.618034\;(\varphi)$ & $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ \\
+$4$ & $1$ & $256$ & $64$ & $3.732051\;(2{+}\sqrt{3})$ & $1.931852$ & $\left(\begin{smallmatrix}1&1+i\\0&1\end{smallmatrix}\right)$ \\
+$5$ & $3/2$ & $512$ & $128$ & $4.791288$ & $2.188901$ & $\left(\begin{smallmatrix}-1&-1\\-i&-1-i\end{smallmatrix}\right)$ \\
+$6$ & $2$ & $384$ & $96$ & $5.828427$ & $2.414214\;(1{+}\sqrt{2})$ & $\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$ \\
+$7$ & $5/2$ & $768$ & $192$ & $6.854102\;(\varphi^4)$ & $2.618034\;(\varphi^2)$ & $\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ \\
+$8$ & $3$ & $0$ & $0$ & \emph{unattained} & \emph{unattained} & \emph{none (Prop.~\ref{prop:gap3})} \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Calculated]} Exhaustive low-price spectrum of unimodular Gaussian-integer exchanges ($|\det M| = 1$ and $\det M = 1$) up to $\|M\|_F^2 = 8$. The exact shell multiplicities are specific to $\Z[i]$; the $\pr \ge 1/2$ gap holds over every imaginary quadratic integer ring, and the $\pr = 3$ gap holds over $\Z$, $\Z[i]$, and $\Z[\omega]$ while failing over $\Z[\sqrt{-2}]$.}
+\label{tab:gauss}
+\end{table}
+
+\subsection{Empirical refutation of bare integer \texorpdfstring{$\varphi^n$}{phi-n} charged-lepton mass ladders}
+Ordinary repeated shears $S^n = \left(\begin{smallmatrix} 1 & n \\ 0 & 1 \end{smallmatrix}\right)$ do \emph{not} generate powers of $\varphi$: their largest singular value grows linearly as $\tfrac{1}{2}(n+\sqrt{n^2+4})$ (for instance $S^2$ has $\sigma_{\max} = 1+\sqrt{2}$). Instead, integer powers $\varphi^n$ arise in $\SL(2,\Z)$ from the alternating unimodular products $A_n = S S\adj S \cdots$ ($n$ factors), which satisfy $A_n A_n\adj = (S S\adj)^n$ and therefore have exact largest singular value $\sigma_{\max}(A_n) = \varphi^n$ for every $n \ge 1$ (\texttt{[Calculated]}). Motivated by that exact discrete geometric ladder, we test the stand-alone ansatz $m_i / m_j = \varphi^n$ ($n \in \Z$) against the PDG 2024 charged-lepton mass measurements \cite{pdg2024} (\texttt{[Model input / derived bound]}):
+\begin{equation}\label{eq:pdg2024}
+\begin{aligned}
+  m_e &= 0.51099895000 \pm 0.00000000015\text{ MeV}, \\
+  m_\mu &= 105.6583755 \pm 0.0000023\text{ MeV}, \qquad
+  m_\tau = 1776.93 \pm 0.09\text{ MeV}.
+\end{aligned}
+\end{equation}
+Standard error propagation directly from \eqref{eq:pdg2024} gives $m_\tau / m_\mu = 16.8177 \pm 0.0009$ ($16.8176918 \pm 0.0008518$), $m_\mu / m_e = 206.7682830 \pm 0.0000045$, and the dependent product $m_\tau / m_e = 3477.37 \pm 0.18$ ($3477.3653 \pm 0.1761$). Only two of the three ratios are independent; using the CODATA 2022 value $m_\mu / m_e = 206.7682827(46)$ (differing by $0.06\,\sigma$) or the earlier PDG 2022 value $m_\tau = 1776.86 \pm 0.12\text{ MeV}$ ($m_\tau / m_\mu = 16.8170 \pm 0.0011$) leaves every conclusion unchanged.
+
+\begin{theorem}[Empirical falsification of bare integer $\varphi^n$ charged-lepton mass ladders]\label{thm:falsified}
+Given the PDG 2024 inputs \eqref{eq:pdg2024}, all three charged-lepton pole-mass ratios (two independent ratios and their product) lie strictly between consecutive integer powers of $\varphi$ (\textup{\texttt{[Model input / derived bound]}}):
+\begin{equation}\label{eq:brackets}
+\begin{aligned}
+  \varphi^{5} &= 11.0901699\ldots < \frac{m_\tau}{m_\mu} = 16.8177 \pm 0.0009 < 17.9442719\ldots = \varphi^{6}, \\
+  \varphi^{11} &= 199.0050250\ldots < \frac{m_\mu}{m_e} = 206.7682830 \pm 0.0000045 < 321.9968943\ldots = \varphi^{12}, \\
+  \varphi^{16} &= 2206.9995468\ldots < \frac{m_\tau}{m_e} = 3477.37 \pm 0.18 < 3571.0002800\ldots = \varphi^{17}.
+\end{aligned}
+\end{equation}
+Relative to the nearest integer rung $\varphi^n$, the three ratios miss by $-6.28\%$ ($1323\,\sigma$ below $\varphi^6$), $+3.90\%$ ($1.72 \times 10^6\,\sigma$ above $\varphi^{11}$), and $-2.62\%$ ($532\,\sigma$ below $\varphi^{17}$).
+\end{theorem}
+\begin{proof}
+Because $\varphi^2 = \varphi + 1$, induction on $n \ge 1$ with $F_0 = 0$, $F_1 = 1$, $F_2 = 1$, $F_{n+1} = F_n + F_{n-1}$ gives $\varphi^n = F_n \varphi + F_{n-1}$. Direct squaring verifies $2.23606^2 = 4.9999643236 < 5 < 5.0000090449 = 2.23607^2$, so $1.61803 < \varphi < 1.618035$. Substituting into $(F_5,F_4)=(5,3)$, $(F_6,F_5)=(8,5)$, $(F_{11},F_{10})=(89,55)$, $(F_{12},F_{11})=(144,89)$, $(F_{16},F_{15})=(987,610)$, and $(F_{17},F_{16})=(1597,987)$ gives exact rational brackets:
+{\small
+\begin{align*}
+  \varphi^5 &= 5\varphi + 3 \in (11.09015,\, 11.090175), &
+  \varphi^6 &= 8\varphi + 5 \in (17.94424,\, 17.94428), \\
+  \varphi^{11} &= 89\varphi + 55 \in (199.00467,\, 199.00512), &
+  \varphi^{12} &= 144\varphi + 89 \in (321.99632,\, 321.99704), \\
+  \varphi^{16} &= 987\varphi + 610 \in (2206.99561,\, 2207.00055), &
+  \varphi^{17} &= 1597\varphi + 987 \in (3570.99391,\, 3571.00190).
+\end{align*}}
+Comparing against the PDG 2024 intervals in \eqref{eq:pdg2024} proves all six strict inequalities in \eqref{eq:brackets}. Evaluating the signed relative differences $(R - \varphi^{n_{\mathrm{near}}})/\varphi^{n_{\mathrm{near}}}$ and $(\varphi^{n_{\mathrm{near}}} - R)/R$ together with $|\varphi^{n_{\mathrm{near}}} - R|/\sigma_R$ yields the rounded gaps listed in Table~\ref{tab:leptons}.
+\end{proof}
+
+Could standard perturbative radiative running shift a bare high-scale ratio $\varphi^6$ down to $m_\tau / m_\mu$? The required shift exceeds leading Standard Model QED running by a factor of about $6.6$.
+
+\begin{proposition}[Running-threshold obstruction for bare $\varphi^6$]\label{prop:running}
+For every real $\delta \le 0.064$ (\textup{\texttt{[Model input / derived bound]}}),
+\begin{equation}\label{eq:running_chain}
+  \varphi^6 e^{-\delta} > 16.8315 > \Bigl(\frac{m_\tau}{m_\mu}\Bigr)_{\mathrm{PDG\,2024}} + 16\,\sigma.
+\end{equation}
+Reducing a bare $\varphi^6$ ratio to the measured $m_\tau/m_\mu = 16.8177$ requires a flavor-dependent exponential shift of $\delta = \ln(\varphi^6 / (m_\tau/m_\mu)) = 0.06484$ ($6.48\%$).
+\end{proposition}
+\begin{proof}
+For $\delta \le 0$, $e^{-\delta} \ge 1$ and $\varphi^6 e^{-\delta} \ge \varphi^6 > 17.94424 > 16.8315$ trivially. For $0 < \delta \le 0.064$, the cubic Taylor bound $f(\delta) = 1 - \delta + \tfrac{1}{2}\delta^2 - \tfrac{1}{6}\delta^3$ satisfies $e^{-\delta} \ge f(\delta)$ and $f'(\delta) = -(1 - \delta + \tfrac{1}{2}\delta^2) = -\tfrac{1}{2}(1-\delta)^2 - \tfrac{1}{2} < 0$, so $f$ is strictly decreasing on $[0, 0.064]$ and
+\[
+  e^{-\delta} \ge f(0.064) = \frac{5496119}{5859375} > 0.9380043.
+\]
+Multiplying by the rational lower bound $\varphi^6 > 17.94424$ yields $\varphi^6 e^{-\delta} > 16.83177 > 16.8315$. Meanwhile, $(m_\tau/m_\mu)_{\mathrm{PDG\,2024}} + 16\sigma = 16.8176918 + 16(0.0008518) = 16.8313206 < 16.8315$, proving both strict inequalities in \eqref{eq:running_chain}.
+\end{proof}
+
+By comparison (\texttt{[Estimated]}), leading one-loop QED mass running ($d\ln m_\ell / d\ln\mu = -3\alpha_{\mathrm{em}}/2\pi$) \cite{arason1992} raises the common-scale ratio $m_\tau/m_\mu$ by $\tfrac{3\alpha_{\mathrm{em}}}{2\pi}\ln(m_\tau/m_\mu) \approx +0.98\%$ (a factor of about $6.6$ below the $6.48\%$ gap), while one-loop charged-lepton Yukawa running of $y_\tau/y_\mu$ from $M_{\mathrm{Pl}}$ to $M_Z$ shifts it by $\tfrac{3}{32\pi^2}(y_\tau^2 - y_\mu^2)\ln(M_{\mathrm{Pl}}/M_Z) \approx 0.004\%$ ($< 0.01\%$) \cite{machacek1984,arason1992}. For the second independent ratio $m_\mu/m_e$, the same sign of one-loop QED running shifts the common-scale value upward by $+1.86\%$ (from $206.77$ to $\approx 210.6$), moving it farther away from $\varphi^{11} = 199.01$ while remaining $34.6\%$ below $\varphi^{12} = 322.00$. Thus one-loop QED and charged-lepton Yukawa running (without large flavor-dependent neutrino Yukawa couplings above a high seesaw scale) cannot rescue the two independent ratios simultaneously (even though the opposite-signed pole offsets partially cancel in the dependent product $m_\tau/m_e$, where a $+2.84\%$ upward QED shift moves $3477.4$ to $\approx 3576.2$, just $+0.14\%$ above $\varphi^{17} = 3571.0$). Conversely, in the extended field content of \eqref{eq:yukawa}, unconstrained $\mathcal{O}(1)$ flavor-dependent neutrino Yukawa couplings $Y_\nu$ running between $M_{\mathrm{Pl}}$ and $M_R$ can shift charged-lepton ratios at the few-percent level \cite{machacek1984}, illustrating once again that the Mass Wall leaves Yukawa dynamics unconstrained. Table~\ref{tab:leptons} and Figure~\ref{fig:golden_leptons} display the full contrast.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Ratio $R$ & PDG 2024 & $\log_\varphi R$ & $[\varphi^{n_{\mathrm{lo}}},\,\varphi^{n_{\mathrm{hi}}}]$ & Near & vs.\ $\varphi^n$ & vs.\ $R$ & Dev. \\
+\midrule
+$m_\tau / m_\mu$ & $16.8177 \pm 0.0009$ & $5.8653$ & $[11.090,\,17.944]$ & $\varphi^{6}$ & $-6.28\%$ & $+6.70\%$ & $1323\,\sigma$ \\
+$m_\mu / m_e$ & $206.7682830 \pm 0.0000045$ & $11.0795$ & $[199.005,\,321.997]$ & $\varphi^{11}$ & $+3.90\%$ & $-3.75\%$ & $1.72{\times}10^6\,\sigma$ \\
+$m_\tau / m_e$ & $3477.37 \pm 0.18$ & $16.9448$ & $[2207.00,\,3571.00]$ & $\varphi^{17}$ & $-2.62\%$ & $+2.69\%$ & $532\,\sigma$ \\
+\midrule
+\multicolumn{8}{@{}l}{\scriptsize Sensitivity (PDG 2022 $m_\tau = 1776.86 \pm 0.12\text{ MeV}$): $m_\tau/m_\mu = 16.8170 \pm 0.0011$, $-6.28\%$ below $\varphi^6$ ($993\,\sigma$).} \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{[Model input / derived bound]} and \texttt{[Calculated]} Comparison of PDG 2024 charged-lepton mass ratios \cite{pdg2024} against integer powers $\varphi^n$. Column ``vs.\ $\varphi^n$'' gives $(R - \varphi^{n_{\mathrm{near}}})/\varphi^{n_{\mathrm{near}}}$; ``vs.\ $R$'' gives $(\varphi^{n_{\mathrm{near}}} - R)/R$.}
+\label{tab:leptons}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig3_golden_shear_vs_leptons.pdf}
+\caption{\texttt{[Calculated]} and \texttt{[Model input / derived bound]} Separating discrete shear algebra from mass fitting. (a) On unimodular Gaussian-integer exchanges, $\pr(M) \in \tfrac{1}{2}\Z_{\ge 0}$ opens a forbidden gap $(0, 1/2)$ whose minimal nonzero shear sits at $x = \varphi^2$ ($\sigma_{\max} = \varphi$), alongside the empty gap at $\pr = 3$. (b) All three PDG 2024 charged-lepton mass ratios fall strictly between consecutive integer powers $\varphi^n$.}
+\label{fig:golden_leptons}
+\end{figure}
+
+\section{Scope and the open dynamical frontier}
+Under premises A1--A4 of Table~\ref{tab:premises} together with either premise A5 ($\lambda_c = 1/3$) or the requirement of perturbative anomaly cancellation (which uniquely forces $\lambda_c/\lambda_w = 2/3$ by Theorem~\ref{thm:stress}(a)), five binary switches reproduce the complete charge table of one Standard Model generation (including $\nu_R^c$) and satisfy all five perturbative anomaly conditions identically. They also expose a sharp boundary: charge kinematics alone cannot cross the Mass Wall.
+
+Four concrete open problems remain unresolved at the end of this analysis:
+\begin{enumerate}[leftmargin=2em,itemsep=.12em,topsep=2pt]
+\item \textbf{Deriving the internal switch premises.} Nothing in this paper derives the five switches, the $3+2$ color-weak partition, even parity, or $\Z[i]$ integrality from the two-account Lorentz and causal-history rules of \cite{ep1}.
+\item \textbf{Why three chiral generations ($N_g = 3$)?} By Theorem~\ref{thm:masswall}, five-switch kinematics and anomaly cancellation admit every $N_g \ge 1$. Deriving $N_g = 3$ requires a dynamical mechanism producing exactly three chiral copies and zero mirror copies with identical gauge couplings.
+\item \textbf{Dynamical mass generation and flavor hierarchies.} By Theorem~\ref{thm:masswall} and Corollary~\ref{cor:wall}, Standard Model anomaly conditions do not determine the Yukawa and Majorana matrices $(Y_u, Y_d, Y_e, Y_\nu, M_R)$ or the CKM and PMNS mixing angles, and by Theorem~\ref{thm:falsified} bare integer powers $\varphi^n$ fail for the charged-lepton mass ratios.
+\item \textbf{Continuous gauge couplings.} Even once premises A1--A5 (or A1--A4 plus anomaly cancellation) fix $6Y \in \Z$ and $\lambda_c/\lambda_w = 2/3$, continuous dimensionless coupling strengths such as $\alpha_{\mathrm{em}}^{-1} \approx 137.036$, $\sin^2\theta_W \approx 0.231$, and $\alpha_s(M_Z) \approx 0.118$ (\texttt{[Model input / derived bound]} \cite{pdg2024}) remain completely open.
+\end{enumerate}
+
+\section*{Reproducing the calculations}
+Every table cell, rational charge, five-anomaly sum, whole-multiplet deletion, non-parity counterexample, bare-bilinear singlet count, Dirac and Type-I seesaw Yukawa realization, unimodular Gaussian-integer count, alternating shear singular value, ring-dependent $\pr = 3$ check, exact rational Fibonacci interval bound, and PDG 2024 inequality in this paper is reproduced from scratch by the accompanying MIT-licensed package (\texttt{companion/reproduce.py -\kern0pt-from-scratch <out-dir>}). That command recomputes all outputs from clean source files, cross-checks all $60$ freshly computed reference fixtures against the shipped \texttt{model/fixtures.json}, runs \texttt{companion/check\_paper.py} (verifying the Theorem~\ref{thm:slots} table, Tables~\ref{tab:16slots}--\ref{tab:leptons}, witness matrix determinants and norms, signed percentage gaps, the polynomials in \eqref{eq:lw_polys}, the PDG 2024 inputs in \eqref{eq:pdg2024}, the exact rational brackets in Theorem~\ref{thm:falsified}, the one-loop QED/Yukawa running estimates, and every link of \eqref{eq:brackets} and \eqref{eq:running_chain}), and runs \texttt{companion/tests/test\_adversarial.py} (confirming that injected sign errors, row swaps, polynomial mutations, invalid witnesses, false intermediate bounds, and reversed inequalities abort with a nonzero exit status).
+
+The scripts verify finite-state rational arithmetic, exhaustive Gaussian-integer enumeration up to $\|M\|_F^2 \le 8$, exact rational interval bounds on $\varphi^n$ and $e^{-0.064}$, concrete Dirac and Type-I seesaw realizations of Theorem~\ref{thm:masswall}, and numerical agreement with PDG 2024 inputs \cite{pdg2024}. They do not validate the physical premises in Table~\ref{tab:premises} or perform multi-loop quantum field theory renormalization group running beyond the leading one-loop estimates tagged \texttt{[Estimated]}.
+
+\needspace{8\baselineskip}
+\begin{thebibliography}{27}
+\footnotesize\setlength{\itemsep}{0.0pt}\setlength{\parskip}{0pt}
+\bibitem{ep1}
+J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (23 December 2026). \doi{10.5281/zenodo.25574765}, \doi{10.67347/pith.preprint.2026.000142}.
+
+\bibitem{pdg2024}
+S. Navas et al. (Particle Data Group), Review of Particle Physics, \emph{Physical Review D} \textbf{110}, 030001 (2024). \doi{10.1103/PhysRevD.110.030001}.
+
+\bibitem{georgi1974}
+H. Georgi and S. L. Glashow, Unity of all elementary-particle forces, \emph{Physical Review Letters} \textbf{32}, 438--441 (1974). \doi{10.1103/PhysRevLett.32.438}.
+
+\bibitem{georgi1975}
+H. Georgi, The state of the art: gauge theories, in \emph{Particles and Fields 1974} (Williamsburg), ed. C. E. Carlson, AIP Conference Proceedings \textbf{23}, 575--582 (1975). \doi{10.1063/1.2947450}.
+
+\bibitem{fritzsch1975}
+H. Fritzsch and P. Minkowski, Unified interactions of leptons and hadrons, \emph{Annals of Physics} \textbf{93}, 193--266 (1975). \doi{10.1016/0003-4916(75)90211-0}.
+
+\bibitem{wilczek1982}
+F. Wilczek and A. Zee, Families from spinors, \emph{Physical Review D} \textbf{25}, 553--565 (1982). \doi{10.1103/PhysRevD.25.553}.
+
+\bibitem{baez2010}
+J. C. Baez and J. Huerta, The algebra of grand unified theories, \emph{Bulletin of the American Mathematical Society} \textbf{47}, 483--552 (2010). \doi{10.1090/S0273-0979-10-01294-2}.
+
+\bibitem{pati1974}
+J. C. Pati and A. Salam, Lepton number as the fourth ``color'', \emph{Physical Review D} \textbf{10}, 275--289 (1974). \doi{10.1103/PhysRevD.10.275}.
+
+\bibitem{adler1969}
+S. L. Adler, Axial-vector vertex in spinor electrodynamics, \emph{Physical Review} \textbf{177}, 2426--2438 (1969). \doi{10.1103/PhysRev.177.2426}.
+
+\bibitem{bell1969}
+J. S. Bell and R. Jackiw, A PCAC puzzle: $\pi^0 \to \gamma\gamma$ in the $\sigma$-model, \emph{Il Nuovo Cimento A} \textbf{60}, 47--61 (1969). \doi{10.1007/BF02823296}.
+
+\bibitem{bouchiat1972}
+C. Bouchiat, J. Iliopoulos, and Ph. Meyer, An anomaly-free version of Weinberg's model, \emph{Physics Letters B} \textbf{38}, 519--523 (1972). \doi{10.1016/0370-2693(72)90532-1}.
+
+\bibitem{gross1972}
+D. J. Gross and R. Jackiw, Effect of anomalies on quasi-renormalizable theories, \emph{Physical Review D} \textbf{6}, 477--493 (1972). \doi{10.1103/PhysRevD.6.477}.
+
+\bibitem{alvarez1984}
+L. Alvarez-Gaum\'e and E. Witten, Gravitational anomalies, \emph{Nuclear Physics B} \textbf{234}, 269--330 (1984). \doi{10.1016/0550-3213(84)90066-X}.
+
+\bibitem{geng1989}
+C. Q. Geng and R. E. Marshak, Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint, \emph{Physical Review D} \textbf{39}, 693--696 (1989). \doi{10.1103/PhysRevD.39.693}.
+
+\bibitem{babu1989}
+K. S. Babu and R. N. Mohapatra, Is there a connection between quantization of electric charge and a Majorana neutrino?, \emph{Physical Review Letters} \textbf{63}, 938--941 (1989). \doi{10.1103/PhysRevLett.63.938}.
+
+\bibitem{minahan1990}
+J. A. Minahan, P. Ramond, and R. C. Warner, Comment on anomaly cancellation in the standard model, \emph{Physical Review D} \textbf{41}, 715--716 (1990). \doi{10.1103/PhysRevD.41.715}.
+
+\bibitem{witten1982}
+E. Witten, An $\SU(2)$ anomaly, \emph{Physics Letters B} \textbf{117}, 324--328 (1982). \doi{10.1016/0370-2693(82)90728-6}.
+
+\bibitem{minkowski1977}
+P. Minkowski, $\mu \to e\gamma$ at a rate of one out of $10^9$ muon decays?, \emph{Physics Letters B} \textbf{67}, 421--428 (1977). \doi{10.1016/0370-2693(77)90435-X}.
+
+\bibitem{casas2001}
+J. A. Casas and A. Ibarra, Oscillating neutrinos and $\mu \to e,\gamma$, \emph{Nuclear Physics B} \textbf{618}, 171--204 (2001). \doi{10.1016/S0550-3213(01)00475-8}.
+
+\bibitem{weinberg1996}
+S. Weinberg, \emph{The Quantum Theory of Fields, Vol.~II: Modern Applications}, Cambridge University Press, Cambridge (1996), chapter~22.
+
+\bibitem{km1973}
+M. Kobayashi and T. Maskawa, CP-violation in the renormalizable theory of weak interaction, \emph{Progress of Theoretical Physics} \textbf{49}, 652--657 (1973). \doi{10.1143/PTP.49.652}.
+
+\bibitem{gross1973}
+D. J. Gross and F. Wilczek, Ultraviolet behavior of non-abelian gauge theories, \emph{Physical Review Letters} \textbf{30}, 1343--1346 (1973). \doi{10.1103/PhysRevLett.30.1343}.
+
+\bibitem{politzer1973}
+H. D. Politzer, Reliable perturbative results for strong interactions?, \emph{Physical Review Letters} \textbf{30}, 1346--1349 (1973). \doi{10.1103/PhysRevLett.30.1346}.
+
+\bibitem{arnold1968}
+V. I. Arnold and A. Avez, \emph{Ergodic Problems of Classical Mechanics}, W. A. Benjamin, New York (1968).
+
+\bibitem{fine1989}
+B. Fine, \emph{Algebraic Theory of the Bianchi Groups}, Monographs and Textbooks in Pure and Applied Mathematics \textbf{129}, Marcel Dekker, New York (1989).
+
+\bibitem{machacek1984}
+M. E. Machacek and M. T. Vaughn, Two-loop renormalization group equations in a general quantum field theory. II. Yukawa couplings, \emph{Nuclear Physics B} \textbf{236}, 221--232 (1984). \doi{10.1016/0550-3213(84)90533-9}.
+
+\bibitem{arason1992}
+H. Arason, D. J. Casta\~no, B. Keszthelyi, S. Mikaelian, E. J. Piard, P. Ramond, and B. D. Wright, Renormalization-group study of the standard model and its extensions: The standard model, \emph{Physical Review D} \textbf{46}, 3945--3965 (1992). \doi{10.1103/PhysRevD.46.3945}.
+\end{thebibliography}
+\end{document}
