@@ -1,0 +1,1419 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\IfFileExists{recognitionphysics-paper.sty}{\usepackage{recognitionphysics-paper}}{%
+  % Standalone fallback for a standard TeX Live installation (any engine).
+  \usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+  \usepackage{iftex}
+  \usepackage{amsmath,amsthm}
+  \ifPDFTeX
+    \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amssymb,lmodern}
+  \else
+    \usepackage{fontspec,unicode-math}
+  \fi
+  \usepackage{xcolor,tikz,graphicx,booktabs,enumitem,microtype,fancyhdr,titlesec,caption,needspace}
+  \usepackage[section]{placeins}
+  \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+  \usepackage[colorlinks=true,allcolors=black]{hyperref}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \linespread{1.04}\setlength{\emergencystretch}{1.5em}
+  \captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+  \pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0.35pt}
+  \newcommand{\RecognitionRunningHeads}[2]{\fancyhead[L]{\scriptsize ##1}\fancyhead[R]{\scriptsize ##2}}
+  \newcommand{\RecognitionPaperTitle}[4]{\thispagestyle{empty}\begin{center}
+    {\LARGE\bfseries ##1\par}\vspace{4mm}{\large ##2}\par\vspace{1mm}
+    {\small ##3\par\href{mailto:##4}{##4}}\end{center}\vspace{2mm}}
+}
+\hypersetup{
+ pdftitle={Different Futures After the Same Signal Transformation},
+ pdfauthor={Jonathan Washburn},
+ pdfsubject={Local energy storage and the observable consequences of causal order},
+ pdfkeywords={Exchange Physics, local energy conservation, causal history, memory, reversible dynamics}}
+\RecognitionRunningHeads{Different Futures After the Same Signal Transformation}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\newcommand{\assumed}{\textnormal{\small[Assumed]}}
+\newcommand{\calculated}{\textnormal{\small[Calculated]}}
+\newcommand{\bound}{\textnormal{\small[Model input / derived bound]}}
+\newcommand{\stepdown}{D_{\! -}}
+\newcommand{\stepup}{D_{\! +}}
+\newcommand{\barh}{\overline H}
+\newcommand{\floorb}{\beta}
+\definecolor{deep}{HTML}{005E72}
+\definecolor{berry}{HTML}{8B244B}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Different Futures After the Same\\Signal Transformation}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 24 December 2026}
+\begin{abstract}
+Two sequences of reversible exchanges give the same ideal signal transformation for every input. Can the order still affect the next exchange? With separate energy stores it can. With a common supply and no other memory it cannot. For the four signals of Exchange Physics, we prove that the supply remaining at one pair orders all possible forward continuations on a specified preparation. In a canonical realization the work drawn from that store is minus the real inner product of the returned positions with the derivative of the returned conjugate quadratures in the store's starting phase. This gives an independent calibration. Adding a passive swap lets us construct $M=4^n$ histories, all with identity signal maps, separated by later identity requests. If the later answers depend only on the supply left at that pair, telling all $M$ apart within a fixed range of costs requires, in the worst case, an initial supply set to within order $1/M$. Let one fixed sequence of the three exchanges run in full at the higher supply and lose a fixed factor of the product of the two inner output intensities at the lower, with a floor on their ideal values. This takes many more pulses. For a given drive and a small gap between the supplies we determine the least number to leading order. An additional phase control makes the work visible even when every pulse has ample supply. We derive the exact worst-case error threshold for this measurement and give a four-pulse experiment.
+\end{abstract}
+
+\section{Ask for one more exchange}
+
+A signal of intensity one passes through an attenuator and an amplifier. One order takes it from $1$ to $1/4$ and back to $1$. The other takes it from $1$ to $4$ and back to $1$. Both return the signal intact. The amplifier has supplied $3/4$ in the first case and $3$ in the second.
+
+Give the amplifier five units of usable energy. Wait for the signal to return. Now ask the same amplifier to raise a unit signal to four. That takes three units. It has $4\frac14$ in one case and only two in the other.
+
+The label [Assumed] marks a physical premise, and [Calculated] marks numbers evaluated from the stated equations by the calculations listed before the references. The label [Model input / derived bound] marks a chosen parameter or function, or a value from a proved inequality.
+
+Here an \emph{exchange} changes a pair of signals. A \emph{history} specifies the order of exchanges at each participant. Its \emph{continuations} are the later sequences that the apparatus can complete at their requested gains. The question is how much of a history we can recover through its continuations alone.
+
+\subsection{Four signals and two stores}
+The four participants $A,B,C,D$ have complex amplitudes $(a,b,c,d)$. Intensity means squared modulus. Use the three exchanges on page eight of \cite{exchange}, writing the letters in time order.
+\begin{equation}\label{eq:letters}
+\begin{aligned}
+p(a,b,c,d)&=(2a,b/2,c,d),\\
+q(a,b,c,d)&=(a,b,2c,d/2),\\
+r(a,b,c,d)&=(a,c,b,d).
+\end{aligned}
+\end{equation}
+Write $X=prq$ and $Y=qrp$. In $X$, $B$ meets $A$ before $C$. In $Y$, $B$ meets $C$ first. Direct composition gives
+\begin{equation}\label{eq:same}
+ q\circ r\circ p=p\circ r\circ q,\qquad
+ (a,b,c,d)\longmapsto (2a,c,b,d/2).
+\end{equation}
+This is equality on the entire input space. Every experiment that uses only these ideal final signals gives identical results for the two orders.
+
+\textbf{The physical addition.} \assumed\ The pair $AB$ has a left store and $CD$ a right store. Each pays the increase of its pair's energy and receives the decrease. The middle swap is passive. The stores do not exchange energy directly. The controller applies the requested letters without consulting the earlier order. For now take energy equal to intensity and prepare $(0,1,1,0)$, with five usable units in each store.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,every node/.style={font=\small}]
+\node[anchor=west] at (0,2.44) {Inner intensities $(B,C)$};
+\node[anchor=west] at (8.75,2.44) {Usable energy at the right};
+\foreach \yy/\tag/\lone/\ltwo/\lthree/\pairone/\pairtwo/\bal/\tone in
+ {1.6/X/p/r/q/{(\tfrac14,1)}/{(1,\tfrac14)}/4.25/deep,
+ .4/Y/q/r/p/{(1,4)}/{(4,1)}/2/berry}{
+ \node[\tone] at (.18,\yy) {$\tag$};
+ \node at (1.16,\yy) {$(1,1)$};
+ \node at (3.37,\yy) {$\pairone$};
+ \node at (5.64,\yy) {$\pairtwo$};
+ \node at (7.8,\yy) {$(1,1)$};
+ \foreach \xx/\letter in {1.8/\lone,4.04/\ltwo,6.31/\lthree}{
+  \draw[->,semithick] (\xx,\yy)--++(.84,0) node[midway,above] {$\letter$};}
+ \draw[black!45,thin] (8.82,\yy-.18) rectangle (14.32,\yy+.18);
+ \fill[\tone] (8.82,\yy-.18) rectangle ({8.82+1.1*\bal},\yy+.18);
+ \node[anchor=west,\tone] at (14.40,\yy) {$\bal$};
+}
+\draw[black,densely dashed,thick] (12.12,.04)--(12.12,2.04);
+\node[anchor=north] at (12.12,.03) {$3$ needed for $q$};
+\end{tikzpicture}
+\caption{[Calculated] The returned signals agree. The dashed line marks the cost of the fourth exchange. The intermediate pairs explain the calculation. The observer need only request $q$ after the return.}
+\label{fig:two}
+\end{figure}
+
+The left store receives exactly what the right store pays. After $X$ the two stores contain $(23/4,17/4)$. After $Y$ they contain $(8,2)$. Their sum is ten either way. The distinction is where the energy is available. Section~\ref{sec:drive} gives one smooth device whose fourth output at $C$ has intensity $4$ after $X$ and at most $7/2$ after $Y$.
+
+\subsection{What the signal description leaves out}
+
+Any later comparison needs physical access to a difference. Examining an earlier event is itself a later event. Here the act of comparison costs energy at a particular pair. The difference it uses is the difference in the ability of that pair to supply the energy.
+
+Suppose instead that the stores are pooled. Once both histories have completed, the pool has the same balance because the final signal energies agree. If the future response depends only on the signals, the pool and the next letter, induction gives identical responses to every later sequence. Even a perfect list of the earlier encounters has no effect if nothing in the experiment uses it.
+
+This control settles one part of the question. Reversibility and local order alone leave the issue open. A separate store on each active pair gives an explicit reason why order matters. With that architecture we can say exactly what the observer can recover.
+
+\textbf{Domain of the comparison.} Equations~\eqref{eq:letters} and \eqref{eq:same} describe requested transformations. A finite apparatus delivers them where the individual exchanges are funded. It cannot double arbitrarily large inputs from a fixed finite store. We compare histories that complete on the same preparation. We will also specify the output of a device when a later request exceeds its available supply.
+
+\section{The width of the separation measures the pair price}
+\label{sec:price}
+Allow the amplitude stretch to be $\sqrt g$ with $g>1$, and give each inner signal the same amplitude $z$, with $x=|z|^2>0$. The outside amplitudes stay zero. Let the energy of intensity $x$ be $h(x)$, strictly increasing with $h(0)=0$, and add the individual energies. Define
+\begin{equation}\label{eq:ab}
+ A_x=h(x)-h(x/g),\qquad B_x=h(gx)-h(x).
+\end{equation}
+The right store pays $A_x$ for $X$ or $B_x$ for $Y$. The returned signal is the same. An additional $q$ costs $B_x$ in either case. The initial right supplies needed to complete the two four-letter sequences are therefore
+\begin{equation}\label{eq:threshold}
+ T_X=A_x+B_x,\qquad T_Y=2B_x.
+\end{equation}
+For an initial right supply $R$, \emph{completion} allows equality at the threshold. \emph{Strict completion} leaves positive usable energy. With $g=4$, $x=1$ and $h(x)=x$, the two answers differ for $15/4\le R<6$ under completion and $15/4<R\le 6$ under strict completion.
+
+The pair price of $P$ is $\Tr(P^*P)/2-1$, the mean squared gain on isotropic unit inputs less one \cite{exchange}. The two coordinates have equal mean intensity $1/2$, so the stretch $\diag(\sqrt g,1/\sqrt g)$ and its inverse have the same price
+\begin{equation}\label{eq:price}
+ J(g)=\frac{g+g^{-1}}{2}-1.
+\end{equation}
+For linear energy the price is the threshold separation divided by the initial signal energy.
+
+\begin{theorem}[Calibration by a fourth exchange]\label{thm:width}
+For the energy functions just specified, the following three conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item The balanced mixer $(a,b)\mapsto((a+b)/\sqrt2,(a-b)/\sqrt2)$ preserves the total signal energy for every input.
+\item $h(x)=c x$ for some constant $c>0$.
+\item For every $x>0$ and $g>1$, $(T_Y-T_X)/(2h(x))=J(g)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply the mixer to $(\sqrt u,i\sqrt v)$. Both output intensities equal $(u+v)/2$. Applying it to $(\sqrt{u+v},0)$ gives the same output intensities. Conservation gives $h(u)+h(v)=h(u+v)$. Additivity first gives $h(x)=xh(1)$ on nonnegative rationals. Monotonicity extends this to the reals by squeezing. Conversely the mixer preserves the sum of the two intensities.
+
+For linear $h$, substitution gives (iii). Conversely (iii) says
+\[
+ h(gx)+h(x/g)=(g+g^{-1})h(x).
+\]
+Fix $x>0$ and put $g=t/x$ for $t>x$. Then
+\[
+ h(t)-t\,h(x)/x=(x/t)h(x)-h(x^2/t).
+\]
+Both terms on the right lie in $[0,h(x)]$. Hence $\lim_{t\to\infty}h(t)/t=h(x)/x$ for every $x>0$. The limit is independent of $x$.
+\end{proof}
+The step from (ii) to (iii) restates the definition of the price. The content is the converse. A separation of the right width at every scale and gain forces energy to be linear in intensity. The gain has to vary. At $g=4$ alone the increasing law $h(x)=x\bigl(1+\tfrac1{10}\sin(2\pi\log_4x)\bigr)$ satisfies (iii) for every $x$, since $h(4x)=4h(x)$. A device with one fixed gain therefore needs a further calibration to establish linearity. The mixer in (i) supplies one.
+
+For the published stretch, dividing the interval width $6-15/4=9/4$ by the initial signal energy $2$ gives $9/8$. The two thresholds also give the coordinates
+\begin{equation}\label{eq:cone}
+ 1+\frac{T_Y-T_X}{2h(x)}=\frac{g+g^{-1}}{2},\qquad
+ \frac{T_X}{2h(x)}=\frac{g-g^{-1}}{2}
+\end{equation}
+in the linear calibration. The difference of their squares is one. These are the diagonal stretch coordinates of the pair comparison in \cite{exchange}.
+
+\section{Which differences can a later exchange detect?}\label{sec:order}
+
+At a fixed intensity the fourth exchange can miss a real change of order. For example, let $h(u)=u$ up to $1$ and $h(u)=1+(u-1)/4$ above $1$. At $x=1$ and $g=4$, \eqref{eq:ab} gives $A_x=B_x=3/4$. Both stores then end in the same state. For every strictly increasing law, there is a separation at some scale. The proof uses the law to choose that scale.
+
+On the preparation $(0,b,c,0)$ with both inner signals lit, $p$ can only deposit energy at the left and $q$ can only withdraw it at the right. The swap does neither. \assumed\ The left store has room for the deposits. Write $C(w)$ for the sum of the right withdrawals along the ideal sequence $w$ from this preparation. Since every partial sum is at most $C(w)$, completion from right supply $v$ is equivalent to $C(w)\le v$. Strict completion uses $C(w)<v$ and positive initial balances.
+
+\begin{theorem}[The complete order of continuations]\label{thm:order}
+Let both inner signals be lit and fixed, let both outer inputs be dark, and let the left store have room for every deposit. At positive usable supplies, every continuation in the letters $p,q,r$ possible at right supply $v$ is possible at $v'$ exactly when $v\le v'$. This holds under either completion convention.
+\end{theorem}
+\begin{proof}
+Only separation needs proof. Suppose $v'<v$ and let $x=|b|^2$. Apply $p^j$, then repeat $prqr$. Each repetition returns both inner signals and withdraws
+\begin{equation}\label{eq:tick}
+ \delta_j=h(x/g^j)-h(x/g^{j+1})>0 .
+\end{equation}
+The $\delta_j$ tend to zero since the partial sums telescope and are bounded by $h(x)$. Choose $\delta_j<v-v'$. Exactly $\lfloor v'/\delta_j\rfloor+1$ repetitions cost strictly between the two supplies. The preliminary $p^j$ costs nothing at the right.
+\end{proof}
+
+\textbf{Why the outer ports must be dark.} Take linear energy, gain four, five units in each store and intensities $(1/2,1,1,0)$. Both $X$ and $Y$ return $(2,1,1,0)$. The left and right supplies are $(17/4,17/4)$ after $X$ and $(13/2,2)$ after $Y$. A further $p$ now costs $21/4$ at the left and a further $q$ costs $3$ at the right. After $X$ only $q$ can complete. After $Y$ only $p$ can. Neither set of continuations contains the other, so no single number orders them. The direction of the exchanges matters in the same way. Return to the dark outer ports of the opening experiment, where $X$ leaves $(23/4,17/4)$ and $Y$ leaves $(8,2)$. If the drive can also run $p$ backward, the request $p^{-1}rp^{-1}$ costs six at the left. It can complete only after $Y$, and $q$ can complete only after $X$.
+
+\textbf{A separation at some scale.} Start with equal inner intensities $x$ and any $R>0$. There are arbitrarily large $j$ with $\delta_{j+1}<\delta_j<R$. Otherwise the positive sequence would eventually be nondecreasing while tending to zero. The common preparation $p^{j+1}r p^{j+1}r$ takes both intensities to $x/g^{j+1}$ at no right cost. Now $X$ costs $\delta_{j+1}$ and $Y$ costs $\delta_j$. Both finish, and Theorem~\ref{thm:order} supplies a later test. The scale depends on the law and on the supply. No finite list of tests works for every supply, since a store above the largest bill on the list completes them all.
+
+For the linear calibration at gain four and equal inner intensities, $Y$ costs exactly four copies of $X$. Whenever both histories complete, the apparatus can complete exactly three more repetitions of $X$ after $X$ than after $Y$ under the same convention. This difference is independent of the initial right supply.
+
+\section{A smooth drive that shows the difference}\label{sec:drive}
+
+So far we have asked which requests can be funded. A device can make the answer visible in the final signals even when it continues to run after the requested gain becomes unaffordable.
+
+Let $v$ denote the usable energy in the right store. Give the store a reserve below $v=0$, so its actual energy is $v+2$. Let $K=\log 4$ and use natural logarithms. \assumed\ During a unit pulse, a signal of incident intensity $u$ at $C$ acquires log intensity gain $f(t)$ according to
+\begin{equation}\label{eq:pulse}
+ f(0)=0,\qquad
+ \dot f=K-L(-v(t)),\qquad v(t)=v-u\bigl(e^{f(t)}-1\bigr).
+\end{equation}
+The function $L(d)$ is the reduction in log gain per unit time at a fixed deficit $d$. One smooth response with a transition of width $1/2$ is
+\begin{equation}\label{eq:smooth}
+ E(t)=\begin{cases}e^{-1/t}&t>0,\\0&t\le0,\end{cases}
+ \quad S(t)=\frac{E(t)}{E(t)+E(1-t)},\quad L(d)=K S(2d).
+\end{equation}
+It gives full drive at $v\ge0$ and zero drive at $v\le-1/2$. The right side of \eqref{eq:pulse} is smooth and bounded between $0$ and $K$, so the solution exists uniquely throughout the pulse. At the cutoff the solution stays fixed by uniqueness. Thus a pulse starting above the cutoff cannot pass below it. Appendix~\ref{sec:canonical} gives a Hamiltonian implementation.
+
+\begin{proposition}[An endpoint reading]\label{thm:terminal}
+At the lit seed every forward sequence gives a final product of inner intensities at most its ideal product. Equality holds exactly when the right store can fund the ideal sequence, including equality at its cost.
+\end{proposition}
+\begin{proof}
+If $3u\le v$, then $f(t)=Kt$ solves \eqref{eq:pulse} throughout. Conversely $f(1)=K$ forces $\dot f=K$ throughout by continuity and the upper bound. Thus the final balance is nonnegative and $3u\le v$. The left pulse always gives its ideal attenuation since it receives energy. A swap preserves the product. Every $q$ multiplies the product by at most four. Once one falls short, later letters cannot erase its relative loss. The first missed pulse is precisely the first unfunded ideal withdrawal.
+\end{proof}
+
+\bound\ For the opening example the fourth request after $Y$ starts at $v=2$ and $u=1$. The store can give up at most $2+1/2$, so $C$ ends at most at $7/2$. After $X$ it reaches $4$. An intensity reading with absolute error below $1/4$ resolves this comparison at threshold $15/4$.
+
+\section{The work appears in the phase of the signal}\label{sec:response}
+
+There is a way to predict the possible continuations without watching the stores or taking a pulse to the edge of its supply. Give the right store a slightly different starting phase on a fresh run. Measure the part of the returned signal a quarter period out of phase with the original. Its initial slope gives the work.
+
+\subsection{Two readings of the same work}
+
+Use the classical oscillator model in Appendix~\ref{sec:canonical}. A complex amplitude supplies two real positions. Write $z$ for all the positions and $y$ for their conjugate quadratures, initially zero. In a common rotating frame the energy is $\|z\|^2+\|y\|^2$. Each store has an angle $\theta_i$ and an action $I_i$ equal to its energy. The starting angle can be set independently of the signal.
+
+Consider the unit preparation of Section~1. Change the right angle from $0$ to $\theta$, leaving the left angle at zero. In the amplified coordinate $q$ acts by transforming to the right store's frame, stretching the two quadratures by $2$ and $1/2$, then returning to the common frame. On $(1,0)$ the result is
+\[
+ A(\theta)=2\cos^2\theta+\tfrac12\sin^2\theta,\qquad
+ B(\theta)=-\tfrac32\sin\theta\cos\theta .
+\]
+In $X$ the attenuation occurs before this operation. In $Y$ it follows it and multiplies the conjugate quadrature by two. \calculated\ The two entries in each pair below refer to ports $B$ and $C$, in that order.
+\begin{center}
+\small
+\begin{tabular}{@{}c c c c c@{}}
+\toprule
+Order & Positions & Conjugates & Conjugate slopes at $0$ & Right work at $0$\\
+\midrule
+$X$ & $(1,A/2)$ & $(0,B/2)$ & $(0,-3/4)$ & $3/4$\\
+$Y$ & $(A/2,1)$ & $(2B,0)$ & $(-3,0)$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both positions have zero slope. The work drawn from the right store is minus the sum of the conjugate slopes. The sum appears here because both returned positions are one. On a general signal the weights are the returned positions themselves.
+
+\subsection{Why the phase response determines the work}
+
+Write $Z$ for the returned positions at the reference setting and $Y_i$ for the derivative of the returned conjugates with respect to the starting angle $\theta_i$. Use the symplectic form
+\begin{equation}\label{eq:bank}
+ \omega=2\sum_j\dd z_j\wedge\dd y_j+\sum_i\dd\theta_i\wedge\dd I_i .
+\end{equation}
+A canonical operation preserves this form on every pair of infinitesimal variations. The normalization makes the free oscillator frequency one.
+
+\begin{theorem}[Work from the returned signal]\label{thm:response}
+Let a differentiable canonical operation on the indicated variables act on a funded neighborhood. At fixed initial store settings, suppose the inputs $((1+s)z,0)$ for small $s$ return
+\[
+ \big((1+s)Z,0\big), \qquad
+ \theta'=\theta,\qquad I'=I-(1+s)^2 W .
+\]
+Suppose also that changing starting angle $i$ changes the outgoing angles to first order by the same unit vector. Then
+\begin{equation}\label{eq:workphase}
+ \boxed{\displaystyle W_i=-\ip{Z}{Y_i}.}
+\end{equation}
+For histories $u,w$ returning the same $Z$, their responses satisfy
+\[
+ \abs{W_i^u-W_i^w}\le \|Z\|\,\|Y_i^u-Y_i^w\| .
+\]
+\end{theorem}
+\begin{proof}
+Pair the variation of the starting angle with the variation of $s$ at zero, in that order. Their initial pairing is zero. At the output, the signal contribution is $-2\ip{Z}{Y_i}$. The angle of the second variation is fixed while its action derivative is $-2W$, so the stores contribute $-2W_i$. Their sum must vanish. Subtract the results for two histories and use Cauchy--Schwarz.
+\end{proof}
+
+For linear energy, the right supply after the return is $R+\ip{Z}{Y_{\rm right}}$. Thus at a common lit inner return with dark outer ports, ordering this one scalar orders the \emph{entire sets of possible continuations} by inclusion, by Theorem~\ref{thm:order}. This conclusion requires the same initial supply and room for further left deposits.
+
+\subsection{What agreement of the slopes implies}
+
+For any invertible real position map $F$, a funded contact can apply $F$ to positions and $F^{-\mathsf T}$ to conjugates in the chosen store's frame. The store pays the net increase of signal energy. Appendix~\ref{sec:canonical} verifies the operation. On aligned phases every finite sequence of these contacts has the radial scaling and angle response of Theorem~\ref{thm:response}. Its work at each store is a sum of differences of squared norms.
+
+\begin{corollary}[Recovery of the work as a quadratic form]\label{thm:form}
+For two such sequences with the same invertible position map $F$ at alignment, the work functions at store $i$ agree on every input if and only if the returned conjugate responses $Y_i(z)$ agree on every input.
+\end{corollary}
+\begin{proof}
+For an input variation $v$, the outgoing positions vary by $Fv$ and the outgoing actions by $-\dd W(z)[v]$. Pair this variation with a change of angle as before to obtain
+\begin{equation}\label{eq:cross}
+ -2\ip{Fv}{Y_i(z)}
+   =\dd W_i(z)[v]=W_i(z+v)-W_i(z)-W_i(v).
+\end{equation}
+The last equality uses the quadratic form. Since $Fv$ covers the position space, the work determines the entire vector. The converse follows from \eqref{eq:workphase}.
+\end{proof}
+The statement concerns the linear maps and their quadratic work functions. Each derivative is physically sampled where the run is funded. Agreement on an open set suffices to identify a quadratic form.
+
+\textbf{A distinction that disappears.} At the unit preparation $XY$ and $YX$ both restore the inner signal and transfer $15/4$ from right to left. With aligned phases the full model state agrees. Every later operation on it gives the same answer. Yet on fresh trials, multiplying the two quadrature maps gives right-angle derivatives $(-15/4,0)$ and $(0,-15/4)$ respectively. They have the same inner product with $(1,1)$. Their difference describes a response to a change \emph{before} the history. An observer who arrives after the return cannot make that change.
+
+\section{One transformation with arbitrarily many futures}\label{sec:grid}
+
+Return to the original three letters, energy equal to intensity and the seed $(0,1,1,0)$. The right store starts with $21$ usable units, the left with $5$. Neither number grows with the length of the histories.
+
+\begin{theorem}[Comparison after the return]\label{thm:main}
+For $n\ge0$ put $M=4^n$. There are $M$ different histories $H_0,\ldots,H_{M-1}$, each using $6n+5$ copies of each letter. All complete on the seed, return it and have the same ideal transformation on every input. For any $0\le k<M$, chosen after the return, append $H_{M-1-k}$. The appended history completes exactly when $m\le k$, where $H_m$ was the first history. The result persists for every initial right supply satisfying
+\begin{equation}\label{eq:margin}
+ \abs{R-21}<\frac{9}{2M}.
+\end{equation}
+\end{theorem}
+
+\subsection{How to write a history}
+Use $n$ base-four digits with leading zeros. Index a history by its string of digits, or by its integer value when $n$ is fixed. The instruction for the next digit uses two more sequences of the original letters,
+\[
+ \stepdown=prp,\qquad \stepup=qrq .
+\]
+On two equal inner intensities $x$, $\stepdown$ divides both by four without drawing on the right. Starting at $x/4$ each, $\stepup$ brings both back to $x$, drawing $3x/2$. This gives a way to write the next digit at one quarter of the energy scale of the preceding digit.
+
+\begin{equation}\label{eq:code}
+ H_{\varnothing}=X^3Y^2,\qquad
+ H_{js}=Y^j X^{4-j}\,\stepdown\, H_s\,\stepup,\quad j\in\{0,1,2,3\}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,every node/.style={font=\small}]
+ \draw[semithick,deep,->] (.8,2.15)--(5.5,2.15)--(6.45,.85)--(10.25,.85)--(11.2,2.15)--(14.4,2.15);
+ \node[left] at (.85,2.15) {$x$};
+ \node[left] at (.85,.85) {$x/4$};
+ \draw[densely dotted,black!60] (.87,.85)--(6.45,.85);
+ \node at (3.1,2.56) {$Y\,Y\,X\,X$};
+ \node[anchor=west] at (6.09,1.73) {$\stepdown$};
+ \node at (8.35,1.25) {$H_s$};
+ \node[anchor=east] at (10.64,1.73) {$\stepup$};
+ \node at (12.7,2.56) {return};
+ \node at (3.08,.28) {$2(3x)+2(3x/4)$};
+ \node at (5.55,.28) {$0$};
+ \node at (8.35,.28) {$x\,C_s/4$};
+ \node at (11.22,.28) {$3x/2$};
+ \node[anchor=west,font=\footnotesize] at (12.15,.28) {right cost};
+\end{tikzpicture}
+\caption{[Calculated] A leading digit $2$. Heights show the common intensity at block boundaries. The cost $C_s$ of the remaining digits at unit intensity enters here at one quarter scale.}
+\label{fig:level}
+\end{figure}
+
+\subsection{Why it works}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each of $X,Y$ uses all three letters once. Together $\stepdown,\stepup$ use each letter twice. Thus each digit adds six copies of each letter to the five in $H_{\varnothing}$. Only $p$ acts on $a$ and only $q$ acts on $d$. On the inner pair the four factors $Y^j X^{4-j}$ perform four swaps. The inner action of $\stepdown$ is a swap followed by halving both amplitudes, and $\stepup$ is its inverse there. Induction from the five swaps in $H_{\varnothing}$ gives
+\begin{equation}\label{eq:map}
+ H_m(a,b,c,d)=(2^{6n+5}a,c,b,2^{-(6n+5)}d).
+\end{equation}
+The histories differ already at $B$. It sees $rp$ in $Y$ and $pr$ in $X$. Reading its first four such pairs gives $j$. Skipping its fixed part of $\stepdown$ exposes the next digit. Thus changes in the digit string change the local order.
+
+Write $C_s$ for the right cost of $H_s$ at the seed. It scales linearly with the common input intensity. The base word costs $3(3/4)+2(3)=33/4$. Figure~\ref{fig:level} gives the recursion
+\[
+ C_{js}=3+\frac94 j+\frac14 C_s+\frac32 .
+\]
+If $s$ has length $n-1$ and value $a$, then $js$ has value $m=j4^{n-1}+a$. Substituting this expression into the recursion gives, by induction,
+\begin{equation}\label{eq:cost}
+ C_m=6+\frac9M\left(m+\frac14\right),\qquad 6<C_m<15.
+\end{equation}
+Every first history therefore completes throughout \eqref{eq:margin}. To ask whether $m\le k$, replace every digit $j$ of $k$ by $3-j$ and run the resulting history. Since the seed has returned, the combined cost is
+\begin{equation}\label{eq:sum}
+ C_m+C_{M-1-k}=21+\frac9M\left(m-k-\frac12\right).
+\end{equation}
+The two closest possibilities lie on opposite sides of $21$ at distance $9/(2M)$. This proves both conventions.
+\end{proof}
+
+\textbf{A choice made afterward.} For $n=2$ the history with digits $12$ has value $6$. To ask whether the value is at most $5$, use digits $22$. To ask whether it is at most $6$, use $21$. The first request falls short by $9/32$ at nominal supply. The second leaves $9/32$. Each comparison uses a fresh preparation of the same first history.
+
+\subsection{How much precision does the comparison use?}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\begin{scope}[x=.30cm,y=-.30cm,shift={(2,-8)}]
+ \foreach \m in {0,...,15}{
+   \foreach \k in {0,...,15}{
+     \ifnum\m>\k\relax\else
+       \fill[deep] (\k,\m) rectangle ++(1,1);
+     \fi
+   }
+   \node[font=\scriptsize,anchor=south] at (\m+.5,-.09) {\m};
+   \node[font=\scriptsize,anchor=east] at (-.08,\m+.5) {\m};
+ }
+ \draw[step=1,white,thin] (0,0) grid (16,16);
+ \draw[step=4,black!60,thin] (0,0) grid (16,16);
+ \draw[berry,line width=1pt] (-.12,6) rectangle (16.12,7);
+ \node at (8,-2.45) {Later choice $k$};
+ \node[rotate=90] at (-2.65,8) {First history $m$};
+\end{scope}
+\begin{scope}[shift={(6.5cm,0cm)}]
+ \node at (4,3.13) {Remaining supply after $H_6$};
+ \draw[black!60] (.45,.14)--(.45,2.25);
+ \draw[deep,line width=2pt] (.45,1.88)--(4,1.88);
+ \fill[deep] (4,1.88) circle (2.4pt);
+ \node[above] at (4,1.93) {$21-C_6$};
+ \draw[black,densely dashed] (4,-1.88)--(4,1.89);
+ \draw[berry,thick,->,>=Latex] (.45,.9)--(5.7,.9);
+ \draw[deep,thick,->,>=Latex] (.45,.18)--(2.3,.18);
+ \node[anchor=west] at (5.72,.9) {$C_{10}$};
+ \node[anchor=west] at (2.32,.18) {$C_9$};
+ \draw[<->,>=Latex] (2.3,-.71)--(4,-.71) node[midway,below] {$9/32$};
+ \draw[<->,>=Latex] (4,-.71)--(5.7,-.71) node[midway,below] {$9/32$};
+ \foreach \yv in {1.88,.9,.18}{\draw[white,line width=3pt] (.91,\yv-.13)--(1.04,\yv+.13); \draw[black!65,thin] (.9,\yv-.13)--(1.03,\yv+.13) (1.01,\yv-.13)--(1.14,\yv+.13);}
+ \node at (4,-2) {Detail near exhaustion};
+\end{scope}
+\end{tikzpicture}
+\caption{[Calculated] Every shaded cell completes. In the outlined row, column $5$ asks for $H_{10}$ and column $6$ for $H_9$. The enlarged detail compares their costs with the same remaining supply, marked by the dashed line.}
+\label{fig:matrix}
+\end{figure}
+
+\textbf{Number of questions.} The $M$ possible rows are all different. Repeated bisection identifies one row in $2n$ yes-or-no questions. A procedure with at most $d$ binary answers has at most $2^d$ possible leaves, so $2n$ is also necessary in the worst case. This counts questions on reproducible copies. The observer has neither a nondestructive reading nor $2n$ bits of information from a single binary answer.
+
+\textbf{Supply uncertainty.} Suppose $M>1$ histories return the same signal, and all subsequent observations depend on the history only through the remaining right supply. Let the initial uncertainty be an open interval of radius $\epsilon$ about a common nominal value. If two costs are less than $2\epsilon$ apart, their possible remaining supplies overlap. Choose that same remaining supply in both cases. Every later observation agrees, including those chosen from previous answers.
+
+Consequently the cost span must be at least $2\epsilon(M-1)$. Our span from \eqref{eq:cost} is $9(1-1/M)$, so $\epsilon\le9/(2M)$. The construction attains this radius with an open interval. With closed error intervals the touching endpoints already cause ambiguity. This is an optimum in the worst case, for this span and this one accessible supply coordinate. Independent errors can be averaged over fresh runs. If the supply is uniform on $21\pm\epsilon$ with $\epsilon>9/(2M)$, the combined request, history and test together, completes with probability $1/2+9/(4M\epsilon)$ at $m=k$ and $1/2-9/(4M\epsilon)$ at $m=k+1$. These are not probabilities conditioned on a completed first history. For a common fractional error $\delta$ on both inner intensities, all costs scale by $1+\delta$. With $R=21$ fixed, all comparisons survive if $\abs{\delta}<(9/(2M))/(21+9/(2M))$, by \eqref{eq:sum}.
+
+\textbf{Gain mismatch.} Suppose the intensity gain of $q$ is $4(1+\varepsilon)$ against an exact $p$. Then $X$ and $Y$ no longer return the same signals. They give intensities $(1,1+\varepsilon)$ and $(1+\varepsilon,1)$ on $(B,C)$. For $\varepsilon>0$ every withdrawal grows by at least the factor $1+4\varepsilon/3$. The closest comparison that should complete then costs at least $(1+4\varepsilon/3)(21-9/(2M))$, so a tolerated mismatch is below $27/(168M-36)$. \calculated\ At $n=2$ the first answer changes at $\abs{\varepsilon}\simeq0.0014$. The gains must therefore be matched more closely as $M$ grows, at least as fast as $1/M$.
+
+\section{Every requested signal map can be the identity}\label{sec:identity}
+
+The transformation in \eqref{eq:map} changes with depth, and its gain at $A$ grows rapidly. One passive exchange removes even that change from the final map. Let
+\[
+ s(a,b,c,d)=(d,b,c,a)
+\]
+swap the outer pair. This is an additional allowed operation here and in Appendix~\ref{sec:leak}. Put
+\begin{equation}\label{eq:echo}
+ W_m=H_m\,s\,H_m\,s .
+\end{equation}
+
+\begin{theorem}[Identity transformations]\label{thm:identity}
+Every $W_m$ acts as the identity on all ideal inputs, for every depth. At the seed the energy transferred from right to left by these histories is dense in $[12,30]$. With initial right supply $42$, the sequence $W_m W_{M-1-k}$ completes precisely for $m\le k$. Every two distinct right supplies in $[12,30]$ can themselves be distinguished by a single later identity request.
+\end{theorem}
+\begin{proof}
+For $\lambda=2^{6n+5}$ the first $H_m s$ gives
+\[
+ (a,b,c,d)\longmapsto(d/\lambda,c,b,\lambda a).
+\]
+The second gives back $(a,b,c,d)$. The extra swap touches neither inner signal. On the seed its two inputs remain zero throughout, so the right cost of $W_m$ is
+\begin{equation}\label{eq:twice}
+ 2C_m=12+\frac{18}{M}\left(m+\frac14\right).
+\end{equation}
+The points have spacing $18/M$ and approach both endpoints as $n$ grows. Every open subinterval contains a point for all sufficiently large $n$. The left store receives the same amount by energy conservation. Doubling \eqref{eq:sum} proves the comparison at $42$. Finally, for $12\le v<v'\le30$ choose a cost strictly between $v$ and $v'$. The corresponding request completes only at $v'$.
+\end{proof}
+
+This puts the histories and the tests on the same footing. Both have exactly the identity as their requested action on the signals. At $42$ the first history leaves a right supply in $(12,30)$. These requests separate every pair of supplies in $[12,30]$. In particular, one can distinguish histories from different depths whenever their transfers differ.
+
+The dark outer ports matter. An intensity $\nu$ at $A$ makes each funded $W_m$ return a further $(4^{6n+5}-1)\nu$ from the left store to the right. \calculated\ At $n=2$, $\nu\simeq1.64\times10^{-11}$ is enough to change the answer for neighboring histories. The plain $H_m$ is more delicate. Nothing dims its light at $A$, and at $n=2$ all $256$ answers survive a common intensity at the two outer ports only up to about $5.86\times10^{-20}$. Appendix~\ref{sec:leak} finds sequences with a far larger tolerance and proves how much any choice can achieve.
+
+The stores provide a useful account of the change. On a completed cycle, the four signals return and the right store has delivered work to the left store. Repeating the cycle draws on a finite resource. Repetition stops giving the requested gains when that resource runs short.
+
+\section{Read the work after the return}\label{sec:meter}
+
+So far a later comparison has depended on one store running short. Consider an experiment in which every amplifier request can be fully supplied. The choice of measurement is made after the signals return, with both store angles still aligned.
+
+\assumed\ Add a control that advances the right store's phase by $a+tv$, where $v=I-2$ is the energy still usable there. The phase origin $a$ is arbitrary and $t\ge0$ is the accumulated phase change per unit energy. For example, apply the interaction Hamiltonian
+\[
+ H(I)=a(I-2)+\tfrac12t(I-2)^2
+\]
+for one unit of time. Hamilton's equations give $\dot\theta=a+t(I-2)$ and $\dot I=0$. This operation changes no free energy. Implementing the control requires a phase reference and a dependence of frequency on action. Ordinary free evolution at one common frequency would leave the phases aligned.
+
+With one unit at $C$, zero at $D$ and $v>3$, apply one right pulse. Measure the \emph{sum} of the energies in the two quadratures of $C$. In the store frame the incoming signal has components $\cos\theta,\sin\theta$ for $\theta=a+tv$. At fractional time $s$ its energy is $4^s\cos^2\theta+4^{-s}\sin^2\theta\le4$. The full pulse is funded throughout. Returning to the common frame preserves the energy, hence
+\begin{equation}\label{eq:meter}
+ P(\theta)=4\cos^2\theta+\tfrac14\sin^2\theta
+ =\tfrac{17}{8}+\tfrac{15}{8}\cos(2\theta).
+\end{equation}
+
+\textbf{The fourth pulse.} Take $R>6$ in the opening example. The returned supplies are $v_X=R-3/4$ and $v_Y=R-3$. Use the same settings in both cases,
+\[
+ t=\frac{2\pi}{9},\qquad a=-t(R-3/4).
+\]
+The phases are $0$ and $-\pi/2$. \calculated\ The predicted energies are $4$ and $1/4$. With $a=t=0$ both are $4$. This second experiment uses an extra control. The pulse acts at full strength in the store's own frame, which can now be rotated relative to the signal.
+
+\subsection{How precise must the phase control be?}
+
+Let $v_0>\cdots>v_{M-1}$ be a known list of possible right supplies after a return, $M\ge2$. Write $d$ for the smallest gap. The same unknown history is reproducible. On each fresh run the observer chooses $a\in\R$ and $0\le t\le T$ after the return. The reported value $r$ satisfies
+\begin{equation}\label{eq:errors}
+ \abs{r-P\big(a+t(v_m+\xi)+\psi\big)}\le e,\quad
+ \abs{\xi}\le\rho d,\quad \abs{\psi}\le b .
+\end{equation}
+\assumed\ The bounds are closed, $0\le\rho\le1/2$, $b,e,T\ge0$, and $v_{M-1}-\rho d>3$. All errors can vary from trial to trial. The error $\psi$ enters after the return. The model presupposes the common returned signal and its reference phase. A misaligned earlier exchange could change both that signal and the work.
+
+\begin{theorem}[Exact error threshold]\label{thm:cap}
+Put $q_*=\min(Td,\pi/2)$ and $w=\max\{0,(1-2\rho)q_*-2b\}$. An adaptive procedure guaranteed to terminate with the correct history for every allowed error exists exactly when
+\begin{equation}\label{eq:sharp}
+ \boxed{\displaystyle e<\frac{15}{8}\sin w.}
+\end{equation}
+At most $M-1$ binary readings suffice. The impossibility includes procedures using the full real readings.
+\end{theorem}
+\begin{proof}
+For sufficiency, take the largest and smallest supplies $v,u$ still possible. Set $t=q_* /(v-u)\le T$. Center the two phases at $-\pi/4$ by setting $a=-\pi/4-t(v+u)/2$. Their nominal offsets are $\pm q_*/2$. The angular error has magnitude at most $\rho q_*+b$. Consequently twice the offset for the upper candidate lies in $[w,2q_*-w]\subseteq [w,\pi-w]$, and for the lower in its negative. Since $\cos(-\pi/2+x)=\sin x$, the true readings lie on opposite sides of $17/8$ by at least $(15/8)\sin w$. The reported side rules out one extreme. Repeating leaves one candidate.
+
+For necessity, consider the closest pair. After any settings $a,t$, subtract a multiple $k\pi$ of the period to make the phase difference $x=td-k\pi$ satisfy $|x|\le\min(td,\pi/2)\le q_*$. For $t>0$ give the higher supply the error $-\rho x/t$ and the lower supply the opposite error. Both are allowed. Their new phase difference modulo the period is $(1-2\rho)x$. For $t=0$ the phases already agree.
+
+Opposite phase errors of at most $b$ can reduce this difference to magnitude at most $w$. The cosine subtraction formula now gives
+\[
+ \abs{P(\theta)-P(\theta')}\le(15/4)\sin w .
+\]
+If \eqref{eq:sharp} fails, the midpoint of the two energies can be reported for either history. After this common answer the observer makes the same next choice. This argument continues down any terminating decision tree, so no such tree distinguishes the pair.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=9.5cm,y=3.3cm,font=\small]
+ \draw[black!45] (0,0) -- (1.12,0) (0,0) -- (0,1.04);
+ \foreach \x/\lab in {0/0,.5/{\pi/4},1/{\pi/2}}{
+   \draw (\x,0) -- (\x,-.018) node[below] {$\lab$};}
+ \foreach \y/\lab in {.5/{1/2},1/1}{
+   \draw[black!15] (0,\y) -- (1.08,\y);
+   \node[left] at (-.01,\y) {$\lab$};}
+ \draw[black!40,dashed] (1,0) -- (1,1);
+ \draw[deep,very thick,domain=0:1,samples=80] plot (\x,{sin(90*\x)}) -- (1.08,1);
+ \draw[berry,very thick,domain=0:1,samples=80] plot (\x,{sin(45*\x)}) -- (1.08,{sin(45)});
+ \node[deep,anchor=west,fill=white,inner sep=1pt] at (.19,.79) {$\rho=0$};
+ \node[berry,anchor=west,fill=white,inner sep=1pt] at (.59,.28) {$\rho=1/4$};
+ \node[anchor=north] at (.54,-.19) {Maximum slope $\times$ minimum gap, $Td$};
+ \node[rotate=90] at (-.14,.53) {Error ceiling $\,/\, (15/8)$};
+\end{tikzpicture}
+\caption{[Calculated] The best guaranteed error margin when $b=0$. The region strictly below each curve permits identification. Increasing the slope limit past $\pi/(2d)$ cannot help, even with arbitrarily many fresh trials.}
+\label{fig:meter}
+\end{figure}
+
+\subsection{One pulse per binary digit}
+
+At $T\ge\pi/(2d)$, condition \eqref{eq:sharp} becomes
+\begin{equation}\label{eq:ceiling}
+ \pi\rho+2b<\pi/2,\qquad e<\tfrac{15}{8}\cos(\pi\rho+2b).
+\end{equation}
+Whenever this permits a positive margin, every smaller cap gives a strictly lower ceiling. \calculated\ The two families constructed above have equally spaced supplies $v_m=v_0-md$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+History & Initial supply & Spacing $d$ & $v_0$\\
+\midrule
+$H_m$ & $21$ & $9/M$ & $15-d/4$\\
+$W_m$ & $42$ & $18/M$ & $30-d/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $M=4^n$, $n\ge1$. Even the smallest supply reduced by $d/2$ exceeds three. All the earlier right withdrawals are monotone on the seed, so the allowed supply error can already be present at preparation.
+
+\begin{corollary}[Binary reading at the full error threshold]\label{thm:bits}
+Under \eqref{eq:ceiling}, $2n$ binary readings at slopes at most $\pi/(2d)$ suffice to identify the history. This is optimal among binary procedures.
+\end{corollary}
+\begin{proof}
+Start at digit $j=0$ with $r_0=0$. Once the low $j$ digits are known, put $r_j=m\bmod 2^j$ and set
+\[
+ t_j=\frac{\pi}{2d\,2^j},\qquad a_j=-t_j(v_0-r_jd).
+\]
+With the errors in \eqref{eq:errors}, the cosine becomes
+\[
+ (-1)^{\lfloor m/2^j\rfloor}\cos(2t_j\xi+2\psi).
+\]
+The last argument has magnitude at most $\pi\rho+2b$. Thus an observation above $17/8$ means digit zero, and below means digit one. Repeat through $j=2n-1$. The binary leaf count again gives the lower bound.
+\end{proof}
+
+The settings use the descending powers of two familiar from adaptive phase estimation \cite{higgins}. They cost a total slope $\pi(1-1/M)/d$. The number of readings grows logarithmically, but the strongest setting grows linearly in $M$. At a bounded rate of phase accumulation per unit energy this requires time.
+
+\section{The cost of seeing a difference}\label{sec:pricesummary}
+
+How much does the phase control buy? Take $M=4^n$ histories $H_m$ and allow the initial supply to differ from $21$ by up to $7/(2M)$ in either direction. The gap between adjacent nominal supplies is $9/M$, leaving $2/M$ between the two closest possible values. Require the same experiment to work throughout each uncertainty interval.
+
+\textbf{With the phase control.} Now $\rho=7/18$. At zero phase error, any detector error strictly below $(15/8)\cos(7\pi/18)$ permits recovery of all $2n$ bits. The largest phase slope is $\pi M/18$. The detector tolerance stays fixed as $M$ increases, at the cost of the growing phase slope. That slope must also be accurate. \bound\ It acts on a remaining supply of about $15$, so to leading order a fractional slope error $\varepsilon$ shifts the phase by $5\pi M\varepsilon/6$. This shift and any other phase error share one allowance. At detector error $e$, Theorem~\ref{thm:cap} allows a total phase error below $\tfrac12\bigl[\arccos(8e/15)-7\pi/18\bigr]$. For a perfect detector the allowance is $\pi/18$, which requires $\varepsilon$ below about $1/(15M)$. It falls to zero as $e$ approaches the ceiling above.
+
+\textbf{With the three original exchanges.} A test asking whether $m\le k$ uses just $6n+5$ right pulses if it need only decide exact completion. The loss on failure can be arbitrarily hard to see. Ask instead that a single fixed sequence, funded in full over the upper range of supply, end over the lower range with at most half its ideal product of inner intensities. Let both ideal final intensities be at least $1/M$. For the smooth drive \eqref{eq:smooth}, the minimum number of right pulses is asymptotic to
+\[
+ \frac{\exp(M/2)}{2\mathrm e}.
+\]
+Here $\mathrm e$ denotes Euler's number. This is a count of $q$ pulses. It excludes other operations, resets and the time required to set controls. Appendix~\ref{sec:time} gives the general law. For example, replacing the loss near zero by $\kappa(d_+)^2$, $\kappa>0$, gives $(\log 2)M^2/\kappa$ to leading order. The exponential cost comes from the specified flat response. The detector also has to work harder. The construction ends with $C$ at intensity $1/M$ or at most half of that, so a threshold there tolerates an absolute error below $1/(4M)$.
+
+\textbf{Other limits.} The histories can also amplify a small stray input. Appendix~\ref{sec:leak} replaces $W_m$ by a family that alternates the two outer ports. It proves that this family, with identity maps for histories and completion tests, can tolerate independent stray intensities of order $M^{-3/2}$ at the outer ports, and that this order is optimal under its supply constraints. Appendices~\ref{sec:range}--\ref{sec:lit} give separate limits for long tests with a visible output. The two estimates concern different demands on the detector.
+
+\section{What an experiment could decide}\label{sec:observation}
+
+The four-pulse experiment is the most direct one to try. It uses no fine intensity scale. First calibrate the gain, the intensity unit, the right store's usable zero and the half-unit cutoff independently of the two histories. Measure the depletion of each store over a funded pulse. The energy transferred in that pulse must agree with the change in signal energy. A balance inferred solely from the desired output would make the test circular.
+
+The hypothesis under test is that the fourth response depends on the returned signals alone. Two properties of the apparatus together fix the thresholds. Each store pays exactly for its own pair, and a pulse has its full gain exactly when its store ends at or above the usable zero. Energy conservation alone gives neither. Verify both on isolated pulses, with ample supply and with too little, before the comparison. Observing the thresholds then shows that a store at each pair accounts for the difference in this apparatus. The controls below ask whether that store is the whole explanation.
+
+Prepare the same signals, stores and phases on each run. Randomly select $X$ or $Y$. On control runs stop after three pulses and compare the complex outputs. On the other runs isolate the order selector after three pulses and issue the same $q$ from a separate control. Observe only the final $C$ signal. Distinguish a change in gain from a difference in pulse duration, switching transients or phase. Reset all the stores between runs.
+
+\textbf{Predictions.} With the stated inputs and calibration, the threshold sweep in \eqref{eq:threshold} gives $15/4$ and $6$ for full gain. \bound\ At $R=5$ the ideal high output is $4$ and the low output cannot exceed $7/2$. A run-dependent error budget must include both preparation and readout. For example, with all other settings exact and $\abs{R-5}\le\eta<1/2$, the low output is at most $7/2+\eta$ and the high output is still $4$. The midpoint of these bounds allows absolute readout error below $1/4-\eta/2$. Gain errors enter separately. If both $q$ gains after $X$ fall short by the same fraction $\varepsilon$, the high output is $4(1-\varepsilon)^2$. \calculated\ It reaches the midpoint $15/4$ at $\varepsilon\simeq3.2\%$. Calibrate the gain at the supplies these pulses meet, $5$, $17/4$ and $2$.
+
+\textbf{Controls.} Supply the last pulse from a fresh, fully charged store. The output should be $4$ in both cases. Alternatively allow both pairs to draw from a common store throughout, with sufficient headroom for the intermediate requests. Then identical returned signals imply identical remaining energy. A surviving separation in either control would demand examination of the proposed state description, including the phase reference and the switching mechanism.
+
+\textbf{A test with all pulses funded.} Repeat at $R=8$. On one set of trials, vary the initial right phase by equal small angles of opposite sign. The central differences of the outgoing conjugate quadratures should approach the two rows of Section~\ref{sec:response}. Compare the works they give through \eqref{eq:workphase} with the independently observed changes of action. On a second set keep the starting phases aligned and choose the phase setting only after the return. Use $t=2\pi/9$ and $a=-t(8-3/4)$ or use zero for both. The prediction for $(X,Y)$ is $(4,1/4)$ with the phase control and $(4,4)$ without it. This comparison is independent of the response below the usable zero.
+
+\section{Which part of a history survives?}\label{sec:discussion}
+
+Moore's experiments on sequential machines distinguish states by later inputs \cite{moore}. Supply and storage are central to dissipative systems \cite{willems}, and a work store can be included explicitly in a thermodynamic process \cite{work}. Driven cycles can transport a quantity while the driven system returns \cite{pumps}. Finite available energy affects amplifier response in ordinary pulse physics \cite{frantz}. The present prediction depends on the particular stores and their couplings. A laboratory observation of depletion alone would leave that mechanism undetermined. The proposed controls test for separate, finite supplies. Other physical models with those supplies can give the same answers.
+
+The relationship between a derivative and a transferred physical quantity also has precedents. Generalized Wigner--Smith operators relate a scattering derivative with respect to position to momentum transfer \cite{ambichl}. Here the parameter is a work store's phase. The symplectic pairing determines the debit of \emph{that store} from the returned signal. A common change of every phase would miss the distinction. In the aligned linear model it simply rotates the frame of the whole product, which agrees for the two histories.
+
+Energy constraints on feasible paths and discounted sums have been studied in quantitative languages \cite{kleene,words}. Here the changing intensities implement the discount and the same three exchanges implement the threshold. Geometric phase settings are familiar in metrology \cite{higgins}. Theorem~\ref{thm:cap} asks a different question. It identifies the exact worst-case error at which even one pair in a finite list can always give a common answer, for the stated meter and controls.
+
+The particular conclusion about order is narrow and testable. After a common return to lit inner signals, with dark outer ports and room in the left store, the possible forward exchanges are completely ordered by accessible work. The calibrated phase response determines that order. A second store that cannot supply the requested contact can hold the missing energy without changing the answer. A pool that can supply either contact removes the difference.
+
+In the opening experiment the fourth exchange encounters two units of usable energy or four and a quarter. Either amount is a fact about the present. A history matters to a later experiment through the differences that the experiment can still use.
+
+\appendix
+\section{The price from the extremes of local work}\label{sec:general}
+
+Use any complex two-by-two matrices $P,W,Q$ on $AB,BC,CD$, respectively, acting as the identity on the other signals. Call the orders $PWQ$ and $QWP$ \emph{matched} if their final linear maps agree on every input. Let $\Delta$ be the signal energy increase at $P$ in the first order minus that at $P$ in the second. On funded runs, it is the difference in the two debits of the left store. Read the store only after the run. If the middle operation is active, it has its own supply.
+
+Write $w=W_{BB}$, $\gamma=W_{BC}$, $\zeta=\gamma Q_{CC}$, with indices named for the signals. The price of $P$ is $\pi(P)=\Tr(P^*P)/2-1$. For invertible $P$ the inverse has the same price exactly when $|\det P|=1$ \cite{exchange}. This follows by writing out the two-by-two inverse.
+
+\begin{theorem}[Extreme work differences]\label{thm:extreme}
+Suppose the orders are matched and $|\det P|=1$. Over inputs of total intensity one let $\Delta_-,\Delta_+$ denote the minimum and maximum of $\Delta$. Then
+\begin{equation}\label{eq:area}
+ \Delta_-\le0\le\Delta_+,\qquad
+ (-\Delta_-)\Delta_+=2\pi(P)|\gamma|^2 .
+\end{equation}
+In particular, when $\gamma\ne0$ matching requires $P_{AB}=Q_{CD}=0$ and $P_{BB}Q_{CC}=1$. Every nonunitary $P$ in this case gives both signs on suitable inputs.
+\end{theorem}
+\begin{proof}
+Write $P^*P-I=\left(\begin{smallmatrix}a_0&b_0\\\bar b_0&k\end{smallmatrix}\right)$. Comparing the coefficients of $b$ in the final $A$ signal and of $a$ in the final $B$ signal gives
+\[
+ (w-1)P_{AB}=(w-1)P_{BA}=0 .
+\]
+In particular $(w-1)b_0=0$. For $\gamma\ne0$, comparison of the $c$ and $d$ coefficients at $B$, and of the $c$ coefficient at $A$, gives
+\[
+ P_{BB}Q_{CC}=1,\qquad Q_{CD}=P_{AB}=0.
+\]
+When $W_{CB}$ is also nonzero the reflected argument forces both outer matrices to be diagonal. We do not need this additional restriction.
+
+In either case the second order presents $(a,wb+\zeta c)$ to $P$. Subtract the two quadratic forms for its work. The coordinate $d$ drops out, and on $(a,b,c)$ the matrix of $\Delta$ is
+\begin{equation}\label{eq:arrow}
+ F=
+ \begin{pmatrix}
+   0&0&-b_0\zeta\\
+   0&k(1-|w|^2)&-k\overline w\zeta\\
+   -\overline{b_0\zeta}&-kw\bar\zeta&-k|\zeta|^2
+ \end{pmatrix}.
+\end{equation}
+Its determinant vanishes because $(w-1)b_0=0$. The two remaining eigenvalues have sum $k(1-|w|^2-|\zeta|^2)$ and product
+\[
+ -(|b_0|^2+k^2)|\zeta|^2 .
+\]
+To evaluate this product put $s=1+k$, the squared norm of column $B$ of $P$. Expanding $\det(P^*P)$ gives
+\begin{equation}\label{eq:gram}
+ |b_0|^2+k^2=2\pi(P)s+1-|\det P|^2.
+\end{equation}
+For $\gamma\ne0$, $s=|P_{BB}|^2$ and $s|\zeta|^2=|\gamma|^2$. For $\gamma=0$ this last equality also holds. The product is therefore $-2\pi(P)|\gamma|^2$. The spectral theorem gives the extrema including the zero eigenvalues. The singular values of $P$ have product one, so $\pi(P)$ is positive unless both equal one.
+\end{proof}
+
+\subsection{Six preparations suffice}
+
+The same information can be found without optimizing over inputs. For a unit input at a single signal write $e_A,e_B,e_C$. In this paragraph allow arbitrary $P,W,Q$, including unmatched orders. Use the six inputs
+\[
+ e_B,\quad e_C,\quad e_A+e_C,\quad e_A+i e_C,\quad
+ e_B+e_C,\quad e_B+i e_C .
+\]
+In every trial $d=0$. Denote the six debit differences in order by $B_0,C_0,U,U_i,V,V_i$. Put
+\begin{align*}
+ v_0&=(U-C_0+i(C_0-U_i))/2,\\
+ w_0&=(V-B_0-C_0+i(B_0+C_0-V_i))/2,\\
+ Z&=|v_0|^2+|w_0|^2-B_0 C_0 .
+\end{align*}
+
+For arbitrary matrices the difference form may also contain an $a,b$ cross term. No listed preparation has both coordinates nonzero. Expansion on the six inputs therefore still gives
+\[
+ v_0=-b_0\zeta,\qquad w_0=-k\bar w\zeta,\qquad
+ B_0=k(1-|w|^2),\qquad C_0=-k|\zeta|^2 .
+\]
+Hence $Z=(|b_0|^2+k^2)|\zeta|^2$. Let $F_L$ be the total final intensity at $A,B$ for the second order on $e_C$. Then $F_L=s|\zeta|^2$, and $F_L+C_0=|\zeta|^2$. Let $D_L$ be the sum of the first-order left debits on $e_A+e_C$ and $e_B$. These are the two diagonal entries of $P^*P-I$, so $D_L=2\pi(P)$. From \eqref{eq:gram},
+\begin{equation}\label{eq:residual}
+ Z-D_L F_L=(1-|\det P|^2)(F_L+C_0).
+\end{equation}
+For invertible $P$ with $F_L+C_0>0$, the two prices agree exactly when this observed residual vanishes. If $F_L+C_0=0$, both sides vanish for every determinant and the comparison says nothing about reversibility. For matched orders $F_L=|\gamma|^2$, visible in the first order on $e_C$. With $|\det P|=1$ the same six readings give $Z=(-\Delta_-)\Delta_+$.
+
+\textbf{Example.} Take the original $p,r,q$. The work difference is $-3|b|^2/4+3|c|^2$. Its signed extremes are $-3/4$ and $3$. Their product in absolute value gives $9/4$, twice the price $9/8$. Here an equal pair of lit inputs gives a difference of $9/4$ on total intensity two. The agreement of these two numbers is specific to the swap and the calibrated input.
+
+The measurements in this appendix allow a reading of the store after a run. The comparison theorem in the main text uses the more restrictive experiment in which the observer requests a later operation and sees the signals alone.
+
+\section{A classical apparatus that conserves energy}\label{sec:canonical}
+
+The work balances can be part of Hamiltonian mechanics. We give the degrees of freedom, the drive and the preparation on which \eqref{eq:pulse} follows. This also specifies the phase reference used by the apparatus.
+
+\subsection{Signal and store coordinates}
+
+Regard one complex signal as two real positions, and give each position a conjugate coordinate. Stack the positions of an active pair into $z$ and their conjugates into $y$. Use the ordinary real inner product. In chosen units, for $X=(z,y)$ the energy and symplectic form are
+\[
+ {\cal E}(X)=\|z\|^2+\|y\|^2,\qquad
+ \Omega(X,X')=2(\ip{z}{y'}-\ip{z'}{y}) .
+\]
+With the convention $\Omega(X_H,\cdot)=\dd H$, the free flow is
+\[
+ \Phi_t(z,y)=(z\cos t+y\sin t,\ y\cos t-z\sin t).
+\]
+The store has angle $\theta$, positive action $I$, form $\dd\theta\wedge\dd I$ and energy $I$. Use coordinates
+\begin{equation}\label{eq:rotate}
+ (X,\theta,I)\longmapsto
+ (\Phi_{-\theta}X,\theta,J_{\rm tot}),\qquad J_{\rm tot}=I+{\cal E}(X).
+\end{equation}
+This change is canonical. In the differential of the first component, variation of $\theta$ adds minus the free vector field times $\dd\theta$. Since contraction of that field with $\Omega$ is $\dd{\cal E}$, the pullback contributes $-\dd\theta\wedge\dd{\cal E}$ in addition to $\Omega$. This cancels the extra term in $\dd\theta\wedge\dd J_{\rm tot}$.
+
+As a first illustration, in these coordinates apply an invertible real signal map $F$ to $z$ and $F^{-\mathsf T}$ to $y$, leaving $\theta,J_{\rm tot}$ fixed. The inverse transpose preserves the pairing. Undoing \eqref{eq:rotate} gives a canonical operation with
+\[
+ I'=I+{\cal E}(X)-{\cal E}(X').
+\]
+At $\theta=0,y=0$ this implements $F$ on the positions and the desired work transfer to the store, wherever the operation is funded. We next give a smooth version that takes care of the lower limit on $I$.
+
+\subsection{Driving a pair}
+
+In the coordinates of \eqref{eq:rotate} write $z_1,z_2$ for the two signals and use the same convention for $y$. Put $\chi(s)=1-S(-2s)$ with $S$ from \eqref{eq:smooth}. The usable supply is $s=J_{\rm tot}-{\cal E}-2$. Use the interaction Hamiltonian
+\begin{equation}\label{eq:ham}
+ {\cal H}=K\chi(s)\bigl(\ip{z_1}{y_1}-\ip{z_2}{y_2}\bigr).
+\end{equation}
+It is independent of $\theta$, so $J_{\rm tot}$ is constant. At $y_1=y_2=0$ the factor multiplying $\chi$ vanishes. Thus all terms containing derivatives of $\chi$ drop out there. The conjugates remain zero, the angle stays fixed in the interaction picture, and
+\[
+ \dot z_1=\tfrac12 K\chi(s)z_1,\qquad
+ \dot z_2=-\tfrac12 K\chi(s)z_2.
+\]
+For incident intensities $u,w$, initial usable supply $v$ and accumulated log intensity gain $f$, this is the scalar equation
+\[
+ \dot f=K\chi\bigl(v-u(e^f-1)-w(e^{-f}-1)\bigr),\qquad f(0)=0 .
+\]
+Its smooth bounded field gives a unique solution. The increase of pair energy is convex as a function of $f$. If the initial and requested final supplies are nonnegative, the entire interval $0\le f\le K$ is funded. Hence $f(t)=Kt$ for the unit pulse. At usable supply $-1/2$ the field vanishes, so a run starting above that cutoff stays above it. In particular $I$ stays positive.
+
+For $p$ use $A,B$ in that order and the left store. For $q$ use $C,D$ and the right store. At the seed $p$ only deposits energy and $q$ obeys \eqref{eq:pulse}. The two passive swaps permute positions and conjugates together. For example, on two phase points $X_1,X_2$ the Hamiltonian $(\pi/2){\cal E}(X_1-X_2)$ fixes their sum and rotates their difference by $\Phi_{\pi t}$. At unit time it interchanges them and preserves their total energy.
+
+\subsection{Preparation and domain}
+
+\assumed\ A common external schedule selects the successive interactions. Use matched store phases at the start and zero conjugate signals in the common rotating frame. Equivalently include the sum of the free energies in the Hamiltonian and remove the common free rotation when reporting the signals. Each interaction conserves this sum. At the end of each swap the conjugate signals are again zero. A unit pulse can also be scheduled with a nonnegative smooth envelope of integral one, since this only changes the time parameter of its flow.
+
+The schedule is a resource. We assume it does not transmit the chosen history to the later test. The apparatus does not derive an autonomous clock, a way to erase the schedule or a bound on the cost of switching. The statements about intensity and work refer to the specified signal and store variables.
+
+The finite supplies used in the text suffice on the seed. For example, in the construction of Theorem~\ref{thm:main}, a right store starting with $R$ can deliver at most $R+1/2$ even during an underfunded test. The left store with initial usable balance $5$ needs room for at most $R+1/2+2$ further units by total energy conservation. The last two units are the initial signal energy. The same argument applies to the identity cycles with their larger initial supply.
+
+For any fixed depth, the first histories have strict supply margins on the seed. Every ideal balance at a letter boundary is a continuous function of the input amplitudes. For the finitely many histories and boundaries there is a common open neighborhood of the seed in signal space on which these margins remain positive. The pair calculation then gives the ideal maps on that neighborhood for the prepared phases and conjugates. The neighborhood can shrink with depth. In particular the first half of \eqref{eq:echo} can greatly amplify a small nonzero signal at $A$ even though the complete map is the identity. Appendices~\ref{sec:leak} and \ref{sec:lit} determine how fast the tolerance must shrink.
+
+These domain restrictions separate the algebraic equality for every input from a physical comparison with finite resources. The apparatus delivers the ideal transformation on its funded domain, then responds by the same equations to a request beyond it.
+
+\section{What binary answers identify}\label{sec:inverse}
+
+Return to strictly increasing $h$, fixed $g>1$, equal lit inputs of intensity $x$ and initial right supply $R>0$. Allow repeated preparations. Suppose the observer knows only which finite sequences complete. Even $g$ and $h$ may be unknown.
+
+\subsection{Count how much remains}
+Track integers $(i,j)$ starting at $(0,0)$. A $p$ subtracts one from $i$, a $q$ adds one to $j$, and $r$ interchanges the two. The ideal intensities after a sequence $w$ are $(xg^i,xg^j)$. For an integer $k\ge\max(0,-i)$ test
+\begin{equation}\label{eq:trials}
+ w\,p^{k+i}(prqr)^a,\qquad a=0,1,2,\ldots
+\end{equation}
+on fresh preparations. The right bill is $C(w)+a\delta_k$ with $\delta_k$ from \eqref{eq:tick}. Under strict completion the number of successful $a$, including zero when successful, is
+\begin{equation}\label{eq:counts}
+ N_w(k)=\left\lceil\frac{(R-C(w))_+}{\delta_k}\right\rceil,
+ \qquad z_+=\max(z,0).
+\end{equation}
+Let $N_0$ denote the count for the empty word. Since $\delta_k\to0$, $N_0(k)\to\infty$. The two ceiling errors lie in $[0,1)$. Subtracting the second multiplied by $(1-C(w)/R)_+$ from the first gives absolute error less than one. Thus
+\begin{equation}\label{eq:ratio}
+ \left|\frac{N_w(k)}{N_0(k)}
+       -\bigl(1-C(w)/R\bigr)_+\right|<\frac1{N_0(k)}.
+\end{equation}
+
+The same limit is accessible under completion allowing equality. A sequence has positive slack precisely when some sufficiently small extra positive charge can be funded. To make this charge use $p^{k+i}prqr$ after that sequence. Thus the full set of answers with equality allowed determines all strict answers. This statement uses an unbounded family of possible queries. An individual failure at one resolution does not decide equality.
+
+\subsection{The complete information in the answers}
+
+Write $h_j=h(xg^j)$ for integer $j$, and $d_j=(h_{j+1}-h_j)/R$. Call an index accessible if
+\begin{equation}\label{eq:accessible}
+ (h_j-h_0)_+ + R d_j \le R ,
+\end{equation}
+using $<$ instead of $\le$ for strict completion.
+
+\begin{theorem}[Identification]\label{thm:identify}
+Given the full collection of answers, with no uniform bound on sequence length, two such apparatuses agree exactly when their accessible index sets agree and the normalized increments $d_j$ agree there. Use the same convention in both.
+\end{theorem}
+\begin{proof}
+To present level $j$ at $C$, use $q^j$ for $j\ge0$ and $p^{-j}r$ for $j<0$. The cost is $(h_j-h_0)_+$. No cheaper sequence exists. Follow the signal now at $C$ backward through every swap. Its total increases are at least its net increase, and all right charges are nonnegative. Thus \eqref{eq:accessible} means exactly that some completed sequence includes a $q$ from that level.
+
+The indicated cheapest preparation followed by $q$ tests accessibility. For an accessible level, apply \eqref{eq:ratio} before and after this $q$ and subtract the two limiting fractions. The result is $d_j$, including when the last pulse exhausts the supply.
+
+Conversely, consider any successful sequence in the first apparatus. Its integer levels are fixed by its letters alone. Every $q$ uses an accessible index and adds the same normalized cost in the second apparatus. Every prefix therefore satisfies the same supply constraint there. Interchange the apparatuses to finish.
+\end{proof}
+
+\textbf{A real ambiguity.} Take $x=1$ and the same right supply. With $h(u)=u,\ g=4$ or $h(u)=u^2,\ g=2$, the entire sequence of energies is $h_j=4^j$. All binary answers agree. Yet the pair prices are $9/8$ and $1/4$. The mixer calibration in Theorem~\ref{thm:width} distinguishes the two cases.
+
+\subsection{Recovering the gain after calibration}
+
+For $h(x)=cx$, the unknown unit $c$ and unknown $R$ cancel. Indeed $\delta_k/\delta_{k+1}=g$. If $n=N_0(k)$ and $m=N_0(k+1)$ then $n-1<R/\delta_k\le n$ and $m-1<gR/\delta_k\le m$. It follows that
+\begin{equation}\label{eq:gain}
+ \frac{m-1}{n}<g<\frac{m}{n-1}\quad(n>1),\qquad
+ \lim_{k\to\infty}\frac{N_0(k+1)}{N_0(k)}=g .
+\end{equation}
+Thus binary continuation answers suffice for the price in this calibration. The table gives counts at the first four scales. Each column uses preparations of the same apparatus.
+
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{13pt}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$k$ & $\delta_k$ & $N_0(k)$ & $N_X(k)$ & $N_Y(k)$\\
+\midrule
+0 & $3/4$   & 7   & 6   & 3\\
+1 & $3/16$  & 27  & 23  & 11\\
+2 & $3/64$  & 107 & 91  & 43\\
+3 & $3/256$ & 427 & 363 & 171\\
+\bottomrule
+\end{tabular}
+\caption{[Calculated] Strict completion counts at $x=1$, $g=4$, $R=5$ and $h(x)=x$. Each count is the index of the first failure in \eqref{eq:trials}.}
+\label{tab:counts}
+\end{table}
+
+The fractions in the last row estimate $17/20$ and $2/5$, the respective fractions of the initial right supply remaining after $X$ and $Y$. Each error is less than $1/427$. The last two entries in the $N_0$ column give $426/107<g<427/106$.
+
+This inverse question differs from reading the local order itself. Two histories with the same final signals and the same right debit are indistinguishable by all these questions. For example, $XY$ and $YX$ have the same bill and the same final signals at the seed. They already differ at the first encounter of $B$.
+
+\section{How much stray light can the histories tolerate?}\label{sec:leak}
+
+In \eqref{eq:map} the gain on a nominally dark port grows with depth. A small input there can consume the entire left supply. Even an echo that restores the input at the end may run out of energy halfway through. We can avoid this problem by changing which outer signal participates at each depth. There is a limit to what any such choice can do.
+
+\assumed\ Use the four letters $p,q,r,s$, linear energy, initial supplies $(5,21)$ and unit intensities on $B,C$. The initial intensities on $A,D$ can each be anywhere in $[0,\eta]$, independently. A sequence completes if both balances stay nonnegative at every step. The same sequence must work throughout this uncertainty interval. A test is another finite sequence chosen after the first one, with no intermediate observations.
+
+Suppose $M$ initial histories all complete and have the same ideal signal map. Bound each final outer intensity by $F\ge1$ when both outer inputs are one in the ideal calculation. This bounds the gain on each outer input since each goes to just one output. Require for every $i<j$ a test that always completes after $i$ and always fails after $j$.
+
+\begin{theorem}[Stray light and final gain]\label{thm:leak}
+For $M=4^n$, $n\ge6$, put $T=\min\{M,\max\{\sqrt M,F\}\}$. The supremum $\eta_*$ of admissible intensities satisfies
+\begin{equation}\label{eq:envelope}
+ \frac{T}{512 M^2}\ \le\ \eta_*\ \le\ \frac{201600 T}{M^2}.
+\end{equation}
+The lower bound uses histories with equal letter counts and one test for each cut $m\le k$. The upper bound allows arbitrary lengths and separate tests for every pair. If histories and tests must all be identities, the scale is $M^{-3/2}$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\draw[black!45,->] (0,0)--(11.4,0) node[right] {$F$};
+\draw[black!45,->] (0,0)--(0,2.9) node[above] {$T/M^2$};
+\draw[black!30,dashed] (4,0)--(4,.72) (8,0)--(8,2.32)--(0,2.32);
+\draw[very thick,deep] (0,.72)--(4,.72)--(8,2.32)--(11,2.32);
+\foreach \x/\t in {0/1,4/{\sqrt M},8/M}
+  \node[below] at (\x,0) {$\t$};
+\node[left] at (0,.72) {$M^{-3/2}$};
+\node[left] at (0,2.32) {$M^{-1}$};
+\node[deep,above,rotate=21.8] at (6,1.52) {$F/M^2$};
+\end{tikzpicture}
+\caption{\bound\ The scale in \eqref{eq:envelope} on logarithmic axes. Allowing some net amplification helps only between $\sqrt M$ and $M$. The curve gives the dependence on the parameters up to constant factors.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Why a small withdrawal exposes an outer signal}
+
+Compute four gross transfers for each history, with unit input intensities everywhere. Let $C,E$ be total increases and decreases on the inner pair, and $U,G$ the corresponding totals on the outer pair. When the outer inputs are both $z$, the right and left stores spend $C-zG$ and $zU-E$. This formula works for every prefix. At $z=0$, completion requires $C\le21$, so $E\le23$.
+
+For any pair $i<j$ the promised test forces
+\begin{equation}\label{eq:refund}
+ \eta G_j<C_j-C_i .
+\end{equation}
+Indeed $C_j>C_i$ by the test at zero, where the left store only gains and the test starts from identical signals. If the refund could cover this positive difference, set $z=(C_j-C_i)/G_j\le\eta$. The right balance after $j$ at $z$ equals that after $i$ at zero. Every test prefix then costs at most what it cost at zero on the right. On the left compare the two histories at the \emph{same} $z$. The common map gives $E_j-E_i=C_j-C_i$ and $U_j-U_i=G_j-G_i$. Hence the left balance after $j$ exceeds or equals that after $i$ by $zG_i$. Both stores can fund the test after $j$, a contradiction.
+
+Some three consecutive costs span at most $84/M$, by summing $M/4$ successive two-step differences starting at zero. Among the last two histories of this triple at least one contains a $q$ incident on an inner intensity $c\le16/M$. Otherwise each withdrawal in both is a multiple of $192/M$, since it equals three times an integer power of four. Write $U,G$ for this history. By \eqref{eq:refund}, $\eta G<84/M$.
+
+At that $q$ let $a,b,c,d$ denote \emph{intensities} in the unit calculation. The product $abcd=1$ is invariant. We have $b\le23<25$, $d\le4G/3$ from this very pulse, and $a+d\le2+U$. Consequently
+\begin{equation}\label{eq:pressure}
+ M\le400ad\le600(2+U)G,\qquad
+ 2+U\ge2\sqrt{ad}\ge\sqrt M/10 .
+\end{equation}
+In particular $U\ge\sqrt M/20$. For identity histories $G=U$, giving $\eta<1680/M^{3/2}$. In general $\eta U\le5+E\le28$ by left funding, hence $\eta\le10$. Multiplying the first bound in \eqref{eq:pressure} by $\eta^2M$ gives $(\eta M)^2<600\cdot48\cdot84<1600^2$.
+
+To incorporate the cap, put $f=\max\{\sqrt M,F\}$. At the endpoint $2+U\le G+2f$. If $G\le2f$, then \eqref{eq:pressure} gives $M\le2400 f G$. Otherwise $M\le1200G^2$, so $\sqrt M\le40 G$ and $M\le40 f G$. In both cases $\eta M^2<201600 f$. Together with $\eta M<1600$ this proves the upper bound.
+
+\subsection{Alternating the two outer inputs}
+
+We first attain the identity scale. Route the gain and loss on $B$ through a chosen port $i=A$ or $D$ by the following sequences in time order,
+\[
+ p_A=p,\quad p_D=sps,\qquad q_A=rsqsr,\quad q_D=rqr .
+\]
+Each $p_i$ divides the intensity on $B$ by four and multiplies the one on $i$ by four. Each $q_i$ reverses this signal action, charging the inner increase to the right store. Write $X_i=p_i q_i$ and $Y_i=q_i p_i$. Both are identity requests. At unit $B$ intensity their gross inner withdrawals are $3/4$ and $3$. At unit $i$ intensity their gross outer withdrawals are $3$ and $3/4$.
+
+For outer port $i$ let $h$ denote the other port. Begin with $i=A$, and use
+\begin{equation}\label{eq:balanced}
+ T^i_{\varnothing}=X_i^3 Y_h^2,\qquad
+ T^i_{jt}=Y_h^j X_i^{5-j}\,p_i\, T^h_t\,q_i .
+\end{equation}
+Each sequence is an identity. The gross inner cost satisfies exactly the recurrence for \eqref{eq:cost}, since the five loops and final rise cost $15/4+9j/4+3/4$ and the nested sequence costs one quarter as much. There are $6n+5$ each of $p,q$ and twice that many each of $r,s$. The local order at $B$ distinguishes $prr$ from $rrp$ in each loop, so it also distinguishes the digit strings.
+
+At intensities $x$ on $i$ and $y$ on $h$, a level costs at most $18x+15y/4\le9(2x+y)$ in gross outer increases, including the descent. This bound covers the last five loops too. The nested inputs are $(y,4x)$ in the new order. The quantity $2x+y$ therefore doubles at each depth. Summing gives a gross outer cost at most $54\eta\,2^n$ per history. Its total refund is the same by identity.
+
+Use the complementary digits for the test. For $\eta=1/(32M^{3/2})$, both histories together spend at most $108/(32M)$ on the outer pair. This is less than $5$ and less than the margin $9/(2M)$ in \eqref{eq:sum}. Every yes answer is funded at every prefix. Even the total refund cannot fund a no answer.
+
+\subsection{When a larger final gain helps}
+
+The identity construction suffices for $T\le16\sqrt M$. Otherwise choose integers $a,b$ with $a+b=n$ and
+\[
+ P=16^a\le T<16P,\qquad Z=4^{b-a}=M/P .
+\]
+Then $1\le Z\le P\le F$. Use one block per digit $j$ in order, followed by $X_D^3 Y_D^2$. The block is
+\begin{equation}\label{eq:routed}
+ Y_D^j X_D^{4-j}\ p_i q_D p_i,\qquad
+ i=A\ \text{for the first $a$ digits},\quad i=D\ \text{thereafter}.
+\end{equation}
+Every block divides $B$ by four in intensity and leaves $C$ unchanged. The gross inner withdrawal is $(15/4+9j/4)$ times the entering intensity at $B$. Thus the whole history costs $C_m-1+1/M$ on the inner pair by the same recursion. The counts of $(p,q,r,s)$ are $(6n+5,5n+5,10n+10,8a+12b+10)$.
+
+At outer intensities $(x,y)$ on $(A,D)$, the two possible blocks have the following effects.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Port $i$ & Next $(x,y)$ & Gross outer increase\\
+\midrule
+$A$ & $(16x,y/4)$ & $15x+(12-9j/4)y$\\
+$D$ & $(x,4y)$ & $(18-9j/4)y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\calculated\ The common final intensities are $(Px,1/M,1,Zy)$ on the stated inputs. All net factors are positive and the routing restores the port order, so the complex maps agree on every input. To test a cut, apply $q_D^n$, the complementary digit sequence using only $i=D$ in \eqref{eq:routed} including the final five loops, then $q_D^n$ again. Each train of rises spends $1-1/M$ on $B$. This restores \eqref{eq:sum}.
+
+For the first $a$ blocks the geometric sums bound the outer increase by $(P-1)x+16y$. The remaining $b$ blocks and final loops cost at most $(17\cdot4^b-6)y/4^a$, since the final loops cost $21/2$ times the entering $D$ intensity. The test adds at most $17Zy$, as its first rises divide $Zy$ by $M$. The total is at most $(P-1)x+(16+34Z)y$. The refund is at most $(17+34Z)y$ since $A$ retains its increase. For $\eta=P/(16 M^2)=1/(16 M Z)$ these bounds are at most $51/16$ and $51/(16M)$ respectively. As before the former fits the left store and the latter is smaller than the comparison margin. This proves Theorem~\ref{thm:leak}.
+
+\section{How many right pulses give a visible signal?}\label{sec:time}
+
+The short comparison in Theorem~\ref{thm:main} returns a product of one for yes and less than one for no. A shortfall of one part in a billion would count. What does it take to obtain a factor of two? The answer depends on the energy one must leave in the signals.
+
+\subsection{The observation and the drive}
+Start at the returned seed. The right supply $v$ is either at least $V$ or at most $V-D$, where $D>0$. We need the same sequence of $p,q,r$ in both cases. The choice of sequence may use $V,D$ and the response of the drive. It cannot use $v$. The left store has room for all deposits. Fix a log contrast $H>0$ and an intensity $u=4^{-n}$, $n\ge0$. Call the sequence a \emph{test} if
+\begin{enumerate}[label=\textup{(\roman*)},topsep=2pt,itemsep=0pt,leftmargin=2em]
+\item both ideal final inner intensities are at least $u$,
+\item for $v\ge V$ the entire sequence is funded,
+\item for $v\le V-D$ the final intensity product is at most $e^{-H}$ times its ideal value.
+\end{enumerate}
+We require (ii) and (iii) over the operating range, including the two boundary values. The bound below uses those two values alone. The construction works on both full ranges. Count all $q$ pulses in the test. Denote the minimum by $N_*$.
+
+\textbf{Response class.} \assumed\ A right pulse at positive input gives intensity gain $a\in[1,4]$ and withdraws the actual intensity increase. Its log loss $\ell=\log(4/a)$ obeys
+\begin{equation}\label{eq:ends}
+ L(-v_{\rm in})\le\ell\le L(-v_{\rm out}),
+\end{equation}
+where $L$ is nondecreasing and continuous, continuously differentiable near zero, zero at nonpositive arguments and positive at positive arguments. Equation~\eqref{eq:pulse} gives these bounds by integration. They imply full gain whenever the nominal cost is covered, since the actual withdrawal is then covered as well.
+
+\begin{theorem}[Supply, intensity and right pulse count]\label{thm:rate}
+Fix the response, $H$ and an upper bound for $V\ge1$. For all sufficiently small $D>0$ a test exists exactly when $u<D$. In that range, uniformly in $V$ and the allowed $u$,
+\begin{equation}\label{eq:rate}
+ N_*\,L(D-u)\longrightarrow H\qquad(D\downarrow0).
+\end{equation}
+A test attaining this limit can be read at $C$ alone.
+\end{theorem}
+
+\subsection{Why a brighter output costs time}
+
+Follow a proposed test backward from the two demanded final intensities. Some of the right supply is already committed to raising them. The earlier pulses have less of a deficit with which to produce contrast.
+
+\begin{lemma}[Energy still needed]\label{lem:tail}
+If both ideal final inner intensities are at least $u\ge0$, any remaining part of the sequence with $j$ right pulses costs at least $u(1-4^{-j})$ at the right.
+\end{lemma}
+\begin{proof}
+Passing backward through $p$ or $r$ preserves the lower bound on both preceding intensities. The last $q$ must supply at least $3u/4$. Before it the common lower bound is at least $u/4$. Repeating gives the geometric sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}, necessity]
+Start the low run at $V-D$. Each actual intensity remains at most its ideal value because $p,r$ preserve componentwise order and $q$ multiplies by at most four. Every right charge is therefore at most its nominal charge. The entire nominal bill is at most $V$. At the end of a right pulse with $j$ more to come, the actual deficit is at most
+\[
+ D-u(1-4^{-j}).
+\]
+The ratio of actual to ideal product is $\exp(-\sum\ell)$. For $N$ right pulses, \eqref{eq:ends} gives
+\begin{equation}\label{eq:sumloss}
+ H\le\sum_{j=0}^{N-1} L\bigl(D-u(1-4^{-j})\bigr).
+\end{equation}
+Since $L$ vanishes on the negative half-line, $L'(0)=0$. For small enough $D$ its slope is at most one on $[0,D]$. When $u\le D$, sum the excess above $L(D-u)$ to obtain
+\begin{equation}\label{eq:lower}
+ H\le N L(D-u)+\sum_{j=0}^{N-1}u\,4^{-j}
+             \le N L(D-u)+2D.
+\end{equation}
+If $u\ge D$, apply the same argument at the weaker lower bound $D$. It gives $H\le 2D$, impossible for small $D$. If $u<D$, \eqref{eq:lower} gives the required lower bound.
+\end{proof}
+
+The endpoint gains could in principle suffer very different losses. Using the product avoids having to know which signal is weaker. The test that follows puts the required contrast in one specified signal.
+
+\subsection{How to spend almost all the gap on the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}, construction]
+Write $d=D-u>0$, $l=L(d)$ and $A_H=3(2H+1)$. Reserve a small additional amount $t$. We will take $t=l$, but allow any $t\ge l$ tending to zero with $L(d-3t)\ge l/2$. Choose a number of repetitions $J$ and an intensity $y=4^{-h}$ by
+\begin{equation}\label{eq:probe}
+ J=\left\lceil\frac H{L(d-3t)}\right\rceil,\qquad
+ \frac{tl}{4A_H}\le y\le\frac{tl}{A_H}.
+\end{equation}
+Round the upper endpoint down to an allowed intensity. Then $h=O(\log(1/l))$ since $t\ge l$. Also $3y\le t$ and $3yJ\le t$ since $Jl\le2H+l$.
+
+\textbf{Spend a known amount.} Put $T=V-u-3/4-t$, positive for sufficiently small $D$. Use the signal at $B$ alone to draw a total between $T-3y$ and $T$ in ideal operation. For $x=1,1/4,\ldots,4^{-(h-1)}$, run as many repetitions of $prqr$ as fit within the remaining target, then apply one $p$. Each repetition returns $B$ to intensity $x$ and draws $3x/4$. Each $p$ outside the repetitions lowers the next scale by four. After the first scale at most three repetitions fit per scale. The unused amount at the last scale is less than $3y$. This stage ends ideally at $(y,1)$ and leaves the unit signal unchanged even in an underfunded run.
+
+\textbf{Draw on the untouched signal.} Apply $rprqr$. This asks for $3/4$ and ends ideally at $(1,y)$. We show that for every $v\le V-D$ the actual right balance now satisfies
+\begin{equation}\label{eq:deficit}
+ v_{\rm now}\le -d+3t .
+\end{equation}
+The ideal bill so far is at least $V-u-t-3y$, so the nominal deficit is at least $d-2t$. If $v_{\rm now}\le-d$ we are done. Otherwise the last $q$ has loss at most $l$ by \eqref{eq:ends}. Its actual input was $1/4$, so the withdrawal was at least $e^{-l}-1/4\ge 3/4-l$. It must have started with positive balance since $d+l<3/4$. Every earlier right pulse ended with a positive balance, hence was exact. Only this last pulse could have saved energy, at most $l\le t$, which gives \eqref{eq:deficit}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,every node/.style={font=\small}]
+ \node[anchor=west] at (.05,2.3) {Ideal pair};
+ \node[anchor=west] at (.05,.03) {Right cost};
+ \foreach \x/\lab in {1.05/{(1,1)},4.47/{(y,1)},7.53/{(1,y)},10.86/{(1,y)},14.09/{(1,z)}}{
+   \node at (\x,1.06) {$\lab$};}
+ \foreach \x/\w/\a/\b in {2.72/1.66/{\text{refine}}/{\le T},5.96/1.34/{rprqr}/{3/4},9.18/1.56/{(qrpr)^J}/{3yJ},12.50/1.5/{q^j}/{z-y}}{
+   \draw[->,thick,deep] (\x-\w/2,1.06)--(\x+\w/2,1.06);
+   \node at (\x,1.79) {$\a$};
+   \node at (\x,.03) {$\b$};}
+ \draw[berry,line width=.95pt] (8.1,-.4)--(10.25,-.4);
+\end{tikzpicture}
+\caption{\bound\ Schematic of the word and its costs. In the underlined stage the dim signal visits the amplifier $J$ times. Its ideal intensity returns to $y$ each time. Every loss remains in the actual signal.}
+\label{fig:train}
+\end{figure}
+
+\textbf{Repeat at low intensity.} Apply $(qrpr)^J$. In ideal operation each cycle draws $3y$ and returns $(1,y)$. In the low run the right balance never increases, so \eqref{eq:deficit} and \eqref{eq:ends} imply loss at least $L(d-3t)$ per cycle. The same signal experiences every loss. Its actual intensity is now at most $y e^{-H}$.
+
+\textbf{Raise the output.} Apply $q^j$ with $j=\max(0,h-n)$. Its ideal output at $C$ is $z=\max(y,u)$ and its cost is $z-y\le u$. The total ideal cost is at most $T+3/4+t+u=V$. Every ideal intermediate intensity is at least $y$. The low run ends at most at $z e^{-H}$ at $C$ and at most at one at $B$. This proves the contrast. A threshold of $z(1+e^{-H})/2$ works at $C$ with absolute error less than $z(1-e^{-H})/2$.
+
+\textbf{Count the pulses.} Take $t=l$. The mean value theorem gives $l=o(d)$ and
+\[
+ 0\le 1-\frac{L(d-3l)}{l}\le 3\sup_{0\le x\le d} L'(x)\longrightarrow0 .
+\]
+Thus $Jl\to H$. The other stages use $O(V+h+1)$ right pulses, a contribution tending to zero after multiplication by $l$. All bounds hold for arbitrary sequences $D\downarrow0$, $0<u<D$ on the allowed scale and bounded $V\ge1$. This proves \eqref{eq:rate}.
+\end{proof}
+
+\textbf{Counting every letter.} The least total number of letters is asymptotic to $2H/L(D-u)$. At high supply the ideal product of the two inner intensities ends at $4^{N-P}$ after $N$ right and $P$ left pulses. The inner energy never exceeds $2+V$, so the product is at most $(1+V/2)^2$ and $P\ge N-\log_2(1+V/2)$. This gives the lower bound. For the upper bound replace $(qrpr)^J$ by blocks $q^i r p^i r$ with $i$ fixed. A block has $i$ right pulses among $2i+2$ letters. Reducing $y$ by a factor depending only on $i$ leaves room for its larger cost $(4^i-1)y$, and the rest of the construction is unchanged. Now let $i$ increase.
+
+\Needspace*{10\baselineskip}
+\section{How faint must the signal become?}\label{sec:range}
+
+\subsection{Reading one of the histories}
+Put $\beta=1/M=4^{-n}$ and allow a closed interval of initial uncertainty,
+\begin{equation}\label{eq:noise}
+ \abs{R-21}\le \tfrac72\beta .
+\end{equation}
+For a nontrivial choice $0\le k<M-1$, the least remaining supply on the yes side occurs at $m=k$ with the smallest initial supply. The greatest on the no side occurs at $m=k+1$ with the largest initial supply. Their difference is $9\beta-7\beta=2\beta$. Thus
+\[
+ V=21-\tfrac72\beta-C_k,\qquad D=2\beta .
+\]
+Both extreme cases occur. Theorem~\ref{thm:rate} applies uniformly in $k$. Every ideal intensity is a power of four, so the largest possible common final lower bound for a fixed contrast at large $n$ is $\beta$. With this requirement and $H=\log2$,
+\begin{equation}\label{eq:specific}
+ N_* L(\beta)\longrightarrow\log2,\qquad
+ N_*\sim\frac{\exp(M/2)}{2e}\quad\text{for \eqref{eq:smooth}}.
+\end{equation}
+Indeed $L(\beta)\sim e(\log4)\exp(-M/2)$ for this response. The comparison in Theorem~\ref{thm:main} used only $6n+5$ right pulses. It asked for the sign of the loss. Here we ask for a factor of two in the output.
+
+\subsection{A constraint at every step}
+Require in addition that both ideal inner intensities be at least $b>0$ at every step, including the start and the end of the test. This is a requirement on the nominal signals. A low run deliberately makes one of them fainter. The scale that governs the nominal minimum is
+\begin{equation}\label{eq:width}
+ Y_\beta=\beta^2 L(\beta).
+\end{equation}
+
+\begin{theorem}[Intermediate intensity]\label{thm:range}
+Take \eqref{eq:smooth}, $D=2\beta$, $u=\beta$ and any fixed $H>0$, with $1\le V$ bounded. Tests satisfying the additional requirement and $N L(\beta)\to H$ exist exactly for $b=o(Y_\beta)$. At any speed $b/Y_\beta\le 2/(3H)+o(1)$. Conversely, $b=Y_\beta/(16A_H)$ is possible with $N L(\beta)<2H$ for all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Consider the last $2n$ amplifications. Their combined loss is at most $\rho=2nL(2\beta)\to0$. A test must eventually have more pulses than that. Those $2n$ need at least $\beta-\beta^3$ of ideal energy by Lemma~\ref{lem:tail}. Every additional remaining amplification costs at least $3b$. Repeating the argument for \eqref{eq:sumloss}, and extending the nonnegative sum, gives
+\begin{equation}\label{eq:range}
+ H-\rho \le \sum_{j=0}^{N-1} L(a-3bj)
+             \le P\sum_{j=0}^{N-1} e^{-jx},
+ \qquad a=\beta+\beta^3,\quad x=\frac{3b}{2a^2},
+\end{equation}
+where $P=K\exp(-1/(2a)+1/(1-2a))\sim L(\beta)$. For the second inequality, at $0<s\le a<1/2$ bound the denominator of $S(2s)$ below by $E(1-2s)$ and use $1/s\ge 1/a+(a-s)/a^2$. At $s\le0$ the loss is zero.
+
+The last sum is at most $1+1/x$ by integral comparison. Rearranging gives
+\[
+ b\le\frac{2a^2P}{3(H-\rho-P)}.
+\]
+For the sharper restriction at optimal speed use
+$(1+Nx)e^{-jx}\le1+Nx-jx$,
+which follows from $e^{jx}\ge1+jx$ and $j\le N$. Summing gives
+\[
+ Nx\left(H-\rho-\frac{N+1}{2}P\right)\le NP-(H-\rho).
+\]
+If $N L(\beta)\to H$, the right side tends to zero and the parenthesis tends to $H/2$. Hence $Nx\to0$, or $b=o(Y_\beta)$.
+
+Conversely use \eqref{eq:probe} with $d=\beta$, $l=L(\beta)$ and $t=\max(l,4A_H b/l)$. This gives $y\ge b$. If $b=o(Y_\beta)$, then $t=o(\beta^2)$. For $t/\beta^2\to c\ge0$ finite, direct division in \eqref{eq:smooth} gives
+\[
+ L(\beta-3t)/L(\beta)\longrightarrow e^{-3c/2}.
+\]
+Thus $c=0$ gives the optimal pulse count. For $b=Y_\beta/(16A_H)$ we have $c=1/4$ and the ratio tends to $e^{-3/8}>1/2$. The same construction gives the last assertion.
+\end{proof}
+
+\subsection{Why there is an optimal number of repetitions}
+
+There is a sharper answer between these bounds. Each visit to the right amplifier has two effects. It can increase the loss relative to the ideal signal. It also draws energy, so the high run has to set aside enough energy for every visit. A larger provision delays the onset of loss in the low run.
+
+\section{The limit even with unlimited time}\label{sec:curve}
+
+Keep $D=2\beta$, $u=\beta$ and the smooth response \eqref{eq:smooth}. Round $b\le1$ \emph{up} to the smallest available intensity $y=4^{-h}\ge b$. This makes no change to the allowed tests. Use the following dimensionless intensity and pulse budget,
+\begin{equation}\label{eq:scaled}
+ l=L(\beta),\qquad \alpha=\frac{3y}{2\beta^2 l},\qquad Nl\le T .
+\end{equation}
+For $t\ge0$ define
+\begin{equation}\label{eq:curve}
+ F(a,t)=\log\frac{a+\exp(t e^{-at})}{a+e^{-at}},\qquad
+ F_T(a)=\max_{0\le t\le T} F(a,t).
+\end{equation}
+At $T=\infty$ take the maximum over all finite $t$.
+
+\begin{theorem}[Optimal contrast]\label{thm:curve}
+Let $H>0$, $0<T\le\infty$, $1\le V$ bounded, and $\alpha$ in a fixed compact subinterval of $(0,\infty)$. For any $\varepsilon>0$ and sufficiently large $n$,
+\begin{align*}
+ H+\varepsilon\le F_T(\alpha)&\quad\Longrightarrow\quad
+  \text{a test exists within budget, readable at $C$},\\
+ F_T(\alpha)+\varepsilon\le H&\quad\Longrightarrow\quad
+  \text{no test exists within budget}.
+\end{align*}
+For each $a>0$, $F(a,t)$ has a unique maximum at a finite $t_*(a)$. The function $F_\infty(a)$ decreases continuously from infinity to zero.
+\end{theorem}
+
+The formula compares designs. To use $t/l$ repetitions at intensity $y$, set aside approximately $3yt/l$ units. This reduces the initial loss rate in units of $l$ to $e^{-\alpha t}$. As the signal weakens, it consumes less energy. Accounting for the resulting change in rate gives \eqref{eq:curve}. The hard part of the result is the upper bound. It covers arbitrary interleavings, including attempts to spread the losses over both signals. Appendix~\ref{sec:curveproof} proves it.
+
+The formulation with a margin matters. Successive available intensities differ by a factor of four. We can always realize an $\alpha$ in $[A,4A)$ for fixed $A>0$ and large $n$ by rounding $2A\beta^2 l/3$ up. We need no assumption about which values in that interval recur.
+
+\subsection{Can the output fall by half?}
+
+\calculated\ For $H=\log2$ the equation $F_\infty(a)=H$ has the solution $a\simeq 1.053751695$. Thus the critical \emph{rounded} intensity is
+\begin{equation}\label{eq:half}
+ y_{\rm crit}\simeq 0.702501130\,\beta^2 L(\beta).
+\end{equation}
+By Theorem~\ref{thm:curve}, below the critical coefficient by a fixed margin we can obtain the factor of two. Above it by a fixed margin no number of pulses suffices. The limit leaves the lower order terms at equality open.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.23cm,y=120cm,every node/.style={font=\small}]
+ \begin{scope}[shift={(-1.5,-.48)}]
+ \foreach \h in {.48,.49,.50,.51}{
+   \draw[black!18] (1.5,\h) -- (7,\h);
+   \node[anchor=east] at (1.49,\h) {$0\h$};}
+ \foreach \v in {2,3,4,5,6,7}{
+   \draw[black!40] (\v,.48)--(\v,.4793);
+   \node[below] at (\v,.4794) {$\v$};}
+ \draw[black!65] (1.5,.513)--(1.5,.48)--(7.06,.48);
+ \draw[deep,line width=1.25pt] plot coordinates {
+ (1.5,0.5101659) (1.6,0.5047201) (1.7,0.5002486) (1.8,0.4966031) (1.9,0.4936583) (2,0.4913078) (2.1,0.4894610) (2.2,0.4880405) (2.3,0.4869804) (2.4,0.4862238) (2.5,0.4857222) (2.6,0.4854338) (2.7,0.4853227) (2.8,0.4853583) (2.9,0.4855139) (3,0.4857669) (3.1,0.4860978) (3.2,0.4864901) (3.3,0.4869296) (3.4,0.4874041) (3.5,0.4879034) (3.6,0.4884189) (3.7,0.4889434) (3.8,0.4894708) (3.9,0.4899961) (4,0.4905151) (4.1,0.4910245) (4.2,0.4915216) (4.3,0.4920044) (4.4,0.4924711) (4.5,0.4929207) (4.6,0.4933522) (4.7,0.4937651) (4.8,0.4941592) (4.9,0.4945343) (5,0.4948906) (5.1,0.4952283) (5.2,0.4955477) (5.3,0.4958493) (5.4,0.4961337) (5.5,0.4964013) (5.6,0.4966530) (5.7,0.4968892) (5.8,0.4971106) (5.9,0.4973181) (6,0.4975121) (6.1,0.4976934) (6.2,0.4978628) (6.3,0.4980207) (6.4,0.4981679) (6.5,0.4983050) (6.6,0.4984325) (6.7,0.4985512) (6.8,0.4986614) (6.9,0.4987637) (7,0.4988587)
+ };
+ \draw[berry,line width=1.05pt,dashed] (2.723091,.485319)--(7,.485319);
+ \fill[berry] (2.723091,.485319) circle[radius=2.3pt];
+ \node[anchor=west,deep] at (4.55,.5035) {Provision for $t$};
+ \node[anchor=west,berry] at (4.26,.4877) {Best with budget $t$};
+ \node[anchor=west] at (1.47,.5153) {Low / ideal product};
+ \node[below] at (4.25,.4752) {Scaled number of right pulses $t$};
+ \end{scope}
+\end{tikzpicture}
+\caption{[Calculated] At $a=1$ the solid line gives $e^{-F(1,t)}$. The best available ratio $e^{-F_t(1)}$ follows it down and then stays level. Each point on the solid line uses its own initial provision. In any single run the relative product can only decrease or stay constant.}
+\label{fig:curve}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$a$ & $a t_*$ & $t_*$ & $F_\infty(a)$ & $e^{-F_\infty(a)}$\\
+\midrule
+0.25 & 1.587755 & 6.351021 & 2.152896 & 0.116147\\
+0.50 & 2.022126 & 4.044252 & 1.250385 & 0.286395\\
+0.75 & 2.390303 & 3.187071 & 0.909146 & 0.402868\\
+1.00 & 2.723091 & 2.723091 & 0.722949 & 0.485319\\
+1.25 & 3.033879 & 2.427103 & 0.603614 & 0.546832\\
+1.50 & 3.329801 & 2.219867 & 0.519790 & 0.594646\\
+2.00 & 3.892689 & 1.946345 & 0.408726 & 0.664496\\
+\bottomrule
+\end{tabular}
+\caption{[Calculated] Optima of the continuous bound. The last column is the limiting product ratio at the best provision. Actual settings use \eqref{eq:scaled}.}
+\label{tab:curve}
+\end{table}
+
+\section{Stray light during a long comparison}\label{sec:lit}
+
+The long tests repeatedly amplify the outer signal at $A$. Their duration puts a stringent condition on how dark that port must be. The condition can be determined on both sides.
+
+\assumed\ Use the original $p,q,r$ with both local drives as in Appendix~\ref{sec:canonical} and response \eqref{eq:smooth}. At the \emph{start of the test}, set the inner intensities to one and the left supply to five. The intensities at $A,D$ vary independently in $[0,\eta]$, with $0<\eta\le1$. Use the same test throughout this box. Require full operation for $v\ge V$ and a final product at most $e^{-H}$ times ideal for $v\le V-2\beta$, within the operating range. Both final ideal inner intensities must be at least $\beta=4^{-n}$. There is no intermediate minimum.
+
+\begin{theorem}[Darkness required at the outer ports]\label{thm:outer}
+Fix $H>0$, $1\le V\le U$ with $U$ fixed, and write
+\begin{equation}\label{eq:dark}
+ l=L(\beta),\qquad \sigma=l\log_4(1/\eta).
+\end{equation}
+For every $\varepsilon>0$ and sufficiently large $n$, uniformly in $V,\eta$,
+\begin{align*}
+ \sigma\ge H+\varepsilon &\ \Longrightarrow\
+  \text{a test exists with $Nl<H+\varepsilon$, readable at $C$},\\
+ \sigma\le H-\varepsilon &\ \Longrightarrow\
+  \text{no test exists, regardless of length}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Necessity]
+Start at $v=V$ with intensity $\eta$ at $A$ and zero at $D$. Write $I_i$ for the intensity at port $i$. A funded $p$ preserves $I_A I_B I_C$, as does $r$. Each funded $q$ multiplies it by four. The final product is $\eta 4^N$. The sum of available energy and signal intensities is at most $8+U$. Hence
+\[
+ \eta 4^N\le(8+U)^3 .
+\]
+The test must also work with both outer inputs dark. Equation~\eqref{eq:lower} then gives $H-4\beta\le Nl\le\sigma+3l\log_4(8+U)$.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Use the construction of Theorem~\ref{thm:rate} with $d=\beta$ and $t=l$. It has $Nl\to H$, $3y\le l/2$ for large $n$, and final ideal intensities $(1,\beta)$. If $P$ counts the left pulses, $4^{N-P}=\beta$, so $P=N+n$. Since $nl\to0$ and $\sigma\ge H+\varepsilon$, we have
+\[
+ \eta 4^P\le1,\qquad \eta\le l/2
+\]
+eventually. The second inequality follows from $l\log(1/l)\to0$. The total increase at $A$ costs at most one. Every left pulse therefore runs in full, even on low trials. At high supply every right pulse is funded as well, since the decrease at $D$ can only help pay for it.
+
+For low supply follow $m=v+I_D$. This sum falls by exactly the actual increase at $C$ on each $q$ and is unchanged otherwise. During a right pulse producing increase $\Delta$, the usable balance lies between $v_{\rm in}-\Delta$ and $m_{\rm in}$. Thus
+\[
+ L(-m_{\rm in})\le\ell\le L(\Delta-v_{\rm in}).
+\]
+Consider the $rprqr$ step on the untouched unit signal after spending toward $T=V-\beta-3/4-l$. If $m$ just after this step exceeded $-\beta+3l$, then $v_{\rm in}-\Delta>-\beta$ since $I_D\le\eta$. Its loss would be at most $l$, giving $\Delta\ge3/4-l$. Immediately before the step $m$ would therefore exceed $\eta$. By monotonicity all earlier right pulses would have remained funded. But then
+\[
+ m_{\rm after}\le V-2\beta+\eta-(T-3y)-(3/4-l)\le-\beta+3l ,
+\]
+a contradiction. Throughout the repetitions each loss is consequently at least $L(\beta-3l)$. The final raising pulses preserve the resulting relative bound at $C$.
+\end{proof}
+
+For the smooth drive the limiting tolerance is doubly exponential in $M=1/\beta$, since $\log_4(1/\eta)$ must grow at least as fast as $(H+o(1))/l$. Theorem~\ref{thm:leak} concerns exact funding and permits the outer swap. Its power law answers a different experimental question.
+
+\section{Proof of the optimal contrast bound}\label{sec:curveproof}
+
+Write $g(x)=1-e^{-x}$. A signal with log loss $x$ has already lost a fraction $g(x)$ of its nominal intensity. Its next amplification costs less. The resulting saving limits the deficit, hence the loss that can accrue later.
+
+\subsection{Almost all the loss follows one signal}
+
+Consider any test at the low boundary $V-2\beta$. Follow the two signals through the swaps. Before a given operation let $R$ be the sum of all nominal right charges still due, including that operation. The actual deficit is at most $2\beta-R$, less any savings on earlier charges.
+
+Start a suffix as soon as $R\le 5\beta/4$. Call the right pulses in this suffix \emph{active}, except for the last $2n$ of them. All pulses before the suffix, apart from a possible crossing pulse, end with deficit at most $3\beta/4$. Every pulse ends with deficit at most $2\beta$. Thus the loss outside the active pulses is at most
+\begin{equation}\label{eq:discard}
+ W=N L(3\beta/4)+(2n+1)L(2\beta)=o(1).
+\end{equation}
+This holds even with no limit on $N$ other than the bill. Indeed $3yN\le V$ and $L(3\beta/4)/l\sim\exp(-1/(6\beta))=o(\beta^2)$. In particular a successful test has active pulses for all large $n$.
+
+At least $\beta-\beta^3\ge3\beta/4$ is still due just after each active pulse by Lemma~\ref{lem:tail}. Its nominal charge is therefore at most $\beta/2$. Since the charge is three times the input, the signal entering it has ideal intensity at most $\beta/6$.
+
+Mark the signal entering the first active pulse. Its ideal intensity plus $R$ is at most $\beta/6+5\beta/4<3\beta/2$ at this point. The sum cannot increase. A swap moves the mark with the signal. A right pulse reduces $R$ by exactly the energy it adds, and a left pulse can only dim an inner signal. If the other signal ever entered an active pulse, it too would have intensity at most $\beta/6$ at that point. The two intensities plus $R$ would then sum to less than $2\beta$, too little to finish. Thus every active pulse meets the marked signal.
+
+\subsection{A finite bound that accounts for the savings}
+
+Number the $J$ active pulses from zero. Put $x_0=0$ and $x_{i+1}=x_i+\delta_i$, where $\delta_i$ is the log loss at pulse $i$. By the preceding argument the input to that pulse is at most $e^{-x_i}$ times nominal. The amount saved is at least $3y g(x_i)$. Write
+\begin{align*}
+ d&=\beta+\beta^3, & m&=\frac{3y}{2d^2}, &
+ P&=K\exp\left(-\frac1{2d}+\frac1{1-2d}\right),\\
+ E_0&=P e^m, & c&=m/E_0, &
+ w_i&=\exp\left(-m\left[J-i+\sum_{j<i}g(x_j)\right]\right).
+\end{align*}
+After pulse $i$ the deficit is bounded by
+\[
+ d-3y\left[J-i-1+\sum_{j<i}g(x_j)\right].
+\]
+Here the final $2n$ pulses account for $\beta-\beta^3$, and each later active pulse for at least $3y$. Applying the exponential estimate in \eqref{eq:range} yields
+\begin{equation}\label{eq:walk}
+ \delta_i\le E_0 w_i,\qquad w_{i+1}=w_i\exp(m e^{-x_i}).
+\end{equation}
+
+Set $z=x_J$. Since $g$ is concave,
+\[
+ w_{i+1}-w_i\ge m w_i e^{-x_i}
+ \ge c e^{-x_i}\delta_i\ge c\bigl(g(x_{i+1})-g(x_i)\bigr).
+\]
+Consequently $v=w_J-cg(z)\ge w_0>0$ and $w_i\le v+cg(x_i)$. Here $v$ is an auxiliary rate. Define
+\begin{equation}\label{eq:clock}
+ I_{c,v}(x)=\int_0^x\frac{\dd s}{v+cg(s)}
+  =\frac{1}{v+c}\log\frac{(v+c)e^x-c}{v}.
+\end{equation}
+Each step advances $I_{c,v}$ by at most $E_0$, since its derivative decreases and $\delta_i\le E_0(v+cg(x_i))$. Write $\tau=I_{c,v}(z)$. We have $\tau\le J E_0$. We also need a restriction on the initial rate. A comparison that starts too fast would exceed the high supply.
+
+\subsection{The restriction on the rate}
+
+Let $B(x)=x-vI_{c,v}(x)$. Its derivative $h(x)=cg(x)/(v+cg(x))$ increases from zero and stays below one. Since $w_i\le1$, \eqref{eq:walk} gives
+\begin{align*}
+ B(x_{i+1})-B(x_i)
+ &\le\delta_i h(x_{i+1})\\
+ &\le m g(x_i)+E_0\bigl(h(x_{i+1})-h(x_i)\bigr).
+\end{align*}
+On summing we find $z-v\tau\le-\log w_J+E_0$. But \eqref{eq:clock} gives $(v+c)\tau=z+\log w_J-\log v$. Together these imply
+\begin{equation}\label{eq:initial}
+ \log v+c\tau\le E_0.
+\end{equation}
+Invert \eqref{eq:clock} at time $\tau$ and increase $v$ to $\exp(E_0-c\tau)$. This can only increase the resulting loss since the integrand decreases with $v$. We get the finite bound
+\begin{equation}\label{eq:finite}
+ H-W\le z=\log\frac{c+v\exp((v+c)\tau)}{c+v}
+ \le F\bigl(c e^{-E_0},\tau e^{E_0}\bigr),
+ \qquad \tau\le NE_0 .
+\end{equation}
+
+Take any sequence on which $\alpha\to a>0$. Since $d-\beta=\beta^3$, $P/l\to 1$. Also $m/l\to a$, so $E_0/l\to1$ and $c e^{-E_0}\to a$. When $Nl\le T<\infty$ the last argument in \eqref{eq:finite} is at most $T+o(1)$. Continuity on bounded intervals gives $H\le F_T(a)$. For arbitrary $N$, bound the right side by $F_\infty(c e^{-E_0})$. We prove continuity of this maximum below. It gives $H\le F_\infty(a)$ even in this case.
+
+\textbf{Why this step is needed.} The bound $\tau\le NE_0$ counts the visits but treats the initial rate as free. Equation~\eqref{eq:initial} ties it to the same visits. This is what places a finite ceiling on the contrast even if we remove the cap on their number.
+
+\subsection{A sequence attaining the bound}
+
+Suppose $\alpha\to a>0$ and $H<F_T(a)$. Choose $0<t<T$ with $F(a,t)>H$. The inverse formula in \eqref{eq:finite} says $I_{a,\exp(-at)}(H)<t$. Choose $\theta<1$ positive and sufficiently near one that
+\begin{equation}\label{eq:slack}
+ r_0=\theta^2 e^{-at},\qquad c_0=\frac{a\theta^3}{2-\theta},
+ \qquad I_{c_0,r_0}(H)<t .
+\end{equation}
+Then $\alpha\theta^2\ge c_0(2-\theta)$ eventually. Take $J=\lfloor t/l\rfloor$. In the construction of Figure~\ref{fig:train}, use the given $y$ and spend up to $V-\beta-3/4-3yJ$ in the first stage, with unused amount at most $3y$. Follow with $rprqr$, $(qrpr)^J$ and $q^{h-n}$. Here $h>n$ eventually, since $y$ has order $\beta^2 l$. The high run costs at most $V$, ends at $(1,\beta)$, and respects the minimum throughout. Also $h l\to0$ from \eqref{eq:smooth} and $h=\log(1/y)/\log 4$. Thus $Nl\to t$.
+
+Consider any low run. If the balance after $rprqr$ is at most $-2\beta$, the $J$ visits give loss at least $J L(2\beta)\to\infty$ on the probe at $C$. Otherwise this last preparatory pulse lost at most $L(2\beta)$ and so withdrew at least $3/4-L(2\beta)$. It started with positive balance. All previous pulses were exact. The probe enters at intensity $y$, and the balance is at most
+\[
+ -\beta+3yJ+3y+L(2\beta).
+\]
+
+During the repetitions write $v_i$ for the balance and $x_i$ for accumulated probe loss before repetition $i$, with $x_0=0$. Put
+\[
+ u_i=\frac{-v_i-\beta}{2\beta^2},\qquad
+ S_0(x)=r_0+c_0g(x),\qquad B_0=\log((r_0+c_0)/\theta).
+\]
+We have $\theta e^{u_0}\ge r_0$ eventually, since $3yJ/(2\beta^2)\to at$ and $(3y+L(2\beta))/\beta^2\to0$. We will propagate this inequality in the stronger form $\theta e^{u_i}\ge S_0(x_i)$.
+
+\subsection{The changing rate during the repetitions}
+
+For $u_i$ in $[\log r_0,B_0]$, the pulse loss $\delta_i=x_{i+1}-x_i$ satisfies
+\begin{equation}\label{eq:band}
+ \theta l e^{u_i}\le\delta_i\le(2-\theta)l e^{u_i}
+\end{equation}
+for sufficiently small $\beta$. Indeed the withdrawal is at most $3y$. Divide both endpoint bounds \eqref{eq:ends} by $l$. For the upper bound use the maximal withdrawal. In \eqref{eq:smooth} the ratio of the two numerators at $\beta+2\beta^2(u+z)$ and $\beta$ is
+\[
+ \exp\left(\frac{u+z}{1+2\beta(u+z)}\right)
+ \quad\text{with }z=0\text{ or }3y/(2\beta^2).
+\]
+The two denominators tend to the same positive value. Both ratios of losses converge to $e^u$ uniformly on this interval.
+
+Assume $\theta e^{u_i}\ge S_0(x_i)$. This implies $u_i\ge\log r_0$. On the interval the actual withdrawal is $(4e^{-\delta_i}-1)y e^{-x_i}\ge 3\theta y e^{-x_i}$ by \eqref{eq:band}. Therefore
+\begin{align*}
+ \theta(e^{u_{i+1}}-e^{u_i})
+ &\ge\alpha\theta^2 l e^{u_i-x_i}
+ \ge c_0 e^{-x_i}\delta_i\\
+ &\ge S_0(x_{i+1})-S_0(x_i).
+\end{align*}
+This proves the next inequality and gives $\delta_i\ge l S_0(x_i)$. If $u_i>B_0$, monotonicity of the deficit proves the next inequality directly. The lower endpoint bound evaluated at $B_0$ still gives $\delta_i\ge l S_0(x_i)$.
+
+Integrate in \eqref{eq:clock} just from $x_i$ to $x_i+l S_0(x_i)$. On this interval $S_0$ grows by at most $c_0 l S_0(x_i)$, since $g'\le1$. Thus
+\[
+ I_{c_0,r_0}(x_J)\ge \frac{J l}{1+c_0 l}\longrightarrow t .
+\]
+The right side eventually exceeds $I_{c_0,r_0}(H)$. All the required loss occurs on the signal at $C$ and survives the final amplification.
+
+\subsection{Locating the maximum}\label{sec:maximum}
+
+Change variables to $k=at$ and $u=k e^{-k}/a$. With $a>0$ fixed, write
+\[
+ G(a,k)=F(a,k/a)=\log\frac{a+e^u}{a+e^{-k}}.
+\]
+Differentiation gives
+\begin{align*}
+ \partial_k G(a,k)&=\frac{-e^{u-k}f_a(k)}{(a+e^u)(a+e^{-k})},\\
+ f_a(k)&=(k-1)(1+e^{-k}/a)-1-a e^{-u}.
+\end{align*}
+For $0\le k\le1$ we have $f_a(k)<0$, while for $k\ge2+a$ we have $f_a(k)>0$. Between those points,
+\[
+ f'_a(k)=1+(2-k)e^{-k}/a+(1-k)e^{-k-u}
+ \ge 1-k e^{-k}>0.
+\]
+There is a unique root $k_*(a)\in(1,2+a)$. The strict crossing gives continuity in $a$ by bracketing the root on either side. Hence $t_*(a)=k_*(a)/a$ is continuous and
+\[
+ F_T(a)=G\bigl(a,\min(aT,k_*(a))\bigr).
+\]
+This proves continuity for finite budgets and for the unlimited budget.
+
+For fixed $k>0$, $G(a,k)$ decreases strictly with $a$. Indeed
+\[
+ e^{G(a,k)}=1+\frac{e^u-e^{-k}}{a+e^{-k}}.
+\]
+The numerator of the fraction decreases and the denominator increases. Comparing at the maximizer for the larger $a$ proves strict decrease of $F_\infty$. At $a\ge1$, $u\le1$ so $G(a,k)\le e/a$. As $a$ decreases to zero, $F(a,t)\to t$ for every fixed $t$, giving divergence of the maximum. Thus every positive $H$ selects a unique critical value. Bisection first in $k$, then in $a$, gives Table~\ref{tab:curve} and \eqref{eq:half}.
+
+Finally, if either implication of Theorem~\ref{thm:curve} failed for the stated margin, a subsequence would have $\alpha\to a>0$. Continuity and the two bounds just proved give a contradiction. This proves the theorem.
+
+\section*{Calculations}
+The companion calculations evaluate the quantities labeled [Calculated], including both tables, the solid curve in Figure~\ref{fig:curve} and the worked examples, and compare selected numbers and formulas in this text. They use the Python standard library, with exact fractions for signals, supplies, costs and stray light, interval arithmetic for Table~\ref{tab:curve} and the pulse counts, and floating point for the drive and the phase readings. They run Theorems~\ref{thm:main} and \ref{thm:identity} and Corollary~\ref{thm:bits} on every history at small depth, and sample the other procedures. For Theorem~\ref{thm:leak} they cover alternating histories at depths one to three, below its range, and a sample of routed ones at depth six. They evaluate finite cases and do not replace the proofs.
+\begin{center}\small
+\href{https://github.com/jonwashburn/computations/tree/2026-12-same-transformation-different-futures-v1.0/papers/2026-12-same-transformation-different-futures}{github.com/jonwashburn/computations/papers/2026-12-same-transformation-different-futures}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{exchange}
+Jonathan Washburn.
+\emph{Exchange Physics from Reversible Pairs to Causal Histories}.
+Preprint, 2026. See \href{https://recognitionphysics.org/publications/exchange-physics/ExchangePhysics.pdf\#page=8}{page 8}.
+\doi{10.5281/zenodo.25574765}.
+
+\bibitem{moore}
+Edward F. Moore.
+\href{https://www.jstor.org/stable/j.ctt1bgzb3s.8}{Gedanken-experiments on sequential machines}.
+In C. E. Shannon and J. McCarthy, editors, \emph{Automata Studies}.
+Princeton University Press, 1956.
+
+\bibitem{willems}
+Jan C. Willems.
+Dissipative dynamical systems.
+\emph{European Journal of Control} \textbf{13}, 134--151 (2007).
+\doi{10.3166/ejc.13.134-151}.
+
+\bibitem{work}
+Paul Skrzypczyk, Anthony J. Short and Sandu Popescu.
+Work extraction and thermodynamics for individual quantum systems.
+\emph{Nature Communications} \textbf{5}, 4185 (2014).
+\doi{10.1038/ncomms5185}.
+
+\bibitem{pumps}
+Saar Rahav, Jordan Horowitz and Christopher Jarzynski.
+Directed flow in nonadiabatic stochastic pumps.
+\emph{Physical Review Letters} \textbf{101}, 140602 (2008).
+\doi{10.1103/PhysRevLett.101.140602}.
+
+\bibitem{kleene}
+Zoltán Ésik, Uli Fahrenberg, Axel Legay and Karin Quaas.
+Kleene algebras and semimodules for energy problems.
+\href{https://arxiv.org/abs/1307.0635}{arXiv:1307.0635} (2013).
+
+\bibitem{words}
+Krishnendu Chatterjee, Laurent Doyen and Thomas A. Henzinger.
+Expressiveness and closure properties for quantitative languages.
+\emph{Logical Methods in Computer Science} \textbf{6}(3), 10 (2010).
+\doi{10.2168/LMCS-6(3:10)2010}.
+
+\bibitem{frantz}
+Lee M. Frantz and John S. Nodvik.
+Theory of pulse propagation in a laser amplifier.
+\emph{Journal of Applied Physics} \textbf{34}, 2346--2349 (1963).
+\doi{10.1063/1.1702744}.
+
+\bibitem{ambichl}
+Philipp Ambichl, André Brandstötter, Julian Böhm, Matthias Kühmayer, Ulrich Kuhl and Stefan Rotter.
+Focusing inside disordered media with the generalized Wigner--Smith operator.
+\emph{Physical Review Letters} \textbf{119}, 033903 (2017).
+\doi{10.1103/PhysRevLett.119.033903}.
+
+\bibitem{higgins}
+B. L. Higgins, D. W. Berry, S. D. Bartlett, H. M. Wiseman and G. J. Pryde.
+Entanglement-free Heisenberg-limited phase estimation.
+\emph{Nature} \textbf{450}, 393--396 (2007).
+\doi{10.1038/nature06257}.
+\end{thebibliography}
+\end{document}

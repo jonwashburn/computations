@@ -1,0 +1,165 @@
+Different Futures After the Same Signal Transformation
+Calculations: 140, passed: 140
+
+
+OPENING
+PASS  [Calculated]  Eq. 2: prq and qrp have the same ideal map on all four inputs
+PASS  [Calculated]  Section 1.1: X returns (0,1,1,0) and leaves stores 23/4, 17/4
+PASS  [Calculated]  Section 1.1: Y returns (0,1,1,0) and leaves stores 8, 2
+PASS  [Calculated]  Section 1: a fourth pulse q completes after X and fails after Y
+PASS  [Calculated]  Eq. 4: thresholds of prqq and qrpq are 15/4 and 6 at every quarter unit up to 8, both conventions
+PASS  [Calculated]  Section 1.2: with one pooled store 300 random continuations answer identically after X and Y
+PASS  [Calculated]  Section 4: smooth fourth pulse after Y ends below 7/2 and above 1
+PASS  [Calculated]  Section 4: smooth fourth pulse after X reaches 4 exactly
+PASS  [Calculated]  Section 4: smooth output converged under step refinement: expected 3.37428075933, tolerance 1.0e-05
+PASS  [Calculated]  Section 10: low output stays below 7/2 + eta for supply errors up to 0.49
+
+SOLVER
+PASS  [Calculated]  Eq. 8: flat response: the default solver lies between two sided sums on 37 inputs up to intensity 1e6
+PASS  [Calculated]  Eq. 8: flat response: no balance reaches the cutoff at -1/2 on those inputs
+PASS  [Calculated]  Eq. 8: flat response: intensity 1024 from supply 1 ends at -0.4647, above the cutoff
+
+PRICE
+PASS  [Calculated]  Theorem 1, Eq. 6: threshold width equals the pair price for linear energy, and the two coordinates satisfy c^2 - s^2 = 1
+PASS  [Calculated]  Eq. 5: J(4) = 9/8
+PASS  [Calculated]  Theorem 1: the width law fails for energy x^2 at g = 2
+PASS  [Calculated]  Section 3: with dark outer ports the request p^-1 r p^-1 costs 6 at the left: Y has 8, X has 23/4, while q completes only after X
+PASS  [Calculated]  Section 3: for the bent law both orders cost 3/4 at x = 1
+PASS  [Calculated]  Section 2: at the single gain 4 an increasing law that is not linear passes the width test at every x tried
+PASS  [Calculated]  Section 3: with light at A the two histories return (2,1,1,0) and neither set of continuations contains the other
+PASS  [Calculated]  Theorem 2: 400 random pairs of supplies separated by p^j (prqr)^a
+PASS  [Calculated]  Section 3: exactly three more repetitions of X fit after X than after Y
+
+HISTORIES
+PASS  [Calculated]  Theorem 6: n = 0: 1 distinct histories, one ideal map, 5 of each letter
+PASS  [Calculated]  Eq. 16: n = 0: every simulated cost equals 6 + 9(m + 1/4)/M and lies in (6, 15)
+PASS  [Calculated]  Theorem 6: n = 1: 4 distinct histories, one ideal map, 11 of each letter
+PASS  [Calculated]  Eq. 16: n = 1: every simulated cost equals 6 + 9(m + 1/4)/M and lies in (6, 15)
+PASS  [Calculated]  Theorem 6: n = 2: 16 distinct histories, one ideal map, 17 of each letter
+PASS  [Calculated]  Eq. 16: n = 2: every simulated cost equals 6 + 9(m + 1/4)/M and lies in (6, 15)
+PASS  [Calculated]  Theorem 6: n = 3: 64 distinct histories, one ideal map, 23 of each letter
+PASS  [Calculated]  Eq. 16: n = 3: every simulated cost equals 6 + 9(m + 1/4)/M and lies in (6, 15)
+PASS  [Calculated]  Theorem 6: n = 4: 256 distinct histories, one ideal map, 29 of each letter
+PASS  [Calculated]  Eq. 16: n = 4: every simulated cost equals 6 + 9(m + 1/4)/M and lies in (6, 15)
+PASS  [Calculated]  Theorem 6: n = 0: all 1 comparisons complete exactly when m <= k at R = 21 and at 1e-6 inside both ends of the open interval
+PASS  [Calculated]  Theorem 6: n = 1: all 16 comparisons complete exactly when m <= k at R = 21 and at 1e-6 inside both ends of the open interval
+PASS  [Calculated]  Theorem 6: n = 1: at the exact ends of the interval an answer changes, at the lower end under strict completion and at the upper end under ordinary completion
+PASS  [Calculated]  Theorem 6: n = 2: all 256 comparisons complete exactly when m <= k at R = 21 and at 1e-6 inside both ends of the open interval
+PASS  [Calculated]  Theorem 6: n = 2: at the exact ends of the interval an answer changes, at the lower end under strict completion and at the upper end under ordinary completion
+PASS  [Calculated]  Theorem 6: n = 3: all 4096 comparisons complete exactly when m <= k at R = 21
+PASS  [Calculated]  Theorem 6: n = 3: at the exact ends of the interval an answer changes, at the lower end under strict completion and at the upper end under ordinary completion
+PASS  [Calculated]  Eq. 17: n = 4: the 766 pairs on and next to the diagonal keep the margin 9/(2M), and the total rises with m - k
+PASS  [Calculated]  Eq. 17: n = 5: the 3070 pairs on and next to the diagonal keep the margin 9/(2M), and the total rises with m - k
+PASS  [Calculated]  Section 6.2: digits 12 give value 6, digits 22 ask m <= 5 and 21 ask m <= 6
+PASS  [Calculated]  Section 6.2: the two requests after H_6 miss and spare 9/32
+PASS  [Calculated]  Section 6.3: uniform supply error: the combined request completes with probability 1/2 +- 9/(4 M eps)
+PASS  [Calculated]  Section 6.3: common intensity error: every answer survives below the stated bound and one changes at it
+PASS  [Calculated]  Section 6.3: a q gain of 4(1 + e) returns (1, 1 + e) after X and (1 + e, 1) after Y
+PASS  [Calculated]  Section 6.3: n = 1: the closest comparisons change at gain errors 0.00838 and -0.00886, inside the bound 0.04245
+PASS  [Calculated]  Section 6.3: n = 1: just inside those two errors all 16 answers are right
+PASS  [Calculated]  Section 6.3: n = 2: the closest comparisons change at gain errors 0.00141 and -0.00139, inside the bound 0.01018
+PASS  [Calculated]  Section 6.3: n = 2: just inside those two errors all 256 answers are right
+PASS  [Calculated]  Section 6.3: n = 3: the closest comparisons change at gain errors 0.00027 and -0.00028, inside the bound 0.00252
+PASS  [Calculated]  Theorem 7: n = 0: identity maps, cost 2 C_m, and every comparison at 42
+PASS  [Calculated]  Theorem 7: n = 1: identity maps, cost 2 C_m, and every comparison at 42
+PASS  [Calculated]  Theorem 7: n = 2: identity maps, cost 2 C_m, and every comparison at 42
+PASS  [Calculated]  Theorem 7: at n = 4 the identity costs have spacing 18/256 inside (12, 30)
+PASS  [Calculated]  Section 7: stray intensity that flips a neighboring answer at n = 2: expected 1.637e-11, tolerance 1.0e-14
+PASS  [Calculated]  Section 7: intensity nu at A moves a further (4^17 - 1) nu from left to right
+PASS  [Calculated]  Section 7: at n = 2 the answer flips between 1.63e-11 and 1.64e-11
+PASS  [Calculated]  Section 7: common outer intensity at n = 1, 2: H_m limit (17 + 9/(2M))/(G^2 - 1) and W_m limit 9/(2M(G - 1/G)), G = 4^(6n+5), exactly
+PASS  [Calculated]  Section 10: a common shortfall of 3.2% in the q gain takes the high output 4(1 - e)^2 to 15/4
+
+PHASE
+PASS  [Calculated]  Section 5: X returns conjugate slopes (0.0, -0.75) at B, C
+PASS  [Calculated]  Theorem 4: work from the slopes of X: expected 0.75, tolerance 1.0e-08
+PASS  [Calculated]  Section 5: Y returns conjugate slopes (-3.0, 0.0) at B, C
+PASS  [Calculated]  Theorem 4: work from the slopes of Y: expected 3, tolerance 1.0e-08
+PASS  [Calculated]  Section 5: XY returns conjugate slopes (-3.75, 0.0) at B, C
+PASS  [Calculated]  Theorem 4: work from the slopes of XY: expected 3.75, tolerance 1.0e-08
+PASS  [Calculated]  Section 5: YX returns conjugate slopes (0.0, -3.75) at B, C
+PASS  [Calculated]  Theorem 4: work from the slopes of YX: expected 3.75, tolerance 1.0e-08
+PASS  [Calculated]  Section 5.1: the table of returned quadratures at 41 angles
+PASS  [Calculated]  Theorem 4: 60 random words on random lit inputs
+PASS  [Calculated]  Appendix B.2: Hamiltonian flow reproduces the scalar pulse after Y: expected 3.37428076608, tolerance 2.0e-06
+PASS  [Calculated]  Appendix B.2: Hamiltonian flow delivers full gain after X: expected 4, tolerance 1.0e-09
+PASS  [Calculated]  Section 5.1: Hamiltonian flow at right phase 0.7 returns (A, B)
+
+METERING
+PASS  [Calculated]  Eq. 20: the meter reads 4 at phase 0 and 1/4 at -pi/2
+PASS  [Calculated]  Section 8: with t = 2 pi/9 the two orders read 4 and 1/4 at R = 6.5, 8 and 21
+PASS  [Calculated]  Theorem 8: 236 random lists with a bound above 1e-6 identified with errors just below it, 64 other draws skipped
+PASS  [Calculated]  Theorem 8: 4000 random settings: allowed errors bring the closest pair within twice the bound
+PASS  [Calculated]  Corollary 9: all histories through n = 3 read in 2n digits at every corner of the error box
+PASS  [Calculated]  Section 8.2: supplies are 15 - d/4 - m d and 30 - d/4 - m d
+PASS  [Calculated]  Section 9: detector ceiling (15/8) cos(7 pi/18): expected 0.641287768736, tolerance 1.0e-12
+
+EXTREMES
+PASS  [Calculated]  Theorem 10: 200 matched triples: both orders agree on every input
+PASS  [Calculated]  Theorem 10: the eigenvalue product is -2 pi(P)|gamma|^2 and the determinant vanishes, exactly
+PASS  [Calculated]  Eq. 27: 300 arbitrary triples satisfy the residual identity on the six inputs, exactly
+PASS  [Calculated]  Appendix A: for p, r, q the signed extremes are -3/4 and 3 with product 9/4 = 2 J(4)
+
+COUNTS
+PASS  [Calculated]  Table 1: strict completion counts at four scales
+PASS  [Calculated]  Table 1: the counts agree with simulated runs
+PASS  [Calculated]  Appendix C.3: 363/427 and 171/427 lie within 1/427 of 17/20 and 2/5
+PASS  [Calculated]  Eq. 34: 426/107 < 4 < 427/106
+PASS  [Calculated]  Appendix C.2: x^2 at gain 2 and x at gain 4 have the same energies, with prices 1/4 and 9/8
+
+STRAY
+PASS  [Calculated]  Eq. 38: n = 1: identities, inner cost C_m, letter counts (6n+5, 6n+5, 12n+10, 12n+10)
+PASS  [Calculated]  Theorem 12: n = 1: all 16 comparisons survive stray light beyond 1/(32 M^(3/2))
+PASS  [Calculated]  Theorem 12: n = 1: 60 random comparisons at the guaranteed intensity
+PASS  [Calculated]  Theorem 12: n = 1: just past the computed limit an answer is wrong
+PASS  [Calculated]  Eq. 38: n = 2: identities, inner cost C_m, letter counts (6n+5, 6n+5, 12n+10, 12n+10)
+PASS  [Calculated]  Theorem 12: n = 2: all 256 comparisons survive stray light beyond 1/(32 M^(3/2))
+PASS  [Calculated]  Theorem 12: n = 2: 60 random comparisons at the guaranteed intensity
+PASS  [Calculated]  Theorem 12: n = 2: just past the computed limit an answer is wrong
+PASS  [Calculated]  Eq. 38: n = 3: identities, inner cost C_m, letter counts (6n+5, 6n+5, 12n+10, 12n+10)
+PASS  [Calculated]  Theorem 12: n = 3: all 4096 comparisons survive stray light beyond 1/(32 M^(3/2))
+PASS  [Calculated]  Theorem 12: n = 3: 60 random comparisons at the guaranteed intensity
+PASS  [Calculated]  Theorem 12: n = 3: just past the computed limit an answer is wrong
+PASS  [Calculated]  Appendix D: for the family X^8, Y^3, Y^4, Y^5 at A the search over all pairs gives 17/48 where neighbors alone give 11/24
+PASS  [Calculated]  Eq. 39: routed histories at n = 6, sampled at 2 splits and 4 random cuts each: letter counts, cost C_m - 1 + 1/M and outputs (P x, 1/M, 1, Z y)
+PASS  [Calculated]  Theorem 12: the same sampled comparisons survive stray intensity P/(16 M^2)
+PASS  [Calculated]  Appendix D.1: constants: 400*4/3 <= 600, 600*48*84 < 1600^2, 2400*84 = 201600, 1200 <= 40^2
+
+VISIBLE
+PASS  [Model input / derived bound]  Appendix E.3: flat response, M = 16: 878 visits lose at least log 2 by the proof's bound and 877 would not
+PASS  [Calculated]  Theorem 13: flat response, M = 16: funded run ends at (1, 1/M) and in three low runs both the product and the C output end at most at half
+PASS  [Model input / derived bound]  Theorem 13: flat response, M = 16: the construction uses 907 right pulses and fewer than 411 are excluded
+PASS  [Model input / derived bound]  Appendix E.3: quadratic response, M = 16: 269 visits lose at least log 2 by the proof's bound and 268 would not
+PASS  [Calculated]  Theorem 13: quadratic response, M = 16: funded run ends at (1, 1/M) and in three low runs both the product and the C output end at most at half
+PASS  [Model input / derived bound]  Theorem 13: quadratic response, M = 16: the construction uses 291 right pulses and fewer than 174 are excluded
+PASS  [Model input / derived bound]  Appendix E.3: quadratic response, M = 64: 3126 visits lose at least log 2 by the proof's bound and 3125 would not
+PASS  [Calculated]  Theorem 13: quadratic response, M = 64: funded run ends at (1, 1/M) and in three low runs both the product and the C output end at most at half
+PASS  [Model input / derived bound]  Theorem 13: quadratic response, M = 64: the construction uses 3158 right pulses and fewer than 2836 are excluded
+PASS  [Model input / derived bound]  Appendix E.3: quadratic response, M = 256: 46510 visits lose at least log 2 by the proof's bound and 46509 would not
+PASS  [Calculated]  Theorem 13: quadratic response, M = 256: funded run ends at (1, 1/M) and in three low runs both the product and the C output end at most at half
+PASS  [Model input / derived bound]  Theorem 13: quadratic response, M = 256: the construction uses 46552 right pulses and fewer than 45423 are excluded
+PASS  [Model input / derived bound]  Theorem 13: quadratic response: the lower bound and the constructed count, times L(D-u)/log 2, both approach 1
+PASS  [Model input / derived bound]  Eq. 47: flat response: the lower bound on the pulse count over exp(M/2)/(2e) approaches 1 for M = 16, 64, 256
+PASS  [Model input / derived bound]  Eq. 42: the lower bound is the first N at which the summed ceiling reaches log 2
+PASS  [Calculated]  Eq. 40: the floating point values of L(d) agree with their enclosures to 1e-12 at 60 deficits
+PASS  [Model input / derived bound]  Eq. 42: quadratic response, u = 2^-30, D = 2u, H = 1: the bound is exactly 2^60 - 3
+PASS  [Calculated]  Appendix E.3: flat response, M = 256, cut k = 0: the word of 7.0950e+54 right pulses costs less than V, exactly, by less than 1e-54
+PASS  [Model input / derived bound]  Eq. 42: flat response, D = 1/8, u = 1/16: Eq. 42 excludes fewer than 411 right pulses, a tighter bound on the last pulse excludes fewer than 434, and the construction uses 907
+PASS  [Model input / derived bound]  Theorem 13: at D = 1/8, once u reaches D, the bounds of Eq. 42 add up to 0.090067, so the product falls by less than 8.62%
+PASS  [Calculated]  Appendix E.3: blocks q^i r p^i r return the pair and cost (4^i - 1) y
+PASS  [Calculated]  Theorem 17: in the word for the quadratic response, left pulses exceed right pulses by exactly n
+PASS  [Calculated]  Theorem 17: with the quadratic response in place of the flat one, at stray intensity 4^-P the long test still separates by a factor of two
+PASS  [Calculated]  Theorem 17: with the quadratic response, at stray intensity 4^(3-P) the left store runs out
+
+OPTIMUM
+PASS  [Calculated]  Table 2: each of the seven rows gives a local maximum of F within 2e-6 of the printed t, the largest value on a grid to t = 20, and the printed contrast and ratio
+PASS  [Calculated]  Appendix G.1: the best contrast on a fine grid passes log 2 within 1e-7 of the printed critical coefficient
+PASS  [Calculated]  Eq. 58: the finite walk at a = 1 tends to F(a, t): expected 0.722948953806, tolerance 1.0e-04
+PASS  [Calculated]  Eq. 58: the finite walk at a = 1 converges with step size
+PASS  [Calculated]  Eq. 58: the finite walk at a = 0.5 tends to F(a, t): expected 1.25038477525, tolerance 1.0e-04
+PASS  [Calculated]  Eq. 58: the finite walk at a = 0.5 converges with step size
+PASS  [Calculated]  Eq. 58: the finite walk at a = 2 tends to F(a, t): expected 0.408726218267, tolerance 1.0e-04
+PASS  [Calculated]  Eq. 58: the finite walk at a = 2 converges with step size
+PASS  [Calculated]  Appendix I.5: rescaled probe recursion with step l = 1e-4 and bend beta = 2e-4 set independently: expected 0.710684452762, tolerance 2.0e-03
+PASS  [Calculated]  Theorem 16: the unrestricted optimum decreases in a on a grid
+PASS  [Calculated]  Appendix F: (1 + Nx) exp(-jx) <= 1 + Nx - jx
