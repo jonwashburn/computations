@@ -15,6 +15,7 @@ SHA-256 checksums. Run a folder's programs and compare your output with its `out
 | Distinction Labs, *The December 19 Lean proofs: what they state, what the kernel accepted, and what they share* (technical note, December 2026) | [`papers/2026-12-openai-lean-audit`](papers/2026-12-openai-lean-audit) |
 | J. Washburn, *[Why Light and Gravity Are the Only Long-Range Forces](https://recognitionphysics.org/papers/why-light-and-gravity/)* (manuscript, 22 December 2026) | [`papers/2026-12-why-light-and-gravity`](papers/2026-12-why-light-and-gravity) |
 | J. Washburn, *[The Aperture Law, Conscious Binding, and Continuity](https://recognitionphysics.org/papers/aperture-binding-continuity/)* (manuscript, 22 December 2026) | [`papers/2026-12-aperture-binding-continuity`](papers/2026-12-aperture-binding-continuity) |
+| J. Washburn, *[Autonomous Two-Atom Energy Transfer and the Open-Escape Criterion](https://recognitionphysics.org/papers/two-atom-energy-transfer/)* (preprint, 23 December 2026) | [`papers/2026-12-two-atom-energy-transfer`](papers/2026-12-two-atom-energy-transfer) |
 
 Folders are named by date and a short title. A released folder is not edited in place: a correction is a new commit,
 and each paper version is tagged, so a tag always reproduces what that version of the paper printed.

@@ -1,0 +1,830 @@
+\documentclass[12pt]{article}
+\newif\ifHouse
+\IfFileExists{recognitionphysics-paper.sty}{\Housetrue}{\Housefalse}
+\ifHouse
+  \usepackage{recognitionphysics-paper}
+\else
+  \usepackage[a4paper,margin=26mm]{geometry}
+  \usepackage{amsmath,amssymb,amsthm,booktabs,caption,tikz,hyperref}
+  \usetikzlibrary{arrows.meta}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}
+    {\LARGE\bfseries #1\par}\bigskip #2\par #3\par #4\end{center}}
+  \setlength{\emergencystretch}{2em}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+\fi
+\hypersetup{pdftitle={Autonomous Two-Atom Energy Transfer and the Open-Escape Criterion},
+  pdfauthor={Jonathan Washburn},pdfsubject={Exact and uniform results for energy transfer between two atoms under a fixed Hamiltonian}}
+\RecognitionRunningHeads{Autonomous Two-Atom Energy Transfer}{Jonathan Washburn}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\ifHouse\newcommand{\dirac}{\symbf{\alpha}}\else\newcommand{\dirac}{\boldsymbol\alpha}\fi
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Bes}{\mathcal J}
+\newcommand{\pr}[2]{p^{#1}_{#2}}
+\newcommand{\up}{3p}
+\newcommand{\sh}{2s}
+\newcommand{\given}{\textnormal{\small[Assumed]}}
+\newcommand{\bound}{\textnormal{\small[Model input / derived bound]}}
+\newcommand{\calcd}{\textnormal{\small[Calculated]}}
+% \val{key}{number}: the key names the entry of the numerical companion that must print as this number.
+\newcommand{\val}[2]{#2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\begin{document}
+\RecognitionPaperTitle{Autonomous Two-Atom Energy Transfer\\and the Open-Escape Criterion}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas\par ORCID \href{https://orcid.org/0009-0001-8868-7497}{0009-0001-8868-7497}}{jon@recognitionphysics.org}
+\centerline{\small Preprint \quad 23 December 2026}
+
+\begin{abstract}
+An excited atom sits at one end of a guide and an identical atom in its ground state at the other. Nothing is switched, timed or observed. Can the second atom gain energy and still have it long after the light has gone? We solve a fixed Hamiltonian for which it can, at every separation. The second atom absorbs the first photon, emits a redder one and stays in its lower excited level. With $N$ resonators between the atoms and hopping rate $J$, it is found there with probability at least $1/4$ at every time after $2(N+2)/J$, and the probability tends to $1/2$. The exit of the redder photon decides this outcome. A mirror that returns the fraction $\rho$ of that light lowers the limit to exactly $(1-\rho)/2$, whatever the separation and wherever the mirror stands. Sealing the first atom's exit instead raises it to one. In hydrogen, light along the axis with one fixed circular polarization and an antinode at the atom has nonzero matrix elements for both transitions at either color. We show that at each separation a sufficiently weak fixed coupling stays uniformly close to the solved line for all time, with probability at least $1/8$ after the same delay. A second model, with sharp delay and a coherent return path of any strength and phase at each atom, gives the same criterion. The results concern matched, supported atoms with a protected $2s$ level. They give no rate for free hydrogen.
+\end{abstract}
+
+\section{What must happen for energy to stay?}
+
+Put an excited atom beside an identical atom in its ground state. The first atom radiates, the second absorbs. Fermi used this arrangement in 1932 to ask when the second atom can first respond \cite{fermi}, and that question of timing has a long literature \cite{milonni,hegerfeldt,buchholz}. We ask about the other end of the story. After the light has left, does the second atom still have the energy?
+
+With only two levels in each atom, the exchange that lets the second atom absorb the photon also lets it give the photon back. On a matched line that continues past both atoms the excitation then drains away completely, because each atom acts as one more cell of a uniform chain. Other arrangements can trap a part of it, in a state that both atoms share and whose outgoing waves cancel. A finite closed device cannot settle at a changed reading, because a fixed Hamiltonian on finitely many states returns arbitrarily close to its starting point again and again (Proposition~\ref{prop:finite}). One remedy is control. A time-dependent drive can shape the emission and time the absorption so that nothing is reflected \cite{cirac}. A chain of fixed couplings also brings a state to a receiver, which must then take it out at the right moment \cite{bose}. We look for a transfer that needs no clock, under one Hamiltonian that never changes.
+
+A third level makes this possible. The second atom absorbs a quantum of energy $E$, emits a smaller quantum $E-\Delta$, and is left in an intermediate level at energy $\Delta$. In hydrogen the three levels can be $1s$, $2s$ and the stretched state of $3p_{3/2}$. The first quantum is the ultraviolet line Lyman $\beta$ and the second is the red Balmer line H$\alpha$. We call them \emph{blue} and \emph{red} throughout. Three-level scattering of this kind is well studied for a single emitter in a waveguide \cite{shenfan,tsoi,bradford,roy}, and it has moved single photons between atomic states in the laboratory \cite{rosenblum}. Our subject is the complete two-atom history, including every reflection between the atoms, for all times.
+
+Everything then turns on the red photon. While it is nearby it can be reabsorbed and undo the change. If it leaves for good, the change stays. We make this precise in two solvable models, the matched line with one mirror and a network with sharp delays, and find the same criterion in both. \emph{The second atom settles in its lower excited level, with a lasting probability, exactly when its red light has a way out.} To settle means that the upper level empties. With both red exits sealed a device can still trap some energy in a standing state, but then the atom does not settle (Section~\ref{sec:delay}). When each mode drives both transitions we prove bounds for all time in place of exact settling, because a very small part of the excitation can stay bound near the atoms (Section~\ref{sec:both}).
+
+\begin{itemize}
+\item Section~\ref{sec:line} solves the autonomous line. The amplitudes are Bessel functions, and they give the size, the sign and the timing of the transfer at every separation (Theorem~\ref{thm:line}).
+\item Section~\ref{sec:exit} places a mirror in a red exit. The lasting share is $(1-\rho)/2$ when the mirror returns the fraction $\rho$ of the second atom's red light. It vanishes when that exit is sealed and the first atom's exit is open (Theorem~\ref{thm:exit}).
+\item Section~\ref{sec:both} removes a convenient idealization. In hydrogen the modes considered here drive both transitions. The solved line remains uniformly accurate for all time when the coupling is weak (Theorem~\ref{thm:both}).
+\item Section~\ref{sec:delay} treats a different host, with a sharp delay, any contact strength and any return phase. The second atom again settles with a lasting gain only if its red exit is open, even at exact resonance of the return loop (Theorem~\ref{thm:delay}).
+\item Sections~\ref{sec:hydrogen} and~\ref{sec:electrons} calculate the hydrogen matrix elements and include the exchange antisymmetry of the two electrons.
+\end{itemize}
+
+The Hamiltonians here are built from reversible exchanges between pairs of configurations. What one configuration loses the other gains, and each move has an equal and opposite reverse. Reference~\cite{exchange} develops dynamics of this kind from the pairwise exchange upward. The present question is when a history of such exchanges leaves a lasting local difference although every step can be undone.
+
+Statements in this paper carry one of three marks where their origin matters. \calcd\ marks numbers evaluated from the stated equations. \bound\ marks external data and proved inequalities used as inputs. \given\ marks physical premises that we do not derive.
+
+\section{Two atoms on one line}\label{sec:model}
+
+We set $\hbar=1$. Each atom has a lower level $1s$ at energy $0$, an upper level $3p$ at energy $E$ and an intermediate level $2s$ at energy $\Delta$, with $0<\Delta<E$. Atom A stands at position $0$ and atom B at position $D=N+1$. Between them are $N\ge1$ resonators tuned to the blue frequency $E$. A chain of resonators tuned to the red frequency $E-\Delta$ leads outward from each atom without end. We call the chains red \emph{arms}. Figure~\ref{fig:setup} shows the arrangement.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=9mm,y=9mm,>=Stealth,line width=.7pt]
+\foreach \s in {0,6}{
+  \draw (\s-.45,0)--(\s+.45,0); \draw (\s-.45,1.55)--(\s+.45,1.55); \draw (\s-.45,2.3)--(\s+.45,2.3);}
+\node[font=\small] at (0,-.45) {atom A}; \node[font=\small] at (6,-.45) {atom B};
+\fill (0,2.3) circle (2.2pt); \fill (6,0) circle (2.2pt);
+\node[font=\small,anchor=west] at (6.6,0) {$1s$, energy $0$};
+\node[font=\small,anchor=west] at (6.6,1.55) {$2s$, energy $\Delta$};
+\node[font=\small,anchor=west] at (6.6,2.3) {$3p$, energy $E$};
+\draw[->] (0.12,2.2)--(0.12,.08);
+\draw[->] (5.88,.1)--(5.88,2.24);
+\draw[->,dashed] (6.18,2.24)--(6.18,1.62);
+\begin{scope}[yshift=-19mm]
+\foreach \x in {1.2,2.4,3.6,4.8}{\draw (\x,0) circle (.32);}
+\foreach \x in {-1.2,-2.4,-3.6}{\draw[dashed] (\x,0) circle (.32);}
+\foreach \x in {7.2,8.4,9.6}{\draw[dashed] (\x,0) circle (.32);}
+\fill (-.18,-.18) rectangle (.18,.18); \fill (5.82,-.18) rectangle (6.18,.18);
+\draw (.18,0)--(.88,0) (1.52,0)--(2.08,0) (2.72,0)--(3.28,0) (3.92,0)--(4.48,0) (5.12,0)--(5.82,0);
+\draw (-.18,0)--(-.88,0) (-1.52,0)--(-2.08,0) (-2.72,0)--(-3.28,0) (6.18,0)--(6.88,0) (7.52,0)--(8.08,0) (8.72,0)--(9.28,0);
+\draw[dotted] (-3.92,0)--(-4.6,0) (9.92,0)--(10.6,0);
+\foreach \x/\t in {-3.6/-3,-2.4/-2,-1.2/-1,0/0,1.2/1,2.4/2,3.6/3,4.8/4,6/5,7.2/6,8.4/7,9.6/8}{\node[font=\scriptsize] at (\x,-.62) {$\t$};}
+\node[font=\small] at (3,.72) {blue guide}; \node[font=\small] at (-2.4,.72) {red arm}; \node[font=\small] at (8.4,.72) {red arm};
+\end{scope}
+\end{tikzpicture}
+\caption{The arrangement for $N=4$. Atom A starts in $3p$ and atom B in $1s$. The solid arrows show the blue transition, the dashed arrow the red one. Squares are atoms, circles are resonators. The numbers are the positions used in Table~\ref{tab:pages}.}
+\label{fig:setup}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{The configurations that carry the excitation on the line. Each has total central energy $E$.}
+\label{tab:pages}
+\begin{tabular}{llll}
+\toprule
+Position $n$ & Atom A & Atom B & Light\\
+\midrule
+$n<0$ & $2s$ & $1s$ & one red photon in cell $n$\\
+$n=0$ & $3p$ & $1s$ & none\\
+$0<n<D$ & $1s$ & $1s$ & one blue photon in cell $n$\\
+$n=D$ & $1s$ & $3p$ & none\\
+$n>D$ & $1s$ & $2s$ & one red photon in cell $n$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One excitation moves through the configurations of Table~\ref{tab:pages}. A position on the line therefore stands for a joint state of both atoms and the field. The Hamiltonian is
+\begin{equation}\label{eq:H}
+ H_0\ket n=E\ket n+\ii J c_n\ket{n+1}-\ii J c_{n-1}\ket{n-1},\qquad J>0 .
+\end{equation}
+The link strengths $c_n$ equal one unless we say otherwise. The hop between two cells and the contact between an atom and its neighboring cell have the same rate $J$. This equality is the \emph{matching} condition \given. The factors $\pm\ii$ fix the phases of the basis states and change no probability on an open chain. We take $2J<E-\Delta$, so that both bands have positive frequencies. No formula below depends on this.
+
+The configuration with both atoms in $1s$ and no light is a separate state of energy zero. No term of $H_0$ acts on it, because each term moves one excitation. It is our \emph{silent control}. Whatever happens to B from the excited preparation happens because A was excited.
+
+We write $\pr A{\up},\pr A{\sh},\pr B{\up},\pr B{\sh}$ for the probabilities of the levels of one atom, whatever the state of the rest. The local energies are
+\begin{equation}\label{eq:energies}
+ E_A=E\,\pr A{\up}+\Delta\,\pr A{\sh},\qquad E_B=E\,\pr B{\up}+\Delta\,\pr B{\sh}.
+\end{equation}
+They are averages over many runs. On a run in which B is found in $2s$ it has the full energy $\Delta$. No run is selected by watching the light.
+
+\paragraph{Premises.} \given\ The atoms have fixed supports. Three levels of each atom take part. Light and atoms exchange one quantum at a time, so terms that create or destroy two excitations together are absent. The host has photon modes only near the two line frequencies. The $2s$ level has no other way to decay. Section~\ref{sec:scope} returns to each premise.
+
+\section{The line solved exactly}\label{sec:line}
+
+Let $\Bes_n$ be the Bessel function of the first kind and set $x=Jt$. We use the standard facts \cite{dlmf}
+\begin{equation}\label{eq:bessel}
+ \begin{gathered}
+ 2\Bes_n'(z)=\Bes_{n-1}(z)-\Bes_{n+1}(z),\qquad
+ \Bes_{n-1}(z)+\Bes_{n+1}(z)=\tfrac{2n}{z}\Bes_n(z),\\
+ \Bes_{-n}(z)=(-1)^n\Bes_n(z),\qquad \sum_{n\in\ZZ}\Bes_n(z)^2=1 ,
+ \end{gathered}
+\end{equation}
+together with $\Bes_n(0)=\delta_{n0}$. In this section $u_n(x)=\Bes_n(2x)$.
+
+\begin{theorem}[The open line]\label{thm:line}
+Let $N\ge1$ and let all $c_n=1$. From the state with A in $3p$, B in $1s$ and no light,
+\begin{equation}\label{eq:solution}
+ \psi(t)=\ee^{-\ii Et}\sum_{n\in\ZZ}\Bes_n(2Jt)\ket n .
+\end{equation}
+Let $Q_n$ be the probability of a position beyond $n$. Then the following hold.
+\begin{enumerate}
+\item At every time, $\pr B{\up}=\Bes_D(2x)^2$ and $\pr B{\sh}=Q_D=\tfrac12\bigl(1-\Bes_0(2x)^2-2\sum_{n=1}^{D}\Bes_n(2x)^2\bigr)$.
+\item For $0<x\le1/2$ the excitation crosses every cut from A onward toward B. In detail
+\[
+ \dot E_A<0,\qquad \dot Q_n>0\ (n\ge0),\qquad \dot p^{B}_{\up}>0,\qquad \dot p^{B}_{\sh}>0,\qquad \dot E_B>0 .
+\]
+\item For every $x\ge2(N+2)$, $\pr B{\sh}\ge1/4$ and $E_B\ge\Delta/4$.
+\item As $t\to\infty$, both upper levels and the blue guide empty, $\pr B{\sh}\to1/2$ and $E_B\to\Delta/2$. The same limits hold at A.
+\end{enumerate}
+\end{theorem}
+
+The transfer is half and half because the excitation starts in the middle of a uniform line and spreads both ways. In one late branch B has the energy $\Delta$ and a red photon recedes to the right. In the other, A has it and the red photon recedes to the left. Table~\ref{tab:line} and Figure~\ref{fig:energy} give one separation in detail.
+
+\begin{table}[htbp]
+\centering
+\caption{\calcd\ The open line with $N=4$ resonators, from \eqref{eq:solution}. The energies use the ratio $E/\Delta=32/27$ of nonrelativistic hydrogen. The time $2(N+2)$ is $12$.}
+\label{tab:line}
+\begin{tabular}{rrrrrr}
+\toprule
+$Jt$ & $\pr A{\up}$ & $\pr B{\up}$ & $\pr B{\sh}$ & $E_A/\Delta$ & $E_B/\Delta$\\
+\midrule
+$6$ & \val{line.6.A3p}{0.0023} & \val{line.6.B3p}{0.0054} & \val{line.6.B2s}{0.3649} & \val{line.6.E_A}{0.5016} & \val{line.6.E_B}{0.3713}\\
+$12$ & \val{line.12.A3p}{0.0032} & \val{line.12.B3p}{0.0263} & \val{line.12.B2s}{0.4205} & \val{line.12.E_A}{0.5022} & \val{line.12.E_B}{0.4517}\\
+$24$ & \val{line.24.A3p}{0.0132} & \val{line.24.B3p}{0.0016} & \val{line.24.B2s}{0.4658} & \val{line.24.E_A}{0.5090} & \val{line.24.E_B}{0.4676}\\
+$48$ & \val{line.48.A3p}{0.0021} & \val{line.48.B3p}{0.0053} & \val{line.48.B2s}{0.4807} & \val{line.48.E_A}{0.5015} & \val{line.48.E_B}{0.4869}\\
+$96$ & \val{line.96.A3p}{0.0028} & \val{line.96.B3p}{0.0004} & \val{line.96.B2s}{0.4915} & \val{line.96.E_A}{0.5019} & \val{line.96.E_B}{0.4920}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.9mm,y=40mm,line width=.8pt]
+\draw[line width=.5pt] (0,0)--(41,0) (0,0)--(0,1.27);
+\foreach \x in {0,10,20,30,40}{\draw[line width=.5pt] (\x,0)--(\x,-.026); \node[font=\small,below] at (\x,-.026) {$\x$};}
+\foreach \y/\t in {0/0,.5/{1/2},1/1}{\draw[line width=.5pt] (0,\y)--(-.5,\y); \node[font=\small,left] at (-.5,\y) {$\t$};}
+\draw[dotted,line width=.6pt] (0,.5)--(41,.5);
+\node[font=\small,below] at (20.5,-.13) {time $Jt$};
+\node[font=\small,anchor=west] at (.9,1.25) {mean energy in units of $\Delta$};
+% PLOT energy BEGIN
+\draw[line width=1pt] plot[smooth] coordinates {(0,0.0000) (0.25,0.0000) (0.5,0.0000) (0.75,0.0000) (1,0.0001) (1.25,0.0005) (1.5,0.0023) (1.75,0.0084) (2,0.0233) (2.25,0.0530) (2.5,0.1012) (2.75,0.1657) (3,0.2363) (3.25,0.2971) (3.5,0.3335) (3.75,0.3409) (4,0.3280) (4.25,0.3128) (4.5,0.3121) (4.75,0.3314) (5,0.3615) (5.25,0.3862) (5.5,0.3934) (5.75,0.3842) (6,0.3713) (6.25,0.3687) (6.5,0.3813) (6.75,0.4017) (7,0.4164) (7.25,0.4173) (7.5,0.4074) (7.75,0.3981) (8,0.3995) (8.25,0.4120) (8.5,0.4270) (8.75,0.4339) (9,0.4294) (9.25,0.4199) (9.5,0.4153) (9.75,0.4210) (10,0.4333) (10.25,0.4428) (10.5,0.4431) (10.75,0.4357) (11,0.4287) (11.25,0.4293) (11.5,0.4380) (11.75,0.4479) (12,0.4517) (12.25,0.4473) (12.5,0.4399) (12.75,0.4371) (13,0.4421) (13.25,0.4512) (13.5,0.4570) (13.75,0.4556) (14,0.4492) (14.25,0.4444) (14.5,0.4462) (14.75,0.4535) (15,0.4604) (15.25,0.4614) (15.5,0.4566) (15.75,0.4510) (16,0.4503) (16.25,0.4555) (16.5,0.4624) (16.75,0.4655) (17,0.4626) (17.25,0.4570) (17.5,0.4544) (17.75,0.4574) (18,0.4637) (18.25,0.4681) (18.5,0.4672) (18.75,0.4623) (19,0.4585) (19.25,0.4595) (19.5,0.4647) (19.75,0.4698) (20,0.4706) (20.25,0.4669) (20.5,0.4625) (20.75,0.4617) (21,0.4656) (21.25,0.4709) (21.5,0.4731) (21.75,0.4707) (22,0.4663) (22.25,0.4642) (22.5,0.4665) (22.75,0.4715) (23,0.4748) (23.25,0.4738) (23.5,0.4698) (23.75,0.4667) (24,0.4676) (24.25,0.4719) (24.5,0.4758) (24.75,0.4762) (25,0.4730) (25.25,0.4694) (25.5,0.4689) (25.75,0.4722) (26,0.4764) (26.25,0.4779) (26.5,0.4757) (26.75,0.4721) (27,0.4705) (27.25,0.4726) (27.5,0.4767) (27.75,0.4791) (28,0.4780) (28.25,0.4746) (28.5,0.4722) (28.75,0.4732) (29,0.4768) (29.25,0.4799) (29.5,0.4799) (29.75,0.4770) (30,0.4741) (30.25,0.4739) (30.5,0.4768) (30.75,0.4803) (31,0.4813) (31.25,0.4791) (31.5,0.4760) (31.75,0.4749) (32,0.4770) (32.25,0.4804) (32.5,0.4822) (32.75,0.4810) (33,0.4780) (33.25,0.4761) (33.5,0.4772) (33.75,0.4804) (34,0.4828) (34.25,0.4825) (34.5,0.4798) (34.75,0.4775) (35,0.4776) (35.25,0.4803) (35.5,0.4831) (35.75,0.4837) (36,0.4816) (36.25,0.4789) (36.5,0.4782) (36.75,0.4802) (37,0.4832) (37.25,0.4845) (37.5,0.4831) (37.75,0.4805) (38,0.4791) (38.25,0.4803) (38.5,0.4831) (38.75,0.4850) (39,0.4844) (39.25,0.4820) (39.5,0.4800) (39.75,0.4805) (40,0.4829)};
+\draw[densely dashed] plot[smooth] coordinates {(0,1.1852) (0.25,1.1035) (0.5,0.9012) (0.75,0.6795) (1,0.5343) (1.25,0.5016) (1.5,0.5463) (1.75,0.5990) (2,0.6081) (2.25,0.5704) (2.5,0.5216) (2.75,0.5000) (3,0.5155) (3.25,0.5464) (3.5,0.5617) (3.75,0.5486) (4,0.5202) (4.25,0.5012) (4.5,0.5056) (4.75,0.5258) (5,0.5414) (5.25,0.5384) (5.5,0.5201) (5.75,0.5031) (6,0.5016) (6.25,0.5148) (6.5,0.5293) (6.75,0.5317) (7,0.5201) (7.25,0.5053) (7.5,0.5001) (7.75,0.5082) (8,0.5210) (8.25,0.5264) (8.5,0.5198) (8.75,0.5073) (9,0.5001) (9.25,0.5041) (9.5,0.5147) (9.75,0.5219) (10,0.5191) (10.25,0.5091) (10.5,0.5009) (10.75,0.5016) (11,0.5100) (11.25,0.5179) (11.5,0.5181) (11.75,0.5105) (12,0.5022) (12.25,0.5004) (12.5,0.5063) (12.75,0.5142) (13,0.5167) (13.25,0.5116) (13.5,0.5036) (13.75,0.5000) (14,0.5037) (14.25,0.5109) (14.5,0.5150) (14.75,0.5121) (15,0.5051) (15.25,0.5003) (15.5,0.5018) (15.75,0.5080) (16,0.5131) (16.25,0.5123) (16.5,0.5065) (16.75,0.5010) (17,0.5006) (17.25,0.5056) (17.5,0.5110) (17.75,0.5120) (18,0.5076) (18.25,0.5020) (18.5,0.5001) (18.75,0.5035) (19,0.5090) (19.25,0.5113) (19.5,0.5085) (19.75,0.5031) (20,0.5000) (20.25,0.5020) (20.5,0.5070) (20.75,0.5103) (21,0.5090) (21.25,0.5043) (21.5,0.5004) (21.75,0.5009) (22,0.5051) (22.25,0.5091) (22.5,0.5092) (22.75,0.5053) (23,0.5011) (23.25,0.5002) (23.5,0.5035) (23.75,0.5077) (24,0.5090) (24.25,0.5062) (24.5,0.5019) (24.75,0.5000) (25,0.5021) (25.25,0.5063) (25.5,0.5085) (25.75,0.5069) (26,0.5029) (26.25,0.5001) (26.5,0.5011) (26.75,0.5048) (27,0.5078) (27.25,0.5073) (27.5,0.5038) (27.75,0.5005) (28,0.5004) (28.25,0.5035) (28.5,0.5068) (28.75,0.5074) (29,0.5047) (29.25,0.5012) (29.5,0.5001) (29.75,0.5023) (30,0.5057) (30.25,0.5072) (30.5,0.5054) (30.75,0.5019) (31,0.5000) (31.25,0.5013) (31.5,0.5046) (31.75,0.5068) (32,0.5059) (32.25,0.5027) (32.5,0.5002) (32.75,0.5006) (33,0.5035) (33.25,0.5061) (33.5,0.5061) (33.75,0.5035) (34,0.5007) (34.25,0.5002) (34.5,0.5024) (34.75,0.5053) (35,0.5062) (35.25,0.5042) (35.5,0.5013) (35.75,0.5000) (36,0.5015) (36.25,0.5044) (36.5,0.5060) (36.75,0.5048) (37,0.5020) (37.25,0.5001) (37.5,0.5008) (37.75,0.5035) (38,0.5055) (38.25,0.5052) (38.5,0.5027) (38.75,0.5004) (39,0.5003) (39.25,0.5025) (39.5,0.5050) (39.75,0.5053) (40,0.5033)};
+\draw[dash pattern=on 5pt off 1.6pt on .8pt off 1.6pt] plot[smooth] coordinates {(0,0.0000) (0.25,0.0817) (0.5,0.2840) (0.75,0.5057) (1,0.6508) (1.25,0.6831) (1.5,0.6365) (1.75,0.5778) (2,0.5538) (2.25,0.5618) (2.5,0.5624) (2.75,0.5194) (3,0.4333) (3.25,0.3418) (3.5,0.2899) (3.75,0.2956) (4,0.3370) (4.25,0.3712) (4.5,0.3675) (4.75,0.3280) (5,0.2822) (5.25,0.2607) (5.5,0.2717) (5.75,0.2978) (6,0.3123) (6.25,0.3017) (6.5,0.2745) (6.75,0.2519) (7,0.2487) (7.25,0.2627) (7.5,0.2776) (7.75,0.2789) (8,0.2647) (8.25,0.2467) (8.5,0.2385) (8.75,0.2440) (9,0.2556) (9.25,0.2612) (9.5,0.2551) (9.75,0.2422) (10,0.2328) (10.25,0.2333) (10.5,0.2412) (10.75,0.2478) (11,0.2465) (11.25,0.2380) (11.5,0.2291) (11.75,0.2267) (12,0.2314) (12.25,0.2375) (12.5,0.2389) (12.75,0.2338) (13,0.2264) (13.25,0.2225) (13.5,0.2245) (13.75,0.2296) (14,0.2324) (14.25,0.2299) (14.5,0.2240) (14.75,0.2196) (15,0.2197) (15.25,0.2235) (15.5,0.2267) (15.75,0.2261) (16,0.2219) (16.25,0.2174) (16.5,0.2163) (16.75,0.2187) (17,0.2220) (17.25,0.2226) (17.5,0.2198) (17.75,0.2158) (18,0.2138) (18.25,0.2151) (18.5,0.2179) (18.75,0.2193) (19,0.2178) (19.25,0.2144) (19.5,0.2120) (19.75,0.2122) (20,0.2145) (20.25,0.2163) (20.5,0.2158) (20.75,0.2131) (21,0.2106) (21.25,0.2101) (21.5,0.2117) (21.75,0.2136) (22,0.2138) (22.25,0.2119) (22.5,0.2095) (22.75,0.2084) (23,0.2094) (23.25,0.2112) (23.5,0.2119) (23.75,0.2107) (24,0.2085) (24.25,0.2071) (24.5,0.2075) (24.75,0.2090) (25,0.2101) (25.25,0.2095) (25.5,0.2077) (25.75,0.2061) (26,0.2059) (26.25,0.2071) (26.5,0.2083) (26.75,0.2083) (27,0.2069) (27.25,0.2053) (27.5,0.2047) (27.75,0.2055) (28,0.2067) (28.25,0.2071) (28.5,0.2062) (28.75,0.2046) (29,0.2037) (29.25,0.2041) (29.5,0.2052) (29.75,0.2059) (30,0.2054) (30.25,0.2040) (30.5,0.2030) (30.75,0.2030) (31,0.2039) (31.25,0.2047) (31.5,0.2046) (31.75,0.2035) (32,0.2024) (32.25,0.2021) (32.5,0.2027) (32.75,0.2036) (33,0.2037) (33.25,0.2030) (33.5,0.2018) (33.75,0.2013) (34,0.2017) (34.25,0.2025) (34.5,0.2029) (34.75,0.2024) (35,0.2014) (35.25,0.2007) (35.5,0.2008) (35.75,0.2015) (36,0.2021) (36.25,0.2019) (36.5,0.2010) (36.75,0.2002) (37,0.2001) (37.25,0.2006) (37.5,0.2012) (37.75,0.2013) (38,0.2006) (38.25,0.1997) (38.5,0.1994) (38.75,0.1998) (39,0.2004) (39.25,0.2007) (39.5,0.2002) (39.75,0.1994) (40,0.1989)};
+% PLOT energy END
+\node[font=\small,anchor=west] at (41.3,.53) {atom A};
+\node[font=\small,anchor=west] at (41.3,.435) {atom B};
+\node[font=\small,anchor=west] at (41.3,.2) {light};
+\end{tikzpicture}
+\caption{\calcd\ Where the energy is on the open line, for $N=4$ and $E/\Delta=32/27$. The solid curve is atom B, the dashed curve atom A and the dash-dotted curve the light. The sum is $32/27$ at every time.}
+\label{fig:energy}
+\end{figure}
+
+The proof uses a bound on Bessel functions that we also need later.
+
+\begin{lemma}\label{lem:decay}
+If $n\ge0$ and $x\ge n+1$ then $x\,(u_n^2+u_{n+1}^2)\le1$. In particular $\lvert u_n(x)\rvert\le x^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+Put $q_n=u_{n+1}^2-u_nu_{n+2}$. With $z=2x$ the second identity in \eqref{eq:bessel} reads $x(u_n+u_{n+2})=(n+1)u_{n+1}$. It gives
+\[
+ x(q_n-q_{n+1})=x\bigl[u_{n+1}(u_{n+1}+u_{n+3})-u_{n+2}(u_n+u_{n+2})\bigr]=u_{n+1}u_{n+2}.
+\]
+Let $b_n=u_0^2+2\sum_{k=1}^{n}u_k^2$ and $f_n=xq_n+\tfrac14(b_n+b_{n+1})$. Then
+\[
+ f_{n+1}-f_n=-u_{n+1}u_{n+2}+\tfrac12(u_{n+1}^2+u_{n+2}^2)=\tfrac12(u_{n+1}-u_{n+2})^2\ge0 .
+\]
+As $n\to\infty$ we have $q_n\to0$ and $b_n\to1$, so $f_n\to\tfrac12$ and hence $xq_n\le\tfrac12$. On the other hand, eliminating $u_{n+2}$,
+\[
+ q_n=u_n^2+u_{n+1}^2-\tfrac{n+1}{x}u_nu_{n+1}\ge\Bigl(1-\tfrac{n+1}{2x}\Bigr)(u_n^2+u_{n+1}^2)\ge\tfrac12(u_n^2+u_{n+1}^2)
+\]
+for $x\ge n+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+Write $\psi=\ee^{-\ii Et}\sum u_n\ket n$. Equation \eqref{eq:H} becomes $u_n'=c_{n-1}u_{n-1}-c_nu_{n+1}$, where the prime is $\dd/\dd x$. With $c_n=1$, the first identity in \eqref{eq:bessel} shows that $\Bes_n(2x)$ solves it with the right initial value. This is the standard propagator of a uniform chain \cite[Ch.~5]{economou}. The generator is bounded on $\ell^2(\ZZ)$, so the solution is unique.
+
+(1) Table~\ref{tab:pages} identifies the readings. Since $u_{-n}^2=u_n^2$, the probability beyond $D$ is half of what lies outside $-D,\dots,D$.
+
+(2) Put $F_n=2u_nu_{n+1}$. Then $(u_n^2)'=F_{n-1}-F_n$. The projection onto positions beyond $n$ commutes with every term of $H_0$ except the link from $n$ to $n+1$, so $Q_n'=F_n$. For $0<x\le1/2$ the series of $\Bes_n(2x)$ alternates with decreasing terms, hence
+\begin{equation}\label{eq:small}
+ 0<\frac{x^n}{n!}\Bigl(1-\frac{x^2}{n+1}\Bigr)\le u_n(x)\le\frac{x^n}{n!}\qquad(n\ge0).
+\end{equation}
+So $F_n>0$ for $n\ge0$. For $D\ge2$ the same bounds give
+\[
+ \frac{u_{D+1}}{u_{D-1}}\le\frac{x^2}{D(D+1)}\Bigl(1-\frac{x^2}{D}\Bigr)^{-1}<1,
+\]
+so $F_{D-1}>F_D$. Therefore $(\pr B{\up})'=F_{D-1}-F_D>0$, $(\pr B{\sh})'=F_D>0$ and $E_B'=E(F_{D-1}-F_D)+\Delta F_D>0$. At A, reflection symmetry gives $F_{-1}=-F_0$, so $(\pr A{\up})'=-2F_0$ and $(\pr A{\sh})'=F_0$. Hence $E_A'=-(2E-\Delta)F_0<0$.
+
+(3) Let $x\ge D+1$. Then
+\[
+ b_D=\sum_{n=0}^{D-1}(u_n^2+u_{n+1}^2)+u_D^2\le\frac{D+1}{x}
+\]
+by Lemma~\ref{lem:decay}. For $x\ge2(D+1)=2(N+2)$ this gives $\pr B{\sh}=(1-b_D)/2\ge1/4$.
+
+(4) Now $b_D\to0$, so every position from $-D$ to $D$ empties and the rest divides equally.
+\end{proof}
+
+\paragraph{There is no sharp front.} By \eqref{eq:small}, the probability at B is positive at every $0<x\le1/2$. It is also extremely small at a large distance, since $\lvert u_n(x)\rvert\le x^n/n!$ for all $x\ge0$ \cite[\S10.14]{dlmf}. At $N=4$ and $Jt=1/2$ the total excitation at or beyond B is about \val{early.4}{$6.3\times10^{-8}$} \calcd. Early response of this kind is a general property of models with positive energies \cite{hegerfeldt}. In a relativistic theory, the difference that A's excitation makes to local readings at B still vanishes until light can arrive \cite{buchholz}. The line is not such a theory. It has a finite band of frequencies and only one quantum of light, so its tiny early values at B mark a limit of the model. They are not a signal that outruns light. A strict delay needs other premises, and Section~\ref{sec:delay} treats a model that has one.
+
+\section{The exit decides}\label{sec:exit}
+
+Place a partial mirror in B's red arm. We weaken one link to $c_m=\kappa$ with $0\le\kappa\le1$ and $m\ge D$. The mirror stands between positions $m$ and $m+1$. At $\kappa=1$ the arm is open, at $\kappa=0$ it is sealed. In the basis $\ii^n\ket n$ the hopping is real, and a wave $\ee^{\ii kn}$ has the energy $E+2J\cos k$. For $0<k<\pi$, matching an incoming and a reflected wave on one side of the weak link to an outgoing wave on the other gives the transmission \cite[Ch.~6]{economou}
+\begin{equation}\label{eq:trans}
+ T(k)=\frac{4\kappa^2\sin^2k}{(1-\kappa^2)^2+4\kappa^2\sin^2k}.
+\end{equation}
+Define
+\begin{equation}\label{eq:rho}
+ \rho=\frac{1-\kappa^2}{1+\kappa^2}.
+\end{equation}
+This is the reflected probability $1-T(k)$ averaged uniformly over $k$. It is also the size of the reflected amplitude at the center of the band, $k=\pi/2$. An excitation released on a single site of a uniform line is spread uniformly over $k$. Half of it travels toward the mirror, and $\rho$ is the fraction of that half that the mirror returns. This is what we mean by the fraction of the light returned. At $m=D$ the weakened link is B's own red contact.
+
+\begin{theorem}[The exit law]\label{thm:exit}
+Start with A in $3p$, B in $1s$ and no light. Let $N\ge1$, and let every link other than the mirror have strength one.
+\begin{enumerate}
+\item With a mirror of link strength $\kappa$ in B's arm at any position $m\ge D$, every fixed position empties and
+\begin{equation}\label{eq:law}
+ \lim_{t\to\infty}\pr B{\sh}(t)=\frac{\kappa^2}{1+\kappa^2}=\frac{1-\rho}{2},\qquad \lim_{t\to\infty}E_B(t)=\frac{1-\rho}2\,\Delta .
+\end{equation}
+\item The amplitude at each position beyond the mirror is the same function of time for every $m\ge D$ that leaves the position beyond the mirror.
+\item With a mirror of strength $\kappa$ at any position in A's arm instead, and B's arm open, $\pr B{\sh}\to1/(1+\kappa^2)=(1+\rho)/2$. If A's exit is sealed, $\pr B{\sh}\to1$.
+\end{enumerate}
+In particular B has a lasting gain in case 1 if and only if $\kappa>0$.
+\end{theorem}
+
+The scattering behind \eqref{eq:law} is textbook material. The value of the statement is that it covers the full two-atom history, in which the returned light passes through B, the guide and A any number of times. Neither the separation nor the length of the loop between B and the mirror changes the final share. Table~\ref{tab:exit} compares the law with a direct integration of the equations of motion that uses none of the formulas below. Figure~\ref{fig:exit} shows three cases in time.
+
+\begin{table}[htbp]
+\centering
+\caption{\calcd\ B's $2s$ probability with a mirror in its red arm, $N=4$ and $m=D+2$. The third column integrates \eqref{eq:H} directly with $215$ red cells on each side. The fourth evaluates the exact amplitudes \eqref{eq:beyond} and \eqref{eq:inside}.}
+\label{tab:exit}
+\begin{tabular}{rrrrr}
+\toprule
+$\rho$ & $\kappa$ & integration, $Jt=100$ & formula, $Jt=2000$ & $(1-\rho)/2$\\
+\midrule
+$0$ & \val{mirror.0.0.kappa}{1.0000} & \val{mirror.0.0.direct}{0.4905} & \val{mirror.0.0.late}{0.4996} & \val{mirror.0.0.limit}{0.5000}\\
+$1/4$ & \val{mirror.0.25.kappa}{0.7746} & \val{mirror.0.25.direct}{0.3752} & \val{mirror.0.25.late}{0.3750} & \val{mirror.0.25.limit}{0.3750}\\
+$1/2$ & \val{mirror.0.5.kappa}{0.5774} & \val{mirror.0.5.direct}{0.2501} & \val{mirror.0.5.late}{0.2500} & \val{mirror.0.5.limit}{0.2500}\\
+$3/4$ & \val{mirror.0.75.kappa}{0.3780} & \val{mirror.0.75.direct}{0.1251} & \val{mirror.0.75.late}{0.1250} & \val{mirror.0.75.limit}{0.1250}\\
+$1$ & \val{mirror.1.0.kappa}{0.0000} & \val{mirror.1.0.direct}{0.0001} & \val{mirror.1.0.late}{0.0000} & \val{mirror.1.0.limit}{0.0000}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.9mm,y=86mm,line width=.8pt]
+\draw[line width=.5pt] (0,0)--(41,0) (0,0)--(0,.56);
+\foreach \x in {0,10,20,30,40}{\draw[line width=.5pt] (\x,0)--(\x,-.012); \node[font=\small,below] at (\x,-.012) {$\x$};}
+\foreach \y/\t in {0/0,.25/{1/4},.5/{1/2}}{\draw[line width=.5pt] (0,\y)--(-.5,\y); \node[font=\small,left] at (-.5,\y) {$\t$};}
+\draw[dotted,line width=.6pt] (0,.5)--(41,.5) (0,.25)--(41,.25);
+\node[font=\small,below] at (20.5,-.06) {time $Jt$};
+\node[font=\small,anchor=west] at (.4,.545) {probability that B is in $2s$};
+% PLOT exit BEGIN
+\draw[line width=1pt] plot[smooth] coordinates {(0,0.0000) (0.25,0.0000) (0.5,0.0000) (0.75,0.0000) (1,0.0000) (1.25,0.0000) (1.5,0.0001) (1.75,0.0007) (2,0.0027) (2.25,0.0081) (2.5,0.0204) (2.75,0.0437) (3,0.0809) (3.25,0.1317) (3.5,0.1901) (3.75,0.2457) (4,0.2871) (4.25,0.3074) (4.5,0.3085) (4.75,0.3005) (5,0.2966) (5.25,0.3054) (5.5,0.3261) (5.75,0.3495) (6,0.3649) (6.25,0.3673) (6.5,0.3608) (6.75,0.3553) (7,0.3588) (7.25,0.3718) (7.5,0.3872) (7.75,0.3963) (8,0.3956) (8.25,0.3892) (8.5,0.3855) (8.75,0.3899) (9,0.4008) (9.25,0.4114) (9.5,0.4153) (9.75,0.4117) (10,0.4062) (10.25,0.4052) (10.5,0.4113) (10.75,0.4208) (11,0.4272) (11.25,0.4268) (11.5,0.4219) (11.75,0.4183) (12,0.4205) (12.25,0.4276) (12.5,0.4348) (12.75,0.4370) (13,0.4338) (13.25,0.4293) (13.5,0.4286) (13.75,0.4332) (14,0.4400) (14.25,0.4440) (14.5,0.4428) (14.75,0.4386) (15,0.4360) (15.25,0.4382) (15.5,0.4439) (15.75,0.4488) (16,0.4495) (16.25,0.4462) (16.5,0.4427) (16.75,0.4429) (17,0.4472) (17.25,0.4523) (17.5,0.4544) (17.75,0.4524) (18,0.4487) (18.25,0.4474) (18.5,0.4501) (18.75,0.4548) (19,0.4580) (19.25,0.4573) (19.5,0.4540) (19.75,0.4517) (20,0.4528) (20.25,0.4569) (20.5,0.4606) (20.75,0.4612) (21,0.4586) (21.25,0.4558) (21.5,0.4556) (21.75,0.4586) (22,0.4625) (22.25,0.4642) (22.5,0.4625) (22.75,0.4596) (23,0.4583) (23.25,0.4603) (23.5,0.4640) (23.75,0.4664) (24,0.4658) (24.25,0.4631) (24.5,0.4611) (24.75,0.4620) (25,0.4651) (25.25,0.4680) (25.5,0.4684) (25.75,0.4662) (26,0.4638) (26.25,0.4637) (26.5,0.4662) (26.75,0.4693) (27,0.4705) (27.25,0.4690) (27.5,0.4665) (27.75,0.4655) (28,0.4672) (28.25,0.4702) (28.5,0.4720) (28.75,0.4714) (29,0.4690) (29.25,0.4674) (29.5,0.4682) (29.75,0.4709) (30,0.4732) (30.25,0.4733) (30.5,0.4714) (30.75,0.4694) (31,0.4693) (31.25,0.4715) (31.5,0.4740) (31.75,0.4749) (32,0.4734) (32.25,0.4713) (32.5,0.4706) (32.75,0.4721) (33,0.4746) (33.25,0.4760) (33.5,0.4753) (33.75,0.4732) (34,0.4719) (34.25,0.4727) (34.5,0.4751) (34.75,0.4769) (35,0.4768) (35.25,0.4750) (35.5,0.4734) (35.75,0.4735) (36,0.4754) (36.25,0.4776) (36.5,0.4781) (36.75,0.4767) (37,0.4749) (37.25,0.4744) (37.5,0.4758) (37.75,0.4780) (38,0.4790) (38.25,0.4782) (38.5,0.4763) (38.75,0.4753) (39,0.4762) (39.25,0.4783) (39.5,0.4798) (39.75,0.4795) (40,0.4778)};
+\draw[densely dashed] plot[smooth] coordinates {(0,0.0000) (0.25,0.0000) (0.5,0.0000) (0.75,0.0000) (1,0.0000) (1.25,0.0000) (1.5,0.0001) (1.75,0.0007) (2,0.0027) (2.25,0.0081) (2.5,0.0203) (2.75,0.0434) (3,0.0802) (3.25,0.1300) (3.5,0.1869) (3.75,0.2406) (4,0.2804) (4.25,0.3006) (4.5,0.3045) (4.75,0.3030) (5,0.3081) (5.25,0.3250) (5.5,0.3478) (5.75,0.3627) (6,0.3576) (6.25,0.3314) (6.5,0.2969) (6.75,0.2730) (7,0.2729) (7.25,0.2943) (7.5,0.3210) (7.75,0.3333) (8,0.3220) (8.25,0.2945) (8.5,0.2692) (8.75,0.2621) (9,0.2757) (9.25,0.2972) (9.5,0.3092) (9.75,0.3024) (10,0.2819) (10.25,0.2629) (10.5,0.2585) (10.75,0.2698) (11,0.2860) (11.25,0.2934) (11.5,0.2860) (11.75,0.2699) (12,0.2574) (12.25,0.2573) (12.5,0.2680) (12.75,0.2795) (13,0.2819) (13.25,0.2734) (13.5,0.2610) (13.75,0.2544) (14,0.2579) (14.25,0.2675) (14.5,0.2744) (14.75,0.2727) (15,0.2640) (15.25,0.2554) (15.5,0.2536) (15.75,0.2592) (16,0.2667) (16.25,0.2693) (16.5,0.2650) (16.75,0.2574) (17,0.2527) (17.25,0.2545) (17.5,0.2604) (17.75,0.2650) (18,0.2642) (18.25,0.2588) (18.5,0.2534) (18.75,0.2523) (19,0.2559) (19.25,0.2608) (19.5,0.2624) (19.75,0.2594) (20,0.2545) (20.25,0.2517) (20.5,0.2532) (20.75,0.2572) (21,0.2600) (21.25,0.2592) (21.5,0.2554) (21.75,0.2520) (22,0.2517) (22.25,0.2545) (22.5,0.2576) (22.75,0.2583) (23,0.2559) (23.25,0.2526) (23.5,0.2511) (23.75,0.2526) (24,0.2554) (24.25,0.2570) (24.5,0.2560) (24.75,0.2532) (25,0.2511) (25.25,0.2515) (25.5,0.2537) (25.75,0.2557) (26,0.2556) (26.25,0.2537) (26.5,0.2514) (26.75,0.2509) (27,0.2523) (27.25,0.2543) (27.5,0.2551) (27.75,0.2539) (28,0.2518) (28.25,0.2507) (28.5,0.2514) (28.75,0.2531) (29,0.2543) (29.25,0.2539) (29.5,0.2522) (29.75,0.2508) (30,0.2508) (30.25,0.2521) (30.5,0.2535) (30.75,0.2536) (31,0.2525) (31.25,0.2510) (31.5,0.2505) (31.75,0.2514) (32,0.2527) (32.25,0.2533) (32.5,0.2526) (32.75,0.2513) (33,0.2505) (33.25,0.2508) (33.5,0.2520) (33.75,0.2528) (34,0.2526) (34.25,0.2515) (34.5,0.2506) (34.75,0.2505) (35,0.2514) (35.25,0.2523) (35.5,0.2525) (35.75,0.2517) (36,0.2507) (36.25,0.2504) (36.5,0.2509) (36.75,0.2518) (37,0.2522) (37.25,0.2518) (37.5,0.2509) (37.75,0.2503) (38,0.2506) (38.25,0.2514) (38.5,0.2519) (38.75,0.2518) (39,0.2511) (39.25,0.2504) (39.5,0.2504) (39.75,0.2510) (40,0.2516)};
+\draw[dash pattern=on 5pt off 1.6pt on .8pt off 1.6pt] plot[smooth] coordinates {(0,0.0000) (0.25,0.0000) (0.5,0.0000) (0.75,0.0000) (1,0.0000) (1.25,0.0000) (1.5,0.0001) (1.75,0.0007) (2,0.0027) (2.25,0.0081) (2.5,0.0203) (2.75,0.0432) (3,0.0798) (3.25,0.1291) (3.5,0.1852) (3.75,0.2378) (4,0.2764) (4.25,0.2960) (4.5,0.3005) (4.75,0.3008) (5,0.3079) (5.25,0.3241) (5.5,0.3394) (5.75,0.3359) (6,0.2998) (6.25,0.2325) (6.5,0.1539) (6.75,0.0927) (7,0.0703) (7.25,0.0871) (7.5,0.1222) (7.75,0.1460) (8,0.1391) (8.25,0.1037) (8.5,0.0609) (8.75,0.0350) (9,0.0372) (9.25,0.0589) (9.5,0.0792) (9.75,0.0808) (10,0.0618) (10.25,0.0356) (10.5,0.0196) (10.75,0.0222) (11,0.0373) (11.25,0.0503) (11.5,0.0498) (11.75,0.0360) (12,0.0194) (12.25,0.0117) (12.5,0.0166) (12.75,0.0278) (13,0.0348) (13.25,0.0314) (13.5,0.0203) (13.75,0.0102) (14,0.0083) (14.25,0.0144) (14.5,0.0222) (14.75,0.0245) (15,0.0193) (15.25,0.0108) (15.5,0.0058) (15.75,0.0075) (16,0.0134) (16.25,0.0178) (16.5,0.0168) (16.75,0.0111) (17,0.0056) (17.25,0.0043) (17.5,0.0077) (17.75,0.0122) (18,0.0136) (18.25,0.0107) (18.5,0.0059) (18.75,0.0032) (19,0.0044) (19.25,0.0080) (19.5,0.0105) (19.75,0.0097) (20,0.0062) (20.25,0.0031) (20.5,0.0027) (20.75,0.0050) (21,0.0077) (21.25,0.0083) (21.5,0.0062) (21.75,0.0033) (22,0.0019) (22.25,0.0031) (22.5,0.0055) (22.75,0.0068) (23,0.0059) (23.25,0.0035) (23.5,0.0017) (23.75,0.0019) (24,0.0037) (24.25,0.0053) (24.5,0.0053) (24.75,0.0036) (25,0.0018) (25.25,0.0013) (25.5,0.0024) (25.75,0.0040) (26,0.0046) (26.25,0.0036) (26.5,0.0020) (26.75,0.0011) (27,0.0016) (27.25,0.0029) (27.5,0.0038) (27.75,0.0034) (28,0.0021) (28.25,0.0011) (28.5,0.0011) (28.75,0.0021) (29,0.0031) (29.25,0.0032) (29.5,0.0022) (29.75,0.0011) (30,0.0008) (30.25,0.0014) (30.5,0.0024) (30.75,0.0028) (31,0.0022) (31.25,0.0013) (31.5,0.0007) (31.75,0.0010) (32,0.0018) (32.25,0.0024) (32.5,0.0022) (32.75,0.0014) (33,0.0007) (33.25,0.0007) (33.5,0.0013) (33.75,0.0019) (34,0.0020) (34.25,0.0014) (34.5,0.0007) (34.75,0.0005) (35,0.0009) (35.25,0.0015) (35.5,0.0018) (35.75,0.0015) (36,0.0008) (36.25,0.0004) (36.5,0.0006) (36.75,0.0012) (37,0.0016) (37.25,0.0014) (37.5,0.0009) (37.75,0.0004) (38,0.0004) (38.25,0.0009) (38.5,0.0013) (38.75,0.0014) (39,0.0010) (39.25,0.0005) (39.5,0.0003) (39.75,0.0006) (40,0.0011)};
+% PLOT exit END
+\node[font=\small,anchor=west] at (41.3,.475) {open, $\rho=0$};
+\node[font=\small,anchor=west] at (41.3,.25) {$\rho=1/2$};
+\node[font=\small,anchor=west] at (41.3,.012) {sealed, $\rho=1$};
+\end{tikzpicture}
+\caption{\calcd\ The same start with three different exits, for $N=4$ and the mirror two cells beyond B. In every case B gains energy at first. What remains depends on the exit alone.}
+\label{fig:exit}
+\end{figure}
+
+\begin{proof}
+For $k\ge1$ let $g_k(x)=\Bes_{k-1}(2x)+\Bes_{k+1}(2x)$, which equals $k\Bes_k(2x)/x$ for $x>0$. From \eqref{eq:bessel},
+\begin{equation}\label{eq:g}
+ g_1'=-g_2,\qquad g_k'=g_{k-1}-g_{k+1}\ (k\ge2),\qquad g_k(0)=\delta_{k1}.
+\end{equation}
+Take $\kappa<1$, since $\kappa=1$ is Theorem~\ref{thm:line}. Put $q=\kappa^2$ and $v_k=\sum_{j\ge0}(-q)^jg_{k+2j}$. The series converges uniformly because $\lvert g_k\rvert\le2$, and it satisfies
+\begin{equation}\label{eq:v}
+ v_k+q\,v_{k+2}=g_k,\qquad v_k'=v_{k-1}-v_{k+1}\ (k\ge2).
+\end{equation}
+
+\emph{The amplitudes.} We claim
+\begin{align}
+ u_n&=\kappa\,v_{n+1} &&(n>m),\label{eq:beyond}\\
+ u_n&=\sum_{i=0}^{m-n}(-1)^ig_{n+1+2i}+(-1)^{m-n+1}q\,v_{2m-n+3} &&(0\le n\le m),\label{eq:inside}\\
+ u_{-n}&=(-1)^n\Bigl[\,\sum_{i=0}^{m}(-1)^ig_{n+1+2i}+(-1)^{m+1}q\,v_{2m+n+3}\Bigr] &&(n\ge0).\label{eq:left}
+\end{align}
+They hold for every $m\ge0$, although here $m\ge D$. The last two agree at $n=0$. At $x=0$ only $g_1$ is nonzero, and it occurs only in $u_0$. So the initial values are right. We check $u_n'=c_{n-1}u_{n-1}-c_nu_{n+1}$.
+
+For $n\ge m+2$ it is \eqref{eq:v}. For $n=m$, equation \eqref{eq:inside} reads $u_m=g_{m+1}-qv_{m+3}=v_{m+1}$. This settles $n=m+1$, where $u_{m+1}'=\kappa(v_{m+1}-v_{m+3})=\kappa u_m-u_{m+2}$. For $n=m\ge1$, \eqref{eq:inside} gives $u_{m-1}=g_m-g_{m+2}+qv_{m+4}=g_m-v_{m+2}$, so
+\[
+ u_{m-1}-\kappa u_{m+1}=g_m-v_{m+2}-q\,v_{m+2}=v_m-v_{m+2}=v_{m+1}'=u_m' .
+\]
+For $0<n<m$ write $r=m-n$. Differentiating \eqref{eq:inside} termwise and subtracting it from $u_{n-1}-u_{n+1}$, the sums over $g$ leave $(-1)^{r+1}g_{n+2r+2}$ from $u_{n-1}$ and $(-1)^{r}g_{n+2r+2}$ from $u_n'$. These cancel. The terms in $v$ are $(-1)^rq(v_{2m-n+4}-v_{2m-n+2})$ in both expressions. For $n=0$ let $w_n$ be the bracket in \eqref{eq:left}, so that $u_{-1}=-w_1$. The rules \eqref{eq:g} and \eqref{eq:v} give
+\[
+ w_0'=-2\sum_{i=0}^{m-1}(-1)^ig_{2i+2}-(-1)^mg_{2m+2}+(-1)^{m+1}q(v_{2m+2}-v_{2m+4}),
+\]
+which is $-w_1-u_1$ by \eqref{eq:inside} and \eqref{eq:left}. If $m=0$ the same formula equals $-w_1-\kappa u_1$, as it should. For $n\ge1$ all indices in $w_n$ are at least $2$, so $w_n'=w_{n-1}-w_{n+1}$, which is the equation at $-n$. For each $x$ the $g_k$ decrease faster than any geometric sequence in $k$. The $u_n$ are therefore square summable, locally uniformly in $x$, and they are the unique solution. Since \eqref{eq:beyond} does not contain $m$, part 2 follows.
+
+\emph{Decay.} By Lemma~\ref{lem:decay}, $\lvert g_k(x)\rvert\le2x^{-1/2}$ for $x\ge k+2$, so every $g_k$ tends to zero. Since $\lvert g_k\rvert\le2$ and $q<1$, dominated convergence in the series for $v_k$ gives $v_k\to0$, and then $u_n\to0$ for every $n$. Every fixed position empties. The limit in \eqref{eq:law} is therefore the probability that ends up beyond the mirror.
+
+\emph{The share.} Differentiating the series for $v_1$ with \eqref{eq:g} gives
+\begin{equation}\label{eq:v1}
+ v_1'=-g_2-q\,v_2-(v_2-g_2)=-(1+q)\,v_2 .
+\end{equation}
+Together with \eqref{eq:v} this makes the derivative of $v_1^2+(1+q)\sum_{k\ge2}v_k^2$ telescope to zero. The sum equals $1$ at $x=0$, so
+\begin{equation}\label{eq:conserved}
+ v_1^2+(1+q)\sum_{k\ge2}v_k^2=1\qquad\text{at every time.}
+\end{equation}
+By \eqref{eq:beyond} the probability beyond the mirror is $q\sum_{k\ge m+2}v_k^2$. Hence, exactly,
+\begin{equation}\label{eq:S}
+ Q_m=\frac{q}{1+q}\bigl(1-v_1^2\bigr)-q\sum_{k=2}^{m+1}v_k^2 .
+\end{equation}
+Finitely many $v_k$ appear on the right and each tends to zero. So $Q_m\to q/(1+q)$, which proves part 1.
+
+\emph{The mirror at A.} If $u_n$ solves the equations with link strengths $c_n$, then $(-1)^nu_{-n}$ solves them with strengths $c_{-n-1}$. The mirrored line is therefore the reflection of the previous one. Probability $\kappa^2/(1+\kappa^2)$ ends beyond the mirror on the left, every fixed position empties, and the rest, $1/(1+\kappa^2)$, is at $n>D$.
+\end{proof}
+
+A sealed exit can still be far away. The next statement says why a finite device cannot replace the open arm, and how well it can imitate one.
+
+\begin{proposition}[Finite devices]\label{prop:finite}
+A finite system returns near its start, and a long arm imitates an unlimited one for a limited time.
+\begin{enumerate}
+\item Let $H$ be any fixed Hamiltonian on a finite-dimensional space. For every $\varepsilon>0$ and $T$ there is a time $t>T$ with $\norm{\ee^{-\ii Ht}-1}<\varepsilon$. At such times every reading is within $2\varepsilon$ of its initial value, for readings of norm at most one.
+\item Cut both red arms of the open line after $M$ cells. At time $x=Jt$ the state differs from \eqref{eq:solution}, restricted to the cells that remain, by at most $\dfrac{x^{M+2}}{(M+2)!}+\dfrac{x^{D+M+2}}{(D+M+2)!}$ in norm.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The matrices $U^j$ with $U=\ee^{-\ii Ht_0}$ lie in a compact group, so some subsequence converges. Two of its members with indices $j<j'$ as far apart as we like satisfy $\norm{U^{j'}-U^{j}}=\norm{U^{j'-j}-1}<\varepsilon$. (2) The restricted exact state solves the cut equations with one extra source at each end, of size $\lvert u_{-M-1}\rvert$ and $\lvert u_{D+M+1}\rvert$. The cut evolution preserves norm, so the error is at most the integral of these sources over $[0,x]$. Use $\lvert u_n(y)\rvert\le y^{\lvert n\rvert}/\lvert n\rvert!$.
+\end{proof}
+
+For example, with $N=4$ and $M=130$ the error at every $Jt\le40$ is below \val{cut}{$3\times10^{-13}$} \calcd. A long arm serves for a chosen observation time. Lasting for all time takes an arm that does not end.
+
+\section{Both transitions in every mode}\label{sec:both}
+
+So far a blue photon drives only $1s\leftrightarrow3p$ and a red photon only $2s\leftrightarrow3p$. The two lines differ in color, but color alone does not forbid the wrong transition. The mode at an atom has a nonzero matrix element for both (Section~\ref{sec:hydrogen}). A blue mode can therefore leave the emitting atom in $2s$, at the cost of an energy mismatch $\Delta$. We now include every such process.
+
+\subsection{The full one-excitation space}
+
+Label the lower levels $1s$ and $2s$ by $d=0,1$ and the colors blue and red by $c=0,1$. The level energies are $d\Delta$, the band centers $\omega_c=E-c\Delta$, and the transition into level $d$ is resonant with color $c=d$. The space $\mathcal H$ is spanned by
+\begin{itemize}
+\item $\ket{A;d}$ with A in $3p$ and B in level $d$, and $\ket{B;d}$ with B in $3p$ and A in level $d$, both without light;
+\item $\ket{d_A,d_B}\otimes f$, with A in level $d_A$, B in level $d_B$ and one photon with amplitude $f$ on the cells $\ZZ\setminus\{0,D\}$. Its color is blue in the guide and red in the arms.
+\end{itemize}
+Table~\ref{tab:pages} lists the \emph{matched} configurations among these. They span a subspace $\Sigma$. Let $h$ be the hopping of the photon between neighboring cells of one arm or of the guide, with the signs of \eqref{eq:H}. A photon of color $c$ has energy $\omega_c+h$, and $\norm h\le2J$. Its detuning is the value of $h$.
+
+The contact of an atom with the neighboring cell depends on the photon's frequency and on the transition. Let $r_{cd}(y)$ be real continuous functions of the detuning on $\lvert y\rvert\le y_0$ with $r_{cc}(0)=1$. In a mode of color $c$ and detuning $y$, the amplitude for the transition into level $d$ is the matched amplitude times $r_{cd}(y)$. In formulas, let $e_{A,0}=\ii J\ket1$, $e_{A,1}=-\ii Jc_{-1}\ket{-1}$, $e_{B,0}=-\ii J\ket{D-1}$ and $e_{B,1}=\ii Jc_D\ket{D+1}$ be the matched contact vectors in the cells. Emission is the operator
+\begin{equation}\label{eq:X}
+ X\ket{A;d'}=\sum_{c,d}\ket{d,d'}\otimes r_{cd}(h)\,e_{A,c},\qquad
+ X\ket{B;d'}=\sum_{c,d}\ket{d',d}\otimes r_{cd}(h)\,e_{B,c}.
+\end{equation}
+The full Hamiltonian is
+\begin{equation}\label{eq:full}
+ H=H_A+H_B+H_F+H_I,\qquad H_F=\omega_c+h\ \text{on the photon},\qquad H_I=X+X^\dagger ,
+\end{equation}
+where $H_A$ and $H_B$ are the level energies. The frequency dependence of $r_{cd}$ spreads each contact over several cells. Absorption is the adjoint of emission, so nothing is added by hand. With both atoms in $1s$ and no light, $H$ gives zero, and the control is still silent.
+
+Fix $b\ge1$ with $\lvert r_{cd}\rvert\le b$ and let $\delta=\delta(J)$ be the largest value of $\lvert r_{cc}(y)-1\rvert$ for $\lvert y\rvert\le2J$. By continuity $\delta\to0$ as $J\to0$.
+
+\begin{theorem}[Uniform control for all time]\label{thm:both}
+Fix $N$, $E$, $\Delta$ and the functions $r_{cd}$. Let the red arms be open, or let one of them have a mirror as in Theorem~\ref{thm:exit}, with fixed $m$ and $0\le\kappa<1$. Let $\psi(t)$ evolve under $H$ from $\ket{A;0}$, and let $\phi(t)$ be the solution of the matched line \eqref{eq:H} with the same arms. For every $\varepsilon>0$ there is $J_*>0$ such that
+\begin{equation}\label{eq:uniform}
+ \norm{\psi(t)-\phi(t)}\le\varepsilon\qquad\text{for all }t\ge0\text{ and all }0<J\le J_* .
+\end{equation}
+\end{theorem}
+
+The number $J_*$ may depend on everything held fixed, including $N$. It does not depend on time. Before the proof we list what follows.
+
+\begin{corollary}\label{cor:both}
+Let $0<J\le J_*$ for a suitable $J_*$, which may depend on everything that the item holds fixed.
+\begin{enumerate}
+\item With open arms, $\pr B{\sh}(t)\ge1/8$ and $E_B(t)\ge\Delta/8$ at every $Jt\ge2(N+2)$.
+\item With open arms, $\limsup_{t\to\infty}\lvert\pr B{\sh}(t)-\tfrac12\rvert\le2\varepsilon$. With a mirror in B's arm the same holds with $\tfrac12$ replaced by $(1-\rho)/2$, and with a mirror in A's arm by $(1+\rho)/2$.
+\item With open arms, fix $x\in(0,1/2]$ and a cut $n\ge0$. At $t=x/J$ the derivatives have the signs listed in Theorem~\ref{thm:line}(2). Here $Q_n$ counts every configuration whose photon or upper atom lies beyond $n$.
+\item At every time and for every $J$ with $2J\le y_0$,
+\begin{equation}\label{eq:balance}
+ E_A+E_B+\av{H_F}+\av{H_I}=E,\qquad \lvert\av{H_I}\rvert\le\tfrac52\,bJ .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+In item 3 one $J_*$ serves any finite set of cuts, but it need not serve all of them. Take $N=1$, $r_{00}=1$, $r_{11}(y)=1+(y/\Delta)^2$ and no wrong transitions. At $x=1/10$ and $\Delta/J=10K$ we have $\dot Q_K<0$ for every integer $K\ge5$. So the sign fails at arbitrarily weak coupling, at a cut that moves outward as $J\to0$. The calculation stands at the end of Section~\ref{sec:proofboth}.
+
+Item 2 is a statement about limits superior. Exact settling fails in general, because the upper level need not empty.
+
+\paragraph{A small bound part.} Take $N=1$, $r_{00}=r_{11}=1$ and constants $0<r_{01}<r_{10}$, as in hydrogen, with both arms open. Give each position $n$ the phase $\ii^n$ as in Section~\ref{sec:exit}, so that every hop is real. We look for a state of energy $E+Jw$ with $w$ slightly above $2$, the upper edge of the matched band. In a red arm whose band is centered at $E+Jw_0$, the amplitude of such a state falls by the factor $g(w-w_0)$ from cell to cell, where $g(y)=\tfrac12\bigl(y-\operatorname{sgn}(y)\sqrt{y^2-4}\bigr)$ for $\lvert y\rvert>2$. Eliminating the light from the states that are symmetric under reflection leaves two equations for the amplitudes on $\ket{A;0}$ and $\ket{A;1}$. With $L=\Delta/J$ their matrix has the diagonal entries
+\begin{align*}
+ a&=w-g(w)-\frac2w-r_{10}^2\,g(w+L)-\frac{r_{01}^2}{w-L},\\
+ b&=w-L-g(w-L)-r_{10}^2\,g(w)-\frac1{w-L}-\frac{2r_{01}^2}{w-2L},
+\end{align*}
+and $-r_{01}/(w-L)$ off the diagonal. Since $b=-L+O(1)$, the determinant vanishes when
+\begin{equation}\label{eq:boundpart}
+ w-g(w)-\frac2w-\bigl(r_{10}^2-r_{01}^2\bigr)\frac J\Delta+O\Bigl(\frac{J^2}{\Delta^2}\Bigr)=0,
+\end{equation}
+uniformly for $2<w\le3$. As $w\to2$ the first three terms cancel, and the left side is negative for weak coupling. At $w=3$ it is positive. So there is a solution. It belongs to a normalizable state with equal weights on $\ket{A;0}$ and $\ket{B;0}$. No other bound state has the same energy. For antisymmetric states the diagonal entries are $a+2/w>0$ and $b+2r_{01}^2/(w-2L)<0$, so their determinant is negative. Hence B's $3p$ amplitude contains a term that never decays. By Theorem~\ref{thm:both} all such terms become small with $J$. For the hydrogen ratios and $\Delta/J=20$ this state adds about \val{bound.average}{$2.6\times10^{-5}$} to the long-time average of B's $3p$ probability \calcd.
+
+Table~\ref{tab:both} shows the size of the effect when $r_{cd}$ takes the hydrogen values of Section~\ref{sec:hydrogen}. The proof below prefers simple estimates to sharp constants. The $J_*$ that it gives is many orders of magnitude below the couplings in the table.
+
+\begin{table}[htbp]
+\centering
+\caption{\calcd\ Both transitions active in every mode, $N=4$, with the hydrogen ratios $r_{01}$ and $r_{10}$ of Table~\ref{tab:hydrogen}, $r_{cc}=1$, no frequency dependence and $130$ red cells on each side. The $640$ readings are at $Jt=\frac k2+\frac j8\cdot\frac{2\pi J}\Delta$ with $k=0,\dots,79$ and $j=0,\dots,7$, eight phases of the energy mismatch in each half unit. Extremes are over these $640$ readings. The largest distance occurs at $t=\pi/\Delta$, half a period after the start.}
+\label{tab:both}
+\begin{tabular}{rrrr}
+\toprule
+$\Delta/J$ & largest $\norm{\psi-\phi}$ & least $\pr B{\sh}$ for $Jt\ge12$ & largest $\lvert\av{H_I}\rvert/J$\\
+\midrule
+$20$ & \val{full.20.distance}{0.1409} & \val{full.20.floor}{0.4209} & \val{full.20.interaction}{0.0588}\\
+$40$ & \val{full.40.distance}{0.0710} & \val{full.40.floor}{0.4206} & \val{full.40.interaction}{0.0302}\\
+$80$ & \val{full.80.distance}{0.0355} & \val{full.80.floor}{0.4205} & \val{full.80.interaction}{0.0152}\\
+$160$ & \val{full.160.distance}{0.0178} & \val{full.160.floor}{0.4205} & \val{full.160.interaction}{0.0076}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{cor:both}]
+If $\Pi$ is a projection, $\lvert\av{\Pi}_\psi-\av{\Pi}_\phi\rvert\le2\norm{\psi-\phi}$. Item 1 follows from Theorem~\ref{thm:line}(3) with $\varepsilon=1/16$, since $1/4-2/16=1/8$. Item 2 follows from Theorems~\ref{thm:line}(4) and~\ref{thm:exit}. For item 4, $\av H$ is constant and equals $E$ at the start, where $\av{H_I}=0$ because $X$ changes the number of photons. The bound on $H_I$ is \eqref{eq:norms} below. Item 3 is proved after the theorem.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:both}}\label{sec:proofboth}
+
+Take $2J\le y_0$ and $\delta\le1/10$. Let $Z$ be the operator of central energies,
+\[
+ Z\ket{A;d}=(E+d\Delta)\ket{A;d},\ \ Z\ket{B;d}=(E+d\Delta)\ket{B;d},\ \ Z=\omega_c+(d_A+d_B)\Delta\ \text{on}\ \ket{d_A,d_B}\otimes f,
+\]
+with $c$ the color of the cell. Write $H=Z+V$ with $V=h+X+X^\dagger$. Split $X=X_1+X_{\mathrm{err}}+X_{\mathrm{wr}}$. The operator $X_1$ keeps the terms $c=d$ with $r_{cc}$ replaced by $1$. Next, $X_{\mathrm{err}}$ keeps $c=d$ with $r_{cc}-1$, and $X_{\mathrm{wr}}$ keeps the wrong transitions $c\ne d$. Let $K=Z+W$ with $W=h+X_1+X_1^\dagger$. This $K$ leaves $\Sigma$ invariant and acts there as the matched line $H_0$. On $\Sigma$ the operator $Z$ is the constant $E$.
+
+\emph{Norms.} An upper state emits into at most four orthogonal channels $(c,d)$. Two different upper states can emit into the same configuration only through the blue guide, and each such pair does so in one channel. The Gram matrix of $X$ is therefore at most $4b^2J^2$ on the diagonal, and its off-diagonal $2\times2$ block has entries at most $b^2J^2$. The same count applies to the parts of $X$. This gives
+\begin{equation}\label{eq:norms}
+ \norm X\le\sqrt6\,bJ\le\tfrac52bJ,\qquad \norm{X_1}\le2J,\qquad \norm{X_{\mathrm{err}}}\le2\delta J,\qquad \norm{X_{\mathrm{wr}}}\le2bJ .
+\end{equation}
+Since $X$ maps states without light to states with one photon, $\norm{X+X^\dagger}=\norm X$, and likewise for the parts. Hence $\norm V\le(2+\tfrac52b)J$ and $\norm W\le4J$.
+
+\emph{Early times.} A wrong emission in channel $(c,d)$ changes $Z$ by $(d-c)\Delta=\pm\Delta$, whatever the state of the other atom. Let $Y$ be $X_{\mathrm{wr}}$ with each channel multiplied by $1/((c-d)\Delta)$, and let $R=Y-Y^\dagger$. Then $\norm R\le2bJ/\Delta$ and $[Z,R]=-(X_{\mathrm{wr}}+X_{\mathrm{wr}}^\dagger)$. Direct multiplication gives
+\begin{equation}\label{eq:intertwine}
+ H(1+R)-(1+R)K=X_{\mathrm{err}}+X_{\mathrm{err}}^\dagger+VR-RW .
+\end{equation}
+Differentiate $\ee^{-\ii H(t-s)}(1+R)\ee^{-\ii Ks}$ in $s$ and integrate from $0$ to $t$. By unitarity
+\begin{equation}\label{eq:early}
+ \norm{\ee^{-\ii Ht}-\ee^{-\ii Kt}}\le\frac{4bJ}{\Delta}+Jt\Bigl[2\delta+\frac{(12b+5b^2)J}{\Delta}\Bigr].
+\end{equation}
+For $Jt$ in a bounded interval the right side tends to zero with $J$.
+
+\emph{Late times.} The bound \eqref{eq:early} grows with $t$. A different comparison takes over once most of the pulse has left the atoms. Define $F:\Sigma\to\mathcal H$ as the identity on $\ket0=\ket{A;0}$ and $\ket D=\ket{B;0}$, and as multiplication by $1/r_{cc}(h)$ on the photon amplitudes of $\Sigma$. Then $\norm{F-1}\le\delta/(1-\delta)\le2\delta$. We claim
+\begin{equation}\label{eq:residual}
+ \norm{(HF-FK)\chi}\le2bJ\bigl(\lvert\chi_0\rvert+\lvert\chi_D\rvert\bigr)\qquad(\chi\in\Sigma).
+\end{equation}
+To see this, take first a photon amplitude $f$ in $\Sigma$. Free propagation commutes with $1/r_{cc}(h)$. A matched blue photon has both atoms in $1s$, so either atom can absorb it only through $c=d=0$. A matched red photon in A's arm meets only atom A, which is in $2s$, so it can be absorbed only through $c=d=1$. The same holds at B. In each case the absorption amplitude is $\av{r_{cc}(h)e,\,r_{cc}(h)^{-1}f}=\av{e,f}$, exactly that of $K$. Photon amplitudes contribute nothing to \eqref{eq:residual}. For an upper state the residual consists of its emission. In the two matched channels this is $(r_{cc}-r_{cc}^{-1})(h)e$, of norm at most $\tfrac14J$ since $\delta\le1/10$. In the two wrong channels it is at most $bJ$ each. The four channels are orthogonal, so the norm is at most $J\sqrt{2b^2+\tfrac18}\le2bJ$.
+
+Let $\chi(t)=\ee^{-\ii Kt}\chi(0)$ with $\chi(0)\in\Sigma$ and $\norm{\chi(0)}\le2$. Differentiating $\ee^{-\ii H(t-s)}F\chi(s)$ and using \eqref{eq:residual}, for $t\ge a$,
+\begin{equation}\label{eq:pulse}
+ \norm{\ee^{-\ii H(t-a)}F\chi(a)-F\chi(t)}\le2b\int_{Ja}^{Jt}\bigl(\lvert\chi_0\rvert+\lvert\chi_D\rvert\bigr)\dd x .
+\end{equation}
+Combining this with $\norm{\phi-\chi}=\norm{\phi(0)-\chi(0)}$ and $\norm{(F-1)\chi}\le4\delta$ at the two times gives
+\begin{equation}\label{eq:late}
+ \norm{\psi(t)-\phi(t)}\le\norm{\psi(a)-\phi(a)}+2\norm{\phi(0)-\chi(0)}+8\delta+2b\int_{Ja}^{\infty}\bigl(\lvert\chi_0\rvert+\lvert\chi_D\rvert\bigr)\dd x .
+\end{equation}
+We need a comparison pulse $\chi$ that starts close to $\phi$ and whose amplitudes at the atoms are integrable in time.
+
+With a mirror, $\phi$ itself will do. In the notation of \eqref{eq:g}, $\int_0^\infty\lvert g_k\rvert\dd x\le4(k+1)$. Indeed $\lvert g_k\rvert\le2$ on $[0,k+1]$. Beyond it $g_k=k\,\Bes_k(2x)/x$ is at most $k\,x^{-3/2}$ by Lemma~\ref{lem:decay}, whose integral is $2k(k+1)^{-1/2}\le2(k+1)$. As $q=\kappa^2<1$, the series for every $v_k$ is integrable, and by \eqref{eq:beyond}--\eqref{eq:left} so is every $u_n$. Reflection covers a mirror at A.
+
+With open arms the amplitude at an atom decreases only like $x^{-1/2}$, and we average. The common factor $\ee^{-\ii Et}$ of all amplitudes in $\Sigma$ is left out. Let
+\[
+ \chi(0)=\ket0-\frac1L\sum_{j=1}^{L}\ket{-4j},\qquad \norm{\phi(0)-\chi(0)}=L^{-1/2}.
+\]
+The open line is invariant under translation, so $\chi_n=u_n-\frac1L\sum_ju_{n+4j}$. By the recurrence in \eqref{eq:bessel},
+\[
+ u_n-u_{n+4}=(u_n+u_{n+2})-(u_{n+2}+u_{n+4})=\frac{n+1}{x}u_{n+1}-\frac{n+3}{x}u_{n+3}.
+\]
+Lemma~\ref{lem:decay} bounds this by $(2n+4)x^{-3/2}$ when $x\ge n+4$. Adding such differences, for $1\le j\le L$ and $x\ge n+4L$,
+\[
+ \lvert u_n-u_{n+4j}\rvert\le(2nj+4j^2)x^{-3/2}\le2L(n+2L)x^{-3/2}.
+\]
+Hence $\lvert\chi_0\rvert+\lvert\chi_D\rvert\le4L(D+2L)x^{-3/2}$ for $x\ge D+4L$, and with $x_1=Ja\ge D+4L$ the last term of \eqref{eq:late} is at most $16bL(D+2L)x_1^{-1/2}$.
+
+\emph{Choice of constants.} Given $\varepsilon$, choose $L$ with $2L^{-1/2}\le\varepsilon/4$ when the arms are open. Choose $x_1$ so that the last term of \eqref{eq:late} is at most $\varepsilon/4$. Finally choose $J_*$ so that $2J_*\le y_0$, $\delta\le1/10$, $8\delta\le\varepsilon/4$ and the right side of \eqref{eq:early} is at most $\varepsilon/4$ for all $Jt\le x_1$ and $J\le J_*$. For $Jt\le x_1$ the claim is \eqref{eq:early}. For later times it is \eqref{eq:late} with $a=x_1/J$. This proves Theorem~\ref{thm:both}. \hfill\qedsymbol
+
+\begin{proof}[Proof of Corollary~\ref{cor:both}(3)]
+Let $\Pi$ project onto a level of one atom or onto positions beyond $n$. Then $\Pi$ commutes with $Z$, so $\frac{\dd}{\dd t}\av\Pi=\av{\ii[V,\Pi]}$. This operator has norm at most $\norm V\le(2+\tfrac52b)J$. In the state $\phi$ the wrong transitions contribute nothing to it. Indeed $\phi\in\Sigma$, where $Z=E$, while $X_{\mathrm{wr}}$ and its adjoint change $Z$ by $\pm\Delta$ and $\Pi$ does not change $Z$. So
+\[
+ \bigl\lvert\av{\ii[V,\Pi]}_\psi-\av{\ii[W,\Pi]}_\phi\bigr\rvert\le2(2+\tfrac52b)J\,\norm{\psi-\phi}+2\delta J .
+\]
+Divide by $J$. The right side tends to zero with $J$, by Theorem~\ref{thm:both}. The second expectation divided by $J$ is the corresponding derivative on the matched line at the fixed value of $x$. By Theorem~\ref{thm:line}(2) it has the stated strict sign. The energies $E_A$ and $E_B$ are combinations of two such projections.
+\end{proof}
+
+\paragraph{Cuts far from the atoms.} We return to the example after Corollary~\ref{cor:both}, with $N=1$, $x=1/10$ and $\epsilon=(J/\Delta)^2=x^2/K^2$. No transition is wrong, so the state stays in $\Sigma$ and we may write it as $\ee^{-\ii Et}\sum u_n\ket n$. The operator $1+(h/\Delta)^2$ turns B's red contact vector $\ket3$ into $(1+\epsilon)\ket3-\epsilon\ket5$. Beyond position $5$ only neighbors are linked. Duhamel's formula expresses $u_n$ through $u_2$ and the functions $g_k$ of \eqref{eq:g}. Two integrations by parts give, for $n\ge5$,
+\begin{equation}\label{eq:farcut}
+ u_n(x)=\int_0^x g_{n-2}(s)\bigl[u_2(x-s)-\epsilon\,u_2''(x-s)\bigr]\dd s
+ =\frac{x^n}{n!}\Bigl[1-\frac{n(n-1)}{K^2}+R_n\Bigr].
+\end{equation}
+The boundary terms vanish because $u_2$, $u_2'$, $g_{n-2}$ and $g_{n-2}'$ are zero at time zero. The main term comes from $g_j(s)\approx s^{j-1}/(j-1)!$ and $u_2(s)\approx s^2/2$. The first error is at most the fraction $s^2/(j+1)$, because the series of $g_j$ alternates. The generator has norm at most $21/10$ and links only even with odd positions. So Taylor's formula bounds $\lvert u_2-s^2/2\rvert$ by $(21/10)^4s^4/24$ and $\lvert u_2''-1\rvert$ by $(21/10)^4s^2/2$. Together
+\[
+ \lvert R_n\rvert\le\frac1{100(n-1)}\Bigl(1+\frac{n(n-1)}{K^2}\Bigr)+\frac15\Bigl(\frac1{(n+1)(n+2)}+\frac1{K^2}\Bigr).
+\]
+For $K\ge5$ this is less than $1/K$ at $n=K$ and at $n=K+1$, where the rest of the bracket is $1/K$ and $-1/K$. Hence $u_K>0>u_{K+1}$ and $\dot Q_K=2Ju_Ku_{K+1}<0$.
+
+On the matched line itself $\av{H_I}=0$ at every time, because the amplitudes $u_n$ are real and the contacts are imaginary. The interaction energy in \eqref{eq:balance} comes entirely from the wrong transitions and the frequency dependence. It is what the first three energies fail to show while light is near an atom. In the runs of Table~\ref{tab:both} the four terms add to $E$ to within \val{drift}{$10^{-12}$}$\,\Delta$ \calcd.
+
+\section{Sharp delay and arbitrary coherent returns}\label{sec:delay}
+
+The line has no sharp front, one contact strength and no adjustable phase. Is the criterion an accident of that model? We test it in a host with the opposite features. Light now travels in steps and arrives after an exact delay. The contact strength, the collected fraction and every return phase are free.
+
+Each atom has a contact angle $\theta$ with $c=\cos\theta$ and $s=\sin\theta\ne0$. The bright mode of the $3p$ level has weight $P$ in each of the two directions of the blue guide, weight $R$ in the red channel and weight $Q=1-2P-R\ge0$ in other blue modes. Write $p=\sqrt P$ and $r=\sqrt R$. At step $n$ let $e_i$ be the amplitude of $3p$ at atom $i$, let $a_i$ be the blue amplitude arriving from the partner and $b_i$ the red amplitude arriving from the atom's own return path. One step is
+\begin{equation}\label{eq:step}
+ j_i=pa_i+rb_i,\quad e_i'=ce_i-sj_i,\quad z_i=se_i+(c-1)j_i,\quad y_i=b_i+rz_i .
+\end{equation}
+The outgoing amplitudes are $a_i+pz_i$ to the exterior, $pz_i$ toward the partner, $\sqrt Q\,z_i$ into other blue modes and $y_i$ in the red channel. This is a rotation by $\theta$ in the plane of the upper level and the bright mode. It can be run backward, and
+\begin{equation}\label{eq:power}
+ \lvert e_i'\rvert^2+\lvert a_i+pz_i\rvert^2+(P+Q)\lvert z_i\rvert^2+\lvert y_i\rvert^2=\lvert e_i\rvert^2+\lvert a_i\rvert^2+\lvert b_i\rvert^2 .
+\end{equation}
+The guide has a delay of $D\ge1$ steps and a phase $\xi$ with $\lvert\xi\rvert=1$. The red path of atom $i$ returns the amplitude fraction $\beta_i\in[0,1]$ after $\ell_i\ge1$ steps with a phase $\eta_i$, $\lvert\eta_i\rvert=1$. The rest escapes. So
+\begin{equation}\label{eq:returns}
+ a_i(n)=p\,\xi\,z_{\bar\imath}(n-D),\qquad b_i(n)=\beta_i\eta_i\,y_i(n-\ell_i),
+\end{equation}
+where $\bar\imath$ is the other atom and amplitudes at negative times are zero. We start from $e_A=1$, $e_B=0$. Different outgoing positions of a red photon are orthogonal states, and in each of them the emitting atom is in $2s$. The probability of $2s$ at atom $i$ is therefore
+\begin{equation}\label{eq:stored}
+ S_i(n)=(1-\beta_i^2)\sum_{t<n}\lvert y_i(t)\rvert^2+\beta_i^2\sum_{n-\ell_i\le t<n}\lvert y_i(t)\rvert^2 .
+\end{equation}
+The first sum has escaped and the second is still on the return path. Adding \eqref{eq:power} over steps shows that the upper levels, the two $S_i$, the blue light on the guide and the escaped blue light have total weight one at every step. We say that B has an \emph{open red exit} if $\beta_B<1$.
+
+\begin{theorem}[Open escape with arbitrary returns]\label{thm:delay}
+Let $P,R>0$ and $s\ne0$. The delay $D$, the path lengths $\ell_i$ and the phases $\xi,\eta_i$ are arbitrary.
+\begin{enumerate}
+\item B is undisturbed through step $D$. At step $D+1$ its $3p$ probability is $s^4P^2$ and its $2s$ probability is $R(1-c)^2P^2s^2$, for every choice of returns.
+\item If B has an open red exit, its $3p$ level and the guide empty. With $\tau_i=\beta_i\lvert c\rvert^{\ell_i}$,
+\begin{equation}\label{eq:floor}
+ \lim_{n\to\infty}S_B(n)\ \ge\ \frac{(1-\beta_B^2)\,R\,P^2\,(1-\tau_A)^2}{(1+P^2)^2(1+\tau_A)^2(1+\tau_B)^2}\;>0 .
+\end{equation}
+With both exits fully open the bound is $RP^2/(1+P^2)^2$, uniformly in the contact strength, the delay and the phase.
+\item If B's red exit is sealed, $\beta_B=1$, and there is any other outlet, meaning $Q>0$ or $\beta_A<1$, then $e_B\to0$ and $S_B\to0$. This includes exact resonance of B's return path.
+\item With no premise on the other outlets, the following are equivalent: B's $3p$ level empties while $S_B$ has a positive limit; and B's red exit is open.
+\end{enumerate}
+\end{theorem}
+
+The bound in \eqref{eq:floor} is a guaranteed floor and can be far below the actual value. With $\theta=1$, $P=R=1/4$, $Q=1/4$, $D=6$ and $\xi=\ee^{0.7\ii}$, both exits open give $S_B\to$ \val{circuit.open.stored}{0.0325} against a floor of \val{circuit.open.floor}{0.0138} \calcd. If we seal B's exit at resonance with $\ell_B=2$ and $\eta_B=1$, $S_B$ climbs to \val{circuit.resonant_seal.peak}{0.0461} and then drains below \val{circuit.resonant_seal.stored}{$10^{-20}$} within $3000$ steps \calcd.
+
+\begin{proof}
+(1) Until step $D$ all inputs at B vanish. At step $D$ the input is $a_B=p\,\xi z_A(0)=p\,\xi s$ and $b_B=0$. Then \eqref{eq:step} gives $e_B'=-sP\xi s$ and $y_B=r(c-1)P\xi s$. No return at A can have reached B by then.
+
+(2) Total weight is at most one, so \eqref{eq:stored} bounds $\sum\lvert y_B\rvert^2$ when $\beta_B<1$. Hence $y_B\to0$, then $b_B\to0$ and $z_B=(y_B-b_B)/r\to0$. The exterior blue output $a_B+pz_B$ is also square summable, so $a_B\to0$ and with it $z_A\to0$. The guide contains the last $D$ values of $z_A$ and $z_B$ and empties. From \eqref{eq:step}, $se_B=z_B-(c-1)j_B\to0$.
+
+For the bound, let $d_A=0$ and $d_B=D$ be the first times at which something happens at each atom. For bounded sequences define $\av x_i=\sum_{n\ge0}s\,c^n\,x(d_i+n)$. Since $\sum s^2c^{2n}=1$, the Cauchy--Schwarz inequality gives $\lvert\av x_i\rvert^2\le\sum\lvert x\rvert^2$. From \eqref{eq:step}, $s(z_i+j_i)=e_i-ce_i'$. Multiplying by $c^n$ and summing telescopes to
+\[
+ \av{z+j}_A=1,\qquad\av{z+j}_B=0 .
+\]
+Set $Y_i=\av{y}_i$, $\nu_i=\beta_i\eta_ic^{\ell_i}$, $\pi_i=1-\nu_i$, $G_i=1-(1-R)\nu_i$ and $X=P\xi$. Shifting the sums in \eqref{eq:returns} gives $\av{b}_i=\nu_iY_i$ and $r\av{z}_i=\pi_iY_i$. The flight to B is built into $d_B$, while the flight back to A arrives $2D$ steps after $d_A$. Thus $\av a_B=p\,\xi\av z_A$ and $\av a_A=p\,\xi c^{2D}\av z_B$. Substituting and multiplying by $r$,
+\[
+ G_AY_A+Xc^{2D}\pi_BY_B=r,\qquad G_BY_B+X\pi_AY_A=0 .
+\]
+Eliminating $Y_A$,
+\[
+ \bigl(G_AG_B-X^2c^{2D}\pi_A\pi_B\bigr)Y_B=-rX\pi_A .
+\]
+We have $\lvert\nu_i\rvert=\tau_i$ with $\tau_i<1$. The bracket has modulus at most $(1+P^2)(1+\tau_A)(1+\tau_B)$ and the right side at least $rP(1-\tau_A)$. So $\sum\lvert y_B\rvert^2\ge\lvert Y_B\rvert^2$ is bounded below, and the escaped part in \eqref{eq:stored} gives \eqref{eq:floor}. The part on the return path tends to zero.
+
+(3) Let $\beta_B=1$. If $Q>0$, both $z_i$ are square summable. If $\beta_A<1$, part 2 applied at A gives $z_A\to0$, so $a_B\to0$, and $a_B+pz_B\to0$ gives $z_B\to0$. In both cases $a_B\to0$ and $z_B\to0$. Now write $\mathsf e_n=(-1)^ne_B(n)$, $\mathsf y_n=(-1)^ny_B(n)$, $\mathsf z_n=(-1)^nz_B(n)$, $\ell=\ell_B$ and $\lambda=(-1)^\ell\eta_B$. From \eqref{eq:step}, using $s^2=(1-c)(1+c)$,
+\begin{equation}\label{eq:alternate}
+ s(\mathsf e_{n+1}-\mathsf e_n)=-(1+c)\mathsf z_n,\qquad \mathsf y_n=\lambda\mathsf y_{n-\ell}+r\mathsf z_n,\qquad (1-c)r\,\mathsf y_n-s\,\mathsf e_n\to0 .
+\end{equation}
+The first relation gives $\mathsf e_{n+1}-\mathsf e_n\to0$, and the third then gives $\mathsf y_{n+1}-\mathsf y_n\to0$. So $\mathsf y_n-\mathsf y_{n-\ell}\to0$, and the second relation gives $(\lambda-1)\mathsf y_n\to0$. If $\lambda\ne1$ then $\mathsf y_n\to0$. If $\lambda=1$ the return path is resonant. In that case the first two relations show that
+\[
+ sr\,\mathsf e_n+(1+c)\sum_{n-\ell\le t<n}\mathsf y_t
+\]
+does not change with $n$. It is zero at the start, because B and its return path are empty. Every term of the sum differs from $\mathsf y_n$ by a quantity tending to zero. With the third relation, $\bigl[(1-c)r^2+(1+c)\ell\bigr]\mathsf y_n\to0$. The bracket is positive, so $\mathsf y_n\to0$. In either case $\mathsf e_n\to0$, and $S_B$, the last $\ell$ terms of $\lvert y_B\rvert^2$, tends to zero.
+
+(4) An open exit gives both properties by part 2. Conversely let $\beta_B=1$ and suppose $e_B\to0$. Then $sj_B=ce_B-e_B'\to0$, so $z_B\to0$. The exterior output is square summable, so $a_B\to0$. Hence $rb_B=j_B-pa_B\to0$ and $y_B\to0$, and $S_B\to0$.
+\end{proof}
+
+\paragraph{Both red exits sealed.} Part 3 asks for another outlet, $Q>0$ or $\beta_A<1$, and it needs one. Take $\theta=\pi/2$, $P=1/4$ and $R=1/2$, so that $c=0$, $s=1$ and $Q=0$. Let $D=\ell_A=\ell_B=1$, $\xi=1$ and $\eta_A=\eta_B=-1$, and $\beta_A=\beta_B=1$. Blue light can still pass each atom to the exterior. The amplitudes $e_i=z_i/2$, $a_i=-pz_i$ and $b_i=-rz_i/2$ with $z_A=-z_B=1$ repeat at every step, and in this state no blue light leaves. This standing state has squared norm $5/4$ and overlap $1/2$ with the start, so the start contains it with the coefficient $2/5$. One step never increases the weight of the finitely many amplitudes inside the device. The start is therefore a sum of mutually orthogonal oscillations $\mu^n$ with $\lvert\mu\rvert=1$, which lose nothing, and a part that dies out. A lossless oscillation has $a_i+pz_i=0$, hence $z_A=-\mu^{-1}z_B$ and $z_B=-\mu^{-1}z_A$, and either $z=0$ or $\mu=\pm1$. Here $z_i=e_i+e_i'=(1+\mu)e_i$, so $\mu=-1$ also has $z=0$. An oscillation with $z=0$ is confined to one atom and its return path, and the start has no such part at B. Therefore $\lvert e_B\rvert^2\to1/25$ and $S_B\to1/50$. Some energy is trapped at B, but B does not settle. Its upper level stays occupied, in balance with light that is still on the paths. This is why part 4 asks that the upper level empty.
+
+\paragraph{Resonance.} The resonant case of part 3 deserves a remark. The return path of B then supports an oscillation that would last forever if it were excited. Part 3 says that light from A cannot excite it. The conserved combination starts at zero, and the persistent oscillation has a nonzero value of it.
+
+\section{Hydrogen supplies both lines}\label{sec:hydrogen}
+
+Do real atomic states offer both transitions, and how strong are they relative to each other? We answer for a fixed Coulomb center with the Dirac equation \given. Measure length in units of $1/(m\alpha)$ and energy in units of $m\alpha$, so that the electron mass is $1/\alpha$. A state with angular label $n$ and total projection $m_j=n-\tfrac12$ has radial functions $G$ (large) and $F$ (small) with
+\begin{equation}\label{eq:radial}
+ G'=\frac nrG+\Bigl(\mathcal E+\frac1\alpha+\frac\alpha r\Bigr)F,\qquad
+ F'=-\frac nrF+\Bigl(\frac1\alpha-\mathcal E-\frac\alpha r\Bigr)G .
+\end{equation}
+The $s_{1/2}$ states have $n=1$ and $3p_{3/2}$ has $n=2$. Put $\gamma=\sqrt{1-\alpha^2}$, $\gamma'=\sqrt{4-\alpha^2}$, $\tau=\sqrt{2+2\gamma}$ and $\sigma=\sqrt{5+2\gamma'}$. The three states are
+\begin{align*}
+ 1s:&\quad G=r^{\gamma}\ee^{-r},\quad F=-\frac{\alpha}{1+\gamma}\,r^{\gamma}\ee^{-r},\\
+ 2s:&\quad G=r^{\gamma}\ee^{-r/\tau}\bigl[(1+\gamma)\tau(\tau-1)-\tau r\bigr],\quad
+        F=-\alpha r^{\gamma}\ee^{-r/\tau}\Bigl[\tau(\tau-1)-\frac{\tau}{\tau+\gamma+1}r\Bigr],\\
+ 3p:&\quad G=r^{\gamma'}\ee^{-r/\sigma}\bigl[a_0-a_1r\bigr],\quad a_0=(2+\gamma')\sigma(\sigma-2),\quad a_1=\sigma-1,\\
+     &\quad F=-\alpha r^{\gamma'}\ee^{-r/\sigma}\Bigl[\sigma(\sigma-2)-\frac{\sigma-1}{\sigma+\gamma'+1}r\Bigr],
+\end{align*}
+with energies $\mathcal E=\gamma/\alpha$, $(\gamma+1)/(\alpha\tau)$ and $(\gamma'+1)/(\alpha\sigma)$. Substitution in \eqref{eq:radial} verifies them. These are standard solutions \cite{bethe}. The small component of $3p$ enters below only through the normalization.
+
+Let light travel along the axis through the two atoms, with circular polarization $\hat\epsilon=(\hat x+\ii\hat y)/\sqrt2$, in a standing wave $\cos kz$ about the atom. For the transition from stretched $3p$ ($m_j=3/2$) to $1s$ or $2s$ ($m_j=1/2$), define
+\[
+ C_d(k)=\bigl\lvert\av{\,d\,\vert\,\dirac\cdot\hat\epsilon^{\,*}\cos kz\,\vert\,3p\,}\bigr\rvert
+\]
+with normalized states.
+
+\begin{proposition}\label{prop:hydrogen}
+For every $0<\alpha\le1/100$ and $0<k\le1/100$, both $C_0(k)$ and $C_1(k)$ are strictly positive. They are continuous in $k$. In this range lie the frequencies of both lines.
+\end{proposition}
+
+So each mode of this kind, in either band, drives both transitions, and the full model of Section~\ref{sec:both} is needed. The polarization and the profile matter. Light of the opposite circular polarization cannot take stretched $3p$ to these states, and an atom at a node of the wave, $\sin kz$ in place of $\cos kz$, has no matrix element for either transition. The profile $\cos kz$ describes the field near one atom. A single wave through both atoms has antinodes at both only for special $k$, so the host must shape the field at each contact. To turn currents into coupling ratios we need premises about the host \given. The wave number of a mode at the atom equals its frequency. The contact vectors in \eqref{eq:X} already contain the amplitude of the photon in the cell beside the atom. What remains is the coupling to one quantum in that cell. For frequency $w$ it has the usual form, proportional to $C_d(w)/\sqrt{w\mathcal V}$, where $\mathcal V$ is the effective volume of the cell and is the same throughout one band. Then
+\begin{equation}\label{eq:ratio}
+ r_{cd}(y)=\sqrt{\frac{\omega_c}{\omega_c+y}}\;\frac{C_d(\omega_c+y)}{C_c(\omega_c)} .
+\end{equation}
+These are positive and continuous with $r_{cc}(0)=1$, as Theorem~\ref{thm:both} requires. The matching condition fixes the effective volumes for a chosen $J$. That is a condition on the host and not a property of hydrogen.
+
+\begin{proof}
+Only one product of components survives. The operator $\dirac\cdot\hat\epsilon^{\,*}$ exchanges the large and small components and acts on spin as $\sqrt2\,\sigma_-$. The large component of stretched $3p$ is $Y_{11}\chi_\uparrow$, which $\sigma_-$ takes to $Y_{11}\chi_\downarrow$. The small component of an $s$ state with $m_j=1/2$ contains $\sqrt{2/3}\,Y_{11}\chi_\downarrow$. The other product contains $\chi_\uparrow^\dagger\sigma_-=0$. Therefore
+\begin{equation}\label{eq:C}
+ C_d(k)=\frac{2}{\sqrt3}\,\frac{\bigl\lvert\int_0^\infty w(kr)F_dG_{3p}\dd r\bigr\rvert}{\sqrt{\mathcal N_d\mathcal N_{3p}}},\qquad
+ w(y)=\frac32\int_0^1(1-v^2)\cos(yv)\dd v ,
+\end{equation}
+where $\mathcal N=\int_0^\infty(G^2+F^2)\dd r$. Continuity in $k$ follows by dominated convergence. From $1-y^2v^2/2\le\cos yv\le1$ we get $1-y^2/10\le w(y)\le1$. Let $M_j=\int_0^\infty r^{\gamma+\gamma'+j}\ee^{-\Lambda r}\dd r$, and let $M_j(k)$ be the same integral with the factor $w(kr)$. With $g=\gamma+\gamma'$,
+\begin{equation}\label{eq:moments}
+ \Bigl(1-\frac{k^2(g+j+1)(g+j+2)}{10\Lambda^2}\Bigr)M_j\le M_j(k)\le M_j,\qquad \frac{M_{j+1}}{M_j}=\frac{g+j+1}{\Lambda}.
+\end{equation}
+For $0<\alpha\le1/100$ squaring confirms
+\[
+ 0.99994\le\gamma<1,\quad 1.99997\le\gamma'<2,\quad 1.99996\le\tau<2,\quad 2.99998\le\sigma<3,
+\]
+so $11.9995<a_0<12$ and $1.99998\le a_1<2$.
+
+\emph{Into $1s$.} Here $-F_{1s}G_{3p}$ is a positive constant times $r^{g}\ee^{-\Lambda r}(a_0-a_1r)$ with $\Lambda=1+1/\sigma>4/3$. We leave out the constant. By \eqref{eq:moments} the integral divided by $M_0$ exceeds
+\[
+ 11.9995\,(1-0.00012)-2\cdot3>5.99 .
+\]
+
+\emph{Into $2s$.} Now $-F_{2s}G_{3p}/\alpha=r^{g}\ee^{-\Lambda r}(c_0-c_1r)(a_0-a_1r)$ with $\Lambda=1/\tau+1/\sigma$, $c_0=\tau(\tau-1)$ and $c_1=\tau/(\tau+\gamma+1)$. The intervals give $1.9998\le c_0<2$, $0.49999\le c_1\le0.50002$ and $5/6<\Lambda\le0.83335$. The two positive terms are bounded below and the negative one above. With $M_1/M_0\le4.8$ and $M_2/M_0\ge28.79$ the integral divided by $M_0$ exceeds
+\[
+ (1.9998)(11.9995)(1-0.0003)-(4+6.0003)(4.8)+(0.49999)(1.99998)(28.79)(1-0.0007)>4.7 .
+\]
+
+Finally the binding energy of $1s$ is $(1-\gamma)/\alpha=\alpha/(1+\gamma)<0.006$, and both line frequencies are smaller.
+\end{proof}
+
+As $\alpha\to0$ the exact expressions give $C_0^2/\alpha^2\to9/512$ and $C_1^2/\alpha^2\to147456/9765625$ at any $k$ of order $\alpha$. In free space the emission rate of a dipole transition is proportional to the frequency times the squared current, with the same angular factor for both lines \cite{bethe}. In the same limit the frequencies are in the ratio $5:32$. The rate of emission into $2s$ divided by the rate into $1s$ therefore tends to
+\begin{equation}\label{eq:branch}
+ \frac{5}{32}\cdot\frac{147456}{9765625}\cdot\frac{512}{9}=\frac{2^{18}}{5^{9}}=0.134217728 .
+\end{equation}
+Lee obtains the same number for Raman against Rayleigh scattering near Lyman $\beta$ \cite[after Eq.~(33)]{lee}. It played no part in our setup. Table~\ref{tab:hydrogen} lists values at the physical coupling.
+
+\begin{table}[htbp]
+\centering
+\caption{\calcd\ Fixed-center hydrogen. \bound\ The inputs are $1/\alpha=137.035999$, an electron rest energy of $510998.95$ eV and $hc=1239.841984$ eV\,nm \cite{codata}. Recoil of the proton is omitted. To first order it lengthens both wavelengths by one part in $1836.152673$, the ratio of the masses, to \val{recoil.blue}{102.57} nm and \val{recoil.red}{656.45} nm in vacuum. The tables give \val{nist.blue}{102.57} nm in vacuum and \val{nist.red}{656.28} nm in air \cite{nist}.}
+\label{tab:hydrogen}
+\begin{tabular}{lrl}
+\toprule
+Quantity & Value & \\
+\midrule
+blue quantum $E$ & \val{hydrogen.E_eV}{12.094} & eV, wavelength \val{hydrogen.wave_blue_nm}{102.52} nm\\
+red quantum $E-\Delta$ & \val{hydrogen.red_eV}{1.8897} & eV, wavelength \val{hydrogen.wave_red_nm}{656.09} nm\\
+energy left in $2s$, $\Delta$ & \val{hydrogen.gap_eV}{10.204} & eV, a fraction \val{hydrogen.kept_share}{0.8437} of $E$\\
+$C_0$ at the blue line & \val{hydrogen.C1s_blue}{0.00096750} & into $1s$, resonant\\
+$C_1$ at the red line & \val{hydrogen.C2s_red}{0.00089668} & into $2s$, resonant\\
+$r_{01}(0)$ & \val{hydrogen.r01}{0.92673} & blue mode, wrong transition\\
+$r_{10}(0)$ & \val{hydrogen.r10}{1.07898} & red mode, wrong transition\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How long is lasting?} Our model gives $2s$ no decay of its own. Isolated hydrogen does. The $2s$ level emits two photons at a rate of $8.229$ per second \cite{jentschura}, a lifetime of about $0.12$ s \bound. The single-photon magnetic route is slower by more than six orders of magnitude, $2.50\times10^{-6}$ per second \cite[Eq.~(2.28)]{sucher} \bound. Metastable $2s$ hydrogen has been produced and studied in magnetic traps \cite{cesar}. 
+
+In a host that does not suppress this decay, the plateau of Theorem~\ref{thm:line} becomes a window, and we can bound it from inside. Let every configuration with an atom in $2s$ decay at a constant rate $\Gamma$ into light outside the model, each into states of its own, and let nothing return \given. On the matched line at most one atom is in $2s$. The amplitudes that have not decayed therefore evolve under $H_0-\ii\Gamma\Pi/2$, where $\Pi$ is a projection. This evolution does not increase the norm, so after a time $t$ the amplitudes differ from \eqref{eq:solution} by at most $\Gamma t/2$ in norm. A probability then differs by at most $\Gamma t$, and histories in which a decay has occurred can only add to it. With Theorem~\ref{thm:line}(3),
+\begin{equation}\label{eq:window}
+ \pr B{\sh}(t)\ge\tfrac14-\Gamma t\qquad\text{for every }t\ge\frac{2(N+2)}{J} .
+\end{equation}
+The probability is at least $1/8$ from $2(N+2)/J$ until $1/(8\Gamma)$. At the free two-photon rate the window closes no earlier than \val{window.end_ms}{15.19} ms after the start, and it is open if $J\ge16(N+2)\Gamma$, which is \val{window.J_over_cells}{132}$\,(N+2)$ per second \calcd. This bound concerns the matched line of Section~\ref{sec:line}. A host that suppresses the two-photon route moves the end of the window out in proportion.
+
+\section{Two identical electrons}\label{sec:electrons}
+
+We have spoken of an electron at A and an electron at B. Electrons are identical, and their joint state changes sign when they are exchanged. That does not alter any result above, provided the two atomic sites are orthogonal and each has one electron.
+
+\begin{proposition}\label{prop:electrons}
+Let $\mathcal K_A$ and $\mathcal K_B$ be orthogonal spaces of one-electron states at the two sites and let $\mathcal F$ be the photon space. Let $\mathsf H=\mathsf h^{(1)}+\mathsf h^{(2)}+\mathsf f$ act on two electrons and light, where $\mathsf h$ couples one electron to light and preserves $\mathcal K_A$ and $\mathcal K_B$, and $\mathsf f$ acts on light alone. Let $\mathsf h$ and $\mathsf f$ be bounded and self-adjoint, as they are for the bands and levels used here. For $\Psi\in\mathcal K_A\otimes\mathcal K_B\otimes\mathcal F$ let
+\[
+ \mathsf W\Psi=\tfrac1{\sqrt2}\,(\Psi-\mathsf S\Psi),
+\]
+where $\mathsf S$ exchanges the electrons. Then $\mathsf W$ is an isometry onto the antisymmetric states with one electron at each site. It satisfies $\ee^{-\ii\mathsf Ht}\mathsf W=\mathsf W\ee^{-\ii\mathsf Ht}$. For a bounded operator $\mathsf O$ that preserves the two sites, the symmetric observable $\mathsf O^{(1)}+\mathsf O^{(2)}$ has the same expectation in $\mathsf W\Psi$ as in $\Psi$.
+\end{proposition}
+
+\begin{proof}
+The spaces $\mathcal K_A\otimes\mathcal K_B$ and $\mathcal K_B\otimes\mathcal K_A$ are orthogonal, so $\norm{\mathsf W\Psi}^2=\tfrac12(\norm\Psi^2+\norm{\mathsf S\Psi}^2)=\norm\Psi^2$. An antisymmetric state with one electron per site has components $\Psi_1$ and $-\mathsf S\Psi_1$ in the two spaces, so it is $\mathsf W(\sqrt2\,\Psi_1)$. The operators $\mathsf H$ and $\mathsf O^{(1)}+\mathsf O^{(2)}$ commute with $\mathsf S$ and preserve each of the two spaces. There are no cross terms, and each space contributes one half.
+\end{proof}
+
+For the probability that B is in $2s$, take for $\mathsf O$ the projection onto the $2s$ state in $\mathcal K_B$. The proposition covers superposition and entanglement of the internal levels and the light. It does not cover overlapping orbitals, tunneling of electrons between the sites or two electrons on one site.
+
+\section{What the results say and do not say}\label{sec:scope}
+
+A fixed law can move energy from one atom to another at any separation and leave it there. No clock, measurement or late change of the coupling is involved. The reversible exchange that gives the second atom energy is also the one that could take it back. What prevents this is a photon that leaves. The exact criterion belongs to the matched line and to the delay network. With both transitions in every mode we have the bounds of Corollary~\ref{cor:both}, and a small bound part can remain. On the matched line with both exits open, each atom ends with the energy $\Delta$ half of the time. The gain goes entirely to B when only B has an exit, and to A when only A has one. When neither has an exit the device is finite, and by Proposition~\ref{prop:finite} its readings come back near their starting values again and again.
+
+For the matched line this gives a design rule. To make an autonomous receiver retain energy, improve its outlet for the lower-frequency light and close the source's outlet. On that line, distance costs only time.
+
+The conclusions rest on the premises of Section~\ref{sec:model}, and each has a physical price.
+
+\begin{itemize}
+\item \emph{A guide.} The light is confined to matched modes. In open space the fraction collected by B decreases with distance, and none of our bounds applies as a transfer rate for free hydrogen atoms. In the delay model the collected fraction appears explicitly as $P$.
+\item \emph{A protected level.} The lifetime of $2s$ in free hydrogen turns the final share into a finite window, bounded from inside by \eqref{eq:window}.
+\item \emph{Two bands and one polarization.} A host with other modes could open further decay channels. The opposite circular polarization and magnetic sublevels outside the stretched set are absent here.
+\item \emph{One quantum at a time.} We omit terms that excite an atom while creating a photon. Theorem~\ref{thm:both} covers photons that drive the wrong transition. It does not cover these terms.
+\item \emph{Fixed supports.} Recoil of a free atom would leave a trace of the emission and could reduce the interference on which the matched line relies.
+\item \emph{Two hosts.} The line has bands of positive frequency and therefore early tails. The delay model has a strict front, and that front belongs to an idealization in which successive wave packets are orthogonal and the frequency range is unbounded. Neither model by itself describes a free atom with a strict light cone.
+\end{itemize}
+
+Two questions seem most worth pursuing. How far does the exit law survive when counter-rotating terms and the second polarization are present? And can a structured host suppress the two-photon decay of $2s$ while leaving the red exit open? The criterion says what to look for. On the matched line the receiver's lasting share is set by how much of its red light gets away.
+
+\subsection*{Reproducibility}
+
+The \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-two-atom-energy-transfer}{numerical companion} evaluates every calculated number in the tables, the text and Figures~\ref{fig:energy} and~\ref{fig:exit} from the equations above and the listed inputs, using only the Python standard library. Published wavelengths and decay rates are quoted, not calculated. It integrates the line and the full one-excitation space without using the closed forms, runs the delay model step by step, and computes the hydrogen matrix elements by two separate methods. A script compares the results with this manuscript. The calculations illustrate the theorems. They do not replace the proofs, which cover unlimited arms and all times.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt plus 1pt}
+
+\bibitem{fermi}
+E. Fermi, \href{https://doi.org/10.1103/RevModPhys.4.87}{Quantum theory of radiation}, \emph{Reviews of Modern Physics} \textbf{4}, 87--132 (1932).
+
+\bibitem{milonni}
+P. W. Milonni and P. L. Knight, \href{https://doi.org/10.1103/PhysRevA.10.1096}{Retardation in the resonant interaction of two identical atoms}, \emph{Physical Review A} \textbf{10}, 1096--1108 (1974).
+
+\bibitem{hegerfeldt}
+G. C. Hegerfeldt, \href{https://doi.org/10.1103/PhysRevLett.72.596}{Causality problems for Fermi's two-atom system}, \emph{Physical Review Letters} \textbf{72}, 596--599 (1994).
+
+\bibitem{buchholz}
+D. Buchholz and J. Yngvason, \href{https://doi.org/10.1103/PhysRevLett.73.613}{There are no causality problems for Fermi's two-atom system}, \emph{Physical Review Letters} \textbf{73}, 613--616 (1994).
+
+\bibitem{cirac}
+J. I. Cirac, P. Zoller, H. J. Kimble and H. Mabuchi, \href{https://doi.org/10.1103/PhysRevLett.78.3221}{Quantum state transfer and entanglement distribution among distant nodes in a quantum network}, \emph{Physical Review Letters} \textbf{78}, 3221--3224 (1997).
+
+\bibitem{bose}
+S. Bose, \href{https://doi.org/10.1103/PhysRevLett.91.207901}{Quantum communication through an unmodulated spin chain}, \emph{Physical Review Letters} \textbf{91}, 207901 (2003).
+
+\bibitem{shenfan}
+J. T. Shen and S. Fan, \href{https://doi.org/10.1364/OL.30.002001}{Coherent photon transport from spontaneous emission in one-dimensional waveguides}, \emph{Optics Letters} \textbf{30}, 2001 (2005).
+
+\bibitem{tsoi}
+T. S. Tsoi and C. K. Law, \href{https://doi.org/10.1103/PhysRevA.80.033823}{Single-photon scattering on $\Lambda$-type three-level atoms in a one-dimensional waveguide}, \emph{Physical Review A} \textbf{80}, 033823 (2009).
+
+\bibitem{bradford}
+M. Bradford, K. C. Obi and J.-T. Shen, \href{https://doi.org/10.1103/PhysRevLett.108.103902}{Efficient single-photon frequency conversion using a Sagnac interferometer}, \emph{Physical Review Letters} \textbf{108}, 103902 (2012).
+
+\bibitem{roy}
+D. Roy, C. M. Wilson and O. Firstenberg, \href{https://doi.org/10.1103/RevModPhys.89.021001}{Colloquium: Strongly interacting photons in one-dimensional continuum}, \emph{Reviews of Modern Physics} \textbf{89}, 021001 (2017).
+
+\bibitem{rosenblum}
+S. Rosenblum, O. Bechler, I. Shomroni, Y. Lovsky, G. Guendelman and B. Dayan, \href{https://doi.org/10.1038/nphoton.2015.227}{Extraction of a single photon from an optical pulse}, \emph{Nature Photonics} \textbf{10}, 19--22 (2016).
+
+\bibitem{exchange}
+J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25574765}{doi:10.5281/zenodo.25574765}.
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions, Chapter 10, \href{https://dlmf.nist.gov/10}{Bessel functions}, Sections 10.2, 10.6, 10.14 and 10.23.
+
+\bibitem{economou}
+E. N. Economou, \href{https://doi.org/10.1007/3-540-28841-4}{\emph{Green's Functions in Quantum Physics}}, 3rd ed., Springer (2006).
+
+\bibitem{bethe}
+H. A. Bethe and E. E. Salpeter, \href{https://doi.org/10.1007/978-3-662-12869-5}{\emph{Quantum Mechanics of One- and Two-Electron Atoms}}, Springer (1957).
+
+\bibitem{lee}
+H.-W. Lee, \href{https://doi.org/10.1088/0004-637X/772/2/123}{Asymmetric absorption profiles of Ly$\alpha$ and Ly$\beta$ in damped Ly$\alpha$ systems}, \emph{The Astrophysical Journal} \textbf{772}, 123 (2013), \href{https://arxiv.org/abs/1306.0181}{arXiv:1306.0181}.
+
+\bibitem{codata}
+P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, \href{https://doi.org/10.1103/RevModPhys.97.025002}{CODATA recommended values of the fundamental physical constants: 2022}, \emph{Reviews of Modern Physics} \textbf{97}, 025002 (2025).
+
+\bibitem{nist}
+National Institute of Standards and Technology, \emph{Handbook of Basic Atomic Spectroscopic Data}, \href{https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm}{Strong lines of hydrogen}.
+
+\bibitem{jentschura}
+U. D. Jentschura, \href{https://doi.org/10.1103/PhysRevA.69.052118}{Self-energy correction to the two-photon decay width in hydrogenlike atoms}, \emph{Physical Review A} \textbf{69}, 052118 (2004).
+
+\bibitem{sucher}
+J. Sucher, \href{https://doi.org/10.1088/0034-4885/41/11/002}{Magnetic dipole transitions in atomic and particle physics: ions and psions}, \emph{Reports on Progress in Physics} \textbf{41}, 1781--1838 (1978).
+
+\bibitem{cesar}
+C. L. Cesar, D. G. Fried, T. C. Killian, A. D. Polcyn, J. C. Sandberg, I. A. Yu, T. J. Greytak, D. Kleppner and J. M. Doyle, \href{https://doi.org/10.1103/PhysRevLett.77.255}{Two-photon spectroscopy of trapped atomic hydrogen}, \emph{Physical Review Letters} \textbf{77}, 255--258 (1996).
+
+\end{thebibliography}
+
+\bigskip
+{\small \textcopyright\ 2026 Jonathan Washburn.
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\end{document}

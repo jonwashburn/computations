@@ -1,0 +1,67 @@
+TESTS
+
+tests/test_engine.py   closed forms against calculations that do not use them
+
+  TheLine
+    exact amplitudes and direct integration agree for four mirrors and distances
+    every entry of the open-line table again by direct integration
+    every plotted point of both figures again by direct integration
+    the final share is kappa^2/(1+kappa^2) for three distances and three mirror positions
+    with the first exit shut, the second atom ends with everything
+    amplitudes beyond the mirror do not depend on where the mirror stands
+    a mirror in A's arm collects the same share, also directly beside A
+    the 2s probability is at least 1/4 from 2(N+2) on, for N = 1 to 12
+    with a defect in each arm the share at x = 70 depends on their places
+    the flow through every cut points from A to B for 0 < x <= 1/2
+    the Bessel recurrence agrees with the integral formula up to argument 80
+    shorter steps and longer sums change nothing above 1e-11
+    with two-level atoms the second atom keeps nothing at late times
+    with a decaying 2s level the probability stays above 1/4 - rate x time
+  FarCuts
+    a contact quadratic in the frequency turns the flow around at a far cut, for four couplings,
+      in rational arithmetic with a bound on both truncations
+    the error terms there obey the bound used in the proof
+    at each fixed cut a weaker coupling restores the sign
+  BothTransitions
+    energy and total probability are conserved, with frequency dependence and a mirror
+    the generator is symmetric
+    without wrong transitions the full space reproduces the line
+    a longer arm changes nothing inside the time window
+    the distance to the line falls with the coupling
+    with contacts that depend on the frequency the distance still falls
+    a mirror in either arm gives the matched line back when the wrong transitions are absent
+    a sealed first atom sends nothing into its own arm
+    the small bound state of the reduced equation is an eigenstate of the full space, and its
+      share of the long-time average counts every state with B in 3p
+    strong coupling lies outside the result, and the program shows it
+  SharpDelay
+    40 varied setups: exact first arrival, conserved weight, escaped weight above the proved floor
+    the floor keeps its digits for a very small contact angle
+    a sealed exit drains, at resonance and away from it
+    with both red exits sealed a standing state survives, and one leak at A removes it
+    the silent preparation stays silent
+  HydrogenStates
+    the stated functions solve the radial equations
+    the norms and the angular integral by quadrature
+    two routes to each radial integral agree, and all currents are positive
+    the weak-binding limits are 9/512 and 147456/9765625
+  BadInput
+    sixteen invalid inputs are refused
+
+tests/test_guards.py   deliberate damage, each of which must be caught
+
+  PaperDamage
+    every printed number changed in its last digit, one at a time, in the full source
+    two table rows swapped
+    correct numbers moved with their keys to another row or column, and two headings swapped
+    the numbers quoted in the README
+    fourteen statements altered in a sign, factor or direction
+    a proof bound, a plotted point, an input and a reference altered
+    a decimal added without a source
+    seven computed results changed by one percent
+  PhysicsDamage
+    kappa in place of kappa squared, and the reciprocal law
+    emission without absorption
+    open, leaky and sealed exits told apart
+    one energy term left out
+    the rational enclosure is not trivially wide
