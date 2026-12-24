@@ -1,0 +1,497 @@
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={The Third Contact},pdfauthor={Jonathan Washburn},
+  pdfsubject={Reconstruction of the contact law in Exchange Physics}}
+\RecognitionRunningHeads{The Third Contact}{Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\assumed}{\textsf{\footnotesize [Assumed]}}
+\newcommand{\calc}{\textsf{\footnotesize [Calculated]}}
+\newcommand{\Result}[5]{$#1$ & $#2$ & $#3$ & $#4$ & $#5$\\}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\captionsetup{hypcap=false}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{The Third Contact}{Jonathan Washburn}{Recognition Science Institute}{jon@recognitionphysics.org}
+\begin{abstract}
+How far into the distribution of early exchanges must we look to predict
+the chances of later contacts? In Exchange Physics, take a definite initial
+credit book on finitely
+many labels with nonzero total rest mass. Use the squared area law and the
+same specified symmetric complex turn at every contact. We prove that the
+joint probabilities of all ordered sequences through length three recover
+the book up to one common invertible change of coordinates. This determines
+every finite sequence probability. Two contacts can miss a relative sign.
+A third recovers it because an earlier contact rotates one contribution
+into alignment with another. The reconstruction works even when some
+contacts are impossible or their contributions cancel exactly.
+\end{abstract}
+
+\section{Two identical openings}
+
+Suppose three participants can meet in pairs. In two preparations the
+chance of each first meeting is the same. After \emph{any} possible first
+meeting the chances still match. Now look up the histories in which 0 meets
+2, then 1 meets 2. Can 0 meet 1 next?
+
+Write \(02\) for the ordered pair \((0,2)\), counting \(20\) separately.
+Each column below gives the probability of the whole sequence above it,
+starting from the same preparation each time.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\lab in {0/{02},45/{02,12},90/{02,12,01}}
+    \node at (\x+8,11) {$\lab$};
+  \foreach \y/\lab in {0/{+},-13/{-}}{
+    \node[anchor=east] at (-12,\y) {Preparation \(\lab\)};
+    \foreach \x/\r/\val in {0/4.50/{1/6},45/1.837/{1/36}}{
+      \fill (\x,\y) circle[radius=\r mm];
+      \node[anchor=west] at (\x+7,\y) {$\val$};}}
+  \draw[line width=.5pt] (90,0) circle[radius=1.061mm];
+  \fill (90,-13) circle[radius=1.061mm];
+  \node[anchor=west] at (97,0) {$0$};
+  \node[anchor=west] at (97,-13) {$1/108$};
+\end{tikzpicture}
+\captionof{figure}{\calc\ Filled disk areas are proportional to joint
+probability on one scale, up to rounding of the radii. The empty ring
+marks an exact zero.}
+\label{fig:path}
+\end{center}
+
+The blank is a clue to a more general fact. The two participants in each
+contact change the very quantities that decide who can meet next. The
+changes expose enough information to work backwards. Given the complete
+tables for one, two and three contacts, we can recover a set of initial
+entries and run the rule forward as far as we please.
+
+\newpage
+\section{The rule for one exchange}
+
+\assumed\ A preparation gives each label \(i\) in a finite set \(V\) a credit
+\(h_i=(u_i,v_i)\in\CC^2\). These rows form a single matrix \(H\), the
+\emph{book}. Its total is \(Q=H^\dagger H\). In the credit description of
+Exchange Physics, \(D=\det Q\) is the total rest mass squared. Take \(D>0\).
+The oriented area of two rows and its normalized value are
+\[
+  \Delta_{ij}=u_i v_j-v_i u_j,\qquad d_{ij}=\frac{\Delta_{ij}}{\sqrt D}.
+\]
+Reversing the rows reverses the sign. Parallel rows give zero area.
+The contact law assigns a pair its share of the total squared rest mass,
+\(m_{ij}=|d_{ij}|^2\). It gives half to each orientation, so
+\(P_H(ij)=m_{ij}/2\). Expanding the determinant gives
+\[
+ D=\Big(\sum_i|u_i|^2\Big)\Big(\sum_i|v_i|^2\Big)
+    -\Big|\sum_i\bar u_i v_i\Big|^2
+  =\tfrac12\sum_{i,j}|\Delta_{ij}|^2.
+\]
+Thus ordered probabilities sum to one. A self-contact has zero weight.
+The rule concerns the order of contacts, with no elapsed time specified.
+
+\assumed\ Each contact \(ij\) applies the same turn to the two rows, leaving
+the others alone. With \(\ii^2=-1\) and \(s=1/\sqrt2\), write
+\begin{equation}\label{eq:turn}
+ \binom{h_i'}{h_j'}=U\binom{h_i}{h_j},\qquad
+ U=s\begin{pmatrix}1&\ii\\ \ii&1\end{pmatrix}.
+\end{equation}
+Call the resulting book \(T_{ij}H\). Interchanging the two ports gives the
+same update. Unitarity preserves \(Q\), hence \(D\). Since \(\det U=1\),
+the area of the contacting pair stays fixed. For a chronological sequence
+\(w\) the full law is
+\begin{equation}\label{eq:law}
+ P_H(\varnothing)=1,\qquad
+ P_H(ij,w)=\tfrac12 m_{ij}\,P_{T_{ij}H}(w).
+\end{equation}
+A zero factor makes every extension impossible. No update is needed there.
+
+\subsection{What fixes the turn?}
+
+For a unitary \(W=\bigl(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\bigr)\)
+suppose two identical passes transfer an isolated input entirely to the
+other port. Put \(t=|a|^2=|e|^2\). Since \(|c|^2=1-t\), the fraction retained is
+\[
+ |(W^2)_{11}|^2=1-(1-t)|a+e|^2
+              =(2t-1)^2+(1-t)|a-e|^2.
+\]
+Zero retention forces \(t=1/2\) and \(a=e\). Port symmetry adds \(b=c\),
+so \(a^2+b^2=0\) and \(b=\pm\ii a\). Equation~\eqref{eq:turn} supplies the
+positive real diagonal, the plus sign and uniform use at every meeting.
+The transfer condition is a calibration premise. Conservation alone
+allows other turns.
+
+\newpage
+\section{Where the third probability goes}
+
+\assumed\ Label the rows \(0,1,2\) in that order and prepare
+\[
+ H_q=\begin{pmatrix}s&0\\q&0\\0&1\end{pmatrix},
+ \qquad q\in\{+1,-1\}.
+\]
+\calc\ Both signs give the same total,
+\[
+ Q=H_q^\dagger H_q=\begin{pmatrix}3/2&0\\0&1\end{pmatrix}.
+\]
+The sign changes a relative phase within the credit book. Put
+\(A=d_{02}\), \(B=d_{12}\), \(C=d_{01}\). Direct calculation gives
+\(A=1/\sqrt3,\ B=\sqrt2\,q A,\ C=0\). The sign of \(B\) disappears on
+taking squared magnitudes.
+
+Why does it survive a second comparison undetected? If \(i,j\) meet and
+\(k\) is a third label, linearity of the determinant gives
+\begin{equation}\label{eq:excess}
+  d'_{ik}=s(d_{ik}+\ii d_{jk}),\qquad
+  m'_{ik}=\frac{m_{ik}+m_{jk}}2+\Ima(d_{ik}\ov{d_{jk}}).
+\end{equation}
+The other weight \(m'_{jk}\) takes the opposite correction. For real initial
+areas the correction vanishes. The contacting pair and all disjoint pairs
+are unchanged. This proves equality for \emph{every} sequence through
+length two, including those with zero probability.
+
+Now follow \(02\), then \(12\). Use primes for successive updates. After
+\(02\), the areas are \(A'=A,\ B'=qA,\ C'=-\ii qA\). The minus sign comes
+from \(d_{21}=-d_{12}\). All three unordered weights are \(1/3\). Thus
+\(P(02)=1/6\) and \(P(02,12)=1/36\). The next turn gives
+\[
+ C''=s(C'+\ii A')=\ii s(1-q)A,\quad
+ A''=s(A'+\ii C')=s(1+q)A,\quad B''=qA.
+\]
+On \(01\) the terms cancel for \(q=+1\) and add for \(q=-1\).
+On \(02\) their roles reverse. In particular,
+\begin{equation}\label{eq:sharp}
+ P_{H_q}(02,12,01)=\frac{1}{36}\frac{|C''|^2}{2}
+                  =\frac{(1-q)^2}{432}.
+\end{equation}
+
+\begin{center}
+\captionof{table}{\calc\ Each row gives one ordered continuation of \(02,12\).
+Conditional columns divide the joint probabilities by \(1/36\).}
+\label{tab:next}
+\smallskip
+\setlength{\tabcolsep}{5.2mm}
+\begin{tabular}{ccccc}
+\toprule
+ & \multicolumn{2}{c}{Given \(02,12\)} & \multicolumn{2}{c}{Whole sequence}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Next & \(q=+1\) & \(q=-1\) & \(q=+1\) & \(q=-1\)\\
+\midrule
+\Result{01}{0}{1/3}{0}{1/108}
+\Result{10}{0}{1/3}{0}{1/108}
+\Result{02}{1/3}{0}{1/108}{0}
+\Result{20}{1/3}{0}{1/108}{0}
+\Result{12}{1/6}{1/6}{1/216}{1/216}
+\Result{21}{1/6}{1/6}{1/216}{1/216}
+\midrule
+Total & \(1\) & \(1\) & \(1/36\) & \(1/36\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Reading a row back from the probabilities}
+
+Take the three tables as given and put the preparation out of sight.
+For any prefix \(p\) of at most two contacts with \(P(p)>0\), the tables
+include the extension \((p,ij)\). The next unordered weight is
+\begin{equation}\label{eq:read}
+ m_{ij}(p)=\frac{2P(p,ij)}{P(p)}.
+\end{equation}
+The factor two restores both orientations. We write \(m_{ij}\) for the
+initial value. Looking up \(p\) only conditions on what happened. It
+requires no means of making that sequence occur.
+
+In the example, \(m_{01}=0\) tells us that row 1 is parallel to row 0.
+Since \(m_{02}>0\), rows 0 and 2 form a basis. Write \(h_1=z h_0\). Taking
+areas with row 2 gives \(z=B/A\). The opening table fixes
+\(|z|^2=m_{12}/m_{02}=2\). What fixes its direction?
+
+The turn \(02\) sends \(C=0\) to \(C'=-\ii s B\), leaving \(A\) intact.
+When \(12\) follows, equation~\eqref{eq:excess} makes the excess on \(02\)
+over the average equal to
+\begin{align}
+ R&=m_{02}(02,12)-\tfrac12\big[m_{02}(02)+m_{01}(02)\big]\notag\\
+  &=\Ima(A\ov{C'})=s\Rea(A\ov B)=s\,m_{02}\Rea z.\label{eq:residual}
+\end{align}
+\calc\ Double the two conditional entries in the \(02\) row of
+Table~\ref{tab:next}. This gives \(2/3\) or \(0\) for the first term in \(R\).
+The subtracted average is \(1/3\). Hence
+\[
+ R=\pm 1/3,\qquad \Rea z=\frac{R}{s\,m_{02}}=\pm\sqrt2.
+\]
+Since \((\Rea z)^2=|z|^2\), necessarily \(\Ima z=0\). We did not have to
+assume real entries. In the basis supplied by rows 0 and 2 the whole
+initial book is now known.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node at (0,0) {\(\displaystyle R=\begin{cases}+1/3\\-1/3\end{cases}\)};
+ \draw[-{Latex[length=2mm]}] (20,0)--(42,0) node[midway,above] {\small\(\div(s\,m_{02})\)};
+ \node at (61,0) {\(\displaystyle
+   \begin{pmatrix}1&0\\\pm\sqrt2&0\\0&1\end{pmatrix}\)};
+ \draw[-{Latex[length=2mm]}] (80,0)--(103,0) node[midway,above] {\small\(T_{ij}\)};
+ \node[align=center] at (120,0) {updated\\rows};
+\end{tikzpicture}
+\captionof{figure}{The sign of one excess selects the middle row. Apply
+the ordinary turn to these recovered rows after each contact.}
+\label{fig:chart}
+\end{center}
+
+A general book may have many rows with complex coefficients. Then the
+real part of one ratio need not settle its imaginary part. The key is
+to recover both parts using only the three labels involved, even if the
+pair we would like to see meet has zero probability.
+
+\newpage
+\section{Recovering a relative phase on three labels}
+
+\begin{lemma}\label{lem:phase}
+The joint probabilities through length three determine every complex
+product \(d_{ik}\ov{d_{jk}}\) of areas with a common endpoint.
+\end{lemma}
+
+\begin{proof}
+Put \(A=d_{ik}\), \(B=d_{jk}\), \(C=d_{ij}\). The first table gives all
+squared magnitudes. If either \(A\) or \(B\) vanishes the product is zero.
+If \(i=j\) it is \(m_{ik}\). Otherwise \(A,B\ne0\) and the three labels
+are distinct. The contact \(ik\) has positive probability and gives
+\begin{equation}\label{eq:sides}
+ A'=A,\qquad B'=s(B-\ii C),\qquad C'=s(C-\ii B).
+\end{equation}
+\begin{center}
+\begin{minipage}{.29\linewidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=2pt}]
+ \node (i) at (-13,0) {\(i\)};
+ \node (j) at (13,0) {\(j\)};
+ \node (k) at (0,19) {\(k\)};
+ \draw[-{Latex[length=1.8mm]}] (i)--node[left=1mm]{\(A\)}(k);
+ \draw[-{Latex[length=1.8mm]}] (j)--node[right=1mm]{\(B\)}(k);
+ \draw[-{Latex[length=1.8mm]}] (i)--node[above]{\(C\)}(j);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.67\linewidth}
+An arrow from \(i\) to \(j\) means \(d_{ij}\). In \(B'=d'_{jk}\),
+the contribution from \(i\) involves \(d_{ji}=-C\).
+In \(C'=d'_{ij}\) the contribution from \(k\) involves
+\(d_{kj}=-B\). These reversals fix both signs in \eqref{eq:sides}.
+\end{minipage}
+\end{center}
+
+\textbf{Imaginary part.} If \(C\ne0\), equation~\eqref{eq:excess} gives
+\[
+ \Ima(A\ov B)=m_{ik}(ij)-\tfrac12(m_{ik}+m_{jk}).
+\]
+If \(C=0\), we cannot condition on \(ij\) first. After \(ik\), however,
+\(C'=-\ii sB\ne0\) and \(B'=sB\). The same subtraction after this opening
+gives
+\[
+ m_{ik}(ik,ij)-\tfrac12\big[m_{ik}(ik)+m_{jk}(ik)\big]
+   =\Ima(A\ov{B'})=s\Ima(A\ov B).
+\]
+Either way the imaginary part is known.
+
+\textbf{Real part.} First look up the opening \(jk\), possible since
+\(B\ne0\). It takes \(A\) to \(s(A+\ii C)\), so we know
+\[
+ Y=m_{ik}(jk)-\tfrac12(m_{ik}+m_{ij})=\Ima(A\ov C).
+\]
+We also know \(|B'|^2=m_{jk}(ik)\). If this is positive, we can look up
+\(jk\) following \(ik\). Using \eqref{eq:sides} gives
+\begin{align*}
+ m_{ik}(ik,jk)-\tfrac12\big[m_{ik}(ik)+m_{ij}(ik)\big]
+   &=\Ima(A\ov{C'})\\
+   &=s\big(Y+\Rea(A\ov B)\big).
+\end{align*}
+Subtracting \(Y\) after division by \(s\) recovers the real part.
+
+If \(B'=0\), the second contact on this route is impossible. Its absence
+gives \(B=\ii C\), hence \(\Rea(A\ov B)=\Rea(-\ii A\ov C)=Y\).
+In every case the longest prefix in the denominator of
+\eqref{eq:read} has length two and positive probability.
+\end{proof}
+
+The argument also locates the limit of two contacts. The first weights
+and the imaginary terms in \eqref{eq:excess} for possible first pairs
+determine the entire second table. Conversely those tables recover
+exactly these data by subtraction.
+
+\newpage
+\section{Why the three tables determine all later chances}
+
+\begin{theorem}\label{thm:all}
+For definite credit books \(H,G\) of positive \(D\) on the same finite
+labels, under \eqref{eq:turn} and \eqref{eq:law}, the following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=2.6em,nosep]
+\item Their probabilities agree on every ordered sequence through length three.
+\item \(G=Hg\) for a single invertible complex \(2\times2\) matrix \(g\).
+\item Their probabilities agree on every finite ordered sequence.
+\end{enumerate}
+The bound three is sharp in general.
+\end{theorem}
+
+\begin{proof}
+Choose any \(a,b\) with \(m_{ab}>0\). Such a pair exists by normalization.
+Let \(F_H\) be the matrix with rows \(h_a,h_b\). Its determinant is
+nonzero. The coordinates \(X=H F_H^{-1}\) have rows
+\begin{equation}\label{eq:chart}
+ X_i=\left(\frac{d_{ib}}{d_{ab}},\frac{d_{ia}}{d_{ba}}\right)
+    =\frac{1}{m_{ab}}\left(d_{ib}\ov{d_{ab}},d_{ia}\ov{d_{ba}}\right).
+\end{equation}
+Indeed, take determinants of \(h_i=X_{i1}h_a+X_{i2}h_b\) first with
+\(h_b\), then with \(h_a\). Lemma~\ref{lem:phase} supplies both numerators
+on the right, including for a zero row. Thus (i) gives the same pair and
+the same \(X\) for \(G\). It follows that \(G=XF_G=H F_H^{-1}F_G\),
+which proves (ii).
+
+Conversely, right multiplication by \(g\) multiplies every area
+\(\Delta_{ij}\) by \(\det g\) and \(D\) by \(|\det g|^2\). All contact
+probabilities stay fixed. The row turn acts on the left, so
+\(T_{ij}(Hg)=(T_{ij}H)g\). Induction in \eqref{eq:law} proves (iii),
+including zero branches. Restriction gives (i).
+Equation~\eqref{eq:sharp} and the agreement through two contacts prove
+sharpness.
+\end{proof}
+
+\subsection{What if only the possible histories are known?}
+
+The two signs in Figure~\ref{fig:path} differ in possibility. A separate
+pair can agree on the possible histories of \emph{every} length. Replace
+\(q\) by \(x\) or \(-x\) for real \(x\). The totals still agree and
+\(D=1/2+x^2\). As before, the first two tables coincide.
+
+Take any finite list of turns, each between distinct labels, followed
+by a proposed pair. Its unnormalized area is affine in \(x\). Left multiplication
+leaves the first column affine and the second independent of \(x\).
+The area either vanishes identically or has at most one real zero.
+There are countably many lists. Choose nonzero \(x\) outside all these
+isolated zeros and their negatives. For both signs exactly the same
+factors vanish in each sequence. Yet the middle row in the \(0,2\) basis
+is \((\pm\sqrt2\,x,0)\). The theorem forces a difference at length three.
+
+\newpage
+\section{Physical scope and related results}
+
+\subsection{Which probabilities enter the theorem?}
+
+\assumed\ An exchange can also update a separate array of amounts in two
+ways, called writings. Take one kind of exchange, a nonzero initial array
+and a fixed writing table of determinant one. Given a full past \(p\) of
+positive probability with credit book \(H_p\), assume the joint law
+\[
+ \Pr(ij,b\mid p)=\tfrac12 m_{ij}(H_p)\, K(b\mid ij,p),\qquad
+ K\ge0,\quad \sum_{b=0}^1 K(b\mid ij,p)=1 .
+\]
+Here \(m_{ij}(H_p)\) is the pair weight in that book. Either writing \(b\)
+gives the same credit update \(T_{ij}H_p\). Thus only the contacts affect
+later pair weights. Summing over writings from the last step backwards
+removes each factor \(K\), leaving exactly \eqref{eq:law}.
+
+The theorem uses a definite book. Mixtures average probabilities across
+books. Coherent alternatives combine amplitudes before squaring. Even
+for one book, \(g=\operatorname{diag}(\sqrt r,1)\) for \(r>0\) multiplies
+\(D\) by \(r\) without changing the law. Yet the first table gives each
+subset's fraction of squared rest mass. For the rows \(H_S\) in \(S\),
+the Cauchy--Binet expansion of Section~2 gives
+\[
+ \frac{\det(H_S^\dagger H_S)}{D}=\sum_{i,j\in S} P_H(ij).
+\]
+
+\subsection{Other ways short distributions can determine a state}
+
+For finite hidden Markov models with positive initial weights and
+full-column-rank transition and observation matrices, Hsu, Kakade and
+Zhang~\cite{hkz} recover operators predicting longer sequences from laws
+through length three. Gassiat, Cleynen and Robin~\cite{gcr} identify transitions
+and emissions up to hidden-state permutation from three successive
+observations under stationarity, known state count, positive stationary
+weights, full-rank transitions and linearly independent emissions.
+Here the observed pair selects the rows to update in a common basis.
+
+In phase retrieval, Alexeev et al.~\cite{abfm} recover products from intensities
+at chosen phase shifts. In Lemma~\ref{lem:phase} the turn is fixed and the
+book determines which pairs can meet. Even a blocked route can reveal
+the missing product.
+
+Choose a right basis with orthonormal columns, so \(D=1\). The unordered
+pair weights are squared two-row determinants, the occupation formula for
+two non-interacting fermions in Aaronson and Grewal~\cite{ag}. Their tomography
+uses copies and chosen measurement bases. The common one-step formula
+alone specifies no dynamics for subsequent contacts.
+
+Zhuravlev and Filippov~\cite{zf} test whether repeated use of a fixed
+quantum instrument determines a density operator via the span of composed
+effects. Here shared endpoints let us recover a definite book from
+products of successive contact probabilities.
+
+\newpage
+\section{What the tables let us predict}
+
+\calc\ Start with the recovered rows in Figure~\ref{fig:chart} and ask for
+the ordered sequence \(02,12,12,02,01\). These rows give \(D=3\) and
+\(A=1/\sqrt3\). After \(02\) the three areas \((d_{02},d_{12},d_{01})\)
+are \((A,qA,-\ii qA)\). Two turns on \(12\) leave \(d_{12}\) fixed and
+exchange the other two areas with a factor of \(\ii\), since
+\(U^2=\bigl(\begin{smallmatrix}0&\ii\\ \ii&0\end{smallmatrix}\bigr)\).
+The areas are now \((qA,qA,\ii A)\). Each of the first four contacts
+therefore has conditional probability \(1/6\). The fourth turn takes
+\(d_{01}\) to \(s(\ii A-\ii qA)\). Thus the five-contact prediction is
+\begin{equation}\label{eq:five}
+ P(02,12,12,02,01)=\left(\frac16\right)^4\frac{(1-q)^2}{12}
+   =\begin{cases}0 & q=+1,\\ 1/3888 & q=-1.\end{cases}
+\end{equation}
+
+With \(n\) labels the table for length three has
+\([n(n-1)]^3\) ordered entries if self-contacts are omitted and zeros
+included. The depth is fixed while the amount of data grows. One observed
+triple samples just one entry. Even after \(02,12\), the continuation
+\(12\) has the same chance in both preparations. A joint probability of
+\(1/108\) gives no guarantee of seeing the sequence in 108 trials.
+
+The calculation uses exact probabilities. Dividing by a rare opening in
+\eqref{eq:read} can amplify sampling errors. A direct frequency comparison
+would require repeatable preparations, a calibrated turn and access to
+the ordered contacts. Estimating the tables and testing that an apparatus
+realizes the law are separate experimental questions.
+
+What the complete three tables supply is an initial condition. For any
+longer history of positive probability, start with the rows in
+\eqref{eq:chart} and apply the turns in the order they occurred. The
+current areas then give the next chances. This procedure uses the full
+history and implies no three-step memory bound. Two preparations that
+pass every three-contact comparison have nowhere left to differ in any
+future contact probability.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{hkz}
+D. Hsu, S. M. Kakade and T. Zhang.
+\emph{A Spectral Algorithm for Learning Hidden Markov Models}.
+Condition 1 and Lemma 3. \arx{0811.4413v6} (2012).
+
+\bibitem{gcr}
+E. Gassiat, A. Cleynen and S. Robin.
+\emph{Finite state space non parametric Hidden Markov Models are in
+general identifiable}. Theorem 2.1. \arx{1306.4657v1} (2013).
+
+\bibitem{abfm}
+B. Alexeev, A. S. Bandeira, M. Fickus and D. G. Mixon.
+\emph{Phase retrieval with polarization}. Lemma 2.1.
+\arx{1210.7752v2} (2013).
+
+\bibitem{ag}
+S. Aaronson and S. Grewal.
+\emph{Efficient Tomography of Non-Interacting Fermion States}.
+Section 1.1 and Theorem 1.1. \arx{2102.10458v4} (2023).
+
+\bibitem{zf}
+V. A. Zhuravlev and S. N. Filippov.
+\emph{Quantum state tomography via sequential uses of the same
+informationally incomplete measuring apparatus}. Theorem 1.
+\arx{2004.00966v2} (2021).
+\end{thebibliography}
+\endgroup
+\end{document}

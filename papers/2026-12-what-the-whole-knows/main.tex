@@ -1,0 +1,431 @@
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={What the Whole Knows},
+  pdfauthor={Jonathan Washburn},
+  pdfsubject={Identifying which pair implemented a logical cycle on three qutrits},
+  pdfdisplaydoctitle=true}
+\RecognitionRunningHeads{What the Whole Knows}{Recognition Science Institute}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\T}{\mathbb Z/3\mathbb Z}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\tagged}[1]{\textnormal{\small[#1]}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{leftmargin=1.65em,itemsep=.32em,topsep=.2em,parsep=0pt}
+\setlength{\abovedisplayskip}{.6em}
+\setlength{\belowdisplayskip}{.6em}
+\setlength{\abovedisplayshortskip}{.28em}
+\setlength{\belowdisplayshortskip}{.42em}
+\setlength{\intextsep}{.7em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\includegraphics[height=12mm]{brand/recognition-physics-mark.pdf}\par
+\vspace{3mm}
+{\fontsize{24}{28}\selectfont\bfseries What the Whole Knows\par}
+\vspace{2mm}
+{\large Identifying which pair acted on a shared quantum state\par}
+\vspace{1mm}
+{\small Jonathan Washburn\quad Recognition Science Institute\par}
+\end{center}
+\vspace{2mm}
+\begin{abstract}
+Any two of three qutrits can advance the same encoded state by one cyclic step.
+Ordinarily all three choices leave exactly the same output.
+Given that exactly one pair acts exactly once, we show how to identify
+it while returning the unknown input intact. First interchange two
+levels of one share.
+After the action, three fixed operations on overlapping pairs separate the
+identity of the actor from the input, including all relative phases.
+For a particular input, every pair examined in isolation gives identical
+statistics for all three actors. The result applies to every implementation
+with the specified factor support and exact action on the code.
+\end{abstract}
+
+\section{What survives a change?}
+A technician receives three quantum systems, $A$, $B$ and $C$. Each has
+three levels. Together they carry one encoded state. A switch selects
+exactly one pair to act exactly once. Its step takes level $0$
+to $1$, $1$ to $2$ and $2$ back to $0$. The technician has no access
+to the switch or any record of its setting. Can the three systems
+themselves tell us which pair acted?
+
+In the ordinary experiment even a complete description of the final
+state would leave the question unanswered. Each pair was chosen for
+its ability to do exactly the same thing. The opportunity to tell them
+apart comes \emph{before} the switch operates. Interchange levels $1$ and
+$2$ of $A$, leaving level $0$ in place. This takes the device away from
+the family of inputs on which agreement was required.
+
+The surprising case is an input with three equal, positive amplitudes.
+Cycling the entries leaves this input unchanged because they are equal.
+Inspect $A$ and $B$ together. For any permitted procedure, each outcome
+has the same probability under all three explanations. The same is true if
+we choose $B$ and $C$, or $C$ and $A$. Yet the technician can pass the
+state through three gates, read the answer on $A$ and hand the original
+quantum state back on $C$.
+
+The change of access matters. Comparing the three probability tables
+for this input never supplies the missing information. The gates act
+on the \emph{same} three systems in succession.
+
+\newpage
+\section{The experiment}
+A three-level system is a qutrit. Write $T=\T$ and use $0,1,2$ for
+its elements. All address arithmetic is modulo three. The input has
+amplitudes $v=(v_0,v_1,v_2)$ in $\mathbb C^3$, with $\sum_j |v_j|^2=1$.
+The basis address $\ket{a,b,c}$ has the fixed order $A,B,C$.
+We write $\ind{P}$ for the indicator of a condition $P$.
+
+\textbf{Preparation.} \tagged{Assumed}
+Use the three-qutrit code of Cleve, Gottesman and Lo
+\cite[eqs.~(1) and (2)]{cgl}, with the common normalization restored.
+Set $q=1/\sqrt{3}$ and define
+\begin{equation}\label{eq:code}
+ (Ev)(a,b,c)=q\,\ind{a+b+c=0}\,v_{b-a}.
+\end{equation}
+For fixed $j=b-a$ the positions of the coefficient $v_j$ are
+$(a,a+j,a-j)$ with $a\in T$. These sets are disjoint for distinct
+$j$ and $3q^2=1$, so $E$ preserves inner products. A reversible
+preparation starts each basis input at $(j,-j,0)$ and spreads its
+amplitude equally over its three positions. To see this, start instead
+with equal amplitudes on those positions. Rotate pairs of entries to
+concentrate their norm at $(j,-j,0)$, correct the remaining phase and
+reverse the sequence. The three preparations act on disjoint sets,
+so their product works for every superposition.
+
+\textbf{Physical access.} \tagged{Assumed}
+An elementary gate on a finite set of addresses mixes two distinct basis
+amplitudes by a unitary $2\times2$ matrix and fixes the others.
+A sequence is finite and can be empty. A pair $p$ acts \emph{uniformly}
+if there is one sequence $H_p$ on its nine addresses such that, for
+every joint vector $s$ and every value $t$ of the unused system,
+\[
+ (G_p s)_t=H_p s_t .
+\]
+Here $s_t$ is the pair vector with the unused coordinate fixed at $t$.
+Thus the total operator on the factors is $I\otimes H_p$ in spectator-first
+order. One can realize it by repeating each gate on all three disjoint
+slices. The restriction concerns the resulting map. Two addresses among
+the 27 can differ in all three coordinates. Access to two arbitrary
+addresses is therefore a different physical resource from access to
+two factors.
+
+\textbf{Action.} The desired logical operation is the shift $X$,
+\begin{equation}\label{eq:cycle}
+ X\ket{j}=\ket{j+1},\qquad (Xv)_j=v_{j-1}.
+\end{equation}
+An implementation on $p$ is uniform as above and satisfies the exact
+vector identity
+\begin{equation}\label{eq:implements}
+ G_p Ev=E Xv\qquad\text{for every }v\in\mathbb C^3.
+\end{equation}
+A match on one test input or on output probabilities alone would be
+a weaker condition.
+
+\newpage
+\section{What the choice of pair fixes}
+Each implementation is specified on a three-dimensional code inside
+a 27-dimensional space. How can we know what it will do after the
+intervention takes the input outside the code?
+
+\begin{lemma}\label{lem:forced}
+For each ordered pair $AB,BC,CA$ there is an implementation of the
+shift. All implementations on that pair have the same action on the
+entire joint space.
+\end{lemma}
+
+\begin{proof}
+Write $t$ for the spectator and $(u,w)$ for the ordered pair. The triple
+$(t,u,w)$ is a cyclic rotation of $(a,b,c)$. Introduce coordinates
+\begin{equation}\label{eq:chart}
+ (u,w)=(r+j,r-j),\qquad (r,j)=(-u-w,w-u).
+\end{equation}
+These maps are inverses since $-2=1$ in $T$. The sum of the three
+coordinates vanishes exactly when $r=t$. On that plane the three
+cyclic differences $b-a,c-b,a-c$ coincide, so each is $j$.
+
+Fix the spectator at $t$ in the encoded basis state $E\ket j$. The pair
+slice is $q\ket{t+j,t-j}$. Equation~\eqref{eq:implements} requires
+\[
+ H_p\ket{t+j,t-j}=\ket{t+j+1,t-j-1}.
+\]
+The same $H_p$ has to do this for \emph{every} $t$ and $j$.
+By~\eqref{eq:chart} its nine inputs form a basis of the pair. Hence
+$H_p$ must add one to $u$ and subtract one from $w$ everywhere.
+Conversely this permutation works on every encoded basis state and
+therefore every encoded vector. Every finite permutation is a product
+of transpositions, each an allowed gate. Repeating the permutation
+uniformly gives the required implementation.
+\end{proof}
+
+The unused system alone cannot perform the shift. Fix the pair at
+$(u,w)$. In the encoded basis state with label $j$, the entire vector
+on the unused system vanishes unless $w-u=j$. Acting on that system
+alone cannot turn a zero vector into the nonzero one required at
+$w-u=j+1$.
+
+\begin{table}[h]
+\centering
+\caption{\tagged{Calculated} Forward changes of basis labels in the order
+$A,B,C$. The last column names the three possible results of the test in
+Section~\ref{sec:decoder}.}
+\label{tab:shifts}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Acting pair $p$ & $\Delta a$ & $\Delta b$ & $\Delta c$ & $k_p$ \\
+\midrule
+$AB$ & $+1$ & $-1$ & $0$ & $0$ \\
+$BC$ & $0$ & $+1$ & $-1$ & $1$ \\
+$CA$ & $-1$ & $0$ & $+1$ & $2$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Control.} Without the intervention, for every $v$,
+\begin{equation}\label{eq:quiet}
+ G_{AB}Ev=G_{BC}Ev=G_{CA}Ev=EXv .
+\end{equation}
+A fixed measurement of these identical states has identical statistics
+even with all three systems available. Knowing $v$ does not help.
+
+\newpage
+\section{Recovering the actor and the input}\label{sec:decoder}
+Let $R$ reverse the first coordinate, $R\ket{a,b,c}=\ket{-a,b,c}$.
+Since $-1=2$, this is precisely the interchange of levels $1$ and $2$
+on $A$. Write $\ket f=q\sum_{j\in T}\ket j$ for the flat state.
+
+\begin{theorem}\label{thm:both}
+Suppose exactly one pair acts exactly once after the reversal.
+There is a fixed sequence $D$ of three pair operations such that for
+every pair $p$, every implementation $G_p$ and every input $v$,
+\begin{equation}\label{eq:both}
+ D G_p R E v=\ket{k_p}_A\otimes\ket f_B\otimes\ket v_C .
+\end{equation}
+Here $k_p$ is given by Table~\ref{tab:shifts}. In particular no choice
+in the decoder depends on either unknown.
+\end{theorem}
+
+\begin{proof}
+Define two functions of the output address,
+\begin{equation}\label{eq:mark}
+ m=a-b-c+1,\qquad j=c-b-1 .
+\end{equation}
+Before the pair acts, $REv$ has support on $a-b-c=0$.
+There $a=b+c$, so the input index in~\eqref{eq:code} is $b+a=c-b$.
+Every row of Table~\ref{tab:shifts} increases $c-b$ by one modulo
+three, and $1+\Delta a-\Delta b-\Delta c=k_p$. Hence the state
+$\psi_p=G_pREv$ satisfies
+\begin{equation}\label{eq:retained}
+ \psi_p(a,b,c)=q\,\ind{m=k_p}\,v_{c-b-1}.
+\end{equation}
+For fixed $b$ and $c$, the three possible labels select three different
+values of $a$. No extra system with that label entered the preparation.
+
+Run the following gates from left to right. Each arrow acts on basis
+labels and extends linearly to the entire state.
+\begin{equation}\label{eq:decoder}
+ (a,b,c)\xrightarrow{AB}(a+b,b,c)
+ \xrightarrow{BC}(a+b,b,c-b-1)
+ \xrightarrow{CA}(a+b-(c-b-1),b,c-b-1).
+\end{equation}
+Each gate adds a function of one coordinate to another, so it is an
+invertible pair permutation independent of the spectator. The last
+triple is $(m,b,j)$ because $2b=-b$. By~\eqref{eq:retained} its
+amplitude is $q\,\ind{m=k_p}v_j$, independent of $b$. This gives
+the product in~\eqref{eq:both}.
+\end{proof}
+
+Measuring $A$ in its level basis now identifies the actor with
+certainty and leaves $C$ in precisely the input state. The test takes
+the occurrence of the step as given. The reading alone does not
+establish that a step occurred. The complex
+coefficients have traveled together. Their relative phases survive.
+This returns a quantum state without supplying a classical list of
+its unknown amplitudes.
+
+One can also measure all three labels immediately and compute
+$m$ from them. That also gives the actor. Such a measurement resolves
+$j$ as well and in general destroys the superposition we want to return.
+
+\newpage
+\section{What any two can learn}
+An observer chooses a pair $i$, which can be the acting pair or a
+different one. The observer receives those two systems after the
+unknown action, with no access to the settings, an earlier log, a
+correlated witness or the third system. The test uses the same
+procedure across the alternatives. Each choice of pair is a separate
+experiment. Pooling three simultaneous level readings gives a
+different experiment.
+
+\textbf{Readout.} \tagged{Assumed}
+For any sequence $K$ on the chosen pair, apply it uniformly and read
+a pair outcome $y$. With $s_t$ the slice at spectator value $t$,
+the probability is
+\begin{equation}\label{eq:readout}
+ P_i(y\mid K,s)=\sum_{t\in T}|(K s_t)(y)|^2 .
+\end{equation}
+The sum runs over squared magnitudes. The unused levels are distinct
+orthogonal alternatives.
+
+\begin{theorem}\label{thm:blind}
+For $v=f$, every choice of $i$, $K$ and $y$ gives the same probability
+in~\eqref{eq:readout} for all three states $\psi_p$.
+\end{theorem}
+
+\begin{proof}
+With all input amplitudes equal to $q$, equation~\eqref{eq:retained}
+becomes
+\begin{equation}\label{eq:flat}
+ \psi_p(a,b,c)=\tfrac13\,\ind{a-b-c+1=k_p}.
+\end{equation}
+Replace the actor $p$ by $r$ and put $d=k_r-k_p$. For an observer
+of $BC$, adding $d$ to the spectator $a$ increases $m$ by $d$.
+For observers of $CA$ and $AB$, subtract $d$ from the spectator
+$b$ and $c$, respectively. In each case the corresponding slices
+agree as vectors, up to a permutation of the spectator index.
+Applying the same $K$ preserves the matching. Reindexing the sum
+in~\eqref{eq:readout} proves the result.
+\end{proof}
+
+With no mixing, each pair address has exactly one spectator solving
+the equation in~\eqref{eq:flat}. All nine probabilities are $1/9$.
+With mixing, the assertion is equality \emph{across actors} for the
+chosen test. The proof uses the entire slice, including its coherences.
+
+\subsection{A different input breaks the tie for AB}
+For $v=\ket0$, nonzero amplitudes require $c=b+1$. Substitution gives
+\begin{equation}\label{eq:impulse}
+ \psi_p(a,b,c)=q\,\ind{a+b=k_p}\,\ind{c=b+1}.
+\end{equation}
+Now an observer of $AB$ alone can report the actor by adding the two
+outcomes. Recovery in Theorem~\ref{thm:both} works for both inputs.
+Theorem~\ref{thm:blind} is a statement about one preparation.
+
+\newpage
+\section{Following one trial}
+\begin{table}[h]
+\centering
+\caption{\tagged{Calculated} The complete support for $v=\ket0$ after
+reversal and the unknown action. Each entry $abc$ has probability
+$1/3$ within its row. The sum is taken modulo three.}
+\label{tab:example}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Acting pair & $b=0$ & $b=1$ & $b=2$ & $a+b$ \\
+\midrule
+$AB$ & $001$ & $212$ & $120$ & $0$ \\
+$BC$ & $101$ & $012$ & $220$ & $1$ \\
+$CA$ & $201$ & $112$ & $020$ & $2$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Take the middle row, with $BC$ acting. The three terms in that row
+evolve together, each with amplitude $q$. Reading down any column
+of the following diagram traces one basis term without measuring it.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={inner sep=2pt}, term/.style={font=\large}]
+\foreach \row/\a/\b/\c in {0/101/012/220,1/101/112/120,2/100/110/120,3/100/110/120}{
+ \foreach \col/\addr in {0/\a,1/\b,2/\c}{
+  \node[term] (s\row\col) at (2.7*\col,-1.15*\row) {$\ket{\addr}$};
+ }
+}
+\foreach \r/\next/\pairname/\act in {0/1/AB/{a\gets a+b},1/2/BC/{c\gets c-b-1},2/3/CA/{a\gets a-c}}{
+ \foreach \j in {0,1,2}{\draw[->,line width=.55pt] (s\r\j) -- (s\next\j);}
+ \node[anchor=east] at (-1.15,-1.15*\r-.575) {$\pairname$};
+ \node[anchor=west] at (6.6,-1.15*\r-.575) {$\act$};
+}
+\end{tikzpicture}\par
+\tagged{Calculated}\quad The last gate leaves these terms fixed because $c=0$.
+\end{center}
+
+Here the input occupies only one level. For a general input the
+last gate subtracts the recovered level from $A$ coherently,
+before $A$ is read. Its job is to leave the answer independent of
+the input occupying $C$.
+
+\subsection{The sense of knowing}
+The title concerns a specific physical ability. A permitted operation
+can make the identity of the pair available while preserving the state
+on which it acted. Without the reversal the final state contains no
+such distinction, even though the actual choice of pair was definite.
+The test identifies the pair without reconstructing the sequence
+of elementary gates used inside it.
+Reversing a \emph{known} transformation and inferring \emph{which}
+transformation occurred are different tasks.
+
+An account of an experience and the experience itself are also
+different. Nothing in these procedures decides whether any system
+has a first-person experience, whether several experiences belong
+to a single subject, or whether the whole has access to every event.
+
+\newpage
+\section{Relation to earlier results}
+Cleve, Gottesman and Lo \cite{cgl} give the encoding used here and a
+way for any two shares to recover the input. Almheiri, Dong and
+Harlow \cite[Sec.~3.1, eqs.~(3.3) and (3.7) to (3.10)]{adh} use this
+same code to represent a logical operator on any of the three pairs.
+Agreement on the code is already explicit there. Lemma~\ref{lem:forced}
+spells out why fixing the pair in this example also fixes the operator
+away from the code. Allowing the pair operation to depend on the
+spectator would remove the common nine-dimensional map in that proof.
+
+Knill and Laflamme \cite{kl} describe recovery in terms of a protected
+state and an error syndrome, a separate system that reports information
+about an interaction. Equation~\eqref{eq:both} has that structure.
+Here the candidate operations agree on the original code. The reversal
+changes their inputs so that the syndrome can distinguish the three
+operations. The choice of probe is central to unitary discrimination
+\cite{acin}. Our probe has to work for an entire unknown qutrit and
+the decoder has to return that qutrit.
+
+Different joint states with identical smaller marginals are familiar.
+For instance, the relative sign in a superposition of the all-zero and
+all-one qubit strings disappears from every proper marginal
+\cite{wl}. That qubit classification does not apply directly to
+three-level systems. Our proof matches spectator slices explicitly.
+Here the same finite construction connects that loss of information
+for a pair to exact discrimination and recovery across overlapping
+pairs. We assert no priority for the individual ingredients or
+minimality for the gate count.
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{.48em}
+\bibitem{cgl}
+R. Cleve, D. Gottesman and H.-K. Lo.
+How to Share a Quantum Secret.
+\emph{Physical Review Letters} \textbf{83}, 648 (1999).
+\doi{10.1103/PhysRevLett.83.648}. \arx{quant-ph/9901025}.
+\bibitem{adh}
+A. Almheiri, X. Dong and D. Harlow.
+Bulk Locality and Quantum Error Correction in AdS/CFT.
+\emph{Journal of High Energy Physics} \textbf{04}, 163 (2015).
+\doi{10.1007/JHEP04(2015)163}. \arx{1411.7041}.
+\bibitem{kl}
+E. Knill and R. Laflamme.
+Theory of quantum error-correcting codes.
+\emph{Physical Review A} \textbf{55}, 900 (1997).
+\doi{10.1103/PhysRevA.55.900}. \arx{quant-ph/9604034}.
+\bibitem{acin}
+A. Acín. Statistical Distinguishability between Unitary Operations.
+\emph{Physical Review Letters} \textbf{87}, 177901 (2001).
+\doi{10.1103/PhysRevLett.87.177901}. \arx{quant-ph/0102064}.
+\bibitem{wl}
+S. N. Walck and D. W. Lyons.
+Only $n$-Qubit Greenberger-Horne-Zeilinger States Are Undetermined by
+Their Reduced Density Matrices.
+\emph{Physical Review Letters} \textbf{100}, 050501 (2008).
+\doi{10.1103/PhysRevLett.100.050501}. \arx{0707.4428}.
+\end{thebibliography}
+\endgroup
+\end{document}
