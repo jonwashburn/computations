@@ -1,0 +1,583 @@
+% !TEX program = lualatex
+\documentclass[12pt]{article}
+\IfFileExists{recognitionphysics-paper.sty}{\usepackage{recognitionphysics-paper}}{%
+  \usepackage[a4paper,margin=26mm]{geometry}\usepackage{amsmath,amsthm,amssymb}
+  \usepackage{xcolor,tikz,graphicx,booktabs,enumitem,caption}\usepackage[colorlinks=true,allcolors=black]{hyperref}
+  \usetikzlibrary{arrows.meta,positioning,calc}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.55em}
+  \newcommand{\RecognitionRunningHeads}[2]{}
+  \newcommand{\RecognitionPaperTitle}[4]{\begin{center}{\LARGE\bfseries ##1\par}\medskip ##2\par ##3\par ##4\end{center}}}
+\hypersetup{pdftitle={Dynamical Curvature from Reversible Pair Exchanges},pdfauthor={Jonathan Washburn},pdfsubject={Gravitational waves, radiation cosmology and order of exchanges},pdfkeywords={Exchange Physics, reversible exchange, plane gravitational waves, radiation cosmology, null dust, causal order}}
+\RecognitionRunningHeads{Dynamical Curvature from Reversible Pair Exchanges}{Jonathan Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\inv}{^{-1}}
+\newcommand{\Calc}{\textnormal{[Calculated]}}
+\newcommand{\Assu}{\textnormal{[Assumed]}}
+\newcommand{\Bnd}{\textnormal{[Model input / derived bound]}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textnormal{doi}\,\nolinkurl{#1}}}
+\definecolor{deep}{HTML}{00647C}
+\definecolor{berry}{HTML}{94184D}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{Dynamical Curvature from\\Reversible Pair Exchanges}{Jonathan Washburn}{Recognition Physics Research Institute, Austin, Texas}{jon@recognitionphysics.org}
+\centerline{\small ORCID \href{https://orcid.org/0009-0001-8868-7497}{0009-0001-8868-7497}}
+\centerline{\small Preprint \quad 23 December 2026}
+\begin{abstract}
+Exchange Physics describes an elementary encounter as a reversible change of two complex entries, and a history as the order in which each participant met the others. The first gives a light cone and the second a causal order. We work out explicit cases in which order becomes curvature. Four encounters of equal price return two of three accounts exactly. The third changes by a negative, zero or positive multiple of the first in 4, 16 and 4 of the 24 possible orders. We read the outer accounts as the separation and slope of a light ray, with a clock fixed by free flight. The order then becomes the sign of a tide. One fixed order of encounters followed by a small turn, repeated in smaller and smaller steps, has rays that converge to those of a rotating gravitational wave in vacuum. In a second construction an occupied pair sets the unit of length and time, and three opposite pairs of light streams each carry its power. The expanding metric satisfies Einstein's equation with that source exactly when the first amplitude and its rate of change are aligned. They always are when the first account starts empty. A third construction lets two streams cross and leaves a tidal field in the empty region behind them. Each physical identification is listed as an assumption. The premises do not yet select which encounter comes next, and we do not derive the general field equations.
+\end{abstract}
+
+\section{Can the order of events bend light?}\label{sec:question}
+Two parallel rays of light travel side by side. One account holds their separation and another holds their slope. A third account meets each of them twice. Perform the four encounters in one order and the rays draw together. Perform the same four in another order and they spread. In most orders they stay parallel. The prices are the same every time, and the third account ends exactly where it began.
+
+This paper works out that example and follows it as far as we can prove. It continues \emph{Exchange Physics from Reversible Pairs to Causal Histories} \cite{pair}, which established two separate facts. A single reversible encounter carries the geometry of a light cone. A set of encounters carries a causal order, because each participant retains the order of its own. That paper ended with the need for a physical law relating the two across many encounters. Here we work out three settings in which the order or the state of encounters determines a curved metric, with every added assumption written down. We do not show that the order of a history is the causal order of the resulting spacetime.
+
+The settings are a plane gravitational wave, an expanding universe filled with radiation, and two crossing streams of light. All three metrics are known solutions of general relativity \cite{blau,tong,taub}. What we add is an account of each in reversible pair changes, together with the exact conditions under which it succeeds. The three accounts differ in kind. In the wave, each finite step exactly satisfies the null relation of the metric at its starting event, and the rays converge to the smooth ones as the step shrinks. In the expanding universe, the state of one pair gives the scale of a smooth metric at every label where its first account is occupied. For the crossing streams, a finite count converges to the area that enters the metric. In all three the curvature is that of the resulting metric, which is at least twice continuously differentiable. The failures matter as much as the successes. A pair with the wrong phase gives a perfectly regular space that violates Einstein's equation at every moment, and we compute by how much.
+
+\section{What is assumed}\label{sec:assume}
+We use the three premises of \cite{pair}. \textbf{P1.} An elementary encounter is an invertible complex linear change $v\mapsto Mv$ of the two entries of an ordered pair of accounts, and leaves all other accounts alone. \textbf{P2.} Its price is the mean squared gain less one, averaged uniformly over unit inputs. We admit the changes whose inverse has the same price. \textbf{P3.} Each participant retains the order of its own encounters. Exchanges on disjoint pairs have no direct order between them. The order of a history is the one these lists generate together, and the lists must be compatible, that is, free of cycles. The first two premises give
+\begin{equation}\label{eq:price}
+ \pr(M)=\tfrac12\tr(M\adj M)-1,\qquad |\det M|=1 .
+\end{equation}
+The basic encounter in this paper is the shear
+\begin{equation}\label{eq:shear}
+ U(z)=\begin{pmatrix}1&z\\0&1\end{pmatrix},\qquad \pr(U(z))=\tfrac12|z|^2,\qquad U(z)\inv=U(-z).
+\end{equation}
+One account adds a multiple of the other to its own entry. The second account is unchanged. Undoing the encounter costs the same.
+
+Table~\ref{tab:assume} lists what else we put in. The premises select none of it. Statements proved below hold under the listed hypotheses and are exact unless a bound is given.
+
+\begin{table}[!ht]
+\centering\small
+\caption{\Assu\ Choices and identifications used in addition to P1 to P3, and where they enter.}
+\label{tab:assume}
+\begin{tabular}{@{}llp{0.72\textwidth}@{}}
+\toprule
+& Used in & Assumption\\\midrule
+A1 & \S\ref{sec:order}--\ref{sec:area} & The sequence of encounters is chosen. The premises allow others. In \S\ref{sec:expand} it is a change with the properties stated in Theorem~\ref{thm:elapsed}. In \S\ref{sec:area} all pairs present are sheared at common ticks.\\
+A2 & \S\ref{sec:clock}, \ref{sec:wave} & For each transverse direction two real accounts hold the separation $q$ and the slope $p$ of a light ray. One cycle advances a null label $u$ by $h$, and $u$ is affine along every ray on which it advances.\\
+A3 & \S\ref{sec:clock}, \ref{sec:wave} & A second label $v$ is read from $q$ and $p$. For one direction the reading vanishes at zero separation and at zero slope, and free flight is null. The readings of two directions add. The same reading is used when encounters are present, and each ray may carry its own constant offset $v_0$.\\
+A4 & \S\ref{sec:expand} & The metric is the flat metric in labels $t,x,y,z$ times one factor. The factor is the intensity of the first account of a pair, so its square root is the local unit of length and of time.\\
+A5 & \S\ref{sec:expand} & Light runs in both directions along three perpendicular axes, in six equal streams. Each axis carries the power $E$ read from the pair. The stress of each stream is $\tfrac{E}{2m}\,k_\flat\otimes k_\flat$, with $k$ its affine tangent. This includes the normalization.\\
+A6 & \S\ref{sec:loops} & Each direction $X$ at a point is assigned the generator $W_X$ of \eqref{eq:generator}, which reversible changes represent to first order.\\
+A7 & \S\ref{sec:area} & The metric is $2L\,du\,dv-A\,(dx^2+dy^2)$ with $L$ and $A$ functions of $u$ and $v$. Two families of arriving pairs reduce the area $A$ additively, each by its latest half gain, from zero initial rates. Their powers $\varphi$ and $\psi$ are those of two light streams, with stress $\tfrac{\varphi}{A}\,du^2$ and $\tfrac{\psi}{A}\,dv^2$. The factor $L$ depends on $A$ alone. It is calibrated in a trial. Where nothing arrives and the area grows at a constant rate in one label, the radius $\sqrt A$ grows at a constant rate in the affine parameter of the rays. The same function is used at every positive area, also where light arrives.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A1 is a choice of history. A2, A4 and the area in A7 identify readings of accounts with separations, slopes, lengths and clocks, and the powers in A5 and A7 identify readings with light. The addition in A3, the single factor in A4, and the form of the metric, the trial and the use of its result everywhere in A7 are choices of geometric form. The stresses in A5 and A7 include a normalization. A test of any of them needs a length, a clock rate or a stress measured independently of the accounts. We report no such test.
+
+\textbf{Conventions.} The signature is $(+,-,-,-)$. We write $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ and $\Ric(Y,Z)=\tr\{X\mapsto R(X,Y)Z\}$, so that $\Ric(N,N)>0$ focuses light along a null direction $N$. Units are chosen so that Einstein's equation reads $G=T$. No value of Newton's constant is derived.
+
+\section{Four encounters in every order}\label{sec:order}
+Take three accounts with complex values $q$, $p$ and $r$. Fix a complex number $z$ and two encounters with their inverses,
+\begin{equation}\label{eq:moves}
+\begin{aligned}
+ a:&\quad p\mapsto p+z\,r, &\qquad a\inv:&\quad p\mapsto p-z\,r,\\
+ b:&\quad r\mapsto r+\bar z\,q, &\qquad b\inv:&\quad r\mapsto r-\bar z\,q .
+\end{aligned}
+\end{equation}
+In these four encounters $q$ and $p$ do not meet. Both meet $r$. Each of the four encounters is a shear of price $|z|^2/2$, so the four prices add to $2|z|^2$ in any order.
+
+\begin{theorem}[Order]\label{thm:order}
+Perform $a$, $a\inv$, $b$, $b\inv$ once each in any of the $24$ orders. Then $q$ and $r$ return to their initial values and
+\begin{equation}\label{eq:order}
+ p\mapsto p+\sigma\,|z|^2\,q,\qquad \sigma\in\{-1,0,1\}.
+\end{equation}
+Reading from left to right in time, $\sigma=-1$ for the four cyclic rotations of $a\,b\,a\inv b\inv$, $\sigma=+1$ for the four cyclic rotations of $b\,a\,b\inv a\inv$, and $\sigma=0$ for the other sixteen orders.
+\end{theorem}
+\begin{proof}
+No encounter changes $q$. The two changes of $r$ are $\pm\bar zq$, so $r$ returns. At any moment let $\beta\in\{-1,0,1\}$ be the number of $b$'s performed so far minus the number of $b\inv$'s. Then $r=r_0+\beta\bar z q$. If $\beta_a$ and $\beta_{a\inv}$ are the values of $\beta$ when $a$ and $a\inv$ occur, the total change of $p$ is
+\[
+ z(r_0+\beta_a\bar zq)-z(r_0+\beta_{a\inv}\bar zq)=(\beta_a-\beta_{a\inv})\,|z|^2q .
+\]
+Moving the first encounter to the end shifts $\beta$ by the same constant at all the others and, because the full count is zero, leaves $\beta_a-\beta_{a\inv}$ unchanged. We may therefore place $a$ first, where $\beta_a=0$. If $a\inv$ is second or last, $\beta_{a\inv}=0$ and $\sigma=0$. This covers four orders. If $a\inv$ is third, either $b$ precedes it and $\sigma=-1$, or $b\inv$ precedes it and $\sigma=+1$. The order $a\,b\inv a\inv b$ is a cyclic rotation of $b\,a\,b\inv a\inv$. Each of the six orders with $a$ first has four distinct rotations, which gives the counts.
+\end{proof}
+
+For $z\ne0$ and $q\ne0$ the three classes give three different slopes. The algebra is the classical commutator of elementary matrices \cite[ch.~III]{kbook}. The physical content lies in who can tell the orders apart. Compare the three sequences in Figure~\ref{fig:orders}. In each of them $q$ meets $r$ twice, in the order $b$, $b\inv$. In each of them $p$ meets $r$ twice, in the order $a$, $a\inv$. Neither can distinguish the three histories from its own list. Only $r$, whose value ends where it began, retains a different list each time.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \dx/\title in {0/{$a\,b\,a\inv b\inv$},5/{$a\,a\inv b\,b\inv$},10/{$b\,a\,b\inv a\inv$}}{
+\begin{scope}[xshift=\dx cm]
+\foreach \name/\h in {q/1.6,r/.8,p/0}{\node[anchor=east] at (-.05,\h) {$\name$};\draw[black!45] (0,\h)--(3.9,\h);}
+\node at (1.95,2.15) {\title};
+\end{scope}}
+\foreach \xx/\yy/\lab/\tone in {.5/0/a/deep,1.4/.8/b/berry,2.3/0/{a\inv}/deep,3.2/.8/{b\inv}/berry,5.5/0/a/deep,6.4/0/{a\inv}/deep,7.3/.8/b/berry,8.2/.8/{b\inv}/berry,10.5/.8/b/berry,11.4/0/a/deep,12.3/.8/{b\inv}/berry,13.2/0/{a\inv}/deep}{
+\draw[line width=1.1pt,\tone] (\xx,\yy)--++(0,.8);
+\foreach \hh in {0,.8}{\fill[\tone] (\xx,\yy+\hh) circle (2.1pt);}
+\node[right,text=\tone] at (\xx,\yy+.4) {$\lab$};}
+\foreach \dx/\ea/\eb/\txt in {0/-1.95/-2.25/{$-\tfrac14$},5/-1.6/-2.6/{$0$},10/-1.25/-2.95/{$+\tfrac14$}}{
+\begin{scope}[xshift=\dx cm]
+\draw[line width=.9pt] (0,-1.6)--(1.2,-1.6);\draw[line width=.9pt] (0,-2.6)--(1.2,-2.6);
+\draw[line width=.9pt,-{Stealth[length=5pt]}] (1.2,-1.6)--(3.3,\ea);
+\draw[line width=.9pt,-{Stealth[length=5pt]}] (1.2,-2.6)--(3.3,\eb);
+\draw[black!45,densely dotted] (1.2,-1.35)--(1.2,-2.85);
+\node[anchor=west] at (3.35,-2.1) {\txt};
+\end{scope}}
+\end{tikzpicture}
+\caption{\Calc\ Four encounters in three orders, with time running to the right. Below each, two parallel rays before and after. The number is the change of slope per unit separation for $z=1/2$. Each encounter has price $1/8$ and each sequence has total price $1/2$. Angles are drawn to indicate sign only.}
+\label{fig:orders}
+\end{figure}
+
+The composite change of the pair $(p,q)$ is itself a shear, $U(\sigma|z|^2)$, with price $|z|^4/2$ or zero. The price of a composite is thus in general different from the sum of the prices of its parts, which is $2|z|^2$. For $z\ne0$ the two agree only when $|z|=2$ and $\sigma\ne0$. The price of the composite is also the same for $\sigma=1$ and $\sigma=-1$. Price records the size of the effect and says nothing about its sign.
+
+The choice of $\bar z$ in $b$ makes the coefficient in \eqref{eq:order} real for every phase of $z$. With independent amplitudes $z$ and $w$ in $a$ and $b$ the coefficient would be $\sigma zw$. Requiring equal prices and a real positive product returns $w=\bar z$.
+
+\section{A clock from free flight}\label{sec:clock}
+Now let the accounts $q$ and $p$ be real and read them as the separation of a light ray from a reference ray and its slope. One cycle consists of the four encounters followed by a free interval of length $h>0$, in which $q$ and $p$ meet through $U(h)$. Write $\kappa=-\sigma|z|^2/h$. The cycle is
+\begin{equation}\label{eq:cycle1}
+ p_+=p-h\kappa q,\qquad q_+=q+hp_+ .
+\end{equation}
+The forward order turns rays toward the reference, the backward order turns them away, and any real strength $\kappa$ can be reached. The update is the semi-implicit Euler step familiar from numerical mechanics \cite{hairer}. What is new here is where the sign of $\kappa$ comes from.
+
+A light cone needs a second label. It should be read from the same two accounts. By A3 a reading $V(q,p)$ vanishes when $q=0$ and when $p=0$, and free flight is null in the sense that $2h\,\Delta V=(\Delta q)^2$.
+
+\begin{proposition}[The clock]\label{prop:clock}
+The only function $V:\R^2\to\R$ with $V(0,p)=V(q,0)=0$ and
+$2h\,[V(q+hp,p)-V(q,p)]=h^2p^2$ for all $q,p$ and all $h>0$ is $V(q,p)=qp/2$.
+\end{proposition}
+\begin{proof}
+Let $p\ne0$. If $q/p>0$, start free flight at $(0,p)$ and take $h=q/p$. Then $V(q,p)=hp^2/2=qp/2$. If $q/p<0$, start at $(q,p)$ and take $h=-q/p$, which ends at $(0,p)$. Then $-V(q,p)=hp^2/2=-qp/2$. The remaining cases are zero by hypothesis. Conversely $qp/2$ has the three stated properties.
+\end{proof}
+
+This reading needs no new apparatus. Mix the two accounts by the change $w_1=(q+p)/\sqrt2$, $w_2=(q-p)/\sqrt2$, which is unitary and has price zero. Then $V=(w_1^2-w_2^2)/4$ is a difference of two intensities.
+
+For a ray with two transverse directions we use one set of accounts for each and, by A3, add the readings. The addition is a choice. A multiple of $(q_1p_2-q_2p_1)^2$ also vanishes at $q=0$ and at $p=0$ and is unchanged in free flight, so the conditions on one axis do not exclude it. Let $q,p\in\R^2$, let $K$ be a real symmetric $2\times2$ matrix, and let
+\begin{equation}\label{eq:cycle2}
+ p_+=p-hKq,\qquad q_+=q+hp_+,\qquad V=\tfrac12\,q\cdot p .
+\end{equation}
+Any such $K$ can be realized. Rotate the two axes to those of $K$, which is a change of price zero, apply \eqref{eq:cycle1} on each, and rotate back.
+
+\begin{theorem}[Exact null steps]\label{thm:link}
+For every $h>0$ and every initial $q,p$, the cycle \eqref{eq:cycle2} satisfies
+\begin{equation}\label{eq:link}
+ 2h\,\Delta V-|\Delta q|^2+h^2\,q\T Kq=0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\Delta q=hp_+$, we have $q_+\cdot p_+-q\cdot p=q\cdot(p_+-p)+h|p_+|^2=-h\,q\T Kq+h|p_+|^2$. Multiply by $h$ and use $h^2|p_+|^2=|\Delta q|^2$.
+\end{proof}
+
+With $\Delta u=h$, equation \eqref{eq:link} says that each finite step is null for the quadratic form
+\begin{equation}\label{eq:metric}
+ ds^2=2\,du\,dv+q\T K q\,du^2-|dq|^2 .
+\end{equation}
+This is the plane wave metric in the coordinates of Brinkmann \cite{brinkmann,roche}. No limit has been taken. The encounters entered only through the change of slope, and the same free-flight clock then produces the coefficient of $du^2$. The coefficient is evaluated at the event where the step begins. A finite step is therefore not in general the chord of a null geodesic of the smooth metric. For $K=\diag(1,-1)$, $h=1$ and a ray at rest at $q=(1,0)$, the cycle ends at $q_+=(0,0)$ with $\Delta V=0$, while the smooth null ray between the same transverse positions has $\Delta v=\tfrac12\cot1$. The two descriptions meet in the limit of small steps, which Theorem~\ref{thm:converge} controls.
+
+An offset $v=v_0+V$, constant along each ray, leaves \eqref{eq:link} unchanged and lets rays of every slope pass through one event.
+
+\begin{theorem}[Nine steps fix the metric]\label{thm:unique}
+Fix an event and let $\Delta u=1$. Suppose a quadratic form on $\R^4$ vanishes on the nine displacements
+\[
+ \bigl(1,\tfrac12(|w|^2-q\T Kq),w\bigr),\quad w\in\{(0,0),(\pm1,0),(\pm2,0),(0,\pm1),(0,2),(1,1)\}.
+\]
+Then it is a multiple of \eqref{eq:metric}. Let $K$ be constant or depend smoothly on $u$ alone. If a smooth metric has this property at every event of a connected region, and $u$ is an affine parameter of its null geodesics leaving each event with $w\in\{(0,0),(\pm1,0),(0,1)\}$, the multiple is constant.
+\end{theorem}
+\begin{proof}
+The four entries of a displacement are combinations of $1,w_1,w_2,|w|^2$. Their ten pairwise products span the nine functions $1,w_1,w_2,w_1^2,w_1w_2,w_2^2,w_1|w|^2,w_2|w|^2,|w|^4$, because $|w|^2=w_1^2+w_2^2$. A general form therefore gives a combination of these nine, and every combination occurs. On $w_2=0$ it is a quartic in $w_1$ with five zeros, so the coefficients of $1,w_1,w_1^2,w_1|w|^2,|w|^4$ vanish. On $w_1=0$ what remains is $w_2$ times a quadratic with zeros at $1,-1,2$, so the coefficients of $w_2,w_2^2,w_2|w|^2$ vanish. The point $(1,1)$ then removes $w_1w_2$. The nine conditions on ten coefficients are therefore independent and leave one dimension, which \eqref{eq:metric} spans.
+
+The multiple $\lambda$ is smooth and nowhere zero. The metrics $g$ and $\lambda g$ have the same null geodesics, and if $u$ is affine for $g$ along one of them then $\int\lambda\,du$ is affine for $\lambda g$. For \eqref{eq:metric} with such a $K$, $u$ is affine because $\Gamma^u_{\mu\nu}=0$. If it is affine for both, $\lambda$ is constant along that ray. The four stated rays have linearly independent tangents at every event, so $d\lambda=0$.
+\end{proof}
+
+\section{A gravitational wave from one repeated sequence}\label{sec:wave}
+Let $K$ be a twice continuously differentiable function of $u$. The nonzero connection coefficients of \eqref{eq:metric} are $\Gamma^i_{uu}=\Gamma^v_{ui}=(Kq)_i$ and $\Gamma^v_{uu}=\tfrac12q\T K'q$. They give
+\begin{equation}\label{eq:planecurv}
+ R(\partial_i,\partial_u)\partial_u=\sum_jK_{ij}\partial_j,\qquad \Ric=(\tr K)\,du^2 .
+\end{equation}
+The space is flat exactly when $K=0$, and empty exactly when $\tr K=0$. Rays obey $\ddot q=-Kq$, and along each of them $v=v_0+q\cdot p/2$ completes a null geodesic.
+
+Equation \eqref{eq:planecurv} gives the order of encounters a direct meaning. Use the forward order on both axes and $\tr K>0$, the focusing that a beam of light produces. Use the forward order on one axis and the backward order on the other, with equal prices. The trace cancels and curvature remains in empty space. That is a gravitational wave.
+
+\textbf{The device.} Fix $s>0$ and $\omega$. One step consists of four encounters in the forward order on the first axis and in the backward order on the second, each with $|z|^2=hs^2$, then a free interval $h$, then a rotation of both $q$ and $p$ by the angle $-\omega h$. The rotation has price zero. The same step is repeated without change. A smaller $h$ is a different device, with weaker encounters and a smaller turn in each step. Let $\mathcal R(\theta)$ be the rotation of the plane by $\theta$ and
+\begin{equation}\label{eq:K}
+ K(u)=s^2\begin{pmatrix}\cos2\omega u&\sin2\omega u\\ \sin2\omega u&-\cos2\omega u\end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[One sequence, a rotating wave]\label{thm:train}
+Let $(q_n,p_n)$ be the state after $n$ steps of the device. In the frame in which free rays are straight, the state $\mathcal R(n\omega h)(q_n,p_n)$ follows exactly the cycle \eqref{eq:cycle2} with $K=K(nh)$ at step $n$.
+\end{theorem}
+\begin{proof}
+Let $S_K$ denote \eqref{eq:cycle2} and $K_0=s^2\diag(1,-1)$. For any rotation, $\mathcal R S_K=S_{\mathcal RK\mathcal R\inv}\mathcal R$. If $x_n$ is the state of the device and $y_n=\mathcal R(n\omega h)x_n$, then
+\[
+ y_{n+1}=\mathcal R((n+1)\omega h)\,\mathcal R(-\omega h)\,S_{K_0}x_n=S_{K_n}y_n,\qquad K_n=\mathcal R(n\omega h)K_0\mathcal R(-n\omega h),
+\]
+and $K_n=K(nh)$ by the double angle formulas.
+\end{proof}
+
+\begin{theorem}[Uniform convergence]\label{thm:converge}
+Let $\dot q=p$, $\dot p=-Kq$ on $[0,T]$. Suppose every component of $p$ and of $\dot p$ has Lipschitz constant $\Lambda$ and every absolute row sum of $K$ is at most $B$. Start the cycle \eqref{eq:cycle2} from the same data. For $0<h\le1$ and $nh\le T$ every component of $q$ and $p$ differs from the solution at $nh$ by at most
+\begin{equation}\label{eq:bound}
+ \tfrac32\,\Lambda T\,e^{(1+B)T}\,h .
+\end{equation}
+If the solution has components at most $M$ in size and the error is at most $\rho$, the clock reading $V$ is in error by at most $\rho(2M+\rho)$.
+\end{theorem}
+\begin{proof}
+Start one step on the solution. The slope error is at most $\Lambda h^2/2$. The position error is at most $\Lambda h^2/2$ from holding $p$ fixed, plus $h^2$ times a component of $Kq=-\dot p$, at most $\Lambda h^2$, from using $p_+$ in place of $p$. If two states differ by at most $e$ in every component, one step leaves slopes differing by at most $(1+hB)e$ and positions by at most $e+h(1+hB)e\le(1+h(1+B))e$. Hence $e_{n+1}\le(1+h(1+B))e_n+\tfrac32\Lambda h^2$ with $e_0=0$, and summing gives \eqref{eq:bound}. The last statement follows from $|\hat q_i\hat p_i-q_ip_i|\le\rho(2M+\rho)$ on each of two axes.
+\end{proof}
+
+For \eqref{eq:K} one may take $B=\sqrt2\,s^2$. The limit is a rotating member of the homogeneous plane waves \cite[eq.~(1.4)]{blau}. It satisfies the vacuum Einstein equation exactly. Its tide in a fixed frame is
+\begin{equation}\label{eq:tide}
+ R(\partial_x,\partial_u)\partial_u=s^2(\cos2\omega u\;\partial_x+\sin2\omega u\;\partial_y),
+\end{equation}
+which has constant size and turns at the rate $2\omega$. A ring of initially parallel rays is squeezed along one axis and stretched along the other, and the axes rotate. Table~\ref{tab:converge} compares finite trains with the exact rays. There $\Lambda$ comes from the closed form of the rays. Let $\nu^2=\omega^2+s^2$ and $\beta^2=\omega^2-s^2>0$. In the turning frame the slope of the ray released from rest at $q=(1,1)$ is $(-\tfrac{s^2}\nu\sin\nu u,\tfrac{s^2}\beta\sin\beta u)$. Its components in the fixed frame are sums of sines and cosines of $(\nu\pm\omega)u$ and $(\beta\pm\omega)u$. Differentiating twice and adding the amplitudes gives, for every $u$,
+\begin{equation}\label{eq:lam}
+ |\ddot p_i|\le s^2\Bigl(\frac{\nu^2+\omega^2}\nu+\frac{\beta^2+\omega^2}\beta\Bigr)<5.42\qquad\text{for } s^2=1,\ \omega=\tfrac54,
+\end{equation}
+and $|\dot p_i|\le s^2|q|\le s^2(1+\omega/\beta)=\tfrac83$ is smaller.
+
+\begin{table}[!ht]
+\centering\small
+\caption{\Calc\ Largest error of any component over $0\le u\le1$ for $s^2=1$, $\omega=5/4$ and a ray starting at rest at $q=(1,1)$. The error is taken at the end of each step and approximately halves with the step. \Bnd\ The last column is \eqref{eq:bound}, rounded up, with $\Lambda=5.42$ from \eqref{eq:lam}.}
+\label{tab:converge}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Steps & $h$ & Largest error & Bound\\\midrule
+10 & 1/10 & 0.12314 & 9.091\\
+20 & 1/20 & 0.06120 & 4.546\\
+40 & 1/40 & 0.03051 & 2.273\\
+80 & 1/80 & 0.01523 & 1.137\\
+160 & 1/160 & 0.00761 & 0.569\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Turning can hold light]\label{prop:hold}
+For $s\ne0$ all rays of the wave \eqref{eq:K} stay bounded in $q$ and $p$ for all $u$ exactly when $s^2<\omega^2$. At $s^2=\omega^2$ some rays grow linearly. For $s^2>\omega^2$ some grow exponentially.
+\end{proposition}
+\begin{proof}
+Put $q=\mathcal R(\omega u)\xi$ and let $\mathcal J$ be the rotation by a right angle. Then $\ddot\xi+2\omega\mathcal J\dot\xi+(K_0-\omega^2)\xi=0$ has constant coefficients, and a solution proportional to $e^{\lambda u}$ requires
+\begin{equation}\label{eq:char}
+ (\lambda^2+\omega^2)^2=s^4,\qquad \lambda^2=-\omega^2\pm s^2 .
+\end{equation}
+If $0<s^2<\omega^2$ the four roots are distinct and imaginary. If $s^2=\omega^2$, zero is a double root and $K_0-\omega^2$ has a one dimensional kernel, so one solution grows linearly. If $s^2>\omega^2$ there is a real positive root.
+\end{proof}
+
+At $s^2=1$ and $\omega=5/4$ the two squared frequencies are $41/16$ and $9/16$. A ray released from rest at $q=(0,1)$ is $\xi=(\tfrac\omega\beta\sin\beta u,\cos\beta u)$ with $\beta^2=\omega^2-s^2$, so it never goes farther than $\omega/\beta=5/3$ from the axis. At $\omega=1/2$ one of the two squared frequencies is $-3/4$. The sine and cosine become hyperbolic, and the same ray is more than $100$ away by $u=6$. Escape depends on the start. A ray released from rest at $(1,0)$ lies in the bounded mode $\xi=(\cos\nu u,-\tfrac\omega\nu\sin\nu u)$, $\nu^2=\omega^2+s^2$, at every $\omega$. Trapping by rotating gravitational waves is known in a closely related setting \cite{bialynicki}. Here the condition compares the turn of the device with the strength of its encounters.
+
+\section{A universe that carries its own light}\label{sec:expand}
+In the wave the unit of length was fixed. We now let an occupied pair set it. Prepare a pair with entries $(a,b)$, $b\ne0$, and let it undergo a change $M(t)$ after elapsed label $t\ge0$.
+
+\begin{theorem}[Elapsed change]\label{thm:elapsed}
+Let $M(t)$, $t\ge0$, be continuous and price reversible with $M(0)=I$ and $M(t+t')=M(t)M(t')$. Suppose the state $(1,0)$, with an empty second account, never changes. Suppose also that doubling any elapsed label $t>0$ strictly raises the price. Then $M(t)=U(ct)$ for a constant $c\ne0$. Every such $U(ct)$ has these properties.
+\end{theorem}
+\begin{proof}
+The idle state gives $M(t)=\bigl(\begin{smallmatrix}1&z(t)\\0&w(t)\end{smallmatrix}\bigr)$ and price reversibility gives $|w|=1$. Composition gives $w(t+t')=w(t)w(t')$, so $w(t)=e^{i\theta t}$, and $z(2t)=z(t)(1+w(t))$. The price is $|z(t)|^2/2$. Its growth on doubling requires $z(t)\neq0$ and $|1+w(t)|>1$ for every $t>0$. If $\theta\ne0$ this fails at $t=\pi/|\theta|$, where $w=-1$. Hence $w=1$, $z$ is additive and continuous, and $z(t)=ct$. The converse is immediate.
+\end{proof}
+
+A reversible change can be undone, so $M(-t)=M(t)\inv=U(-ct)$ extends the change to negative labels. From here on $t$ is any real number, and $t=0$ is the label at which the pair is described by $(a,b)$.
+
+Set $d=cb$, the rate of change of the first account. The first account becomes $a+td$ and the second stays $b$. Define
+\begin{equation}\label{eq:scale}
+ m=|a+td|^2,\qquad E=|d|^2,\qquad \ell=\re\bigl[(\overline{a+td})\,d\bigr],\qquad J=\im(\bar a d).
+\end{equation}
+Then $\dot m=2\ell$, $\dot\ell=E$, and $J$ is constant. Since $|a+td|^2|d|^2=|(\overline{a+td})d|^2$,
+\begin{equation}\label{eq:area}
+ mE=\ell^2+J^2 .
+\end{equation}
+The number $J$ measures how far the two amplitudes $a$ and $d$ are out of phase. It is zero when $a$ is a real multiple of $d$, positive, negative or zero. We then call the pair aligned.
+
+The number $E$ can be measured on the pair alone. Apply $U(ch)$ and $U(-ch)$ to identical copies of the pair at any time. The mean of the two gains in total intensity is $h^2E$, for every $h$. No curvature enters that measurement.
+
+By A4 the metric is
+\begin{equation}\label{eq:expandmetric}
+ g=m(t)\,(dt^2-dx^2-dy^2-dz^2),\qquad m>0 .
+\end{equation}
+By A5 each of the three axes carries the power $E$, half in each direction $N=\partial_t\pm\partial_i$. The affine null tangent of a stream is $k=N/m$, whose one form is $k_\flat=dt\mp dx^i$, and the stress of the stream is $\tfrac{E}{2m}\,k_\flat\otimes k_\flat$. Each stream is separately conserved, because the volume factor is $m^2$ and the $t$ component of $m^2\cdot\tfrac{E}{2m}\,k$ is the constant $E/2$. Together they give
+\begin{equation}\label{eq:T}
+ T=\frac Em\,\diag(3,1,1,1).
+\end{equation}
+The normalization is part of A5. Conservation and equal sharing would also allow a constant factor $C$ in \eqref{eq:T}. Such a factor can be absorbed in the unit of mass, which we do not determine.
+
+\begin{theorem}[Alignment is Einstein's equation]\label{thm:align}
+On the set where $m>0$,
+\begin{equation}\label{eq:residual}
+ G-T=-\frac{3J^2}{m^2}\,\diag(1,1,1,1),\qquad R_{\mathrm{scalar}}=-\frac{6J^2}{m^3}.
+\end{equation}
+Hence $G=T$ if and only if $J=0$. If $J\ne0$ no function $\lambda(t)$ makes $G=\lambda T$, even at one time. A pair whose first account starts empty has $J=0$.
+\end{theorem}
+\begin{proof}
+Let $f=\ell/m$, the logarithmic derivative of $\sqrt m$. For \eqref{eq:expandmetric}, $G_{tt}=3f^2$, $G_{ii}=-(2\dot f+f^2)$, and all other components vanish. By \eqref{eq:area}, $\dot f=(mE-2\ell^2)/m^2=(J^2-\ell^2)/m^2$, so
+\[
+ G_{tt}=\frac{3\ell^2}{m^2}=\frac{3E}m-\frac{3J^2}{m^2},\qquad G_{ii}=\frac{\ell^2-2J^2}{m^2}=\frac Em-\frac{3J^2}{m^2}.
+\]
+This is the first formula. Its trace with $g\inv$ is $6J^2/m^3$. Since $T$ is traceless and the trace of $G$ is $-R_{\mathrm{scalar}}$, the second follows. If $G=\lambda T$ at one time, then $(1-\lambda)E/m$ equals both $J^2/m^2$ and $3J^2/m^2$, so $J=0$. If $a=0$ then $J=\im(\bar ad)=0$.
+\end{proof}
+
+The second statement does not depend on the normalization in A5. Whatever constant relates power to stress, the Einstein tensor is proportional to the stress of six equal streams only for an aligned pair.
+
+When $J=0$ the first account passes through zero at one value of $t$. Measure $t$ from there and take the expanding branch $t>0$. Then $m=Et^2$, the proper time is $\tau=\sqrt E\,t^2/2$, the unit of length grows as $\sqrt\tau$, and the energy density $3E/m^2$ becomes
+\begin{equation}\label{eq:rad}
+ \rho=\frac{3}{4\tau^2}.
+\end{equation}
+This is the flat universe filled with radiation \cite{tong}. The amplitude has dropped out. The zero of $m$ is its initial singularity.
+
+When $J\ne0$ the factor $m$ never vanishes. It has a smallest value $J^2/E$, and the metric is regular for all $t$. What goes wrong can be read from light. For $N=\partial_t+\hat n$ with any unit vector $\hat n$,
+\begin{equation}\label{eq:nullricci}
+ \Ric(N,N)=\frac{4\ell^2-2J^2}{m^2}.
+\end{equation}
+It is negative exactly while $2\ell^2<J^2$, a finite interval around the smallest $m$, and there it equals $-2E/m$ at the minimum. The streams in \eqref{eq:T} have $T(N,N)=4E/m>0$. There the curvature works to spread a beam, while the light that fills the space should work to focus it.
+
+Table~\ref{tab:expand} compares two pairs with equal starting intensity and equal power. Only the phase differs. The equation fails for the turned pair at every time. The null reading is negative only near the narrowest moment. At late times the residual falls as $t^{-4}$ and the two universes become hard to tell apart.
+
+\begin{table}[!ht]
+\centering\small
+\caption{\Calc\ Two pairs with $|a|=|d|=1$. The aligned pair has $a=d=1$ and $J=0$. The turned pair has $a=i$, $d=1$ and $J^2=1$. The residual is the common value of the diagonal entries of $G-T$.}
+\label{tab:expand}
+\begin{tabular}{@{}r@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Aligned} & \multicolumn{3}{c}{Turned}\\
+$t$ & $m$ & Residual & $\Ric(N,N)$ & $m$ & Residual & $\Ric(N,N)$\\\midrule
+$-1/2$ & 1/4 & 0 & 16 & 5/4 & $-48/25$ & $-16/25$\\
+0 & 1 & 0 & 4 & 1 & $-3$ & $-2$\\
+1/2 & 9/4 & 0 & 16/9 & 5/4 & $-48/25$ & $-16/25$\\
+1 & 4 & 0 & 1 & 2 & $-3/4$ & 1/2\\
+2 & 9 & 0 & 4/9 & 5 & $-3/25$ & 14/25\\
+3 & 16 & 0 & 1/4 & 10 & $-3/100$ & 17/50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.62cm,font=\small]
+\begin{scope}
+\draw[-{Stealth[length=5pt]},black!60] (-2.2,0)--(2.4,0) node[right] {$t$};
+\draw[-{Stealth[length=5pt]},black!60] (-2.2,0)--(-2.2,6.2) node[above] {$m$};
+\draw[line width=1pt,deep] plot[domain=-1:1.4,samples=60] (\x,{(1+\x)*(1+\x)});
+\draw[line width=1pt,berry,dashed] plot[domain=-2.1:2.1,samples=60] (\x,{1+\x*\x});
+\fill[deep] (-1,0) circle (2pt);
+\draw[black!40,densely dotted] (0,0)--(0,1);
+\node[anchor=north] at (0,0) {$0$};\node[anchor=north] at (-1,0) {$-1$};\node[anchor=north] at (1,0) {$1$};
+\node[deep,anchor=east] at (1.0,5.2) {aligned};
+\node[berry,anchor=west] at (1.62,3.0) {turned};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=2.6cm]
+\draw[-{Stealth[length=5pt]},black!60] (-2.2,0)--(2.4,0) node[right] {$t$};
+\draw[black!60] (-2.2,-3.4)--(-2.2,1.6);
+\foreach \yy in {1,-1,-2,-3}{\draw[black!60] (-2.26,\yy)--(-2.14,\yy) node[left=2pt] {$\yy$};}
+\draw[line width=1pt,deep] (-1,0)--(2.1,0);\draw[line width=.8pt,deep,fill=white] (-1,0) circle (2pt);
+\draw[line width=1pt,berry,dashed] plot[domain=-2.1:2.1,samples=80] (\x,{-3/((1+\x*\x)*(1+\x*\x))});
+\draw[line width=1pt,black,densely dotted] plot[domain=-2.1:2.1,samples=80] (\x,{(4*\x*\x-2)/((1+\x*\x)*(1+\x*\x))});
+\node[anchor=south] at (.75,.72) {$\Ric(N,N)$, turned};
+\node[berry,anchor=west] at (.62,-2.1) {residual, turned};
+\node[deep,anchor=north west,align=left] at (-2.1,-1.45) {residual,\\aligned};
+\draw[deep,black!50!deep,line width=.4pt] (-1.5,-1.5)--(-.72,-.08);
+\end{scope}
+\end{tikzpicture}
+\caption{\Calc\ Left, the squared scale for the two pairs of Table~\ref{tab:expand}. Right, the diagonal of $G-T$ and the null Ricci reading. The turned pair is regular at every time and satisfies Einstein's equation at none. The open circle marks the label at which the aligned metric degenerates.}
+\label{fig:expand}
+\end{figure}
+
+\section{One loop for every direction}\label{sec:loops}
+The wave and the expanding pair each used a special symmetry. We now ask whether a small loop of reversible changes can reproduce the form of the curvature produced by one light stream in every direction at a point. The Hermitian matrices used here are the standard two-by-two description of Lorentz transformations \cite[ch.~13]{wald}. Let $\ip\cdot\cdot$ be the Minkowski product, written in null coordinates as $\ip XX=2X^uX^v-(X^x)^2-(X^y)^2$, and assign to $X$ the Hermitian matrix
+\begin{equation}\label{eq:report}
+ H(X)=\begin{pmatrix}X^u&X^x-iX^y\\X^x+iX^y&2X^v\end{pmatrix},\qquad \det H(X)=\ip XX .
+\end{equation}
+Let $\sharp$ denote the adjugate. For a vector $P$ define the traceless matrix and the linear map
+\begin{equation}\label{eq:generator}
+ W_X=\tfrac14\bigl(H(P)H(X)^\sharp-H(X)H(P)^\sharp\bigr),\qquad \Omega_X(V)=\ip XV P-\ip PVX .
+\end{equation}
+
+\begin{theorem}[A loop with a source]\label{thm:loop}
+(i) $W_XH(V)+H(V)W_X\adj=H(\Omega_X(V))$ for all $V$. (ii) The map $\mathcal C(X,Y)=\Omega_X\Omega_Y-\Omega_Y\Omega_X$ has the contraction
+\begin{equation}\label{eq:loopricci}
+ \tr\{X\mapsto\mathcal C(X,Y)Z\}=2\bigl(\ip PY\ip PZ-\ip PP\ip YZ\bigr).
+\end{equation}
+(iii) For each $X$ and small real $t$ there is a product $F_X(t)$ of three price reversible changes with $F_X(t)=I+tW_X+O(t^2)$, and
+\begin{equation}\label{eq:loop}
+ F_X(t)F_Y(t)F_X(t)\inv F_Y(t)\inv=I+t^2(W_XW_Y-W_YW_X)+O(t^3).
+\end{equation}
+\end{theorem}
+\begin{proof}
+(i) For Hermitian $A,B$ of this size $AB^\sharp+BA^\sharp=2\ip AB I$, where the product is the one polarized from $\det$. Write $\mathsf P,\mathsf X,\mathsf V$ for the three matrices. Four times the left side is $\mathsf P\mathsf X^\sharp\mathsf V-\mathsf X\mathsf P^\sharp\mathsf V+\mathsf V\mathsf X^\sharp\mathsf P-\mathsf V\mathsf P^\sharp\mathsf X$. Replace $\mathsf X^\sharp\mathsf V$ by $2\ip XV-\mathsf V^\sharp\mathsf X$ and $\mathsf V\mathsf X^\sharp$ by $2\ip XV-\mathsf X\mathsf V^\sharp$, and treat the other two terms likewise. The products of three matrices cancel and $4\ip XV\mathsf P-4\ip PV\mathsf X$ remains.
+
+(ii) Expanding, $\mathcal C(X,Y)Z=\ip YZ(\ip XP P-\ip PP X)+\ip PZ\ip PY X-\ip XZ(\ip YP P-\ip PP Y)-\ip PZ\ip PX Y$. The trace over $X$ in four dimensions is $\ip YZ(1-4)\ip PP+4\ip PZ\ip PY-\ip PZ\ip YP+\ip PP\ip YZ-\ip PZ\ip PY$, which is \eqref{eq:loopricci}.
+
+(iii) A traceless matrix with rows $(\alpha,\beta)$ and $(\gamma,-\alpha)$ is the sum of the three matrices with rows $(\alpha,\alpha),(-\alpha,-\alpha)$, then $(0,\beta-\alpha),(0,0)$, then $(0,0),(\gamma+\alpha,0)$. Each has square zero. So $I+tN$ has determinant one for each of them, and their product is $F_X(t)$. Finally $F_XF_Y-F_YF_X=t^2(W_XW_Y-W_YW_X)+O(t^3)$. Multiply on the right by $F_X\inv F_Y\inv=I+O(t)$.
+\end{proof}
+
+When $P=k$ is null, \eqref{eq:loopricci} becomes $2\ip kY\ip kZ$. This is the Ricci tensor of one stream of light with tangent proportional to $k$, for every pair of directions at once. The square loop in \eqref{eq:loop} consists of twelve reversible steps.
+
+The statement is algebra at one point. The generator is chosen, and no connection between neighboring points has been derived. Joining such loops into a field is a further problem, and the simplest way of doing so fails.
+
+\begin{proposition}[Two opposed streams need more than one scale]\label{prop:conformal}
+Let $\Omega>0$ be three times differentiable on a connected open set of Minkowski space with $\eta=2\,du\,dv-dx^2-dy^2$, and suppose $\Omega^2\eta$ satisfies $G=\Phi\,du^2+\Psi\,dv^2$ for functions $\Phi$ and $\Psi$. Then $\Phi\Psi=0$ at every point.
+\end{proposition}
+\begin{proof}
+Put $\varpi=1/\Omega$. The right side is traceless, so the scalar curvature vanishes and $G=\Ric$. For $g=\varpi^{-2}\eta$ the standard conformal formulas \cite[app.~D]{wald} give $\Ric_{ab}=2\varpi\inv\partial_a\partial_b\varpi+S\eta_{ab}$ with a function $S$, and the scalar curvature $6\eta^{ab}(\varpi\,\partial_a\partial_b\varpi-2\,\partial_a\varpi\,\partial_b\varpi)$. Every second derivative of $\varpi$ therefore agrees with a multiple $\mu\,\eta_{ab}$ except for $\varpi_{uu}=\varpi\Phi/2$ and $\varpi_{vv}=\varpi\Psi/2$. In particular $\varpi_{uv}=\mu$, $\varpi_{xx}=\varpi_{yy}=-\mu$, and the other mixed derivatives vanish. Then $\mu_u=-\partial_u\varpi_{xx}=0$, $\mu_v=0$, $\mu_x=\partial_x\varpi_{uv}=0$ and $\mu_y=0$, so $\mu$ is constant. Vanishing scalar curvature now reads $2\mu\varpi=2\varpi_u\varpi_v-\varpi_x^2-\varpi_y^2$. Differentiate in $u$ to get $\varpi_{uu}\varpi_v=0$. If $\Phi\ne0$ at a point, $\varpi_v=0$ in a neighborhood, so $\varpi_{vv}=0$ and $\Psi=0$ there.
+\end{proof}
+
+The six streams of Section~\ref{sec:expand} avoid this obstruction because their total stress is isotropic. For two opposed streams of this form, one common factor on the flat metric is excluded. The next section gives the plane across the beams a scale of its own.
+
+\section{Two crossing streams and what they leave behind}\label{sec:area}
+Let light arrive in ticks of length $h$. At tick $i$ a fresh pair $(0,z_i)$ enters, and every pair already present undergoes the same shear $U(h)$. The power of the arriving pair is its own first gain divided by $h^2$, which is $E_i=|z_i|^2$. Let $D_n$ be half the sum, over the pairs present, of the gain in intensity during the latest tick. Let $V_n=h\sum_{i<n}E_i$.
+
+\begin{proposition}[Area with a memory]\label{prop:memory}
+With $D_0=V_0=0$,
+\begin{equation}\label{eq:memory}
+ V_{n+1}=V_n+hE_n,\qquad D_{n+1}=D_n+hV_n+\tfrac12h^2E_n .
+\end{equation}
+Let $E_i=\varphi(ih)$ with $\varphi\ge0$ of Lipschitz constant $\Lambda$, and set $I(t)=\int_0^t\varphi$ and $\mathcal D(t)=\int_0^tI$. For $nh\le T$,
+\begin{equation}\label{eq:areabound}
+ |V_n-I(nh)|\le\tfrac12\Lambda Th,\qquad |D_n-\mathcal D(nh)|\le\tfrac14\Lambda T^2h+\tfrac16\Lambda Th^2 .
+\end{equation}
+For constant $\varphi$ both agree exactly at every tick. The terms $\tfrac12\Lambda Th$ and $\tfrac14\Lambda T^2h$ are attained by $\varphi(t)=t$ at $nh=T$, the second up to a term of order $h^2$. If $\varphi$ is only continuous, both errors still tend to zero with $h$, uniformly for $nh\le T$.
+\end{proposition}
+\begin{proof}
+A pair that has undergone $k$ shears is $(khz_i,z_i)$. Its next half gain is $\tfrac12\bigl((k+1)^2-k^2\bigr)h^2E_i=(k+\tfrac12)h^2E_i$. Each older pair thus adds $h^2E_i$ more than at the previous tick, and the newest adds $\tfrac12h^2E_n$. This is \eqref{eq:memory}. The first bound is the error of a left Riemann sum. For the second, the exact increment is $\mathcal D((n+1)h)-\mathcal D(nh)=hI(nh)+\tfrac12h^2\varphi(nh)+\varepsilon$ with $|\varepsilon|\le\Lambda h^3/6$. Hence the error grows by at most $\tfrac12\Lambda h^2(kh)+\tfrac16\Lambda h^3$ at tick $k$, and summation gives \eqref{eq:areabound}. If $\varphi$ is constant, $\Lambda=0$. For $\varphi(t)=t$ and $nh=T$ the sums are $V_n=I(T)-\tfrac12Th$ and $D_n=\mathcal D(T)-\tfrac14T^2h+\tfrac1{12}Th^2$. Finally, $V_n$ and $D_n$ are the exact integrals for the step function with value $\varphi(ih)$ on the $i$th tick. If $\varphi$ changes by at most $\delta(h)$ within a tick, the errors are at most $T\delta(h)$ and $\tfrac12T^2\delta(h)$.
+\end{proof}
+
+By \eqref{eq:memory} the second difference $D_{n+1}-2D_n+D_{n-1}$ is $h^2$ times the mean of $E_n$ and $E_{n-1}$. In the limit the acceleration of $D$ is the arriving power. It comes from counting the latest gain of every pair present, and no separate differential equation is imposed on $D$.
+
+Now take two families of arrivals with continuous powers $\varphi(u)\ge0$ and $\psi(v)\ge0$, and by A7 let them reduce one transverse area,
+\begin{equation}\label{eq:A}
+ A(u,v)=A_0-\mathcal D_\varphi(u)-\mathcal D_\psi(v),\qquad A_{uu}=-\varphi,\quad A_{vv}=-\psi,\quad A_{uv}=0 .
+\end{equation}
+The factor $L$ comes from the trial in A7. Take a region in which nothing arrives and the area grows at a constant rate in one label through the value $A=1$. Such a region has to be prepared with that rate, because arrivals that start from zero do not produce it. Light spreads there freely, and its radius $\sqrt A$ grows uniformly in an affine parameter $\mathsf t$ of the rays. For a metric $2L\,du\,dv-A(dx^2+dy^2)$ this parameter advances by $L\,du$ along rays of constant $v$. In the unit of the label in which the area grows at rate one, $d\mathsf t=L(A)\,dA$, and we set $L(1)=1$. Differentiating $\sqrt A=\alpha+\beta\mathsf t$ gives $\tfrac12A^{-1/2}=\beta L(A)$, so $\beta=\tfrac12$ and $L=A^{-1/2}$. This trial fixes the function along one family of events. By A7 we use it at every $u$ and $v$, also where light arrives, which gives
+\begin{equation}\label{eq:cross}
+ ds^2=2A^{-1/2}\,du\,dv-A\,(dx^2+dy^2).
+\end{equation}
+The equal treatment of $x$ and $y$ is a further part of A7. Stretching them by $e^{F(u)}$ and $e^{-F(u)}$, with $F$ twice continuously differentiable, would leave $A$ and $L$ alone. It would change $\Ric_{uu}$ from $\varphi/A$ to $\varphi/A-2F'^2$ and add the opposite transverse terms $e^{2F}A_vF'/L$ to $\Ric_{xx}$ and $-e^{-2F}A_vF'/L$ to $\Ric_{yy}$. Wherever $F'\ne0$ the stretched metric fails Einstein's equation with the two streams of A7 as its source.
+
+\begin{theorem}[Two separately conserved streams]\label{thm:cross}
+Wherever $A>0$, the metric \eqref{eq:cross} with \eqref{eq:A} is twice continuously differentiable, has zero scalar curvature and satisfies
+\begin{equation}\label{eq:crossricci}
+ G=\Ric=\frac{\varphi(u)}{A}\,du^2+\frac{\psi(v)}{A}\,dv^2 .
+\end{equation}
+The two terms are the stresses assumed in A7 for streams along $\partial_v$ and $\partial_u$. Each is conserved by itself, in the sense that its flux into every coordinate cell equals its flux out. The spacetime sectional curvature of the transverse tangent plane is
+\begin{equation}\label{eq:screen}
+ \mathcal K=g(R(X,Y)Y,X)=-\frac{A_uA_v}{2A^{3/2}},\qquad X=A^{-1/2}\partial_x,\ Y=A^{-1/2}\partial_y .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $2L\,du\,dv-r^2(dx^2+dy^2)$ with $L$ and $r$ functions of $u$ and $v$, the nonzero connection coefficients are $\Gamma^u_{uu}=L_u/L$, $\Gamma^v_{vv}=L_v/L$, $\Gamma^i_{ui}=r_u/r$, $\Gamma^i_{vi}=r_v/r$, $\Gamma^u_{ii}=rr_v/L$ and $\Gamma^v_{ii}=rr_u/L$. They give
+\[
+ \Ric_{uu}=-\frac2r\Bigl(r_{uu}-\frac{L_u}Lr_u\Bigr),\quad
+ \Ric_{uv}=-(\ln L)_{uv}-\frac{2r_{uv}}r,\quad
+ \Ric_{ii}=\frac{(r^2)_{uv}}L,\quad
+ \mathcal K=-\frac{2r_ur_v}{Lr^2},
+\]
+the expression for $\Ric_{vv}$ obtained by exchanging $u$ and $v$, and zero otherwise. Put $r^2=A$ and $L=1/r$. Then $r_{uu}-(L_u/L)r_u=r_{uu}+r_u^2/r=A_{uu}/(2r)$, so $\Ric_{uu}=-A_{uu}/A=\varphi/A$. With $A_{uv}=0$ both terms of $\Ric_{uv}$ equal $A_uA_v/(2A^2)$ in size and have opposite signs, and $\Ric_{ii}=0$. The scalar curvature is $2\Ric_{uv}/L-2\Ric_{xx}/A=0$. Formula \eqref{eq:screen} follows from $r_ur_v=A_uA_v/(4A)$. For the first stream take the affine tangent $k=L\inv\partial_v$, whose one form is $du$. Its divergence condition is $\partial_v\bigl(LA\cdot\tfrac{\varphi}{A}\cdot L\inv\bigr)=\partial_v\varphi(u)=0$. The derivative is taken only along $v$, so no derivative of $\varphi$ is needed. Where $\varphi$ is differentiable this is the classical conservation of the stress. The other stream is the same.
+\end{proof}
+
+Two parts of A7 do work that a field equation would otherwise do. The areas add, so $A_{uv}=0$. The factor comes from the trial. For a general positive and twice continuously differentiable factor $L(A)$ the formulas of the proof give
+\[
+ \Ric_{uu}=\frac{\varphi}{A}+\Bigl(\frac{1}{2A^2}+\frac{L'(A)}{A\,L(A)}\Bigr)A_u^2 .
+\]
+The function found in the trial is, up to a constant, the one for which the bracket vanishes. The count supplies the first term. The cancellation of the second is assumed, at every positive area.
+
+Now let both arrivals stop, after delivering totals $\mathsf a=\int\varphi>0$ and $\mathsf b=\int\psi>0$. In the region after both, as far as $A>0$, one has $A_u=-\mathsf a$ and $A_v=-\mathsf b$. The Ricci tensor is zero and
+\begin{equation}\label{eq:left}
+ \mathcal K=-\frac{\mathsf a\mathsf b}{2A^{3/2}}\ne0 .
+\end{equation}
+Empty space is left curved. The effect is proportional to the product of the two totals, so either stream alone leaves nothing. For every observer whose unit velocity $\mathsf T$ lies in the plane of the two beams, the tidal map $R(\cdot\,,\mathsf T)\mathsf T$ has the values $-\tfrac12\mathcal K$, $-\tfrac12\mathcal K$ across the beams and $\mathcal K$ along them. Neighboring particles at relative rest begin to draw together across the beams and to separate along them.
+
+To see this, write $\mathsf T=\alpha\partial_u+\beta\partial_v$ with $2\alpha\beta A^{-1/2}=1$. By reflection and exchange of the two transverse directions, $R(X,\partial_u)\partial_u=\tfrac12\Ric_{uu}X=0$, and likewise for $\partial_v$. Only the mixed term is left. Its coefficient $\alpha\beta$ is the same for every such observer, so $R(X,\mathsf T)\mathsf T=\chi X$ with one number $\chi$. For a unit vector $\mathsf Z$ orthogonal to $\mathsf T$ in the same plane, the same argument gives $R(X,\mathsf Z)\mathsf Z=-\chi X$. The sum of the contributions of $Y$, $\mathsf T$ and $\mathsf Z$ to $\Ric(X,X)=0$ is then $-\mathcal K-2\chi$, so $\chi=-\tfrac12\mathcal K$. Since $\Ric(\mathsf T,\mathsf T)=0$, the three values add to zero, which fixes the last.
+
+This region is a known vacuum. With $\zeta=\mathsf a u-\mathsf b v$ up to constants and $\tau=4A^{3/4}/(3\sqrt{2\mathsf a\mathsf b})$,
+\begin{equation}\label{eq:kasner}
+ ds^2=d\tau^2-\frac{d\zeta^2}{2\mathsf a\mathsf bA^{1/2}}-A(dx^2+dy^2),\qquad \mathcal K=-\frac{4}{9\tau^2}.
+\end{equation}
+The three lengths vary as $\tau^{-1/3},\tau^{2/3},\tau^{2/3}$, the plane symmetric Kasner solution of Taub \cite[eq.~(2.4)]{bedran}. The three tidal values are $(2,2,-4)/(9\tau^2)$, and $\tau$ is the proper time that remains, for a particle at rest in $\zeta,x,y$, before the area reaches zero, where the chart ends. Crossing streams of light and their vacuum were studied in \cite{taub,chandra}. What we supply is the finite account from which the area is read.
+
+\textbf{A worked crossing.} Let both arrivals have power $\max(1-t,0)$ and let $A_0=8/3$. At $u=v=2$ both have passed, $\mathsf a=\mathsf b=1/2$ and $\mathcal D=5/6$ for each. The area is $1$, $\mathcal K=-1/8$, and the tidal values are $1/16$, $1/16$ and $-1/8$. The finite account with step $h$ differs from area $1$ by at most $2h+\tfrac23h^2$. Table~\ref{tab:area} gives its values.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}[rotate=45]
+\fill[deep!16] (0,0) rectangle (1.25,3.75);
+\fill[berry!16] (0,0) rectangle (3.75,1.25);
+\fill[black!22] (0,0) rectangle (1.25,1.25);
+\draw[black!70] (0,0) rectangle (3.75,3.75);
+\draw[black!40] (1.25,0)--(1.25,3.75);\draw[black!40] (0,1.25)--(3.75,1.25);
+\fill (2.5,2.5) circle (2pt);
+\end{scope}
+\draw[-{Stealth[length=5pt]}] (.35,-.05)--(1.1,.7) node[midway,below right] {$u$};
+\draw[-{Stealth[length=5pt]}] (-.35,-.05)--(-1.1,.7) node[midway,below left] {$v$};
+\node at (0,.88) {both};
+\node[anchor=west] at (3.0,2.65) {$u>1$};
+\node[anchor=east] at (-3.0,2.65) {$v>1$};
+\node[anchor=west] at (.1,3.54) {$A=1$};
+\node[font=\footnotesize] at (0,3.05) {empty, curved};
+\node[font=\footnotesize,rotate=-45] at (-1.33,2.21) {one stream};
+\node[font=\footnotesize,rotate=45] at (1.33,2.21) {one stream};
+\end{tikzpicture}
+\caption{\Calc\ The worked crossing in null coordinates, with time upward. One stream is present for $0\le u\le1$ and the other for $0\le v\le1$. Above both, the Ricci tensor vanishes and the tide \eqref{eq:left} remains. The dot is the event $(2,2)$.}
+\label{fig:cross}
+\end{figure}
+
+\begin{table}[!ht]
+\centering\small
+\caption{\Calc\ The finite account of the worked crossing at $u=v=2$. The limiting area is exactly $1$. \Bnd\ The last column is $2h+\tfrac23h^2$, rounded up.}
+\label{tab:area}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Ticks per stream & $h$ & Area & Error & Bound\\\midrule
+8 & 1/4 & 0.635417 & $-0.364583$ & 0.541667\\
+16 & 1/8 & 0.815104 & $-0.184896$ & 0.260417\\
+32 & 1/16 & 0.906901 & $-0.093099$ & 0.127605\\
+64 & 1/32 & 0.953288 & $-0.046712$ & 0.063152\\
+128 & 1/64 & 0.976603 & $-0.023397$ & 0.031413\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What remains open}\label{sec:open}
+The three constructions show that retained order and price reversible changes are enough to carry dynamical curvature once the assumptions in Table~\ref{tab:assume} are made. Several things are not shown.
+
+\textbf{Which encounter comes next.} With A2, A3 and the cycle of Section~\ref{sec:clock}, Theorem~\ref{thm:order} turns an order into a tide. Nothing in P1 to P3 prefers one order over another, and the price cannot, because it is equal for opposite signs. Using the backward order on both axes gives $\tr K<0$, light that defocuses in every direction. A physical law must exclude or explain it.
+
+\textbf{Causal order.} The participants of a history carry a causal order, and each metric above has its own. We have not matched the two.
+
+\textbf{How a source sets the strength.} In the wave the strength $|z|^2$ belongs to the sequence. One would like an unknown amplitude $s$, held in some account, to set it. No fixed sequence of the kind used here can do that.
+
+\begin{proposition}\label{prop:fixed}
+No fixed finite sequence of linear pair changes on accounts that include $q$, $p$ and $s$ takes $p$ to $p-|s|^2q$ for all $q$ and $s$.
+\end{proposition}
+\begin{proof}
+The final value of $p$ is a linear function of the initial values of all accounts. Set $p$ and every other account to zero. Doubling both $q$ and $s$ doubles the final $p$, while $|s|^2q$ is multiplied by eight.
+\end{proof}
+
+In Sections~\ref{sec:expand} and~\ref{sec:area} the power enters through a reading of intensity, which is quadratic, and through the rule that this reading sets a length. That is where a law of gravity in this language has to act. The rule was assumed.
+
+\textbf{Which geometries.} The first construction reaches plane waves whose profile is quadratic in $q$. The others have flat or homogeneous transverse space. We have no localized mass, no general solution and no derivation of the full nonlinear field equations. Theorem~\ref{thm:loop} concerns every direction but only one point, and Proposition~\ref{prop:conformal} shows that the obvious way of joining points fails for two opposed streams.
+
+\textbf{Scale and quantum theory.} The unit in which $G=T$ is a choice. We give no value of Newton's constant and no quantum dynamics, and we compare nothing with a measurement.
+
+A different route to the field equations begins with the thermodynamics of local horizons \cite{jacobson}. It obtains the general equation from an assumed relation between heat, entropy and area. Here area and focusing are computed from explicit histories, for special geometries. Whether one law of succession for encounters yields the general relation is the question we would put next.
+
+The results also suggest a sharp test for a proposed law that retains the assumptions of Table~\ref{tab:assume}. With the light of A5 as the source, it must give the aligned pair and exclude the turned one. In a wave that is empty at every step, with one sequence of Theorem~\ref{thm:order} on each axis and a nonzero tide, it must run the two axes in opposite orders at equal price. A wave that is empty only on average leaves more freedom. Steps with $K=\diag(3,1)$ and $K=\diag(-1,-3)$ in alternation have rays that converge to those of $K=\diag(1,-1)$, because each two steps differ from two steps with the mean matrix by order $h^2$. One step enlarges an error by at most a factor $1+Ch$, so over a fixed interval of $u$ the errors add up to order $h$. The law must also say why.
+
+\section{Reproducing the results}\label{sec:repro}
+A companion package in the Python standard library regenerates the numbers in Tables~\ref{tab:converge}, \ref{tab:expand} and~\ref{tab:area}, the order data of Figure~\ref{fig:orders}, the plotted expressions of Figure~\ref{fig:expand} and the event marked in Figure~\ref{fig:cross}. It runs all $24$ orders with exact rational arithmetic. It runs every encounter of the device of Theorem~\ref{thm:train} for twelve steps with a rational turn and compares the result exactly with the cycle \eqref{eq:cycle2} for the turning matrix \eqref{eq:K}. Both are discrete sequences. Table~\ref{tab:converge} is a separate run, compared with the smooth rays in floating point. It computes connection and curvature from the metric components alone, using exact second order expansions of rational metric data, and compares the outcome with \eqref{eq:planecurv}, \eqref{eq:tide}, \eqref{eq:residual}, \eqref{eq:nullricci}, \eqref{eq:crossricci} and \eqref{eq:screen} at selected events. The text of every numbered formula is compared with a reference copy, and each formula has its own evaluation on explicit data. These are finite checks on samples. The proofs are the ones given above. The package is available at \href{https://github.com/jonwashburn/computations/tree/2026-12-dynamical-curvature-from-pairs-v1.0/papers/2026-12-dynamical-curvature-from-pairs}{github.com/jonwashburn/computations}, release \nolinkurl{2026-12-dynamical-curvature-from-pairs-v1.0}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{pair} J. Washburn, \emph{Exchange Physics from Reversible Pairs to Causal Histories}, preprint, version 1.0 (23 December 2026). \doi{10.5281/zenodo.25574765}.
+\bibitem{blau} M. Blau and M. O'Loughlin, Homogeneous plane waves, \emph{Nuclear Physics B} \textbf{654}, 135--176 (2003). \doi{10.1016/S0550-3213(03)00055-5}.
+\bibitem{tong} D. Tong, \emph{Cosmology}, lecture notes, University of Cambridge (2019), chapter 1. \url{https://www.damtp.cam.ac.uk/user/tong/cosmo.html}.
+\bibitem{taub} A. H. Taub, On the collision of planar impulsive gravitational waves, \emph{Journal of Mathematical Physics} \textbf{29}, 690--695 (1988). \doi{10.1063/1.528008}.
+\bibitem{kbook} C. A. Weibel, \emph{The $K$-book: An Introduction to Algebraic $K$-theory}, Graduate Studies in Mathematics 145, American Mathematical Society (2013), chapter III, section 1.
+\bibitem{hairer} E. Hairer, C. Lubich and G. Wanner, \emph{Geometric Numerical Integration}, second edition, Springer (2006). \doi{10.1007/3-540-30666-8}.
+\bibitem{brinkmann} H. W. Brinkmann, Einstein spaces which are mapped conformally on each other, \emph{Mathematische Annalen} \textbf{94}, 119--145 (1925). \doi{10.1007/BF01208647}.
+\bibitem{roche} C. Roche, A. B. Aazami and C. Cederbaum, Exact parallel waves in general relativity, \emph{General Relativity and Gravitation} \textbf{55}, 40 (2023). \doi{10.1007/s10714-023-03083-x}.
+\bibitem{bialynicki} I. Bialynicki-Birula and S. Charzy\'nski, Trapping and guiding bodies by gravitational waves endowed with angular momentum, \emph{Physical Review Letters} \textbf{121}, 171101 (2018). \doi{10.1103/PhysRevLett.121.171101}.
+\bibitem{wald} R. M. Wald, \emph{General Relativity}, University of Chicago Press (1984). \doi{10.7208/chicago/9780226870373.001.0001}.
+\bibitem{bedran} M. L. Bedran, M. O. Calv\~ao, I. Dami\~ao Soares and F. M. Paiva, Taub's plane-symmetric vacuum spacetime revisited, \emph{Physical Review D} \textbf{55}, 3431--3439 (1997). \doi{10.1103/PhysRevD.55.3431}.
+\bibitem{chandra} S. Chandrasekhar and B. C. Xanthopoulos, On the collision of impulsive gravitational waves when coupled with null dust, \emph{Proceedings of the Royal Society of London A} \textbf{403}, 189--198 (1986). \doi{10.1098/rspa.1986.0008}.
+\bibitem{jacobson} T. Jacobson, Thermodynamics of spacetime: The Einstein equation of state, \emph{Physical Review Letters} \textbf{75}, 1260--1263 (1995). \doi{10.1103/PhysRevLett.75.1260}.
+\end{thebibliography}
+\end{document}

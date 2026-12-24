@@ -1,0 +1,39 @@
+Dynamical Curvature from Reversible Pair Exchanges: model checks
+
+[Calculated] PASS  24 orders enumerated; every order returns q and r exactly on complex inputs
+[Calculated] PASS  slope change -|z|^2 q in 4 orders, 0 in 16, +|z|^2 q in 4
+[Calculated] PASS  the nonzero classes are the cyclic rotations of abAB and of baBA
+[Calculated] PASS  forward, backward and adjacent orders give q one list and p one list; only the list at r differs
+[Calculated] PASS  at z = 1/2 each meeting has price 1/8 and each composite with a slope change has price 1/32
+[Calculated] PASS  one unchanging device sequence equals the turning tide for 12 exact steps, with turn cosine 4/5
+[Calculated] PASS  every encounter of the device run one by one for the same 12 steps: 96 meetings, 24 free flights, 12 turns
+[Calculated] PASS  ten sampled finite steps, five for each of two matrices: 2h dv - |dq|^2 + h^2 q.Kq = 0 exactly
+[Calculated] PASS  rotating wave: Ricci tensor zero and R(dx,du)du = s^2 (cos 2wu, sin 2wu), at u = 0 and at two other labels
+[Calculated] PASS  general profile: Ric = (trace K) du^2, here 7
+[Calculated] PASS  s^2 = 1, omega = 5/4: squared frequencies 41/16 and 9/16, both positive
+[Calculated] PASS  s^2 = 1, omega = 1/2: one squared frequency is -3/4, so some rays escape
+[Calculated] PASS  rational value of the analytic bound (13) on the rates of p and dp/du, for the ray of Table 2: below 5.42
+[Calculated] PASS  the integrated ray equation agrees with its closed form at both turning rates, at 24 sampled labels
+[Calculated] PASS  halving the step halves the largest ray error: 2.01, 2.01, 2.00, 2.00
+[Calculated] PASS  from rest at (0,1), at 241 sampled labels: distance at most 5/3 at omega = 5/4, above 100 by u = 6 at omega = 1/2
+[Calculated] PASS  from rest at (1,0), at 241 sampled labels, the same slow wave leaves the ray bounded: escape depends on the start
+[Calculated] PASS  expanding pair: G - T = -3 J^2/m^2 (1,1,1,1), Ric(N,N) and scalar agree with the metric at 12 states
+[Calculated] PASS  with the constant 3 in the stress, G is proportional to T for the pairs with J = 0 and for no other listed pair
+[Calculated] PASS  table of the two pairs taken from the metric: the aligned pair satisfies the equation at every listed time, the turned pair at none
+[Calculated] PASS  empty start: m = 2 tau and density = 3/(4 tau^2) for unit amplitude
+[Calculated] PASS  a turned idle entry lets the price fall on doubling (1/2 to 1/5); the free shear multiplies it by four
+[Calculated] PASS  loop Ricci = 2(<P,Y><P,Z> - <P,P><Y,Z>) on all 16 basis pairs
+[Calculated] PASS  the two-by-two generator acts on Hermitian matrices as the four-dimensional loop
+[Calculated] PASS  square loop as an exact polynomial in t: 1, then 0 t, then the commutator at t^2
+[Calculated] PASS  2<ray a, ray b> = |a0 b1 - a1 b0|^2
+[Calculated] PASS  null reading of the loop = 2<P,k>^2
+[Calculated] PASS  latest half gains of the arriving pairs obey the two-line recurrence exactly
+[Calculated] PASS  constant input is exact at every tick
+[Calculated] PASS  tapered inputs: finite area at (2,2) is 1 - 3h/2 + h^2/6, within 2(h + h^2/3) of 1, at five resolutions
+[Calculated] PASS  two crossing streams: Ric = G = (phi du^2 + psi dv^2)/A and scalar 0, from the metric alone
+[Calculated] PASS  after both streams: Ricci is zero and the screen value is -1/8
+[Calculated] PASS  tidal values 1/16, 1/16, -1/8 for three observers moving at different speeds along the beams
+[Calculated] PASS  they equal (2, 2, -4)/(9 tau^2) at tau^2 = 32/9
+[Calculated] PASS  the example ends at zero area at (3,3), where the chart stops
+
+35 checks passed. 0 failed.
