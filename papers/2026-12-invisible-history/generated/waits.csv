@@ -1,0 +1,5 @@
+status,misses_mod_4,B_initial,B_after_two,probability,units,B_units_initial,B_units_after_two
+[Calculated],0,1/2,1/2,27/40,54,27,27
+[Calculated],1,0,1,9/40,18,0,18
+[Calculated],2,1/2,1/2,3/40,6,3,3
+[Calculated],3,1,0,1/40,2,2,0

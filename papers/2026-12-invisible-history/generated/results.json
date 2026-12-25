@@ -1,0 +1,147 @@
+{
+  "[Assumed]": {
+    "law": "Determinant probabilities, equiprobable pair orientations and the same symmetric contact with phase +i for either orientation.",
+    "preparations": {
+      "both": "B=(1,0), C=(0,1)",
+      "equal": "A=(1,i)",
+      "unequal": "A=(1,1-2i)",
+      "unrestricted_cycle": "Use the unequal rates with v=c."
+    }
+  },
+  "[Calculated]": {
+    "at_maximum": {
+      "gap": "0.207106781187",
+      "gap_percentage_points": "20.71",
+      "lower_percent": "39.64",
+      "q": "0.414213562373",
+      "upper_percent": "60.36"
+    },
+    "snapshots": {
+      "equal": {
+        "F": "2/5",
+        "S": "1/3",
+        "a": "1/3",
+        "ab": "1/9",
+        "b": "1/3",
+        "compatible": true,
+        "q": "1/3",
+        "u": "0",
+        "v": "-1/3",
+        "v_squared": "1/9"
+      },
+      "equal_after_one": {
+        "F": "1/5",
+        "S": "1/9",
+        "a": "0",
+        "ab": "0",
+        "b": "2/3",
+        "compatible": true,
+        "q": "1/3",
+        "u": "-1/3",
+        "v": "0",
+        "v_squared": "0"
+      },
+      "equal_after_two": {
+        "F": "3/5",
+        "S": "5/9",
+        "a": "1/3",
+        "ab": "1/9",
+        "b": "1/3",
+        "compatible": true,
+        "q": "1/3",
+        "u": "0",
+        "v": "1/3",
+        "v_squared": "1/9"
+      },
+      "unequal": {
+        "F": "41/50",
+        "S": "40/49",
+        "a": "5/7",
+        "ab": "5/49",
+        "b": "1/7",
+        "compatible": true,
+        "q": "1/7",
+        "u": "2/7",
+        "v": "2/7",
+        "v_squared": "4/49"
+      },
+      "unequal_after_one": {
+        "F": "37/50",
+        "S": "36/49",
+        "a": "5/7",
+        "ab": "5/49",
+        "b": "1/7",
+        "compatible": true,
+        "q": "1/7",
+        "u": "2/7",
+        "v": "-2/7",
+        "v_squared": "4/49"
+      },
+      "unrestricted_cycle": {
+        "F": "21/25",
+        "S": "41/49",
+        "a": "5/7",
+        "ab": "5/49",
+        "b": "1/7",
+        "compatible": false,
+        "q": "1/7",
+        "u": "2/7",
+        "v": "3/7",
+        "v_squared": "9/49"
+      }
+    },
+    "values": {
+      "B_given_N_eq_2": "1/2",
+      "B_totals": [
+        "32",
+        "48"
+      ],
+      "B_units": [
+        [
+          "27",
+          "0",
+          "3",
+          "2"
+        ],
+        [
+          "27",
+          "18",
+          "3",
+          "0"
+        ]
+      ],
+      "D": 3,
+      "E": 7,
+      "N_eq_2": "2/27",
+      "N_ge_2": "1/9",
+      "S_half_width_squared": "5/2401",
+      "S_limits_rounded": {
+        "excess": "0.015590449439",
+        "maximum": "0.821144244439",
+        "minimum": "0.729876163724"
+      },
+      "S_midpoint": "38/49",
+      "alternative_minus_midpoint": "3/49",
+      "denominator": 80,
+      "joint": "1/4",
+      "one_orientation": "1/36",
+      "partner": "1/5",
+      "radius": "1/10",
+      "ratio": "9",
+      "residue_masses": [
+        "27/40",
+        "9/40",
+        "3/40",
+        "1/40"
+      ],
+      "tail_B": "1/15",
+      "units": [
+        "54",
+        "18",
+        "6",
+        "2"
+      ],
+      "v_squared_excess": "4/49"
+    }
+  }
+}

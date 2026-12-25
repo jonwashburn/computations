@@ -1,0 +1,2 @@
+# No third-party packages. Tested with CPython 3.10.12.
+# The standard library supplies fractions, integer arithmetic, parsing and tests.

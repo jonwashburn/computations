@@ -1,0 +1,5 @@
+status,misses_mod_4,first,second,same_rates
+[Calculated],0,u,v,always
+[Calculated],1,v,-u,u=v
+[Calculated],2,-u,-v,u=0
+[Calculated],3,-v,u,u=-v

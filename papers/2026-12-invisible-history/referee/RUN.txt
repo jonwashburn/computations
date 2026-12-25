@@ -1,0 +1,35 @@
+Python 3.10.12
+LICENSE: OK
+README.md: OK
+check_paper.py: OK
+encounters.py: OK
+generated/bound.csv: OK
+generated/orbit.csv: OK
+generated/results.json: OK
+generated/snapshots.csv: OK
+generated/waits.csv: OK
+main.tex: OK
+recognitionphysics-paper.sty: OK
+referee/verify_scope.py: OK
+reproduce.py: OK
+requirements.txt: OK
+tables.py: OK
+tests/test_paper.py: OK
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.587s
+
+OK
+All eight altered statements were rejected.
+With only q matched the example gives a gap of 3/5, exceeding 1/5.
+[Calculated] All CSV rows, including 602 curve entries, and JSON values agree.
+[Assumed] Determinant probabilities, equiprobable pair orientations and the same symmetric contact with phase +i for either orientation.
+[Calculated] All source comparisons passed.
+[Calculated] First B probability 2/5 initially, 3/5 after two misses.
+[Calculated] Largest shift 20.71 percentage points, rounded.
+[Calculated] Fresh calculations and manuscript comparisons passed in [output directory]
+Identical generated/bound.csv
+Identical generated/orbit.csv
+Identical generated/snapshots.csv
+Identical generated/waits.csv
+Identical generated/results.json

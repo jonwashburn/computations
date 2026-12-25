@@ -1,0 +1,309 @@
+\documentclass[12pt]{article}
+\usepackage{recognitionphysics-paper}
+\hypersetup{pdftitle={The Invisible History},pdfauthor={Jonathan Washburn},
+ pdfsubject={The first partner in a three-participant law of Exchange Physics},
+ pdfkeywords={first passage, exchange physics, conditional probability, complex amplitudes}}
+\RecognitionRunningHeads{The Invisible History}{Washburn}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\Repart}{\operatorname{Re}}
+\newcommand{\calc}{\textsf{\footnotesize [Calculated]}}
+\newcommand{\assumed}{\textsf{\footnotesize [Assumed]}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\sourcelink}{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-invisible-history}
+\captionsetup{hypcap=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\begin{document}
+\RecognitionPaperTitle{The Invisible History}{Jonathan Washburn}{Recognition Science Institute}{jon@recognitionphysics.org}
+\begin{abstract}
+Three participants meet in pairs. In our example two consecutive BC meetings restore every immediate pair probability. A's state is unchanged. So is the distribution of the number of further meetings A will miss. Yet the chance that A next meets B rises from 40\% to 60\%. Under the specified law of Exchange Physics, this change is the largest possible at equal probabilities. We find the full range at any fixed rates and determine when BC meetings alone can restore the rates while changing the forecast. A classical four-state cycle reproduces every such waiting and partner law. When BC is possible and AB and AC have different probabilities, some classical cycles violate a two-contact bound imposed by the exchange law.
+\end{abstract}
+
+\section{Whom will A meet?}
+Suppose the next pair is equally likely to be AB, AC or BC. If A takes part immediately, B and C have equal chances of being A's partner. But B and C can meet first. They can meet again. In our example, each such meeting changes the chances that apply when A finally joins.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Event & Initially & After two BC contacts\\
+\midrule
+The next pair is AB & $1/3$ & $1/3$\\
+The next pair is AC & $1/3$ & $1/3$\\
+The next pair is BC & $1/3$ & $1/3$\\
+\midrule
+A's first partner is B & $40\%$ & $60\%$\\
+A's first partner is C & $60\%$ & $40\%$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\calc\ The left column of probabilities uses all runs. The right column uses just the runs that begin with two BC contacts. The last two rows look ahead until A takes part.}
+\label{tab:start}
+\end{center}
+
+What can survive those two contacts while disappearing from the immediate probabilities? The answer is a relative phase. For any specified odd number of further misses, the two snapshots give opposite, certain answers. We can calculate the whole effect by following two real numbers.
+
+\newpage
+\section{The exchange law}
+\subsection*{What specifies a preparation}
+\assumed\ Each participant has a row of two complex amplitudes. Write the three rows as a matrix $H$, and let $T=H^\dagger H$, where the dagger means conjugate transpose. We require $D=\det T>0$. For distinct participants $i,j$ set
+\begin{equation}\label{eq:rates}
+ d_{ij}=\frac{\det(H_i,H_j)}{\sqrt D},\qquad p_{ij}=|d_{ij}|^2.
+\end{equation}
+Here the determinant uses the two indicated rows, in that order. The pair $ij$ is unordered for the purpose of meeting. It occurs with probability $p_{ij}$. By the two-column Cauchy--Binet identity, the squared moduli of the three determinants sum to $D$, so the probabilities sum to one.
+
+\assumed\ At every contact replace just the two selected rows by
+\begin{equation}\label{eq:mix}
+ (H_i,H_j)\longmapsto
+ \frac{1}{\sqrt{2}}\bigl(H_i+\ii H_j,\ H_j+\ii H_i\bigr).
+\end{equation}
+The phase is $+\ii$ in both terms. If the order of the pair is distinguished, each orientation receives half the pair probability and both give the same update. This is the symmetric contact rule studied in \cite{third}. The two-row transformation is unitary with determinant one. Hence it preserves $T$ and the determinant of the selected pair.
+
+\subsection*{What changes while A waits}
+Write $x=d_{BA}$, $y=d_{CA}$ and $a=|x|^2$, $b=|y|^2$, $q=p_{BC}=1-a-b$. A \emph{miss} is a BC contact. Throughout a string of misses, A's row, $T$ and $q$ stay fixed. Write conj for complex conjugation and define
+\begin{equation}\label{eq:coordinates}
+ c=\frac{1-q}{2},\qquad u=\frac{a-b}{2},\qquad v=\Impart(x\operatorname{conj}(y)).
+\end{equation}
+We see $u$ immediately since $a=c+u$ and $b=c-u$. We see the effect of $v$ after a miss. Linearity in the first row of each determinant gives
+\[
+ x'=\frac{x+\ii y}{\sqrt 2},\qquad y'=\frac{y+\ii x}{\sqrt 2}.
+\]
+Thus $|x'|^2=c+v$, $|y'|^2=c-v$ and $x'\operatorname{conj}(y')=\Repart(x\operatorname{conj}(y))-\ii u$. Each miss makes a quarter turn in the plane of the two readings,
+\begin{equation}\label{eq:turn}
+ (u,v)\longmapsto(v,-u).
+\end{equation}
+After two misses both signs reverse. When $u=0$ the immediate probabilities return, even though the sign of $v$ can still matter.
+
+\newpage
+\section{The first encounter}
+Let $N$ count the consecutive misses before A first takes part, and let $J$ be A's partner at that contact. Take $0\le q<1$ from here on. When $q=1$, every subsequent pair is BC and A has no next partner.
+
+\begin{theorem}[The number of misses and the partner]\label{thm:law}
+Let $w_n$ repeat $u,v,-u,-v$, beginning with $w_0=u$. For every integer $n\ge 0$,
+\begin{equation}\label{eq:marked}
+ \Prob(N=n,J=B)=q^n(c+w_n),\qquad
+ \Prob(N=n,J=C)=q^n(c-w_n).
+\end{equation}
+A takes part with probability one. The chance that B is the first partner is
+\begin{equation}\label{eq:forecast}
+ F=\Prob(J=B)=\frac12+\frac{u+qv}{1+q^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At each successive miss the BC probability remains $q$. For $q=0$ only $n=0$ has positive mass. For the first $n$ contacts to omit A, the sum over both orientations at each contact therefore gives $q^n$. At that point \eqref{eq:turn} gives visible imbalance $w_n$. Multiplying by each exit probability gives \eqref{eq:marked}. Adding the two identities yields
+\[
+ \Prob(N=n)=q^n(1-q).
+\]
+These probabilities sum to one. The $c$ terms in the first identity sum to $1/2$. For the remaining terms, $w_{n+2}=-w_n$, so their sum is
+\[
+ (u+qv)\sum_{k=0}^{\infty}(-q^2)^k=\frac{u+qv}{1+q^2}.
+\]
+This proves \eqref{eq:forecast}.
+\end{proof}
+
+\subsection*{How far ahead must we look?}
+Let $S$ be the chance that A meets B first and does so within two global contacts. The disjoint possibilities are an immediate AB and a BC followed by AB. Consequently
+\begin{equation}\label{eq:two}
+ S=a+q(c+v),\qquad F=\frac{S+q^2}{1+q^2}.
+\end{equation}
+For the second equality, substitute $a=c+u$ and $c(1+q)=(1-q^2)/2$.
+
+At fixed immediate probabilities, knowing $S$ determines the entire joint law of $(N,J)$. For $q>0$ it gives $v$, and for $q=0$ A takes part immediately. Conversely the joint law gives $S$ by addition. Thus two-contact probabilities suffice for this stopped experiment. Table~\ref{tab:start} shows why one contact does not suffice in general.
+
+\newpage
+\section{Every compatible forecast}
+Knowing all three immediate probabilities fixes $c,u,q$. We can now ask exactly how much is still missing, even if we also know A's row and the total matrix $T$.
+
+\begin{theorem}[The full interval]\label{thm:interval}
+Take any preparation satisfying \eqref{eq:rates} with $q<1$. Among all preparations with the same $a,b,q$, the possible values of $F$ form the closed interval $[M-R,M+R]$, where
+\begin{equation}\label{eq:interval}
+ M=\frac12+\frac{u}{1+q^2},\qquad R=\frac{q\sqrt{ab}}{1+q^2}.
+\end{equation}
+Every point is still attainable when we also require A's row and $T$ to agree with the original preparation.
+\end{theorem}
+\begin{proof}
+Set $z=x\operatorname{conj}(y)$. Then
+\[
+ (\Repart z)^2+v^2=|z|^2=ab.
+\]
+It follows that $|v|\le\sqrt{ab}$. Substitution into \eqref{eq:forecast} bounds $F$ by the two endpoints.
+
+For the converse, multiply B's row by a complex scalar $\lambda$ of modulus one. This leaves B's contribution $H_B^\dagger H_B$ to $T$ unchanged. Every two-row determinant involving B picks up the same factor, so no immediate probability changes. A's row is untouched and $z$ becomes $\lambda z$.
+
+If $z\ne0$, choose any real $v'$ with $(v')^2\le ab$ and put
+\[
+ \lambda=\frac{\sqrt{ab-(v')^2}+\ii v'}{z}.
+\]
+The numerator has modulus $|z|$ and imaginary part $v'$. Thus all the required values occur. If $z=0$ or $q=0$ the interval is a single point, already realized.
+\end{proof}
+
+\subsection*{The cost of using only immediate probabilities}
+A forecast based only on the shared data has to give the same answer at both endpoints. For any such answer $f$,
+\[
+ 2R\le |f-(M-R)|+|f-(M+R)|.
+\]
+At least one error is at least $R$. Choosing $M$ attains this worst-case guarantee. At equal thirds $M=1/2$ and $R=1/10$. Even the best single answer can be off by ten percentage points.
+
+We varied a preparation freely in the proof. Actual missed encounters have much less freedom. They move around the four positions in \eqref{eq:turn}.
+\newpage
+\section{Which histories can go unseen?}
+\begin{theorem}[Return to the same probabilities]\label{thm:return}
+Starting from a specified $H$, a finite sequence of misses of positive probability restores all immediate pair probabilities and changes $F$ if and only if
+\begin{equation}\label{eq:reach}
+ q>0,\qquad v\ne0,\qquad u\in\{v,0,-v\}.
+\end{equation}
+In every such return the second coordinate becomes $-v$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Misses modulo four & New coordinates & Same probabilities require\\
+\midrule
+$0$ & $(u,v)$ & Always\\
+$1$ & $(v,-u)$ & $u=v$\\
+$2$ & $(-u,-v)$ & $u=0$\\
+$3$ & $(-v,u)$ & $u=-v$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\calc\ Iterating the turn. The first coordinate determines the current imbalance.}
+\end{center}
+\begin{proof}
+The rate $q$ is constant. To restore both other rates, the first coordinate must equal $u$. In the last three rows of the table this makes the second coordinate $-v$. The first row leaves the forecast unchanged. By \eqref{eq:forecast} a reversal changes it precisely when $qv\ne0$. Conversely, if \eqref{eq:reach} holds, the indicated one, two or three misses have positive probability and give the desired return.
+\end{proof}
+
+\subsection*{Two misses at equal probabilities}
+Take $H_A=(1,\ii)$, $H_B=(1,0)$, $H_C=(0,1)$. Then $D=3$ and
+\[
+ (q,u,v)=(1/3,0,-1/3).
+\]
+After one miss the AB and AC probabilities are $0$ and $2/3$. After two misses $H_B=(0,\ii)$ and $H_C=(\ii,0)$. All three probabilities are again $1/3$ and $v=1/3$. Formula \eqref{eq:two} gives $S=1/3$ initially and $S=5/9$ after two misses. The corresponding values of $F$ are $2/5$ and $3/5$.
+
+The probability of at least two initial misses is $1/9$, or $1/36$ for one specified pair of orientations. Across all runs, the chance of starting with two misses and eventually meeting B first is $2/5-1/3=1/15$. Dividing by $1/9$ recovers $3/5$ directly.
+
+\subsection*{One miss can suffice}
+Change only the starting row of A to $(1,1-2\ii)$. Now $D=7$, $q=1/7$ and $u=v=2/7$. One miss preserves all immediate probabilities and moves $F$ from $41/50$ to $37/50$.
+
+\newpage
+\section{The largest possible shift}
+\begin{theorem}[Sharp bound]\label{thm:bound}
+For two preparations with the same immediate probabilities and $0<q<1$, their first-partner forecasts satisfy
+\begin{equation}\label{eq:bound}
+ |F'-F|\le\frac{2q\sqrt{ab}}{1+q^2}\le L(q)=\frac{q(1-q)}{1+q^2}.
+\end{equation}
+For each such $q$, two misses can realize the bound $L(q)$. Its maximum is $(\sqrt 2-1)/2$, attained only at $q=\sqrt 2-1$.
+\end{theorem}
+\begin{proof}
+The first bound is the diameter in Theorem~\ref{thm:interval}. The second uses $2\sqrt{ab}\le a+b=1-q$. For an upward change, equality with $L(q)$ requires and suffices that $a=b$ and the second coordinate move from $-c$ to $c$.
+
+Set $H_B=(1,0)$, $H_C=(0,1)$ and $H_A=(t,\ii t)$, where
+\[
+ t=\sqrt{\frac{1-q}{2q}},\qquad D=1+2t^2=\frac{1}{q}.
+\]
+This gives the required miss probability, $u=0$ and $v=-c$. Two BC contacts, with probability $q^2$, give $v'=c$. Finally, put $r=\sqrt 2-1$. Since $r^2+2r=1$,
+\[
+ \frac r2-L(q)=\frac{(r+2)(q-r)^2}{2(1+q^2)}.
+\]
+The right side vanishes exactly at $q=r$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=12.3cm,y=15cm,font=\small]
+ \draw[->] (0,0) -- (1.045,0) node[right] {$q$};
+ \draw[->] (0,0) -- (0,.257) node[above] {$L(q)$};
+ \foreach \a/\b in {0/0,.333333/{$1/3$},1/1}
+    \draw (\a,0) -- ++(0,-.004) node[below] {\b};
+ \draw[dashed] (0,.2) node[left] {$1/5$} -- (.333333,.2) -- (.333333,0);
+ \draw[densely dotted] (.414214,.207107) -- (.414214,0) node[below] {$r$};
+ \draw[line width=1.05pt,domain=0:1,samples=161] plot (\x,{\x*(1-\x)/(1+\x*\x)});
+ \fill (.333333,.2) circle[radius=1.8pt];
+ \fill (.414214,.207107) circle[radius=1.8pt];
+ \draw (.414214,.207107) -- (.49,.24) node[right] {Maximum $r/2$};
+ \draw[fill=white] (1,0) circle[radius=1.6pt];
+\end{tikzpicture}
+\captionof{figure}{\calc\ The largest change at each miss probability. The dot at $q=1/3$ gives twenty percentage points. At $q=1$ there is no first encounter.}
+\end{center}
+
+The forecasts attaining the largest change at matching rates $(q=r)$ are $1/2-r/4$ and $1/2+r/4$, about $39.64\%$ and $60.36\%$. The difference is about $20.71$ percentage points.
+
+\newpage
+\section{What the number of misses reveals}
+The distribution of $N$ depends on $q$ alone. Nevertheless, learning $N$ together with $J$ can distinguish preparations better than learning $J$ alone.
+
+\begin{theorem}[With and without the count]\label{thm:timing}
+For two preparations with equal immediate probabilities, put $\Delta=|v'-v|$. Their total variation distances for the partner alone and for the pair $(N,J)$ are respectively
+\begin{equation}\label{eq:tv}
+ D_{\mathrm{partner}}=\frac{q\Delta}{1+q^2},\qquad
+ D_{\mathrm{joint}}=\frac{q\Delta}{1-q^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Total variation is half the sum of the absolute differences of corresponding probabilities. For the binary partner it is $|F'-F|$, giving the first expression. The preparations agree on $u$, so each even $n$ contributes zero to the joint distance. At $n=2k+1$, the two differences for B and C have opposite signs and magnitude $q^{2k+1}\Delta$. Summing this magnitude over $k\ge0$ gives the second expression.
+\end{proof}
+
+Since $\Delta\le 1-q$, the sharp joint bound is $q/(1+q)$. For $q>0$ the construction in Theorem~\ref{thm:bound} attains it. In Table~\ref{tab:start} the two distances are $1/5$ and $1/4$.
+
+\subsection*{Where the twenty points come from}
+For each snapshot count only the \emph{further} misses. At equal thirds, dividing \eqref{eq:marked} by $\Prob(N=n)$ gives the following conditional chances of B.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Misses modulo four & Initially & After two BC contacts\\
+\midrule
+$0$ & $1/2$ & $1/2$\\
+$1$ & $0$ & $1$\\
+$2$ & $1/2$ & $1/2$\\
+$3$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\calc\ Every odd count gives opposite answers at the two snapshots.}
+\end{center}
+Sum the geometric series for counts $j,j+4,j+8,\ldots$. For $j=0,1,2,3$ the four masses in order are
+\[
+ \Prob(N\equiv j\bmod 4)=\frac{(1-q)q^j}{1-q^4},\qquad
+ \frac{1}{80}(54,18,6,2)\quad\text{at }q=1/3.
+\]
+Of these 80 equal units of probability, B receives $27+0+3+2=32$ initially and $27+18+3+0=48$ after two misses. The even counts contribute equally. Among the odd counts, the more common class weighs nine times as much as the other. The effects do not cancel.
+
+\newpage
+\section{What two contacts can rule out}
+\subsection*{A classical comparison}
+A classical process can reproduce the entire stopped experiment. Cycle through four positions with imbalances $u,v,-u,-v$. At position $n$ exit to B with probability $c+w_n$, exit to C with probability $c-w_n$, or advance with probability $q$. These are the transitions of an absorbing chain \cite{gs}. Its two exit laws are exactly \eqref{eq:marked}.
+
+Even the global bound $L(q)$ follows from nonnegative exit probabilities, which require $|u|,|v|\le c$. At fixed $u,q$, two values of $v$ can differ by at most $2c$. The determinant law adds a stricter condition when $a\ne b$.
+
+\begin{corollary}[Two-contact test]\label{cor:test}
+Fix the immediate rates of any preparation with $q>0$. A proposed probability $S$ of meeting B first within two contacts is attainable under \eqref{eq:rates} and \eqref{eq:mix} exactly when
+\begin{equation}\label{eq:test}
+ (S-a-qc)^2\le q^2ab.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Equation \eqref{eq:two} gives $v=(S-a)/q-c$. The restriction is $v^2\le ab$, and the construction in Theorem~\ref{thm:interval} realizes each allowed value.
+\end{proof}
+In the one-miss example, $a=5/7$, $b=q=1/7$, $c=3/7$ and $S=40/49$. The classical cycle also permits $v=3/7$, giving $S=41/49$. The determinant law excludes this value because $9/49>5/49$. At $q=0$ the only value is $S=a$. Passing the test leaves the classical explanation available.
+
+\subsection*{Scope of the comparison}
+Prediction from a reduced state is a classical question \cite{ks}. Passage and exit laws also arise in open quantum walks \cite{bbp}. Here the exact interval depends on the specified determinant and contact rules. A partner can be identified without a clock if A can distinguish B from C. Sorting runs by missed contacts requires access to that history. Conditioning on a random sequence gives no way to impose it. A physical test needs reproducible preparations, a way to observe the pairs and an analysis of sampling error.
+
+\small
+\textbf{Calculations.} \href{\sourcelink}{Numerical tables, figure data and reproduction instructions.}
+\begingroup
+\renewcommand{\refname}{References}
+\setlength{\parskip}{0pt}
+\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{third} J. Washburn. \href{https://recognitionphysics.org/papers/the-third-contact/}{The Third Contact}. Recognition Science Institute, preprint (2026).
+\bibitem{gs} C. M. Grinstead and J. L. Snell. \href{https://www.stat.yale.edu/~jtc5/251/readings/ProbabilityBook_GrinsteadSnell.pdf\#page=428}{Introduction to Probability}, \S11.2, Absorbing Markov Chains.
+\bibitem{ks} J. G. Kemeny and J. L. Snell. \href{https://math.pku.edu.cn/teachers/yaoy/Fall2011/Kemeny-Snell1976.pdf\#page=137}{Finite Markov Chains}, \S6.3, Lumpability.
+\bibitem{bbp} I. Bardet, D. Bernard and Y. Pautrat. \href{https://arxiv.org/abs/1610.06772}{Passage times, exit times and Dirichlet problems for open quantum walks}. Journal of Statistical Physics \textbf{167}, 173--204 (2017).
+\end{thebibliography}
+\endgroup
+\end{document}
