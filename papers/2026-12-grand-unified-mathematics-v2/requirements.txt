@@ -1,0 +1,2 @@
+# CPython 3.10.12 reference runtime. Python 3.10+ with the standard library.
+# No third-party dependencies, optional packages, or downloads.
