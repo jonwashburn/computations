@@ -1,0 +1,1633 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage{needspace}
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\clubpenalty=9500
+\widowpenalty=9500
+\displaywidowpenalty=9500
+\setlength{\parindent}{1.35em}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cat}[1]{\mathcal{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\B}[1]{B_p(#1)}
+\DeclareMathOperator{\arsinh}{arsinh}
+\newcommand{\calc}{\textnormal{\footnotesize [Calculated]}}
+\newcommand{\boundinput}{\textnormal{\footnotesize [Model input / derived bound]}}
+\newcommand{\papertitle}{A Grand Unified Theory of Mathematics}
+\hypersetup{pdftitle={\papertitle},pdfsubject={Reconstruction from tests, sharp thresholds for joint observations, and arithmetic applications},
+ pdfauthor={Jonathan Washburn},pdfkeywords={reconstruction, density, Frobenius, finite G-sets, Burnside ring, fixed points, recognition}}
+\title{\LARGE \papertitle}
+\author{Jonathan Washburn\\[3pt]\small Recognition Physics Institute}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{abstract}
+Two rational algebras of dimension six have the same residue degrees at every prime greater than three. On each set of six geometric points, Frobenius fixes two at \(5\) and two at \(7\). In one algebra they are the same two. In the other the pairs are disjoint.
+
+We prove a sharp bound on when this loss of information first occurs. Among actions of finite \(p\)-groups, the smallest pair of nonisomorphic actions of the same group agreeing on common fixed-point counts for every labelled tuple of length at most \(k\) has \(p\prod_{i=1}^{k}(1+p^i)\) points on each side. We determine the restrictions at equality and transfer the bound to atoms of Boolean algebras with symmetry and to dimensions of finite \'etale algebras.
+
+We give a criterion for unifying two subjects by specified tests. The tests must recover maps within each subject, and the same tables of answers must occur on both sides. We characterize when common construction rules and partial evidence force this agreement.
+
+Two applications isolate what the answers leave open. In arithmetic tensor geometry, sharing a bit on a unit equilateral triangle costs two units in a single exact restriction and \(3/2\) per copy in the limit. In Langlands reciprocity, we give a direct proof of the classical identity that the coefficient at each prime \(p>3\) of the modular form \(\eta(6z)\eta(18z)\) equals the number of roots of \(X^3-2\) modulo \(p\), less one.
+\end{abstract}
+
+\section{Which two points?}\label{sec:opening}
+
+At the prime \(5\), two of six points stay fixed. At \(7\), two stay fixed again.
+\emph{Are they the same two?}
+
+Consider two rational algebras of dimension six,
+\[
+ \begin{aligned}
+ A&=\Q(\sqrt2,\sqrt3)\times\Q\times\Q,\\
+ B&=\Q(\sqrt2)\times\Q(\sqrt3)\times\Q(\sqrt6).
+ \end{aligned}
+\]
+By a \emph{point} of either algebra we mean a unital \(\Q\)-algebra map into \(L=\Q(\sqrt2,\sqrt3)\). The independent square classes of \(2\) and \(3\) give four elements of \(E=\Gal(L/\Q)\). Write a \(1\) for a sign change and a \(0\) for no change, in the order \(\sqrt2,\sqrt3\).
+
+A map from a product to a field chooses one factor, since exactly one factor idempotent maps to \(1\). Acting on the values of the maps from \(A\) and \(B\), respectively, gives the \(E\)-sets
+\begin{equation}\label{eq:six}
+ X=E\sqcup\{*\}\sqcup\{*\},\qquad
+ Y=\coprod_{\substack{H\le E\\ |H|=2}}E/H .
+\end{equation}
+The action on \(E\) is by translation. Each star denotes a fixed point.
+
+Every nonidentity element fixes the two stars on the left. On the right it belongs to one of the three subgroups, and fixes both points of that quotient. It interchanges the two points in each other quotient. Thus each nonidentity element has two fixed points and two cycles of length two on both sides. The identity fixes all six. At every prime \(\ell>3\) all the square roots in question have distinct signs after reduction. Inertia fixes their residues and hence the roots. Arithmetic Frobenius raises residues to the \(\ell\)-th power, changing the sign of \(\sqrt a\) just when \(a\) is a nonsquare modulo \(\ell\). Its cycle lengths on the six points are the residue degrees \cite{finite:frobenius}.
+
+At \(5\) neither \(2\) nor \(3\) is a square. At \(7\), of these two integers only \(2\) is a square. In the common splitting field the corresponding Frobenius elements are \(s=(1,1)\) and \(t=(0,1)\). They generate \(E\). Now ask for the same point to survive both tests. \calc
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Set & Size & Fixed by \(s\) & Fixed by \(t\) & Fixed by both\\
+\midrule
+\(X\) & 6 & 2 & 2 & 2\\
+\(Y\) & 6 & 2 & 2 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(A\) the same two projections onto rational factors work at both primes. For \(B\) the two maps at \(5\) come from \(\Q(\sqrt6)\), and those at \(7\) come from \(\Q(\sqrt2)\). The last column counts maps with values in \(L^{\langle s,t\rangle}=\Q\).
+
+In general a point can move under \(t\) and return under \(s\). Counting fixed points of \(st\) therefore answers a different question from counting points fixed by both. Here the two maps from \(\Q(\sqrt3)\) are exchanged by each of \(s,t\) and fixed by their product. In fact the two algebras have the same lists of residue degrees at \emph{every} prime greater than three. Further precision in those lists cannot recover the last column.
+
+\subsection*{The principle of unification}
+
+When one branch of mathematics explains another, \emph{which distinctions survive the translation?} We call our approach recognition through composition. Start with the operations one may perform and the tests one may make. For each object retain the answers to each test and how they change when tests are composed. Call this its \emph{response table}. In the example, an answer is a map to a field. Composing it with a field automorphism lets us follow the very same map through two observations.
+
+A translation must recover the maps between objects as well as the objects themselves. Once the tests have been identified on the two sides, two requirements suffice. Within each subject, every compatible change of answers must come from a unique map. Across subjects, precisely the same tables must occur, up to isomorphism. We give a construction that tests the second requirement in each subject separately. We then ask when the common rules alone compel the two answers to agree.
+
+This is a theory of unification relative to specified observations. Its force comes from being able to change the observations and calculate what is lost. Here is the first change we will study. Replace every set of answers by its cardinality.
+
+\subsection{How many points can hide a difference?}
+
+Let \(G\) be a finite group acting on a finite set \(X\). For a labelled tuple \(u=(g_1,\ldots,g_j)\), observe
+\[
+ m_X(u)=|\{x\in X:g_i x=x\text{ for every }i\}|,\qquad m_X()=|X|.
+\]
+The entries may repeat and need not commute. Two actions of the same group agree through length \(k\) when these numbers agree for every \(0\le j\le k\) and every \(u\in G^j\). Call such a pair a \emph{collision} if there is no equivariant bijection. The group labels stay fixed under isomorphism.
+
+\begin{theorem}[First ambiguity]\label{finite:main}
+For every prime \(p\) and integer \(k\ge 0\), the least size of a collision among finite \(p\)-groups is
+\begin{equation}\label{finite:threshold}
+ B_p(k)=p\prod_{i=1}^k(1+p^i).
+\end{equation}
+Write \(E=\mathbf F_p^{\,k+1}\) additively. For \(E\) there is a collision at every size \(n\ge B_p(k)\), and at equality the pair is unique up to equivariant bijections and interchange. Every finite \(p\)-group admitting a surjection onto \(E\) has the same least size.
+
+Given a collision at equality in a finite \(p\)-group \(G\), choose \emph{any} inclusion-minimal subgroup \(H\le G\) with different numbers of common fixed points. Then \(H/\Phi(H)\cong E\), where \(\Phi(H)\) is the intersection of the maximal proper subgroups of \(H\). On restriction to \(H\), both actions factor through this quotient on their entire sets and give the unique extremal pair for \(E\).
+\end{theorem}
+
+Here are the first four thresholds for the two smallest primes. \calc
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Largest tuple length \(k\) & 0 & 1 & 2 & 3\\
+\midrule
+\(B_2(k)\) & 2 & 6 & 30 & 270\\
+\(B_3(k)\) & 3 & 12 & 120 & 3360\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any finite \(2\)-group, single elements suffice through size five. Pairs suffice through size twenty-nine. Some groups admit recovery at every size. For example, a single generator tests each subgroup of a cyclic group.
+
+The proof turns on a polynomial. After restricting to a minimal subgroup that detects a difference, we count tuples in its Frattini quotient to find the roots. Evaluating at \(-1\) bounds the number of points, and equality there leaves no room for any points outside the extremal construction.
+
+In Section~\ref{finite:transfer} the same bound becomes a statement about atoms and about dimensions, because the three subjects have the same responses, including maps. Sections~\ref{criterion:maps} and~\ref{criterion:shapes} give the general criterion and its limits. Sections~\ref{sec:selecttests}--\ref{examples:langlands} distinguish three questions about cost. How many tests were made? How precisely must their answers be reported? What resources does it take to produce a joint answer?
+
+Arithmetic tensor geometry and Langlands reciprocity put these distinctions to work in opposite directions. In the first we specify a joint answer and ask how cheaply pairwise resources can produce it. In the second we start with separate answers at primes and ask what ties them to one global object. The same projection formula separates symmetry types in both settings. The geometry of the wires in one case and the arithmetic of a splitting field in the other supply information the projection alone cannot give.
+
+\section{The first ambiguity and the equality cases}\label{finite:proof}
+
+\subsection{Which subgroups the observations see}\label{finite:marks}
+
+Here \(G\) is a finite group and \(X\) a finite \(G\)-set. For \(H\le G\), write \(X^H=\{x:hx=x\text{ for all }h\in H\}\) and \(M_X(H)=|X^H|\). This number is the \emph{mark} at \(H\). Evaluation at \(H\in G/H\) gives a bijection
+\[
+ \operatorname{Hom}_G(G/H,X)\ \longrightarrow\ X^H,\qquad
+ f\longmapsto f(H).
+\]
+Its inverse sends \(x\) to \(gH\mapsto gx\). The regular probe \(G/1\) already recovers the action if we retain the response set and all changes of test. Indeed, under evaluation at \(1\), precomposition by right translation \(g\mapsto gh\) acts as \(x\mapsto hx\). A function between response sets commutes with these changes exactly when it is equivariant.
+
+What survives on taking cardinalities? A point fixed by the entries of \(u\) is fixed by their products and inverses. Thus \(m_X(u)=M_X(\langle u\rangle)\). Write \(d(H)\) for the minimum number of generators of \(H\), with \(d(1)=0\).
+
+\Needspace{7\baselineskip}
+\begin{proposition}[Exact information in the counts]\label{finite:detect}
+Agreement through length \(k\) is equality of marks on precisely the rows \(d(H)\le k\). These rows distinguish all finite \(G\)-sets at all sizes if and only if every subgroup of \(G\) can be generated by at most \(k\) elements. In fact, for each omitted conjugacy class one can find two actions disagreeing just on that class.
+\end{proposition}
+
+\begin{proof}
+The tuple identity gives both directions of the first assertion. Choose one subgroup per conjugacy class. Write \(x_J\) for the multiplicity of the transitive orbit \(G/J\) in \(X\). Stabilizers of different points of an orbit are conjugate, so this vector classifies \(X\). Its mark vector is \(Tx\), where
+\[
+ T_{HJ}=|\{gJ:g^{-1}Hg\le J\}|.
+\]
+Order the subgroups by nondecreasing order. The matrix is upper triangular, with diagonal entries \([N_G(H):H]>0\). Thus all marks recover all multiplicities. For an omitted class \(H\), solve \(Tz=e_H\) over the rationals and clear denominators. The positive and negative parts of the resulting integer vector give actual disjoint unions of orbits. Their marks differ just on that class. The trivial subgroup is tested, so their sizes agree.
+\end{proof}
+
+This describes the first failure for a \emph{specified} \(G\) as well. At size \(n\) form the finite list
+\begin{equation}\label{finite:catalogue}
+ \mathcal C_G(n)=
+ \left\{Tx:x_J\in\mathbf Z_{\ge0},\ \sum_J [G:J]x_J=n\right\}.
+\end{equation}
+Group the vectors by their coordinates on \(d(H)\le k\). Each part lists exactly the possible isomorphism classes for that observation, and every pair of distinct entries in a part is a collision. If a row is omitted, the preceding proof supplies a finite stopping bound for the search for the first nonsingleton part. If all rows occur there is no failure. Adding the same \(G\)-set to a collision preserves it, since the common marks cancel. In particular every size after the first failure occurs by adding fixed points. At a first failure the two sets share no orbit type, since deleting one copy on both sides would give a smaller failure.
+
+\subsection{A subgroup on which every proper mark agrees}
+
+Take a collision of size \(n\) for a finite \(p\)-group. By Proposition~\ref{finite:detect} a minimal distinguishing \(H\) exists. It is nontrivial, every proper subgroup of \(H\) gives equal marks, and \(d(H)>k\).
+
+Here is the group theory needed to reduce the count. A proper subgroup \(U<H\) acts on \(H/U\) by left translation. The number of fixed cosets is \([N_H(U):U]\), is positive, and is congruent to \([H:U]\) modulo \(p\) by counting orbits. Hence \(U<N_H(U)\). Each maximal proper subgroup is therefore normal, with simple quotient of order \(p\). Indeed the class equation gives a nontrivial center in every nontrivial finite \(p\)-group, so a simple one is cyclic of prime order.
+
+Put \(N=\Phi(H)\). The quotient \(V=H/N\) embeds in a product of the cyclic groups just obtained. It is a vector space over \(\mathbf F_p\). A basis lifts to generators of \(H\), since a proper subgroup of lifts would lie in a maximal subgroup containing \(N\), contradicting surjectivity onto \(V\). Conversely, generators project to a spanning set. Hence
+\[
+ d=\dim V=d(H)\ge k+1.
+\]
+The two \(V\)-sets \(P=X^N\) and \(Q=Y^N\) have equal marks at all proper subspaces. Their marks there are those of the proper inverse images in \(H\). Their global marks differ by \(c=M_X(H)-M_Y(H)\ne0\). In particular \(|P|=|Q|=m\le n\).
+
+\subsection{A polynomial with prescribed roots}
+
+\begin{lemma}\label{finite:polynomial}
+For the two actions of \(V\) above, with \(\dim V=d>0\), set \(a(x)=\dim V_x\) for the stabilizer \(V_x\). Then \(p\mid c\) and
+\begin{equation}\label{finite:poly}
+ F(T)=\sum_{x\in P}T^{a(x)}-\sum_{y\in Q}T^{a(y)}
+     =c\prod_{j=0}^{d-1}(T-p^j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every orbit except a singleton has size divisible by \(p\). Equal sizes therefore give \(c\equiv0\bmod p\). The coefficient of \(T^d\) is \(c\). For \(0\le j<d\), count the pairs consisting of a point and an ordered \(j\)-tuple fixing it. Summing first over tuples gives equal totals on both sides because each tuple spans a proper subspace. Summing first over points gives a difference of \(F(p^j)\), since a stabilizer of dimension \(a\) supplies \(p^{ja}\) tuples. This gives \(d\) distinct roots, including \(1\) from the empty tuple.
+\end{proof}
+
+At \(T=-1\) each point contributes a sign. Consequently
+\begin{equation}\label{finite:chain}
+ 2n\ \ge\ 2m\ \ge\ |F(-1)|
+   = |c|\prod_{j=0}^{d-1}(1+p^j)
+   \ \ge\ 2B_p(d-1)\ \ge\ 2B_p(k).
+\end{equation}
+This proves the lower bound. At equality the last product increases strictly with \(d\), so \(d=k+1\), \(|c|=p\), and \(m=n\). The two inclusions \(X^N\subseteq X\) and \(Y^N\subseteq Y\) are therefore equalities. Thus the actions of \(H\) on the original sets factor through \(V\).
+
+\subsection{The pair and the equality cases}\label{finite:equality}
+
+Let \(E=\mathbf F_p^d\) with \(d=k+1\). For every subspace \(W\) of codimension \(i\) prescribe a signed number \(b_i\) of copies of \(E/W\). Put
+\begin{equation}\label{finite:weights}
+ \mu_0=1,\qquad \mu_{i+1}=-p^i\mu_i,\qquad
+ b_0=p,\qquad b_{i+1}=-\mu_i.
+\end{equation}
+Use positive entries for \(X_+\) and take the absolute values of negative entries for \(X_-\). Thus \(X_+\) has \(p\) global fixed points and \(X_-\) has none. Since \(p^i b_i=p\mu_i\), the difference of the marks at \(K\le E\) is
+\[
+ p\sum_{W\supseteq K}\mu_{\operatorname{codim}W}.
+\]
+For \(K<E\), choose a hyperplane \(M\supseteq K\). Group the summands by \(D=W\cap M\). If \(D\) has codimension \(j\) in \(E\), then \(W=D\) or \(W/D\) is a line in \(E/D\) outside \(M/D\). There are \(p^{j-1}\) such lines, since each has exactly one vector where a fixed linear form with kernel \(M/D\) takes the value \(1\). The contribution is \(\mu_j+p^{j-1}\mu_{j-1}=0\).
+
+This proves agreement on every proper subgroup, including the size test, with global difference \(p\). A point of \(E/W\) has stabilizer dimension \(d-i\). As \(b_i\) has sign \((-1)^i\), all signed point contributions to \(F(-1)\) have sign \((-1)^d\). Equation~\eqref{finite:poly} now gives
+\[
+ |X_+|=|X_-|=\tfrac12 p\prod_{j=0}^{d-1}(1+p^j)=B_p(k).
+\]
+All proper subspaces are generated by at most \(k\) elements. Conversely, a collision for \(E\) must differ at the global mark. At the bound this difference is \(p\) after interchange, by \eqref{finite:chain}. The entire mark difference is therefore that of the displayed construction. Invertibility of \(T\) forces exactly the same differences of orbit multiplicities. Their positive and negative parts already account for every point. This proves uniqueness for the labelled group \(E\).
+
+For a surjection \(\pi:G\to E\), let \(g\) act as \(\pi(g)\). Every tuple projects to one of the same length and every tuple in \(E\) lifts. Equivariant maps between inflated actions are exactly the \(E\)-equivariant maps, by surjectivity. Thus inflation preserves the collision and gives the unique equality pair among actions through this fixed \(\pi\). Adding common fixed points gives every larger size. For a general \(p\)-group, apply the uniqueness just proved to \(H/\Phi(H)\) in \eqref{finite:chain}. The weights depend only on codimension, so the choice of coordinates there is immaterial. This proves Theorem~\ref{finite:main}.
+
+For \(k=0\) the product is empty. The canonical pair is \(p\) fixed points versus one regular \(C_p\)-orbit. More generally a \(p\)-group acting on \(p\) points either fixes them all or acts transitively. In the latter case a point stabilizer has index \(p\), hence is maximal and normal. Each such subgroup gives one isomorphism class, and any two different classes agree on the empty test. In general, when \(d(G)>k\), one can project \(G/\Phi(G)\) onto \(k+1\) coordinates to obtain the required surjection. In particular every noncyclic finite \(p\)-group attains the bound for \(k=1\). For arbitrary \(k\), \eqref{finite:catalogue} classifies all equality cases for a specified \(G\) by taking \(n=B_p(k)\).
+
+\begin{example}[Why the restriction to \(H\) matters]\label{finite:square}
+Let \(G=\langle r,s:r^4=s^2=1,\ srs=r^{-1}\rangle\) have order eight. For \(a=0,1\), the following formulas define the action on \(\mathbf Z/4\sqcup\mathbf Z/2\). \calc
+\[
+\begin{array}{c|cc}
+ &\mathbf Z/4&\mathbf Z/2\\ \hline
+ r&x\mapsto x+1&y\mapsto y+1\\
+ s&x\mapsto a-x&y\mapsto y+1-a .
+\end{array}
+\]
+These permutations satisfy the relations and are faithful on the four-point orbit. A nonidentity rotation fixes two points for \(r^2\) and none otherwise. For \(sr^i\) the square contributes two fixed points exactly when \(i\equiv a\bmod2\), and the other orbit contributes two exactly in the opposite case. Thus all single counts agree. The joint count for \(r^2,s\) is zero for \(a=0\) and two for \(a=1\). This is equality at \(B_2(1)=6\), yet \(r^2\) moves points, so neither action factors through any elementary abelian \(2\)-group. The subgroup \(\langle r^2,s\rangle\) is a minimal witness. The same \(G\) also has the inflated pair via \(G/\langle r^2\rangle\), giving a second, inequivalent equality pair.
+\end{example}
+
+\subsection{What the classical constructions supply}\label{finite:precedents}
+
+Counting maps from test objects is a classical approach to isomorphism \cite{Lovasz,Dawar}. Here the triangular matrix is the table of marks. In the rational Burnside algebra, the element whose marks vanish except for a \(1\) at \(E\) is the top primitive idempotent. Its subgroup formula is due to Gluck and independently to Yoshida \cite{finite:gluck,finite:yoshida,Bouc}. Equation~\eqref{finite:weights} gives \(p\) times this element. For \(k=1\) the observations are permutation characters. Both the rank-two relation and the dihedral relation of Example~\ref{finite:square} occur in the Tornehave--Bouc description of Brauer relations \cite[Example 2.4 and Theorem 5.3(ii)]{finite:bartel}. For the latter, take the reflection subgroups \(I=\langle s\rangle\), \(J=\langle sr\rangle\) and the center \(Z=\langle r^2\rangle\). The corresponding signed sum of orbits is
+\[
+                 [G/I]+[G/JZ]-[G/J]-[G/IZ].
+\] Webster uses a Frattini quotient to give an upper bound for small linearly equivalent sets \cite[Proposition 2.7]{finite:webster}.
+
+Sutherland's comparison of number fields \cite[Proposition 2.2 and Definition 3.5]{SutherlandStrong} gives another use of the same marks. Solvable equivalence asks for their agreement on all solvable subgroups of the ambient group, for two transitive coset actions. For a finite \(p\)-group every subgroup is solvable, so that comparison sees the entire table. Here we bound the number of generators of the testing subgroups and allow unions of orbits. The latter choice corresponds to allowing products of fields. Thus our sharp examples leave open the extremal problem for fields alone.
+
+A related minimum has the very same product. In \(\mathbf F_p^v\), two disjoint nonempty collections of \(b\)-dimensional subspaces form a \emph{bitrade} if each \(k\)-space is contained in equally many members on each side. For \(0\le k<b<v-k\), Krotov \cite[Theorem 1]{Krotov} gives the minimum total number of blocks as \(2\prod_{i=1}^k(1+p^i)\). The sides have equal size by counting incidences. Used as a stabilizer, each block costs \(p^{v-b}\) points, strictly more than \(p\) when \(k\ge1\). Our optimization allows several dimensions, integral multiplicities and nonabelian groups.
+
+The question here is how small the positive and negative parts can be when every subgroup generated by at most \(k\) elements is tested. A relation supplies an upper bound. To bound every possible relation from below we pass to a minimal disagreement, use the \(d\) tuple moments there, and evaluate at \(-1\). This gives the exact optimum as a function of the prime and tuple length, together with the equality constraint on the entire restrictions. 
+
+\section{One test in three subjects}\label{finite:transfer}
+
+The bridge between the three settings is a set of points with a group action. Retaining the points also lets us transport the maps.
+
+\begin{theorem}[Finite transfer]\label{finite:arrows}
+Let \(G\) be finite. Finite \(G\)-sets are contravariantly equivalent to finite Boolean algebras with \(G\) acting by automorphisms. If \(L/K\) is a specified finite Galois extension with \(G=\operatorname{Gal}(L/K)\), finite \(G\)-sets are also contravariantly equivalent to finite \'etale \(K\)-algebras split by \(L\). The two algebra categories are therefore covariantly equivalent.
+
+For the objects corresponding to \(X\), write \(C=\mathcal P(X)\) and \(A=\operatorname{Map}_G(X,L)\) with pointwise operations. The size of \(X\) equals both the number of atoms of \(C\) and the dimension of \(A\) over \(K\). For every \(H\le G\) there are natural bijections
+\begin{equation}\label{finite:field}
+ \operatorname{Hom}_G(G/H,X)\ \cong\ X^H\ \cong\
+ \operatorname{At}(C)^H\ \cong\ \operatorname{Hom}_{K\text{-alg}}(A,L^H).
+\end{equation}
+Arrows are equivariant maps of sets, equivariant Boolean homomorphisms preserving zero and one, and unital \(K\)-algebra homomorphisms, respectively. We include the one-element Boolean algebra and the zero algebra for the empty set.
+\end{theorem}
+
+\begin{proof}
+For Boolean algebras this is finite Stone duality \cite[Example 3.4.6]{finite:barr} with the actions included. Every element of a finite Boolean algebra is the join of the atoms beneath it. Indeed any nonzero remainder contains a minimal nonzero element. Distinct atoms are disjoint, so taking the atoms below an element identifies the algebra with the power set of its atoms. Automorphisms permute the atoms and preserve this identification.
+
+If \(b:C\to D\) is a homomorphism, the images of the atoms of \(C\) are disjoint and join to \(1\). Distributing meet over this join shows that each atom of \(D\) lies under the image of exactly one atom of \(C\). This defines \(b^*:\operatorname{At}(D)\to\operatorname{At}(C)\). In power set coordinates \(b\) is inverse image under \(b^*\). Conversely every map of atoms gives this homomorphism. The two maps commute with \(G\) exactly together, by uniqueness of the selected atom in one direction and equivariance of inverse image in the other. Inverse image reverses composition and preserves identities. Singletons identify \(X\) with the atoms of \(\mathcal P(X)\).
+
+For the field assertion, split means a finite product of finite separable extensions of \(K\), each admitting a \(K\)-embedding into \(L\). This is the finite, fixed-extension case of the Galois correspondence for \'etale schemes over a field \cite{finite:stacks}, with arrows reversed on passing to algebras. We give the maps explicitly. Write
+\[
+ X_A=\operatorname{Hom}_{K\text{-alg}}(A,L),\qquad
+ A_X=\operatorname{Map}_G(X,L).
+\]
+The action on \(X_A\) is postcomposition. On an orbit \(G/J\), evaluation at the identity coset identifies \(A_{G/J}\) with \(L^J\), since \(a\in L^J\) gives \(gJ\mapsto ga\). Thus \(A_X\) is a product of these fields and its dimension is the sum of the orbit sizes. No normality of \(J\) is required.
+
+A map from a product to a field selects one factor, as the factor idempotents are orthogonal and sum to \(1\). For a subfield \(F\subseteq L\) containing \(K\), all \(K\)-embeddings into \(L\) extend to automorphisms of \(L\). They form \(G/\operatorname{Gal}(L/F)\), with \([F:K]\) elements. It follows orbit by orbit and factor by factor that both evaluation maps
+\[
+ X\longrightarrow X_{A_X},\quad x\longmapsto(f\mapsto f(x)),
+ \qquad
+ A\longrightarrow A_{X_A},\quad a\longmapsto(\sigma\mapsto\sigma(a))
+\]
+are isomorphisms. The empty product has no unital map to \(L\), as required.
+
+On arrows \(u:X\to Y\) gives \(A_Y\to A_X\) by \(f\mapsto f\circ u\), and \(b:A\to B\) gives \(X_B\to X_A\) by \(\sigma\mapsto \sigma\circ b\). Both preserve identities and reverse composition. Evaluation commutes with these operations because \((f\circ u)(x)=f(u(x))\) and \((\sigma\circ b)(a)=\sigma(b(a))\). In particular every equivariant \(v:X_B\to X_A\) gives the unique \(b\) specified by \(\sigma(b(a))=v(\sigma)(a)\). Existence uses \(B\simeq A_{X_B}\), and uniqueness follows because its points separate elements.
+
+Finally a point \(\sigma\in X_A\) is \(H\)-fixed exactly when its values lie in \(L^H\). This proves \eqref{finite:field}. Under the two dualities the orbit probe corresponds to \(\mathcal P(G/H)\) and \(L^H\), respectively. A map \(G/J\to G/H\) given by \(J\mapsto gH\) requires \(g^{-1}Jg\le H\). It sends the response \(x\) to \(gx\), and on fields acts by \(a\mapsto ga\) from \(L^H\) to \(L^J\). Thus changing the test agrees with the stated bijections.
+\end{proof}
+
+Counting all invariant Boolean elements would give \(2^{|H\backslash X|}\), since every invariant subset is a union of orbits. For the six-point pair at \(p=2,k=1\), both sides have three orbits under \(E\) and hence eight invariant subsets, but they have two and zero fixed atoms. Counting also forgets the maps between points. For example, for a trivial action on two points, the identity and the transposition are distinct equivariant automorphisms with the same effect on every cardinality.
+
+\begin{corollary}[Sharp field and atom tests]\label{finite:arithmetic}
+Take \(H=\langle u\rangle\) in \eqref{finite:field} for each tuple through length \(k\). For a finite \(p\)-group the counts determine the object up to isomorphism below \(B_p(k)\), using atoms or dimension as the size. At each fixed group the entire collision range and equality cases correspond under the equivalences. In particular, for every \(p,k\) a single finite Galois extension of \(\mathbf Q\) realizes the sharp range in every dimension.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{finite:arrows} gives the same numbers, realizes every finite action and reflects isomorphism. For \(E\) the factors in the two extremal products are \(L^W\), with multiplicities given by the two signs in \eqref{finite:weights}. A fixed point adds a factor \(K\). For a specified Galois group, restricting to a minimal witness \(H\) corresponds to extending scalars to \(L^H\), since maps \(A\otimes_K L^H\to L\) over \(L^H\) are the original \(K\)-maps \(A\to L\) with the restricted action.
+
+For the rational realization choose \(d=k+1\) distinct primes \(q_i\equiv1\bmod p\), possible by Dirichlet's theorem \cite[Theorem 18.1]{finite:dirichlet}. For \(m=\prod_i q_i\), the cyclotomic Galois group over \(\mathbf Q\) is
+\[
+ (\mathbf Z/m)^\times\cong\prod_i(\mathbf Z/q_i)^\times
+ \ \twoheadrightarrow\ (C_p)^d,
+\]
+using cyclicity of each factor. Take \(L\) to be the fixed field of the kernel. Theorem~\ref{finite:main} now applies in every size for this \(L\).
+\end{proof}
+
+For \(A=K[T]/(f)\) with \(f\) separable and split over \(L\), the test into \(L^H\) counts the roots of \(f\) there. Counts add over products. The sharpness construction uses products, so a least dimension for fields alone does not follow.
+
+\subsection{How many fields must one test?}\label{finite:choose}
+
+Fix \(L/K\) and suppose \(n\) is known. We charge one unit for each specified intermediate field, independently of the work needed to count maps into it. Choose the list before seeing the algebra. For each distinct pair in \(\mathcal C_G(n)\) from \eqref{finite:catalogue}, list the rows on which the vectors differ. A sufficient selection must meet every such list, and any selection doing so suffices. This is a finite optimization using just the group and the size. A bound on size in place of \(n\) works by taking the union of all candidate vectors up to that bound and including comparisons across sizes. An encoding of several answers in one number still requires the underlying tests.
+
+\begin{proposition}[Optimal lists in the biquadratic case]\label{finite:select}
+Let \(\operatorname{Gal}(L/K)=C_2\times C_2\), and let \(K_1,K_2,K_3\) be its quadratic intermediate fields. For all finite \'etale \(K\)-algebras split by \(L\) of known dimension \(n\), the minimum number of fields in a sufficient list is as follows. Both endpoints \(K,L\) are available. \calc
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Dimension & Minimum & One optimal list\\
+\midrule
+\(0,1\) & 0 & Empty\\
+\(2,3\) & 2 & \(K_1,K_2\)\\
+\(4,5\) & 3 & \(K_1,K_2,K_3\)\\
+\(n\ge 6\) & 4 & \(K_1,K_2,K_3,K\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+Write \(t,x_1,x_2,x_3,r\) for the multiplicities of \(K,K_1,K_2,K_3,L\). All subgroups are normal and distinct, so these five field types exhaust the possibilities without duplication. A quadratic factor embeds twice in itself and never in either of the other two. The counts into \(K,K_i,L\) are therefore
+\[
+ t,\qquad c_i=t+2x_i,\qquad n=t+2(x_1+x_2+x_3)+4r .
+\]
+The first four numbers and \(n\) recover every multiplicity. Below six, the three quadratic tests and \(n\) already suffice by Theorem~\ref{finite:main}, since they give all single-element counts.
+
+There is just one possibility in each dimension below two. In dimensions two and three the possibilities are \(K^n\) and \(K_i\times K^{n-2}\) for the three choices of \(i\). The pair \((c_1,c_2)\) takes the four distinct values in \(\{n,n-2\}^2\), whereas any single field gives at most two values.
+
+For \(n\ge4\), compare \(L\) with \(K_i\times K_i\), adding \(n-4\) copies of \(K\) to both. Only \(K_i\) separates them, so every quadratic field is necessary. For \(n\ge6\), compare \(L\times K^2\) with \(K_1\times K_2\times K_3\), adding \(n-6\) copies of \(K\) to both. Only \(K\) separates this pair.
+\end{proof}
+
+For the opening algebras, the three quadratic tests each give two. The field missing from this list is \(\Q\) itself. The primes \(5,7\) tell us which two automorphisms to use, but no list of separate residue degrees supplies the number of points fixed by both.
+
+\Needspace{11\baselineskip}
+\section{When tests determine a subject}\label{criterion:maps}
+
+The finite transfer worked because every action came from an algebra on each side. To see what can go wrong, consider the simplest possible test.
+
+Test a set \(X\) by maps from a singleton. Each answer selects one
+element of \(X\). The only change of test is the identity, so all
+functions between the answer sets are compatible. Each comes from a
+unique map of sets. Now allow only nonempty sets. The test, its changes
+and the rule for composing maps are the same. Recovery of maps is still
+exact. Yet the empty answer set occurs on just one side. Even perfect
+recovery \emph{within} each subject leaves a question \emph{between}
+them. What makes an answer possible?
+
+We give two ways to settle this question. For a particular pair we can
+build a candidate object from a proposed table of answers in each subject.
+For a whole family of subjects we can ask which tables the available
+operations force. The second question requires us to consider even
+the smallest and largest subjects allowed by the hypotheses.
+
+\subsection{From operations to tests}\label{criterion:selection}
+
+Take the primitive operations, their equations, the maps required to
+respect them and the permitted observations as initial data. For example,
+suppose a structure consists of a set and relations \(R_i\), with a set
+\(J_i\) of positions for each symbol. A map must send true tuples to true
+tuples. Allow a point observation and one assertion at a time. The point
+test is one variable with no assertions. The test for \(i\) has one
+variable per position and just the assertion \(R_i((j)_{j\in J_i})\).
+Each position gives a map from the point test. We choose these tests
+from the signature before seeing the structure to be tested.
+
+An answer to the second test is a true tuple. Restriction to a position
+reads one coordinate. Consequently a proposed set of points \(V\),
+sets of answers \(T_i\) and coordinate maps realize a structure precisely
+when the induced maps \(T_i\to V^{J_i}\) are injective. Indeed, take
+their images as the relations. Coordinates
+may repeat within a tuple, but two answers for the same symbol cannot
+specify the same tuple. This includes the empty list of positions, for
+which there is just one possible tuple. A compatible transformation acts
+on tuples coordinate by coordinate, so it is uniquely determined by a
+function on points and exists precisely when the function preserves
+truth. The test for each symbol is necessary within this budget. On a
+singleton one can switch just that relation on or off. Even with all
+symbols present, counting two points and one ordered edge loses the
+distinction between a loop and an edge with different ends.
+
+This construction uses the ability to pose a generic assertion. A
+different supply of operations can give a different test. For an action
+of a group \(G\), for instance, applying all operations to one free
+variable produces the regular action. The choice of operations and the
+observation budget are part of the problem. Composition alone supplies
+neither.
+
+\subsection{What a single table must satisfy}\label{criterion:local}
+
+Fix nested Grothendieck universes \(\mathcal U\in\mathcal V\) with choice. Small means belonging to \(\mathcal U\). Subjects may have object and arrow sets in \(\mathcal V\). We use choice there when selecting a realization for every passing table or a quasi-inverse. Let \(A\) be a category with small sets
+of objects and arrows and let \(F:A\to\mathcal C\) interpret the tests
+in a category with small hom sets. A table is a presheaf on \(A\), an
+object of \(\widehat A=[A^{\mathrm{op}},\mathbf{Set}]\). Observation gives
+the table
+\[
+ N_F X(a)=\mathcal C(Fa,X),\qquad
+ N_F X(u)(p)=p\circ F(u) \quad(u:b\to a).
+\]
+Two successive changes \(u,v\) restrict \(p\) to \(p\circ F(u\circ v)\).
+A map \(f:X\to Y\) acts by \(p\mapsto f\circ p\). Associativity makes
+this action commute with restriction, and sends composites to composites.
+A map of tables is any family of functions commuting with restriction.
+
+Call \(X\) \emph{exact for these tests} if, for every \(Y\) in the
+ambient subject, the following function is bijective.
+\begin{equation}\label{criterion:exact}
+ \mathcal C(X,Y)\longrightarrow
+ \operatorname{Nat}(N_F X,N_F Y),\qquad f\longmapsto N_F f .
+\end{equation}
+For two exact objects an isomorphism of tables lifts to an isomorphism
+of objects. Lift both directions and use uniqueness on the composites.
+Exactness everywhere means that \(N_F\) is fully faithful, the classical
+density condition on \(F\). Full faithfulness of \(F\) itself says
+something else. It means that the given changes of test account exactly
+for all maps between test objects.
+
+For a small subject, with every object and every map available as tests and changes, Yoneda
+recovers a map by applying the transformation at \(X\) to \(1_X\).
+Naturality at \(p:a\to X\) then forces its value on \(p\) to be the
+composite. This argument uses a test for \(X\) itself. For restricted
+tests the corresponding density theorem identifies the colimit that
+must replace it \cite[\S2.4 and Theorem~5.1]{criterion:kelly}.
+
+For any table \(P\), form a diagram \(D_F(P)\) with one copy of \(Fa\)
+for each pair \((a,p)\), \(p\in P(a)\). An arrow
+\((b,q)\to(a,p)\) is a change \(u:b\to a\) with \(q=P(u)p\), and the
+diagram uses \(F(u)\). This is a small diagram. Say that \(P\)
+\emph{passes} if its diagram has a colimit \(Z\) and at every test
+the leg map
+\begin{equation}\label{criterion:legs}
+   e_a:P(a)\longrightarrow\mathcal C(Fa,Z),\qquad p\longmapsto j_{a,p}
+\end{equation}
+is bijective. In particular, one can test \(P\) without a list of realized
+tables or an object known to produce \(P\).
+
+\begin{theorem}[Local reconstruction]\label{criterion:recover}
+The cocone on \(D_F(N_F X)\) with legs \(p\) is a colimit precisely
+when \(X\) is exact. A table passes precisely when it is isomorphic to
+the response of an exact object. Observation and the construction by
+colimits give inverse equivalences between the full subcategories of
+exact objects and passing tables.
+\end{theorem}
+
+\begin{proof}
+A cocone to \(Y\) assigns a map \(Fa\to Y\) to each \(p\in P(a)\).
+Its equations are exactly naturality of \(P\to N_F Y\). For the
+displayed cocone of \(X\), the map to cocones is therefore
+\eqref{criterion:exact}. More generally the universal property at a
+colimit \(Z\) is the bijection
+\[
+ \mathcal C(Z,Y)\longrightarrow\operatorname{Nat}(P,N_F Y),
+ \qquad g\longmapsto N_F(g)\circ e .
+\]
+When \(e\) is invertible this proves exactness of \(Z\). Conversely an
+isomorphism \(P\cong N_F X\) for exact \(X\) supplies just such a
+universal cocone. Uniqueness of colimits makes the test independent of
+the chosen colimit. A transformation \(t:P\to Q\) sends the leg at
+\((a,p)\) to the leg at \((a,t_a p)\). Universality gives the unique
+induced arrow, so identities and composites agree on every leg. The
+leg isomorphisms and the canonical colimits for exact \(X\) give the
+two natural round trips.
+\end{proof}
+
+An object can have the right endomorphisms and still fail exactness. Test sets by
+\(2=\{0,1\}\) with only the identity change. The singleton has one
+answer, and even its endomorphisms are recovered. But sending that
+answer to \(1_2\) in the table of \(2\) cannot come from a function
+\(1\to 2\). Such a function gives a constant composite. The one-entry
+table occurs, yet its diagram has colimit \(2\) and the leg picks out
+only one of the four functions \(2\to 2\). It fails the test for exact
+realization.
+
+Write \(ya=A(-,a)\), the table represented by \(a\).
+The diagram for \(ya\) has terminal index
+\((a,1_a)\), so its comparison is \(A(b,a)\to\mathcal C(Fb,Fa)\).
+Thus every representable passes exactly when \(F\) is fully faithful.
+Under this hypothesis observation identifies the diagram of tests with
+the diagram of representables indexed by the elements of \(P\).
+The latter has colimit \(P\), by the same cocone argument and Yoneda.
+Consequently
+\begin{equation}\label{criterion:canonical}
+ P\text{ passes}\ \Longleftrightarrow\
+ D_F(P)\text{ has a colimit preserved by every }\mathcal C(Fa,-).
+\end{equation}
+Indeed the comparison of the two colimits is exactly
+\eqref{criterion:legs}, since colimits of presheaves are pointwise.
+There is no assumption here that any other colimit exists.
+
+\subsection{A translation for a specified pair}\label{criterion:pair}
+
+Let \(G:B\to\mathcal D\) be a second interpretation and fix an
+equivalence \(E:\widehat A\simeq\widehat B\) identifying the languages
+of answers. A relabelling of the tests by an equivalence is one way
+to do this. The alignment is given independently of the desired match.
+If tests are maps \emph{out of} an object, apply the construction to
+the opposite category, reversing the changes as well. Reversing just
+one subject gives a duality in the original directions.
+
+\begin{theorem}[Unification for a specified pair]\label{criterion:comparison}
+There is a functor \(T\) between the exact parts with an isomorphism \(N_G T\cong E N_F\) if and only if, for every \(P\in\widehat A\),
+\[
+ P\text{ passes for }F\quad\Longrightarrow\quad E(P)\text{ passes for }G .
+\] Such a functor is fully
+faithful. It is an equivalence precisely when the converse implication
+also holds for every table. With the response identifications fixed,
+any two translations have a unique compatible natural isomorphism.
+\end{theorem}
+
+\begin{proof}
+A translation gives the implication by Theorem~\ref{criterion:recover}.
+If it is essentially surjective, use a preimage of each exact object
+and reflect isomorphisms along \(E\) to get the converse. Conversely,
+observe \(X\), apply \(E\), and construct its colimit in \(\mathcal D\).
+For the resulting identifications \(\alpha_X:N_G(TX)\cong E(N_F X)\),
+lift the transformation
+\[
+             \alpha_Y^{-1}\circ E(N_F f)\circ\alpha_X
+\]
+to define \(Tf\). Exactness gives a unique lift and a bijection on
+hom sets. The middle identifications cancel for a composite. Essential
+surjectivity follows from the converse implication and essential
+surjectivity of \(E\). For another choice \(\beta\), lift
+\(\beta_X^{-1}\alpha_X\). These lifts are natural by the same formula,
+and the comparison through a third choice equals the direct comparison
+by cancellation and uniqueness. More generally, composing two translations
+pastes their response isomorphisms. All comparisons with the same
+endpoints and pasted identifications agree, since their observations agree.
+\end{proof}
+
+For instance, take the regular test of Section~\ref{finite:marks}. For a finite response table \(P\), the diagram has one copy of \(G\) per point \(x\) and a right translation \(r_h\) from the copy at \(hx\) to the copy at \(x\). Its colimit is the set \(P\) with its indicated action. Indeed a cocone to \(Y\) selects \(y_x\in Y\) in each copy by evaluation at the identity. Its equations are precisely \(y_{hx}=hy_x\). Each colimit leg recovers its own point. Passing to the opposite algebra categories gives the same construction by Theorem~\ref{finite:arrows}.
+
+Here is what Theorems~\ref{criterion:recover} and~\ref{criterion:comparison} give in this case. A compatible map of regular tables is exactly a function commuting with every \(h\), so all objects are exact. The three constructions realize precisely the finite tables. With the identity alignment the translations therefore agree up to unique compatible isomorphism. In particular, the subset cut out by the equations \(hx=x\) for \(h\in H\) is preserved with its inclusion into the regular table. This last assertion lets us intersect two such subsets before counting. It is stronger than agreement on the number of solutions of each equation.
+
+An abstract equivalence with no specified alignment is a different question. Even for the identity alignment, success for a pair need say nothing about a third subject.
+
+\section{Which tables do the assumptions force?}\label{criterion:shapes}
+
+For the finite equivalences we know the exact common image. On the regular test with its right translations, a table is a set carrying a left action. Each algebra category, taken in the opposite direction, gives exactly the tables with finitely many points. Could we have deduced a common image from knowing just which constructions the subjects support?
+
+Fix \(A\) and two independently chosen classes \(L,K\) of small
+indexing categories. Say that a subject with tests \(F\) satisfies the
+\emph{shape requirements} if
+\begin{enumerate}
+\item \(F\) is fully faithful and every object is exact for \(F\),
+\item all diagrams of shapes in \(L\) have limits in \(\mathcal C\),
+\item all diagrams of shapes in \(K\) have colimits in \(\mathcal C\)
+and each \(\mathcal C(Fa,-)\) preserves each of those colimits.
+\end{enumerate}
+Limits need no separate preservation hypothesis. A map from \(Fa\)
+into a limit is exactly a compatible family of maps into its terms.
+
+In particular, full subcategories of \(\widehat A\) are among the subjects over which we quantify. They have small hom sets. The argument applies to any larger range containing these witnesses under the same smallness conditions.
+
+Call a class \(S\) of tables \emph{closed} here if it contains all
+representables and is closed under isomorphism, limits of shapes in
+\(L\) and colimits of shapes in \(K\), computed in \(\widehat A\).
+Diagrams may use \emph{all} natural transformations between their terms.
+
+The asymmetry between the two rules can be seen on one small diagram
+\(V\) in a subject with exact recovery everywhere. The ambient limit
+of \(N_F V\) passes exactly when \(V\) has a limit. Its ambient colimit
+passes exactly when \(V\) has a colimit and every probe preserves it.
+For the forward implications, identify the ambient vertex with a
+response, then lift the legs by full faithfulness of \(N_F\).
+Universality lifts as well, by the bijections on maps to and from every
+object in the image. The lifted cone or cocone is preserved by
+construction. The reverse implications follow by preservation, which
+is automatic for limits. This argument needs no full faithfulness of
+\(F\) itself.
+
+\begin{theorem}[Possible and forced tables]\label{criterion:uniform}
+The possible classes of passing tables under the shape requirements
+are exactly the closed classes. Start with the representables and
+allow passage along isomorphisms and the two specified diagram rules.
+Then
+\begin{enumerate}
+\item a table occurs in every such subject if and only if it is
+derivable by these rules,
+\item a single predicate of tables gives the correct admission answer
+in every such subject if and only if \emph{every} table is derivable.
+\end{enumerate}
+If any table is underivable, two subjects satisfying the same
+requirements disagree on it. One pair of witnesses works simultaneously
+for every underivable table.
+\end{theorem}
+
+\begin{proof}
+An actual image contains the representables by full faithfulness of
+\(F\). Given any diagram in the image, choose a realization of each
+term with an identifying isomorphism. Conjugate the arrows by these
+isomorphisms and lift them by full faithfulness of \(N_F\).
+Faithfulness gives the diagram equations. Observation takes its required
+limits and colimits to the ambient ones, by pointwise computation and
+the stated preservation. The image is therefore closed.
+
+Conversely take the full subcategory on a closed class \(S\), interpreting
+each test \(a\) by \(ya\). Yoneda gives full faithfulness on tests and
+natural bijections
+\[
+                 S(ya,P)\cong P(a).
+\]
+Thus observation is isomorphic to the inclusion. This proves exact
+recovery and realizes precisely \(S\). The ambient limits and colimits
+of the required shapes belong to \(S\), and fullness makes them universal
+there. Evaluation preserves the required colimits.
+
+A derivation records the entire diagram, including its arrows, at each limit or colimit step. Each derivation is sound in every closed class by induction. A rule
+may have one premise for each object of a small diagram. The class of
+tables admitting well-founded derivations is itself closed, since
+we can choose a derivation for each premise and attach these trees below one new root. A small family of small trees gives a small tree, and a descending branch after the root would lie in one constituent tree. It is therefore realized by
+one subject. This proves the converse in the first assertion. For the
+second, compare that least class with the entire presheaf category,
+which also satisfies the hypotheses. A uniform predicate must agree
+with both, forcing every table to be derivable. If all are derivable,
+the always-true predicate works.
+\end{proof}
+
+With neither shape requirement, \emph{every} class containing the
+representables and closed under isomorphism is possible. For example,
+the tables having at least one entry include all representables and
+omit the everywhere empty table. This and the full image give the
+opening obstruction for any test category. With \(A\) empty, the
+smaller subject is empty. With only colimit rules the least class is
+the familiar construction by closure under specified colimits
+\cite[\S3]{criterion:schmitt}. Here the simultaneous limit rules and
+the realization of both extremes determine precisely what the common
+assumptions decide. The theorem supplies no finite search bound.
+
+\subsection{What partial evidence adds}\label{criterion:evidence}
+
+Suppose independent information requires each table in \(B_0\) and
+forbids each table in \(D_0\). Write \(H(B_0)\) for the intersection
+of all closed classes containing \(B_0\). This uses only the common
+language. It is closed. Soundness puts every derivable table in \(H(\varnothing)\), and closure of the derivable class gives the reverse inclusion.
+
+\begin{theorem}[A common image from partial evidence]\label{criterion:partial}
+There is at least one subject satisfying the shape requirements and
+the evidence if and only if \(H(B_0)\cap D_0=\varnothing\). In that
+case a table \(P\) is forced exactly when \(P\in H(B_0)\), and it is
+possible exactly when
+\begin{equation}\label{criterion:adjoin}
+             H(B_0\cup\{P\})\cap D_0=\varnothing .
+\end{equation}
+Thus there is exactly one possible image if and only if the evidence
+is consistent and every \(P\) satisfying \eqref{criterion:adjoin}
+already belongs to \(H(B_0)\).
+\end{theorem}
+
+\begin{proof}
+Every permitted image contains \(H(B_0)\). If this least class avoids
+the forbidden tables it is itself a permitted image by
+Theorem~\ref{criterion:uniform}. This proves consistency and necessity.
+Add \(P\) to the requirements and apply the same argument. Whenever
+\(P\) is possible but unforced the two least classes just constructed
+are witnesses with opposite answers. Otherwise every permitted image
+equals the first one.
+\end{proof}
+
+For example, take the regular test for a finite group. Require finite colimits preserved by the test and forbid every infinite table. The diagram in Section~\ref{criterion:pair} presenting a finite action is finite. Thus every finite table is forced, and finite colimits of finite tables introduce no infinite one. Theorem~\ref{criterion:partial} recovers the common image of Section~\ref{finite:transfer} from just these rules. Without the prohibition, all actions and finite actions would both qualify.
+
+For a specified pair we can also reduce the work to generators.
+Use a common language and assume exact recovery throughout both subjects.
+Suppose the source image \(S_F\) has an independent presentation
+\(B_0\subseteq S_F\subseteq H(B_0)\), and the target satisfies the shape
+requirements. Translation exists exactly when the target passes the
+tables of \(B_0\). Necessity follows from Theorem~\ref{criterion:comparison}.
+For sufficiency its closed image then contains \(H(B_0)\), hence \(S_F\).
+One can use \eqref{criterion:canonical} separately on each generator.
+Applying the argument in both directions suffices for equivalence.
+
+\subsection{One test and exactly three possibilities}\label{criterion:three}
+
+Take one test with only its identity change, require all small limits
+and impose no colimit rules. Then a table is a set. How much follows
+from a single observed inequality between answers?
+
+\begin{proposition}\label{criterion:trichotomy}
+There are exactly three possible images, up to bijection. They consist
+respectively of the singletons, the sets with at most one element, and
+all small sets. Requiring the empty table and forbidding the two-element
+table forces the middle image.
+\end{proposition}
+
+\begin{proof}
+Every image contains the singleton. Suppose it contains \(X\) with
+distinct \(a,b\in X\). For any small set \(Y\), products give the
+admitted set \(W=X^{Y\sqcup\{*\}}\). Embed \(Y\) into \(W\) by sending
+\(y\) to the function equal to \(a\) at \(y\) and \(b\) elsewhere.
+The two constant functions \(A,B\) in \(W\) are distinct even for
+empty \(Y\). Map \(W\) to itself by returning \(A\) on the embedded
+copy and \(B\) elsewhere. Its equalizer with the constant map of value
+\(A\) is exactly that copy. All these functions are available because
+the image is full. Hence every \(Y\) occurs.
+
+If no such \(X\) occurs, only admission of the empty set is undecided.
+All three classes are closed under small limits. A compatible family
+in a diagram of singletons exists uniquely, and in a diagram of sets
+of size at most one there is at most one such family. The empty
+diagram gives the singleton. Theorem~\ref{criterion:uniform} realizes
+each class, proving both the list and the assertion about evidence.
+\end{proof}
+
+The two observations have independent roles. \calc
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Possible image & Empty table occurs & Two entries occur\\
+\midrule
+Singletons & No & No\\
+Sets of size at most one & Yes & No\\
+All small sets & Yes & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus any two subjects with the stated evidence are equivalent over
+their tables. Neither observation alone selects that image.
+
+\subsection{When every table occurs}\label{criterion:total}
+
+For a subject with exact recovery everywhere, existence of all small
+colimits has a precise meaning even without preservation. Its full
+image is \emph{reflective} in \(\widehat A\), meaning that the inclusion
+has a left adjoint, if and only if the subject has all small colimits.
+Indeed the colimits of \(D_F(P)\) alone give a left adjoint to \(N_F\)
+by the cocone bijection. Conversely an adjunction supplies the same
+universal cocones, and applying the reflector to an ambient colimit
+gives a colimit in the image. The image also has limits. For a diagram
+in it let \(W\) be its ambient limit. The projections factor through
+the unit \(W\to RW\) of reflection. The factored maps form a cone since its equations hold after precomposition with the unit and factorizations are unique. They give an inverse \(RW\to W\)
+by the limit property in one direction and uniqueness of factorization
+through the unit in the other.
+
+\begin{corollary}\label{criterion:totality}
+Observation \(N_F:\mathcal C\to\widehat A\) is an equivalence exactly
+when \(F\) is fully faithful, every object is exact, all small colimits
+exist, and every \(\mathcal C(Fa,-)\) preserves them. In the presence
+of the first two conditions it suffices to require existence and
+preservation just for the diagrams \(D_F(P)\), for all \(P\).
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{criterion:canonical} and Theorem~\ref{criterion:recover}
+for sufficiency. An equivalence gives exactness and realizes all
+representables, so \(F\) is fully faithful. It transfers colimits, and
+evaluation on presheaves preserves them. Evaluation at \(a\) after
+observation is \(\mathcal C(Fa,-)\).
+\end{proof}
+
+Take instead the category with one object and its identity, tested by
+itself. It has all small limits and colimits and both functors are
+fully faithful. But its initial object has one answer, while the
+initial set is empty. Preservation really is needed.
+
+The hypotheses are practical in presentations by generators and
+relations. It suffices to have small coproducts, including the empty
+one, and coequalizers, both preserved by the probes. Indeed for any
+small diagram \(V:J\to\mathcal C\) take the coequalizer
+\[
+ \coprod_{u:i\to j} V(i)
+   \ \rightrightarrows\
+ \coprod_{i\in J} V(i)
+   \longrightarrow Z.
+\]
+The parallel arrows on the \(u\)-summand are inclusion at \(i\)
+and \(V(u)\) followed by inclusion at \(j\). Equalizing them on maps
+out gives precisely the cocone equations
+\cite[Lemma 4.14.12]{criterion:colimits}. The same description after
+observation proves preservation. Thus two kinds of operation suffice
+for uniformity for every small test category. This is the classical
+small-projective generator criterion in the case of a full dense
+family \cite[Theorem~5.26]{criterion:kelly}.
+
+\section{Choosing the observations}\label{sec:selecttests}
+
+A criterion for given tests still leaves the mathematician a choice. We give two ways to establish that a smaller list suffices and an example in which every small list in the proposed direction fails.
+
+\subsection{Which permutations must be read?}
+
+The regular test in Section~\ref{finite:marks} gives a useful distinction between choosing changes of test and choosing counts. Suppose we pay for a list of labels \(s_i\) and can use the
+corresponding permutations, their inverses and composites. For finite
+\(G\) and finite actions this budget recovers every map and separates
+objects up to isomorphism precisely when the labels generate \(G\).
+Sufficiency follows by composing along words. A proposed labelled table
+then comes from an action exactly when words equal in \(G\) act alike.
+This gives the action by choosing any word for each element.
+
+For necessity let \(H\) be the proper generated subgroup. For each
+\(K\le H\) put \(m_K=|(G/H)^K|>0\), since \(K\) fixes \(H\). Form the
+formal product of differences of finite \(G\)-sets
+\[
+            \prod_{K\le H}\bigl([G/H]-m_K[1]\bigr).
+\]
+Expand by Cartesian products and collect positive and negative summands
+as two disjoint unions. Fixed point counts add on unions and multiply
+on products. Thus the unions have equal counts for every \(K\le H\)
+but different counts for \(G\), since \(G/H\) has no global fixed
+point. They are isomorphic on restriction to \(H\). This follows by applying the table of marks to \(H\), as in Proposition~\ref{finite:detect}. The restricted bijection is a compatible
+map which cannot be equivariant for \(G\).
+
+Even for an infinite group acting on finite sets one can use points
+and labelled permutations as primitives. The regular probe itself may
+then be external to the finite subject. The condition becomes generation
+in every finite quotient. A failed quotient gives the preceding
+counterexample by inflation. Conversely the joint permutation image
+on any two finite actions is a finite quotient. Generation there makes
+every compatible function equivariant. This includes bijections, so
+also separates objects. Under this generation condition there is an
+independent test for a proposed finite table. Its labelled permutations
+must obey the following rule for some finite quotient \(Q\) of \(G\). Every word in the labels and their inverses equal to \(1\) in \(Q\) must act as the identity on the table.
+Necessity uses the finite permutation image. Conversely the word rule
+constructs an action of that quotient, which pulls back to \(G\).
+The identity between any two extensions is compatible, hence equivariant,
+so the extension is unique.
+
+\subsection{Choosing fewer operations before observing a model}\label{criterion:operations}
+
+We can ask the same question for operations other than permutations. A one-sorted equational theory gives a direct way to select tests.
+Fix a small signature, small sets of input positions \(J_s\), equations
+between terms, and a proposed set \(D\) of readable operation symbols.
+Use all small models, including empty carriers when permitted. Maps are
+functions preserving all operations. The free model on one generator
+tests points. For \(s\in D\) take the free model on \(J_s\), with
+changes reading each generator and the term obtained by applying \(s\)
+to them. Precomposition reads the inputs and output of an operation
+row. Allow identities and composites of these readings. An answer to
+the free test is exactly a tuple, by the free universal property.
+
+Here the budget charges for symbols read. All the rows of a selected
+symbol are available. Input readings must identify its rows bijectively
+with tuples, including the one empty tuple for a constant. Output
+readings then specify an operation. Compatible maps of these tables are
+determined by point functions preserving the selected operations.
+The budget need not include every map between free models, so we prove
+the following assertion directly.
+
+\begin{proposition}[Selection by one equation per omitted symbol]\label{criterion:selector}
+For each omitted \(s\), let \(A_s\) be free on its input positions with
+generic tuple \(x\). Present a second model \(B_s\) by one generator
+\([a]\) for each \(a\in A_s\), imposing, for every \(r\in D\) and tuple
+\(y\) in \(A_s\), the row
+\[
+                  [r^{A_s}(y)]=r^{B_s}([y]).
+\]
+Brackets on a tuple act componentwise. All maps are recovered exactly
+if and only if in each \(B_s\) one can derive
+\[
+                     [s^{A_s}(x)]=s^{B_s}([x]).
+\]
+For a successful selection, a proposed table with point set \(V\)
+is realized exactly under the following two conditions.
+\begin{enumerate}
+\item For each selected symbol \(r\), its input readings identify its
+rows bijectively with \(V^{J_r}\). In particular a selected constant
+has exactly one row.
+\item In the model presented by generators \([v]\) for \(v\in V\) and
+relations given by the decoded rows, \(v\mapsto[v]\) is a bijection
+onto the entire underlying set of the model.
+\end{enumerate}
+The expansion on the given points is then unique.
+\end{proposition}
+
+\begin{proof}
+Use well-founded terms modulo the congruence generated by substituted
+equations and the stated rows. These terms form a small set. Iterate term formation up to a small infinite regular cardinal strictly above all the arities, so every tuple of previously formed terms occurs at a bounded stage. Also \(A_s\) is nonempty, by a generator or by the constant \(s\) itself when \(J_s\) is empty. If there is an empty model, there are no constants and all preservation conditions out of it are vacuous. This gives the presented model, since
+evaluation factors precisely when the rows are respected. Equality
+there is derivability. The function \(a\mapsto[a]\) preserves all
+selected symbols. If the proposed equation fails this function itself
+is the counterexample. Conversely take a function preserving the selected
+symbols and any input tuple in its source. Map \(A_s\) to the source
+by that tuple and follow by the function. The resulting assignment on
+generators respects the defining rows of \(B_s\), so extends to a
+homomorphism from \(B_s\) to the target. The equation proves preservation
+of \(s\) on the chosen tuple.
+
+For a realized table the first condition is necessary by freeness,
+and evaluation back into the given expansion splits the generator map. That map preserves all selected operations by construction, hence
+all operations by the first part. Its image contains the generators,
+so it is surjective as well. Conversely transport the presented model
+along the asserted bijection. The defining rows give the selected
+operations. The identity between two expansions preserves the selected
+rows, hence every operation, proving uniqueness.
+\end{proof}
+
+For example, describe a bijection by two unary operations inverse to
+each other. Reading just the forward operation recovers every map,
+since commuting with bijections implies commuting with their inverses.
+The exact image is all bijections. Yet the inverse is not a forward
+term. Under the shift \(n\mapsto n+1\) on the integers, the nonnegative
+integers are closed under every forward term and omit the inverse
+image of zero. The same example excludes a description of the forward
+image by equations alone, since equations pass to subalgebras.
+
+\subsection{An infinite case where the direction matters}\label{criterion:space}
+
+Consider all topological spaces on small sets. No small family of
+incoming test spaces suffices, even with all changes between them.
+Here is a size argument which also explains what information is missing.
+
+Let the test spaces have underlying sets \(P_i\), with \(i\) in a
+small set. Form
+\[
+ D=\{0,1\}^{<\omega}\times
+       \left(\{*\}\sqcup\coprod_i P_i\right),\qquad X=\mathcal P(D).
+\]
+Call a subset of \(X\) bounded if it lies in the image of a function
+\(D\to X\). Subsets inherit this property, and prefixing a bit to a
+word gives room to combine two such images. Cantor's diagonal argument
+excludes \(X\) itself. Take as opens the empty set and the complements
+of bounded sets. The two closure properties just proved give a topology.
+It is not discrete, since otherwise a singleton and its complement
+would both be bounded.
+
+Every function \(p:P_i\to X\) has bounded image. For any \(U\subseteq X\),
+the open set \(X\setminus(p(P_i)\setminus U)\) has the same preimage
+under \(p\) as \(U\). Thus precisely the same functions are continuous
+into this space as into discrete \(X\). Restrictions agree literally.
+Yet a continuous injection into a discrete space would make every
+subset open, by taking the inverse image of its image. The two spaces
+are distinguishable by their maps out. The argument allows the space
+to depend on the proposed family. It does not exclude a family larger
+than the stipulated universe or a smaller subject of spaces.
+
+There is a different solution if the primitive observation is membership
+in an open set. Use points, maps to the Sierpi\'nski space
+\(\Sigma=\{0,1\}\) with opens \(\varnothing,\{1\},\Sigma\), and evaluation
+of each such map at each point. A continuous function to \(\Sigma\)
+is the characteristic function of an open set
+\cite[Chapter 2]{criterion:riehl}. We now describe the image in a category of two-sided tables, outside the one-sided presheaf construction of Section~\ref{criterion:local}. A table of points \(X\) and
+columns \(c_i:X\to\{0,1\}\) comes from a space precisely when columns are distinct
+and their true sets contain \(X\) as a member and are closed under
+binary intersections and arbitrary unions, including the empty union.
+These conditions reconstruct the topology. A map of tables takes
+points forward by \(f:X\to Y\) and column indices backward by a function \(u\) satisfying \(c_{u(j)}(x)=d_j(f(x))\), with \(d_j\) the target columns.
+The evaluation equation forces this second map uniquely. It exists
+exactly for continuous \(f\), and \((gf)^*=f^*g^*\).
+
+An independent description starts with an operation \(I\) on subsets
+preserving the whole set and binary intersections, with \(I(U)\subseteq U\)
+and \(I(I(U))=I(U)\). Its arrows obey
+\[
+             f^{-1}(I_Y(U))\subseteq I_X(f^{-1}(U)).
+\]
+Intersection preservation implies monotonicity. Fixed sets are closed
+under binary intersections, and their union is fixed since each lies
+in the interior of the union. They therefore form a topology. In the
+reverse direction take \(I(U)\) to be the union of all open subsets
+of \(U\). The two constructions are inverse because \(I(U)\) is itself
+the greatest fixed subset of \(U\). The displayed inequality sends
+opens to opens under inverse image. Conversely continuity makes the
+left side an open subset of \(f^{-1}(U)\), proving the inequality.
+These two subjects therefore give exactly the same tables and arrows,
+on infinite sets as well. The positive result uses both directions of
+observation and their evaluation pairing. The preceding obstruction
+concerns incoming probes alone.
+
+\section{What one number can report}\label{sec:cost}
+
+The opening example raises a different question. Could a better numerical report distinguish the two algebras? The answer depends on when we replace the sets by numbers. We first determine exactly what is present in a single permutation, then give a reporting law that preserves a chosen list of counts.
+
+\subsection{What a local factor remembers}\label{sec:local}
+
+For a permutation \(g\) of an \(n\)-point set, let \(a_r\) be the number of cycles of length \(r\), \(P_g\) its permutation matrix and \(N_j=|\operatorname{Fix}(g^j)|\). Counting the cycles whose lengths divide \(j\) gives
+\[
+ N_j=\sum_{r\mid j} r a_r,\qquad
+ D_g(z)=\det(I-zP_g)=\prod_{r=1}^{n}(1-z^r)^{a_r}.
+\]
+For \(j=1,\ldots,n\), subtract the already known proper-divisor terms and divide by \(j\) to recover \(a_j\). Equivalently, for \(|z|<1\) the logarithm with value zero at \(0\) satisfies
+\begin{equation}\label{eq:euler}
+ -\log D_g(z)=\sum_{j\ge1} N_j z^j/j .
+\end{equation}
+This follows by expanding each cycle factor. The reciprocal roots of \(D_g\) are the eigenvalues with their multiplicities. At an unramified prime this is the denominator of the permutation Artin factor, with the usual variable \(z=\ell^{-s}\) over \(\Q\).
+
+Over all labelled \(g\), knowing the single counts is equivalent to knowing all these polynomials. Each power is itself labelled, and the negative of the linear coefficient recovers \(N_1\). Thus \eqref{eq:six} gives the common polynomial \((1-z)^6\) at the identity and \((1-z)^2(1-z^2)^2\) at the three other elements. All powers agree. No function of these separate polynomials can distinguish the two algebras.
+
+The two complex permutation representations are isomorphic. Their characters are the single fixed-point counts, and characters determine finite-dimensional complex representations of finite groups \cite{Serre}. A linear intertwiner need not send the point basis of one action to the point basis of the other. We return to that distinction in Section~\ref{sec:end}.
+
+This gives a direct obstruction to the translation of Section~\ref{criterion:pair}. On the regular tables of \(X\) and \(Y\) every compatible bijection would preserve the intersection of the two fixed sets, which has sizes two and zero. On the linear side there is an isomorphism. A fully faithful functor reflects isomorphisms, by lifting an inverse and using faithfulness on both composites. Thus no alignment as in Theorem~\ref{criterion:comparison} can make linearization the translation on these exact objects. The obstruction persists even if every local polynomial is known exactly.
+
+\subsection{A calibrated change of cost}
+
+Following \cite{Returns,Single}, use the reciprocal cost and the signed change under a calibrated gain \(r>1\),
+\[
+ J(x)=\tfrac12(x+x^{-1})-1\quad(x>0),\qquad
+ R_r(u)=J(re^{-u})-J(e^{-u}).
+\]
+The minus sign fixes the convention for reporting \(u\). With \(b=\tfrac12\log r\),
+\begin{equation}\label{eq:invert}
+ R_r(u)=\cosh(2b-u)-\cosh u=2\sinh b\,\sinh(b-u),
+ \qquad
+ u=b-\arsinh\!\left(\frac{R_r(u)}{2\sinh b}\right).
+\end{equation}
+The derivative has magnitude at least \(2\sinh b>0\) on the whole real line.
+
+\begin{proposition}[Reporting a list of counts]\label{prop:report}
+Fix an ordered list of tests with results \(a_1,\ldots,a_m\) in \(\{0,\ldots,N\}\), where \(N,m\ge1\). Set \(a_i=0\) for \(i>m\). Choose \(0<t\le1/(N+1)\), and put
+\[
+ u(a)=\sum_{i\ge1}a_i\,t^i/i .
+\]
+The single exact value \(R_r(u(a))\) determines the ordered list. Distinct lists give responses separated by at least
+\begin{equation}\label{eq:gap}
+ 2\sinh b\,\frac{t^m}{m(m+1)}.
+\end{equation}
+The same decoding recovers any finite prefix of an infinite sequence of counts with the same bound \(N\).
+\end{proposition}
+\begin{proof}
+Invert \eqref{eq:invert}. After subtracting the known terms before index \(i\) and multiplying by \(i/t^i\), the remaining expression is \(a_i\) plus a nonnegative tail bounded by
+\[
+ N\sum_{h\ge1}\frac{i}{i+h}t^h
+ \ \le\ \frac{i}{i+1}\frac{Nt}{1-t}
+ \ \le\ \frac{i}{i+1}<1.
+\]
+Taking the floor gives \(a_i\). If the first differing index is \(i\), the larger digit exceeds the smaller by at least one. The same tail estimate gives a difference in \(u\) of at least \(t^i/(i(i+1))\). For \(i\le m\) this implies \eqref{eq:gap} by the derivative bound.
+\end{proof}
+
+For an individual Frobenius permutation take \(a_j=N_j\), \(N=n\) in the infinite sequence. Equation~\eqref{eq:euler} gives \(e^{-u}=D_g(t)\), so the response is literally the change of cost at the Euler denominator. The first \(n\) decoded terms recover the entire permutation spectrum.
+
+For the joint tests, order the tuples of length at most \(k\) in advance and use their counts in the finite list. By Proposition~\ref{prop:report}, equality of the responses is equivalent to equality of the lists. The same list can be read on atoms or on maps into fixed fields by Theorem~\ref{finite:arrows}. Thus Theorem~\ref{finite:main} gives exactly the same first ambiguity after reporting. The weighting of a list of joint tests is an explicit encoding. It has no assumed Euler product interpretation.
+
+A single real number can require many bits. Error strictly below half the gap in \eqref{eq:gap} suffices for unique nearest-list recovery among admissible lists. This guarantee becomes exponentially demanding as \(m\) grows at fixed \(t\). Constructing the number also requires the selected counts. No reduction in the number of underlying arithmetic observations follows.
+
+\paragraph{Does reconstruction force \(J\)?}
+For \(u\ge0\) even \(J(e^{-u})=\cosh u-1\) is injective. The signed change distinguishes both signs of \(u\) and has a uniform lower bound on sensitivity. Yet a different cost, \(K(x)=J(x^2)/4\), gives
+\[
+ K(re^{-u})-K(e^{-u})=\tfrac12\sinh(2b)\sinh(2b-2u).
+\]
+Its derivative in \(u\) has magnitude at least \(\sinh(2b)\ge2\sinh b\), so both recovery and the gap bound follow for this cost as well. Theorem~\ref{th:force} identifies an additional counting requirement that selects \(J\) up to scale. Even a uniquely specified reporting law cannot recover an omitted joint test.
+
+\subsection{When arithmetic counting forces the cost}\label{sec:force}
+
+There is an arithmetic reason to compare one test with two. The Euler denominator turns a disjoint union into a product. A rule defined by counting on each object must therefore work on a denominator and on its square, in the same units. A single split point has denominator \(s=1-t\). Two distinct split points have denominator \(s^2\). For example, over \(\F_5\) the polynomials \(T\) and \(T^2+1\) have one and two rational roots, respectively. Their zeta functions give the reciprocal inputs. The four-series classification in \cite{Returns} uses both orientations for both experiments. We give the three-series form \cite{ArithmeticCost}, which needs only one orientation for the pair. The argument concerns the series \(t^2/(1-t)\) studied in \cite{Herbig}. The premises differ from the functional equation approach in \cite{Reciprocal}.
+
+\begin{theorem}[One and two split points]\label{th:force}
+Let \(C:(0,\infty)\to\mathbf R\) satisfy \(C(1)=0\). Put \(s=1-t\). Assume that for real \(|t|<1\), both \(C(s)\) and \(C(s^{-1})\) are represented by convergent power series in \(t\) with bounded nonnegative integer coefficients. Assume also that at least one of \(C(s^2)\) and \(C(s^{-2})\) has such a series on the same interval, with nonnegative integer coefficients allowed to be unbounded. These conditions are equivalent to \(C(x)=2qJ(x)\) for a nonnegative integer \(q\). If the first series is primitive, meaning its coefficients have no common divisor greater than one, then \(C=2J\).
+\end{theorem}
+
+\begin{proof}
+Replacing \(C(x)\) by \(C(1/x)\) if necessary, take the pair series to be \(C(s^2)\). Write \(A(t)=C(1-t)=\sum a_i t^i\), \(g(t)=2t-t^2\) and \(B(t)=C((1-t)^2)\). Near zero \(B=A\circ g\). Differentiating twice gives
+\[
+ B''(t)=P(g(t)),\qquad P(z)=4(1-z)A''(z)-2A'(z).
+\]
+All coefficients of \(P\) are nonnegative. Indeed the local inverse \(g^{-1}(z)=1-\sqrt{1-z}\) has zero constant term and nonnegative coefficients by the binomial series. Compose \(B''\) with this inverse. Comparing coefficients of \(z^i\) yields
+\[
+ (2i+1)a_{i+1}\le 2(i+2)a_{i+2}.
+\]
+A strict decrease would imply \(2i+1\le 3a_{i+2}\) by integrality. Boundedness rules this out for large \(i\). The eventually nondecreasing sequence of bounded integers is eventually constant, say \(u\).
+
+Subtracting the constant tail as a geometric series gives \(C(x)=u/x+P_1(x)\) on \(0<x<2\) with \(P_1\) polynomial. Near zero we have
+\[
+ C(s^{-1})=us+P_1(s^{-1}).
+\]
+If \(P_1\) has degree \(d\ge2\), the coefficient of \(t^n\) for \(n\ge2\) on the right is a polynomial in \(n\) of degree \(d-1\) with nonzero leading coefficient. Indeed \(s^{-j}\) contributes \(\binom{n+j-1}{j-1}\) for \(j>0\). This contradicts the second singleton bound. Thus \(P_1\) is affine. Equality of power series extends the displayed formula throughout \(|t|<1\), covering \(x>1/2\). Together the two ranges give
+\[
+ C(x)=u/x+vx-u-v\qquad (x>0),
+\]
+where the constant follows from \(C(1)=0\). The linear coefficients at the two singleton inputs are \(u-v\) and \(v-u\). Both are nonnegative, so \(u=v=q\).
+
+Conversely \(2J(s)=t^2/(1-t)\) and \(2J(s^2)=s^2+s^{-2}-2\) have coefficient lists \((0,0,1,1,\ldots)\) and \((0,0,4,4,5,6,\ldots)\). Inversion leaves them unchanged. The first list scaled by \(q\) is primitive exactly when \(q=1\).
+\end{proof}
+
+\subsection{How finite counting gives the hypotheses}
+
+The minimum integer bound for two points is already established in \cite{Returns}. Here we start with three finite counts and require compatibility only along sequences approaching zero.
+
+There is one effective divisor of each degree on a single rational point. On two rational points a divisor of degree \(n\) is a pair of multiplicities adding to \(n\), so there are \(n+1\) choices. Give each divisor \(h\) available slots. We may mark any subset. Let \(a_n,c_n\) count the marks for the point in its two orientations, and \(b_n\) the marks for the pair in the first orientation. Require \(a_0=0\). Write \(A,D,B\) for the respective generating series. The bounds
+\[
+  0\le a_n,c_n\le h,\qquad 0\le b_n\le (n+1)h
+\]
+make the series analytic for real \(|t|<1\). Require agreement under the two changes of argument
+\begin{equation}\label{eq:marks}
+  B(t)=A(1-(1-t)^2),\qquad D(t)=A(1-(1-t)^{-1}).
+\end{equation}
+We impose these identities near zero, where both inner arguments lie in \((-1,1)\). It suffices that each equality hold on a sequence of nonzero arguments tending to zero. The sequences may differ.
+
+\begin{corollary}[Least capacity]\label{cost:capacity}
+The possible raw costs are \(2qJ\) with \(q\) a nonnegative integer satisfying \(4q\le3h\). The least \(h\) allowing a nonzero count is two. At that capacity every nonzero rule gives \(2J\).
+\end{corollary}
+\begin{proof}
+Define \(C(x)=A(1-x)\) for \(0<x\le1\) and \(C(x)=D(1-x^{-1})\) for \(x>1\). The second equality in \eqref{eq:marks} and analytic uniqueness make these expressions agree near one. Thus \(C\) is analytic on the positive axis. With \(s=1-t\), the identities \(C(s)=A(t)\), \(C(s^{-1})=D(t)\) and \(C(s^2)=B(t)\) extend from a neighbourhood of zero to the entire interval \((-1,1)\). Apply Theorem~\ref{th:force}. Degree two of the pair needs \(4q\) marks in \(3h\) slots. Conversely \(4q\le3h\) implies \(q\le h\) and allows every entry of the two displayed coefficient lists, scaled by \(q\). Choosing that many slots at each degree realizes the law.
+\end{proof}
+
+The counts determine the totals at each degree. They leave freedom in which slots to mark. In degree two, for example, the four marks for the primitive pair can be distributed as \(1,2,1\) over the three divisors. Neither the slots nor the compatibility equations follow from the mere possibility of decoding.
+
+\subsection{What fixes the unit?}\label{sec:calibration}
+
+A primitive count gives \(2J\). Why would one report half of it? The scale can be set independently by a local measurement or by a rule for combining two ratios \cite{ArithmeticCost,Reciprocal}. For a nonzero cost \(F\) define
+\[
+ \kappa(F)=\lim_{\substack{t\to0\\t\ne0}}\frac{2F(e^t)}{t^2}
+\]
+when the limit exists, and consider the identity
+\begin{equation}\label{eq:calibration}
+ F(xy)+F(x/y)=2F(x)+2F(y)+\beta F(x)F(y)
+ \qquad(x,y>0).
+\end{equation}
+For \(\beta\ne0\) this is d'Alembert's cosine equation \(g(xy)+g(x/y)=2g(x)g(y)\) in the variable \(g=1+\beta F/2\). Allowing a change of units, the nonzero reports of Theorem~\ref{th:force} have the form \(F=aJ\), \(a>0\). Since \(J(e^t)=\cosh t-1\), Taylor expansion gives \(\kappa(F)=a\), and the addition formula for \(\cosh\) gives \(\beta=2/a\). The latter coefficient is unique by taking \(x=y=2\). Within this family either \(\kappa=1\) or \(\beta=2\) selects \(J\). The three cases below show why the restriction to this family matters. \calc
+\[
+\begin{array}{lcc}
+\toprule
+\text{Report} & \kappa & \beta\\
+\midrule
+2J(x) & 2 & 1\\
+J(x) & 1 & 2\\
+J(x^2)/4 & 1 & 8\\
+\bottomrule
+\end{array}
+\]
+The last row follows by doubling the logarithmic variable and dividing by four. Even perfect decoding and unit curvature together allow this competitor.
+
+There is a second way to see exactly how much is needed. Start with an arbitrary \(F\) with \(F(1)=0\) and \(\kappa(F)=1\). The diagonal of \eqref{eq:calibration} at \(\beta=2\) suffices to force \(F=J\). Indeed, put \(f(t)=F(e^t)\), \(j(t)=\cosh t-1\). Both satisfy
+\[
+                         h(2t)=4h(t)+2h(t)^2\qquad(h=f,j).
+\]
+For fixed \(u\ne0\), put \(t=u/2^n\). As \(f(t)\sim t^2/2\), for each \(0<\epsilon<1\) and all sufficiently large \(n\),
+\[
+         j((1-\epsilon)t)\le f(t)\le j((1+\epsilon)t).
+\]
+The lower bound is positive. Iterate the increasing map \(z\mapsto4z+2z^2\) on nonnegative inputs \(n\) times. The same inequalities now hold at \(u\). Letting \(\epsilon\) tend to zero proves equality, with the value at zero supplied separately. Thus the operation that takes one split point to two, \(x\mapsto x^2\), also suffices for a calibrated functional equation. The extra input in this argument is the quadratic law for the cost of that operation.
+
+\section{Arithmetic tensor geometry and the cost of a shared bit}\label{examples:section}
+
+A response can specify what happened and still say little about what it took to make it happen. Consider two readers of a stored choice. Can they both compare their answers with the \emph{same} earlier choice? We pass from the number of distinguishable preparations to a tensor of joint answers, then ask what it costs to produce that tensor using only pairwise resources.
+
+\subsection{A reference that survives a refusal}\label{examples:choice}
+
+On the four nonidentity fifth roots of unity let \(S(z)=z^2\) and \(C(z)=z^3\). These are opposite four-cycles. Either operation, repeated \(j\) times, returns four points if \(4\mid j\) and none otherwise. Now choose \(a\in\{S,C\}\) freely, interrupt the preparation and remove the source. Only then choose \(b\) and ask how many inputs satisfy \(a(z)=b(z)\). The answer is \(4\,\mathbf 1_{a=b}\), since \(z^2=z^3\) would force \(z=1\). Asking for \(S\) distinguishes two histories that all the separate return counts merged.
+
+Let an offer \(i\in\{1,2\}\) arrive during the interruption. A later bid \(j\in\{1,2\}\) and comparison \(b\) must be able to succeed together exactly when \(j\le i\) and \(a=b\). Impose one further requirement. After a refusal the reference must still answer a new comparison. In particular, a wrong comparison cannot silently install a new reference. For instance, prepare \((1,S)\), refuse \((2,S)\), then compare with \(S\) again. The answer must still be four. A register storing \((i,a)\) can drop the offer and reuse \(a\) unchanged.
+
+Here is a precise version of the capacity argument in \cite[\S\S 2--3]{examples:choicepaper}. After the source is removed, all information available to the decision lies in a state \(x\) of a set \(R\). Preparation \((i,a)\) may leave any of a nonempty subset \(P_{i,a}\subseteq R\). A test \(t=(j,b)\) has a success set \(U_t\subseteq R\). The requirement is
+\[
+ P_{i,a}\cap U_{(j,b)}\ne\varnothing
+ \quad\Longleftrightarrow\quad j\le i\ \text{and}\ b=a .
+\]
+The witness in this intersection may depend on the test. A visible mark is a function \(c:R\to\{1,\ldots,m\}\). Within a fibre of \(c\) the residual instrument consists of the states there and the restrictions of the success sets. Its width is the greatest length of a list \((x_h,t_h)\) with \(x_h\in U_{t_h}\) and \(x_h\notin U_{t_l}\) for \(l>h\).
+
+Suppose every fibre has width at most \(E\). Choose \(x_{i,a}\in P_{i,a}\cap U_{(i,a)}\), and order the four witnesses by increasing offer, breaking ties by direction. A later test fails on every earlier witness, by the price if the offers differ and by disagreement otherwise. Each mark accounts for at most \(E\) witnesses. Thus
+\[
+                         4\le mE .
+\]
+This lower bound uses only the success relation. It remains sharp with the extra demand of reuse. Take one mark, singleton preparations \(\{(i,a)\}\) and the indicated success rule. The four states have width four. On refusal send \((i,a)\) to the stored direction \(a\), with subsequent comparison \(b'\) returning \(4\mathbf 1_{a=b'}\) and leaving \(a\) unchanged. Thus a transition rule realizes the additional requirement independently of the count. The same argument for \(n\) independent old directions with one fixed offer gives \(2^n\le mE\). The argument concerns possible successes at the decision. It assigns neither a length nor an energy to a state.
+
+\subsection{From two readers to a tensor}\label{examples:tensor}
+
+Hold the offer fixed and let \(A\) index the old direction, now called \(0\) or \(1\). Give \(B\) and \(C\) independent queries. Require the normalized joint answer to be exactly one when both match and zero otherwise. With \(n\) repetitions, group the local bits into words and write \(N=2^n\). The resulting table is
+\begin{equation}\label{examples:diag}
+ Y_N(i,j,l)=\mathbf 1_{i=j=l},\qquad
+ Y_N=\sum_{i=1}^{N} e_i\otimes e_i\otimes e_i
+     =Y_2^{\otimes n}.
+\end{equation}
+Its coordinate tests recover every entry. Allowing linear combinations at each site gives the trilinear answer \(\sum_i a_i b_i c_i\), uniquely by multilinearity. Summing over \(l\) recovers the two-site equality matrix. Requiring a common witness and fixing the coefficients are additional demands. The possible successes of a single reader do not specify amplitudes or even a simultaneous implementation. A device that allows either reader to use a register once and then erases it passes either separate test.
+
+\paragraph{Which maps do these tests recover?}
+Take as objects trilinear forms \(T\) on triples of finite-dimensional complex spaces. An arrow to \(T'\) is a triple of linear maps with
+\[
+                    T'(f v,g w,h z)=T(v,w,z).
+\]
+Use the following small full family of tests. At any one site put \(\mathbb C\) or \(\mathbb C^2\), with zero spaces elsewhere and the zero form. Also take, for each \(\lambda\in\mathbb C\), the form \((a,b,c)\mapsto\lambda abc\) on three lines. An answer to a single-site test is a vector or a pair of vectors. An answer to the last test is a triple \((v,w,z)\) with \(T(v,w,z)=\lambda\).
+
+A compatible transformation on the line answers gives three functions \(f,g,h\). Reading the two coordinate vectors determines the transformation on pairs. Reading \((a,b)\) then forces \(f(av+bv')=af(v)+bf(v')\), and likewise at the other sites. Reading all three axes of a \(\lambda\)-answer forces its image to be \((fv,gw,hz)\). Taking \(\lambda=T(v,w,z)\) gives the displayed identity for every triple. Conversely these linear maps act by composition on every answer, hence commute with all changes of test. This proves exactness. By Theorem~\ref{criterion:recover} the diagram of these answers reconstructs the form itself.
+
+For a tensor, use its trilinear form on the three dual spaces. A restriction sending a resource to an output gives just such an arrow \emph{from the output form to the resource form}, by transposing the three local maps. Conversely, finite-dimensional double duality transposes any such arrow back to a restriction. Thus the tests determine whether a particular product of wires suffices for an exact output. To minimize over products we still need to say which ones are available and what they cost.
+
+\paragraph{What is charged.}
+Place \(A,B,C\) at the vertices of a unit equilateral triangle in the Euclidean plane. The only resources are products of two-site wires
+\(\sum_{a=1}^d e_a\otimes e_a\), with a trivial factor at the unused site. A wire between \(u,v\) costs \(\|u-v\|_2\log_2 d\). Add these charges in a product. At each site a free complex linear map may mix \emph{all} its incident registers, including across copies. The tensor product of these three maps is a restriction. No map reads a remote register.
+
+For each \(n\) permit \(s_n\ge1\) summands, each a restriction of its own wire product, with \(\log_2 s_n=o(n)\). Let \(Z_n\) be their sum and \(W_n\) the \emph{largest} wire charge of a product used by any one summand. Demand
+\begin{equation}\label{examples:errors}
+\begin{gathered}
+ Y_N=Z_n+G_n+L_n,\qquad Z_n\in 2^{-b_n}\mathbb Z^{N^3},\qquad
+ G_n\in 2^{q_n}\mathbb Z^{N^3},\\
+ b_n\in\mathbb Z_{\ge0},\quad q_n\in\mathbb Z_{\ge1},\qquad
+ b_n/q_n\longrightarrow0,\qquad
+ \|L_n\|_F/\sqrt N\longrightarrow0 .
+\end{gathered}
+\end{equation}
+The norm is Euclidean on entries, including zeros. The target has \(N\) ones. There is no norm bound on \(G_n\) and no congruence condition on \(L_n\). The denominator bound concerns the sum \(Z_n\). This model does not charge the work of evaluating a local map.
+
+\begin{theorem}[A shared bit]\label{examples:rate}
+Under these rules the infimum of \(\limsup_n W_n/n\) is \(3/2\). Every admissible family has \(\liminf_n W_n/n\ge3/2\). One exact restriction per block, with zero-one local matrices, attains the limiting rate. For two sites at unit distance the diagonal has rate \(1\).
+\end{theorem}
+
+\begin{proof}
+First consider one product and exact output. Let \(d_A,d_B,d_C\) be the products of the wire dimensions incident at the respective sites. Each one-site flattening of \(Y_N\) has rank \(N\), since its rows have disjoint nonempty supports. Local maps cannot increase these ranks, so each \(d_i\ge N\). Each wire contributes to two products, giving
+\[
+                  2^{2W_n}=d_A d_B d_C\ge N^3 .
+\]
+This proves the lower bound for one exact restriction. A sum can use different products, and a congruence error can have arbitrarily large entries. For these two freedoms we use the following planar estimate.
+
+\boundinput\ We state the input from \cite[Theorem 1.1, (1.1)]{examples:atg}. For a finite nonempty set \(S\) in the Euclidean plane write \(\Delta(S)\) for half its convex hull perimeter, with segment value its length and singleton value zero. There exists a compatible system of functionals \(H_S\) on complex tensors, unchanged by adjoining trivial sites, assigning \(\Delta(I)\log_2 d\) to a diagonal of size \(d\) on \(I\subseteq S\), \(I\ne\varnothing\). For positive diameter, \(H_S=\Delta(S)\log_2\varphi_S\), where \(\varphi_S\) is zero on zero, one on nonzero simple tensors, monotone under restriction, multiplicative on products and additive on direct sums with separate blocks at every site.
+
+Let \(P\) be the pointwise supremum over all such systems on the whole plane. For a product \(Y\) of diagonals with \(D_Y\) entries and \(Y=Z+G+L\) satisfying the two entry conditions in \eqref{examples:errors} with integers \(b\ge0,\ q\ge1\), put
+\[
+ a=\log_2(1+3\|L\|_F/\|Y\|_F)+b/(b+q).
+\]
+The estimate, for \(a<1\), is
+\[
+ (1-a)(P(Y)-P(Z))\le a\,\operatorname{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3 .
+\]
+In particular no integrality condition is placed on the individual maps producing \(Z\). The sum is dyadic, and \(L\) is then dyadic by subtraction.
+
+Apply this with the three vertices, \(Y=Y_N\) and \(\varphi=\varphi_S\). Every system has \(H_S(Y_N)=3n/2\), so \(P(Y_N)=3n/2\). Form the block direct sum of the summands. At each site map every block to the common output space by the identity in its coordinates. The three maps together realize the ordinary sum, since there are no mixed blocks. Multiplicativity prices each wire product, and monotonicity bounds its restriction. Consequently
+\[
+ \varphi(Z_n)\le s_n\,2^{2W_n/3},\qquad
+ P(Z_n)\le W_n+\tfrac32\log_2 s_n .
+\]
+Set \(a_n=\log_2(1+3\|L_n\|_F/\sqrt N)+b_n/(b_n+q_n)\). The diameter is one and the table has \(2^{3n}\) entries. For \(a_n<1\), the planar estimate gives
+\[
+ (1-a_n)(3n/2-P(Z_n))\le 3na_n+\tfrac32\log_2 3 .
+\]
+Thus, uniformly in the maps and the two errors,
+\begin{equation}\label{examples:finite}
+ \frac{W_n}{n}\ge \frac32-
+ \frac{3a_n+3\log_2(3)/(2n)}{1-a_n}
+ -\frac{3\log_2 s_n}{2n}.
+\end{equation}
+Both losses vanish. For two sites Corollary 1.2 of \cite{examples:atg} gives the segment length, attained by the wire itself.
+
+For the reverse inequality we give the local matrices. The asymptotic conversion for exact triangle tensors is classical. Strassen's theorem on tight tensors gives two shared bits per copy of the binary triangle in the limit \cite[Theorem 1.1.31 and Example 1.1.33]{CVZ}. The following construction exhibits the overhead for each block length. Put
+\(m=\lfloor\sqrt{n/2}\rfloor,\ k=m+2,\ d=2^k\), and let \([d]=\{0,\ldots,d-1\}\). Group the pairs \((x,y)\in[d]^k\times[d]^k\) by the integer \(\|x-y\|^2\). The number of possible values is at most \(kd^2\le 2^{3k}\). There are \(2^{2k^2}\) pairs, and \(n<2(m+1)^2\) gives \(2k^2-3k\ge n\). Choose \(N\) distinct pairs on one level, denoted \((x_i,y_i)\), and set \(z_i=x_i+y_i\) with coordinatewise integer addition.
+
+Use independent wires \(x\in[d]^k\) on \(AB\), \(y\in[d]^k\) on \(AC\), and \(z\in[2d]^k\) on \(BC\). In each matrix, row \(i\) has a single one at the indicated column and zeros elsewhere. \calc
+\[
+\begin{array}{c|ccc}
+  \text{site}& A&B&C\\ \hline
+  \text{input column for row }i &(x_i,y_i)&(x_i,z_i)&(y_i,z_i)
+\end{array}
+\]
+For the coefficient \((i,j,l)\) a summation index survives precisely if
+\(x_i=x_j,\ y_i=y_l,\ z_j=z_l\). Writing \(v_i=x_i-y_i\) gives \(2v_i=v_j+v_l\). Therefore
+\[
+  \|v_j-v_l\|^2=2\|v_j\|^2+2\|v_l\|^2-4\|v_i\|^2=0 .
+\]
+Equal sums and differences force the two pairs to coincide. The first two tests then force the third pair to be the same. On the diagonal the unique index is \((x_i,y_i,z_i)\). This proves the coefficient identity, including multiplicity.
+
+Take \(s_n=1,\ b_n=0,\ q_n=1,\ G_n=L_n=0\). The wire charge is
+\[
+ W_n=k^2+k^2+k(k+1)=3k^2+k
+ \le \tfrac32 n+13m+14 .
+\]
+The overhead per copy tends to zero. This proves the rate.
+\end{proof}
+
+For one exact copy in a single product the cost is two. Every site must meet a nontrivial wire because each one-site flattening has rank two. A wire meets only two sites, so at least two wires of dimension at least two are necessary. Two binary wires meeting at \(A\) suffice by testing equality there. Blocking the copies saves half a unit per bit in the limit. It also costs half a unit more to share the bit at three sites than at two.
+
+\paragraph{Where the physical inference stops.}
+The same answer table can reside in a single register that answers both queries and remains unchanged after refusal. It needs no prescribed spatial wires. Even within the tensor model, multiplying every distance by \(c>0\) preserves every test, error and admissible map while multiplying every charge, hence the optimum, by \(c\). This disproves determination of the price by the test data alone. To transfer the lower bound to a device one would need, for each block, a simulation by \eqref{examples:errors} with wire charge at most the device cost plus \(o(n)\). Equality would further require implementing the construction at that cost, including restoration if it is charged. The tensor identity describes outputs. It supplies no dynamics for restoring a reference.
+
+\subsection{The shared projection and its limit}\label{examples:projection}
+
+For a finite group \(H\) acting by \(\rho\) on a finite-dimensional complex vector space and an irreducible character \(\chi\), the operator
+\begin{equation}\label{examples:idempotent}
+ P_\chi=\frac{\chi(1)}{|H|}\sum_{g\in H}\chi(g^{-1})\rho(g)
+\end{equation}
+is the classical projector onto all copies of that type \cite{Serre}. Indeed the coefficients are constant on conjugacy classes, so on an irreducible summand the operator is scalar. Character orthogonality gives trace \(\chi(1)\) on the matching type and zero otherwise. Division by the dimension gives the asserted projector. Applying it to a vector requires the action matrices. The character table together with the character of the given action determines the multiplicities.
+
+To see what a projection can test, take a tree of sites and root the tree. Each edge cuts off a subtree. Here \(H\) is the symmetric group on the copies. A permutation acts simultaneously on the slots of the sites in that subtree. Projectors for disjoint sides commute. For nested sides a permutation of the larger side conjugates the smaller action by that permutation, fixing its central sum. Thus one can ask whether a \emph{product} of these projectors survives. For an example of joint projection, on two copies of \(Y_2\) let \(\tau_i\) swap the two slots at site \(i\), and set \(P_i^-=(1-\tau_i)/2\). At the word triple \((01,01,01)\) the coefficients after one and after two such projections are \(1/2\) and \(1/4\). A partial swap breaks equality. Yet all three projections together give zero. Swapping both copies at every site fixes the original tensor and acts by \((-1)^3\) on the projected space.
+
+In the next example we use the same projector with a Galois group acting on the roots of a polynomial. In both cases one must specify the action and the subspace being selected. Knowing which projections survive does not determine the side lengths. The planar stability estimate in \eqref{examples:finite} is a further theorem.
+
+\section{Langlands reciprocity and the information at a prime}\label{examples:langlands}
+
+A local factor specifies the eigenvalues of one Frobenius element. What makes a family of such factors come from a single global object? We give an exact criterion, outside finitely many primes, for finite-order characters over \(\Q\). For a nonabelian example we can do something different. We identify a specific global object, prove agreement at every good prime and show why a rule based on a fixed modulus cannot predict its traces.
+
+\subsection{What a congruence can predict}\label{examples:abelian}
+
+There is an exact arithmetic comparison in dimension one. Over \(\mathbb Q\), continuous finite-image complex characters of the id\`ele class group correspond to Galois characters factoring through cyclotomic fields. At a good prime the two values agree if we use arithmetic Frobenius and the following convention for a uniformizer.
+
+An id\`ele is a tuple \(x=(x_\infty,(x_p))\) of nonzero local numbers, with \(x_p\) a unit almost everywhere. Write it uniquely as
+\[
+ x=(at,(au_p)_p),\qquad
+ a=\operatorname{sgn}(x_\infty)\prod_p p^{v_p(x_p)},\quad
+ t>0,\quad u\in\prod_p\mathbb Z_p^\times .
+\]
+An id\`ele class character kills diagonal \(a\). Finite image and continuity kill the connected positive real factor. An open kernel on the unit product contains the kernel of reduction \(r_m\) modulo some \(m\), by the product topology. Reduction is onto by local lifting and the Chinese remainder theorem. Thus every such character has the form
+\[
+             x\longmapsto \chi\big(r_m(u)^{-1}\big),
+ \qquad \chi\colon(\mathbb Z/m\mathbb Z)^\times\longrightarrow\mathbb C^\times .
+\]
+Conversely this formula gives a continuous finite-image class character. On the id\`ele equal to \(p\) at \(p\) and one elsewhere, \(a=p\). For \(p\nmid m\), the unit part at every prime dividing \(m\) is \(p^{-1}\), so the character gives \(\chi(p)\).
+
+On the Galois side send \(\sigma\) to \(\chi(d)\) when \(\sigma(\zeta_m)=\zeta_m^d\). The cyclotomic Galois isomorphism gives all characters at that level. Arithmetic Frobenius gives \(d=p\bmod m\). Passing to a common multiple of two levels just pulls back both residue characters. This proves independence of presentation, compatibility with products, and agreement of intertwining maps. Indeed a scalar intertwines two lines precisely when it is zero or their characters agree. Extending the image statement to \emph{all} continuous finite-image absolute Galois characters uses Kronecker--Weber \cite{examples:kw}, applied to the abelian field fixed by the kernel.
+
+There is also a test on the prime values themselves. A function \(h\) from primes to \(\mathbb C^\times\) arises this way outside a finite set precisely when for some \(m\) and cutoff, all primes \(p,q,l\) beyond it and prime to \(m\) satisfy
+\[
+                    l\equiv pq\pmod m \ \Longrightarrow\
+                    h(l)=h(p)h(q).
+\]
+Necessity follows by multiplication. For sufficiency, Dirichlet's theorem supplies arbitrarily large primes in each unit class \cite{examples:analytic}. Taking all three primes in the identity class, with repetitions allowed, gives value one there. Taking \(q\) in that class shows constancy on each class. The same test now gives a character, unique after passage to a common level. A congruence lookup without multiplication would be a weaker condition. We will prove that the trace of a specific cubic fails even that weaker test.
+
+\subsection{One signed reading at a prime}\label{examples:cubic}
+
+Consider the classical example of \(X^3-2\) \cite{Kato,Rosen,LMFDB}. Let \(p>3\) be prime. On the three roots of \(X^3-2\) over \(\overline{\mathbb F}_p\), write \(P_p\) for the permutation matrix of \(x\mapsto x^p\). These roots are distinct. Over \(\mathbb Q\) the polynomial is Eisenstein at two and has discriminant \(-108\). Its transitive Galois group contains an odd permutation, hence is \(S_3\). The roots are \(\sqrt[3]2\) times the three cube roots of unity. At \(p>3\) their reductions are distinct, so inertia fixes them and the reduced permutation represents arithmetic Frobenius.
+
+Let \(N_j=\operatorname{tr}(P_p^j)\) count roots over \(\mathbb F_{p^j}\) and \(c_d\) count cycles of length \(d\). With \(T\) a local variable,
+\[
+ E_p(T)=\det(I-TP_p)=\prod_d(1-T^d)^{c_d},\qquad
+ -\log E_p(T)=\sum_{j\ge1}\frac{N_j}{j}T^j\quad(0<T<1).
+\]
+A \(d\)-cycle contributes \(d\) returns at multiples of \(d\), proving both formulas by the cycle eigenvalues and the power series for the logarithm. Put \(D=E_p(1/3)>0\) and \(u=-\log D\). At this probe the general sufficient bound \(t\le1/(n+1)\) in Proposition~\ref{prop:report} need not apply. We know the inputs are permutations, so we can instead enumerate the spectra. A known gain \(r>1\) reports
+\begin{equation}\label{examples:gain}
+ y=R_r(u)=J(rD)-J(D)=\frac{r-1}{2}\left(D-\frac1{rD}\right),
+ \qquad D=\frac{y}{r-1}+\sqrt{\left(\frac{y}{r-1}\right)^2+\frac1r}.
+\end{equation}
+The quadratic has exactly one positive root. Here \(1/3\) is a fixed probe, independent of \(p\). The Euler factor below will use \(T=p^{-s}\). At degree three the three possibilities can be distinguished directly \cite{Single}.
+
+The line of constant vectors has eigenvalue one for every permutation. Its projection is the \(S_3\)-average in \eqref{examples:idempotent}, which replaces all coordinates by their mean. On the complementary plane \(V=\{(x_1,x_2,x_3):\sum x_i=0\}\) write \(\rho_p=P_p|_V\). The \(S_3\)-action here is irreducible. Given a nonzero vector in an invariant subspace of \(V\), choose a transposition of two unequal coordinates. Subtracting the transposed vector gives a nonzero multiple of a coordinate difference, and its translates span the plane. Consequently
+\begin{equation}\label{examples:plane}
+ \frac{E_p(T)}{1-T}=1-t_pT+\epsilon_pT^2,\qquad
+ t_p=N_1-1,\quad \epsilon_p=\operatorname{sgn}(P_p)
+ =\left(\frac{-3}{p}\right).
+\end{equation}
+Indeed Frobenius multiplies the alternating product of root differences by its sign. Its square is \(-108=36(-3)\), giving the symbol by Euler's criterion. Equivalently \(\epsilon_p=1\) for \(p\equiv1\bmod3\) and \(-1\) otherwise, since the quadratic field is \(\mathbb Q(\sqrt{-3})=\mathbb Q(\zeta_3)\).
+
+One prime illustrates each of the three cycle types. \calc
+
+\begin{center}
+\small
+\begin{tabular}{@{}rclcccr@{}}
+\toprule
+\(p\)& roots mod \(p\)&cycles& \(D\)& \(y\) at \(r=2\)& \((t_p,\epsilon_p)\)& \(E_p(T)/(1-T)\)\\
+\midrule
+31 & \(4,7,20\)& \(1+1+1\)& \(8/27\)& \(-601/864\)& \((2,1)\)& \((1-T)^2\)\\
+5 & \(3\)& \(1+2\)& \(16/27\)& \(-217/1728\)& \((0,-1)\)& \(1-T^2\)\\
+7 & \(\varnothing\)& \(3\)& \(26/27\)& \(623/2808\)& \((-1,1)\)& \(1+T+T^2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cubing the displayed roots gives \(2\) in each field. At \(5\) cubing permutes the units, and at \(7\) the nonzero cubes are \(1,-1\). In the middle row, for example, the reading gives \(16/27=(1-1/3)(1-1/9)\). Removing the fixed line leaves eigenvalues \(1,-1\), so a zero trace here still determines a nontrivial local factor.
+
+\paragraph{Precision and work.}
+Write \(y_r(x)=J(rx)-J(x)\). For \(0<x<x'\),
+\[
+ y_r(x')-y_r(x)=\frac{r-1}{2}(x'-x)\left(1+\frac{1}{rxx'}\right).
+\]
+The exact worst-case noise threshold for this cubic is half the smaller adjacent gap on \(8/27,16/27,26/27\). Below it the nearest reading is unique. At the threshold the midpoint of the closest pair is ambiguous. For \(r=2\) the threshold is \(7805/44928\). An error bound \(2^{-3}\) suffices, whereas \(2^{-2}\) does not. At \(r=1\) all readings vanish. Without calibration a single signed value need not distinguish the rows, since for each \(D\) the gain \(r=D^{-2}>1\) gives zero.
+
+Decoding requires just two threshold comparisons after calibration. Producing the input is a different cost. Here one can count roots by trying \(p\) residues, or use cyclicity of \(\mathbb F_p^\times\). If \(p\equiv2\bmod3\) there is one root. Otherwise \(2^{(p-1)/3}=1\) in the field gives three and failure gives zero, using \(O(\log p)\) modular multiplications by repeated squaring. This already determines the row. The reporting step alone provides no faster acquisition method.
+
+At fixed gain and known degree \(n\), distinct permutation spectra give distinct grid values with denominator \(3^n\) at this probe \cite{Single}. Indeed the numerator is \(\prod_d(3^d-1)^{c_d}\), prime to three. For \(d\ge3\), Zsigmondy's theorem \cite{examples:zsig} supplies a prime divisor of \(3^d-1\) absent from every earlier factor. Starting with the largest possible length, take the valuation at such a prime and divide by its valuation in \(3^d-1\). Remove the recovered factors and descend. For remaining degree \(s=c_1+2c_2\), the residual product is \(2^{c_1+3c_2}=2^{s+c_2}\), fixing both counts. This last relation also occurs in the polynomial totient problem \cite[Theorem 3.1(2)]{LiSha}.
+
+The gap formula then gives separation at least \((r-1)/(2\cdot3^n)\). Conversely, for \(n\ge2\), a single \(n\)-cycle and two cycles of lengths \(\lfloor n/2\rfloor,\lceil n/2\rceil\) give ratios at least \(4/9\) differing by at most \(2\cdot3^{-\lfloor n/2\rfloor}\). On this interval the factor multiplying the difference of the two ratios is bounded at fixed gain. Thus worst-case fractional precision grows linearly in \(n\) for this encoding.
+
+\subsection{One form for every good prime}\label{examples:eta}
+
+Write \(q=e^{2\pi iz}\) for \(\operatorname{Im}z>0\), and
+\(\eta(z)=q^{1/24}\prod_{j\ge1}(1-q^j)\), with the leading power interpreted as \(e^{2\pi iz/24}\).
+The modular input is explicit. Ono \cite[p.~356, proof of Corollary 2]{examples:ono} identifies
+\[
+ f(z)=\eta(6z)\eta(18z)=\sum_{n\ge1}a_nq^n
+       \in S_1\big(\Gamma_0(108),\chi_{-3}\big)
+\]
+as a newform, where \(\chi_{-3}(p)=\big(\frac{-3}{p}\big)\) at the good primes. Its first term is \(q\), so it is normalized. Write \(L_p(f,s)=\sum_{j\ge0}a_{p^j}p^{-js}\) for its Euler factor. The relation of this eta product to the splitting of \(X^3-2\) is classical \cite[eq.~(1.4)]{Rosen}. We give the calculation for all three cycle types, so that the change from a permutation to a two-dimensional parameter is explicit.
+
+\begin{theorem}[The cubic factor]\label{examples:match}
+For every prime \(p>3\),
+\[
+ a_p=\#\{x\in\mathbb F_p:x^3=2\}-1=t_p,\qquad
+ L_p(f,s)=\frac1{1-a_p p^{-s}+\chi_{-3}(p)p^{-2s}}
+           =\frac{1-p^{-s}}{E_p(p^{-s})}.
+\]
+\end{theorem}
+
+\begin{proof}
+Euler's pentagonal identity \cite{examples:euler} applied twice gives
+\begin{equation}\label{examples:pent}
+ f(z)=\sum_{a,b\in\mathbb Z}(-1)^{a+b}
+       q^{((6a+1)^2+3(6b+1)^2)/4}.
+\end{equation}
+Every exponent is \(1\bmod3\). For \(p\equiv2\bmod3\) the coefficient is zero and cubing is bijective, as required. Suppose henceforth \(p\equiv1\bmod3\).
+
+\emph{Which solutions contribute?}
+Let \(\omega=(-1+\sqrt{-3})/2\). The norm of \(u+v\omega\) is
+\(Q(u,v)=u^2-uv+v^2\). Multiply the element
+\((6a+1+(6b+1)\sqrt{-3})/2\) by the unit \(-\omega\). Its coordinates are
+\[
+               u=1+6b,\qquad v=3(b-a).
+\]
+Its norm is the exponent in \eqref{examples:pent}. Call a pair primary here if
+\(u\equiv1,\ v\equiv0\pmod3\). Among primary pairs, exactly those with \(u\) odd arise, uniquely by \(b=(u-1)/6,\ a=b-v/3\). For these, \(a+b\equiv v\bmod2\). Thus \(a_p\) sums the following weights over \emph{all} primary pairs of norm \(p\),
+\[
+ w(u,v)=
+ \begin{cases}
+ 0& u\text{ even},\\
+ 1& u\text{ odd and }v\text{ even},\\
+ -1& u,v\text{ odd}.
+ \end{cases}
+\]
+
+\emph{Finding one pair and its parity.}
+Choose a character \(\xi\) of order three on \(\mathbb F_p^\times\), extended by zero at zero, with values on the units in \(\{1,\omega,\omega^2\}\). Set
+\[
+       B=-\sum_{x\in\mathbb F_p}\xi(x)\xi(1-x)=u+v\omega .
+\]
+We verify three properties of this Jacobi sum. First \(Q(u,v)=p\). For any nontrivial multiplicative character \(\psi\) write
+\(G(\psi)=\sum_x\psi(x)e^{2\pi ix/p}\).
+Extend the character by zero. In the squared absolute value put \(x=ty\) for \(y\ne0\). The inner additive sum over \(y\ne0\) is \(p-1\) if \(t=1\) and \(-1\) otherwise. Since \(\sum_t\psi(t)=0\), this gives \(|G(\psi)|^2=p\). In \(G(\xi)^2\), group terms by \(s=x+y\). The group at zero vanishes since \(\xi^2\) is nontrivial. At \(s\ne0\) substitute \(x=st,\ y=s(1-t)\). Hence \(G(\xi)^2=-B G(\xi^2)\), proving the norm formula.
+
+Second \(B\equiv1\pmod{3\mathbb Z[\omega]}\). Put \(\lambda=1-\omega\), so \(\lambda^2=-3\omega\) and \(\omega^j\equiv1-j\lambda\bmod\lambda^2\). Over \(x\ne0,1\) write \(\xi(x)=\omega^{j_x}\) with \(j_x=0,1,2\). Each exponent occurs \((p-1)/3\) times on the units, and removing \(1\) removes exponent zero. Since \(0+1+2=3\), both \(\sum j_x\) and \(\sum j_{1-x}\) are divisible by three. The constant term of the negative sum is \(-(p-2)\equiv1\bmod3\), proving primarity.
+
+Third, pair \(x\) with \(1-x\) modulo two. Only \(x=1/2\) remains, so
+\[
+                B\equiv \xi(1/4)=\xi(2)\pmod{2\mathbb Z[\omega]} .
+\]
+The three cube roots remain distinct since \(X^2+X+1\) is irreducible over \(\mathbb F_2\). Therefore \(u\) odd and \(v\) even is equivalent to \(\xi(2)=1\), precisely the case when two is a cube.
+
+\emph{Why there are only two pairs.}
+The conjugate pair \((u-v,-v)\) is also primary of norm \(p\). It is distinct since \(p\) is not a square. For any other primary candidate \((x,y)\) of that norm,
+\[
+ (uy-vx)((u-v)y+vx)=Q(u,v)y^2-v^2Q(x,y)=p(y^2-v^2).
+\]
+The prime divides one factor. Conjugate the first pair if necessary so that \(p\mid D_0=uy-vx\). Primarity gives \(3\mid D_0\), while
+\[
+ (2ux-uy-vx+2vy)^2+3D_0^2=4p^2 .
+\]
+It follows that \(D_0=0\). The two vectors are proportional and have the same positive norm. Their first coordinates modulo three exclude opposite signs. This exhausts the possibilities.
+
+If \(v\) is even, odd norm forces \(u\) odd and both weights equal one. If \(v\) is odd, exactly one of \(u,u-v\) is odd, giving total weight \(-1\). We obtain \(a_p=2\) in the cube case and \(-1\) otherwise, in agreement with the three or zero roots. This proves the trace assertion for every good prime.
+
+Finally the normalized weight-one Hecke operator at \(p\nmid108\) has coefficient \(a_{pn}+\chi_{-3}(p)a_{n/p}\) at \(q^n\), with the second coefficient zero for \(p\nmid n\). Comparing at \(n=1\) gives eigenvalue \(a_p\). Taking \(n=p^j\) then yields
+\[
+ \sum_{j\ge0}a_{p^j}T^j=(1-a_pT+\chi_{-3}(p)T^2)^{-1}.
+\]
+The determinant contributes \(p^{1-1}=1\) times the character. Substitution into \eqref{examples:plane} proves the asserted factor.
+\end{proof}
+
+For a quick independent comparison, putting \(v=q^6\) in the product gives
+\[
+ f(z)=q\big(1-v-v^2-v^3+v^4+2v^5+O(v^6)\big).
+\]
+Thus \(a_{31}=2,\ a_5=0,\ a_7=-1\). If \(\alpha,\beta\) are the plane eigenvalues, the roots of \(X^2-a_p X+\chi_{-3}(p)\), then \(N_j-1=\alpha^j+\beta^j\). These traces differ in general from the coefficients of the reciprocal factor. For example \(N_2-1=a_p^2-2\epsilon_p\) whereas \(a_{p^2}=a_p^2-\epsilon_p\). We use arithmetic Frobenius throughout. Inverting this particular permutation leaves its multiset unchanged. There is no extra square-root scaling in weight one. No assertion at two or three is needed.
+
+\subsection{Why a fixed modulus fails}\label{examples:barrier}
+
+Even a table with one arbitrary entry per residue class cannot predict \(a_p\) outside a finite set. Fix \(m\ge1\), take \(K=\mathbb Q(\zeta_{6m})\), let \(L\) be the splitting field of the cubic, and put \(E=KL\). Both \(K\) and \(E\) are Galois over \(\mathbb Q\), and \(E\ne K\) because an abelian extension cannot contain the nonabelian Galois extension \(L\).
+
+Here is the precise supply of primes required. For a finite Galois number field \(F\) of degree \(d_F\), the Euler product and the simple pole of its Dedekind zeta function at one \cite{examples:analytic} give, as real \(s\downarrow1\),
+\[
+ \sum_{p\ {\rm split\ completely\ in}\ F} p^{-s}
+   =\frac{1}{d_F}\log\frac1{s-1}+O_F(1).
+\]
+Indeed the first powers of degree-one unramified prime ideals in \(\log\zeta_F(s)\) give \(d_F\) terms at each completely split prime and none elsewhere. Higher powers and higher residue degrees are bounded in total by a constant times \(\sum_p p^{-2}\). Ramification affects only finitely many primes.
+
+The formula for \(E\) supplies arbitrarily large completely split primes. Subtracting it from the formula for \(K\) gives a positive leading coefficient \(1/[K:\mathbb Q]-1/[E:\mathbb Q]\). Thus there are also arbitrarily large primes splitting in \(K\) but not in \(E\). Both classes are \(1\bmod 6m\). The first has trace two. For the second the action on the cube roots of unity is trivial, but that on \(L\) is nontrivial since \(K,L\) generate \(E\). It is a three-cycle and has trace \(-1\). The two classes defeat every cutoff for the same modulus. In fact each class has divergent sum of reciprocal primes, since the respective sums tend to infinity as \(s\downarrow1\).
+
+\subsection{What the correspondence adds}\label{examples:scope}
+
+One calibrated reading, interpreted using the degree and the list of possible permutations, yields the local spectrum by \eqref{examples:gain}. The splitting field of the cubic and its action identify the constant line, the plane and the common representation across primes. The coefficient calculation identifies a single series, and the newform theorem supplies its modular transformation law and Hecke structure. These global requirements tie the separate answers together. They do not follow from invertibility of the scalar response.
+
+Theorem~\ref{criterion:comparison} requires one compatible identification. Cycle lengths determine the action of each cyclic subgroup generated by Frobenius. Yet in \eqref{eq:six} the two actions are isomorphic on every cyclic subgroup and no single bijection works for all of them.
+
+For comparison, the general \(\mathrm{GL}_n\) release \cite{examples:gln} states a strong Artin result over number fields. For data satisfying its local correspondence hypotheses, a continuous finite-dimensional complex representation of the absolute Galois group has a matching family of local parameters. At finite places this identifies the Weil action up to conjugacy, with zero monodromy. There is also an archimedean condition. The family is isobaric at exponent zero and cuspidal precisely for an irreducible representation. The release also provides existence of its local data. This is a statement about representations. It neither identifies this particular eta product from a scalar reading nor singles out a permutation basis. Theorem~\ref{examples:match} uses the specific classical newform input and verifies the good factors directly.
+
+\section{What the theory unifies}\label{sec:end}
+
+Return to the six points of each algebra. Ask a representation theorist for the projector onto the common invariant subspace. Formula~\eqref{examples:idempotent} gives
+\[
+                 \tfrac14(I+P_s+P_t+P_{st}).
+\]
+Its trace on either side is \((6+2+2+2)/4=3\). Now ask how many of the six original basis vectors the projector fixes. On one side there are two. On the other there are none. Both answers are exact. The second question uses information that a change of basis can erase.
+
+That distinction tells us what a unification theorem must preserve. The bijections in \eqref{finite:field} let us follow a point through a change of test in three different subjects. A proof about its stabilizer therefore gives an optimal bound on the dimension of an algebra. After passing to the complex representation, even a complete solution of the linear correspondence can leave the original question undecided.
+
+Theorems~\ref{criterion:recover} and~\ref{criterion:comparison} turn translation into two constructions of the object specified by one table. Theorems~\ref{criterion:uniform} and~\ref{criterion:partial} decide when common rules and evidence force the same tables. For trilinear forms the tests recover the allowed maps. Pricing the wires still requires the placement of the three sites.
+
+Which observations can we omit? For the biquadratic extension, two quadratic fields suffice in dimension three, all three become necessary in dimension four, and the base field itself becomes necessary in dimension six. At that last step the missing observation has a familiar description. Of the two points fixed at \(5\), how many are still fixed at \(7\)? For \(A\) both are. For \(B\) neither is.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{examples:gln}
+Anonymous. \emph{Langlands reciprocity for \(\mathrm{GL}_n\) over number fields}.
+\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{Release at 9924a353b78b}, December 2026.
+See the statements on local parameters, existence of local correspondence data and the strong Artin conjecture.
+
+\bibitem{finite:barr} M.~Barr and C.~Wells.
+\href{https://www.math.mcgill.ca/barr/papers/ctcs.pdf}{\emph{Category Theory for Computing Science}}.
+Online edition, Example 3.4.6, pp.~87--88.
+
+\bibitem{finite:bartel} A.~Bartel and T.~Dokchitser.
+\href{https://doi.org/10.4171/JEMS/563}{Brauer relations in finite groups}.
+\emph{Journal of the European Mathematical Society} \textbf{17} (2015), 2473--2512.
+Numbering follows the \href{https://arxiv.org/abs/1103.2047}{preprint}.
+
+\bibitem{Bouc} S.~Bouc and J.~Th\'evenaz.
+\href{https://arxiv.org/abs/0911.1243}{The primitive idempotents of the \(p\)-permutation ring}. arXiv:0911.1243 (2009), formula (4.4).
+
+\bibitem{CVZ} M.~Christandl, P.~Vrana and J.~Zuiddam.
+\href{https://arxiv.org/abs/1609.07476}{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}.
+arXiv:1609.07476, Theorem 1.1.31 and Example 1.1.33.
+
+\bibitem{Dawar} A.~Dawar, T.~Jakl and L.~Reggio.
+\href{https://arxiv.org/abs/2105.03274}{Lov\'asz-type theorems and game comonads}.
+arXiv:2105.03274 (2021), \S3.
+
+\bibitem{examples:euler}
+L.~Euler. \emph{A demonstration of a theorem on the order observed in the sums of divisors}. E244, English translation by J.~Bell.
+\href{https://arxiv.org/abs/math/0507201}{arXiv:math/0507201}.
+
+\bibitem{finite:gluck} D.~Gluck.
+\href{https://doi.org/10.1215/ijm/1256047365}{Idempotent formula for the Burnside algebra with applications to the \(p\)-subgroup simplicial complex}.
+\emph{Illinois Journal of Mathematics} \textbf{25} (1981), 63--67.
+
+\bibitem{Herbig} H.-C.~Herbig, D.~Herden and C.~Seaton.
+\href{https://arxiv.org/abs/1404.1022}{On compositions with \(x^2/(1-x)\)}.
+arXiv:1404.1022 (2014).
+
+\bibitem{Kato} K.~Kato.
+\href{https://www.math.uchicago.edu/~chonoles/expository-notes/courses/2013/326/math326notes.pdf\#page=26}{Math 326, Algebra 2}.
+University of Chicago, Winter 2013, notes by Z.~Chonoles, Lecture~9, pp.~23--24.
+
+\bibitem{criterion:kelly} G.~M.~Kelly.
+\href{https://tac.mta.ca/tac/reprints/articles/10/tr10.pdf}{Basic concepts of enriched category theory}.
+\emph{Reprints in Theory and Applications of Categories} \textbf{10} (2005), 1--136.
+Originally published by Cambridge University Press, 1982.
+
+\bibitem{criterion:schmitt} G.~M.~Kelly and V.~Schmitt.
+\href{https://tac.mta.ca/tac/volumes/14/17/14-17abs.html}{Notes on enriched categories with colimits of some class}.
+\emph{Theory and Applications of Categories} \textbf{14} (2005), no.~17, 399--423.
+
+\bibitem{Krotov} D.~Krotov.
+\href{https://arxiv.org/pdf/1512.02592}{The minimum volume of subspace trades}.
+\emph{Discrete Math.} 340 (2017), 2723--2731. Preprint 8 December 2015,
+v2 of 23 August 2019, Theorem 1.
+
+\bibitem{LiSha} X.~Li and M.~Sha.
+\href{https://arxiv.org/abs/2401.17727v2}{On Euler's totient function of polynomials over finite fields}. arXiv:2401.17727v2 (2025).
+
+\bibitem{LMFDB} The LMFDB Collaboration.
+\href{https://www.lmfdb.org/ArtinRepresentation/2.108.3t2.b.a}{Artin representation 2.108.3t2.b.a}
+and associated modular form 108.1.c.a. \emph{The L-functions and Modular Forms Database}.
+
+\bibitem{Lovasz} L.~Lov\'asz.
+\href{https://doi.org/10.1007/BF02280291}{Operations with structures}.
+\emph{Acta Mathematica Academiae Scientiarum Hungaricae} \textbf{18} (1967), 321--328.
+
+\bibitem{examples:ono}
+K.~Ono. \href{https://doi.org/10.1023/A:1000191408511}{\emph{Twists of elliptic curves}}. Compositio Mathematica \textbf{106} (1997), 349--360. See the proof of Corollary~2 on p.~356.
+
+\bibitem{examples:atg}
+OpenAI. \emph{Arithmetic tensor geometry}. 9 December 2026.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{11 December distribution}, pp.~2--3, Theorem 1.1, (1.1) and Corollary 1.2.
+
+\bibitem{criterion:riehl} E.~Riehl.
+\href{https://math.jhu.edu/~eriehl/context.pdf}{Category Theory in Context}.
+Dover Publications, Mineola, NY, 2016.
+
+\bibitem{Rosen} J.~Rosen, Y.~Takeyama, K.~Tasaka and S.~Yamamoto.
+\href{https://arxiv.org/abs/2208.11381}{The ring of finite algebraic numbers and its application to the law of decomposition of primes}. arXiv:2208.11381v4 (2024).
+
+\bibitem{Serre} J.-P.~Serre.
+\emph{Linear Representations of Finite Groups}. Translated by L.~L.~Scott. Graduate Texts in Mathematics 42, Springer, 1977, \S2.6.
+
+\bibitem{criterion:colimits} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/002P}{Limits and colimits}.
+\emph{The Stacks Project}, Lemma 4.14.12, Tag 002P.
+
+\bibitem{finite:stacks} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/04JI}{Schemes \'etale over a point}.
+\emph{The Stacks Project}, Tag 04JI, Lemma 58.2.2.
+
+\bibitem{SutherlandStrong} A.~V.~Sutherland.
+\href{https://doi.org/10.19086/da.29452}{Stronger arithmetic equivalence}.
+\emph{Discrete Analysis} (2021), Paper No.~23, 23 pp.
+
+\bibitem{examples:kw}
+A.~V.~Sutherland. \emph{The Kronecker--Weber theorem}. MIT 18.785, Number Theory I, Fall 2015,
+\href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes19.pdf}{lecture 19}. See also \emph{Class field theory, ray class groups and ray class fields},
+\href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes20.pdf}{lecture 20}.
+
+\bibitem{examples:analytic}
+A.~V.~Sutherland. MIT 18.785, Number Theory I, Fall 2016.
+\href{https://math.mit.edu/classes/18.785/2016fa/LectureNotes18.pdf}{Lecture 18, \S 18.5, primes in arithmetic progressions}, and
+\href{https://math.mit.edu/classes/18.785/2016fa/LectureNotes19.pdf}{lecture 19, Theorem 19.12, analytic class number formula}.
+
+\bibitem{finite:frobenius} A.~V.~Sutherland.
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf}{Galois extensions, Frobenius elements, and the Artin map}.
+MIT 18.785, Number Theory I, Lecture 7 (2021), \S\S7.3--7.4.
+
+\bibitem{finite:dirichlet} A.~V.~Sutherland.
+\href{https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf}{Dirichlet \(L\)-functions, primes in arithmetic progressions}.
+MIT 18.785, Number Theory I, Lecture 18 (2021), Theorem 18.1.
+
+\bibitem{Returns} J.~Washburn.
+\href{https://doi.org/10.67347/pith.preprint.2026.000184}{From arithmetic returns to recognition: reconstruction of local Frobenius spectra}.
+Preprint (2026).
+
+\bibitem{Single} J.~Washburn.
+\href{https://doi.org/10.67347/pith.preprint.2026.000185}{Recovering Frobenius permutation spectra from a single recognition response}.
+Preprint (2026).
+
+\bibitem{examples:choicepaper}
+J.~Washburn. \emph{What It Costs to Keep a Choice Open: Reference, Refusal, and Renewal in a Physical Exchange}. Pith preprint 2026.000186, 29 December 2026.
+\href{https://doi.org/10.67347/pith.preprint.2026.000186}{doi:10.67347/pith.preprint.2026.000186}.
+\href{https://zenodo.org/records/25767419}{Archived edition}.
+
+\bibitem{ArithmeticCost} J.~Washburn.
+\href{https://doi.org/10.67347/pith.preprint.2026.000187}{An arithmetic characterization of \(J\)-cost}. Pith preprint 2026.000187 (2026).
+
+\bibitem{Reciprocal} J.~Washburn and M.~Zlatanovi\'c.
+\href{https://doi.org/10.3390/math14060935}{Uniqueness of the canonical reciprocal cost}.
+\emph{Mathematics} \textbf{14} (2026), 935.
+
+\bibitem{finite:webster} Ben Webster.
+\href{https://arxiv.org/abs/math/0610205v2}{Small linearly equivalent \(G\)-sets and a construction of Beaulieu}.
+\href{https://doi.org/10.1016/j.jalgebra.2007.07.007}{\emph{Journal of Algebra} \textbf{317}} (2007), no.~1. See Proposition 2.7 of arXiv:math/0610205v2.
+
+\bibitem{finite:yoshida} T.~Yoshida.
+Idempotents of Burnside rings and Dress induction theorem.
+\emph{J. Algebra} \textbf{80} (1983), 90--105.
+\href{https://doi.org/10.1016/0021-8693(83)90019-4}{doi:10.1016/0021-8693(83)90019-4}.
+
+\bibitem{examples:zsig}
+K.~Zsigmondy. \href{https://doi.org/10.1007/BF01692444}{\emph{Zur Theorie der Potenzreste}}. Monatsh. Math. Phys. \textbf{3} (1892), 265--284.
+\end{thebibliography}
+\end{document}
