@@ -1,0 +1,788 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\papertitle}{The Gravitational Strength of Elementary Exchange}
+\newcommand{\paperauthor}{Jonathan Washburn}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\Foc}{\mathcal{F}}
+\newcommand{\Gsi}{\mathrm{m^3\,kg^{-1}\,s^{-2}}}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{#2}}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor},
+pdfsubject={A local model of null focusing and its calibration with a material clock}}
+\title{The Gravitational Strength\\[2pt]of Elementary Exchange\\[6pt]
+\large From material clocks and light propagation to Newton's constant}
+\author{\paperauthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much does a given amount of matter change the opening of a light beam?
+We propose a local rule that equates a ratio of transverse state counts
+to a weight assigned to matter crossing the beam.
+For a radial beam the rule gives a focusing stiffness
+$Z=\hbar c s/\pi$, where $s$ is the logarithm of the state count
+divided by area. For repulsively interacting atoms the source includes
+positive pressure because either atom in a pair can be transferred.
+With one binary channel per square of side one light step and a proposed
+electron phase, the model gives
+$G=6.67442\times10^{-11}\,\Gsi$ in the usual gravitational normalization.
+This is 18.2 parts per million above the reference value, which was
+known during model selection. A specified three-mode extension that
+fits the charged-lepton mass ratios necessarily shifts the inferred coupling
+below two thirds or above six fifths of its original value.
+\end{abstract}
+
+\section{What sets the strength of focusing?}
+
+Consider two neighboring rays of light crossing cold hydrogen. At the
+entrance to the cloud we know their separation and the rate at which it
+is changing. Where will the rays be one step later? Even if we know the
+energy of every atom and every interacting pair, we still need a rule
+that converts this energy into a change of separation.
+
+We separate two questions. What does the moving light front sample in the
+gas? How much does a unit of that quantity change the next wavefront?
+The first question leads to a marginal energy, the cost of transferring
+one atom with all its interactions. The second introduces a constant
+with the dimensions of force. We propose to calculate that force by using
+the same length for a step of light, a step of a material clock and the
+side of a transverse area element.
+
+A second clock tests this identification. Once the first clock has fixed
+the step, every further mass must give the same length. We show where a
+natural attempt to do so fails. The obstacle can be seen in the product
+of the three lepton masses, even when their individual phases are free
+to mix.
+
+\newpage
+\section{A clock and a light signal}
+
+Let two complex amplitudes $u,v$ enter a reversible exchange. Its symmetric
+and antisymmetric combinations acquire conjugate phases. In the original
+basis the outgoing amplitudes are
+\begin{equation}
+ \binom{u'}{v'}=\frac12
+ \binom{z(u+v)+\bar z(u-v)}{z(u+v)-\bar z(u-v)},\qquad |z|=1.
+ \label{eq:gate}
+\end{equation}
+After each exchange, transport the outputs in opposite directions through
+a distance $a$ in a time $a/c$. The change of basis to the normalized sum
+and difference is orthogonal. Thus the exchange preserves the sum of the
+squared amplitudes and replacing $z$ by $\bar z$ inverts it.
+
+There are two useful settings. At $z=1$ each signal travels freely.
+At $z=e^{-i\Phi}$ a spatially uniform state with $u=v$ acquires the phase
+$e^{-i\Phi}$ at each step. Its phase can be read relative to a reference.
+Identifying its positive angular frequency on the small-phase branch with
+$mc^2/\hbar$ gives
+\begin{equation}
+ \frac{c\Phi}{a}=\frac{mc^2}{\hbar},
+ \qquad a=\frac{\hbar\Phi}{mc}.
+ \label{eq:step}
+\end{equation}
+This identification takes a physical mass and a dimensionless phase as
+inputs. The exchange by itself supplies neither the mass spectrum nor a
+way to count independent states in the two transverse directions.
+
+\subsection{How far the beam falls short}
+
+Use length units for time and an affine parameter $\lambda$ of dimension
+length. Work before a caustic, with area $r^2$ per unit solid angle. Let
+$\ell,r,p>0$ denote three radii at equal affine intervals $d$. An empty
+radial beam in the model continues at constant slope. From the first two
+radii it would reach $2r-\ell$. In reverse it would reach $2r-p$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \shift/\leftlabel/\rightlabel/\Lrad/\Prad/\Exrad in
+{0/{\ell}/{p}/.63/1.44/1.97,6.95/{p}/{\ell}/1.44/.63/1.16}{
+ \begin{scope}[xshift=\shift cm]
+ \draw[gray!70,thin] (0,0)--(5.05,0);
+ \draw[gray!60] (.25,0)--(.25,\Lrad) (2.35,0)--(2.35,1.30)
+ (4.45,0)--(4.45,\Prad);
+ \draw[thick] (.25,\Lrad)--(2.35,1.30)--(4.45,\Prad);
+ \draw[densely dashed,thick] (2.35,1.30)--(4.45,\Exrad);
+ \foreach \xx/\yy in {.25/\Lrad,2.35/1.30,4.45/\Prad}{\fill (\xx,\yy) circle (1.65pt);}
+ \draw (4.45,\Exrad) circle (1.65pt);
+ \node[above] at (.25,\Lrad) {$\leftlabel$};
+ \node[above] at (2.35,1.30) {$r$};
+ \node[right] at (4.5,\Prad) {$\rightlabel$};
+ \node[above] at (4.45,\Exrad) {$2r-\leftlabel$};
+ \node[below] at (1.3,0) {$d$};
+ \node[below] at (3.4,0) {$d$};
+ \end{scope}}
+\node[below] at (2.35,-.40) {Forward};
+\node[below] at (9.30,-.40) {Backward};
+\end{tikzpicture}
+\caption{The same three sections read from opposite ends. The dashed lines
+extend the incoming slope. The rule compares squared radii at the filled
+and open endpoints. The vertical scale in each view is schematic.}
+\label{fig:radii}
+\end{figure}
+
+The mean of the two signed area deficits is
+\begin{equation}
+ D=\frac{(2r-\ell)^2-p^2+(2r-p)^2-\ell^2}{2}
+   =-2r(\ell+p-2r).
+ \label{eq:deficit}
+\end{equation}
+The slope terms cancel exactly. A beam can still be widening while it
+focuses. The sign of $D$ tells us whether it widens less than the empty
+continuation would predict.
+
+\newpage
+\section{The local balance law}
+
+\textnormal{[Assumed]} Let $s>0$ be the log multiplicity per unit transverse area, so that an
+area $A$ has effective multiplicity $\exp(sA)$. For $m$ independent binary
+channels the count is $2^m$. Assigning one such channel to each area $a^2$
+and smoothing the count gives $s=\log 2/a^2$. Both independence and this
+assignment are physical assumptions. By \eqref{eq:deficit}, the geometric
+mean of the forward and backward ratios of actual to empty multiplicity
+is $\exp(-sD)$.
+
+Let $N$ denote the energy density sampled by the front, derived for a gas
+in Section~\ref{sec:source}. In the local normalization of that section,
+assign the crossing an energy $d\,r^2N$ per unit solid angle and an affine
+lever arm $d$. We use their dimensionless
+product $x=d^2r^2N/(\hbar c)$ as a phase generator. For a parameter
+$\alpha$ the symmetric mode of \eqref{eq:gate} then has factor
+$\exp(-i\alpha x)$. We postulate its continuation to $\alpha=-i\pi$.
+The continued factor is $\exp(-\pi x)$ and its squared weight is
+$\exp(-2\pi x)$. Only this scalar mode is continued. The weight describes
+a proposed comparison of states. It gives no probability for a photon
+to be absorbed.
+
+\begin{theorem}[Local focusing]\label{thm:balance}
+For $r,d,s>0$, equality of the two relative weights
+\begin{equation}
+ \exp(-sD)=\exp\left(-\frac{2\pi d^2r^2N}{\hbar c}\right)
+ \label{eq:balance}
+\end{equation}
+is equivalent to the local update
+\begin{equation}
+ \boxed{\displaystyle p=2r-\ell-\frac{d^2rN}{Z},
+ \qquad Z=\frac{\hbar c s}{\pi}.}
+ \label{eq:update}
+\end{equation}
+If $N$ converges, $r$ has a positive twice differentiable limit with
+convergent centered second differences, and the update error is
+$o(d^2)$, then
+\begin{equation}
+ \Foc:=-\frac{r''}{r}=\frac{N}{Z}.
+ \label{eq:focus}
+\end{equation}
+Here primes denote affine derivatives.
+\end{theorem}
+
+\begin{proof}
+The real exponential is injective. Equating exponents and substituting
+\eqref{eq:deficit} gives $-2sr(\ell+p-2r)=2\pi d^2r^2N/(\hbar c)$.
+Division by $2sr$ gives the update, and every step is reversible.
+Divide the centered difference by $d^2$ and take the stated limit.
+\end{proof}
+
+The positive sign of $s$ makes positive $N$ focus the beam. Since
+$\hbar c$ has units of energy times length, $Z$ is a force and $N/Z$
+has units of inverse length squared. The equivalence is important for
+interpreting the result. The balance assumption already specifies a linear
+relation between area deficit and matter. Reversibility of the exchange
+alone does not select it.
+
+The two microscopic choices play separate roles. Counting states fixes
+how much the optical weight changes per unit area. The imaginary half
+turn fixes how much the matter weight changes per unit action. The
+stiffness depends on both rates. The real-time phase law supplies a mode
+on which to perform the continuation but gives no reason to choose that
+particular turn.
+
+\newpage
+\section{Which energy crosses the light front?}\label{sec:source}
+
+At one event normalize the outgoing null tangent to $k=(1,1)$ in local
+radial coordinates with signature $(+,-)$. Write $E$ for the energy of a
+transfer and $B=cp_\parallel$ for its signed longitudinal momentum in
+energy units. We ask for a reading $F(E,B)$ that vanishes for a pulse
+moving alongside the front. Calibrate a stationary transfer by $F(E,0)=E$.
+
+\begin{proposition}[Transfer reading]
+Suppose that for $E\geq |B|$ replacing a transfer by two opposite light
+pulses of equal total energy and momentum preserves the reading, and that
+the readings of the two pulses add. Then $F(E,B)=E-B$.
+\end{proposition}
+
+\begin{proof}
+The outgoing and incoming energies are $a_+=(E+B)/2$ and
+$a_-=(E-B)/2$. Splitting a stationary transfer of energy $2a_-$ gives
+$F(a_-,-a_-)=2a_-$ because the parallel pulse contributes zero.
+The proposed replacement therefore reads $0+2a_-=E-B$.
+\end{proof}
+
+For a fluid with radial speed $\beta c$, set $\gamma=(1-\beta^2)^{-1/2}$
+and $q=\gamma(1-\beta)$. A proper number density $n$ becomes $\gamma n$
+in the local frame. The front overtakes $nq$ particles per unit area per
+unit length of advance. If a transfer costs energy $\mu$ and zero net
+momentum in the comoving frame, its boosted reading is $\mu q$. Thus
+\begin{equation}
+ N=(nq)(\mu q)=q^2 n\mu .
+ \label{eq:cross}
+\end{equation}
+One factor of $q$ counts the particles. The other describes each transfer.
+For a general affine tangent $k=\omega(1,1)$ use $q=U_{\rm f}\cdot k$
+with fluid four-velocity $U_{\rm f}$. Both sides of \eqref{eq:focus}
+then scale quadratically with the normalization of $k$.
+
+\subsection{A variation of the material clock}
+
+There is a second route that does not require replacing an interacting
+excitation by light pulses. Let $T,X$ be local time and radial length
+increments. Assume matter uses a quadratic interval with the outgoing
+direction fixed and the incoming direction tilted by a parameter $f$,
+\[
+ T^2-X^2-f(T-X)^2.
+\]
+The map subtracting $f(T-X)/2$ from both $T$ and $X$ realizes this
+interval and has determinant one. At fixed particle current density the
+proper density becomes $n\sqrt{1-fq^2}$ in the local normalization.
+For a cold fluid with energy density $\rho(n)$ the matter action density
+$\mathcal L(f)=-\rho(n\sqrt{1-fq^2})$ therefore gives
+\begin{equation}
+ 2\mathcal L'(0)=q^2n\rho'(n)=q^2(\rho+P),\qquad
+ P=-\partial_V[V\rho(K/V)]=n\rho'(n)-\rho .
+ \label{eq:work}
+\end{equation}
+Here the volume derivative is at fixed particle number $K$. The result
+recovers \eqref{eq:cross} for $\mu=\rho'(n)$. Indeed, contracting the
+perfect-fluid tensor $T_{ab}=(\rho+P)U_{{\rm f}a}U_{{\rm f}b}-P g_{ab}$
+with $k^ak^b$ kills the metric term and gives precisely the same
+answer~\cite{brown}. Anisotropic stress or heat flow would require more
+data than $n$ and the bulk velocity.
+
+\newpage
+\section{Why a repulsive pair adds positive pressure}
+
+Take two atoms in a volume $V$ with interaction energy $g/V$.
+Removing either atom would break the pair. Summing the two possible
+removal energies therefore counts the interaction twice. Only one copy
+enters the energy of the original state. The difference is exactly the
+pressure contribution to the light-front source in this approximation.
+
+For $K\geq1$ identical bosonic atoms of mass $M$ consider the leading
+dilute-gas energy for a uniform mode~\cite{gas,exchange},
+\begin{equation}
+ H_K(V)=KMc^2+\frac{K(K-1)}{2}\frac{g}{V},\qquad
+ g=\frac{4\pi\hbar^2a_s}{M}.
+ \label{eq:pair}
+\end{equation}
+Here $a_s$ is the low-energy scattering length. The atomic mass already
+includes internal binding. The pair term describes interactions between
+atoms. We neglect excitations, gradients and corrections beyond this
+energy model.
+
+\begin{proposition}[Finite particle count]
+At fixed $V$ let $\mu_K=H_K-H_{K-1}$. With $n=K/V$,
+$\rho_K=H_K/V$ and $P_K=-\partial_V H_K$ at fixed $K$,
+\begin{equation}
+ n\mu_K=\rho_K+P_K=nMc^2+\frac{K(K-1)g}{V^2}.
+ \label{eq:finite}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Removal loses $K-1$ pairs, giving $\mu_K=Mc^2+(K-1)g/V$.
+Differentiating \eqref{eq:pair} gives $P_K=K(K-1)g/(2V^2)$,
+equal to the pair part of $\rho_K$. The two expressions agree.
+\end{proof}
+
+In the bulk limit at fixed $n$, $P=gn^2/2$. For $g>0$ the pressure is
+positive. Inserting the removal energy into \eqref{eq:focus} gives a
+profile in terms of nongravitational inputs along the ray,
+\begin{equation}
+ \boxed{\displaystyle
+ \Foc(\lambda)=\frac{q(\lambda)^2}{Z}
+       \left[Mc^2n(\lambda)+g n(\lambda)^2\right].}
+ \label{eq:gas}
+\end{equation}
+At zero bulk speed in the local normalization the interaction contributes
+$2P$ to $N$. One copy is stored energy and one is pressure. The transfer is
+a comparison of neighboring many-body states. No atom need be removed
+by the light pulse.
+
+One can test the density dependence without fixing $Z$. For two
+preparations at the same $q$, with the same atomic species and scattering
+length, eliminating the common factor yields
+\begin{equation}
+ \frac{\Foc(2n)-2\Foc(n)}{4\Foc(n)-\Foc(2n)}
+   =\frac{gn}{Mc^2}.
+ \label{eq:contrast}
+\end{equation}
+The numerator cancels the atomic term and the denominator cancels the
+pair term. The contrast requires a nonzero denominator.
+
+\textnormal{[Estimated]} For scale, at $n=4.8\times10^{21}\ \mathrm{m^{-3}}$ the hydrogen
+calculation in~\cite{exchange} gives $nMc^2\simeq7.22\times10^{11}\
+\mathrm{J\,m^{-3}}$. Using a tabulated pair potential gives
+$2P\simeq1.35\times10^{-7}\ \mathrm{J\,m^{-3}}$, a contrast of
+$1.87\times10^{-19}$. The largest direct electronic basis used there
+gives about $2.48\times10^{-19}$ and has yet to converge. These estimates
+illustrate the small size of the effect. A measurement would also have
+to separate cloud edges, support stresses and ordinary optical refraction.
+
+\newpage
+\section{What fixes the dimensionless coefficient?}
+
+An earlier spherical model~\cite{exchange} describes matter by a
+two-component real variable $h$. In its internal space let
+$\braket{(t,x)}{(u,y)}=tu-x\cdot y$ and set
+\[
+ U(h)=(\sqrt{1+|h|^2},h),\qquad X_i=r_iU(h_i),\qquad
+ J_{ij}=\braket{U(h_i)}{U(h_j)}-1.
+\]
+The internal comparison has Lorentzian signature. The variables $U(h)$
+and $U_{\rm f}$ serve different purposes. Consider the family of links
+\[
+ L_\kappa(i,j)=\kappa r_i r_j J_{ij}-(r_j-r_i)^2.
+\]
+
+\begin{proposition}[Common addition]\label{prop:add}
+For positive radii, $L_\kappa$ is unchanged by adding the same future
+null vector to both $X_i$ and $X_j$ for all such inputs if and only if
+$\kappa=2$. After the addition, the radius of each endpoint is its
+positive Lorentzian norm.
+\end{proposition}
+\begin{proof}
+Expansion gives
+$L_\kappa=-\braket{X_j-X_i}{X_j-X_i}+(\kappa-2)r_ir_jJ_{ij}$.
+The first term is invariant. For necessity take $X_i=(1,0,0)$ and
+$X_j=(3,0,0)$ and add $(12,12,0)$ to both. The new radii are $5$ and
+$9$. The product $r_ir_jJ_{ij}=\braket{X_i}{X_j}-r_ir_j$ changes
+from zero to $13\cdot15-12^2-5\cdot9=6$. Invariance forces $\kappa=2$.
+\end{proof}
+
+A possible continuous transport law is $\braket{U}{(rU)''}=0$.
+Since $\braket{U}{U}=1$, differentiation gives
+$\braket{U}{U'}=0$ and $\braket{U}{U''}=-\braket{U'}{U'}$. Hence
+\begin{equation}
+ -\frac{r''}{r}=2E_\lambda,\qquad
+ 2E_\lambda=|h'|^2-\frac{(h\cdot h')^2}{1+|h|^2}\geq0 .
+ \label{eq:native}
+\end{equation}
+The inequality follows from Cauchy--Schwarz. The common addition selects
+a coefficient within the link family. Using it in this differential law
+is an additional step. Matching a physical fluid would further require
+$2E_\lambda=N/Z$ in consistent units. The gas calculation supplies a
+separate material model and does not establish that identification.
+
+\subsection{A common variation}
+
+The two descriptions can be compared by varying the tilt $f$ of
+Section~\ref{sec:source}. Consider a local action
+\begin{equation}
+ \mathcal A(f)=\frac{Zf}{4}
+ \left[\xi(\ell^2+p^2-2r^2)-(\ell-r)^2-(p-r)^2\right]
+       +d^2r^2\mathcal L(f).
+ \label{eq:patch}
+\end{equation}
+For an empty affine triple $r-b,r,r+b$ the bracket is
+$2(\xi-1)b^2$. Stationarity for any $b\ne0$ fixes $\xi=1$. The bracket
+then reduces to $2r(\ell+p-2r)$. With $2\mathcal L'(0)=N$,
+$\mathcal A'(0)=0$ gives precisely \eqref{eq:update}. This is another
+formulation of the local rule. The empty-beam test leaves $Z$ free.
+
+For the two-component model, omit $\mathcal L$ and replace the two
+negative squares in the bracket by $L_2$ on the corresponding links.
+The bracket becomes $2r[\ell(1+J_-)+p(1+J_+)-2r]$, where $J_\pm$ compare
+the center to its neighbors. For smooth $h$, $J_\pm/d^2\to E_\lambda$,
+recovering \eqref{eq:native}. The fluid work and the material part of
+the links are alternative source descriptions. Adding both would count
+the source twice.
+
+\newpage
+\section{From a beam to a clock comparison}
+
+\subsection{What survives a change of spacing}
+
+The update has a preferred resolution. For constant $u=d^2N/Z$ it reads
+$r_{j+1}+r_{j-1}=(2-u)r_j$. Apply the same equation one step to either
+side and add. Eliminating the intervening radii gives
+\begin{equation}
+ r_{j+2}+r_{j-2}=\big[(2-u)^2-2\big]r_j
+                 =\big[2-(4u-u^2)\big]r_j.
+ \label{eq:block}
+\end{equation}
+Replacing $d$ by $2d$ in the original formula would instead give $4u$
+as the coefficient of the deficit. For $0\leq u\leq4$ one can write
+$u=2-2\cos\chi$. Then the exact doubled step uses $2\chi$.
+A finite calculation must propagate the elementary rule or account for
+this correction. The affine sampling interval $d$ and the microscopic
+light step $a$ have distinct roles. The limit in Theorem~\ref{thm:balance}
+concerns a smooth description at fixed $Z$.
+
+\subsection{A spherical shell}
+
+To relate the local result to an actual clock reading, assume a spherical
+metric $\dd s^2=O\,\dd u\,\dd v-r^2\dd\Omega^2$ with $O>0$. Here $u,v$
+are null coordinates, and all lengths use the material units of the
+spherical model. On one
+outgoing ray of increasing radius choose $v=r$. Use $E_r$ from
+\eqref{eq:native} with derivatives taken along the ray with respect to
+$r$, so $E_\lambda=(\dd r/\dd\lambda)^2 E_r$. An affine tangent obeys
+$r''=-(\partial_r\log O)(r')^2$ there. Thus $\partial_r\log O=2rE_r$.
+
+Place a clock at the outer edge $b$ of an empty cavity and a
+second at the outer edge $R$ of a shell. Write $\alpha=\partial_u r$
+at fixed $v$, $F=-4\alpha/O$ and $\mathcal M=r(1-F)$. A clock at fixed
+radius has $\dd v/\dd u=-\alpha$ on this ray. Consequently its squared
+rate is $-O\alpha=(O/2)^2F$, with proper time in length units. For
+$F(b)=1$ and exterior normalization $O(R)=2$ we obtain
+\begin{equation}
+ \frac{\dd\tau_b}{\dd u}=W(b),\qquad
+ W(r)=\frac{O(r)}{O(R)}
+     =\exp\left(-2\int_r^R yE_r(y)\,\dd y\right).
+ \label{eq:shell}
+\end{equation}
+To identify $u$ with far time we assume an asymptotically normalized
+vacuum continuation. For a finite comparison, also assume the spherical
+mixed equation $\partial_r\alpha=-(O/4+\alpha)/r+OrS/2$, with stored
+cost $S=\sqrt{1+|h|^2}-1$ in the material units of~\cite{exchange}.
+Differentiating $O\mathcal M=r(O+4\alpha)$ gives
+$\partial_r(O\mathcal M)=2Or^2(S+E_r)$. Integration gives
+\begin{equation}
+ \mathcal M(R)=2\int_b^R W(y)y^2(S+E_r)\,\dd y,\qquad
+ \frac{\dd\tau_b}{\dd\tau_R}=\frac{W(b)}{\sqrt{1-\mathcal M(R)/R}}.
+ \label{eq:twoclocks}
+\end{equation}
+Both clocks must be timelike. Whenever the integral in
+\eqref{eq:shell} is positive, the inner clock runs more slowly than
+the clock at infinity. No static shell is required. The input is the
+material profile encountered along a pulse path, which can differ from
+a spatial profile at one time. Using a measured rate to infer that
+profile would remove the predictive content of the comparison.
+
+\newpage
+\section{Calibrating the force}
+
+For a shear-free, twist-free null pencil the expansion is $2r'/r$.
+The null Raychaudhuri equation then gives $-r''/r=R_{ab}k^ak^b/2$.
+Under the Einstein normalization the metric terms vanish on null
+contraction and $R_{ab}k^ak^b=8\pi G N/c^4$~\cite{jacobson}.
+Matching a nonzero source to \eqref{eq:focus} therefore gives
+\begin{equation}
+ 4\pi G Z=c^4,\qquad
+ G=\frac{c^3}{4\hbar s}
+   =\frac{c^3a^2}{4\hbar\log 2}.
+ \label{eq:G}
+\end{equation}
+The last equality uses the binary area assumption. This comparison
+defines the equivalent $G$ of the radial response. It assumes the
+conventional relation between null curvature and Newtonian strength.
+
+The normalization has a familiar interpretation. Rearranging gives
+$s=c^3/(4\hbar G)$, the entropy per unit horizon area in units of
+Boltzmann's constant. Jacobson~\cite{jacobson} related horizon heat flux
+and entropy change to curvature using local causal horizons. With one
+bit per area element, \eqref{eq:G} also gives $a^2=4\log 2\,\ell_P^2$
+for $\ell_P^2=\hbar G/c^3$, the binary area spacing of Bekenstein and
+Mukhanov~\cite{bm}. Our proposal assigns weights to three ordinary
+beam sections. The common coefficient does not establish that these
+sections have the state count of a horizon.
+
+\subsection{An electron phase hypothesis}
+
+Let $\varphi=(1+\sqrt5)/2$. For each positive integer $k$ define
+\begin{equation}
+ C_k=\frac{k^2-1}{4},\quad
+ \theta_k=\arctan\!\big(\sinh(k\log\varphi)\big),\quad
+ w_k=\exp[-2\pi(8+C_k)] .
+ \label{eq:weights}
+\end{equation}
+\textnormal{[Assumed]} We adopt the following candidate generator per elementary step,
+\begin{equation}
+ \Phi_e=\sum_{k=1}^{\infty}w_k\theta_k,\qquad
+ \boxed{\displaystyle G_0=\frac{\hbar c}{4m_e^2\log 2}\,\Phi_e^2.}
+ \label{eq:estimate}
+\end{equation}
+The formula for $G_0$ follows by substituting \eqref{eq:step} into
+\eqref{eq:G}. The series is the hypothesis. Its construction uses the
+spin-$(k-1)/2$ quadratic Casimir $C_k$ and four contributions with
+$C_3=2$ to give $8$. These labels specify the weights. They leave open
+why an electron would select those representations, four contributions,
+and this particular sum of angles.
+
+The history of the choice matters. In developing the series we already
+knew the gravitational target and had used a binary area in Planck units.
+The forward calculation below takes $h,c,m_e$ and the stated dimensionless
+rules as inputs. It requires no numerical value of $G$ or $\ell_P$.
+Removing those inputs from the calculation cannot turn the original
+choice of series into a blind prediction.
+
+\newpage
+\section{Numerical comparison}
+
+\textnormal{[Model input / derived bound]} We use the 2022 CODATA values tabulated by NIST~\cite{nist}. The exact
+SI inputs are $c=299\,792\,458\ \mathrm{m\,s^{-1}}$ and
+$h=6.62607015\times10^{-34}\ \mathrm{J\,s}$, with $\hbar=h/(2\pi)$.
+The mass input is $m_e=9.1093837139(28)\times10^{-31}\ \mathrm{kg}$.
+The gravitational reference is used only for comparison.
+
+Let $\Phi^{(K)}$ denote the partial sum through $k=K$ in
+\eqref{eq:estimate}. Successive weights have ratio
+$w_{k+1}/w_k=\exp[-\pi(2k+1)/2]$. Since $0<\theta_k<\pi/2$, a geometric
+majorant gives
+\begin{equation}
+ 0<\Phi_e-\Phi^{(K)}
+ \leq\frac{\pi}{2}\frac{w_{K+1}}{1-\exp[-\pi(2K+3)/2]} .
+ \label{eq:tail}
+\end{equation}
+For $K=12$ this bound is less than $5.74\times10^{-137}$. It bounds
+truncation alone. We evaluated the sums at 80 decimal digits and display
+extra figures to make the comparison reproducible.
+
+\begin{table}[ht]
+\centering
+\caption{\textnormal{[Calculated]} Effect of truncating the electron phase. Each row uses the same
+binary area rule and the same electron mass.}
+\label{tab:sum}
+\medskip
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Terms & $10^{23}\Phi^{(K)}$ & $a$ in $10^{-35}\ \mathrm m$
+ & $G$ in $10^{-11}\ \Gsi$ \\
+\midrule
+1  & 6.857508633201 & 2.6480905102 & 6.4619879712 \\
+2  & 6.969258049606 & 2.6912435830 & 6.6743120837 \\
+3  & 6.969315155230 & 2.6912656349 & 6.6744214619 \\
+12 & 6.969315156339 & 2.6912656353 & 6.6744214640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Using twelve terms, the step time is $a/c=8.9770958658\times10^{-44}\
+\mathrm s$ and the stiffness is $Z=9.6307325060\times10^{42}\ \mathrm N$.
+The dimensionless combination $G_0m_e^2/(\hbar c)$ is
+$1.7518412796\times10^{-45}$. The comparison in SI units is
+\begin{align*}
+ G_0&=6.6744214640\times10^{-11}\ \Gsi,\\
+ G_{\rm ref}&=6.67430(15)\times10^{-11}\ \Gsi .
+\end{align*}
+The difference is $+18.20$ parts per million, or $0.81$ of the reference
+standard uncertainty. This last ratio describes the size of the residual.
+It has no interpretation as a probability that the proposed series is
+correct. Indeed the two-term sum lies closer to the reference than the
+full series does. The comparison gives little leverage on that choice.
+
+\subsection{A change invisible to the clock}
+
+Leave \eqref{eq:gate} and the phase unchanged and put two independent
+binary channels in each area $a^2$. The state count per element changes
+from two to four. The log multiplicity and $Z$ double, and the inferred
+$G$ falls to $G_0/2$. Neither free propagation nor the electron phase
+distinguishes these choices. A successful absolute calibration must
+explain the transverse count independently.
+
+\newpage
+\section{The test from three charged leptons}\label{sec:gap}
+
+At a common step a second clock of mass $M$ must have
+$\Phi_M/\Phi_e=M/m_e$. Let $G_M$ be the coupling inferred from it.
+Equation~\eqref{eq:estimate} gives
+\begin{equation}
+ \frac{G_M}{G_0}=\left(\frac{\Phi_M/\Phi_e}{M/m_e}\right)^2 .
+ \label{eq:ratio}
+\end{equation}
+Thus repeating the inference of $G$ with a second clock tests one mass
+ratio. The two eigenphases of \eqref{eq:gate} already have the same
+magnitude. To get a different mass one needs further structure.
+
+Consider exactly three independent modes after removing identical
+degeneracies. In units of the original electron phase, take the three
+phase magnitudes to be the singular values of a complex matrix
+\begin{equation}
+ T=D^{1/2}SD^{1/2},\qquad D_{ii}=\exp[(32-q_i)\pi/2],
+ \qquad q_i\in\mathbb Z_{\geq0}.
+ \label{eq:carrier}
+\end{equation}
+This extends the quarter-integer costs in \eqref{eq:weights}. The leading
+electron factor is $\exp(-16\pi)$, corresponding to $q_i=32$ before
+normalization. Assume the singular values of the mixing matrix $S$ lie
+in $[0.90,1.06]$. Appendix~\ref{app:mix} gives one sufficient condition
+for this interval. No preferred mixing basis is required.
+
+Why consider the product of masses? Mixing can move the individual
+singular values. Their product, however, can move only as far as
+$|\det S|$ allows around each discrete value of $\det D$. The observed
+mass ratios place the required product in a gap.
+
+\begin{theorem}[A gap in the gravitational calibration]\label{thm:gap}
+Suppose the three singular values of $T$ are $b,bR_\mu,bR_\tau$, with
+$b>0$, $200\leq R_\mu\leq210$ and $3400\leq R_\tau\leq3500$.
+Use the same binary area rule and measured electron mass, now with
+electron phase $b\Phi_e$. The inferred coupling satisfies
+\begin{equation}
+ \boxed{\displaystyle \frac{G_{\rm fit}}{G_0}<\frac{2}{3}
+       \quad\text{or}\quad \frac{G_{\rm fit}}{G_0}>\frac{6}{5}.}
+ \label{eq:gap}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The product of singular values is the absolute determinant. Hence
+\[
+ b^3R_\mu R_\tau=|\det T|=e^{j\pi/2}|\det S|,\qquad
+ j=\sum_{i=1}^3(32-q_i)\in\mathbb Z,\qquad
+ 0.90^3\leq|\det S|\leq1.06^3 .
+\]
+If $j\leq8$, then $e^{j\pi/2}\leq e^{4\pi}<305\,000$ and
+$b^3(200)(3400)<305\,000(1.06)^3$, giving $b<0.815$.
+If $j\geq9$, then $e^{j\pi/2}\geq e^{9\pi/2}>1\,340\,000$ and
+$b^3(210)(3500)>1\,340\,000(0.90)^3$, giving $b>1.096$.
+By \eqref{eq:estimate} the coupling ratio is $b^2$, proving the bounds.
+\end{proof}
+
+The measured ratios $206.7682827$ and $3477.23$~\cite{nist} lie well
+inside the assumed intervals. Even allowing the electron phase to move,
+this family cannot reproduce the two mass ratios and the gravitational
+scale together. With additional independent states the determinant
+includes their magnitudes too, so the argument no longer constrains the
+three visible masses alone.
+
+\newpage
+\section{What a microscopic account must decide}
+
+Two observations delimit the result. First, the positive pressure term
+is already present before any rule for gravity is supplied. Second, the
+weight balance predicts a strength only after the transverse state count
+and the imaginary continuation have been chosen. These points suggest
+two quite different tests.
+
+\subsection{Vary the interaction at fixed density}
+
+For a concrete microscopic variation of \eqref{eq:gas} take the triplet
+and singlet potentials $V_t,V_s$ of a hydrogen pair. Write
+$X=(V_t-V_s)/2$ and $V_\eta=(V_t+V_s)/2+\eta X$. Vary $\eta$ at fixed
+midpoint. Assume a regular zero-energy reduced radial solution $w$,
+differentiable in $\eta$, with a fixed inner zero at $R_0$ and a free
+exterior at $R$. In the normalization of~\cite{exchange},
+\[
+ w''=\frac{M}{\hbar^2}V_\eta w,\quad
+ w(R_0)=0,\quad w(R)=R-a_s,\quad w'(R)=1.
+\]
+Dots denote $\eta$ derivatives. The differentiated equation gives
+$(w\dot w'-w'\dot w)'=(M/\hbar^2)Xw^2$. The inner boundary term vanishes
+and the outer one equals $\dot a_s$. Consequently at fixed $n,q,M,Z$,
+\begin{equation}
+ \partial_\eta a_s=\frac{M}{\hbar^2}\int_{R_0}^R Xw^2\,\dd y,\qquad
+ \partial_\eta\Foc=\frac{4\pi q^2n^2}{Z}\int_{R_0}^R Xw^2\,\dd y .
+ \label{eq:gapresponse}
+\end{equation}
+A nonnegative gap with positive overlap gives a positive derivative.
+This is a theoretical sensitivity. The net scattering length also
+depends on the midpoint potential. The sign of a derivative alone
+cannot determine the sign of the total pressure.
+
+\subsection{Count the states of a loaded transverse element}
+
+The more decisive calculation would start with a finite set of
+transverse states and a transition rule for a material crossing. Count
+which alternatives remain available after the crossing while preserving
+the same incoming clock readings. Derive the logarithm of their relative
+weight and its change when the energy is varied. The present proposal
+requires the exponent $-2\pi x$ and an independent binary count for
+every area $a^2$. Inferring either from a gravitational response would
+defeat this test.
+
+Spatial variation supplies a further distinction. A term proportional to
+$\sum_i C_i(f_{i-1}+f_{i+1}-2f_i)$ in the action vanishes for constant
+tilt. Its variation adds a second difference of $C$ to the local equation.
+A coefficient $C_i$ depending on matter and vanishing in vacuum could
+therefore change focusing at a cloud edge while preserving uniform
+tests. The local calculation leaves this possibility open.
+
+The radial equation leaves shear, general spacetime dynamics and a
+universal matter coupling undetermined. Even within its radial scope
+the sharpest requirement is simultaneous. The same microscopic rule
+must give the transverse count and the phases of independent clocks
+without using the gravitational strength it is meant to explain.
+
+\newpage
+\appendix
+\section{A sufficient bound on the mixing}\label{app:mix}
+
+Here is a way to obtain the interval used in Theorem~\ref{thm:gap} from
+the harmonics of \eqref{eq:weights}. Factor out $e^{-16\pi}$ and put
+\[
+ A=\theta_1,\qquad t_k=e^{-\pi(k^2-1)/2}\theta_k,\qquad
+ B=\sum_{k\geq2}t_k,\qquad B_2=\sum_{k\geq2}k^2t_k,\qquad H=A+B .
+\]
+Suppose that for every input vector $v$ the response $Sv$ can be written
+\begin{equation}
+ H Sv=A u+\sum_{k\geq2}t_k V_k,\qquad
+ \|u\|=\|v\|,\qquad \|V_k\|\leq k^2\|v\|.
+ \label{eq:mix}
+\end{equation}
+The leading response may rotate the entire space. The allowance $k^2$
+on each higher response is an assumption. The triangle inequality and
+its reverse give
+\[
+ (A-B_2)\|v\|\leq H\|Sv\|\leq(A+B_2)\|v\|.
+\]
+Since $\sinh(\log\varphi)=1/2$ and $\sinh(2\log\varphi)=\sqrt5/2$,
+$A=\arctan(1/2)>0.44$ and $t_2<0.88/106$. For $k=3+n$ with $n\geq0$,
+use $\theta_k<2$, $(3+n)^2\leq12\cdot3^n$ and
+$e^{-\pi(k^2-1)/2}\leq10^{-5}85^{-n}$. The last estimate follows from
+the first exponential and the ratio of consecutive exponentials. Thus
+\[
+ \sum_{k\geq3}k^2t_k\leq
+ \frac{24}{100\,000}\sum_{n\geq0}(3/85)^n=\frac{51}{205\,000}.
+\]
+Writing $\delta=51/205\,000$ gives $t_2\leq B\leq t_2+\delta$ and
+$B_2\leq4t_2+\delta$. In particular $B_2+0.90B\leq4.90t_2+1.90\delta
+<0.10A$ and $B_2-1.06B\leq2.94t_2+\delta<0.06A$. Division by $H>0$
+now gives $0.90\|v\|\leq\|Sv\|\leq1.06\|v\|$. Applying this bound to
+each right singular vector proves the required interval.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{brown} J. D. Brown, \emph{Action functionals for relativistic perfect
+fluids}, \refdoi{10.1088/0264-9381/10/8/017}{Class. Quantum Grav. \textbf{10}
+(1993), 1579--1606}.
+\bibitem{gas} F. Dalfovo, S. Giorgini, L. P. Pitaevskii and S. Stringari,
+\emph{Theory of Bose--Einstein condensation in trapped gases},
+\refdoi{10.1103/RevModPhys.71.463}{Rev. Mod. Phys. \textbf{71} (1999), 463--512}.
+\bibitem{exchange} J. Washburn, \href{https://github.com/jonwashburn/exchange-gravity/tree/v0.2}{\emph{Gravity from Exchange. Spherical focusing, material
+clocks and the pressure of hydrogen}}, paper and accompanying calculations,
+version 0.2.
+\bibitem{jacobson} T. Jacobson, \emph{Thermodynamics of spacetime.
+The Einstein equation of state}, \refdoi{10.1103/PhysRevLett.75.1260}{Phys.
+Rev. Lett. \textbf{75} (1995), 1260--1263}.
+\bibitem{bm} J. D. Bekenstein and V. F. Mukhanov, \emph{Spectroscopy of the
+quantum black hole}, \refdoi{10.1016/0370-2693(95)01148-J}{Phys. Lett. B
+\textbf{360} (1995), 7--12}.
+\bibitem{nist} National Institute of Standards and Technology,
+\href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{\emph{2022
+CODATA recommended values of the fundamental physical constants}},
+complete numerical table in SI units.
+\end{thebibliography}
+\end{document}
