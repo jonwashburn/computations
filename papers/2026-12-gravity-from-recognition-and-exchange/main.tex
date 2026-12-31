@@ -1,0 +1,3770 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\papertitle}{Gravity from Recognition and Exchange}
+\newcommand{\paperauthor}{Jonathan Washburn}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor},
+ pdfsubject={The emergence of matter, spacetime and gravitational dynamics},
+ bookmarksnumbered=true,bookmarksopen=false,bookmarksdepth=2}
+\title{\papertitle\\[5pt]\large The emergence of matter, spacetime and gravitational dynamics}
+\author{\paperauthor}
+\date{\small 31 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} \quad $\cdot$ \quad \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-gravity-from-recognition-and-exchange}{Numerical checks}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+What sets the rate of internal motion of a bound body, and how does
+that motion affect a clock outside it? We follow a comparison of
+physical states from reversible exchanges to energy storage and the
+focusing of light. Four exchanges of fixed cost can focus or defocus
+neighboring rays depending on their order. For a regular localized
+spherical solution with internal rotation, the frequency gives the
+change in exterior mass per unit of added charge. The average mass
+per charge is strictly larger. Identifying the simplest homogeneous
+field with dilute polarized hydrogen gives the wrong sign for pressure.
+
+Our main result classifies local readings of four-momentum flux
+through spacelike surfaces in four dimensions. Assume dependence on
+the metric through second derivatives, linearity in the oriented
+normal, and invariance under specified metric changes preserving
+the metric and its first derivatives on the surface. With the stated
+coordinate and observer symmetries, the response is a linear
+combination of the metric and the Einstein tensor. The proof requires
+no continuity in second derivatives. We give the spherical calibration.
+A common microscopic dynamics and an independent derivation of
+Newton's constant remain open.
+\end{abstract}
+
+{\small\tableofcontents\par}
+\clearpage
+\section*{One body, three measurements}
+\pdfbookmark[1]{One body, three measurements}{opening}
+
+Let two separated constituents approach, give off radiation and
+settle into a bound body. Shine a calibrated pulse on it. Its recoil
+tells us its inertia. Send two neighboring rays past it. Their
+relative acceleration tells us about the curvature outside it.
+Place a clock nearby and compare its pulses with those of a distant
+clock. Finally excite the body and repeat the three measurements.
+
+We would like to predict all the changes from the exchanges that
+formed and excited the body. One could obtain considerable agreement
+by measuring a mass in the first experiment and using it as the
+source in the other two. What would explain that agreement? Why
+should the energy used to bind a body contribute to its resistance
+to acceleration, to the focusing of light and to the relative rates
+of clocks in precisely the same proportion?
+
+Recognition Science begins with the physical requirements for making
+and retaining a distinction. Exchange Physics gives a candidate
+dynamics for the participants in such comparisons \cite{ep}. This
+paper follows the consequences for gravity. Our aim is to identify
+which features of a gravitational law follow from particular operations
+and which must still be supplied to perform them. The distinction
+can matter even when an equation is exactly right. When the geometry
+and stress in a spherical calculation have already been identified
+with those in Einstein's equation, agreement of the resulting
+exterior solutions cannot decide how either arose.
+
+Three calculations organize the argument. The first is short enough
+to do by hand. Four reversible exchanges restore a shared degree of
+freedom while changing the relative velocity of two trajectories.
+It will matter which of the four encounters came first. The second
+starts with the same comparison used to describe material storage.
+It gives a law for a clock inside a shell and, on a rotating solution,
+a precise separation between a rate and a total mass. The third asks
+what geometry an observer needs in order to read a flux. It gives
+Theorem~\ref{thm:flux}, the main structural result of this paper.
+
+The calculations have different logical starting points. An algebra
+of possible measurements does not choose the next exchange. A lattice
+on which one can prove localization supplies its own neighbors and
+time steps. A continuum material equation uses a metric. A proof that
+the metric response has a particular form presumes that the response
+is readable from geometry. We will make those starting points explicit
+and show how the conclusions fit together when their physical inputs
+agree. The central outstanding derivation is to make them agree for
+one and the same history.
+
+\paragraph{What the argument adds.}
+Three familiar results will serve as points of comparison. The
+spinor representation of the Lorentz group tells us how to read
+a cone once a determinant is preserved. Relativistic boson stars
+let us follow the energy of a rotating field into its exterior
+metric. Theorems on geometric tensors tell us when Einstein's
+tensor is singled out. The questions here concern the premise
+in each case. Which price measurement preserves that determinant?
+Why would a material comparison give that particular field
+metric and potential? Which changes off a spatial surface are
+invisible to an observer adding the momentum that crossed it?
+
+We will return to the opening experiment in
+Section~\ref{sec:selection}. The calculations of a clock in
+Section~\ref{sec:shell} and a recoil in Section~\ref{uni:recoil}
+can already be performed separately. A result for one body would
+require the same material preparation to supply both sets of input
+data. In Section~\ref{uni:meetings} two ways of counting the same
+encounters agree on every null probe and differ by a factor of two
+for bodies at rest. A comparison with massive probes can therefore
+decide a question that optical calibration alone leaves open.
+
+\paragraph{Conventions.}
+We use signature \(+---\), put \(c=\hbar=1\) except where dimensions
+matter, and distinguish the Einstein tensor \(G_{ab}\) from Newton's
+constant \(G_{\rm N}\). Internal comparison spaces also have an
+indefinite inner product. Their components are material variables.
+Only a specified measurement can identify one of them with a
+spacetime coordinate. Numerical examples are calculations unless
+an experimental source is given.
+
+\section{The physical foundations of exchange}\label{sec:exchange}
+
+\subsection{What survives an encounter}
+
+An exchange has two ends. If one participant gives another a quantity
+\(p\), their respective changes are \(-p\) and \(p\). Their sum
+vanishes even when both changes are large. A measurement of the sum
+can never tell us which participant moved, what direction the transfer
+took or whether the same two participants ever meet again.
+
+There is an elementary operational reason to ask for more. A comparison
+requires information about each of the things compared. For a comparison
+between an earlier and a later event, some consequence of the earlier
+event must remain available. Reading it is itself an event. This
+starting point, which we call recognition, applies as much to a physical
+clock as to a conscious observer. A clock unable to distinguish the
+present phase from any earlier phase or to leave a readable count
+could give no elapsed time to another system.
+
+The first mathematical distinction is between a balance and a history.
+A balance is a sum of oriented transfers. A history specifies which
+participants met and what each encounter changed. Even the history
+available to one participant can be incomplete. If a pulse leaves a
+body, returns and restores its original momentum, a second body that
+interacted with the pulse can have a changed trajectory. Recovering
+the first body's final momentum does not recover the second trajectory.
+
+We use a finite set of named participants for the calculations below.
+Each has entries that other participants can affect through specified
+operations. A name permits us to follow a sequence of events. The
+physical problem of deciding when many entries persist as a single
+participant will occupy Section~\ref{sec:matter}.
+
+\subsection{A calibrated comparison of two positive levels}
+
+Let \(x>0\) be a ratio of levels. The normalized comparison in
+Recognition Science is
+\begin{equation}\label{eq:J}
+ J(x)=\frac{x+x^{-1}}2-1=\frac{(x-1)^2}{2x}.
+\end{equation}
+It is nonnegative, vanishes exactly at equality and is invariant under
+reversing the ratio. These properties alone would also admit \(J^2\).
+The preparation and scale of a report matter to its uniqueness.
+
+For clarity, the part of the reporting argument used here can be
+isolated from its particular implementation. Suppose a calibrated
+comparison of positive populations \(a,b\) returns the squared
+difference divided by \(2ab\). Require a function of the ratio alone
+to reproduce these reports on every positive integer pair and to be
+continuous on positive reals. Then \eqref{eq:J} is forced. It gives
+the required report on every positive rational, and these ratios are
+dense. Without continuity an alteration at one irrational ratio
+would pass every finite test. In the foundational implementation the
+population meter, the residual being read, and the reference used to
+set the unit are part of the apparatus. Here we have stated the
+calibrated report explicitly. The next argument obtains the same
+function in a second way that does not require population counts.
+
+In logarithmic coordinates \(x=e^u\) the cost is
+\(\cosh u-1=u^2/2+O(u^4)\). The quadratic limit will set the
+tangent norm in the material theory. At finite separation the full
+expression matters. A reference value changes storage, and two
+profiles with the same pointwise size can have different relative
+directions. In particular an even function of \(u\) by itself
+cannot encode an oriented current.
+
+A related scaling will enter the clock hypothesis in
+Section~\ref{sec:scale}. If consecutive positive levels scale by one
+factor \(\varphi\), and the first nontrivial join adds levels zero
+and one to make level two, the relation is
+\(\varphi^2=1+\varphi\). Positivity gives
+\(\varphi=(1+\sqrt5)/2\). This is a consequence of the additive
+join and common scaling. Identifying its hierarchy with the
+rotational states of an elementary clock is a further proposal.
+
+\subsection{Why a reversible pair can move at zero cost}
+
+Consider an invertible complex two-by-two matrix \(A\) acting on a
+pair of amplitudes. Let the apparatus prepare two orthonormal inputs
+in turn, measure their squared output norms and average the excess
+over the input norm. The resulting price is
+\[
+                 P(A)=\tfrac12\operatorname{tr}(A^\dagger A)-1 .
+\]
+The trace makes this average independent of the chosen orthonormal
+basis. We require a forward and inverse operation to have the same
+price on the same family of preparations. Ordinary invertibility
+alone does not express this requirement.
+
+\begin{proposition}[Reciprocal gains {\cite{ep}}]\label{prop:gain}
+For this measurement \(P(A)=P(A^{-1})\) if and only if
+\(|\det A|=1\). The two principal intensity gains are then \(x,x^{-1}\)
+for \(x\geq1\), \(P(A)=J(x)\), and \(P(A)=0\) precisely for
+unitary \(A\).
+\end{proposition}
+\begin{proof}
+Let \(x,y>0\) be the eigenvalues of \(A^\dagger A\).
+The inverse has squared singular values \(1/x,1/y\). Equality of
+the prices gives \((x+y)(xy-1)=0\). Hence \(xy=|\det A|^2=1\),
+and the converse follows by substitution. Equality in \(x+x^{-1}\ge2\)
+requires \(x=y=1\), in which case \(A^\dagger A=I\).
+\end{proof}
+
+Two equally strong amplitudes can add to zero or reinforce. Their
+relative phase decides the result. For example a unitary turn through
+angle \(\theta\) sends \((1,0)\) to \((\cos\theta,\sin\theta)\).
+The price vanishes for all \(\theta\), yet a subsequent comparison
+with the first component alone can distinguish them. A rule that
+uses the scalar price as its entire account of motion has already
+lost information needed by a later exchange.
+
+Two uses of a matrix will be distinguished throughout. A
+determinant-preserving transformation can change the sum of squared
+amplitudes. A unitary mixing of the rows of an occupied table
+preserves its whole matrix of total momentum. A paid shear used
+to propagate a separation is not automatically a conservative
+collision of two isolated bodies. Establishing how the physical
+system implements both operations is one of the tasks of the program.
+
+\subsection{Local order and probabilities of histories}
+
+For a history of pair encounters record the list involving each
+participant. Two consecutive operations on disjoint pairs commute
+when they act only on the entries indicated. Interchanging them
+leaves every local list unchanged. Taking the order generated by
+all such lists gives a partial order. A chosen order for writing
+independent events on a page has no additional observable content
+in this model. Events with a common participant generally cannot
+be interchanged.
+
+For coherent alternatives one must specify more. Let \(i\) label
+possible configurations and \(\psi_i\) their amplitudes in an
+orthonormal basis. For each recorded outcome \(e\) give nonnegative
+weights \(d_{ei}\) with \(\sum_e d_{ei}=1\), and a unitary response
+\(U_e\) supported on the permitted transitions. A concrete operation
+and its probabilities are
+\begin{equation}\label{eq:history}
+ K_e=U_e\operatorname{diag}(\sqrt{d_{ei}}),\qquad
+ \Pr(e_1,\ldots,e_m)=
+ \frac{\|K_{e_m}\cdots K_{e_1}\psi\|^2}{\|\psi\|^2}.
+\end{equation}
+Indeed \(\sum_e K_e^\dagger K_e=I\), so the total weight of the
+extensions of any history is its original weight. Paths with the same
+record can interfere in the matrix product. Distinguishable records
+give probabilities to be added. This uses the standard calculus of
+quantum operations \cite{kraus}. Its particular contact weights and
+response matrices are physical inputs. Commutation of disjoint
+updates must also be verified for the full operations if the weights
+depend on more than the active pair.
+
+A clock in this setting needs a recurring internal change, a count
+or phase reference, and a means of comparing it with another history.
+A light signal used for that comparison is part of the same
+experiment. The next step is to say what a pair can measure that
+has the transformation properties of a spacetime interval.
+
+\section{Relativistic spacetime from physical comparisons}\label{sec:space}
+
+\subsection{The determinant and the light cone}
+
+Associate a real four-component reading to a Hermitian matrix
+\[
+ H(t,x,y,z)=
+ \begin{pmatrix}
+ t+z & x+iy\\ x-iy & t-z
+ \end{pmatrix},\qquad
+ \det H=t^2-x^2-y^2-z^2 .
+\]
+We choose the orientation of the \(y\) axis so that the upper
+off-diagonal entry is \(x+iy\), also used for the transverse slope
+in Section~\ref{scale:disk}.
+Its determinant is unchanged by \(H\mapsto A H A^\dagger\) for
+the operations of Proposition~\ref{prop:gain}. Positive semidefinite
+matrices give the future causal cone. A common overall phase of \(A\)
+cancels in this action. Removing it leaves an \(SL(2,\mathbb C)\)
+representative with the familiar two-to-one map to the proper
+orthochronous Lorentz group \cite{spinors}. For example, conjugation
+by \(\operatorname{diag}(e^{u/2},e^{-u/2})\) multiplies \(t+z\)
+and \(t-z\) by reciprocal factors and leaves \(x,y\) fixed.
+This is a boost of rapidity \(u\).
+
+This correspondence is classical spinor geometry. The point of its
+appearance here is that the same determinant condition was selected
+by inverse pricing on a pair. We have assumed two complex amplitudes.
+The resulting one time and three space components count the
+independent real entries of their Hermitian comparison. This reasoning
+does not establish that every possible physical preparation admits
+that carrier or that a collection of local cones fits together into
+a differentiable spacetime.
+
+\subsection{A system can have mass before it has a boundary}
+
+Write a participant's amplitude as a row \(a\in\mathbb C^2\) and
+assign the positive matrix \(C(a)=a^\dagger a\). A nonzero row gives
+a rank-one matrix, hence a null vector. We read its energy in the
+chosen frame as \(\operatorname{tr} C(a)/2\).
+For rows \(a_i\) stacked in a matrix \(X\), the total is
+\begin{equation}\label{eq:minors}
+ P=X^\dagger X=\sum_i C(a_i),\qquad
+ \det P=\sum_{i<j}
+   \left|\det\begin{pmatrix}a_i\\a_j\end{pmatrix}\right|^2 .
+\end{equation}
+The identity is Cauchy--Binet. It follows at once that two linearly
+independent rows produce a timelike total. A unitary operation on two
+rows preserves \(P\), since the two contributions enter as the Gram
+matrix of those rows. The individual null directions can change.
+
+Two equal pulses of energy \(E\) with opposite spatial momentum give
+\(P=2E I\) and total invariant mass \(2E\) in these units. Let them
+pass through one another. The mass of the pair is unchanged as they
+separate. A timelike total supplies a rest frame. A body additionally
+requires that some organization persist in that frame or along a
+moving history. We return to this distinction after the curvature
+calculation.
+
+\subsection{When an interaction opens another possibility}\label{sec:contact}
+
+On a finite configuration with \(\det P>0\), take the unordered
+contact probability to be
+\begin{equation}\label{eq:prob}
+ {\cal P}_{ij}=
+ \frac{|a_{i1}a_{j2}-a_{i2}a_{j1}|^2}{\det P}.
+\end{equation}
+Equation~\eqref{eq:minors} normalizes it. Parallel rows never meet
+under this rule. A common invertible right action multiplies every
+numerator and the denominator by the same squared determinant.
+The sum of the probabilities of contacts with a fixed spectator
+is invariant under unitary mixing of the other two rows, because
+the two determinants with that spectator mix unitarily. These
+properties give specific tests of a proposed contact law. Here
+we use \eqref{eq:prob} on its stated sector, with no inference
+about signed sources or configurations of zero total rest mass.
+
+Consider three rows
+\[
+ a=(1,0),\qquad b=(0,1),\qquad c=(1,0).
+\]
+A permitted turn transforms the first two into
+\(a'=(3/5,4/5)\), \(b'=(-4/5,3/5)\). The last row is unchanged.
+The total is \(\operatorname{diag}(2,1)\) in both experiments.
+The pair probabilities are as follows [Calculated].
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \(ab\) & \(ac\) & \(bc\) & Any contact with \(c\)\\
+\midrule
+Before & \(1/2\) & \(0\) & \(1/2\) & \(1/2\)\\
+After  & \(1/2\) & \(8/25\) & \(9/50\) & \(1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A measurement of \(c\)'s own state or its total participation cannot
+detect this change. The identity of its next partner can. This
+example specifies a change in the joint distribution. It supplies no
+protocol by which a distant observer can send an instantaneous message.
+
+\subsection{How a contact frequency measures material comparison}\label{sec:tablecost}
+
+The same rule gives an operational way to obtain a cost without first
+calling it an energy. Prepare two square tables \(A,B\) with complex
+determinant one and stack them. Let \(p\) be the chance that both rows
+of the next pair come from the same table. The within-table weight
+is two. Right multiplication by \(A^{-1}\) reduces the two tables to
+\(I\) and \(M=BA^{-1}\) without changing the probabilities. The four
+cross weights now sum to the squared Frobenius norm of \(M\).
+Consequently
+\begin{equation}\label{eq:odds}
+ p=\frac{2}{2+\operatorname{tr}M^\dagger M}
+   =\frac1{2+P(M)},\qquad P(M)=p^{-1}-2 ,
+\end{equation}
+where \(P(M)\) here denotes the price of Section~\ref{sec:exchange}.
+The measurement requires control of this preparation and knowledge
+of which table supplied each row.
+
+The Gram matrix of either table is positive with determinant one.
+Write it as \(H(s,\mathbf h)\), so \(s=\sqrt{1+|\mathbf h|^2}\).
+The identity
+\(\tfrac12\operatorname{tr}[(A^\dagger A)^{-1}B^\dagger B]
+=s_A s_B-\mathbf h_A\cdot\mathbf h_B\)
+follows by multiplying the two matrices. Thus the price measured by
+\eqref{eq:odds} is a hyperbolic comparison. If only two spatial
+components of \(\mathbf h\) are prescribed, maximizing \(p\) against
+the identity minimizes \(s\) and sets the remaining component to
+zero. This is a preparation criterion for a two-component internal
+state \(h\). Its use for a material field is an assumption.
+
+We arrive at the three quantities used in the following sections,
+\begin{align}
+ U(h)&=(s,h),\qquad s=\sqrt{1+|h|^2},\qquad S(h)=s-1,\\
+ D(h,k)&=s_h s_k-h\cdot k-1,\label{eq:D}\\
+ \lim_{\epsilon\to0}\frac{2D(h,h+\epsilon v)}{\epsilon^2}
+     &=|v|^2-\frac{(h\cdot v)^2}{1+|h|^2}.\label{eq:tangent}
+\end{align}
+Storage \(S\) is comparison with the reference \(0\).
+The limit follows by differentiating the square root twice.
+The difference \(D(h,-k)-D(h,k)=2h\cdot k\) recovers an oriented
+projection by using two references. In the continuum we will apply
+the tangent norm to each derivative of \(h\). In a finite lattice
+we will retain the full comparison between neighbors.
+
+\subsection{Which changes of phase can mark a displacement?}
+
+Let a shift of one participant multiply a configuration amplitude
+by a phase. A useful restriction on such a shift is that a common
+translation be undetectable when the total \(P\) is conserved.
+A Hermitian matrix \(X\) achieves this if the phase angle at \(a\)
+is \(\operatorname{Re}\operatorname{tr}(X C(a))\). The observable
+change on turning \(a,b\) into \(a',b'\) is then a pairing of \(X\)
+with the transferred momentum. Four real components are available
+in a Hermitian \(X\). A laboratory must still realize independent
+directions of response to use them as coordinates.
+
+The condition on common shifts is too weak by itself. Write
+\(L(a)=\|a\|^2\) and use the angle
+\[
+ \phi(a,b,c)=\frac{\pi}{9}[L(a)+L(b)+L(c)]L(a)
+\]
+for a shift of \(a\), with cyclic relabeling for the others.
+The sum of the three angles is unchanged by any pair turn. Shifting
+the spectator \(c\) also has no effect on interference between the
+before and after alternatives of an \(ab\) turn. Now swap
+\(a=(1,0)\) and \(b=(0,2)\). Changing the spectator from \(c=a\)
+to \(c=2a\) changes the shift difference from \(-2\pi\) to
+\(-3\pi\). A measurement of its cosine reverses sign. Requiring
+a local shift response independent of this spectator has real
+experimental content.
+
+A pair of clocks can assign a radar time and distance to a reflected
+pulse by taking the mean and half-difference of the departure and
+return times on the sending clock. This requires a calibrated clock,
+a specified reflection and an identifiable return. Agreement of such
+assignments across neighboring laboratories requires still more,
+including the propagation of directions and phase standards. We
+next exhibit histories that generate a tidal response once those
+readings are specified. Later we give a wave for which a whole class
+of phase readings fails.
+
+\section{Curvature from ordered reversible exchanges}\label{sec:order}
+
+\subsection{Four operations with three possible outcomes}
+
+Consider three amplitudes \(q,p,r\) and two operations
+\[
+ A:\ p\gets p+zr,\qquad B:\ r\gets r+\bar zq .
+\]
+All right-hand sides are evaluated at the moment of the operation.
+Each changes one entry using another. The matrix on that pair is
+a shear of determinant one, of price \(|z|^2/2\), the same as its
+inverse. In this subsection \(r\) is the shared amplitude.
+
+Perform \(A,B,A^{-1},B^{-1}\) in the order written.
+The first two operations produce \(p+zr\) and \(r+\bar zq\).
+The third subtracts \(z(r+\bar zq)\). The last restores \(r\).
+Thus
+\begin{equation}\label{eq:loop}
+             (q,p,r)\longmapsto(q,p-|z|^2q,r).
+\end{equation}
+The two entries that retain the relative effect never met directly.
+Start with \(B\) and interchange the roles of the two operations
+throughout. The sign of the residual reverses. Put each inverse
+immediately after its forward operation and the residual vanishes.
+
+The algebra is the elementary commutator of transvections
+\cite{weibel}. The history question is which record distinguishes
+the outcomes. Between the two changes of \(p\), zero, one or both of
+the changes of \(r\) can occur. Only one leaves a residual. Among the
+24 orders of the four distinct operations, eight alternate between
+the two pairs. Four give each sign. The other sixteen give zero.
+The three representative histories just described agree on the
+price of every operation and on the local ordered lists at \(q,p\).
+It is the interleaving on \(r\) that distinguishes them
+\cite{dynamical}.
+
+A participant can therefore return to its original state after
+mediating a lasting change. This makes it possible for ordered
+exchanges to affect a tidal measurement. The word \emph{tidal} needs
+justification, since a shear on three numbers has no specified
+length or clock.
+
+\subsection{A clock for the ordered sequence}
+
+Prepare real values on two independent copies. Let the two components
+of \(q\) denote transverse separation and those of \(p\) separation
+per unit of a common propagation parameter \(u\). First turn off the
+four operations. Drift for a positive step \(\delta\) by
+\(q\gets q+\delta p\). On one axis let an endpoint reading \(V\)
+vanish if either input is zero and require free null propagation,
+\[
+           2\delta[V(q+\delta p,p)-V(q,p)]=\delta^2p^2.
+\]
+For \(p\ne0\) drift from zero to \(q\) or from \(q\) to zero,
+whichever has positive step. In either case \(V=qp/2\).
+This also has a direct interference reading. A balanced turn gives
+\((q+p)/\sqrt2,(q-p)/\sqrt2\). The difference of their squared
+outputs divided by four is \(qp/2\).
+
+Add the two axes and choose one origin \(v_0\) on the ray, giving
+\(v=v_0+q\cdot p/2\). The physical step is to use the same endpoint
+instrument with the interaction on. Choose \(|z|^2=\delta b^2\)
+and opposite interleavings on the two axes. In transported axes
+let \(\mathcal K\) be an orthogonal conjugate of
+\(\operatorname{diag}(b^2,-b^2)\). A cycle followed by free drift
+is the exact update
+\begin{equation}\label{eq:drift}
+             P=p-\delta\mathcal K q,\qquad Q=q+\delta P .
+\end{equation}
+The clock gives \(2\Delta v=Q\cdot P-q\cdot p
+=\delta(|P|^2-q^{\mathsf T}\mathcal K q)\). Consequently
+\[
+  2\delta\Delta v-|\Delta q|^2+
+              \delta^2 q^{\mathsf T}\mathcal K q=0 .
+\]
+This is a null quadratic relation evaluated at the departing point.
+At finite spacing a chord need not be a geodesic between its endpoints.
+
+\subsection{A vacuum wave with a turning tidal axis}
+
+Turn both transverse pairs by \(-\Omega\delta\) after each drift.
+The same turn applied to the empty apparatus establishes the free
+axes. In those axes the interaction at \(u=n\delta\) is
+\[
+ \mathcal K(u)=b^2
+ \begin{pmatrix}
+ \cos(2\Omega u)&\sin(2\Omega u)\\
+ \sin(2\Omega u)&-\cos(2\Omega u)
+ \end{pmatrix}.
+\]
+The double angle is forced by conjugation of a symmetric matrix.
+The equations of the limiting ray are \(q'=p,\ p'=-\mathcal K q\).
+For example, let \(B\) bound the absolute row sums of \(\mathcal K\)
+and \(L\) be a common Lipschitz bound on the components of \(p,p'\)
+on \([0,T]\). Integration over each step gives local slope and
+position errors bounded by \(2L\delta^2\) for \(0<\delta\le1\).
+The update amplifies the maximum component error by at most
+\(1+(1+2B)\delta\). With matching initial data the accumulated
+error for \(n\delta\le T\) is bounded by
+\(2LT\exp((1+2B)T)\delta\). The endpoint clock converges by the
+same estimate on bounded states.
+
+The continuum metric giving these readings is
+\begin{equation}\label{eq:plane}
+ ds^2=2\,du\,dv-dq\cdot dq+
+                q^{\mathsf T}\mathcal K(u)q\,du^2 .
+\end{equation}
+One can verify the dynamics without inferring the curvature from
+the resemblance of the metric to a known solution. Put
+\(H=q^{\mathsf T}\mathcal K q/2\). The only nonzero connection
+coefficients up to symmetry are
+\(\Gamma^i_{uu}=\partial_iH,\ \Gamma^v_{ui}=\partial_iH,\)
+and \(\Gamma^v_{uu}=\partial_u H\), where \(i\) is transverse.
+The transverse geodesic equation is precisely \(q''=-\mathcal K q\).
+Differentiating \(v=v_0+q\cdot p/2\) gives the null norm and
+the remaining geodesic equation. The Ricci tensor is
+\((\operatorname{tr}\mathcal K)\,du^2=0\), whereas transverse
+relative acceleration is nonzero for \(b\ne0\).
+The coordinate axes are parallel along the central geodesic.
+There the derivative of the off-diagonal tide at \(u=0\) is
+\(2\Omega b^2\), so the changing tide is visible in a parallel frame.
+
+This is a known homogeneous plane wave \cite{blau,globke}.
+What the ordered construction supplies is a finite implementation
+and its clock calibration. The common drift, the opposite signs
+and the rotation were selected in preparing the experiment. A binary
+source has yet to select those amplitudes and their propagation.
+
+\subsection{The difference between a source and a sequence of prices}
+
+Turn the two axes with the same sign. They now supply a trace.
+There is a useful example in which the source varies even though
+a single operation is repeated. Write \(L(w)\) for a lower triangular
+matrix with unit diagonal and lower entry \(-w\). Let \(\delta=e^2\)
+and initialize with \(L(ieb)\). At the \(n\)th cut,
+\[
+ L(e^3)^nL(ieb)=L(e(u+ib)),\qquad
+       \frac{2P(L(e(u+ib)))}{\delta}=u^2+b^2,\quad u=n\delta .
+\]
+Summing the separate prices and multiplying by \(2/\delta\)
+would give \(b^2+u\delta\). Its limit differs from the price of
+the accumulated transformation. The two quadratures of the output
+on the first basis vector distinguish the procedures.
+
+With the prescribed isotropic projection, take
+\(\mathcal K=(u^2+b^2)I\). If the quadratures describe the two-form
+\(\mathcal F=du\wedge(u\,dx+b\,dy)\), where \(q=(x,y)\), it is
+closed and has zero divergence in \eqref{eq:plane}. In fact
+\(|\det g|=1\), and the nonzero raised components have only a
+\(v\) and a transverse index, with coefficients depending on \(u\).
+The Maxwell invariant \(\mathcal F_{ab}\mathcal F^{ab}\) is zero.
+The radiation stress is \((u^2+b^2)du^2\) in the chosen units, and
+the Ricci tensor is twice that stress. Reading the quadratures as
+a Maxwell field and setting their units were essential inputs.
+
+\subsection{A cosmological control with the wrong phase}\label{sec:cosmos}
+
+Consider the continuous shear
+\(\left(\begin{smallmatrix}1&c_0\eta\\0&1\end{smallmatrix}\right)\)
+acting on an initial pair \((a,b)\). The first amplitude is
+\(z=a+\eta d\), with \(d=c_0 b\). Assign its intensity \(m=|z|^2\)
+to the squared scale of a homogeneous array of identical preparations.
+Write \(p=\operatorname{Re}(\bar z d)\), \(E=|d|^2\), and
+\(J_0=\operatorname{Im}(\bar a d)\). Directly,
+\[
+              m'=2p,\qquad p'=E,\qquad mE=p^2+J_0^2 .
+\]
+The average of the forward and backward intensity changes divided
+by the squared step gives \(E\) independently of the instantaneous
+scale.
+
+Where \(m>0\), supply conformal time \(\eta\), spatial calibration
+and six equally occupied null streams along the signed axes.
+Take \(ds^2=m(d\eta^2-d\mathbf x^2)\) and absorb the coupling in
+the stream stress, so its covariant components are
+\((E/m)\operatorname{diag}(3,1,1,1)\).
+The scale gives one factor \(m^{-1/2}\) of redshift and \(m^{-3/2}\)
+of dilution in the proper density. The six directions have isotropic
+second moment. They need not have isotropic higher moments.
+
+For \(f=p/m\), \(f'=E/m-2f^2\). Computing the Einstein tensor gives
+\(G_{00}=3 f^2\) and \(G_{ij}=-(2f'+f^2)\delta_{ij}\).
+In these units the residual is exactly
+\begin{equation}\label{eq:residual}
+ G_{ab}-T^{\rm streams}_{ab}
+       =-\frac{3J_0^2}{m^2}\operatorname{diag}(1,1,1,1)_{ab}.
+\end{equation}
+For \(a=0,d\ne0,\eta>0\) this vanishes and proper time is
+\(\tau=|d|\eta^2/2\). The scale factor is proportional to
+\(\sqrt{\tau}\), as for radiation domination. The initial choices
+\((a,d)=(1,1)\) and \((i,1)\) have identical initial intensity and
+power. Only the first obeys the coupled equation with these streams.
+In the second case the spatial and temporal residuals cannot both
+be removed by rescaling their common intensity. A regular expanding
+geometry is a much weaker requirement than agreement of the source
+and geometry throughout its evolution.
+
+\subsection{Crossing beams and a growing marginal surface}
+
+A final construction lets two incoming histories affect one another.
+It also separates local horizon formation from conclusions about
+the global fate of the spacetime. In this example write
+\[
+ ds^2=2L\,du\,dv-A\,d\Omega^2,\qquad A=r^2,\qquad H=\log(rL).
+\]
+Here \(A\) is the squared radius, so the area is \(4\pi A\).
+Use continuous incident powers \(E(u),F(v)\geq0\) and prescribe
+the crossed-stream equations of \cite{dynamical},
+\begin{align*}
+ A_{uv}&=-e^H/\sqrt A,& H_{uv}&=e^H/(2A^{3/2}),\\
+ A_{uu}-H_u A_u&=-E(u),& A_{vv}-H_v A_v&=-F(v).
+\end{align*}
+The choice of mixed response and clock is part of the model.
+In the convention with \(H\) constant on the two incoming axes, the
+last row fixes the axis data by two integrations from a positive
+corner area and two chosen slopes.
+
+For local existence let \(Z=(A,H)\), write \(\Phi(Z)\) for the
+mixed right-hand side, and add the two axis values subtracting the
+corner to obtain \(Z_{\rm in}\). Then
+\[
+ Z(u,v)=Z_{\rm in}(u,v)+
+              \int_0^u\!\int_0^v\Phi(Z(s,t))\,dt\,ds .
+\]
+Near the corner take a closed ball with \(A>0\). There \(\Phi\)
+is bounded and Lipschitz. On a sufficiently short square the integral
+maps the ball of continuous fields into itself, with contraction
+factor at most its area times the Lipschitz constant. This constructs
+a locally unique solution. The derivative
+\(\partial_u A_{uv}=A_u H_{uv}+H_u A_{uv}\) makes the first
+constraint independent of \(v\), and similarly for the second.
+Both incoming constraints therefore persist.
+
+In these units the spherical mass length divided by two is
+\[
+ m=\frac{\sqrt A}{2}+\frac{A_u A_v}{4e^H},\qquad
+ m_u=-\frac{E A_v}{4 e^H},\qquad
+ m_{uv}=\frac{E F}{4 e^H}.
+\]
+The identities follow by substitution. The alternating sum of the
+four mass readings around an incoming rectangle is positive if both
+beams contribute on intervals there. It measures their joint effect
+without dividing by either area slope.
+
+For an explicit choice put \(A(0,0)=1\), \(H(0,0)=0\), \(E=F=1\)
+and start with slopes \(-1,\epsilon/2\) on a small square of side
+\(\epsilon\). The first slope remains negative because \(A_{uv}<0\).
+On \(u=0\) the other slope is \(\epsilon/2-v\). At \(v=\epsilon/2\)
+it becomes strictly negative on advancing in \(u\).
+For \(v\) just below \(\epsilon/2\), it therefore vanishes once at
+an interior \(u=\xi(v)\). There \(A_{vv}=-1\), so
+\(\xi'=-1/L<0\). The tube is spacelike and
+\(dA(\xi(v),v)/dv=-A_u/L>0\). On its far side both future expansions
+are negative. This is the local behavior of a growing future outer
+trapping horizon \cite{hayward}. Identifying an event horizon would
+require knowledge of the future development.
+
+These examples can transport a clock, produce a tide and respond to
+incoming powers. They take the preparation of each source for granted.
+We now ask how a source can persist long enough to possess an internal
+clock in the first place.
+
+\section{The formation of matter and physical clocks}\label{sec:matter}
+
+\subsection{Why a collection of light rays comes apart}
+\label{mat:wall}
+
+A body at rest can have considerable internal motion. Could the motion consist
+entirely of lightlike flights, with the constituents continually turning one
+another back at collisions? A simple moment of the distribution answers this
+question in flat space \cite{mat:flat}.
+
+\begin{proposition}[Duration of confinement]
+Consider a finite closed network of future directed null flights in a fixed
+inertial frame. At each point collision conserve the total four-momentum
+of the incident flights. If all the energy stays in a fixed ball of radius
+$R$ throughout a time interval and the total energy is positive, the
+interval has length at most $2R$.
+\end{proposition}
+\begin{proof}
+Relative to the center of the ball write the position, momentum and energy
+of a constituent as $x_i,p_i,E_i$. On a cut between collisions form
+\[
+  I(t)=\sum_i x_i(t)\cdot p_i,\qquad E=\sum_i E_i .
+\]
+The dot here is Euclidean. Since $\dot x_i=p_i/E_i$ and $|p_i|=E_i$,
+$\dot I=E$. At a collision every incoming and outgoing momentum is
+multiplied by the same position. Momentum conservation therefore makes
+$I$ continuous even if the number of flights changes. Energy conservation
+makes its slope constant. The bound $|I|\leq RE$ at both ends gives the
+result.
+\end{proof}
+
+Restoring units gives $2R/c$, the crossing time of a diameter. Changing the
+angles or increasing the number of collisions cannot extend this time.
+One way a material model can escape the argument is to store energy in
+a state that persists between contacts. The hypothesis that every
+contribution to $E$ advances $I$ at its full rate then needs a new
+justification. We can ask whether such storage actually produces
+confinement by specifying a return law and following it for arbitrarily
+many contacts.
+
+\subsection{A reversible model with storage}
+\label{mat:law}
+
+Use the integer lattice $\mathbb Z^3$, with six nearest neighbors at each
+site. Color a site by the parity of the sum of its coordinates. At a given
+step all sites of one color update together while the others stay fixed.
+The active color alternates. This geometry, the simultaneous grouping of
+the six contacts and the schedule are assumptions of the model. They
+provide a setting in which to study formation without inserting an
+external confining potential.
+
+Use three internal coordinates $p_i$ at site $i$. Their axes need have
+no relation to the directions of the lattice. Put
+\[
+ s_i=\sqrt{1+|p_i|^2},\qquad U_i=(s_i,p_i),\qquad
+ V_i=s_i-1,\qquad D_{ij}=s_i s_j-p_i\cdot p_j-1 .
+\]
+Thus $V_i$ is the comparison with the empty state $U_*=(1,0)$.
+Write $\langle\, ,\,\rangle$ for the internal bilinear form of signature
+$+---$. For each active site set
+\begin{equation}
+ H_i=U_*+\sum_{j\sim i}U_j,\qquad
+ U_i'=\frac{2\langle H_i,U_i\rangle}{\langle H_i,H_i\rangle}H_i-U_i .
+ \label{mat:reflect}
+\end{equation}
+In the rest frame of the future timelike vector $H_i$ this transformation
+leaves the time component unchanged and reverses the spatial component.
+It preserves the future unit hyperboloid. It is also the only possible
+change in the span of $U_i,H_i$ that preserves both the norm and
+$\langle H_i,U_i\rangle$. Indeed, the parallel component is fixed, and
+the remaining component in that plane can only stay fixed or reverse.
+At a collinear input the two choices coincide. Without the span
+restriction the transverse component could turn into other directions.
+
+Count each undirected bond once and orient it from the active site to its
+inactive neighbor. Define
+\begin{equation}
+ E=\sum_i V_i+\sum_{\{i,j\}}D_{ij},\qquad
+ \mathbf J=\sum_{i\to j}p_i\times p_j .
+ \label{mat:totals}
+\end{equation}
+We call $\mathbf J$ the internal turn. Finite $E$ suffices for absolute
+convergence since $|p_i|^2=V_i(V_i+2)$ and
+$\sum_i |p_i|^2\leq E(E+2)$. Both quantities in
+\eqref{mat:totals} are conserved. In fact,
+\[
+ V_i+\sum_{j\sim i}D_{ij}=\langle H_i,U_i\rangle-7 .
+\]
+Summing over active sites accounts for every bond and leaves only the
+unchanged storage on the other color. For the turn, the vector part of
+$H_i$ is $\sum_{j\sim i}p_j$. Its cross product with the parallel term
+in \eqref{mat:reflect} vanishes. The raw turn at the site reverses sign,
+and switching the orientation of every bond for the next step reverses
+it again. Applying the same reflection to the same color undoes an
+update. In particular a decrease of the total energy cannot account
+for the formation of a body in this model.
+
+\subsection{How much turn can disperse?}
+\label{mat:bound}
+
+Write $x=|\mathbf J|$ and choose the third internal axis in its direction
+when $x>0$. Let
+\[
+ \lambda=\frac{\sqrt{13}}6,\qquad r_i=|p_i|,\qquad
+ G_r=\sum_{\{i,j\}}(r_i-r_j)^2,\qquad B=\sum_i V_i^2 .
+\]
+For an oriented bond the pair consisting of $p_i\cdot p_j$ and
+$(p_i\times p_j)_3$ has length at most $r_i r_j$. Its projection along
+$(1,\lambda)$ is at most $7r_i r_j/6$. Consequently
+\begin{align}
+ E-\lambda x
+ &\geq 7\sum_i V_i+\sum_{\{i,j\}} V_i V_j
+                   -\frac76\sum_{\{i,j\}} r_i r_j \notag\\
+ &\geq \frac7{12}G_r-\frac72 B .
+ \label{mat:gradient}
+\end{align}
+The last step uses $\sum_{\{i,j\}}r_i r_j=3\sum_i r_i^2-G_r/2$.
+If $E<\lambda x$, some site must have appreciable storage at every step,
+since $B\leq E\sup_i V_i$. At equality a spatial estimate is needed.
+
+\begin{lemma}[The endpoint]
+\label{mat:endpoint}
+If $0<E\leq \lambda x$ then at every step
+\[
+       \sup_i V_i>\frac{1}{686\,E^2(E+2)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $A_j$ denote the sum of $|r_{i+e_j}^2-r_i^2|$ over all sites,
+where $e_j$ is the $j$th lattice direction. Write $G_j$ for the
+corresponding part of $G_r$. Cauchy's inequality gives
+$A_j^2\leq4\|r\|_2^2G_j$. On each horizontal plane the squared value at a
+site is bounded by the variation of $r^2$ along its row and also by that
+along its column, by telescoping to infinity. Multiply the bounds and sum
+over the plane. The fourth powers sum to at most the product of the two
+plane variations, hence to at most twice the squared norm on the plane
+times the sum of its two gradient energies. The squared norm on any
+plane is at most $A_3$, by telescoping vertically. Thus
+\[
+ 4B\leq\sum_i r_i^4\leq 2A_3G_r,\qquad
+ A_3^2\leq4E(E+2)G_r .
+\]
+By \eqref{mat:gradient}, $0<G_r\leq 6B$. A constant square summable
+radius would vanish everywhere. Using the weaker $G_r\leq7B$ gives
+$2\leq7A_3$ and then $1\leq49E(E+2)G_r$. Combining with
+$B\leq E\sup_i V_i$ gives the stated bound with room to spare.
+\end{proof}
+
+The coefficient $\lambda$ can be approached by increasingly dilute
+preparations. Fill a cube of side $n+1$ sites with common storage $w$.
+Take one direction in an internal plane on each color, with relative
+cosine $6/7$ and sine $\sqrt{13}/7$. Surrounded by vacuum, the cube has
+$3n(n+1)^2$ internal bonds and $6(n+1)^2$ bonds crossing its surface.
+Substitution gives
+\begin{equation}
+ x=3n(n+1)^2\frac{\sqrt{13}}7 w(w+2),\qquad
+ E-\lambda x=(n+1)^2w(7-nw/2).
+ \label{mat:cube}
+\end{equation}
+At fixed positive $x$ the first equation gives $w=O(n^{-3})$.
+The difference in the second tends to zero. At fixed $n$, increasing
+$w$ past $14/n$ instead makes the difference strictly negative. This
+calculation identifies a competition between the cost of the surface
+and the saving in the interior.
+
+\subsection{A common rate inside a localized body}
+\label{mat:body}
+
+Let $M_{\rm lat}(x)$ be the infimum of $E$ at fixed positive third
+component $x$ of the turn. At a minimum the turn lies along the third axis. Otherwise a
+rotation into that axis and a common reduction of amplitudes would give
+the required component at lower energy. The transition in \eqref{mat:cube} extends to the full
+variational problem. We give the scope of the results for the infinite
+array and the argument that determines the clock. We summarize
+the compactness and stability arguments of \cite{cubic:body}.
+The estimates for radiation in Section~\ref{mat:capture} also enter
+the proof that distinct long-time outcomes can have identical
+totals \cite{cubic:two}.
+
+[Model input / derived bound] There is a finite $x_c>0$ such that
+\[
+ \begin{array}{c|c|c}
+   & M_{\rm lat}(x) & \text{attainment}\\ \hline
+ 0<x<x_c & \lambda x & \text{no}\\
+ x=x_c   & \lambda x & \text{yes}\\
+ x>x_c   & <\lambda x & \text{yes}.
+ \end{array}
+\]
+To see the origin of the transition, replace every $p_i$ by
+$\sqrt a\,p_i$. Turn scales by $a$. Each storage term is concave in
+$a$, strictly so at occupied sites. The bond term also is concave, since
+$\sqrt{(1+a r_i^2)(1+a r_j^2)}$ is concave and the dot product term
+is linear. All vanish at $a=0$. Thus a strict saving over $\lambda x$
+persists at every larger turn. Continuity extends the saving slightly
+to the left. The endpoint estimate excludes a saving at sufficiently
+small $x$, and \eqref{mat:cube} supplies one at large $x$. A minimizer
+below $x_c$ would give a strict saving on scaling up to $x_c$.
+
+Attainment requires control of minimizing sequences. On the cheaper
+side one translates a peak to the origin, takes a sitewise limit and
+compares the cost of any missing turn with the cost of adding it at the
+peak. The strict saving under rescaling excludes division into distant
+parts. At $x_c$ one approaches from above with localized minima. The
+uniform bound in Lemma~\ref{mat:endpoint} prevents the translated
+limit from vanishing even though arbitrarily diffuse sequences can
+also approach the infimum at $x_c$. Restricting the minimization to
+fields with a peak gives a local minimum also on a left neighborhood
+of $x_c$. In this neighborhood the peak of the minimizer lies strictly
+above the imposed cutoff, and its energy $L(x)$ exceeds $\lambda x$.
+Write $L=M_{\rm lat}$ on the global minimizing branch.
+
+For these minima, the relevant stability is stability of the family
+under translations. At fixed turn on the global branch, every prescribed
+positive tolerance admits a radius and a positive bound on the initial
+$\ell^2$ change of the loads. At every later step, all but the tolerance
+of the energy lies inside a cube of that radius about some center. After
+translation and alignment of the active colors, the field lies within
+the tolerance of a minimum at the original turn in summed squared load
+error and summed absolute local energy error. Assigning each bond to
+its end in the negative coordinate direction defines the local energy
+here. The disturbance can change both conserved totals. The comparison
+center and phase can vary with time.
+
+For a minimizing body write
+$P=\sum_{\{i,j\}}p_i^\parallel\cdot p_j^\parallel$, where the superscript
+denotes the internal plane perpendicular to the turn. Its heights are
+constant in time. The internal phase of every site advances by $2\omega$
+on returning to its own color, with
+\begin{equation}
+       \tan\omega=\frac{x}{P},\qquad
+       0<\omega<\arctan\lambda .
+       \label{mat:phase}
+\end{equation}
+Here $\omega$ is an angle per update. To understand the common angle,
+hold one color fixed and rotate the other in the plane. The pair $(P,x)$
+undergoes a plane rotation, with sign determined by the active color.
+The rotation through twice the argument of $(P,x)$ that flips the raw
+turn preserves $P$ and every height. It therefore has the same energy
+as the actual return. At fixed inactive color the energy is strictly
+convex in the active loads, with a positive coefficient multiplying each
+$\sqrt{1+|p_i|^2}$ and all other dependence affine. The signed turn
+constraint is linear in those loads. Two different minimizing returns
+would have a cheaper midpoint. This proves coincidence on the global
+branch. On the local branch one also needs the bound that the midpoint
+cannot lose the required peak.
+
+There is a useful quantitative distinction between rate and stored
+energy. For $x<y$ on the localized branch the rate estimates give
+\[
+ 0<\tan\omega(y)<\frac{L(y)-L(x)}{y-x}<\tan\omega(x)<\lambda .
+\]
+Thus the body can store more energy while its clock slows. These
+inequalities allow a continuum of turns. They supply neither a
+discrete set of species nor a conversion from updates to seconds.
+
+\subsection{Two histories with the same conserved totals}
+\label{mat:fates}
+
+A rotating minimum describes a body once prepared. To study production
+we must start with other data. For example, take the alternating
+directions of \eqref{mat:cube} on $[0,4m]^3$ with $m\geq2$,
+$0<w\leq1$ and $4mw>100$. Empty the plane $i_1+i_2+i_3=6m$.
+The two occupied halves have no direct contact. Update the color of
+the center first. Equation~\eqref{mat:reflect} gives the following
+storage at the initially empty center,
+\[
+ V_{\rm both}=\frac{72w(w+2)}{49+12w}>\frac52 w,\qquad
+ V_{\rm either}=\frac{18w(w+2)}{49+24w}<w .
+\]
+The six neighboring loads point in the same direction. Their sum
+enters the squared length in the reflection, which explains the
+large difference from either set of three alone. The neighbors turn
+on the second update and give the center a positive signed turn on
+the third. The inequalities persist for small changes of the initial
+loads in $\ell^2$. The bulk saving in this example also pays for the
+missing layer, giving $(1+w/16)E<\lambda x$. Thus some concentration
+must survive. The argument leaves open whether the center that first
+filled is the one that survives.
+
+There is a complementary existence result for dilution. Call a field
+dispersing when $\sup_i V_i$ tends to zero. At any prescribed
+$E>0$ and $\mathbf J$, a dispersing preparation exists if and only if
+\begin{equation}
+             E>\lambda|\mathbf J| .
+ \label{mat:escape}
+\end{equation}
+Necessity follows from Lemma~\ref{mat:endpoint}. For sufficiency the
+construction divides the turn among many weak copies of the cube
+\eqref{mat:cube} and fills the remaining energy with isolated sites of
+zero turn. A nonlinear estimate for initially distant, dispersing
+packets is essential here. Separation for a fixed number of steps alone
+would leave open a later interaction that traps the energy. The
+construction gives finite support and permits an arbitrarily small
+upper bound on storage at every site throughout the future.
+
+The quantifier in \eqref{mat:escape} matters. Fix a turn on the local
+branch just below $x_c$. The rotating minimum there costs
+$L(x)>\lambda x$, so \eqref{mat:escape} gives a second field of exactly
+its energy and vector turn that disperses. Even the difference in
+support can be removed for a range of slightly larger energies. For
+each $x$ in the domain of the localized branch there is an upper bound
+$U(x)>\max\{L(x),\lambda x\}$ such that every
+\[
+        \max\{L(x),\lambda x\}<E\leq U(x)
+\]
+admits two finite preparations at the same vector turn. One disperses,
+and the other has a peak above a fixed positive level at every step.
+For the latter, truncate a minimizing body far out in its tails, rescale
+to correct the turn, and use an isolated site to supply the positive
+energy difference. The stability estimate near the minimum protects
+the peak. Thus specifying all the conserved totals in
+\eqref{mat:totals} still leaves a physical question about preparation.
+
+\subsection{Radiation and the least energy for capture}
+\label{mat:capture}
+
+A moving peak can represent a wave passing through the observation
+region. To separate radiation from recurrence, let $A$ sum a scalar
+field over the six neighboring sites. Sample the two colors on
+successive rows, extending each row by zero on the other color.
+A pair of successive rows contains all the loads of one configuration.
+The linearization of \eqref{mat:reflect} around the empty state gives
+a free recurrence for each component,
+\[
+       X_{n+2}=\frac27 A X_{n+1}-X_n .
+\]
+It preserves the quadratic expression
+\begin{equation}
+ W(X,Y)=7(\|X\|_2^2+\|Y\|_2^2)-2(X,AY)_{\ell^2},
+ \label{mat:wave}
+\end{equation}
+with a sum over components understood for vector data. In fact,
+substituting the recurrence cancels both terms containing $\|AY\|_2^2$.
+Since $\|A\|\leq6$, $W$ controls the squared norm of both rows. For
+actual nonlinear rows $X,Y$ and their respective storage rows $V,V'$
+one has the exact identity
+\[
+               W(X,Y)=2E+W(V,V').
+\]
+It follows from $|p_i|^2=2V_i+V_i^2$ and
+$D_{ij}=V_i+V_j+V_iV_j-p_i\cdot p_j$. In particular one cannot
+read the whole nonlinear energy as half the free quadratic expression
+while a peak is present.
+
+We summarize the long-time conclusions of the finite-energy analysis
+for this particular update \cite{cubic:gap}. At each late pair of rows start the free
+evolution matching those rows and run it back to the original time.
+The rewound pairs converge weakly in $\ell^2$ to a unique pair defining
+a free wave $P$. Let $E_{\rm rad}=W(P_0,P_1)/2$. Scattering means that
+the actual rows approach those of $P$ in $\ell^2$ norm. Define
+$E_*$ to be the infimum of the energies of fields that fail to scatter.
+
+\begin{enumerate}
+\item Dispersion, scattering and finiteness of the sum of fourth powers
+of the load lengths over sites and future steps are equivalent. The
+value $E_*$ is positive, attained and strictly below
+$M_{\rm lat}(x_c)$.
+\item Either $E_{\rm rad}=E$ and scattering occurs, or
+$E-E_{\rm rad}\geq E_*$. In the second case a peak persists somewhere
+at every sufficiently late step. Along a sequence of late times,
+translated observations converge site by site to a recurrent
+localized field $v$ with
+\[
+               E_*\leq E(v)\leq E-E_{\rm rad}.
+\]
+Its weak free waves vanish in both time directions.
+\item At energy $E_*$ there exists a history with a free incoming
+asymptote that fails to scatter in the future. Its incoming energy can
+be divided in any prescribed positive proportions. At sufficiently
+early times of the appropriate parity, a plane cut gives two nonempty
+parts which each scatter when evolved alone with vacuum on the other
+side. Their separate energies tend to the prescribed shares as the cut
+is taken earlier. At finite time the links to vacuum must be accounted
+for separately.
+\end{enumerate}
+
+Here recurrence concerns $v$. Relative to a moving origin the energy
+outside sufficiently large cubes is uniformly small. For any accuracy
+and any finite observation interval, the evolution on that interval
+recurs to the given accuracy with bounded waits. This allows several
+bodies and additional radiation in the original history. No exact
+oscillation period for the original field follows.
+
+The main steps behind the energy gap help explain what a weak reading
+can establish. A bound on $E$ bounds the squared norms of the successive
+rows. To prove uniqueness of the weak limit, pair the nonlinear
+evolution with free test waves whose peaks decay as $(1+n)^{-3/2}$.
+The nonlinear forcing has bounded spatial $\ell^1$ norm uniformly in
+time. The successive changes of these pairings are therefore absolutely
+summable. A separating family of these tests fixes every subsequential
+limit. The stronger implication from uniform dispersion to scattering
+uses a spacetime fourth-power estimate for the driven recurrence.
+
+Subtract $P$ at each late pair and reconstruct the storage of the
+remaining loads. The quadratic cross terms can be evaluated at the
+original time by propagating the matched free pair backwards. Weak
+convergence then shows that the decrease in $W$ tends to $2E_{\rm rad}$.
+Although the storage correction in \eqref{mat:wave} can be large, its
+\emph{change} tends to zero. Indeed the largest change in storage tends
+to zero because the free wave fades and $p\mapsto\sqrt{1+|p|^2}-1$ is
+Lipschitz. In each difference of products of storage terms one factor
+is this small change and the other is summable with a uniform bound.
+The residual configurations therefore have energies tending to
+$E-E_{\rm rad}$. They need not evolve autonomously. A translated
+late limit is unchanged by subtracting the fading wave, so its energy
+is at most this amount. Extracting a recurrent limit from the persistent
+peaks gives a nonscattering field, which must cost at least $E_*$.
+
+The instability at $E_*$ can be seen at a single site. At any chosen
+step let $v>0$ be the largest storage and multiply the load there by
+$1-t$, $0<t<1$. A maximum exists by summability. Convexity gives
+$v'\leq(1-t)v$. For a neighbor of storage $w\leq v$, the change of
+bond cost satisfies
+\[
+ D'-D=[1+v'-(1-t)(1+v)](1+w)-t-tD
+       \leq \tfrac12 t^2 v(v+2).
+\]
+The bracket is nonnegative. Replacing $w$ by $v$ and using
+$(1+v')^2=1+(1-t)^2v(v+2)$ gives the inequality. Thus
+\[
+ E'-E\leq-tv[1-3t(v+2)] .
+\]
+For $0<t<1/[3(v+2)]$ this puts an energy-$E_*$ survivor below
+the threshold, forcing scattering.
+
+The result on finite observations in \cite{cubic:false} sharpens this
+point. At the threshold a genuine capture has no outgoing free energy,
+by the gap above. Even so, a finite observation together with all the
+exact totals can be consistent with eventual escape. Split the incoming free wave of a threshold
+history into two parts by a cut in propagation speed, with both shares
+positive. Consider the three histories specified by the parts and by
+their sum. Fix an accuracy $\epsilon>0$, a vacuum gap and a finite
+number of steps following the capture event. For every sufficiently early
+even start one can prepare two finite packets
+separated by at least this gap. Each packet and their union have
+exactly the energy and vector turn of the corresponding reference
+history. Each stays within $\epsilon$ in load $\ell^2$ norm throughout
+the approach and the specified later interval. Yet all three alternatives
+scatter in both directions. The approximating packets can change
+when the observation interval grows or the error is reduced.
+
+The construction reduces the incoming wave slightly, then restores the
+missing energy and turn with distant finite preparations using
+\eqref{mat:escape}. In the limit of increasing separation, the reduced
+union and the omitted corrections each cost strictly less than $E_*$.
+The uniform scattering estimate below $E_*$ controls their later
+interaction. Establishing robust production from a free past remains a
+separate problem from stability of prepared minima.
+
+\subsection{What the comparison fixes in a continuum}
+\label{mat:stress}
+
+To use a body as a gravitational source we need its stresses as well
+as its total energy. Return to the comparison $D$ and retain two
+internal components $h=(h^1,h^2)$. If only these components are fixed,
+minimizing the storage over the third sets that component to zero.
+This supplies a representative for a two-component theory. A derivation
+of the continuum dynamics as the limit of the preceding lattice would
+require additional work. In particular the common clock and six
+neighbors used there have no presumed physical status here.
+
+Set $s=\sqrt{1+|h|^2}$ and $S=s-1$. The response to a small change is
+\[
+ \lim_{\epsilon\to0}\frac{D(h,h+\epsilon v)}{\epsilon^2}
+  =\frac12\left(|v|^2-\frac{(h\cdot v)^2}{s^2}\right).
+\]
+This follows by twice differentiating the square root. In a Lorentz
+frame of signature $+---$ write
+\[
+ K_{ab}=\partial_a h\cdot\partial_b h-\partial_a s\,\partial_b s,
+ \qquad K=g^{ab}K_{ab}.
+\]
+The analysis of \cite{stress:observer} starts with an observer's
+energy for
+\emph{all} values of the fields and their first derivatives. In one
+orthonormal frame with time axis $e$ it adds the comparison with vacuum
+to the four positive directional costs with equal weight,
+\begin{equation}
+              \rho_e=S+\frac12\sum_{\mu=0}^3 K_{\mu\mu}.
+              \label{mat:energy}
+\end{equation}
+The sum here has four plus signs. Measuring energy on one particular
+solution would give much less information.
+
+\begin{proposition}[Stress from one observer's energy]
+\label{mat:unique}
+Let the stress be a differentiable symmetric function of $h,\nabla h$
+in the local frame, vanish at the empty constant state and give
+\eqref{mat:energy} on $e$. Let the equations prescribe the two traces
+$\Box_g h=W(h,\nabla h)$, continuously in the gradients. Require zero
+divergence of the stress for every pair of symmetric second derivatives
+with the prescribed traces, at every choice of fields and gradients.
+Then the unique pair of laws is
+\begin{equation}
+ T_{ab}=K_{ab}-\left(\tfrac12 K-S\right)g_{ab},
+ \qquad \Box_g h=(K-s)h .
+ \label{mat:laws}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work at a point in normal coordinates. The displayed tensor has the
+assigned energy. Differentiating $s^2=1+|h|^2$ twice gives
+$s\Box_g s=h\cdot\Box_g h+K$. Symmetry of the second derivatives gives
+\begin{align}
+ \nabla^a T_{ab}
+ &=\Box_g h\cdot\partial_b h+(1-\Box_g s)\partial_b s \notag\\
+ &=\partial_b h\cdot
+ \left(I-\frac{hh^{\mathsf T}}{s^2}\right)
+       [\Box_g h-(K-s)h] .
+ \label{mat:div}
+\end{align}
+This proves sufficiency.
+
+Let $B$ be the difference between a second admissible stress and $T$.
+Fix the fields and first derivatives and differentiate $B$ in a gradient
+direction $(a v,b v)$, where we raise gradient indices with $g$.
+Denote the resulting trilinear form by
+$C(v,u,y)=D_{\nabla h}B[(a v,b v)](u,y)$. It is symmetric in its last
+two arguments and $C(v,e,e)=0$. In each conservation identity vary
+the Hessians by $a$ and $b$ times the trace-free tensor
+$v^\flat\otimes v^\flat-g(v,v)g/4$, where $v^\flat=g(v,\cdot)$.
+Each variation preserves its own prescribed traces, even when the two
+trace laws differ. Subtracting the resulting identities gives
+\[
+        C(v,v,y)=g(v,v)C(e,e,y).
+\]
+Indeed the term proportional to $g$ contributes one quarter of the
+contraction in the first two slots, which is fixed by putting $v=e$.
+Polarization gives
+\[
+ C(v,u,y)+C(u,v,y)=2g(v,u)C(e,e,y).
+\]
+Putting $v=y=e$ and using symmetry and $C(u,e,e)=0$ gives
+$C(e,e,u)=0$. Thus $C$ is skew in its first two slots and symmetric
+in its last two. Cycling these relations gives $C=-C$. Since $a,b$
+are arbitrary, $B$ depends only on the fields.
+
+Now choose the gradients $(a k,b k)$ with $k$ null, and contract the
+divergence with $k$. Equation~\eqref{mat:div} contributes zero for
+any traces. Hence $D_h B[(a,b)](k,k)=0$. A symmetric form vanishing
+on the null cone is a multiple of $g$, as one sees by testing
+$e\pm n$ for every unit spatial $n$. Its $ee$ component here vanishes,
+so every field derivative of $B$ vanishes. The vacuum condition gives
+$B=0$.
+
+Finally the internal matrix in \eqref{mat:div} is positive definite,
+with smallest eigenvalue $1/s^2$. For independent gradients,
+conservation forces the bracket to vanish. Continuity in the gradients
+extends the conclusion to dependent pairs.
+\end{proof}
+
+The freedom to vary second derivatives in this proof is a substantive
+condition on the local description. If only a restricted class of
+histories is available, stress differences invisible on those histories
+need not pass the test. For a null vector $k$, \eqref{mat:laws} gives
+$T_{ab}k^ak^b=K_{ab}k^ak^b$. Identifying that reading with the source
+seen by an actual light beam requires the same metric, matter content
+and normalization in the two experiments.
+
+\subsection{A material test with polarized hydrogen}
+\label{mat:gas-test}
+
+Even for a gas at rest, a null comparison can distinguish two ways of
+counting the same interaction. Take cold spin-polarized hydrogen in a
+uniform mode and use the leading dilute Bose gas approximation
+\cite{mat:gas,mat:hydrogen,mat:gravity}. Let $N$ be the atom count,
+$\mathcal V$ the volume, $m$ the atomic mass including internal binding,
+and $a_s>0$ the scattering length. In the units of this paper put
+$g_{\rm at}=4\pi a_s/m$. The model energy is
+\[
+ H_N=Nm+\frac{N(N-1)}{2}\frac{g_{\rm at}}{\mathcal V}.
+\]
+A pair contributes once to $H_N$. It disappears on removing either
+member. Thus summing the possible single-atom removal energies counts
+each pair twice. In fact with $n=N/\mathcal V$,
+$\rho=H_N/\mathcal V$ and $p=-\partial_{\mathcal V} H_N$ at fixed $N$,
+\[
+ n(H_N-H_{N-1})=\rho+p
+       =nm+\frac{N(N-1)g_{\rm at}}{\mathcal V^2}.
+\]
+The extra copy is exactly the pressure. In the bulk, for a perfect
+fluid of four-velocity $u$ and a null ray $k$,
+\[
+ T_{ab}k^ak^b=(u\cdot k)^2(\rho+p)
+             =(u\cdot k)^2(nm+g_{\rm at}n^2).
+\]
+Counting stored energy alone would give half the interaction
+contribution. This is a comparison of neighboring material states.
+The ray need never extract an atom. At
+$n=4.8\times10^{21}\,\mathrm{m}^{-3}$ the tabulated-potential calculation
+in \cite{mat:hydrogen,mat:gravity} gives $2p/(nm)\simeq
+1.87\times10^{-19}$ in consistent energy units. This is a theoretical
+scale for the contrast [Estimated]. Ordinary refraction, spatial gradients and
+support stresses would all matter in interpreting a measurement.
+
+\paragraph{A test of the pressure sign.}
+Consider the most direct proposed identification of this gas with
+a homogeneous state of \eqref{mat:laws} in flat space. Write
+\(P=|\dot h|^2-\dot s^2\), and let \(\mathcal U>0\) convert native
+energy density to physical units. Then
+\(\ddot h=(P-s)h\) and \(p/\mathcal U=P/2-S\).
+Two derivatives of \(s^2=1+|h|^2\) give
+\[
+  \ddot s=2s\,p/\mathcal U+S^2 .
+\]
+Consequently a constant positive store has
+\(p=-\mathcal U S^2/(2s)<0\).
+The hydrogen interaction just calculated gives \(p>0\). This
+disagreement survives every positive change of scale. It rules out
+the homogeneous constant-store identification under the stated
+approximations \cite{mat:hydrogen}. One could change the potential
+to fit an equation of state. That would change the dynamics whose
+clock and mass we are going to calculate. It would also put into the
+model the material response we wanted to explain.
+
+\paragraph{A static calibration test.}
+There is an independent way the identification can fail. Suppose the
+entire quadratic static gradient energy of the gas, with coefficients
+$A,H,C$ on density and phase, is the two-component comparison metric
+multiplied by a constant $Z>0$. Write $v=dh/dn$ and let the phase
+tangent be $q(-h^2,h^1)$ with constant conversion $q$. Applying the
+internal matrix in \eqref{mat:div} to these tangents gives
+\[
+ C=Zq^2|h|^2,\qquad
+ AC-H^2=\frac{Z^2q^2(h\cdot v)^2}{1+|h|^2},\qquad
+ \frac{(dC/dn)^2}{4(AC-H^2)}=q^2+\frac C Z
+\]
+where the determinant is positive. At zero temperature take $H=0$ and
+$C=n/m$. In a smooth three-dimensional bulk, take the long wavelength
+limit at each density before the dilute limit. With
+$\xi=\sqrt{na_s^3}$, the one-loop gradient expansion in total density
+\cite{mat:bn,mat:ab} supplies the input
+\[
+ A=\frac{1}{4mn}\left(1-\frac{34}{9\sqrt{\pi}}\xi+o(\xi)\right).
+\]
+The ratio on the left is then $1+34\xi/(9\sqrt{\pi})+o(\xi)$.
+Matching the constant forces $q^2=1$. The next term on the right is
+proportional to $\xi^2$. No fixed positive $Z$ fits this family under
+the stated expansion. The failure concerns the use of the full static
+response to calibrate the null coupling. It leaves the pair counting
+identity intact.
+
+For a localized continuum body the next question is which combination
+of its internal motion and stored energy an exterior observer measures.
+Equation~\eqref{mat:laws} provides a definite material law with which
+to ask it.
+
+\section{Gravitational focusing, mass and time dilation}\label{sec:sphere}
+
+A body gives us at least three natural clocks. We can follow its
+internal rotation, time its small oscillations or receive pulses from
+a clock at a fixed distance. Each experiment measures a different
+quantity. A spherical model is especially useful because we can
+compare the three without first assigning a gravitational mass to
+each constituent.
+
+\subsection{Transport of a material state on a light front}
+
+Define the area radius by \(\operatorname{area}=4\pi r^2\).
+Take an affinely parametrized radial null segment away from \(r=0\).
+Write the normalized internal state as \(U=(s,h)\). Its internal
+product is \(\langle U,V\rangle=U_0 V_0-\mathbf U\cdot\mathbf V\).
+The proposed quantity to carry between adjacent spheres is
+\(X=rU\) \cite{mat:hydrogen}.
+The projection of an adjacent \(X_+\) onto the central \(U\) is
+\(r_+[1+D(h,h_+)]\). Neither area measurement nor the comparison
+alone implies this product. It specifies how the instrument combines
+the two.
+
+\begin{proposition}[Projected balance]\label{prop:projection}
+Let \(r,h\) be twice continuously differentiable on the segment.
+At any interior point the condition
+\[
+ \langle U,X(\lambda+\epsilon)+X(\lambda-\epsilon)-2X(\lambda)\rangle
+                 =o(\epsilon^2)
+\]
+is equivalent to
+\begin{equation}\label{eq:focus}
+ -\frac{r''}{r}=K_{\lambda\lambda}=2E,\qquad
+ E=\frac12\left(|h'|^2-\frac{(h\cdot h')^2}{1+|h|^2}\right).
+\end{equation}
+Here the central \(U\) is held fixed during projection.
+\end{proposition}
+\begin{proof}
+Differentiate \(\langle U,U\rangle=1\) twice.
+Then \(\langle U,U'\rangle=0\) and
+\(\langle U,U''\rangle=-\langle U',U'\rangle=K_{\lambda\lambda}\).
+Consequently \(\langle U,(rU)''\rangle=r''+rK_{\lambda\lambda}\).
+Taylor expansion gives the assertion in both directions.
+\end{proof}
+
+For a nonzero material slope, \(2E\geq |h'|^2/(1+|h|^2)>0\).
+An outward front can continue to expand while departing inward
+from its empty affine continuation. The distinction between projection
+and differentiation matters. Differentiating \(\langle U,rU\rangle=r\)
+twice, with both entries moving, would discard the material term.
+
+Two choices are hidden by a casual description of this argument.
+First, a comparison weighted as \(1+\eta D\) would give \(2\eta E\).
+Second, equal affine steps are a calibration of propagation. A
+reparametrization with varying speed introduces a first derivative.
+Neither choice follows from the sign of the comparison.
+
+\subsection{Why the finite coefficient is two}
+
+There is an independent consistency test within the proposed family
+of kinetic costs. For adjacent timelike internal vectors put
+\[
+ L_\gamma=\gamma r_i r_j D(h_i,h_j)-(r_i-r_j)^2 .
+\]
+Suppose an unchanged common future null contribution, added to both
+vectors \(X_i,X_j\), cannot affect this cost of their difference.
+Take \(X_i=(1,0,0)\), \(X_j=(3,0,0)\) and add \((12,12,0)\) to
+each. Their radii change to \(5,9\). The original value is \(-4\)
+and the new one is \(6\gamma-16\). Equality forces \(\gamma=2\).
+Conversely,
+\[
+       L_2=-\langle X_i-X_j,X_i-X_j\rangle ,
+\]
+so every common addition that leaves both states admissible cancels.
+The test concerns the kinetic term alone. A common contribution can
+change the storage and the gravitational mass.
+
+This fixes a finite coefficient in the stated family. Using that
+coefficient in a continuum balance requires the same physical
+representatives, a compatible refinement and an identification of
+the work of the two instruments. There is a simple warning against
+imposing the balance exactly at every spacing. Take a central radius
+one, symmetric adjacent radii \(x\), and next radii \(y\). For equal
+successive internal rapidity increments let the comparison factor be
+\(b>1\). Exact adjacent averaging requires \(bx=1\) and \(b(y+1)=2x\).
+At double spacing it requires \((2b^2-1)y=1\).
+Substituting \(y=2/b^2-1\) forces \((b^2-1)^2=0\), contrary to the
+choice of \(b\). The little-oh condition in
+Proposition~\ref{prop:projection} has physical significance.
+
+\subsection{The entire spherical system}\label{sec:round}
+
+Choose double-null coordinates
+\[
+ ds^2=O\,du\,dv-r^2d\Omega^2,\qquad O>0,\quad
+ g_{uv}=O/2,\qquad \ell=\log O .
+\]
+Use \(K_{ij}=\partial_i h\cdot\partial_j h-\partial_i s\,\partial_j s\),
+\(S=s-1\). We adopt the full projection, the material dynamics of
+Section~\ref{sec:matter} and the following mixed evolution with empty
+flat calibration. Subscripts denote coordinate derivatives.
+\begin{align}
+ r_{ii}-\ell_i r_i&=-rK_{ii}\quad (i=u,v),\label{eq:sides}\\
+ r_{uv}&=-\frac{r_u r_v+O/4}{r}+\frac{OrS}{2},\label{eq:mixed}\\
+ \ell_{uv}&=\frac{2(r_u r_v+O/4)}{r^2}-2K_{uv},\label{eq:clock}\\
+ h_{uv}&=(K_{uv}-Os/4)h-\frac{r_u h_v+r_v h_u}{r}.\label{eq:back}
+\end{align}
+The first two constraints are \eqref{eq:focus} accounting for the
+nonaffine parameter along a coordinate ray. They leave the interaction
+of opposite directions unspecified. In \eqref{eq:mixed} the local
+store affects the area even where the null comparison alone cannot see
+it. Equation~\eqref{eq:clock} relates the two families of clocks.
+The last equation changes the material motion according to the area
+and clock fields just determined. This is a proposed joint evolution.
+
+\begin{proposition}[Full spherical comparison]\label{prop:round}
+At \(r>0\), \(O>0\), for smooth spherical data, equations
+\eqref{eq:sides}--\eqref{eq:back} are equivalent to
+\[
+ G_{ab}=2T_{ab},\qquad
+ T_{ab}=K_{ab}-(\tfrac12\operatorname{tr}_g K-S)g_{ab},\qquad
+ \Box_g h=(\operatorname{tr}_g K-s)h
+\]
+in the material and length units used here, with zero cosmological
+term. This includes the angular stresses.
+\end{proposition}
+\begin{proof}
+For clarity, the two-dimensional metric \(O\,du\,dv\) has nonzero
+connection entries \(\Gamma^u_{uu}=\ell_u\),
+\(\Gamma^v_{vv}=\ell_v\). If \(\gamma_{AB}\) is the unit sphere
+metric and \(i,j\) are base indices, the mixed connection entries
+are \(\Gamma^A_{iB}=(r_i/r)\delta^A_B\) and
+\(\Gamma^i_{AB}=r g^{ij}r_j\gamma_{AB}\).
+Contracting the curvature with the unit-sphere curvature included
+gives the following independent entries. The symbol \(\perp\)
+denotes a unit angular direction.
+\begin{align*}
+ G_{ii}&=-2(r_{ii}-\ell_i r_i)/r && (i=u,v),\\
+ G_{uv}&=2r_{uv}/r+2(r_ur_v+O/4)/r^2,\\
+ G_{\perp\perp}&=-2(\ell_{uv}+2r_{uv}/r)/O .
+\end{align*}
+The corresponding stress entries are \(K_{ii}\), \(OS/2\) and
+\(2K_{uv}/O-S\). Equating the first entries gives the two constraints,
+and the mixed entries give \eqref{eq:mixed}. Substitution of the
+latter in the angular equation cancels the storage terms and gives
+\eqref{eq:clock}. Finally
+\[
+ \Box_g h=\frac4O\left(h_{uv}+\frac{r_u h_v+r_v h_u}{r}\right),
+ \qquad \operatorname{tr}_gK=4K_{uv}/O .
+\]
+These give \eqref{eq:back}. Each substitution is reversible, and
+spherical symmetry supplies all other entries.
+\end{proof}
+
+The equivalence is an important limit on what can count as evidence.
+With the same matter, units and data, solving these spherical equations
+and verifying that the metric passes a general relativistic test
+checks consistency. A test of the proposed origin of the source must
+obtain some of those inputs independently.
+
+\subsection{What the advancing light actually encounters}
+
+In an orthonormal frame let \(\rho\) be the energy density, \(p_r\)
+the radial pressure and \(j\) the outward energy flux divided by \(c\).
+For the outward null vector \(k=e_0+e_r\) the physical contraction is
+\begin{equation}\label{eq:load}
+ N=\mathcal T_{ab} k^a k^b=\rho+p_r-2j .
+\end{equation}
+The sign comes from lowering the spatial index. An outward null stream
+has \(\rho=p_r=j\), giving zero. An inward stream of equal density
+has \(j=-\rho\), giving \(4\rho\). A comoving interaction energy
+density proportional to the square of the number density contributes
+an equal pressure, hence twice its energy density to \(N\).
+The gas example in Section~\ref{sec:matter} bears directly on this
+experiment.
+
+With physical lengths restored, write \(\mathcal T_{ab}=Z T_{ab}\)
+when \(T_{ab}\) is expressed in inverse length squared. If one
+native length is \(L\) metres and the physical energy-density unit
+is \(\mathcal U\), this means \(Z=\mathcal U L^2\). In particular
+\(Z\) has units of force. For a radial affine tangent normalized as
+above at the measurement event,
+\begin{equation}\label{eq:physical}
+                    -r''/r=N/Z .
+\end{equation}
+A constant rescaling of the tangent changes both sides quadratically.
+The distinction between the dimensionless two and the dimensional
+\(Z\) will persist through the general field equation.
+
+\subsection{A clock inside a shell}\label{sec:shell}
+
+Let a clock at fixed area radius \(a\) in an empty cavity send
+successive pulses through a spherical layer ending at \(R>a\).
+Label the outgoing fronts by \(u\). Along one expanding front
+with \(r_v\ne0\), choose \(v=r\) on that front alone. Then \(r_v=1\),
+\(r_{vv}=0\) there. Put \(\alpha=r_u\), \(F=-4\alpha/O\),
+\(\mu=r(1-F)\). In a general null chart the same scalar is
+\(F=-4r_u r_v/O\). A fixed-radius clock obeys \(dv/du=-\alpha\)
+at the crossing. Thus
+\[
+            (d\tau/du)^2=-O\alpha=(O/2)^2 F .
+\]
+Both clocks must be timelike. The instrument reads metric proper time,
+a premise about the physical clock.
+
+Use primes along this front and compute \(E\) with \(dh/dr\).
+The \(v\) constraint gives \((\log O)'=2rE\), and the mixed equation
+gives \(\alpha'=-(\alpha+O/4)/r+OrS/2\).
+Since \(O\mu=r(O+4\alpha)\), one obtains
+\[
+ W(r)=\frac{O(r)}{O(R)}
+     =\exp\left[-2\int_r^R q E(q)\,dq\right],\qquad
+ (O\mu)'=2Or^2(S+E).
+\]
+For zero interior gravitational length, \(F(a)=1\), the two directly
+comparable quantities are
+\begin{equation}\label{eq:clocks}
+ \mu(R)=2\int_a^R W(r)r^2(S+E)\,dr,\qquad
+ \frac{d\tau_a}{d\tau_R}=\frac{W(a)}{\sqrt{1-\mu(R)/R}} .
+\end{equation}
+An empty exterior with asymptotically flat normalization \(O(R)=2\)
+gives \(d\tau_a/du=W(a)\). A finite receiver needs the denominator
+in \eqref{eq:clocks}. A moving shell must be sampled at the events
+through which the pulse passes.
+
+For an explicit calculation let \(a=1\), \(R=2\) and prescribe
+\(h=(\sinh\psi,0)\) on this ray, with
+\(\psi=\epsilon\sin^2(\pi(r-1))\) in the shell and zero outside.
+Then \(S=\cosh\psi-1\), \(E=(\psi')^2/2\).
+Reflection about \(r=3/2\) gives
+\(W(1)=\exp(-3\pi^2\epsilon^2/4)\).
+Table~\ref{tab:clock} illustrates the difference between the two
+rates. These are evaluations of the model integrals. A persistent
+shell would require consistent data on other rays and its own
+supporting stresses.
+
+\begin{table}[htbp]
+\centering
+\caption{[Calculated] Clocks on a prescribed outgoing front in material units.
+The column \(W(1)\) uses a clock at infinity. The last uses a receiver at the outer edge.}\label{tab:clock}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Amplitude & \(W(1)\) & \(\mu(2)\) & \(d\tau_1/d\tau_2\)\\
+\midrule
+0.05 & 0.98166467 & 0.03049854 & 0.98923621\\
+0.10 & 0.92865123 & 0.11894876 & 0.95756293\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison can also be run backwards. Write \(C=(d\tau/du)^2\)
+on a front, determine \(F\) from independent area measurements,
+and use the same \(u\) normalization throughout. Then
+\[
+       E=\frac{C'/C-F'/F}{4r},\qquad
+       S=\frac{\mu'}{2r^2}-F E .
+\]
+Negative reconstructed \(E\) or \(S\) would contradict this material
+interpretation under the stated assumptions. Positive reconstructions
+do not make an independent source prediction.
+
+\subsection{What an exterior observer calls mass}
+
+In spherical vacuum the side and mixed equations give
+\(\partial_u\mu=\partial_v\mu=0\). In a static exterior with time
+normalized at infinity one recovers the Schwarzschild factors
+\[
+ ds^2=F c^2dt^2-F^{-1}dr^2-r^2d\Omega^2,\qquad
+                  F=1-\frac{\mu}{r}.
+\]
+This convention assigns \(\mu=2G_{\rm N}M_{\rm phys}/c^2\) on matching
+to a mass in kilograms. A stationary clock advances at rate
+\(\sqrt F\). Expanding \(g_{tt}/c^2=1+2\Phi/c^2\) gives
+\(\Phi=-c^2\mu/(2r)\). Slow metric motion then yields the inward
+acceleration \(c^2\mu/(2r^2)\). This is the usual inverse-square
+limit \cite{inverse,wald}. The issue for exchange is how a
+configuration establishes \(\mu\), and why the probe obeys the same
+metric as the source.
+
+\subsection{A rotating, localized source}\label{sec:rotor}
+
+A useful case has time-independent density but a nonzero internal
+frequency. Choose units in which the free field frequency is one.
+Write \(h=f(r)(\cos\omega t,\sin\omega t)\) and
+\[
+ ds^2=B^2F\,dt^2-F^{-1}dr^2-r^2d\Omega^2,\qquad
+ F=1-\frac{g m}{r},\qquad \lambda=BF,\qquad A=4\pi r^2 .
+\]
+Here \(g\geq0\) is a radial coupling, \(m\) the integrated material
+mass and \(B(\infty)=1\). With \(m'=A\,T_{\hat0\hat0}\), the
+normalization \(G_{ab}=2T_{ab}\) gives \(4\pi g=2\).
+We retain \(g\) to exhibit what the radial argument uses.
+The lapse is \(B\sqrt F\). The product \(\lambda\) has a different
+role in the wave equation.
+
+The physical connection to the finite comparison is specific.
+In internal polar coordinates \(f=\sinh u\), the tangent norm of
+Section~\ref{sec:space} is \(du^2+\sinh^2u\,d\theta^2\), and the
+storage is \(\cosh u-1\). These are the hyperbolic target and
+potential of the nonlinear sigma-model boson stars studied by Cano,
+Machet and Myin \cite[eqs.~(25)--(30)]{Cano}, up to the field scale
+and units. That identification makes available a demanding test
+system. The comparison accounts for this choice of kinetic and
+potential functions under its premises. The existence and physical
+selection of a star require further work.
+
+Use \(j=f'/s\) for the radial rapidity gradient in this subsection
+and \(\lambda z=\omega f\) for the temporal momentum. The constraints
+and wave law reduce to
+\begin{align}
+ (A\lambda j)'&=A(Bf-\omega s z),\qquad f'=s j,\qquad s'=f j,
+ \label{eq:rotor}\\
+ m'&=F K+W,\qquad B'=gK B/r,\qquad
+ K=\tfrac{A}{2}(z^2+j^2),\qquad W=A(s-1).\label{eq:massconstraint}
+\end{align}
+Here \(K,W\) are radial energy densities per unit radius.
+Assume a classical solution for \(r>0\), continuous at the center,
+with \(m(0)=0\), \(B(0)>0\), \(B,F>0\), finite \(M=m(\infty)\),
+\(\omega>0\), and \(|f|+|j|+|z|=O(e^{-\alpha r})\) for some
+\(\alpha>0\). The conserved rotation charge, which we call turn,
+is \(Q=\int_0^\infty Afz\,dr>0\). The asymptotic gravitational length is
+\(gM\). A profile with an exponential tail still has matter at
+arbitrarily large radii if the tail is nonzero. The exact vacuum
+formula then describes the leading exterior field, while a clock
+at finite \(r\) reads \(B(r)\sqrt{F(r)}\).
+The assumptions fix the class of backgrounds for the following
+calculations. They leave open how many such backgrounds exist at
+a given \(Q\).
+
+\subsection{The rate, the marginal energy and the total energy}
+
+For the rest of this calculation all unmarked integrals are over
+\(0<r<\infty\). Multiplication of \eqref{eq:rotor} by \(f/s\) gives
+\[
+       (A\lambda j f/s)'=A\big[B f^2/s+\lambda (j/s)^2\big]
+                                    -\omega Afz .
+\]
+The boundary term vanishes by regularity and decay. Using
+\(Q=\omega\int Af^2/\lambda\,dr\) gives the rate of this solution,
+\begin{equation}\label{eq:rate}
+ \omega^2=
+ \frac{\int A[B f^2/s+\lambda(j/s)^2]\,dr}
+      {\int A f^2/\lambda\,dr}.
+\end{equation}
+In this quotient the field fixes both the restoring contribution
+and the inertia for internal rotation. The geometry enters both terms.
+It would be circular to insert an observed profile and then describe
+the result as a prediction of which profile will form.
+
+For a regular variation at fixed \(g\), put \(x=\delta u\),
+\(d=\delta z\). Linearization of the mass constraint, using \(B\)
+as integrating factor, yields
+\begin{align*}
+ (B\delta m)'&=A\lambda(zd+jx')+ABfx,\\
+ (B\delta m-A\lambda jx)'&=\omega A(szx+fd).
+\end{align*}
+For \(\delta m(0)=0\), zero endpoint work and differentiable
+asymptotic totals, integration gives
+\begin{equation}\label{eq:firstlaw}
+                           \delta M=\omega\,\delta Q .
+\end{equation}
+This equality concerns variations satisfying the constraint. It does
+not require that every nearby equilibrium be reached by a time
+evolution.
+
+\begin{proposition}[Two mass differences, after {\cite{mass}}]\label{prop:gaps}
+For the backgrounds above,
+\begin{align}
+ 2\omega Q-M&=2\int BW\,dr,\label{eq:gap2}\\
+ M-\omega Q&=\tfrac13\int BA\big[(1-F)z^2+j^2\big]\,dr.\label{eq:gap1}
+\end{align}
+In particular a positive strictly decreasing profile with \(j<0\)
+has \(\omega Q<M<2\omega Q\).
+\end{proposition}
+\begin{proof}
+Define the mass read from the lapse gradient by
+\(\mathcal M=B[m+r(FK-W)]\). Differentiating the lapse gives
+\(2r^2\sqrt F\,(B\sqrt F)'=g\mathcal M\).
+The constraints imply \(0<F\le1\), \(0<B\le1\) and
+\(r F\lambda'/\lambda+gW=1-F\).
+Differentiating \(K,W\) with \eqref{eq:rotor} gives
+\[
+ F(K'-2K/r)-(W'-2W/r)
+    =-2F(\lambda'/\lambda)K-2FAj^2/r.
+\]
+It follows that \(\mathcal M'=2B(FAz^2-W)\) and
+\((Bm)'=B(K+W)\). Both masses vanish at the origin and tend to
+\(M\). Since \(BFAz^2=\omega Afz\), integration of the first
+identity gives \eqref{eq:gap2}. Integrating
+\(2(Bm)'+\mathcal M'-3\omega Afz\) gives \eqref{eq:gap1}.
+\end{proof}
+
+The first identity is related to familiar mass and potential
+relations for boson stars \cite{Grandclement}. The second displays the
+radial gradient and geometric contributions separately, in the
+spirit of the virial identities in \cite{Herdeiro}. Along a smooth
+branch parametrized by \(Q\),
+\[
+          \frac{d}{dQ}\left(\frac M Q\right)
+                    =\frac{\omega Q-M}{Q^2}<0 .
+\]
+This is a local energetic advantage for binding. It establishes
+neither formation nor nonlinear stability. Even assigning one unit
+of turn to the body would leave its total energy above the energy
+inferred by treating the internal frequency as the entire rest clock.
+
+The tail gives another way to separate mass and rate. For the positive
+decreasing backgrounds, division of \eqref{eq:rotor} by \(A\lambda f\)
+gives
+\begin{align*}
+ \frac{j'+2j/r}{f}
+ &=\frac1F-\frac{\omega^2 s}{\lambda^2}
+                    -\frac{\lambda'}{\lambda}\frac{j}{f}\\
+ &=1-\omega^2+(1-2\omega^2)\frac{gM}{r}+o(r^{-1}).
+\end{align*}
+For the last step, the radial equation makes \(e^{-r}(j+4f)\)
+eventually decreasing to zero. Indeed its derivative divided by
+\(e^{-r}\) is
+\((1/F-\omega^2s/\lambda^2-4)f+
+ (4s-1-2/r-\lambda'/\lambda)j\), eventually nonpositive.
+Thus \(|j/f|\le4\) there. The constraints give
+\(\lambda'/\lambda=O(r^{-2})\) and \(B=1+o(r^{-1})\).
+The constant term identifies the positive rate. At
+\(\omega^2=1/2\) the first correction loses all sensitivity to
+\(gM\). Even a perfect measurement of that coefficient would then
+leave the mass undetermined.
+
+\subsection{A coupled oscillation probes the same exterior mass}\label{sec:modes}
+
+A disturbance supported far from the star encounters a familiar
+attractive \(1/r\) term. This is already known from the perturbation
+equations for boson stars \cite{Macedo}. Disjoint radial trials for
+a massive test field on a fixed background give infinitely many bound
+states \cite{Sussman}. Coupled Newtonian modes have also been studied
+numerically \cite{Chan}. The issue for a body made of the gravitating
+field itself is that a disturbance of one shell changes the mass seen
+at every larger radius. The following estimate from \cite{mass}
+explains why the exterior coefficient survives that coupling.
+
+Use the radial Hamiltonian \(M\) with the canonical pairing in measure
+\(A\,dr\). This choice specifies dynamics off the rotating background.
+For a perturbation take transverse coordinate \(w\) with
+\(h=(\sinh u\cosh w,\sinh w)\) in the rotating frame. The tangent
+metric is now \(\cosh^2 w\,du^2+dw^2\). Use harmonic variations of
+the two coordinates and their corresponding momenta
+\((x\cos\nu t,y\sin\nu t,-a\sin\nu t,d\cos\nu t)\).
+The background momenta are \(0,z\). Put
+\(k_1=A(zd+jx')\), \(w_1=Afx\), \(D_m=B\delta m\).
+The previous variation gives
+\[
+ D_m=A\lambda jx+\omega\int_0^r A(szx+fd)\,dr,\qquad
+ D_m'=\lambda k_1+B w_1 .
+\]
+The second variation of \(F K\) contains
+\(-2gD_m k_1/r\) after multiplication by \(B\). For a superposition,
+\(D_m\) contains the response of all preceding shells.
+
+The key estimate can be verified before making any choice of trials.
+Set \(Y=D_m/(r\lambda)\). Where \(gW\le1/2\),
+\begin{equation}\label{eq:estimate}
+ -\frac{2g}{r}D_m k_1+
+       \left(\frac{gD_m^2}{r\lambda}\right)'
+   =gB\{2Yw_1-(1-gW)Y^2\}\le 2g w_1^2 .
+\end{equation}
+This follows from \((r\lambda)'=B(1-gW)\) and completing a square.
+The derivative integrates to a favorable outer boundary term for
+any compact trial starting with zero interior variation.
+
+For the circular choice \(x=y=a=d=\chi\), set
+\(\nu_*=1-\omega\). In the normalization of \cite{mass}, the
+quadratic density consists of the nonlocal term above and
+\[
+ A\left\{2\lambda\chi'^2+
+            [V+4(\nu_*-\nu)]\chi^2\right\},\quad
+ V=2\lambda+\lambda j^2+2Bs-\omega fz-4\omega s-4\nu_* .
+\]
+Equation~\eqref{eq:estimate} bounds its integral from above with
+\(\lambda\) replaced by one in the gradient and \(V\) replaced by
+\(V+2gAf^2\). Both potentials have the same leading term
+\(-2gM/r+o(1/r)\). The mass appearing in the lapse gradient is
+therefore also the one controlling this trial estimate.
+
+For example, take \(gM>0\) and partition
+\([R,2R]\), \(R=416 n^2/(gM)\), into \(n\) equal intervals.
+On each use a rescaled copy of \(\psi(t)=t^2(1-t)^2\) on \([0,1]\).
+For sufficiently large \(n\) the upper potential is at most
+\(-gM/r\). If
+\[
+        0\le\nu_*-\nu\le(gM)^2/(6656 n^2),
+\]
+the net potential is at most \(-gM/(4R)\). Bounding \(A\) by
+\(A(R)\) and \(4A(R)\) and rescaling the gradient leaves the sign
+of \(\int_0^1(\psi'^2-13\psi^2)\,dt=-1/630\) on each interval.
+The estimate applies to every linear combination because
+\eqref{eq:estimate} was applied to the entire variation. This yields
+an \(n\)-dimensional negative space.
+
+For \(0<\omega<1\) the further compactness and index argument in
+\cite[Secs.~7--8]{mass} gives infinitely many weak radial mode
+frequencies approaching \(1-\omega\) from below. At each fixed
+subthreshold frequency the form, supplemented by finitely many
+interior samples, controls the energy norm. The negative index is
+therefore finite there and locally constant where the form has trivial null space.
+The unbounded growth just exhibited forces crossings. A weak mode
+is a nonzero element of the energy completion annihilated by the
+polarized form against all trials. A negative trial direction at a
+chosen frequency by itself establishes no instability. Neither
+this spectral result nor \eqref{eq:rate} selects an observed particle.
+
+We can now state the problem of universality more sharply. The
+angular rate controls a mass increment. The exterior responds to an
+integral that also includes gradients and binding. What ensures that
+the same total appears when the whole object recoils against light?
+
+\section{Universal coupling and the gravitational field equation}\label{sec:universal}
+
+\subsection{What fixes the weight of an exchange?}
+\label{uni:mixing}
+
+Consider two bodies of equal rest energy. One stores more of its energy
+in internal motion and the other in the interactions that bind it.
+Would a distant probe distinguish them by their gravitational attraction?
+There are three measurements to compare. Inertia relates a change of
+velocity to an impulse. Active mass measures the field a body generates.
+Passive mass measures its response to a field. We first ask how much
+freedom remains in the active source if it must balance at every exchange.
+
+Work in one local frame. A complex row $z$ with two entries represents
+the null four-momentum $p(z)=z^\dagger z$ in the Hermitian representation,
+with energy $t(p)=\tfrac12\operatorname{tr}p$. A group with row matrix
+$X$ has total momentum $X^\dagger X$ and squared mass
+$\det(X^\dagger X)$. We use these identifications throughout the contact
+calculation. The additional physical assumption is that a line carrying
+$p$ also carries a symmetric linear stress response. We will allow each
+line its own response, including its own sign.
+
+Let $V$ be the real four-momentum space. Write $S_i:V^*\to V$ for the
+response on line $i$, with $b(S_i a)=a(S_i b)$ for any covectors $a,b$.
+At an isolated encounter put $\sigma_i=1$ for incoming lines and $-1$
+for outgoing lines. A change of coordinates can move the common vertex
+while leaving the distant endpoints fixed. We impose the following
+work test on the integrated derivatives $a_i$ of such a change,
+\begin{equation}\label{uni:work}
+  a_i(p_i)=d\,t(p_i)\quad\text{for every }i
+  \quad\Longrightarrow\quad
+  \sum_i\sigma_i S_i a_i=0 .
+\end{equation}
+Here $d$ is arbitrary and common to the lines. The components of $a_i$
+that annihilate $p_i$ can vary independently. This is an assumption
+about the available variations and the completeness of the sum. An
+unobserved transfer at the vertex could do work in this test.
+
+\begin{lemma}\label{uni:line}
+For lines of positive energy, \eqref{uni:work} and symmetry imply
+\[
+  b(S_i a)=w_i\frac{a(p_i)b(p_i)}{t(p_i)},\qquad
+  \sum_i\sigma_i w_i p_i=0,\qquad
+  w_i=\frac{t(S_i t)}{t(p_i)} .
+\]
+\end{lemma}
+\begin{proof}
+Take $d=0$ and vary just one line. Then $S_i a=0$ whenever $a(p_i)=0$.
+Subtracting $a(p_i)t/t(p_i)$ from an arbitrary $a$ gives
+$S_i a=a(p_i)S_i t/t(p_i)$. Symmetry gives
+$a(S_i t)=t(S_i a)=w_i a(p_i)$, so $S_i t=w_i p_i$.
+Taking every $a_i=t$ gives the balance.
+\end{proof}
+
+\begin{proposition}[Mixing and the source weight]\label{uni:mix}
+Let two independent rows undergo the unitary change $X\mapsto UX$.
+If all four entries of $U$ are nonzero, the four incident lines obeying
+Lemma~\ref{uni:line} have one common weight. In a finite preparation
+of positive invariant mass, suppose each independent pair admits such
+a contact and each incoming response is fixed before its partner is
+chosen. Every nonzero row then has the same weight.
+\end{proposition}
+\begin{proof}
+Let $A,B$ be the diagonal matrices of incoming and outgoing weights.
+Balance reads
+\[
+   X^\dagger A X=(UX)^\dagger B(UX).
+\]
+Cancel the invertible $X$ and its adjoint. Unitarity gives $UA=BU$,
+or $U_{ij}(A_{jj}-B_{ii})=0$. Each nonzero entry identifies one
+incoming weight with one outgoing weight. Full mixing identifies all four.
+For the second assertion, positive determinant of the total momentum
+implies that some two rows are independent. Each other nonzero row is
+independent of at least one of these two. Comparing the allowed contacts
+uses the same incoming weight each time.
+\end{proof}
+
+A swap illustrates the role of mixing. Two arbitrary incoming weights
+pass the test if they swap with the rows. At the other extreme, every
+common weight passes even a fully mixing contact, since the unweighted
+momentum is conserved. Thus the source on any group of occupied rows
+is proportional to its total momentum, with a factor still free in that
+preparation. The directional stresses can change during the encounter.
+
+Weinberg's soft-graviton argument~\cite{uni:weinberg} also uses the
+requirement that an unobservable change have zero effect to constrain
+relative couplings. There the condition applies to an amplitude for
+emission of a soft massless spin-two particle. Here the physical inputs
+are the line response, the vertex test and the availability of mixing
+in a finite preparation. The calculation leaves open how the response
+propagates between encounters.
+
+\subsection{How binding enters the source}
+\label{uni:binding}
+
+The sum over free constituents can omit a significant part of the
+energy of a bound system. We give two ways of testing the whole body.
+The first uses its history of transfers. The second asks whether a
+source could give a separate weight to internal rotation in the
+alternating cubic model.
+
+Represent one period of a translating body by a finite directed graph
+of events $j$ at positions $X_j$. Identify successive periods by a
+displacement $D$ with $t(D)>0$. A transfer $i$ from $u_i$ to $v_i$
+has displacement $d_i=X_{v_i}-X_{u_i}+n_iD$, where $n_i$ counts
+period crossings with sign. Include all transfers that convey binding
+stress. On the same graph let $p_i$ be the momentum and $s_i$ a second
+vector current proposed as a source. Require conservation of each at
+every event. Write $P=\sum_i n_i p_i$ and $S=\sum_i n_i s_i$.
+
+\begin{proposition}[A returning body]\label{uni:period}
+Suppose $t(P)>0$ and the integrated tensors
+$\sum_i d_i\otimes p_i$ and $\sum_i d_i\otimes s_i$ are symmetric.
+Then
+\[
+  \frac{1}{t(D)}\sum_i d_i\otimes p_i
+      =\frac{P\otimes P}{t(P)},\qquad
+  S=\frac{t(S)}{t(P)}P .
+\]
+\end{proposition}
+\begin{proof}
+The coefficient of $X_j$ in $\sum_i(X_{v_i}-X_{u_i})\otimes p_i$
+is the incoming momentum minus the outgoing momentum at $j$. It
+vanishes. The two integrated tensors therefore reduce to $D\otimes P$
+and $D\otimes S$. By symmetry, contraction with $t$ on either index
+gives $t(D)P=t(P)D$ and $t(D)S=t(S)D$. Substitution proves both
+identities.
+\end{proof}
+
+The argument permits different signs and distributions of the two
+currents inside the body. It requires a common history and a physical
+identification of the integrated stresses with displacement times
+transfer. For an observation of finite duration the same sum leaves
+boundary terms. In particular, if the initial and final cuts occur at
+times $0$ and $T$, symmetry gives a change of $T\mathbf P$ in the
+first spatial moment of energy. Indeed the time component of each
+displacement times the spatial momentum sums to $T\mathbf P$ by
+conservation. Interchanging the indices gives precisely the difference
+of the two energy moments. A long-time average can drop the residual
+moments about a drifting center only when their change divided by $T$
+tends to zero.
+
+\subsection{Testing internal rotation with weak packets}
+\label{uni:weak}
+
+For a finite preparation $u$ of the alternating cubic model write
+$E(u)\geq0$ for its total energy. In this subsection alone, orient the
+bonds from even to odd sites on every step and write $\mathbf J(u)$
+for the resulting raw turn. One update preserves $E$ and reverses
+this vector. In \eqref{mat:totals} the orientation also reverses, so
+the turn defined there is conserved.
+We use three preparation properties explicitly. Distant copies can
+be placed so that energy and turn add exactly. A preparation with
+zero turn exists at every nonnegative energy. For any $\mathbf J$
+and any $\epsilon_0>0$ there is an integer $n\geq1$ and a finite
+packet $v$ of energy below $\epsilon_0$ with
+$n\mathbf J(v)=-\mathbf J$. In the cubic model the last property
+uses the availability of escaping packets above the energy threshold
+proportional to $|\mathbf J(v)|$. Choosing $n$ large puts that
+threshold below $\epsilon_0/2$.
+
+\begin{proposition}\label{uni:cancel}
+Let $A(u)$ be a real reading on finite preparations. Suppose that
+at zero total turn it depends only on energy, so $A(u)=f(E(u))$
+there. Call a preparation weak if $E(u)<\epsilon_0$, for a fixed
+$\epsilon_0>0$. Make the following assumptions.
+\begin{enumerate}
+\item A weak preparation of zero turn has nonnegative reading.
+\item One step preserves the reading of every weak preparation.
+\item Given any finite $u$ and weak $v$, one can attach a copy of
+$v$ at arbitrarily large separation with the resulting reading
+arbitrarily close to $A(u)+A(v)$.
+\end{enumerate}
+Then $A(u)=f(1)E(u)$ for every finite preparation.
+\end{proposition}
+\begin{proof}
+For fixed $n$, attach $n$ weak packets in succession, each with
+error less than $\epsilon/n$. Choose each separation large enough
+for exact addition of energy and turn. If the final turn is zero,
+the resulting reading equals $f$ of the total energy for every such
+placement. Sending $\epsilon$ to zero therefore gives exact addition
+of the readings in this comparison.
+
+Start with zero turn at energy $x\geq0$ and use $n$ zero-turn packets
+of energy $0\leq y<\epsilon_0$. Then
+\[
+ f(x+ny)=f(x)+nf(y).
+\]
+Taking $y=0$ gives $f(0)=0$. Subdividing any nonnegative energy into
+equal weak pieces gives additivity and nonnegativity on the entire
+half-line. Hence $f$ is monotone. Bracketing $nx$ between consecutive
+integers yields $|n(f(x)-xf(1))|\leq f(1)$ for every positive integer
+$n$. Thus $f(x)=xf(1)$.
+
+Attach to a weak $u$ a distant copy of its one-step successor. Their
+turns cancel, their readings agree, and their energies are equal.
+Consequently $2A(u)=f(2E(u))$. Finally take arbitrary $u$ and attach
+$n$ copies of the weak packet with turn $-\mathbf J(u)/n$. The
+comparison gives
+\[
+ A(u)+n f(1)E(v)=f(1)\bigl(E(u)+n E(v)\bigr),
+\]
+which proves the assertion.
+\end{proof}
+
+The strong body need never disperse. The assumption that all
+zero-turn preparations of equal energy give the same reading has
+substantial content. A detector sensitive to their spatial arrangement
+could violate it. Even the zero reading satisfies the proposition.
+Identifying a particular detector with the gravitational source requires
+a further physical argument.
+
+\subsection{Inertia and the active source in a recoil experiment}
+\label{uni:recoil}
+
+We now give a comparison that does not require periodic motion.
+Choose a momentum axis and calibrate the spatial phase label $k$ to
+momentum. Let $\omega(k)$ be the temporal frequency of a coherent body
+and $E(k)>0$ its measured energy. For beams at $k$ and $\ell$ the
+interference term oscillates at frequency $\omega(\ell)-\omega(k)$
+and wave number $\ell-k$. The continuity equation for this component
+of a current gives
+\begin{equation}\label{uni:beat}
+  \bigl(\omega(\ell)-\omega(k)\bigr)d(k,\ell)
+       =(\ell-k)j(k,\ell),
+\end{equation}
+where $d,j$ are its density and flux amplitudes. We assume this relation
+for all sufficiently near distinct momenta at each $k$. For the energy
+current assume the diagonal limits are $E(k),k$, using symmetry of the
+stress. For the candidate source assume the limits are $R(k),L(k)$.
+These assumptions require access to coherent interference. Separate
+measurements of the two beam intensities do not provide it.
+
+\begin{proposition}[Dispersion and motion]\label{uni:dispersion}
+Suppose every $k$ is connected to rest by a chain of transitions in
+which calibrated radiation takes up equal changes in energy and
+frequency. Under \eqref{uni:beat}, for some constant $b$,
+\[
+  E(k)^2=E(0)^2+k^2,\qquad
+  \omega(k)=E(k)+b,\qquad L(k)=\frac{k}{E(k)}R(k).
+\]
+If the body moves with its group velocity, a force $F=dk/dt$ at
+rest gives acceleration $F/E(0)$.
+\end{proposition}
+\begin{proof}
+Divide the energy equation by $(\ell-k)d(k,\ell)$ and take the
+limit. Positivity of $E(k)$ gives $\omega'(k)=k/E(k)$. In the
+source equation divide only by $\ell-k$ and take the limit. This
+also gives $L(k)=\omega'(k)R(k)$ where $R(k)=0$. Each calibrated
+transition preserves $\omega-E$, so the chain gives a common $b$.
+It follows that $E E'=k$, hence $E^2-k^2$ is constant. Finally
+$(k/E(k))'=1/E(0)$ at zero. The chain rule gives the acceleration.
+\end{proof}
+
+Both the history and the interference calculations thus allow the
+source vector for each body state to be written as a multiple of its
+momentum in the tested components. The factor can still depend on
+the state. One observed change of velocity can determine it.
+
+\begin{proposition}[One calibrated recoil]\label{uni:kick}
+Let the incoming and outgoing momenta $P,Q$ of the body be linearly
+independent. Let the total external momenta $K,L$ have one calibrated
+source weight $C$ on both sides. If all momentum and source transfers
+are included, then
+\[
+    P+K=Q+L,\qquad xP+CK=yQ+CL
+    \quad\Longrightarrow\quad x=y=C .
+\]
+\end{proposition}
+\begin{proof}
+Subtract $C$ times the first equation from the second. Independence
+in $(x-C)P=(y-C)Q$ gives the result.
+\end{proof}
+
+For instance, a body of mass $m>0$ initially at rest can reverse a
+photon of energy $a>0$ while retaining its mass. The returned energy
+$a'=ma/(m+2a)$ lies between zero and $a$ and satisfies
+$(m+a-a')^2-(a+a')^2=m^2$. The recoil momentum $a+a'$ is nonzero.
+This verifies the kinematics. Applying the proposition requires a
+physical scattering process with that recoil and no omitted outflow.
+The comparison then measures the active source of the entire body,
+including its binding energy.
+
+The mass itself remains free in this experiment. For any $m>0$ and
+real $b$, take $E(k)=\sqrt{m^2+k^2}$ and $\omega=E+b$. The arithmetic
+means of the two energies and of the two momenta satisfy
+\eqref{uni:beat} by the difference of squares. Multiplying both means by
+$C$ gives the second current. Thus even exact agreement leaves the
+selection of a second particle's rest energy and its absolute phase
+to the dynamics of matter.
+
+\subsection{Passive response at large separation}
+\label{uni:passive}
+
+Take two bodies of inertial masses $M,m$ calibrated by recoil against the
+same radiation. Their active monopoles are $CM,Cm$. Write $p,q$ for
+their passive responses to a unit field gradient. Use signs positive
+toward the other body for the forces $F_m,F_M$. Suppose a single
+long-range monopole field converts source into gradient with coefficient
+$\kappa$, and there is no secular gain of field momentum at the leading
+order. In the weak static experiment these hypotheses read
+\begin{align*}
+   r^2 F_m(r)&\longrightarrow \kappa CMq,&
+   r^2 F_M(r)&\longrightarrow \kappa Cmp,\\
+   r^2\bigl(F_m(r)-F_M(r)\bigr)&\longrightarrow 0
+   &&(r\longrightarrow\infty).
+\end{align*}
+For $\kappa C\ne0$, subtraction gives $Mq=mp$. The two determinations
+of Newton's constant agree,
+\begin{equation}\label{uni:newton}
+  \lim_{r\to\infty}\frac{r^2 F_m}{Mm}
+  =\lim_{r\to\infty}\frac{r^2 F_M}{Mm}
+  =\kappa C\,\frac{p}{M}=\kappa C\,\frac{q}{m}.
+\end{equation}
+Every body satisfying the same hypotheses against a common reference
+therefore gives the same $G_{\rm N}$. Its value and sign require
+calibration. The restriction to a single field matters. A reciprocal
+coefficient $G_0+\xi_i\xi_j$ gives $G_0$ in every comparison with a
+reference of charge $\xi_i=0$. Two charged bodies reveal the extra
+interaction.
+
+\subsection{Two ways to count the same meetings}
+\label{uni:meetings}
+
+Even a rule that treats all species alike can give the wrong relation
+between light deflection and static attraction. We can locate the
+ambiguity in two successive meetings \cite{uni:counts}. Take two groups of rows with
+four-momenta $P,Q$ and no spectators. Put
+\[
+  a=P^2,\qquad b=Q^2,\qquad h=P\cdot Q,\qquad
+  x=2h,\qquad D=(P+Q)^2=a+b+x>0.
+\]
+The meeting law weights each unordered pair by the squared modulus of
+its two-row determinant. By the Cauchy--Binet identity the sum inside
+each group is its squared mass, and the sum over all pairs is $D$.
+The probabilities for an internal meeting in the first group, one
+in the second, and a crossing between groups are consequently
+$A=a/D$, $B=b/D$ and $X=x/D$. An internal unitary exchange preserves
+both group momenta. The same three probabilities therefore apply
+after either kind of internal meeting.
+
+Let $K$ count meetings until both groups have participated and $K'$
+count meetings until the first direct crossing. Both give first-step
+probability $X$. On the second step,
+\[
+ \Pr(K=2)=A(1-A)+B(1-B),\qquad
+ \Pr(K'=2)=(A+B)X.
+\]
+The difference $2AB$ comes entirely from one internal meeting in each
+group, in either order. For a count $N$ form the normalized contrast
+$\Phi(N)=D^2[\Pr(N=1)-\Pr(N=2)]/2$. Using $A+B+X=1$ gives
+\begin{equation}\label{uni:contrast}
+ \Phi(K)=2h^2-ab,\qquad \Phi(K')=2h^2 .
+\end{equation}
+
+These expressions have a direct stress interpretation. For symmetric
+stresses $S,U$ consider the reciprocal contraction
+\[
+   2S_{ab}U^{ab}+(\delta-1)S^a{}_a U^b{}_b .
+\]
+On $P\otimes P,Q\otimes Q$ this gives
+$2h^2+(\delta-1)ab$, which interpolates between the two counts as
+$\delta$ runs from zero to one. At zero it is twice the contraction
+with the trace-reversed stress in four dimensions. Any null probe
+removes the entire distinction. For two bodies mutually at rest,
+$h^2=ab$, so the second count gives twice the first. If each is used
+as the numerator of the same weak interaction, with the same optical
+normalization and energy denominators, the inferred static constants
+differ by a factor of two.
+
+The encounter probabilities determine both numbers. They leave open
+which combination the gravitational interaction transmits. To go
+further we need a physical reason why momentum measured by different
+probes, in different directions and at different events, can be read
+from one common geometry.
+
+\subsection{What one light pencil measures}\label{sec:pencils}
+
+Consider two neighboring rays. A detector sees a separation in a plane.
+A source that reduces the area of a small pencil and a vacuum tide that
+stretches it in one direction can both shorten this separation. We need
+a measurement that distinguishes the two. This is the familiar optical
+problem of separating Ricci focusing and shear
+\cite{ray,sachs}. We first ask what a finite comparison would have to do
+to make that separation possible.
+
+Use parallel transverse axes. Write \(L,X,R\) for the separation vectors
+at three successive cuts at equal affine intervals, and \(p,q\) for the
+old and new material comparison costs. The two projections onto the middle
+state give \((1+p)L\) and \((1+q)R\). An additive, symmetric report of the
+two inputs that returns \(X\) on \((X,X)\) gives their arithmetic mean.
+Indeed, add \((L,R)\) to \((R,L)\) and evaluate the diagonal.
+
+A second apparatus can encode the real vector \(X\) in two complex
+channels. Send \(X+Y\) and \(X-Y\) through the same operation \(W\).
+A difference of intensity readings yields
+\[
+ \frac{\|W(X+Y)\|^2-\|W(X-Y)\|^2}{4}
+       =Y^{\mathsf T} E X,\qquad E=\operatorname{Re}(W^\dagger W).
+\]
+Here the table is normalized by \(\operatorname{tr} W^\dagger W=2\).
+This normalization belongs to the reporting apparatus. The reversible
+map in Section~\ref{sec:exchange} has a different normalization.
+The physical assumption is that both procedures report the same middle
+event, for every test \(Y\) and both independent separations in the pencil.
+It gives
+\begin{equation}\label{eq:pencil}
+ (1+p)L+(1+q)R-2X=2(E-I)X .
+\end{equation}
+The matrix on the right is symmetric and traceless. The equation can be
+solved in either time direction when \(1+p,1+q>0\).
+
+Put two columns \(X\) together as an invertible matrix \(A\), and
+apply the same operation \(W\) to both columns. Let the affine step be
+\(\epsilon\) and suppose that \(p,q=\epsilon^2 n/2+o(\epsilon^2)\)
+and \(A''=-\mathcal K A\). Multiplication by \(A^{-1}\) and taking the
+trace of \eqref{eq:pencil} gives
+\begin{equation}\label{eq:trace}
+ \operatorname{tr}\mathcal K=2n .
+\end{equation}
+An error \(o(\epsilon^2)\) in the finite equation suffices. At a
+caustic \(A^{-1}\) does not exist and this reconstruction must be made
+on another interval. With \(B=A'A^{-1}\) and
+\(r_{\rm p}=\sqrt{|\det A|}\), differentiation gives
+\[
+ \frac{r_{\rm p}''}{r_{\rm p}}=-\frac{\operatorname{tr}\mathcal K}{2}
+ -\frac{(B_{11}-B_{22})^2+(B_{12}+B_{21})^2-(B_{12}-B_{21})^2}{4}.
+\]
+A shearing, twist-free pencil in vacuum can lose area. A spherical
+pencil suppresses precisely the terms that would make its area
+ambiguous as a material reading.
+
+There is a control for the assumption about the middle event. Route
+\(Y\) around \(W\), adding and subtracting it only at the output.
+The second reading now uses \(\operatorname{Re}W\). Take a unitary
+diagonal \(W\) with entries \((1-t^2\pm 2it)/(1+t^2)\).
+The shared route gives \(E=I\). The other route changes the trace of
+the right-hand operator in \eqref{eq:pencil} by
+\(-8t^2/(1+t^2)\). At \(t=\epsilon b\) the discrepancy divided by
+\(\epsilon^2\) tends to \(-8b^2\). Finer sampling preserves the
+disagreement. The second apparatus has a phase reference that the
+first has given the same transformation as the signal.
+
+\subsection{Nine directions and one undetermined term}\label{sec:nine}
+
+Let a common metric connection give
+\(\operatorname{tr}\mathcal K=R_{ab}k^ak^b\).
+Assume that every apparatus samples the same symmetric physical stress
+\(\mathcal T\), with \(2n=\kappa\mathcal T_{ab}k^ak^b\)
+at fixed \(\kappa\). These two identifications reach beyond the trace
+calculation. Their consequence is particularly economical in four
+spacetime dimensions.
+
+\begin{proposition}\label{prop:nine}
+In an orthonormal frame take \(k=(1,\mathbf u)\) with \(\mathbf u\)
+equal to the six signed unit axes and to
+\((3e_i+4e_j)/5\) for \(1\leq i<j\leq3\). If \eqref{eq:trace}
+with the stated identifications holds in these nine directions, then
+\(G_{ab}+\Lambda g_{ab}=\kappa\mathcal T_{ab}\) at the event for
+some scalar \(\Lambda\). If the tests hold throughout a connected
+smooth region and \(\nabla^a\mathcal T_{ab}=0\), this scalar is constant.
+\end{proposition}
+\begin{proof}
+Write \(D_{ab}=R_{ab}-\kappa\mathcal T_{ab}\) in this proof.
+The opposite axial readings give \(D_{0i}=0\) by subtraction
+and \(D_{ii}=-D_{00}\) by addition. Each oblique reading then leaves
+\(24D_{ij}/25=0\). Thus \(D=D_{00}g\) in this frame. Subtraction of
+half the scalar curvature times the metric gives
+\(\Lambda=R/2-D_{00}\). The contracted Bianchi identity gives
+\(\partial_b\Lambda=\kappa\nabla^a\mathcal T_{ab}\).
+\end{proof}
+
+The vector space of symmetric two-tensors has dimension ten.
+Every null contraction loses the metric, so nine independent linear
+readings are minimal for this purpose. This count concerns reconstruction
+of a tensor once the directions are null for a common metric. Establishing
+a light cone from speeds is a different inverse problem. The passage
+from a null equation to the Einstein equation with an integration
+constant is also present in Jacobson's horizon argument \cite{scale:jacobson}.
+Here the proposed input is the comparison in \eqref{eq:pencil}.
+A stress proportional to \(g\) is invisible even to an infinity of
+such comparisons.
+
+\subsection{What can a spatial slice report?}\label{sec:cut}
+
+There is a second route to the field equation. Draw a small spacelike
+surface across the paths of many participants. Sum their four-momenta
+with the appropriate orientation. Replacing one part of the surface
+by another across a conserved encounter leaves this sum unchanged if
+all ends are counted. The harder question is whether an observer can
+infer that sum from the way neighboring clocks and rulers fit together
+on the surface.
+
+We give the local classification of \cite{cut:flux}. Its central hypothesis concerns
+alternative geometries that agree along one surface. It is stronger
+than asking for agreement among solutions of a chosen field equation.
+It can therefore constrain the choice of equation. It can also fail
+if the apparatus has access to further data.
+
+In an inertial chart at an event let \(g(0)=\eta\), \(\partial g(0)=0\),
+and write \(H_{ij,kl}=\partial_k\partial_l g_{ij}(0)\). The array \(H\)
+is symmetric in each pair of indices separately. The term
+\emph{second jet} below means precisely these data. The covector \(v\)
+includes oriented three-area. The momentum reading \(F(H)v\) is a
+covector, linear over the reals in \(v\) for fixed \(H\). We impose
+no symmetry between its input and output indices. For a two-tensor
+\(T\) write \((T^\sharp v)_i=T_{ij}\eta^{jk}v_k\).
+
+A useful change of metric, defined by two covectors \(n,x\), is
+\[
+ \delta g_{ij}(X)=\tfrac12 a\,x_i x_j n(X)^2,\qquad
+ P_a(n,x)_{ij,kl}=a\,x_i x_j n_k n_l .
+\]
+We call it a pulse. Its value and all its first derivatives vanish
+everywhere on \(n(X)=0\). The following assumptions give the precise
+range of comparisons used in the argument.
+\begin{enumerate}
+\item For every timelike \(n\), every real \(a\), every \(x\) and
+every admissible symmetric array \(H\),
+\[
+                  F(H+P_a(n,x))n=F(H)n .
+\]
+All symmetric backgrounds and their indicated translates are available.
+\item Cubic coordinate changes with identity linear part and zero
+quadratic part leave \(F\) unchanged. Algebraically this means
+invariance under \(H_{ij,kl}\mapsto H_{ij,kl}+A_{ijkl}+A_{jikl}\)
+whenever the last three indices of \(A\) are symmetric.
+\item On a single pulse, including zero amplitude, a product \(L\)
+of two spacelike Lorentz reflections transports the reading as
+\(F(P_a(Ln,Lx))Lv=L F(P_a(n,x))v\).
+\end{enumerate}
+The third test uses only proper changes of observer. A separate
+assumption of spatial reflection invariance is unnecessary.
+
+\begin{theorem}[Momentum from the geometry of a cut]\label{thm:flux}
+In four dimensions the readings under these three tests have the form
+\begin{equation}\label{eq:cut}
+                 F(H)v=\alpha_0 v+\beta_0 G(H)^\sharp v ,
+\end{equation}
+where \(G_{ij}=R_{ij}-R g_{ij}/2\). The two numbers are fixed by the
+flat reading and one pulse. This statement is pointwise. The proof
+requires no continuity of \(F\) in \(H\).
+\end{theorem}
+
+The classical results of Lovelock and later authors
+\cite{lovelock,navarros,navarro} give an important standard of
+comparison. In the second-order natural-tensor problem a divergence
+condition restricts the possible responses. Here the hypothesis that
+does the work is the invariance of a single measured flux when the
+metric changes off its cut. We give the argument because substituting
+an assumed linear curvature response would omit the main implication
+of this hypothesis.
+
+\begin{proof}
+\emph{Coordinate freedom.}
+Use curvature convention
+\[
+ R_{ijkl}(H)=
+ \tfrac12(H_{il,jk}+H_{jk,il}-H_{ik,jl}-H_{jl,ik}),
+ \qquad R_{jl}=\eta^{ik}R_{ijkl}.
+\]
+The cubic changes in the second test cancel. Conversely, put
+\(\Gamma_{ijkl}=(H_{ij,kl}+H_{ik,jl}-H_{jk,il})/2\) and symmetrize
+its last three indices to obtain \(A\). Substitution gives
+\[
+ H_{ij,kl}=-\tfrac16(R_{ikjl}+R_{iljk}+R_{jkil}+R_{jlik})
+              + A_{ijkl}+A_{jikl}.
+\]
+Thus equal curvature gives equal readings on the physical arrays.
+In particular, a pulse has curvature
+\(-a(n\wedge x)\otimes(n\wedge x)/2\), unchanged when \(n,x\)
+are interchanged.
+
+\emph{Why nonlinear increments disappear.}
+Write \(\Delta_P F(H)=F(H+P)-F(H)\). For a pulse with both covectors
+timelike, this difference annihilates both covectors, by the first
+test and the interchange just proved. For two such pulses \(P,Q\)
+the mixed difference \(\Delta_P\Delta_Q F(H)\) therefore annihilates
+all four covectors. If they span, it vanishes.
+
+For the dependent case fix an arbitrary test covector \(v\).
+Choose a covector in a dependence with nonzero coefficient, say in
+\(P\), and add \(t v\) to it. For small nonzero \(t\) all covectors
+are still timelike and their new span contains \(v\). Write \(P(t)\)
+for the altered pulse. For every background the mixed difference
+at \(v\) vanishes. In other words \(P(t)\) is a period of the function
+\(H\mapsto(\Delta_Q F(H))v\). The periods form an additive group.
+Choose \(t\) small enough to use \(t,2t,3t\) together. Quadratic
+dependence of the \emph{pulse} on its covector gives
+\[
+                    P(0)=3P(t)-3P(2t)+P(3t).
+\]
+Hence \(P(0)\) is also a period. This establishes the result without
+a limiting argument about \(F\).
+
+Squares of timelike covectors span the symmetric forms. For any
+covector \(w\), choose \(u\) so that \(u,u\pm w\) are timelike and
+write \(2w^{\otimes2}=(u+w)^{\otimes2}+(u-w)^{\otimes2}-2u^{\otimes2}\).
+Polarize in both pairs of indices and absorb coefficients into \(a\).
+Every symmetric array in question is a finite sum of these pulses.
+Successive translation now gives zero mixed differences on all such
+arrays. Consequently \(F(H)-F(0)\) is additive in \(H\).
+
+\emph{Why increments respect real multiples.}
+An additive response could still fail to respect arbitrary real
+multipliers. Fix \(x\), and let \(S_a(n)=F(P_a(n,x))-F(0)\).
+For timelike \(n\), \(S_a(n)n=0\). This holds for any \(n\).
+Indeed choose \(u\) with \(u+j n\) timelike for \(j=-1,0,1,2\).
+By additivity, \(S_a(u+j n)(u+j n)\) on integer \(j\) is a cubic
+polynomial with leading coefficient \(S_a(n)n\). Four zeros force
+this coefficient to vanish. Using the parallelogram identity for
+\(S_a\) and the vanishing identities at \(n\pm m\) gives
+\[
+ [S_a(n+m)-S_a(n-m)]n=-2S_a(n)m .
+\]
+The difference of the two metric arrays on the left is unchanged
+if the strength is set to one and \(m\) is replaced by \(am\).
+The right side becomes \(-2S_1(n)(am)\). Linearity in the measured
+normal therefore forces \(S_a(n)=aS_1(n)\). The spanning argument
+extends real linearity to every increment.
+
+\emph{What the observer can rotate.}
+The flat map commutes with spatial rotations and a boost. Rotations
+make it scalar on space and separate time, and the boost equates the
+two scalars. Write it as \(\alpha_0 I\). For \(P_1(e_0,e_1)\) the
+increment kills \(e_0,e_1\). Commuting with spatial half turns about
+the coordinate axes removes all off-diagonal entries. A quarter
+turn about the first axis equates the remaining diagonal entries.
+Call their value \(b\).
+
+For timelike \(n\) remove the component of \(x\) along \(n\) by
+curvature invariance, normalize the pair and take it to the coordinate
+axes. A boost in the plane of the time axis and \(n\), followed by
+a spatial rotation, suffices. Each can be written as two spacelike
+reflections. With \(d=n^2x^2-(n\cdot x)^2\), the transformed increment
+on \(v\) is \(-ab\) times
+\begin{align*}
+ d v
+ &-\big[x^2(n\cdot v)-(n\cdot x)(x\cdot v)\big]n\\
+ &-\big[n^2(x\cdot v)-(n\cdot x)(n\cdot v)\big]x .
+\end{align*}
+The formula vanishes for dependent \(n,x\). Direct contraction of the
+pulse curvature gives scalar curvature \(-ad\) and Einstein response
+\(a/2\) times the same vector. Thus \(\beta_0=-2b\). Real linearity and
+spanning finish the proof.
+\end{proof}
+
+\subsection{Could the apparatus use higher derivatives?}\label{sec:tilts}
+
+A detector might read a whole neighborhood. The same cut hypothesis
+has a useful stronger version in that case. We state it separately
+because agreement of second jets does not by itself settle the issue.
+
+Suppose the metric beyond its quadratic terms has a local remainder
+\(\sum X_iX_jX_k K_{ijk}(X)\). For each coefficient field \(K\)
+allow the following test at all intermediate fields \(H\), now writing
+covectors for their linear functions of \(X\). A variation \(n^2pK\),
+with \(n\) timelike and \(p\) any linear form, does not change the
+reading on \(n\). For differentiable \(K\) this variation preserves
+the first data on the entire cut. We require the actual invariance of
+the reading as well.
+
+\begin{lemma}\label{lem:tilts}
+Under the extended test and linearity in the measured normal the
+reading ignores the stated remainder.
+\end{lemma}
+\begin{proof}
+Fix a timelike \(m\), arbitrary \(n\), and write
+\(C=[F(H+n^3K)-F(H)]m\).
+This vector is unchanged if \(H\) is translated by any \(m^2pK\).
+Set
+\[
+ B(t)=(n+tm)^2(n-2tm)K=(n^3-3t^2nm^2-2t^3m^3)K .
+\]
+For sufficiently large \(|t|\) both \(n\pm tm\) are timelike.
+The change \(B(t)\) gives \(C\) at \(m\) and zero at \(n+tm\),
+so it gives \(-tC\) at \(n\). Comparing \(B(t)\) and \(B(-t)\)
+yields a translation \(-4t^3m^3K\) with change \(-2tC\) at \(n\).
+More precisely, for every background \(H'\) differing from \(H\)
+by an \(m^2pK\) term, start at \(H'+B(-t)\) and finish at
+\(H'+B(t)\). Both evaluations use the same \(C\) defined at \(H\).
+The possible starting fields constitute the entire class of
+\(H+n^3K\) modulo \(m^2pK\), independent of \(t\). The translation
+stays inside this class. This permits concatenation of the steps.
+
+Use three translations at \(3t,4t,5t\), or one at \(6t\), starting
+in the same class \(H+n^3K\) modulo \(m^2pK\). Throughout the
+comparison the defining difference at \(m\) uses backgrounds in
+the class of \(H\). The final fields coincide since
+\(3^3+4^3+5^3=6^3\). The two changes at \(n\) are \(-24tC\) and
+\(-12tC\), whence \(C=0\). Timelike \(m\) span and polarization
+of cubes gives each term in the stated remainder.
+\end{proof}
+
+The lemma needs the given factorization and the permitted off-surface
+variations. A law that reads an independent field, or probes data
+away from the cut in a way that violates this test, lies outside the
+argument. This is where the physical content of the restriction can
+be tested.
+
+\subsection{From a local form to a calibrated field equation}\label{sec:matching}
+
+In a chart orthonormal at the event with nonzero first derivatives,
+put \(C_{ijk}=(g_{ij,k}+g_{ik,j}-g_{jk,i})/2\). The ordinary coordinate
+chain rule removes these first derivatives by a quadratic coordinate
+change. Up to the cubic relabeling already allowed, the second array
+to use in the inertial formula becomes
+\[
+             H_{ij,kl}+\eta^{ab}C_{aij}C_{bkl}.
+\]
+In the curvature this contributes
+\(\eta^{ab}(C_{ail}C_{bjk}-C_{aik}C_{bjl})\). This supplies the
+connection products in the moving chart. Applying the same law to
+an independently transported physical frame requires evidence that
+its transport is torsion free and metric compatible.
+
+Now suppose a single apparatus with common constants applies throughout
+a region and its geometric reading agrees with the physical flux on
+every spacelike cut. The timelike normals span, so
+\(\mathcal T_{ab}=\alpha_0 g_{ab}+\beta_0G_{ab}\).
+An empty flat calibration sets \(\alpha_0=0\). At one spherical event in
+the units of Section~\ref{sec:sphere}, let \(K_{uu}\ne0\),
+\(G_{uu}=2K_{uu}\) and \(\mathcal T_{uu}=Z K_{uu}\). Evaluation of
+the tensor identity gives \(\beta_0=Z/2\). Under these assumptions the
+equation on arbitrary geometries is
+\begin{equation}\label{eq:einstein}
+                  G_{ab}=\frac{2}{Z}\mathcal T_{ab}.
+\end{equation}
+A null calibration alone would leave \(\alpha_0\) undetermined. If the
+flat calibration is dropped and \(\beta_0\ne0\), the constant term on
+the left is \((\alpha_0/\beta_0)g_{ab}\).
+
+This inference uses a local classification, a common apparatus,
+and one nonzero material comparison. The second assumption does
+considerable work. A different apparatus at every event could assign
+different coefficients to the same two tensors. A world in which
+geometric information and the stress crossing a surface are unrelated
+would satisfy the classification for a geometric instrument but give
+no matter equation. The next question is what fixes \(Z\) when both
+instruments describe the same physical transfer.
+
+\section{The absolute strength of gravity}\label{sec:scale}
+
+\subsection{What sets the response of a beam?}
+\label{scale:beam}
+
+Send a narrow pencil of light through matter. An observer who knows the
+energy density and pressure of the matter can ask how much narrower the
+pencil will be a metre farther on. For a shear-free pencil the dimensional
+quantity needed to answer that question is a force,
+\begin{equation}
+  -\frac{r''}{r}=\frac{\mathcal T_{kk}}{Z},
+  \qquad Z=\frac{c^4}{4\pi G_{\rm N}} .
+  \label{scale:force}
+\end{equation}
+Here the affine parameter has units of length, \(k\) is the corresponding
+null tangent and \(\mathcal T_{kk}=\mathcal T_{ab}k^ak^b\) has units of
+energy per volume. The second equality fixes our convention for comparing
+the result with Newton's constant. Determining \(Z\) from the observed
+change of radius would measure gravity. We seek a determination from
+the exchanges available to the matter and the light before we observe
+that change.
+
+We examine two ways of obtaining the coefficient. The first, developed
+in \cite{mat:gravity}, counts the
+distinguishable states available across a beam. The other calculates
+the change in direction of its outer rays. The first leaves a density
+per square metre to determine. The second leaves a reference in squared
+joules. Each calculation specifies what the other would have to give
+if both describe the same interaction.
+
+\subsection{Area loss and the work of a crossing}
+\label{scale:area}
+
+Take three consecutive radii \(r_-,r,r_+\) at affine spacing \(d>0\),
+with \(r>0\). Work per unit solid angle. In empty space an affine
+continuation from the left gives \(2r-r_-\) on the right. Continuation
+from the right gives \(2r-r_+\) on the left. The mean extrapolated area
+and the mean actual area are
+\[
+ A_{\rm ext}=\tfrac12\big[(2r-r_-)^2+(2r-r_+)^2\big],
+ \qquad
+ A_{\rm act}=\tfrac12(r_-^2+r_+^2).
+\]
+Their difference is exactly
+\begin{equation}
+ \Delta A=A_{\rm ext}-A_{\rm act}=-2r(r_-+r_+-2r).
+ \label{scale:shortfall}
+\end{equation}
+A pencil can widen rapidly in flat space. Comparing its end areas
+directly would include that widening. The two extrapolations cancel it.
+
+Let \(N=\mathcal T_{kk}\) be constant across the elementary patch.
+Hold its transverse area at the central value \(r^2\) in computing the
+work. A boost along the ray acts by dilation of an affine distance \(t\)
+from its origin. The infinitesimal displacement per unit rapidity is
+therefore \(t\). Weighting the energy on each half of the patch by
+this lever arm gives the dimensionless boost charge
+\begin{equation}
+  x=\frac{2r^2N}{\hbar c}\int_0^d t\,dt
+   =\frac{d^2r^2N}{\hbar c}.
+  \label{scale:boost}
+\end{equation}
+The factor two counts the two halves. The origin of the lever arm is
+part of the prescription. Resetting it at each subdivision changes the
+integral. A closely related affine weight enters the heat flux through a
+local causal horizon in Jacobson's argument~\cite{scale:jacobson}.
+The proposed relation between this charge and the rates of two
+exchange experiments is developed in \cite{scale:modes}.
+
+\paragraph{The ratio supplied by reversible contacts.}
+Consider two finite nonempty sets of distinct preparations \(\mathcal A\)
+and \(\mathcal B\), sampled uniformly within each set. Fix a list of
+distinct contact sequences of equal length. Sum over all possible
+recorded outcomes at each contact. A sequence specifies the pair and
+the kind of contact at each step, with no selection on the outcome. Use the reversed
+sequences and adjoint turns in the return experiment.
+
+For the squared-determinant contact law, a unitary turn on two rows
+preserves the modulus of their determinant. It also preserves the sum of
+the squared pair determinants, since the Gram matrix of the whole array
+is unchanged. With the same kind probabilities on reversal, each step
+thus has the same probability as its reverse. Multiplying along a path
+and summing gives the same total transition weight \(F\) in the two
+directions. For \(F>0\) the ratio of the mean rates is
+\begin{equation}
+ \frac{P(\mathcal A\to\mathcal B)}{P(\mathcal B\to\mathcal A)}
+ =\frac{F/|\mathcal A|}{F/|\mathcal B|}
+ =\frac{|\mathcal B|}{|\mathcal A|}.
+ \label{scale:rates}
+\end{equation}
+This requires access to the adjoint experiment. Counting the same
+preparation under several names would change the multiplicity without
+adding a physical distinction.
+
+\paragraph{The ratio supplied by a clock.}
+On a positive affine ray a clock reading \(\log(t/t_0)\) advances
+uniformly under boosts. Couple its harmonic of frequency \(x\) to a
+positive affine frequency \(\omega>0\) with a switching factor
+\(\exp(-\epsilon t)\), \(\epsilon>0\). Suppressing the phase from
+\(t_0\), the amplitude is
+\[
+ F_x(z)=\int_0^\infty t^{ix}e^{-zt}\,dt
+       =\Gamma(1+ix)z^{-1-ix},
+ \qquad z=\epsilon+i\omega .
+\]
+The gamma integral on the positive real axis extends to the right
+half-plane, with the branch of the logarithm real on the positive axis.
+The gamma factors at opposite frequencies have equal modulus. Taking the
+modulus squared of the powers of \(z\) gives
+\begin{equation}
+ \frac{|F_{-x}(z)|^2}{|F_x(z)|^2}
+ =\exp(-4x\arg z)
+ \ \longrightarrow\ \exp(-2\pi x)
+ \qquad(\epsilon\downarrow0).
+ \label{scale:detector}
+\end{equation}
+The two intensities refer to opposite clock harmonics at the same
+positive affine frequency. The limiting factor depends on this choice
+of modes and on removal of the switching. For the related positive
+frequency construction see~\cite{scale:crispino}. This calculation
+uses a real switching experiment throughout.
+
+\begin{proposition}[Conditional optical balance]
+\label{scale:balance}
+Suppose the reversed contact experiments of \eqref{scale:rates} have
+positive flux. Assume that the logarithms of their preparation counts
+are respectively \(C+\sigma A_{\rm ext}\) and \(C+\sigma A_{\rm act}\),
+with the same offset \(C\) and \(\sigma>0\). Assume also that the
+outgoing and returning rates are the limits of the intensities at
+\(-x\) and \(x\) in \eqref{scale:detector}, respectively, with a common
+independently calibrated gain and \(x\) given by \eqref{scale:boost}.
+Then
+\begin{equation}
+ r_+=2r-r_- -\frac{d^2rN}{Z},
+ \qquad Z=\frac{\hbar c\,\sigma}{\pi},
+ \qquad G_{\rm N}=\frac{c^3}{4\hbar\sigma}.
+ \label{scale:optical}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The common gain cancels in the quotient. Equations
+\eqref{scale:rates} and \eqref{scale:detector} give
+\(\exp(-\sigma\Delta A)=\exp(-2\pi x)\).
+Insert \eqref{scale:shortfall} and \eqref{scale:boost}, take logarithms
+and divide by \(2r\). Equation~\eqref{scale:force} gives the stated
+conversion.
+\end{proof}
+
+Positive null stress reduces the next radius. A smooth refinement with
+the same coefficient before a caustic gives \eqref{scale:force} by a
+central second difference. The physical burden of the proposition lies
+in identifying the two preparations, the clock that measures the
+specified charge, and the two rates. Reversibility alone supplies
+\eqref{scale:rates}. The detector integral alone supplies
+\eqref{scale:detector}.
+
+\subsection{Which states enter the area density?}
+\label{scale:capacity}
+
+If \(\eta\) independently usable binary channels fit in a square metre,
+and all their configurations have equal weight, the corresponding
+logarithmic density is \(\sigma=\eta\log 2\). The distinction between a
+density in a smooth law and an exact count on each elementary patch
+matters here. Suppose the two finite sets in the proposition contain
+every binary string on \(a_1\) and \(a_2\) channels. At any positive
+loading their rate ratio requires
+\[
+ 2\pi x=(a_1-a_2)\log 2\ \geq\ \log 2 .
+\]
+An arbitrarily weak positive loading violates this bound. A continuum
+law based on binary states would need, for example, a limit of suitable
+ensembles or a first variation of their entropy. The exact unrestricted
+binary count on each finite patch fails.
+
+Even a correct count of the modes actually excited in an experiment
+leaves the maximum number of usable channels open. Consider two opposed
+beams whose rows have positive powers \(a_i,b_j\) with totals \(A,B\).
+The total cross weight \(\sum_{ij}a_i b_j=AB\) is unchanged if one
+row is split into several parallel rows. A second contact can reveal
+the split. Turn just the pair \(i,j\) with transfer fraction
+\(t\in(0,1]\). Aligned probes calibrated against an opposed pair read
+\(X=b_jt\) and \(Y=a_it\). Unchanged rows of the first beam are still
+parallel to one another. Their total meeting weight against its changed
+row is \(R=(A-a_i)X\). Hence
+\[
+ a_i=A-R/X,\qquad t=Y/a_i,\qquad
+ \mathbb E[A/a_i]=\sum_i(a_i/A)(A/a_i)=\sum_i1.
+\]
+The last equality uses sampling proportional to incident power and
+repeatable preparations. It counts occupied rows. An independent sector
+that never enters the probe readings leaves their entire distribution
+unchanged. If such a sector doubled the states' logarithmic density
+relevant to the area law, it would halve \(G_{\rm N}\). Deciding which
+sectors participate is essential to a determination of the strength.
+
+\subsection{A clock calibration and its numerical consequence}
+\label{scale:clock}
+
+A reversible two-port operation connects a local clock to a light step.
+Write \(z=e^{-i\Phi}\). Give the symmetric input mode the multiplier
+\(z\) and the antisymmetric mode \(\bar z\). On recombination the
+outputs are
+\[
+ (u',v')=\tfrac12\big(z(u+v)+\bar z(u-v),\,
+                       z(u+v)-\bar z(u-v)\big).
+\]
+Transport the outputs along opposite rays by distance \(a\) in time
+\(a/c\). At \(z=1\) the signals propagate freely. A spatially uniform
+equal-input mode advances by the same phase at each encounter. Identify
+its rest angular frequency with \(mc^2/\hbar\) on the small positive
+phase branch. If \(f=\eta a^2\) denotes the number of independent
+binary channels per square light step, the calibration gives
+\begin{equation}
+ a=\frac{\hbar\Phi}{mc},\qquad
+ G_{\rm N}=\frac{\hbar c\,\Phi^2}{4m^2 f\log 2}.
+ \label{scale:clockG}
+\end{equation}
+The two directions of propagation specify the two outputs of the gate.
+The value of \(f\) concerns simultaneous independent preparations
+across a transverse area. It requires its own physical argument.
+
+For a quantitative comparison set \(f=1\) in the smooth area law and use
+the following hypothesis for the electron phase per elementary step.
+Let \(\varphi=(1+\sqrt5)/2\) and put
+\begin{align}
+ w_j&=\exp\!\left[-2\pi\left(8+\frac{j^2-1}{4}\right)\right],
+ \nonumber\\
+ \Phi_e&=\sum_{j=1}^{\infty}
+             w_j\,\arctan\!\big(\sinh(j\log\varphi)\big).
+ \label{scale:series}
+\end{align}
+[Assumed] In this prescription the quadratic Casimir of the dimension-\(j\)
+representation of \(\mathrm{SU}(2)\) is \((j^2-1)/4\). Four circuits
+of a triplet contribute \(4\times2=8\). The argument assigns the listed
+weights and adds the angles as contributions to a generator. The number
+of circuits, the representation content and the rule for summing the
+rotations are hypotheses. The gate admits other phases.
+
+[Model input / derived bound] Use the following SI inputs from the 2022 CODATA set~\cite{scale:codata},
+with \(\hbar=h/(2\pi)\),
+\[
+ \begin{aligned}
+ c&=299\,792\,458\ \mathrm{m\,s^{-1}},\\
+ h&=6.62607015\times10^{-34}\ \mathrm{J\,s},\\
+ m_e&=9.1093837139\times10^{-31}\ \mathrm{kg}.
+ \end{aligned}
+\]
+The first two are exact in SI. For the measured electron mass we use
+the central value. For a sum ending at \(J\), the omitted phase is
+positive and bounded above by
+\[
+ \frac{\pi}{2}\,
+ \frac{w_{J+1}}{1-\exp[-\pi(2J+3)/2]} .
+\]
+Indeed the angles are smaller than \(\pi/2\), and the successive
+weight ratios decrease. At \(J=12\) the bound is
+\(5.74\times10^{-137}\). Substitution in \eqref{scale:clockG} gives [Calculated]
+\begin{equation}
+ \begin{aligned}
+ \Phi_e&=6.96931515634\times10^{-23},\\
+ a&=2.6912656353\times10^{-35}\ \mathrm{m},\\
+ a/c&=8.9770958658\times10^{-44}\ \mathrm{s},\\
+ Z&=9.6307325060\times10^{42}\ \mathrm{N},\\
+ G_e&=6.6744214640\times10^{-11}\,
+      \mathrm{m^3\,kg^{-1}\,s^{-2}} .
+ \end{aligned}
+ \label{scale:number}
+\end{equation}
+Here \(G_e\) denotes the coupling inferred from the electron
+prescription. The extra digits specify the numerical calculation.
+The series bound controls truncation only.
+
+The reference value \(6.67430(15)\times10^{-11}\) in the same
+units~\cite{scale:codata} has standard uncertainty
+\(0.00015\times10^{-11}\). The calculated value is \(18.20\) parts
+per million higher, or \(0.81\) reference standard uncertainties.
+The gravity target was known when the phase series and binary
+capacity were explored. Although no measured \(G_{\rm N}\) occurs in
+the forward calculation, the comparison is retrospective. Even the
+two-term truncation gives \(6.67431208\times10^{-11}\), closer to the
+reference central value. The precision of this comparison cannot
+select the full series.
+
+\subsection{How much does a second clock test?}
+\label{scale:muon}
+
+The two eigenvalues of the uniform gate are \(z\) and \(\bar z\).
+They give opposite signs of one phase magnitude. To account for a
+second charged particle of the same spin, an exchange law must supply
+another positive rest frequency. Suppose it gives phases \(\Phi_\mu\)
+and \(\Phi_e\) with the same capacity factor \(f\). By
+\eqref{scale:clockG},
+\begin{equation}
+ \frac{G_\mu}{G_e}
+ =\left(\frac{\Phi_\mu/\Phi_e}{m_\mu/m_e}\right)^2.
+ \label{scale:ratio}
+\end{equation}
+For positive phases and masses, equal inferred couplings are equivalent
+to the correct mass ratio. In particular a second copy of the gate with
+both phase and mass multiplied by the same positive factor reproduces
+the spacing and the coupling wherever the same phase branch applies.
+An independent test needs a law selecting the second excitation and
+a calculation of its effect on the field.
+
+An extension of \eqref{scale:series} in \cite{scale:twoModes} permits a test even with arbitrary
+mixing of two modes. Measure frequencies in units of the original
+electron frequency. Assign each internal direction a cost \(q_i\), in
+quarter units of the Casimir, so that four triplets give \(32\). Allow
+every nonnegative integer \(q_i\). On a closed two-dimensional sector
+take the generator
+\[
+ T=D^{1/2}S D^{1/2},\qquad
+ D_{ii}=\exp\!\big((32-q_i)\pi/2\big),
+ \qquad 0.90\|v\|\leq\|Sv\|\leq1.06\|v\|.
+\]
+Here \(D\) is diagonal and \(S\) is linear. The bounds allow a
+norm-preserving first response and substantial freedom in the weaker
+terms of the series. To see their scale, write
+\[
+ b_j=e^{-\pi(j^2-1)/2}\arctan\!\big(\sinh(j\log\varphi)\big),
+ \qquad H=\sum_{j\geq1}b_j .
+\]
+For \(HSv=b_1u+\sum_{j\geq2}b_jV_j\), with
+\(\|u\|=\|v\|\) and \(\|V_j\|\leq j^2\|v\|\), the triangle
+inequalities bound the norm ratio between
+\((b_1-B_2)/H\) and \((b_1+B_2)/H\), where
+\(B_2=\sum_{j\geq2}j^2b_j\). For example,
+\(\sum_{j\geq3}j^2 b_j\leq51/205000\) by summing the majorant
+\((24/100000)(3/85)^{j-3}\). Together with
+\(b_1=\arctan(1/2)\) and the explicit \(b_2\), these bounds give
+the displayed interval.
+
+\begin{proposition}[Two-mode exclusion]
+\label{scale:two}
+Suppose the two frequency magnitudes are the singular values of \(T\),
+or the absolute eigenvalues for Hermitian \(T\). If these magnitudes
+are \(g,g\mu\), with \(g>0\) and \(200\leq\mu\leq210\), then
+\[
+ g^2<0.63\qquad\text{or}\qquad g^2>2 .
+\]
+\end{proposition}
+\begin{proof}
+Their product is \(|\det T|=|\det S|e^{j\pi/2}\) for the integer
+\(j=64-q_1-q_2\). Both singular values of \(S\) lie in
+\([0.90,1.06]\). For \(j\leq3\), \(g^2\mu<1.06^2\cdot112\).
+For \(j\geq4\), \(g^2\mu>0.90^2\cdot530\). Dividing respectively by
+the lower and upper bounds on \(\mu\) proves the alternatives.
+\end{proof}
+
+[Model input / derived bound] The observed ratio \(206.7682827(46)\) lies in
+\([200,210]\)~\cite{scale:codata}. At fixed electron mass and \(f\), the
+shift in the electron phase multiplies the inferred coupling by \(g^2\).
+The closed pair therefore cannot fit the mass ratio while retaining the
+numerical agreement in \eqref{scale:number}. Additional independently
+mixing modes would enter the determinant. The exclusion depends on
+using the entire two-dimensional sector and the specified cost weights.
+
+\subsection{Deflection of a disk of rays}
+\label{scale:disk}
+
+A second calculation uses angular deflection \cite{scale:screen}. Pass a pulse of
+energy \(E\) through the centre of a collimated disk of rays travelling
+in the opposite direction. Let \(b\) be the incident radius. Treat the
+interaction as a thin screen and propagate the outgoing rays freely
+for a distance \(d\) in the null coordinate \(u=(ct+z)/2\). We first
+calculate the direction of an outgoing ray, without assigning an
+entropy to the disk.
+
+\paragraph{A phase from a coherent return.}
+Let \(S>0\) be the invariant squared energy of a pair of opposed rays
+and \(B>0\) a reference with the same units. Use the comparison
+fraction \(p=S/(S+B)\) as the transfer probability of a lossless
+two-port rotation. Two identical rotations have diagonal coefficient
+\(C=1-2p\) and off-diagonal coefficients \(\pm L\), where
+\(L=2\sqrt{p(1-p)}\). Drive the first input with unit amplitude and
+return the second output coherently with multiplier \(-\rho\),
+\(|\rho|=1\). The returning input obeys
+\[
+ y_{j+1}=-\rho(-L+Cy_j),\qquad y_0=0 .
+\]
+Since \(|C|<1\), the first output \(C+Ly_j\) tends to
+\((C+\rho)/(1+\rho C)\). A relay that sends every signal to the
+opposite port has zero diagonal. If its determinant is one, its square
+is \(-I\) and its eigenvalues are \(\pm i\). Choosing \(\rho=i\)
+gives the phase \((B+iS)/(B-iS)\). Reversing the orientation conjugates
+the phase at unchanged \(p\). The coherent return and the orientation
+are physical choices.
+
+For angular order \(\ell\geq0\) put \(n=\ell+1\). Require the return
+to match an adjacent angular wave factor with one parameter \(\nu\)
+across all orders,
+\begin{equation}
+ \frac{B_\ell+iS}{B_\ell-iS}=\frac{n+i\nu}{n-i\nu}.
+ \label{scale:angular}
+\end{equation}
+Cross multiplication gives \(B_\ell\nu=nS\), hence
+\(\nu=S/B_0\) and \(B_\ell=n B_0\). These relative strengths
+admit every positive \(B_0\) if \(\nu\) changes inversely with it.
+
+\paragraph{From phase to propagation.}
+For a ray with two complex components \(x_0,x_1\) and \(x_0\ne0\),
+the transverse slope in \(u\) is
+\[
+ V=\frac{cp_x+i cp_y}{(E_{\rm ray}+cp_z)/2}
+   =\frac{2x_1}{x_0}.
+\]
+Take an opposed source \((0,a)\) of energy \(|a|^2/2\). Specify a
+unitary mixing of the two rows in which the outgoing probe is
+\[
+ x'=\frac{x+\alpha(0,a)}{\sqrt{1+|\alpha|^2}},
+ \qquad \alpha=\kappa x_0\bar a .
+\]
+The real coefficient \(\kappa\) has units of inverse energy. The
+normalization cancels in the slope, giving
+\(V'-V=2\kappa |a|^2\). Contributions at fixed \(\kappa\) add for
+successive contacts without intervening drift, so a pulse of total
+energy \(E\) gives \(4\kappa E\).
+
+Calibrate with equally energetic opposed rays of energy \(\sqrt S/2\)
+each and an initially axial probe. The outgoing slope is
+\(2\kappa\sqrt S\). In the plane of the deflection the unit direction
+\((cp_z-i cp_x)/E_{\rm ray}\) is then
+\((1+it)/(1-it)\), with \(t=-\kappa\sqrt S\).
+Impose the impact assignment \(b\sqrt S=2\hbar c\,n\) and identify
+that direction with the right side of \eqref{scale:angular}. These
+are additional assumptions about the relation of waves to rays.
+The inward orientation gives \(t=\nu/n\). It follows that
+\begin{equation}
+ \kappa=-\frac{2\hbar c}{bB_0},\qquad
+ b'=b+4d\kappa E=b-\frac{8\hbar c\,d E}{b B_0}.
+ \label{scale:kick}
+\end{equation}
+The second equality applies the calibrated coefficient at the same
+impact to other incident energies. This transfer is required for
+the pulse calculation. The signed radius describes the rim before
+crossing the axis when \(8\hbar c\,d E<b^2B_0\).
+
+\paragraph{The opening and the work.}
+Let \(\rho(z)\) now denote the disk-averaged energy per volume along
+the pulse, with support in \([-w,w]\) and
+\(E=\pi b^2\int_{-w}^{w}\rho(z)\,dz\). The null contraction for the
+opposed stream is \(4\rho(2u)\). The load averaged over the step is
+\[
+ \overline N=\frac1d\int_{-w/2}^{w/2}4\rho(2u)\,du
+             =\frac{2E}{\pi b^2d}.
+\]
+Comparing \eqref{scale:kick} with
+\(b'-b=-d^2b\overline N/Z\) for \(E>0\) gives
+\begin{equation}
+ Z=\frac{B_0}{4\pi\hbar c},\qquad
+ \sigma=\frac{B_0}{4(\hbar c)^2},\qquad
+ G_{\rm N}=\frac{\hbar c^5}{B_0}.
+ \label{scale:diskG}
+\end{equation}
+Thus the disk reproduces the optical coefficient without a starting
+assumption about state counts. The middle equality specifies the density
+the area argument would require. The pulse can generate shear, and the
+calculation uses the mean work of the disk. It gives no pointwise
+curvature equation at its rim.
+
+\subsection{An independent measurement of the scale}
+\label{scale:reference}
+
+The two routes impose a constraint on a microscopic count. At the
+balanced setting \(S=nB_0\) the impact assignment gives
+\(b^2B_0=4(\hbar c)^2n\). Equation~\eqref{scale:diskG} then requires
+\(\sigma\pi b^2=\pi n\). If each angular unit supplied the same
+integer number \(M\) of independent equiprobable alternatives, the
+logarithm of the count would be \(n\log M\). Equality would require
+\(M=e^\pi\), strictly between 23 and 24. This rules out that inventory.
+It leaves open correlated states, unequal weights and a different
+physical relation between angular order and transverse area.
+
+For an independent calibration one would need a known squared energy
+\(S_*\) incident on the very same zero-order reference that governs the
+deflection. A measured comparison fraction \(0<p_*<1\) would give
+\[
+ B_0=S_*\frac{1-p_*}{p_*},\qquad
+ G_{\rm N}=\frac{\hbar c^5p_*}{S_*(1-p_*)}.
+\]
+An unrelated reference would simply return its own scale. Even with
+the correct fraction, opposite turns can have identical contact
+probabilities and waiting times. A measurement of transverse momentum
+distinguishes them. The decisive experiment would establish the shared
+reference and the sign by material comparisons, then use
+\eqref{scale:kick} to specify the displacement before looking at the
+outgoing beam. Neither the electron comparison nor the angular matching
+supplies that independent calibration.
+
+\section{Physical selection, competing laws and experiments}\label{sec:selection}
+
+One can read the preceding calculations in the direction of
+construction or in the direction of inference. From a specified
+exchange history, compute a sequence of outcomes. Given the outcomes,
+ask which histories could have produced them. An obstruction in the
+second direction is useful. It identifies a measurement or a physical
+principle that the first direction still needs.
+
+\subsection{An entire wave invisible to one class of experiments}\label{sec:blind}
+
+Suppose that contact phases are the only way positions enter
+\eqref{eq:history}. Give a contact of participants \(a,b\) a
+Hermitian displacement \(D_{ab}\), and multiply each transition
+from configuration \(i\) to configuration \(j\) by the phase of angle
+\[
+       \operatorname{Re}\operatorname{tr}
+              [D_{ab}(C_{ja}-C_{ia})].
+\]
+Here \(C_{ia}\) is the momentum matrix of participant \(a\) in
+configuration \(i\), and the units absorb the action scale.
+The transfer to \(b\) is the negative of the transfer to \(a\).
+All other participants are spectators.
+
+\begin{lemma}[Endpoint ambiguity]\label{lem:endpoint}
+Hold the preparations, contact weights and response matrices fixed,
+with a definite initial configuration. Adding \(X_a-X_b\) to every
+\(D_{ab}\), with one fixed Hermitian \(X_a\) per participant, leaves
+the probability of every finite recorded history unchanged.
+\end{lemma}
+\begin{proof}
+Set \(p_i=\sum_a\operatorname{Re}\operatorname{tr}(X_a C_{ia})\).
+The change of angle on a supported transition is \(p_j-p_i\).
+Hence all the operations are conjugated by the same diagonal unitary
+with entries \(\exp(ip_i)\). In a product the intermediate factors
+cancel. The input changes only by a scalar phase, and the final
+unitary preserves the squared norm.
+\end{proof}
+
+The restriction on the input is consequential. An independently
+calibrated coherent superposition need not be invariant under this
+diagonal transformation. The lemma describes exactly what the
+specified apparatus loses.
+
+For a geometric example \cite{wave:invisible}, take two twice
+differentiable functions \(a(u),b(u)\) and define
+\[
+       X=x+u^2/2,\qquad Q=a(u)(X^2-y^2)+2b(u)Xy,\qquad H=x+Q .
+\]
+Consider the following coframes, each read with quadratic form
+\(2pq-r^2-s^2\) on its four components.
+\[
+  W=(du,dv+H\,du,dx,dy),\qquad
+  F=(du,dv+H\,du,dH,dy).
+\]
+The metric of \(W\) is of the wave form in Section~\ref{sec:order}
+with an added linear term. Its transverse Hessian is
+\[
+            2\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+\]
+It has zero Ricci tensor for arbitrary \(a,b\).
+The metric of \(F\) is flat locally wherever \(H_x\ne0\).
+Indeed the change of coordinates
+\[
+  U=u,\quad V=v+uH+u^3/6,\quad S=H+u^2/2,\quad Y=y
+\]
+gives \(2dU\,dV-dS^2-dY^2=2du(dv+Hdu)-dH^2-dy^2\).
+Both coframes agree along \(X=y=0\).
+
+Place participants at fixed endpoints in a regular neighborhood
+and assign a piecewise smooth path to each comparison. Integrate
+the coframe on each path and map the four readings to
+\[
+ \mathcal B(p,q,r,s)=
+ \begin{pmatrix}p&r+is\\r-is&2q\end{pmatrix}.
+\]
+The sole difference of the two coframes is \(dH-dx=dQ\). The
+integrated matrices therefore differ by
+\(\mathcal B(0,0,Q_a,0)-\mathcal B(0,0,Q_b,0)\).
+Lemma~\ref{lem:endpoint} applies. Even when every path integral is
+available through this particular coupling, all the recorded
+probabilities agree with flat space. Arbitrary identical external
+phase controls on each contact preserve the equivalence.
+
+This is stronger than the familiar observation that a wave can have
+zero Ricci tensor. Here two physically different tidal responses
+give the same output for an entire class of history measurements.
+Changing the rule by which a path affects a later meeting can
+distinguish them.
+
+\subsection{Two paths that reveal both tidal components}\label{sec:transport}
+
+Transport a reference along each of two paths that meet again.
+The required extra operation is metric parallel transport. We assume
+it here to exhibit what it makes observable. Use the common parameter
+\(u=t\), with \(l\leq t\leq h\), and specify
+\[
+ v=t/2+t^3/3,\qquad y=0,\qquad x=-t^2/2+f(t),
+ \qquad f=0\quad\hbox{or}\quad f(t)=(t-l)(h-t).
+\]
+The first path is a freely falling unit clock. Both paths are timelike
+in both metrics for sufficiently short positive intervals. At the
+degenerate interval \(h=t=l\) the squared speeds equal one and
+\(H_x=1\). Continuity on the shrinking triangle \(l\le t\le h\)
+gives the assertion. The reference paths are controlled trajectories
+of apparatus. A null momentum is prepared from a reference at the
+meeting. No photon is required to follow a timelike path.
+
+In coframe \(W\) the wave connection transports a vector
+\((p,q,x_1,y_1)\) by the equations
+\[
+ \dot p=0,\qquad
+ \dot x_1=-H_x p,\qquad \dot y_1=-H_y p,\qquad
+ \dot q=-H_x x_1-H_y y_1 .
+\]
+These follow from the connection in Section~\ref{sec:order} and
+\(\dot u=1\). Their solution is a null rotation with parameters
+\(-\int H_x\,dt,-\int H_y\,dt\). Such rotations compose by addition,
+since their action is
+\[
+ (p,q,x_1,y_1)\mapsto
+ \left(p,q+r x_1+s y_1+\tfrac12(r^2+s^2)p,x_1+rp,y_1+sp\right).
+\]
+Along the two routes the relevant derivatives differ by \(2af,2bf\).
+Their relative parameters are consequently
+\begin{equation}\label{eq:returns}
+         (r,s)=-2\int_l^h (a(t),b(t))(t-l)(h-t)\,dt .
+\end{equation}
+In the flat comparison, parallel transport between the same two events
+is independent of the path.
+
+To read the result, prepare the five rows
+\[
+            (1,0),\quad(0,1),\quad(-r+is,1),\quad(1,1),\quad(i,1).
+\]
+The third row is the returned null state \cite{wave:two}.
+To see the convention explicitly, the momentum matrix dual to
+\(\mathcal B\) is its adjugate. The initial vector \((1,0,0,0)\)
+becomes \((1,(r^2+s^2)/2,r,s)\) after relative transport. Its dual
+matrix is therefore
+\[
+ \begin{pmatrix}r^2+s^2&-r-is\\-r+is&1\end{pmatrix}
+          = C((-r+is,1)).
+\]
+The other four rows are calibrated on the reference path. Numbering them from zero, equation~\eqref{eq:prob} gives
+\[
+ r=\frac{{\cal P}_{23}-{\cal P}_{21}-{\cal P}_{01}}
+         {2{\cal P}_{01}},\qquad
+ s=\frac{{\cal P}_{21}+{\cal P}_{01}-{\cal P}_{24}}
+         {2{\cal P}_{01}} .
+\]
+The common denominator of the pair weights cancels. These are four
+probabilities, which in a laboratory would require repeated trials.
+
+Multiplying \eqref{eq:returns} by \(-3/(h-l)^3\) gives a weighted
+average of the two profiles with nonnegative weight
+\(6(t-l)(h-t)/(h-l)^3\) of integral one. Its error from the value at
+\(l\) is at most the largest variation of the profile on the interval.
+In the short-trip limit we recover both components. At finite
+precision the same factor amplifies displacement error as the inverse
+cube of the duration. Arbitrarily short paths are therefore a poor
+experimental prescription at fixed noise.
+
+The two routes use the original contact rule. The new physical
+information is how a frame arrives at the meeting. A derivation of
+that transport from the dynamics of the participants would have
+to explain why this operation is available and why every suitable
+reference gives the same connection.
+
+\subsection{Three tests of a proposed wave law}
+
+A vacuum wave solution, the speed of its fronts and the energy it
+takes from a source answer different questions. They provide three
+independent opportunities to lose information.
+
+\paragraph{Which directions propagate?}
+The weak-field analysis in \cite{ninefronts} concerns one symmetric
+tensor field with a local linear operator homogeneous of order two,
+linearized coordinate invariance and an identically conserved output.
+In that class the principal operator reduces to a symmetric coefficient
+matrix \(C\). For a null wave covector \(k\) the characteristic test
+is \(k^{\mathsf T}\operatorname{adj}(C)k=0\). Nine independent tests
+of the type in Proposition~\ref{prop:nine} force the adjugate to be
+proportional to the metric. The additional requirement of one
+noncharacteristic covector excludes a vanishing adjugate. In the
+specified operator class this selects the linearized Einstein
+operator up to overall scale and sign. It concerns the principal
+part of the vacuum equation. Proposition~\ref{prop:nine} concerns
+a curvature and a source at an event.
+
+The example \(\omega^2=|\mathbf k|^2-k_x k_y\) agrees with light
+in every direction for which \(k_xk_y=0\). Eight tested directions
+can lie in these planes. At \(\mathbf k=(2,2,1)\) its front speed
+is \(\sqrt5/3\). A timing experiment from one source is a different
+measurement. The gravitational wave GW170817 and the gamma ray
+burst GRB 170817A had a reported arrival offset of
+\(1.74\pm0.05\) seconds \cite{gw170817}. Inferring speed differences
+uses source timing and propagation assumptions. That observation
+cannot supply nine independent wave covectors.
+
+\paragraph{Which sign of gravity?}
+In the normalization of \cite{sign}, consider a standing mode driven
+from the remote past by \(f=e^t-e^{2t}\) for \(t\leq0\), followed
+by zero. Suppose one coefficient \(b\ne0\) governs both
+\(b(\ddot y+y)=-f\) and the static radial acceleration
+\(-M/(16\pi b r^2)\) from a positive mass. With no incoming free
+mode one has
+\[
+ y(t)=-\frac1b(e^t/2-e^{2t}/5),\quad
+ y(0)=-3/(10b),\quad \dot y(0)=-1/(10b).
+\]
+Multiplication by \(\dot y\) gives the work left in the wave,
+\[
+        -\int_{-\infty}^0 f\dot y\,dt
+             =\frac b2\big(\dot y(0)^2+y(0)^2\big)=\frac1{20b}.
+\]
+If the initially unexcited wave has no energy to give away and no
+other system pays, this number must be positive. The static force
+is then attractive. The inference would fail if the coefficient
+coupling the wave to the source were independent of the static one.
+
+\paragraph{What survives switch-off?}
+The oscillator just used gives
+\(y(t)=-(3\cos t+\sin t)/(10b)\) after switch-off.
+The separate response analysis in \cite{after} asks when such
+a continuation can be inferred from a causal additive response,
+calibrated exponential drives, continuous release and positivity
+of work for combined drives. Its mechanism is that a zero-work
+drive cannot have a nonzero work cross term with another drive.
+Otherwise varying its amplitude would give negative total work.
+These assumptions constrain the response of a specified standing
+mode. The mode's time unit is still supplied. An emitting binary
+requires the full continuum of outgoing waves, their propagation
+and the loss of energy and momentum by the source. Detection of a
+binary waveform \cite{gw150914} tests that larger problem.
+
+\subsection{A material measurement that could determine the scale}\label{sec:envelope}
+
+We give a possible independent test of the spherical calibration.
+It shows how a material experiment could fail before any comparison
+with gravitational data. It applies to a source realizing the
+two-component model. The gas excluded in Section~\ref{mat:gas-test}
+is unavailable for this purpose under the failed identification.
+
+Use a fixed-radius orthonormal frame on an expanding front with \(F>0\).
+Define \(D_m=(\rho-p_r)/2>0\) in physical energy-density units,
+and use \(N>0\) from \eqref{eq:load}. The two radial source
+identifications are
+\[
+                 D_m=\mathcal U S,\qquad N=2\mathcal U F E .
+\]
+Let \(d\) be the derivative of \(D_m\) in the outward null direction
+per physical length. Along the ray that derivative uses
+\(\sqrt F\,\partial_r/L\) in native radius. Write \(b=dh/dr\).
+An identity in two internal dimensions gives
+\[
+      2E S(S+2)-(S')^2=(h_1 b_2-h_2 b_1)^2 .
+\]
+Indeed \(S(S+2)=|h|^2\) and \(sS'=h\cdot b\). It follows that
+\begin{equation}\label{eq:envelope}
+ Y=\frac{d^2}{N D_m}
+   =\frac{2}{L^2}+\frac{D_m}{Z}
+      -\frac{F\mathcal U^2(h_1 b_2-h_2 b_1)^2}{L^2 N D_m},
+ \qquad Z=\mathcal U L^2 .
+\end{equation}
+Thus a preparation changing only the amplitude sits on a line.
+Turning the internal direction lowers the reading. If the physically
+available family at each fixed \(D_m\) includes an aligned slope,
+the upper envelope \(Y_*(D_m)\) is this line.
+
+At two distinct positive values the model would then give
+\[
+ G_{\rm N}=\frac{c^4}{4\pi}\,
+ \frac{Y_*(D_2)-Y_*(D_1)}{D_2-D_1}.
+\]
+A third family can test linearity, and the intercept must be positive.
+This is a conditional experimental design. It requires the independently
+calibrated stresses and derivatives, the shear-free normalization
+and evidence that the maximizing preparations are accessible.
+A finite sample with unknown coverage can miss the envelope at
+either end. Using a gravitationally inferred stress to determine
+the slope would defeat the purpose of the test.
+
+\subsection{From a ledger of events to quantum gravity}
+
+Earlier work placed exchanges on a discrete geometry and investigated
+curvature through angle deficits, variational equations and quantized
+perturbations \cite{ledger,regge}. Such models let one study which
+continuum equations follow from a chosen set of geometric variables.
+The physical origin of those variables matters. A regular cubic array
+has preferred directions. For example the number of axial links cut
+per unit area of a plane scales with
+\(|n_x|+|n_y|+|n_z|\) for unit normal \(n\), so an axial plane and
+a diagonal plane need not give the same count. Calibrating the area
+of one face cannot by itself justify the direction-independent
+capacity in Section~\ref{sec:scale}. Likewise a linearized continuum
+mode does not ensure consistency of the interacting continuum limit.
+
+Equation~\eqref{eq:history} allows coherent alternatives, but the
+plane wave and shell calculations supplied classical geometries.
+If a source is coherently prepared at two positions, a complete
+account would evolve source, reference and probe together. It must
+specify which alternatives give the same physical record, how recoil
+changes their overlap and which relative phases remain accessible
+when a probe returns. Replacing the source by its mean stress at the
+start already removes some of the alternatives whose survival is at
+issue. A quantum completion has to justify its classical limit.
+
+A similar distinction arises at a horizon. The growing marginal tube
+in Section~\ref{sec:order} is local. Neither its existence nor the
+persistence of a record guarantees that radiation can return an
+arbitrary state. In the finite example of \cite{recovery}, two
+independent logical qubits are each emitted in an equal superposition
+of early and late packets. For a definite pure message the entropy of
+the collected radiation, in bits, runs through \(0,1,2,1,0\) if the
+early halves arrive first. Swap the message into an inaccessible
+memory and emit blank packets with the same splitting. The curve
+is unchanged.
+
+Entangle the input qubits maximally with a reference \(R\) kept
+outside. Let \(O\) denote the entire collected output. For faithful
+emission \(I(R:O)=S(R)+S(O)-S(RO)=2+2-0=4\) bits. For the blank
+output it is \(2+0-2=0\). A radiation entropy curve alone has
+therefore lost the distinction required for recovery. This finite
+example supplies no evaporation law. It specifies one requirement
+on any such law, including an account based on transverse states.
+
+\subsection{Observations that test different parts of the argument}
+
+The most useful observations for this program are ones for which
+two candidate mechanisms give the same answer in one apparatus and
+different answers in another. Three familiar examples identify
+particularly sharp demands.
+
+\paragraph{Clocks.}
+Optical clocks have resolved the gravitational redshift over a
+millimetre scale \cite{clock}. In a given metric this tests the
+relation of a physical oscillator to proper time. To test
+\eqref{eq:clocks} as a source law, independently specify a material
+profile, including support stresses, and predict both the lapse
+and the exterior length. Matching only the lapse by adjusting the
+profile leaves the interpretation undetermined.
+
+\paragraph{Universal fall.}
+The MICROSCOPE titanium--platinum comparison reported an
+E\"otv\"os parameter of
+\((-1.5\pm2.3_{\rm stat}\pm1.5_{\rm syst})\times10^{-15}\)
+\cite{microscope}. A proposed extra long-range interaction has
+to satisfy this differential constraint. A force invisible to one
+reference material could still appear in another pair. The recoil
+and reciprocity arguments of Section~\ref{sec:universal} specify
+what would remove that freedom in the single-field case.
+
+\paragraph{Orbits and lensing.}
+Write the static weak metric in isotropic coordinates as
+\(ds^2=(1+2\Phi)dt^2-(1-2\Psi)d\mathbf x^2\).
+To first order, slow circular orbits give \(v_c^2=r\Phi'\) in
+spherical symmetry. The null condition gives the optical index
+\(1-\Phi-\Psi\), so the deflection samples the transverse gradient
+of \(\Phi+\Psi\) along the unperturbed ray \cite{lensing}.
+For \(\Phi=\Psi=-G_{\rm N}M/r\) the integral gives \(4G_{\rm N}M/b\)
+at impact parameter \(b\), or \(4G_{\rm N}M/(bc^2)\) in SI.
+Changing \(\Psi\) can preserve the rotation curve and change the
+lensing. A galactic application would have to supply both potentials
+from the same matter distribution and boundary conditions. None
+of the preceding calculations fixes a dark component, the value of
+\(\Lambda\) or the cause of late-time acceleration.
+
+\subsection{What would complete the argument?}
+
+Begin with two separated preparations of specified constituents.
+Require the physical law to assign their joint histories, including
+the exchanges that radiate energy away. Use the actual late localized
+part to determine its clock and its total four-momentum. Apply a
+pulse of independently known momentum. Compute the recoil, the
+exterior field and the rate of a nearby clock. Give the body a small
+excitation that changes its binding and repeat the predictions.
+Then replace the constituents and repeat the entire experiment with
+the same laws and units.
+
+Each part of the analysis identifies an obstacle in this experiment.
+Formation requires a reason why the encounters select a persistent
+configuration. Calibration requires a physical clock and an absolute
+density of participating states, or an independent work measurement
+that serves the same purpose. Universality requires that every
+contribution to the recoil enter the source. General dynamics
+requires that the geometry reconstructed by different paths be one
+geometry and that it determine which exchanges become possible next.
+
+The results also tell us what can be learned without that final
+derivation. A measured internal rate can price an increment of
+charge and still underestimate the mass per charge. A light probe
+can fix a null response and miss a factor of two in the
+static coupling. A complete set of displacement phases can miss a
+vacuum wave that a transported reference detects. Each ambiguity
+admits a precise question about the next physical comparison.
+
+The observer making that comparison is one of the participants.
+Its clock is a bound body. Its signal can recoil against the source.
+Its record has to survive the path by which it becomes available to
+another observer. The proposal that such a history also has an
+experiential aspect is a further interpretation. No identification
+of experience is used in the gravitational equations.
+
+The central question can now be put in experimental terms. After
+the body has formed, which consequences of its formation remain
+available to a second body that has never met its constituents?
+If the same dynamics determines the first body's clock, the second
+body's motion and the information that can pass between them, the
+common geometry of their measurements will have a physical origin.
+Establishing that implication is the remaining aim of the gravity
+program.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{ep}
+J. Washburn, \href{https://doi.org/10.5281/zenodo.25574765}{\emph{Exchange Physics from Reversible Pairs to Causal Histories}}, Recognition Physics.
+
+\bibitem{kraus}
+K. Kraus, \href{https://doi.org/10.1007/3-540-12732-1}{\emph{States, Effects, and Operations. Fundamental Notions of Quantum Theory}}, Lecture Notes in Physics \textbf{190}, Springer (1983).
+
+\bibitem{spinors}
+R. Penrose and W. Rindler, \emph{Spinors and Space-Time}, vol. 1, Two-Spinor Calculus and Relativistic Fields, Cambridge University Press (1984).
+
+\bibitem{weibel}
+C. A. Weibel, \emph{The K-book. An Introduction to Algebraic K-theory}, American Mathematical Society (2013), \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.III.pdf}{Chapter III, Section 1}.
+
+\bibitem{dynamical}
+J. Washburn, \href{https://doi.org/10.5281/zenodo.25589601}{\emph{Dynamical Curvature from Reversible Pair Exchanges}}, Recognition Physics.
+
+\bibitem{blau}
+M. Blau and M. O'Loughlin, \emph{Homogeneous plane waves}, \href{https://arxiv.org/abs/hep-th/0212135}{arXiv:hep-th/0212135}.
+
+\bibitem{globke}
+W. Globke and T. Leistner, \emph{Locally homogeneous pp-waves}, \href{https://arxiv.org/abs/1410.3572}{arXiv:1410.3572}.
+
+\bibitem{hayward}
+S. A. Hayward, \emph{General laws of black-hole dynamics}, \href{https://arxiv.org/abs/gr-qc/9303006}{arXiv:gr-qc/9303006}.
+
+\bibitem{mat:flat}
+J. Washburn, \href{https://recognitionphysics.org/publications/flat-exchange-confinement-wall/FlatExchangeConfinementWall.pdf}{\emph{Why Ordinary Flat Exchange Webs Cannot Confine Light}}, Recognition Physics.
+
+\bibitem{cubic:body}
+\emph{A finite peak appears at the first possible turn},
+\emph{A body can survive below the first global minimum},
+\emph{A critical body survives arbitrary small disturbances} and
+\emph{The exchange sets one clock across the body}, unpublished research notes on the alternating cubic model (2026).
+
+\bibitem{cubic:two}
+\emph{The same energy and turn can give opposite futures}, unpublished research note on the alternating cubic model (2026).
+
+\bibitem{cubic:gap}
+\emph{A field fades exactly when it escapes as free radiation} and
+\emph{A gap in the energy left after radiation}, unpublished research notes on the alternating cubic model (2026).
+
+\bibitem{cubic:false}
+\emph{Separated packets can imitate capture with all three budgets exact}, unpublished research note on the alternating cubic model (2026).
+
+\bibitem{stress:observer}
+\emph{Gravity and particle masses from exchange}, unpublished research notes on the local material law (2026).
+
+\bibitem{mat:gas}
+F. Dalfovo, S. Giorgini, L. P. Pitaevskii and S. Stringari,
+\emph{Theory of Bose--Einstein condensation in trapped gases},
+\href{https://doi.org/10.1103/RevModPhys.71.463}{Rev. Mod. Phys.
+\textbf{71} (1999), 463--512}.
+
+\bibitem{mat:hydrogen}
+J. Washburn, \emph{Gravity from Exchange. Spherical focusing, material clocks and the pressure of hydrogen}, manuscript, version 0.2.
+
+\bibitem{mat:gravity}
+J. Washburn, \href{https://doi.org/10.5281/zenodo.25779458}{\emph{The Gravitational Strength of Elementary Exchange. From material clocks and light propagation to Newton's constant}}, Recognition Physics.
+
+\bibitem{mat:bn}
+E. Braaten and A. Nieto, \emph{Quantum corrections to the ground state of a trapped Bose--Einstein condensate},
+\href{https://arxiv.org/abs/cond-mat/9707199}{arXiv:cond-mat/9707199}.
+
+\bibitem{mat:ab}
+J. O. Andersen and E. Braaten, \emph{Semiclassical corrections to a static Bose--Einstein condensate at zero temperature},
+\href{https://arxiv.org/abs/cond-mat/9806375}{arXiv:cond-mat/9806375}.
+
+\bibitem{inverse}
+J. Washburn, \href{https://doi.org/10.5281/zenodo.25582363}{\emph{The Inverse-Square Law in an Exchange Model of Gravity}}, Recognition Physics.
+
+\bibitem{wald}
+R. M. Wald, \emph{General Relativity}, University of Chicago Press (1984).
+
+\bibitem{Cano}
+P.~A. Cano, L. Machet and C. Myin,
+Boson stars with nonlinear sigma models,
+\href{https://doi.org/10.1103/PhysRevD.109.044043}
+{\emph{Phys. Rev. D} \textbf{109}, 044043 (2024)}.
+
+\bibitem{mass}
+J. Washburn, \href{https://doi.org/10.5281/zenodo.25779395}{\emph{Gravitational Mass and Internal Dynamics from Exchange Structure}}, Recognition Physics.
+
+\bibitem{Grandclement}
+P. Grandcl\'ement, C. Som\'e and E. Gourgoulhon,
+Models of rotating boson stars and geodesics around them:
+new type of orbits,
+\href{https://doi.org/10.1103/PhysRevD.90.024068}
+{\emph{Phys. Rev. D} \textbf{90}, 024068 (2014)}.
+
+\bibitem{Herdeiro}
+C.~A.~R. Herdeiro, J.~M.~S. Oliveira, A.~M. Pombo and E. Radu,
+Virial identities in relativistic gravity: 1D effective actions and
+the role of boundary terms,
+\href{https://doi.org/10.1103/PhysRevD.104.104051}
+{\emph{Phys. Rev. D} \textbf{104}, 104051 (2021)}.
+
+\bibitem{Macedo}
+C.~F.~B. Macedo, P. Pani, V. Cardoso and L.~C.~B. Crispino,
+Astrophysical signatures of boson stars: quasinormal modes and
+inspiral resonances,
+\href{https://doi.org/10.1103/PhysRevD.88.064046}
+{\emph{Phys. Rev. D} \textbf{88}, 064046 (2013)}.
+
+\bibitem{Sussman}
+E. Sussman,
+Massive waves gravitationally bound to static bodies,
+\href{https://doi.org/10.1090/proc/16761}
+{\emph{Proc. Amer. Math. Soc.} \textbf{152}, 3319--3337 (2024)}.
+
+\bibitem{Chan}
+J.~H.-H. Chan, S. Sibiryakov and W. Xue,
+Boson star normal modes,
+\href{https://doi.org/10.1007/JHEP08(2023)045}
+{\emph{J. High Energy Phys.} \textbf{08}, 045 (2023)}.
+
+\bibitem{uni:weinberg}
+S.~Weinberg, \emph{Photons and Gravitons in $S$-Matrix Theory:
+Derivation of Charge Conservation and Equality of Gravitational and
+Inertial Mass}, Phys.\ Rev.\ \textbf{135} (1964), B1049--B1056.
+\href{https://doi.org/10.1103/PhysRev.135.B1049}{doi:10.1103/PhysRev.135.B1049}.
+
+\bibitem{uni:counts}
+\emph{What the first two meetings measure}, unpublished research note on universal coupling (2026).
+
+\bibitem{ray}
+A. Raychaudhuri, Relativistic cosmology I,
+\href{https://doi.org/10.1103/PhysRev.98.1123}{\emph{Phys. Rev.} \textbf{98} (1955), 1123--1126}.
+
+\bibitem{sachs}
+R. Sachs, Gravitational waves in general relativity VI. The outgoing radiation condition,
+\href{https://doi.org/10.1098/rspa.1961.0202}{\emph{Proc. R. Soc. Lond. A} \textbf{264} (1961), 309--338}.
+
+\bibitem{scale:jacobson}
+T. Jacobson, Thermodynamics of spacetime: The Einstein equation of state,
+\emph{Physical Review Letters} \textbf{75} (1995), 1260--1263.
+\href{https://arxiv.org/abs/gr-qc/9504004}{arXiv:gr-qc/9504004}.
+
+\bibitem{cut:flux}
+\emph{What a spatial slice can say about the gravitational field} and
+\emph{Four tilts rule out higher metric data}, unpublished research notes on general gravitational dynamics (2026).
+
+\bibitem{lovelock}
+D. Lovelock, The Einstein tensor and its generalizations,
+\href{https://doi.org/10.1063/1.1665613}{\emph{J. Math. Phys.} \textbf{12} (1971), 498--501}.
+
+\bibitem{navarros}
+A. Navarro and J. Navarro, \emph{Lovelock's theorem revisited},
+\href{https://arxiv.org/abs/1005.2386}{arXiv:1005.2386}.
+
+\bibitem{navarro}
+J. Navarro, \emph{On second-order, divergence-free tensors},
+\href{https://arxiv.org/abs/1306.4354}{arXiv:1306.4354}.
+
+\bibitem{scale:modes}
+\emph{Two ways to read a crossing}, unpublished research note on exchange rates and optical work (2026).
+
+\bibitem{scale:crispino}
+L. C. B. Crispino, A. Higuchi and G. E. A. Matsas,
+The Unruh effect and its applications,
+\emph{Reviews of Modern Physics} \textbf{80} (2008), 787--838.
+\href{https://arxiv.org/abs/0710.5373}{arXiv:0710.5373}.
+
+\bibitem{scale:codata}
+National Institute of Standards and Technology,
+\emph{2022 CODATA recommended values of the fundamental physical constants},
+\href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{complete table}.
+
+\bibitem{scale:twoModes}
+\emph{What the mass spectrum would cost in gravity}, unpublished research note on two clocks (2026).
+
+\bibitem{scale:screen}
+\emph{A coherent return of one contact amplitude} and
+\emph{What an angular exchange predicts for a disk of rays}, unpublished research notes on angular deflection (2026).
+
+\bibitem{wave:invisible}
+\emph{A vacuum wave invisible to every displacement trial}, unpublished research note on the comparison of paths (2026).
+
+\bibitem{wave:two}
+\emph{Exact relative transport between two meetings},
+\emph{Four contact probabilities read a transported null row} and
+\emph{Short returns determine the two wave profiles}, unpublished research notes on tidal measurements (2026).
+
+\bibitem{ninefronts}
+J. Washburn, \href{https://recognitionphysics.org/publications/nine-light-directions/NineLightDirections.pdf}{\emph{Nine Light Directions and the Gravitational Wave Equation}}, Recognition Physics.
+
+\bibitem{gw170817}
+LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL, \emph{Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A}, \href{https://arxiv.org/abs/1710.05834}{arXiv:1710.05834}.
+
+\bibitem{sign}
+J. Washburn, \href{https://recognitionphysics.org/publications/sign-of-gravity-from-cyclic-work/SignOfGravityFromCyclicWork.pdf}{\emph{The Sign of Gravity from Cyclic Work}}, Recognition Physics.
+
+\bibitem{after}
+J. Washburn, \href{https://recognitionphysics.org/publications/wave-after-the-source-stops/WaveAfterTheSourceStops.pdf}{\emph{The Wave After the Source Stops}}, Recognition Physics.
+
+\bibitem{gw150914}
+LIGO Scientific Collaboration and Virgo Collaboration, \emph{Observation of gravitational waves from a binary black hole merger},
+\href{https://arxiv.org/abs/1602.03837}{arXiv:1602.03837}.
+
+\bibitem{ledger}
+J. Washburn, \href{https://recognitionphysics.org/publications/quantum-gravity-from-the-recognition-ledger/QuantumGravityRecognitionLedger.pdf}{\emph{Quantum Gravity from the Recognition Ledger}}, version 6, Recognition Physics.
+
+\bibitem{regge}
+T. Regge, General relativity without coordinates,
+\href{https://doi.org/10.1007/BF02733251}{\emph{Nuovo Cimento} \textbf{19} (1961), 558--571}.
+
+\bibitem{recovery}
+J. Washburn, \href{https://doi.org/10.5281/zenodo.25582015}{\emph{Radiation Entropy and Message Recovery}}, Recognition Physics.
+
+\bibitem{clock}
+T. Bothwell et al., Resolving the gravitational redshift across a millimetre-scale atomic sample,
+\href{https://doi.org/10.1038/s41586-021-04349-7}{\emph{Nature} \textbf{602} (2022), 420--424}.
+
+\bibitem{microscope}
+P. Touboul et al., \emph{MICROSCOPE mission: final results of the test of the equivalence principle},
+\href{https://arxiv.org/abs/2209.15487}{arXiv:2209.15487}.
+
+\bibitem{lensing}
+M. Ishak, Testing general relativity in cosmology,
+\href{https://doi.org/10.1007/s41114-018-0017-4}{\emph{Living Rev. Relativ.} \textbf{22} (2019), 1}.
+\end{thebibliography}
+\end{document}
