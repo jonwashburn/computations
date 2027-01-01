@@ -1,0 +1,305 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\papertitle}{Determining Gravitational Strength from Local Exchange Statistics}
+\newcommand{\paperauthor}{Jonathan Washburn}
+\newcommand{\mean}{\mathbb E}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor}}
+\title{Determining Gravitational Strength\\from Local Exchange Statistics}
+\author{\paperauthor\\[3pt]\small Recognition Physics Research Institute, Austin, Texas}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can one participant learn about the strength of an exchange? We study a finite model in which two participants meet and one of two outcomes occurs. Every positive value of the exchange scale permits the same finite histories, although their probabilities differ. Repeated preparations distinguish the scales. With independent holding rows, a participant can recover the inverse scale from two local averages without identifying a partner. With a marked ordered pair, absolute outcome frequencies instead determine the squared invariant mass divided by the scale. In the rest frame this equals a statistic obtained with two opposite probes. We state the additional optical calibration that would turn either result into a prediction of gravitational strength. No numerical value of Newton's constant follows from the exchange law alone.
+\end{abstract}
+
+\section{What could we learn before observing the light?}
+
+Suppose a source of known energy deflects a beam. Measuring that deflection
+can calibrate the strength of gravity. To predict the deflection independently,
+we need some other observation that supplies the scale. This is the
+calibration problem raised in \cite{gravity}. Here we ask how far a
+participant in a finite model of exchange can get by observing its own
+interactions with the source.
+
+Imagine that a detector can tell when its own holdings change. On occasions
+when they stay the same, it can still observe a change of momentum. We will
+count the changes of holdings and sum a quantity inferred from the other
+encounters. The ratio of the two averages recovers the scale in the law of
+exchange. The detector need never learn which partner it met.
+
+A second detector can read the names and order of the participants and
+the kind of exchange. It needs no momentum measurement. It must, however,
+count the trials in which the chosen pair did \emph{not} meet. The two
+detectors use different information. Their agreement with a third experiment
+using opposite probes gives a way to examine the model before introducing
+an optical hypothesis.
+
+\section{The exchange law}
+
+A preparation has $N\ge 2$ participants. Participant $i$ has a complex row
+$r_i=(x_i,y_i)$ describing its momentum and a row $H_i$ of a nonzero
+complex matrix $H$ describing its holdings. We use energy units for mass.
+Put
+\[
+ P_i=r_i^\dagger r_i,\quad P=\sum_i P_i,\quad
+ E=\tfrac12\operatorname{tr}P,\quad M^2=\det P>0.
+\]
+For distinct $i,j$ define the load of the ordered pair $p=(i,j)$ by
+\[
+ W_p=|x_i y_j-y_i x_j|^2.
+\]
+It has units of energy squared. Expanding the determinant of $P$ gives
+$M^2=\sum_{i<j}W_{(i,j)}$. Thus the following probabilities sum to one
+over ordered pairs. A pair is \emph{live} if its load is positive.
+
+\paragraph{Selection and outcome.}
+Choose the pair, then choose between a free and a paid exchange. These
+names refer to how the holdings change. The model inputs are
+\begin{equation}\label{law}
+ \Pr(p)=\frac{W_p}{2M^2},\qquad
+ \Pr(0\mid p)=\frac{B}{B+W_p},\qquad
+ \Pr(1\mid p)=\frac{W_p}{B+W_p},
+\end{equation}
+where $B>0$ is common to all pairs. The last two expressions apply to
+live pairs. The native convention takes $B=1$. To ask how to determine
+the scale, we compare different $B$ in a fixed, independently specified
+energy unit. If one has already calibrated the native unit in that system,
+one has supplied information that this comparison leaves open.
+
+\paragraph{What changes.}
+In the order of the chosen pair, multiply the two momentum rows on the
+left by $U_0$ or $U_1$, respectively, where
+\begin{equation}\label{turn}
+ U_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ U_1=\frac15\begin{pmatrix}3&4\\-4&3\end{pmatrix}.
+\end{equation}
+Both preserve $P$. A free exchange leaves the holdings fixed. A paid
+exchange multiplies the two holding rows by one of
+\begin{equation}\label{write}
+ D_+=\sqrt{2/3}\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ D_-=\sqrt{2/3}\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\end{equation}
+Other rows stay fixed. Both alternatives have positive probability.
+Their conditional law, given the state, pair and kind, is fixed across
+the comparison. For example, one may assign each alternative probability
+$\|H'\|_F^2/(2\|H\|_F^2)$ using the entire updated matrix $H'$ for that
+alternative. These probabilities sum to one since
+$D_+^\dagger D_++D_-^\dagger D_-=2I$. Both maps are invertible. The
+proofs below sum over the alternatives.
+
+\section{What a prior observation leaves open}
+
+\begin{proposition}\label{prior}
+Fix the initial rows. The distribution of the first selected pair is the
+same at every positive scale. Every finite history of positive probability
+at one scale has positive probability at every other positive scale. For
+a fixed such history, the rows, all local records of those rows and
+incident outcomes, and the law of the next selected pair are unchanged.
+\end{proposition}
+
+\begin{proof}
+Summing over outcomes in \eqref{law} gives the first assertion. At each
+step a live pair has two strictly positive outcome probabilities. The
+updates for a specified outcome and writing do not involve $B$. Induction
+therefore gives the same rows and live pairs at each successive step.
+Each history has a finite product of positive factors, and the final
+rows determine the next pair probabilities by \eqref{law}.
+\end{proof}
+
+This is a statement about which histories are possible. Their probabilities
+can differ substantially. Even the probability of a hidden history given
+a partial local record can change. A finite record may favor one scale
+strongly without excluding any positive scale by impossibility.
+
+\paragraph{An unknown partner state.}
+A separate difficulty occurs even at $B=1$. Start with rows numbered
+from zero in the order
+\[
+ (0,1),\quad(1,0),\quad(1,1),\quad(1,2),\quad(1/2,5/4).
+\]
+Let $(0,1)$ make a free exchange. Row zero is now $(1,0)$ and row one is
+$(0,-1)$. Next let either $(1,2)$ or $(1,3)$ make a free exchange.
+Both are live. Participant zero sees the same first exchange and one
+step without participation. Its holdings and momentum agree in the two
+histories. Row one is now $(1,1)$ or $(1,2)$. Consequently the next
+contact of $(0,1)$, if selected immediately, has the following alternatives.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Hidden pair & Load $W$ & Paid probability & Launch reading $a$\\
+\midrule
+$(1,2)$ & $1$ & $1/2$ & $6$\\
+$(1,3)$ & $4$ & $4/5$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column illustrates the role of timing. In normalized coordinates
+assign an arriving profile $g(s-a-2W)$ to each history. Both profiles
+are $g(s-8)$ at every reading $s$. The launch readings were free to vary.
+This example assumes a translation rule and supplies no dynamics selecting
+launch times. Observing the launch as well could distinguish the histories.
+
+\paragraph{An unknown scale.}
+Now disclose the entire history, including which hidden pair met, and
+even the next load. Replacing $B$ by $2B$ preserves this realized information
+while halving the paid-to-free odds at the given load. This second ambiguity
+survives disclosure of the partner state. We next specify the extra
+information that resolves it.
+
+\section{Two measurements made after exchange}
+
+Each trial starts afresh with the same preparation and ends after the
+first exchange. A local reading is taken across that step. All expectations
+and probabilities below refer to this trial population. Subscripts $p$
+distinguish ordered pairs. Write $f_p$ and $t_p$ for the probabilities that
+$p$ meets and the exchange is free or paid, respectively. Then
+\begin{equation}\label{balance}
+ t_p=f_p W_p/B,\qquad f_p+t_p=W_p/(2M^2).
+\end{equation}
+
+\subsection{A participant without partner labels}
+
+Suppose the participant has access to its own momenta $P_i,P_i'$ and
+holding rows $H_i,H_i'$ before and after contact. Set $C=1$ if the
+holding row changed, $C=0$ otherwise. Set $L=0$ on a change and
+$L=-\det(P_i'-P_i)$ on an unchanged row. Nonparticipation gives two zeros.
+
+\begin{lemma}
+If the rows of $H$ are linearly independent, a paid exchange changes both
+participating holding rows. On a free exchange each participant reads
+$L=W_p$.
+\end{lemma}
+\begin{proof}
+If one participating row stayed fixed under a paid update, linear
+independence would force its diagonal coefficient to be one. Both
+diagonals in \eqref{write} are $\sqrt{2/3}$. On a free exchange the new
+momentum is the partner's by \eqref{turn}. For rows $u,v$, form the
+matrix $T$ with rows $u,v$. Taking determinants in
+$v^\dagger v-u^\dagger u=T^\dagger\operatorname{diag}(-1,1)T$
+gives $-\det(v^\dagger v-u^\dagger u)=|\det T|^2$.
+\end{proof}
+
+\begin{theorem}\label{local}
+With independent holding rows and at least one live pair incident to the
+participant, the two local means determine the exchange scale by
+\begin{equation}\label{means}
+ \boxed{\displaystyle\frac{\mean[C]}{\mean[L]}=\frac1B.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Sum over incident pairs in both orders. The lemma gives
+$\mean[C]=\sum_p t_p$ and $\mean[L]=\sum_p f_pW_p$.
+A live pair makes the latter sum positive. Apply \eqref{balance}
+term by term.
+\end{proof}
+
+The participant needs no list of partner loads. A common trial denominator
+cancels, so discarding trials with two zeros leaves the population ratio
+unchanged if the same filter is applied to both readings. Counting only
+free encounters in the denominator of one mean would change the answer.
+If the instrument returns $aL$ at unknown gain $a>0$, the ratio gives
+$1/(aB)$. Recovering $B$ in physical units requires a calibrated instrument.
+
+\subsection{A participant with a marked pair}
+
+\begin{theorem}\label{marked}
+Fix a live ordered pair. Suppose its participant can read the pair and
+kind when it meets and count all trials. Put $f=f_p$ and $t=t_p$.
+For any nonzero holding matrix,
+\begin{equation}\label{marks}
+ \boxed{\displaystyle\frac{t}{2f(f+t)}=\frac{M^2}{B}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Divide the odds $t/f=W_p/B$ by twice the occurrence probability
+$f+t=W_p/(2M^2)$. The common positive load cancels.
+\end{proof}
+
+The mark replaces the inference from independent rows. Conditioning on
+the selected pair alone would preserve $t/f$ but lose $f+t$. Counting
+only encounters involving the participant would generally lose the same
+normalization. Both theorems concern exact probability laws. Empirical
+ratios from finite samples may have a zero denominator and need not be
+unbiased.
+
+\section{Comparison with opposite probes}
+
+Append the two rows $(z,0)$ and $(0,z)$, with the same nonzero complex
+amplitude $z$, to a fresh copy of the source. Assume the same $B$.
+Let $F$ and $A$ be the sums of the individual paid-to-free odds for
+the first and second probe against the source rows. Use one order per
+pair. Assign zero to a pair of known zero load. Recognizing those zeros
+is a preparation assumption. Let $R$ be the probes' mutual odds.
+These are sums of separately formed odds. Pooling the partners before
+taking odds would give different weights.
+
+\begin{proposition}
+For the energy $E$ of the source alone, the probe statistic satisfies
+\begin{equation}\label{probes}
+ S=\frac{(F+A)^2}{4R}=\frac{E^2}{B}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The two loads against row $i$ are $|z|^2|y_i|^2$ and $|z|^2|x_i|^2$.
+Their sum over the source, divided by $B$, gives
+$F+A=2|z|^2 E/B$. The reference odds are $R=|z|^4/B$.
+Substitution cancels the unknown amplitude.
+\end{proof}
+
+At rest $P=EI$ and $M^2=E^2$. Thus Theorem~\ref{marked} gives $S$
+directly from a single marked pair in the preparation without probes.
+Theorem~\ref{local} gives $S$ after multiplication by the independently
+known $E^2$. The latter route can use another source for calibration
+provided the physical scale is common. Disagreement of these determinations
+would challenge the exchange law, the preparation or the readings before
+a gravitational measurement entered the comparison.
+
+\section{The remaining physical test}
+
+To exhibit exactly where gravity enters, adopt the following weak lens
+calibration as a hypothesis. In length units let the differential delay
+between paths with impact distances in ratio $\rho>1$ be
+$4\hbar c(S/E)\log\rho$. Identify it with
+$4G_{\rm cand}E c^{-4}\log\rho$ for a source at rest. This assumes the
+optical response uses the same scale, the indicated orientation and
+normalization, and the specified identification of paths. Equating these
+expressions gives
+\begin{equation}\label{candidate}
+ \boxed{\displaystyle G_{\rm cand}=\hbar c^5\frac{S}{E^2}
+ =\frac{\hbar c^5}{B}.}
+\end{equation}
+For every $g>0$, taking $B=\hbar c^5/g$ gives that candidate and
+preserves the possible histories of Proposition~\ref{prior}. It changes
+their probabilities and the predicted delay. No common numerical delay
+has been imposed on those alternatives.
+
+A test would first establish the energy standard and the local readings
+without using gravitational data. One could then infer the scale from
+earlier trials, fix the predicted delay and compare it with a later optical
+measurement. A reading after the later encounter cannot serve as its
+own prior calibration. The model supplies neither the experimental
+realization of these readings nor a reason why light must obey the assumed
+delay law. Those are the two physical questions on which the inference
+of Newton's constant depends.
+
+\begin{thebibliography}{9}
+\bibitem{gravity} J. Washburn, \emph{Gravity from Recognition and Exchange},
+Zenodo, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25844567}{doi:10.5281/zenodo.25844567}.
+\end{thebibliography}
+\end{document}
