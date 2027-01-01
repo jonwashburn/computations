@@ -1,0 +1,553 @@
+% Copyright 2026 Jonathan Washburn. CC BY 4.0.
+% https://creativecommons.org/licenses/by/4.0/
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\papertitle}{Transverse Exchange Capacity and the Limits of Area Counting}
+\newcommand{\paperauthor}{Jonathan Washburn}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor},
+  pdfsubject={Channel capacity, state counts and gravitational area loss}}
+\title{Transverse Exchange Capacity\\and the Limits of Area Counting}
+\author{\paperauthor\\[3pt]\small Recognition Physics Research Institute, Austin, Texas}
+\date{31 December 2026}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Area}{\mathcal A}
+\newcommand{\err}{P_{\mathrm e}}
+\newcommand{\dd}{\mathrm d}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does the amount of information per unit area determine how much
+information is lost when the area shrinks? We construct reliable codes
+for which the same assigned area decrease costs either one bit or two.
+Both choices attain the same limiting rate. For a single family of
+patches, convergence of the successive changes in area and in log count
+suffices to recover the loss for any fixed number of steps.
+The channel mixes a chosen complex vector with an independent vector
+uniform in the same unit ball. We give finite block bounds in both
+directions and obtain the exact capacity when only one output is
+observed. If the random input has coefficient \(u\) in
+that output, the capacity is \(-\log(u^2)\) nats per complex use.
+A three-entry exchange gives two ways to set the mixing angle.
+With a common phase law they give weak-probe coefficients that differ
+by a factor of two. We identify the additional physical information
+needed to use the count in a gravitational balance law.
+\end{abstract}
+
+\section{Which count enters the rate ratio?}
+
+Begin with \(4K\) alternatives. A restriction that leaves \(2K\) of
+them costs one bit. A restriction that leaves \(K\) costs two. Divide
+the loss by a growing area and both answers tend to zero. In an
+experiment that measures a ratio of counts, the difference survives.
+
+For example, suppose that two finite sets of distinct preparations
+have sizes \(N_+\) and \(N_-\). Sample uniformly within each set.
+If a contact experiment and its reversal have the same positive
+total transition weight \(W\), their mean rates satisfy
+\begin{equation}\label{ratio}
+ \frac{P(+\to-)}{P(-\to+)}
+   =\frac{W/N_+}{W/N_-}
+   =\frac{N_-}{N_+}.
+\end{equation}
+The two restrictions give \(1/2\) and \(1/4\). The common weight
+cancels within each comparison.
+
+In the optical balance of \cite[Sec.~7]{gravity}, the logarithms of
+the counts are assumed to be \(b+\sigma\Area_+\) and
+\(b+\sigma\Area_-\), with the same offset \(b\) and density
+\(\sigma>0\). This fixes the ratio in \eqref{ratio} at
+\(\exp(-\sigma D)\) for \(D=\Area_+-\Area_->0\).
+One possible source of \(\sigma\) is the number of alternatives that
+a receiver can distinguish on a transverse patch. We ask what follows
+even if we grant this interpretation at the level of limiting rates.
+
+We construct both restrictions using codes for one exchange
+experiment. The assigned areas test the inference from a limiting
+density to a finite loss. They do not prescribe the preparations
+available to a physical patch.
+
+\section{One observed output}\label{channel}
+
+Fix \(u,v>0\) with \(u^2+v^2=1\). At each positive integer length
+\(n\), let \(\B_n\) be the closed Euclidean unit ball in
+\(\mathbb C^n\). The sender chooses a list \(s_1,\dots,s_M\in\B_n\),
+where \(M\ge 1\). The message \(I\) is uniform on the indices and
+\(S=s_I\). Independently, \(X\) has normalized volume measure on
+\(\B_n\). The exchange has two outputs
+\begin{equation}\label{ports}
+ F=uX+vS,\qquad H=-vX+uS .
+\end{equation}
+The receiver sees \(F\) exactly, with no other information about
+\(X\) or \(I\), and uses a Borel measurable map
+\(g:\mathbb C^n\to\{1,\ldots,M\}\). Its error is
+\(\err=\Pr\{g(F)\ne I\}\). The list and map are deterministic.
+
+Each complex coordinate counts as one use. The budget is on the
+whole block. Arbitrary preparation in that ball, equal radii for
+the two inputs, the independent uniform law, a fixed transformation
+and the restriction to one output are assumptions of the model.
+The coordinates of \(X\) need not be independent.
+
+A code sequence is \emph{reliable} if its errors tend to zero.
+A real number \(R\) is achievable if some reliable sequence, one code
+at every positive length, satisfies
+\(\liminf_{n\to\infty} n^{-1}\log M_n\ge R\).
+Logs are natural, so the rates are in nats per complex use.
+
+\begin{theorem}\label{capacity}
+The maximum achievable rate is
+\begin{equation}\label{L}
+ L=-\log(u^2)=\log(1+v^2/u^2).
+\end{equation}
+Some reliable sequence has rates tending to \(L\). For each \(R>L\),
+the success probability tends to zero uniformly over all codes with
+\(M\ge \exp(nR)\). If the receiver sees both outputs exactly, every
+finite rate is achievable with zero error.
+\end{theorem}
+
+\paragraph{Relation to channel coding.}
+The achievable rate in \eqref{L} also follows from the nested lattice
+theorem of Ordentlich and Erez \cite[Thm.~4 and Remark~5]{oe}.
+To see the normalization, put \(m=2n\) and multiply \(F\) by
+\(\sqrt{m+2}/u\). The resulting noise has mean square norm \(m\),
+since \(\Pr(\norm X\le t)=t^m\) for \(0\le t\le1\).
+Its squared norm never exceeds \(m+2\), so the probability of exceeding
+\(m(1+\delta)\) is eventually zero for each \(\delta>0\).
+This meets their semi norm-ergodic noise condition. A signal of
+squared norm at most \(m v^2/u^2\) fits the rescaled budget. Their
+rate per real coordinate, converted to nats and doubled, gives
+the strict lower rates here. The shared dither can be fixed for
+average error. General converse bounds using an auxiliary output law
+appear in Polyanskiy, Poor and Verd\'u \cite[Thm.~27]{ppv}.
+We give a direct geometric proof of both bounds to track exactly
+which observation and which power constraint enter the count.
+
+\subsection{Two finite block bounds}
+
+\begin{lemma}\label{finite}
+Fix \(0<d<1\). Put \(q=1-d^2\) and \(r=1+d\).
+At every \(n,M\ge1\), some code satisfies
+\begin{equation}\label{direct}
+ \err\le q^n+M(ur)^{2n}.
+\end{equation}
+Every code satisfies
+\begin{equation}\label{converse}
+ 1-\err\le q^n+\frac{(r/u)^{2n}}{M}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the real inner product \((x,s)=\operatorname{Re}\sum_j
+\overline{x_j}s_j\). If \(x,s\in\B_n\) and \((x,s)\ge d\), then
+\[
+ \norm{x-ds}^2=\norm x^2-2d(x,s)+d^2\norm s^2\le 1-d^2.
+\]
+A translate of a ball of radius \(\sqrt q\) has volume \(q^n\)
+times the unit volume in real dimension \(2n\). Thus the event
+\((X,s)\ge d\) has probability at most \(q^n\). Replacing \(s\)
+by \(-s\) gives the same estimate for \((X,s)\le-d\).
+If \((X,s)\le d\), then
+\(\norm{uX+vs}^2\le 1+2uvd\le1+d\le r^2\).
+The other sign gives the corresponding estimate for \(H\).
+For every word separately we have
+\begin{equation}\label{escape}
+ \Pr(\norm F>r\mid I=i)\le q^n,\qquad
+ \Pr(\norm H>r\mid I=i)\le q^n .
+\end{equation}
+
+\emph{Adding a word.}
+Start with the constant decoder for one message. Given \(j\)
+words, give a new word \(t\in\B_n\) priority precisely when
+\[
+                       \norm{t-vF}\le ur .
+\]
+Elsewhere retain the old decision. This closed test decides all
+ties, including at \(F=0\). When \(t\) is sent, \(t-vF=uH\),
+so the new conditional error is at most \(q^n\).
+
+For an old word \(s_i\), let \(c_i(t)\) be the probability that
+the new test fires given \(I=i\). At a fixed output \(f\) the
+candidates passing the test lie in the ball of radius \(ur\)
+about \(vf\). Average over a candidate drawn independently from
+normalized volume \(\mu_n\) on \(\B_n\). Integrating the Borel
+indicator in either order gives
+\[
+  \int_{\B_n}\sum_{i=1}^j c_i(t)\,\dd\mu_n(t)\le j(ur)^{2n}.
+\]
+Some deterministic \(t\) therefore has sum at most \(2j(ur)^{2n}\).
+This bounds the increase in the old conditional errors summed over
+messages. Summing the increases from \(j=1\) to \(M-1\) bounds the
+total error by \((M-1)q^n+M(M-1)(ur)^{2n}\).
+Division by \(M\) proves \eqref{direct}.
+
+\emph{Counting correct regions.}
+Write \(\lambda\) for Lebesgue measure divided by the unit ball's
+volume, on the whole space. Given \(I=i\), the output is uniform
+on \(vs_i+u\B_n\), of measure \(u^{2n}\). Put
+\(D_i=\{f:g(f)=i,\ \norm f\le r\}\).
+For message \(i\), success inside the common ball has probability
+\[
+ \Pr\{g(F)=i,\ \norm F\le r\mid I=i\}
+ =u^{-2n}\lambda\bigl(D_i\cap(vs_i+u\B_n)\bigr)
+ \le u^{-2n}\lambda(D_i).
+\]
+The \(D_i\) are disjoint and have total measure at most \(r^{2n}\).
+Average over \(i\) and use \eqref{escape} for the remaining outputs
+to obtain \eqref{converse}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{capacity}]
+For \(R<L\), choose \(\max(0,R)<s<L\), then \(d>0\) small enough
+that \(e^s(ur)^2<1\). Take \(M_n=\lceil e^{ns}\rceil\le 2e^{ns}\).
+Equation~\eqref{direct} gives vanishing error with rates at least
+\(s\). For any fixed \(R>L\), choose \(d>0\) so that
+\(e^{-R}(r/u)^2<1\). Equation~\eqref{converse} gives uniform decay
+of success above this rate. In particular, a subsequence whose rates
+exceed \(L\) by a fixed positive amount precludes reliability.
+
+For each \(n\), take the largest integer \(1\le k\le n\) for which
+a code has error at most \(1/k\) and rate at least \(L-1/k\).
+Use a singleton if none exists. Every fixed positive \(k\) is
+eventually feasible, so the selected indices tend to infinity.
+The resulting errors tend to zero. The lower rate bound and the
+converse give convergence of rates to \(L\).
+
+Finally, \(vF+uH=S\). Already at \(n=1\) the unit ball contains
+arbitrarily many distinct points. At every \(n\) use any finite
+number of points on the first axis and decode by equality, with a fixed default off
+the list. The singleton tests are Borel.
+\end{proof}
+
+\section{From a rate to an area density}\label{physical}
+
+Let \(N_n\) be an independently specified count of alternatives on
+a patch of area \(\Area_n\), with
+\(\Area_n/n\to a^2>0\). Here \(a^2\) has units of area per complex
+use. The count and the area must describe the same preparation.
+
+Call a sequence of positive integers \(N_n\) \emph{exhaustive in rate}
+if it supports reliable codes and if, for every reliable sequence
+of sizes \(M_n\) and every \(\eta>0\), eventually
+\[
+                \frac{\log M_n}{n}\le\frac{\log N_n}{n}+\eta .
+\]
+The word ``rate'' matters. This condition does not require a largest
+finite code at any length.
+
+\begin{proposition}\label{density}
+If \(N_n\) is exhaustive in rate, then
+\begin{equation}\label{bulk}
+  \frac{\log N_n}{n}\longrightarrow L,\qquad
+  \frac{\log N_n}{\Area_n}\longrightarrow \sigma=\frac{L}{a^2}.
+\end{equation}
+Conversely, any reliable sequence with rates tending to \(L\)
+is exhaustive in rate.
+\end{proposition}
+
+\begin{proof}
+For every reliable sequence the limit superior of its rates is at
+most \(L\), by the converse. Comparing \(N_n\) to the sequence attaining \(L\) gives
+a lower limit at least \(L-\eta\) for every \(\eta>0\).
+Divide by \(\Area_n/n\) for the density. For the final assertion,
+compare any competing rate to \(L+\eta/2\) and the given rate
+to \(L-\eta/2\) at sufficiently large lengths.
+\end{proof}
+
+\paragraph{What would relate physical labels to messages?}
+Here is a sufficient pair of conditions on actual maps. For each
+\(\eta>0\) allow, at large \(n\), a side label with \(J_n\ge1\)
+values and \(\log J_n\le n\eta\). The side labels in the two
+conditions can differ.
+\begin{enumerate}
+\item For every \(\eta\) there exists a reliable code sequence such
+that eventually there is an injection from the set of patch labels
+into the set of pairs of a message and a side label.
+\item For every reliable code sequence and every \(\eta\), its
+decisions eventually factor through a measurable observation of
+a patch label and a side label. Thus a function of these two labels
+reproduces the decoder for every output.
+\end{enumerate}
+The first condition gives \(N_n\le M_nJ_n\), so the upper limit
+of \(n^{-1}\log N_n\) is at most \(L+\eta\). This uses reliability
+on the full message set. It makes no assertion about the error on a
+selected subset. In the second condition at most \(N_nJ_n\) indices
+occur as decisions. Only these can succeed, so
+\(M_n(1-\err)\le N_nJ_n\). Use the sequence attaining \(L\),
+for which \(1-\err\ge1/2\) eventually. The lower limit is at
+least \(L-\eta\). Letting \(\eta\) decrease to zero gives
+\eqref{bulk} under these two conditions as well.
+
+A count of all physical configurations can fail this test. Attach
+one independent binary label per use that affects neither the
+preparation nor the observation in \eqref{ports}. This multiplies
+the count by \(2^n\) and adds \(\log 2\) to the rate of the count.
+The receiver has gained no distinguishing power. Whether any such
+labels enter the reversed experiment in \eqref{ratio} is a question
+about its physical preparations.
+
+\section{The loss for a fixed change in area}\label{loss}
+
+\begin{theorem}\label{two}
+Fix any \(a>0\) and \(D>0\). For the channel of
+Section~\ref{channel} there exist three sequences of codes with
+sizes \(4K_n,2K_n,K_n\), where \(K_n\ge1\). All are reliable and
+exhaustive in rate. With the areas in Table~\ref{counts}, each
+sequence has limiting log count per area \(L/a^2\). The two
+possible losses for the same decrease \(D\) are exactly
+\(\log 2\) and \(2\log 2\).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Two restrictions of one message set. Areas are assigned
+[Assumed]. Losses are relative to the first row [Calculated].}\label{counts}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Message set & Assigned area & Count & Bits lost \\
+\midrule
+Original & \(na^2+D\) & \(4K_n\) & \(0\) \\
+First restriction & \(na^2\) & \(2K_n\) & \(1\) \\
+Second restriction & \(na^2\) & \(K_n\) & \(2\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Take the endpoint codes of Theorem~\ref{capacity}, of sizes \(M_n\).
+Set \(K_n=\max\{1,\lfloor M_n/4\rfloor\}\).
+Since \(L>0\), eventually \(M_n\ge 8\) and
+\(M_n/8\le K_n\le 4K_n\le M_n\).
+
+For each desired size \(k\) retain the first \(k\) messages and
+redirect every discarded decision to the first one. A previously
+correct decision for a retained message stays correct. Thus the
+sum of conditional errors is at most the original sum, and the new
+average error is at most \(M_n/k\) times the original error. The
+factor is at most eight. At the finitely many initial lengths one
+may use any list of the required size and a constant decoder.
+
+Each rate differs from the original by at most \((\log 8)/n\)
+eventually. Proposition~\ref{density} applies, since both areas
+divided by \(n\) tend to \(a^2\). The count ratios are identically
+two and four, which gives the two losses.
+\end{proof}
+
+A density limit says \(\log N=\sigma\Area+o(\Area)\).
+Even a constant difference between two remainders survives in
+\eqref{ratio}. At most one row of restrictions can yield loss
+\(\sigma D\). A physical rule that selects the actual states could
+exclude either restriction or both. Theorem~\ref{two} tests the
+implication from rate and density alone.
+
+\begin{proposition}\label{steps}
+Suppose \(\Area_n/n\to a^2>0\) and
+\((\log N_n)/\Area_n\to\sigma\) in one family.
+If both \(\Area_{n+1}-\Area_n\) and \(\log N_{n+1}-\log N_n\)
+have finite limits, then for every fixed integer \(k\ge0\),
+\begin{equation}\label{stable}
+ \log\frac{N_{n+k}}{N_n}
+    -\sigma(\Area_{n+k}-\Area_n)\longrightarrow 0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If \(f_{n+1}-f_n\to h\), the mean of the first \(n-1\)
+increments tends to \(h\). That mean is \((f_n-f_1)/(n-1)\).
+Consequently the two limits of increments must be \(a^2\) and
+\(\sigma a^2\), respectively. Sum \(k\) successive increments and
+subtract. For \(k=0\) the difference vanishes identically.
+\end{proof}
+
+The proposal in \cite[Sec.~7]{gravity} fixes a common offset for
+the two counts. Proposition~\ref{steps} needs no value for an
+offset. It concerns fixed steps within one family and gives an
+asymptotic equality. Applying it to gravity would require identifying
+the two optical preparations with such steps.
+
+\section{How the exchange sets the coefficients}\label{preparation}
+
+The following calculation distinguishes the probability of choosing
+a pair from the transformation performed on the chosen entries.
+For three dimensionless complex rows
+\(r_1=(\alpha,z),\ r_2=(\alpha,w),\ r_3=(0,1)\), with
+\(\alpha\ne0\), use unordered pair weights
+\(W_{ij}=|\det(r_i,r_j)|^2\), normalized by their sum.
+This is the squared-determinant contact rule of \cite{gravity}.
+Summing the two orderings in the ordered convention of
+\cite[Sec.~2]{local} gives the same probabilities.
+
+Put \(y=|z-w|^2\). The determinants are
+\(\alpha(w-z),\alpha,\alpha\), so the probabilities satisfy
+\begin{equation}\label{pairs}
+ (P_{12},P_{13},P_{23})=\frac{(y,1,1)}{2+y},\qquad
+ \frac{P_{12}}{P_{23}}=y .
+\end{equation}
+There are two reference pairs. If only pairs \(12\) and \(23\)
+are eligible, the conditional share of \(12\) is \(p=y/(1+y)\).
+If all pairs are eligible, its probability is \(y/(2+y)\).
+For \(y=1/2\) these probabilities are \(1/3\) and \(1/5\).
+
+\paragraph{Two passes.}
+Use \(p\) to set the squared off-diagonal amplitude of a real turn
+\(T(p)\) and apply it twice with the same orientation. Direct
+multiplication gives
+\begin{equation}\label{turn}
+ T(p)=\begin{pmatrix}\sqrt{1-p}&\sqrt p\\-\sqrt p&\sqrt{1-p}\end{pmatrix},
+ \qquad
+ T(p)^2=\begin{pmatrix}1-2p&2\sqrt{p(1-p)}\\
+       -2\sqrt{p(1-p)}&1-2p\end{pmatrix}.
+\end{equation}
+For the conditional share and \(0<y<1\), applying the second
+matrix to \((X,S)\) coordinate by coordinate gives \eqref{ports}
+with
+\begin{equation}\label{divider}
+ u=\frac{1-y}{1+y},\qquad v=\frac{2\sqrt y}{1+y},\qquad
+ L(y)=2\log\frac{1+y}{1-y}.
+\end{equation}
+Both coefficients are positive and \(u^2+v^2=1\). With the
+unconditional probability the same formulas use \(y/2\) in place
+of \(y\).
+
+The contact rule supplies the weights in \eqref{pairs}. The use of
+a share as a squared amplitude, the phases and the coherent second
+pass are separate choices. The turn mixes the entries. A rule
+that writes new amounts into the participants' holdings specifies
+a different operation. For example, the law in \cite[Sec.~2]{local}
+specifies distinct matrices for changes to those holdings.
+Equation~\eqref{turn} makes no such assignment.
+
+\subsection{A weak probe}
+
+Let \(E>0\) and \(\varepsilon A>0\) be rest energies, where \(A>0\)
+is fixed and \(\varepsilon\) is dimensionless. Take \(B>0\) in
+units of energy squared. In \eqref{pairs} prepare
+\(z-w=\varepsilon A/\sqrt B\), so \(y=\varepsilon^2 A^2/B\).
+To describe comoving bodies, take their two-by-two total momentum
+matrices to be \(EQ\) and \(\varepsilon A Q\) for the same
+positive Hermitian \(Q\) of determinant one. In the convention
+that squared rest energy is the determinant, the mixed term in
+the quadratic odds is
+\begin{equation}\label{mixed}
+ \frac{\det((E+\varepsilon A)Q)-\det(EQ)-\det(\varepsilon A Q)}{B}
+ =\frac{(E+\varepsilon A)^2-E^2-\varepsilon^2 A^2}{B}
+ =\frac{2\varepsilon EA}{B}.
+\end{equation}
+We assume the following phase response to the mixed term,
+\begin{equation}\label{phase}
+            \theta(\varepsilon)=2\arctan(2\varepsilon EA/B).
+\end{equation}
+This angle is distinct from the angle of the turn in \eqref{turn}.
+
+\begin{proposition}\label{limits}
+With the same phase response in the two preparations,
+\begin{equation}\label{weak}
+ \lim_{\varepsilon\downarrow0}\frac{\theta(\varepsilon)^2}{L(y)}
+   =\frac{4E^2}{B},\qquad
+ \lim_{\varepsilon\downarrow0}\frac{\theta(\varepsilon)^2}{L(y/2)}
+   =\frac{8E^2}{B}.
+\end{equation}
+Each capacity is taken at fixed positive probe strength before
+the probe tends to zero.
+\end{proposition}
+
+\begin{proof}
+For sufficiently small positive \(\varepsilon\), both arguments
+of \(L\) lie in \((0,1)\). From \eqref{divider},
+\(L(t)/t\to4\) as \(t\downarrow0\). Thus \(L(y)/\varepsilon^2\)
+tends to \(4A^2/B\), and \(L(y/2)/\varepsilon^2\) to \(2A^2/B\).
+Equation~\eqref{phase} gives
+\(\theta(\varepsilon)/\varepsilon\to4EA/B\). Square this last
+limit and divide by the two positive limits.
+\end{proof}
+
+\section{What an area experiment must supply}
+
+A common area density across probes puts a further constraint on
+the experiment. Suppose \(\sigma>0\) is fixed and for every
+sufficiently small positive probe the conditional preparation has
+\(\sigma=L(y)/a(\varepsilon)^2\). Then
+\begin{equation}\label{scale}
+     \frac{a(\varepsilon)^2}{\varepsilon^2}
+       \longrightarrow \frac{4A^2}{B\sigma}.
+\end{equation}
+This follows directly from the denominator in the first limit of
+\eqref{weak}. A fixed positive area per use is incompatible with
+that interpretation. Also, since \(L(y)\) is strictly increasing,
+one fixed count sequence cannot be exhaustive in rate at two
+different strengths. A physical account must say which distinctions
+become available as the probe changes.
+
+A measurement of the scale \(B\), such as the conditional statistical
+procedure studied in \cite{local}, would leave a separate question.
+Which preparations enter the two rates in \eqref{ratio}? One must
+identify their physical area, the output available to the observer
+and the restriction relating the two sets. A measurement of the
+ratio can distinguish the two rows of Table~\ref{counts} even for
+arbitrarily large patches.
+
+Under the optical balance assumptions of \cite[Sec.~7]{gravity},
+including the clock and rate calibration, the conversion is
+\(G_{\mathrm N}=c^3/(4\hbar\sigma)\).
+The channel fixes a number of nats per complex use. The assignment
+of uses to area and the change of the state count in the physical
+transition remain open. No numerical value of Newton's constant
+follows here.
+
+\smallskip
+\noindent The \href{https://github.com/jonwashburn/computations/tree/main/papers/2026-12-transverse-exchange-capacity}{accompanying files}
+include the source and calculations for the counts, probabilities
+and probe limits.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{gravity}
+J. Washburn, \emph{Gravity from Recognition and Exchange},
+Zenodo, preprint, version 2.0 (2026).
+\href{https://doi.org/10.5281/zenodo.25855308}{doi:10.5281/zenodo.25855308}.
+
+\bibitem{oe}
+O. Ordentlich and U. Erez,
+A simple proof for the existence of ``good'' pairs of nested lattices,
+\emph{IEEE Transactions on Information Theory} \textbf{62} (2016),
+4439--4453.
+\href{https://doi.org/10.1109/TIT.2016.2571719}{doi:10.1109/TIT.2016.2571719}.
+
+\bibitem{ppv}
+Y. Polyanskiy, H. V. Poor and S. Verd\'u,
+Channel coding rate in the finite blocklength regime,
+\emph{IEEE Transactions on Information Theory} \textbf{56} (2010),
+2307--2359.
+\href{https://doi.org/10.1109/TIT.2010.2043769}{doi:10.1109/TIT.2010.2043769}.
+
+\bibitem{local}
+J. Washburn, \emph{Determining Gravitational Strength from Local
+Exchange Statistics}, Zenodo, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25855355}{doi:10.5281/zenodo.25855355}.
+\end{thebibliography}
+\endgroup
+\end{document}
