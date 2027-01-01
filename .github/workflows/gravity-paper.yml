@@ -1,0 +1,58 @@
+name: Gravity from Recognition and Exchange
+on:
+  push:
+    branches: [paper/gravity-recognition-20261231-v2]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: papers/2026-12-gravity-from-recognition-and-exchange-v2
+      - name: Build and render the manuscript
+        run: |
+          uptime
+          df -h "$RUNNER_TEMP"
+          cd papers/2026-12-gravity-from-recognition-and-exchange-v2
+          sha256sum -c SHA256SUMS
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils python3-pil > "$RUNNER_TEMP/install.log"
+          mkdir "$RUNNER_TEMP/output"
+          name=GravityFromRecognitionAndExchange
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -halt-on-error -file-line-error -interaction=nonstopmode -jobname="$name" main.tex > typeset.log || { tail -40 typeset.log; exit 1; }
+          done
+          grep -E "Warning|Overfull|Underfull|missing character" typeset.log || true
+          pdfinfo "$name.pdf"
+          pdfinfo "$name.pdf" | grep -Eq '^Pages: +82$'
+          pdftoppm -singlefile -f 1 -r 85 -png "$name.pdf" "$RUNNER_TEMP/output/title"
+          pdftotext -layout "$name.pdf" "$RUNNER_TEMP/output/layout.txt"
+          if grep -F '??' "$RUNNER_TEMP/output/layout.txt"; then exit 1; fi
+          sha256sum "$name.pdf" main.tex
+          cp "$name.pdf" typeset.log "$RUNNER_TEMP/output/"
+          pdftoppm -gray -r 39 -png "$name.pdf" "$RUNNER_TEMP/page"
+          cd "$RUNNER_TEMP"
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          pages=sorted(Path('.').glob('page-*.png'))
+          w,h=Image.open(pages[0]).size
+          for i in range(0,len(pages),12):
+              out=Image.new("L",(4*(w+5),3*(h+5)),210)
+              for j,p in enumerate(pages[i:i+12]):
+                  out.paste(Image.open(p).convert("L"),((j%4)*(w+5),(j//4)*(h+5)))
+              out.save(f'output/s{i//12}.png')
+          PY
+      - name: Reproduce examples and test failure cases
+        run: |
+          cd papers/2026-12-gravity-from-recognition-and-exchange-v2
+          python3 -B reproduce.py --from-scratch "$RUNNER_TEMP/examples"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-article
+          path: ${{ runner.temp }}/output/
+          retention-days: 1
