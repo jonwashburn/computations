@@ -1,0 +1,588 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,microtype}
+\usepackage[textwidth=6.2in,textheight=8.85in,centering,footskip=28pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\papertitle}{Exact Reassembly and Renewal in a Finite Exchange Model}
+\newcommand{\paperauthor}{Jonathan Washburn}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}[1]{\lVert #1\rVert_{\mathrm{HS}}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor}}
+\title{Exact Reassembly and Renewal\\in a Finite Exchange Model}
+\author{\paperauthor\\[3pt]\small Recognition Physics Research Institute, Austin, Texas}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a group repeatedly recover the same independent influences after exchanging with its surroundings? We study a finite model in which the contacts determine a group's mass and a second update transports changes to its members. We compare groups at different times by tracing their possible changes back through the realized exchanges. For squared masses in a closed interval strictly between zero and the total squared mass, the expected number of exact returns of any fixed space of changes is bounded uniformly in time. This covers returns to different members and arbitrarily weak signals. More generally, a rule that uses the history so far to select groups must encounter, in expectation, at least a fixed positive fraction as many distinct spaces as appearances. We also bound the probability of many appearances using few spaces. The bounds allow substantial overlap between successive spaces. They constrain one proposed account of particle identity without selecting a particle mass.
+\end{abstract}
+
+\section{What comes back?}
+
+Imagine a group of four members. Each can be changed independently. An
+exchange with a fifth member can spread one of those changes outside the
+group. Suppose that later all four effects again fit within four members,
+possibly four different ones. How often can this happen?
+
+There are two distinct questions here. Can the same mass reappear? Can
+the same set of independent changes be made locally again? In the law we
+study, two outcomes of one contact give the same mass to the same members.
+One preserves their full space of changes. The other replaces one direction.
+We give the calculation in Section~\ref{sec:example}.
+
+The difference matters for particle identity. Repeated localization of a
+whole space of changes would give a way to follow a participant through
+interruptions without requiring a permanent list of constituents. We test
+this proposal under the probabilities of the exchanges themselves. A
+sequence that can occur with positive probability can still be a poor
+explanation of persistence if its probability becomes arbitrarily small as
+more returns are required.
+
+We find a finite upper bound on the expected number of appearances of any
+one such space, even if an observer can search all possible groups and wait
+as long as desired. A second result applies to an observer who can change
+the criterion for choosing a group as the history unfolds.
+
+\section{Two updates in one exchange}\label{sec:law}
+
+We use the unit-scale exchange law described in~\cite{local} and specify
+the probabilities of both writing outcomes. The model has a finite set
+$V$ of $d$ labels. Its state consists of momentum rows $r_i\in\C^{1\times 2}$
+and a nonzero column $H\in\C^V$ of holdings. Write $F$ for the matrix
+with rows $r_i$. Define
+\[
+ P=F^\dagger F,\qquad D=\det P>0,\qquad
+ w_{ij}=\left|\det\begin{pmatrix}r_i\\ r_j\end{pmatrix}\right|^2 .
+\]
+The squared mass of a subset $T$ is
+\begin{equation}\label{mass}
+ M_T^2(F)=\det\Big(\sum_{i\in T}r_i^\dagger r_i\Big)
+ =\sum_{\{i,j\}\subseteq T}w_{ij}.
+\end{equation}
+The last sum counts each unordered pair of distinct labels once. The
+identity follows by expanding the two by two determinant. In particular
+$M_V^2=D$. We work in the units of the contact law throughout.
+
+\noindent\textit{[Assumed]} Choose an ordered pair $(i,j)$ of distinct labels, then a kind $c$, with
+\begin{equation}\label{choice}
+ \Pr(i,j)=\frac{w_{ij}}{2D},\qquad
+ \Pr(c=0\mid i,j)=\frac{1}{1+w_{ij}},\qquad
+ \Pr(c=1\mid i,j)=\frac{w_{ij}}{1+w_{ij}} .
+\end{equation}
+The two kinds are called free and paid. The two momentum rows, in the
+chosen order, are multiplied on the left by
+\begin{equation}\label{turn}
+ U_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ U_1=\frac15\begin{pmatrix}3&4\\-4&3\end{pmatrix},
+\end{equation}
+respectively. All other rows stay fixed. Both matrices preserve $P$.
+The order matters to the new rows even though the two orders have equal
+probability at the time of choice.
+
+A free contact leaves $H$ unchanged. A paid contact writes one of two
+outcomes on the holdings. On the selected coordinates the matrices are
+\begin{equation}\label{write}
+ A_+=\sqrt{2/3}\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ A_-=\sqrt{2/3}\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\end{equation}
+We use the same letters for the full matrices acting as the identity
+elsewhere. The conditional probability of sign $\epsilon$ is
+\begin{equation}\label{sign}
+ \Pr(\epsilon\mid F,H,i,j,c=1)
+ =\frac{\|A_\epsilon H\|^2}{2\|H\|^2},\qquad H'=A_\epsilon H .
+\end{equation}
+For a free contact one can retain an independent fair sign with both
+matrices equal to the identity. We allow a selection rule to see this sign
+as well. Direct multiplication gives the two identities
+\begin{equation}\label{complete}
+ \sum_{\epsilon} A_\epsilon^\dagger A_\epsilon
+ =\sum_{\epsilon} A_\epsilon A_\epsilon^\dagger=2I .
+\end{equation}
+The first normalizes~\eqref{sign}. Both will enter the proof.
+The distribution of the next pair and kind depends only on the momentum
+rows. The sign changes the probabilities of later signs through $H$.
+
+\subsection{How to follow a change}
+
+A cut $t$ occurs just after $t$ exchanges, with the initial state at $t=0$.
+Let $W_t$ be the product of the realized writing matrices, most recent on
+the left, with $W_0=I$. All factors are invertible. Two inputs $H$ and
+$H+h$ subjected to the same history differ at cut $t$ by $W_t h$.
+That history can have different probabilities for the two inputs.
+
+For $T\subseteq V$ put
+\begin{equation}\label{source}
+ L_T=\{h\in\C^V:h_i=0\text{ for }i\notin T\},\qquad
+ S_t(T)=W_t^{-1}L_T .
+\end{equation}
+We call $S_t(T)$ the \emph{source space} of $T$ at $t$. Its vectors
+are exactly the initial changes whose effects at $t$ are confined to $T$.
+This comparison uses the unnormalized linear update, even when a variation
+would be difficult to detect statistically.
+
+For $s\le t$, equality $S_s(R)=S_t(T)$ is equivalent to
+$W_tW_s^{-1}L_R=L_T$. Thus equality means that transport between the
+two cuts takes the earlier local space onto the later one. If the two groups
+have equal size, containment already implies equality by invertibility.
+This is our test of \emph{exact reassembly}. It allows any change of basis
+within a space, as well as a change of members.
+
+\subsection{One contact with two possible histories}\label{sec:example}
+
+Take $r_1=r_3=(1,0)$, $r_2=(0,1)$ and $H=(0,1,0)^{\mathsf T}$.
+The group $T=\{1,2\}$ starts at squared mass $1$ in a system of total
+squared mass $2$. Consider a paid contact in order $(2,3)$. It has
+positive probability. In either outcome $r_2$ becomes $(4/5,3/5)$.
+For a change $(x,y,z)^{\mathsf T}$ to be confined to $T$ after writing,
+its new third coordinate must vanish. Write $g=\sqrt{2/3}$.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Sign & Conditional probability & Third coordinate & $S_1(T)$ & $M_T^2$\\
+\midrule
+$+$ & $1/3$ & $gz$ & $z=0$ & $9/25$\\
+$-$ & $2/3$ & $g(z-y)$ & $z=y$ & $9/25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textit{[Calculated]} from~\eqref{mass}, \eqref{turn},
+\eqref{write} and~\eqref{sign}, conditional on the ordered paid contact.
+
+The first sign preserves the original plane. The second gives a different
+plane that shares the entire $x$ axis with the first. Even the full
+momentum rows and all next pair and kind probabilities agree across
+the two outcomes. A change in the source space can be invisible to those
+observations.
+
+\section{Bounds on repeated appearances}\label{sec:main}
+
+Fix the preparation and a band $0<a\le b<D$. A group is eligible at
+$t$ when $a\le M_T^2(F_t)\le b$. A rule using the entire history
+through $t$ can either skip that cut or select one eligible group $T_t$.
+It can use all signs, change its choice of members and wait for an event
+of its own choosing. It cannot use future outcomes. For a deadline $q$ let
+$N_q$ count the selections at cuts $0,\ldots,q$, and let $K_q$ count
+the distinct spaces $S_t(T_t)$ among them. We call a selection a
+\emph{renewal} if its space has not appeared in any earlier selection.
+Thus $K_q$ counts renewals, including the first selection if there is one.
+
+\begin{theorem}[Exact reassembly]\label{fixed}
+There is a finite constant $C\ge1$, independent of the deadline and
+the subspace $L\subseteq\C^V$, such that
+\begin{equation}\label{visits}
+ \E\sum_{t=0}^q \ind\{\exists\, T\text{ eligible at }t:
+                          W_t L=L_T\}\le C .
+\end{equation}
+The same bound holds starting from any realized prefix, using the
+product of future writings from that cut and any subspace chosen there.
+\end{theorem}
+
+\begin{theorem}[Renewal]\label{adaptive}
+For some $\delta>0$, simultaneously for all such selection rules,
+deadlines $q$, integers $n\ge1$ and $m\ge0$,
+\begin{equation}\label{renew}
+ \boxed{\E K_q\ge\delta\,\E N_q,\qquad
+ \Pr(N_q\ge n,\ K_q\le m)\le\frac{m}{\delta n}.}
+\end{equation}
+\end{theorem}
+
+If $\Pr(N_q\ge n)\ge p>0$, at most a fraction $m/(\delta np)$ of those
+successful histories use at most $m$ spaces. The second bound therefore
+addresses a question that an average alone leaves open. It controls
+successes that use very few spaces even when other histories display a
+great many. It gives no positive lower bound on the angle between spaces.
+
+\begin{corollary}[A test for a proposed mass]\label{no}
+Suppose every initial label has a partner with $w_{ij}>0$ and a proper initial group
+$R$ has positive squared mass $M^2$. For any deadline the probability
+of at least $n$ exact appearances of the original space in groups of mass
+$M$ is at most $C/n$ for a constant independent of the deadline.
+This also bounds returns that require an intervening interruption or
+recovery of a prescribed exterior response in addition to exact reassembly.
+\end{corollary}
+\begin{proof}
+A label outside $R$ contributes to a positive term of~\eqref{mass} missing
+from $M^2$, so $0<M^2<D$. Use $a=b=M^2$ and $L=L_R$ in
+Theorem~\ref{fixed} and apply Markov's inequality. Imposing extra
+conditions can only decrease the count.
+\end{proof}
+
+The corollary rules out every positive mass under a particular persistence
+criterion. That criterion asks for a probability bounded away from zero
+of arbitrarily many exact returns, in one fixed preparation, with the
+deadline allowed to grow. It does not rule out many returns on a
+particular history.
+
+\section{Following all the possible writings}
+
+The difficulty in~\eqref{visits} is that the transported space can move
+among infinitely many subspaces and can spend a long time unaffected by
+the chosen pairs. We first show that an encounter disperses the
+distribution on the spaces it affects. We then sum this effect over
+encounters separated by arbitrary waits.
+
+\subsection{A distribution with matrix weights}
+
+Fix an initial space $L_0$ and condition on a prefix of ordered pairs and
+kinds of positive probability, omitting their signs. Given this prefix,
+the momentum rows are known. A sign history of length $t$ has conditional
+probability $2^{-t}\|W_tH\|^2/\|H\|^2$, since successive ratios
+in~\eqref{sign} cancel. This uses the fact that signs do not influence
+the list of pairs and kinds. Group the alternatives by $L=W_tL_0$ and set
+\[
+ X_L=2^{-t}\sum_{\text{sign histories with }W_t L_0=L}
+               (W_tH)(W_tH)^\dagger.
+\]
+The sum of the traces is $\|H\|^2$, and $\tr X_L/\|H\|^2$ is the
+conditional probability at $L$. At every finite cut the field $X$ of
+positive semidefinite matrices has finite support. Initially the only
+nonzero matrix is $HH^\dagger$ at $L_0$. A free contact preserves $X$.
+For a paid contact in a specified order,
+\begin{equation}\label{field}
+ X'_M=\tfrac12\sum_{\epsilon} A_\epsilon
+                X_{A_\epsilon^{-1}M}A_\epsilon^\dagger .
+\end{equation}
+In particular the factor $1/2$ in this linear update takes account of
+the norm weights. Replacing the actual writing probabilities by equal
+probabilities would change the field representing the process.
+
+Matrix weights at positions occur in open quantum random
+walks~\cite{attal}. The norm weighting above is familiar from products
+of matrices describing quantum trajectories~\cite{benoist}. Here the
+positions are spaces of allowed variations. The pair acting on them
+changes with the momentum history. Our estimate will use the two orders
+available at the current contact, without requiring their subsequent
+contact distributions to agree.
+
+\subsection{An exact identity for the loss of concentration}
+
+Write $f(L)=\HS{X_L}^2$, where $\HS{Z}^2=\tr(Z^\dagger Z)$, and
+$U(X)=\sum_L f(L)$. For one order let
+\[
+ e_\epsilon(L)=\HS{A_\epsilon X_L-X'_{A_\epsilon L}A_\epsilon}^2 .
+\]
+Then
+\begin{equation}\label{diss}
+ \sum_{L,\epsilon}e_\epsilon(L)=2[U(X)-U(X')].
+\end{equation}
+Indeed the two square terms in the expansion sum to $2U(X)$ and
+$2U(X')$ by~\eqref{complete}, reindexing $M=A_\epsilon L$ in the
+second. The sum of the cross terms is
+$-2\sum_M\tr(X'_M\sum_\epsilon A_\epsilon X_{A_\epsilon^{-1}M}
+A_\epsilon^\dagger)=-4U(X')$ by~\eqref{field}.
+The trace is conserved even as the squared concentration falls.
+
+For an unordered pair let $J=\spanof\{e_i,e_j\}$ be its coordinate
+plane. Call a space \emph{affected} if it has nonzero projection on $J$
+and does not contain $J$. Denote this class by $\A$. Every writing on
+the pair permutes $\A$, since it preserves $J$ and acts as the identity
+off $J$. Every other space is fixed. Hence~\eqref{diss} holds with the
+sums restricted to $\A$, and on every unaffected space $f$ individually
+cannot increase. Write $U_{\A}(X)=\sum_{L\in\A}f(L)$.
+
+\section{Why both orders matter}
+
+\begin{lemma}\label{gap}
+There is a $k\ge1$ common to all pairs for which the two possible ordered
+updates $X'_{ij}$ and $X'_{ji}$ of a paid contact satisfy
+\begin{equation}\label{gapeq}
+ U_{\A}(X)\le 16k\big[2U_{\A}(X)-U_{\A}(X'_{ij})-U_{\A}(X'_{ji})\big].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare spaces whose effects can reach a common output. For every
+writing matrix $A$ and Hermitian matrices $Y,Z$ we can take $k$ large
+enough that
+\begin{equation}\label{err}
+ 41\big|\HS{Y}^2-\HS{Z}^2\big|
+ \le \HS{Y}^2+\HS{Z}^2+k\HS{AY-ZA}^2.
+\end{equation}
+To see this, normalize the sum of squared norms to one, omitting the
+trivial zero pair. On this compact sphere, $AY=ZA$ implies similarity
+and hence equality of the squared norms by taking traces of squares.
+On the closed part where the left side is at least one the error
+$\HS{AY-ZA}^2$ therefore has a positive minimum, if that part is
+nonempty. There are only finitely many matrices $A$. Homogeneity gives
+the assertion.
+
+For order $(i,j)$ put $C_{ij}=A_+^{-1}A_-$, with the identity off $J$.
+In the ordered coordinates its block is
+\[
+ C_{ij}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
+\]
+Write $C=C_{ij}$ for the next calculation. The inputs $L$ and $CL$
+share the output $A_-L=A_+CL$. Thus we can compare the five matrices
+\[
+ X_L,\quad X'_{A_-L},\quad X_{CL},\quad
+ X'_{A_-CL},\quad X_{C^2L}.
+\]
+For adjacent squared norms $u,v$ in either direction,
+\eqref{err} gives $u\le(21/20)v+ke/40$ with the appropriate defect $e$.
+Iterate four times. Since $(21/20)^4<3/2$ and $(21/20)^3/40<1$, we get
+\begin{equation}\label{path}
+ f(L)\le\tfrac32 f(C^2L)+g_{ij}(L),\qquad
+ f(C^2L)\le\tfrac32 f(L)+g_{ij}(L),
+\end{equation}
+where $g_{ij}(L)=k[e_-(L)+e_+(CL)+e_-(CL)+e_+(C^2L)]$.
+By permutation of $\A$ and~\eqref{diss},
+\begin{equation}\label{charge}
+ \sum_{L\in\A}g_{ij}(L)=4k\big[U_{\A}(X)-U_{\A}(X'_{ij})\big].
+\end{equation}
+In particular the inverse move $C_{ij}^{-2}$ has the same total error
+bound by reindexing.
+
+We next explain how to distinguish the images of these moves even when
+$L$ has dimension greater than one. For every affected space choose a
+line in $J$ as follows. If $L\cap J\ne0$, use that intersection, which
+has dimension one. Otherwise projection off $J$ is injective on $L$.
+From the nonempty set of off-pair backgrounds having a lift in $L$ with
+nonzero pair component, choose one by a fixed choice function of that
+set alone. Use the line spanned by the pair component of its unique lift.
+Any invertible change on $J$ acting trivially elsewhere preserves the
+set of backgrounds and transforms the chosen line by the same change.
+The choice is independent of the order of the two coordinates.
+
+Represent this line by $(x,y)\ne0$. On the domain $|x|\ge |y|$ use
+the following two maps, shown in the $(i,j)$ coordinates,
+\begin{equation}\label{maps}
+ C_{ij}^2=\begin{pmatrix}5&-3\\-3&2\end{pmatrix},\qquad
+ C_{ji}^{-2}=\begin{pmatrix}5&3\\3&2\end{pmatrix}.
+\end{equation}
+Both give $|x'|>|y'|$. The real part of $y'/x'$ is negative for the
+first and positive for the second. Indeed, for $z=y/x$ and
+$\sigma\in\{-1,1\}$, the respective ratios satisfy
+\[
+ \left|\frac{3\sigma+2z}{5+3\sigma z}-\frac{3\sigma}{5}\right|
+ =\frac{|z|}{5|5+3\sigma z|}\le\frac1{10}.
+\]
+Interchanging the coordinates gives two disjoint images with
+$|y'|>|x'|$ from the domain $|y|\ge |x|$. Thus the two domains cover
+$\A$, and the four image regions are pairwise disjoint.
+
+Sum~\eqref{path} for the two moves on each domain, using the inverse
+inequality where necessary. Each move is injective. The left sides
+contribute at least $2U_{\A}(X)$, including any overlap of the domains.
+The four image sums contribute at most $\tfrac32 U_{\A}(X)$. Each order
+contributes its error sum twice. By~\eqref{charge},
+\[
+ 2U_{\A}(X)\le\tfrac32 U_{\A}(X)
+ +8k\big[2U_{\A}(X)-U_{\A}(X'_{ij})-U_{\A}(X'_{ji})\big].
+\]
+This gives~\eqref{gapeq}.
+\end{proof}
+
+\section{Summing over arbitrary waits}
+
+A bound on the sum of squared matrix sizes does not by itself bound a
+sum of probabilities, which are linear in the traces. The next step uses the
+finiteness of the set of pairs. Although there can be infinitely many spaces,
+there are only finitely many answers to the question \emph{Which pairs
+affect this space?}
+
+\subsection{A finite family of weights}
+Let $\mathcal I$ consist of all subsets of the unordered pairs of labels.
+The pattern $r(L)\in\mathcal I$ lists the pairs affecting $L$.
+Give each pattern a positive weight $z_r$ and put $B=64k$. Define
+\begin{equation}\label{potential}
+ \Phi(z)=\sum_{S\subseteq\mathcal I}(2B)^{|S|}
+                  \max_{r\in S} z_r,\qquad
+ Q(z,X)=\Phi(z)+(B-1)\sum_L\frac{f(L)}{z_{r(L)}},
+\end{equation}
+with the empty maximum equal to zero. These weights are devices for the
+proof. They play no part in deciding which contact occurs.
+
+At a paid contact call a pattern affected if it lists this pair. Let
+$m$ be the maximum of the affected weights. Replace every affected
+weight by $y=(B-1)m/B$ and leave all others alone. Write $z'$ for
+the result. This update is the same for either order.
+
+\begin{lemma}\label{drop}
+The update satisfies $\Phi(z)-\Phi(z')\ge m$.
+\end{lemma}
+\begin{proof}
+Choose an affected pattern $r_*$ attaining $m$. Pair each subset $S$
+missing $r_*$ with $S\cup\{r_*\}$. Write $u$ for the old maximum on
+$S$. If $u\ge y$, neither maximum increases. If $u<y$, both new
+maxima are at most $y$ and the old larger maximum was $m$. Dividing
+the pair's decrease by $(2B)^{|S|}$ gives a lower bound
+\[
+ u+2Bm-(1+2B)y=u+2m-y\ge m .
+\]
+The empty subset belongs to the second case. Its pair alone supplies
+the required decrease.
+\end{proof}
+
+Before the update, the affected contribution to the second term of
+$Q$ is at least $(B-1)U_{\A}(X)/m$. By Lemma~\ref{gap}, its value
+after the update, averaged over the two orders, is at most
+\[
+ \frac{B}{m}\frac{U_{\A}(X'_{ij})+U_{\A}(X'_{ji})}{2}
+ \le \frac{B-2}{m}U_{\A}(X).
+\]
+For an unaffected space the weight stays fixed and its squared size
+cannot increase. Hence the mean decrease of $Q$ is at least
+$m+U_{\A}(X)/m$. In particular, for any specified target space $R$,
+\begin{equation}\label{trace}
+ \ind\{R\in\A\}\tr X_R\le
+ d\big(m+U_{\A}(X)/m\big).
+\end{equation}
+Indeed, when $R$ is affected, each diagonal entry is at most
+$\sqrt{U_{\A}(X)}\le m+U_{\A}(X)/m$.
+
+\subsection{A bound for one target}
+
+Start at any cut with holding $H\ne0$ and any initial space $L_0$.
+Use the current state as the initial state for this paragraph and put
+$h=\|H\|^2$. Initially set all weights to $h$. The only occupied
+space has squared matrix size $\HS{HH^\dagger}^2=h^2$. Thus
+\[
+ \frac{d\,Q(z,X)}h\le
+ C_0:=d\left(\sum_{S\subseteq\mathcal I}(2B)^{|S|}+B-1\right).
+\]
+This finite bound is independent of both the starting space and the
+size of the holding.
+
+Let $L_t=W_tL_0$ and fix $R$. At cut $t$ count one event if
+$L_t=R$ and the next contact is paid on a pair affecting $R$.
+Conditional on the ordered pairs and kinds so far, and on the next
+unordered paid pair, the probability of this event is the left side
+of~\eqref{trace} divided by $h$. Indeed the pair choice is independent
+of the hidden signs given the momentum history. The two orders have
+equal conditional weight, so the mean decrease of $dQ/h$ covers this
+probability. On a free contact leave the weights unchanged. Both $Q$
+and the event count are then unchanged.
+
+Averaging over the next pair and kind and summing these conditional
+inequalities over cuts telescopes the expected decrease of $dQ/h$.
+The terminal value is nonnegative. Consequently
+\begin{equation}\label{target}
+ \E\sum_{t=0}^q \ind\{L_t=R,\ \text{next contact paid on a pair
+ affecting }R\}\le C_0 .
+\end{equation}
+We include one further contact to count the last cut. Future pair
+distributions are allowed to differ on every branch.
+
+\section{From a crossing to a return}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+For a coordinate space $L_T$, exactly the pairs crossing between $T$ and
+its complement affect it. The probability of a paid crossing at rows $F$
+is
+\begin{equation}\label{cross}
+ p_T(F)=\frac1D\sum_{i\in T,\ j\notin T}\frac{w_{ij}^2}{1+w_{ij}} .
+\end{equation}
+Both orders are included. This is positive whenever
+$0<M_T^2(F)<D$. In fact positive internal mass supplies two independent
+rows in $T$. If every crossing determinant vanished, every exterior row
+would be parallel to both of them and would have to vanish. This would
+give $M_T^2=D$.
+
+The set of matrices $F$ with $F^\dagger F=P$ is closed and bounded
+since $\HS{F}^2=\tr P$. For each $T$, eligibility is a closed condition
+on this compact set. On every nonempty eligible set the continuous
+function~\eqref{cross} has a strictly positive minimum. Finiteness of
+$V$ gives one $\lambda>0$ for all eligible groups. If none exist the
+theorem is immediate.
+
+Now use $R=L_T$ in~\eqref{target}. Conditional on the full signed
+history through $t$, a visit to $L_T$ with eligible mass is followed
+by a paid crossing with probability at least $\lambda$. Therefore the
+expected number of visits to that target at eligible mass is at most
+$C_0/\lambda$. Summing over subsets gives~\eqref{visits}, for example
+with $C=\max\{1,2^d C_0/\lambda\}$. The same $P$ is preserved along
+every history. The proof therefore applies with this same constant after
+any prefix, even when the new initial space is chosen using that prefix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{adaptive}]
+Assign each selection to the first cut $s$ at which its source space
+was selected. At a first selection, condition on the full history
+through $s$, including the selected group $T_s$. All selections assigned
+to this cut, including the first itself, must satisfy
+\[
+ (W_tW_s^{-1})L_{T_s}=L_{T_t}.
+\]
+Theorem~\ref{fixed} bounds the conditional expectation of their count
+by $C$, irrespective of later decisions. Being a first selection is
+known at $s$. Multiplying by its indicator and summing expectations
+over $s=0,\ldots,q$ gives $\E N_q\le C\,\E K_q$.
+
+For the probability estimate run the same rule until the next selection
+would bring the number of distinct spaces above $m$. Omit that selection
+and all later ones, leaving the exchange process untouched. This is again
+a rule using only the past and present. Its count $N'_q$ satisfies
+$\E N'_q\le Cm$. On every history with $K_q\le m$ it counts all
+$N_q$ appearances. Thus
+$n\Pr(N_q\ge n,K_q\le m)\le \E N'_q\le Cm$.
+Taking $\delta=1/C$ proves~\eqref{renew}.
+\end{proof}
+
+\section{What can persist?}
+
+The upper edge of the mass interval matters. If the entire system is
+selected at every cut, its squared mass is $D$ and its source space is
+always $\C^V$. No exchange crosses its boundary. At the other edge, a
+zero-mass group need not contain two independent momentum rows. The
+proof of a positive crossing probability uses both exclusions.
+
+The bounds distinguish two physical questions. The fact that all four
+original changes can fit together again at some later time says little
+about how often this happens. A fixed finite collection of exact source
+spaces cannot account for arbitrarily many appearances with a probability
+bounded away from zero in the stated band. This conclusion uses no
+threshold on the strength of a change. It does use exact equality of
+spaces. A small rotation of one direction can give a new space while
+three other directions remain common to both.
+
+This leaves a concrete possibility for particle identity. A particular
+response to an earlier intervention could persist while the full space
+of local changes is renewed. To test it, specify the intervention and
+the later measurement independently of the realized signs. Compare a
+candidate successor with a freshly prepared group of the same mass
+and the same immediate contact probabilities. Does the later measurement
+still depend on the intervention after the original members have left?
+
+The example in Section~\ref{sec:example} shows why measuring mass alone
+cannot answer this question. Establishing a spectrum would further
+require a mechanism that produces and sustains such responses at selected
+masses. The estimates here count exchanges. They supply neither a
+physical clock nor a numerical particle mass.
+
+\paragraph{Calculations and source.}
+The \href{https://github.com/jonwashburn/computations/tree/main/papers/2027-01-exact-reassembly}{accompanying calculations and article source}
+include the two outcomes in Section~\ref{sec:example} and the matrix
+identities used in the estimate. The article is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{local} J. Washburn, \emph{Determining Gravitational Strength
+from Local Exchange Statistics}, preprint,
+\href{https://doi.org/10.67347/pith.preprint.2027.000213}{doi:10.67347/pith.preprint.2027.000213}.
+\bibitem{attal} S. Attal, F. Petruccione, C. Sabot and I. Sinayskiy,
+\emph{Open Quantum Random Walks},
+\href{https://arxiv.org/abs/1402.3253}{arXiv:1402.3253}.
+\bibitem{benoist} T. Benoist, M. Fraas, Y. Pautrat and C. Pellegrini,
+\emph{Invariant Measure for Quantum Trajectories},
+\href{https://arxiv.org/abs/1703.10773}{arXiv:1703.10773}.
+\end{thebibliography}
+\end{document}
